@@ -13,6 +13,7 @@ import dev.opencollab.paletter.internal.component.ComponentIndex;
 import dev.opencollab.paletter.item.component.Durability;
 import dev.opencollab.paletter.item.component.KineticWeapon;
 import dev.opencollab.paletter.item.component.Rarity;
+import org.cloudburstmc.math.vector.Vector3f;
 import org.junit.jupiter.api.Test;
 
 import java.lang.reflect.InvocationTargetException;
@@ -277,12 +278,8 @@ class GeneratedApiTest {
             // A form of a union: its value is what the JSON has
             return normalize(v.getClass().getRecordComponents()[0].getAccessor().invoke(v));
         }
-        if (v != null && v.getClass().isRecord() && v.getClass().getSimpleName().equals("Vec3")) {
-            List<Object> out = new ArrayList<>();
-            for (var rc : v.getClass().getRecordComponents()) {
-                out.add(normalize(rc.getAccessor().invoke(v)));
-            }
-            return out;
+        if (v instanceof Vector3f vector) {
+            return List.of(normalize(vector.getX()), normalize(vector.getY()), normalize(vector.getZ()));
         }
         if (v != null && ComponentIndex.JSON_KEYS.containsKey(v.getClass())) {
             java.util.Map<String, Object> out = new java.util.TreeMap<>();

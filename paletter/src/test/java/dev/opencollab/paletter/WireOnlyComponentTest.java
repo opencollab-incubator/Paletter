@@ -1,5 +1,6 @@
 package dev.opencollab.paletter;
 
+import org.cloudburstmc.math.vector.Vector3f;
 import org.cloudburstmc.nbt.NbtMap;
 import org.cloudburstmc.nbt.NbtType;
 import dev.opencollab.paletter.creative.CreativeCategory;
@@ -112,8 +113,8 @@ class WireOnlyComponentTest {
     void renderOffsetsWritePositionRotationScaleAndLeaveOutEmptyParts() {
         RenderOffsets offsets = RenderOffsets.builder()
             .mainHand(RenderOffsets.Hand.builder()
-                .firstPerson(RenderOffsets.Offset.builder().position(dev.opencollab.paletter.Vec3.of(1, 2, 3)).rotation(dev.opencollab.paletter.Vec3.of(4, 5, 6))
-                    .scale(dev.opencollab.paletter.Vec3.of(7, 8, 9)).build())
+                .firstPerson(RenderOffsets.Offset.builder().position(Vector3f.from(1, 2, 3)).rotation(Vector3f.from(4, 5, 6))
+                    .scale(Vector3f.from(7, 8, 9)).build())
                 .thirdPerson(RenderOffsets.Offset.builder().build()).build())
             .offHand(RenderOffsets.Hand.builder().build()).build();
         NbtMap node = components(base().component(offsets).build(), PALETTER.latest()).getCompound("minecraft:render_offsets");

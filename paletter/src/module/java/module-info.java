@@ -17,6 +17,7 @@ module dev.opencollab.paletter {
     requires transitive org.cloudburstmc.protocol.bedrock.codec;
     requires transitive org.cloudburstmc.protocol.common;
     requires transitive org.cloudburstmc.nbt;
+    requires transitive org.cloudburstmc.math.api;
     requires static org.checkerframework.checker.qual;
 
     exports dev.opencollab.paletter;

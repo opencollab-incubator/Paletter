@@ -3,11 +3,11 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.block.component;
 
-import dev.opencollab.paletter.Vec3;
 import dev.opencollab.paletter.annotation.BedrockFormat;
 import java.util.Objects;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
+import org.cloudburstmc.math.vector.Vector3f;
 
 /**
  * Defines the area of the block that is selected by the player's cursor (the outline shown when looking at the
@@ -27,13 +27,14 @@ public final class SelectionBox implements BlockComponent {
      */
     public static final String NAME = "minecraft:selection_box";
 
-    private final @NonNull Vec3 origin;
+    private final @NonNull Vector3f origin;
 
-    private final @NonNull Vec3 size;
+    private final @NonNull Vector3f size;
 
     private final @Nullable Boolean enabled;
 
-    private SelectionBox(@NonNull Vec3 origin, @NonNull Vec3 size, @Nullable Boolean enabled) {
+    private SelectionBox(@NonNull Vector3f origin, @NonNull Vector3f size,
+            @Nullable Boolean enabled) {
         Objects.requireNonNull(origin, "SelectionBox.origin");
         Objects.requireNonNull(size, "SelectionBox.size");
         this.origin = origin;
@@ -47,7 +48,7 @@ public final class SelectionBox implements BlockComponent {
      *
      * @return the value
      */
-    public @NonNull Vec3 origin() {
+    public @NonNull Vector3f origin() {
         return origin;
     }
 
@@ -57,7 +58,7 @@ public final class SelectionBox implements BlockComponent {
      *
      * @return the value
      */
-    public @NonNull Vec3 size() {
+    public @NonNull Vector3f size() {
         return size;
     }
 
@@ -133,9 +134,9 @@ public final class SelectionBox implements BlockComponent {
      * Builds {@link SelectionBox}: defaults applied, required fields and ranges checked by {@link #build()}.
      */
     public static final class Builder {
-        private @Nullable Vec3 origin = new Vec3(-8.0f, 0.0f, -8.0f);
+        private @Nullable Vector3f origin = Vector3f.from(-8.0f, 0.0f, -8.0f);
 
-        private @Nullable Vec3 size = new Vec3(16.0f, 16.0f, 16.0f);
+        private @Nullable Vector3f size = Vector3f.from(16.0f, 16.0f, 16.0f);
 
         private @Nullable Boolean enabled;
 
@@ -149,7 +150,7 @@ public final class SelectionBox implements BlockComponent {
          * @return this builder
          * @throws NullPointerException if the value is null
          */
-        public @NonNull Builder origin(@NonNull Vec3 origin) {
+        public @NonNull Builder origin(@NonNull Vector3f origin) {
             this.origin = Objects.requireNonNull(origin, "SelectionBox.origin");
             return this;
         }
@@ -163,7 +164,7 @@ public final class SelectionBox implements BlockComponent {
          * @return this builder
          */
         public @NonNull Builder origin(float x, float y, float z) {
-            return origin(new Vec3(x, y, z));
+            return origin(Vector3f.from(x, y, z));
         }
 
         /**
@@ -173,7 +174,7 @@ public final class SelectionBox implements BlockComponent {
          * @return this builder
          * @throws NullPointerException if the value is null
          */
-        public @NonNull Builder size(@NonNull Vec3 size) {
+        public @NonNull Builder size(@NonNull Vector3f size) {
             this.size = Objects.requireNonNull(size, "SelectionBox.size");
             return this;
         }
@@ -187,7 +188,7 @@ public final class SelectionBox implements BlockComponent {
          * @return this builder
          */
         public @NonNull Builder size(float x, float y, float z) {
-            return size(new Vec3(x, y, z));
+            return size(Vector3f.from(x, y, z));
         }
 
         /**

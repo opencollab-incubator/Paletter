@@ -125,7 +125,7 @@ final class LeafEmitter implements Emitter {
         if (t instanceof ListOf l) {
             return WireValues.listValue(window.id(), l.element(), nbt, expr);
         }
-        return CodeBlock.of("$T.floats($T.of($L.x(), $L.y(), $L.z()))", WIRE, ApiSource.LIST, expr, expr, expr);
+        return CodeBlock.of("$T.floats($T.of($L.getX(), $L.getY(), $L.getZ()))", WIRE, ApiSource.LIST, expr, expr, expr);
     }
 
     @Override

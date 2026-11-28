@@ -3,7 +3,6 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.block.component;
 
-import dev.opencollab.paletter.Vec3;
 import dev.opencollab.paletter.annotation.BedrockFormat;
 import dev.opencollab.paletter.internal.component.Check;
 import java.util.ArrayList;
@@ -11,6 +10,7 @@ import java.util.List;
 import java.util.Objects;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
+import org.cloudburstmc.math.vector.Vector3f;
 
 /**
  * Defines the area of the block that collides with entities. If set to true, default values are used (a full
@@ -196,11 +196,11 @@ public final class CollisionBox implements BlockComponent {
      *
      */
     public static final class Entry {
-        private final @NonNull Vec3 origin;
+        private final @NonNull Vector3f origin;
 
-        private final @NonNull Vec3 size;
+        private final @NonNull Vector3f size;
 
-        private Entry(@NonNull Vec3 origin, @NonNull Vec3 size) {
+        private Entry(@NonNull Vector3f origin, @NonNull Vector3f size) {
             Objects.requireNonNull(origin, "CollisionBox.Entry.origin");
             Objects.requireNonNull(size, "CollisionBox.Entry.size");
             this.origin = origin;
@@ -213,7 +213,7 @@ public final class CollisionBox implements BlockComponent {
          *
          * @return the value
          */
-        public @NonNull Vec3 origin() {
+        public @NonNull Vector3f origin() {
             return origin;
         }
 
@@ -223,7 +223,7 @@ public final class CollisionBox implements BlockComponent {
          *
          * @return the value
          */
-        public @NonNull Vec3 size() {
+        public @NonNull Vector3f size() {
             return size;
         }
 
@@ -271,9 +271,9 @@ public final class CollisionBox implements BlockComponent {
          * Builds {@link Entry}: defaults applied, required fields and ranges checked by {@link #build()}.
          */
         public static final class Builder {
-            private @Nullable Vec3 origin = new Vec3(-8.0f, 0.0f, -8.0f);
+            private @Nullable Vector3f origin = Vector3f.from(-8.0f, 0.0f, -8.0f);
 
-            private @Nullable Vec3 size = new Vec3(16.0f, 16.0f, 16.0f);
+            private @Nullable Vector3f size = Vector3f.from(16.0f, 16.0f, 16.0f);
 
             private Builder() {
             }
@@ -285,7 +285,7 @@ public final class CollisionBox implements BlockComponent {
              * @return this builder
              * @throws NullPointerException if the value is null
              */
-            public @NonNull Builder origin(@NonNull Vec3 origin) {
+            public @NonNull Builder origin(@NonNull Vector3f origin) {
                 this.origin = Objects.requireNonNull(origin, "CollisionBox.Entry.origin");
                 return this;
             }
@@ -299,7 +299,7 @@ public final class CollisionBox implements BlockComponent {
              * @return this builder
              */
             public @NonNull Builder origin(float x, float y, float z) {
-                return origin(new Vec3(x, y, z));
+                return origin(Vector3f.from(x, y, z));
             }
 
             /**
@@ -309,7 +309,7 @@ public final class CollisionBox implements BlockComponent {
              * @return this builder
              * @throws NullPointerException if the value is null
              */
-            public @NonNull Builder size(@NonNull Vec3 size) {
+            public @NonNull Builder size(@NonNull Vector3f size) {
                 this.size = Objects.requireNonNull(size, "CollisionBox.Entry.size");
                 return this;
             }
@@ -323,7 +323,7 @@ public final class CollisionBox implements BlockComponent {
              * @return this builder
              */
             public @NonNull Builder size(float x, float y, float z) {
-                return size(new Vec3(x, y, z));
+                return size(Vector3f.from(x, y, z));
             }
 
             /**

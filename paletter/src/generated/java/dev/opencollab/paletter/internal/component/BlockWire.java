@@ -3,7 +3,6 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component;
 
-import dev.opencollab.paletter.Vec3;
 import dev.opencollab.paletter.block.component.BlockComponent;
 import dev.opencollab.paletter.block.component.BlockDisplayName;
 import dev.opencollab.paletter.block.component.BlockEntity;
@@ -55,6 +54,7 @@ import dev.opencollab.paletter.creative.CreativeCategory;
 import java.util.List;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
+import org.cloudburstmc.math.vector.Vector3f;
 import org.cloudburstmc.nbt.NbtMap;
 
 /**
@@ -381,8 +381,8 @@ public final class BlockWire {
     }
 
     private static void leashable(Leashable c, WireContext ctx, WireNode out) {
-        Vec3 v0 = c.offset();
-        out.put("minecraft:leashable.offset", Wire.floats(List.of(v0.x(), v0.y(), v0.z())));
+        Vector3f v0 = c.offset();
+        out.put("minecraft:leashable.offset", Wire.floats(List.of(v0.getX(), v0.getY(), v0.getZ())));
     }
 
     private static void liquidDetection(LiquidDetection c, WireContext ctx, WireNode out) {
@@ -552,26 +552,26 @@ public final class BlockWire {
 
     private static void transformation(Transformation c, WireContext ctx, WireNode out) {
         out.put("minecraft:transformation.hasJsonVersionBeforeValidation", (byte) 0);
-        Vec3 v0 = c.rotation();
-        out.put("minecraft:transformation.RX", Wire.toInt(Math.floorMod(Math.round(((double) v0.x() / 90.0 + 0.0)), 4L)));
-        out.put("minecraft:transformation.RY", Wire.toInt(Math.floorMod(Math.round(((double) v0.y() / 90.0 + 0.0)), 4L)));
-        out.put("minecraft:transformation.RZ", Wire.toInt(Math.floorMod(Math.round(((double) v0.z() / 90.0 + 0.0)), 4L)));
-        Vec3 v1 = c.rotationPivot();
-        out.put("minecraft:transformation.RXP", Wire.toFloat(v1.x()));
-        out.put("minecraft:transformation.RYP", Wire.toFloat(v1.y()));
-        out.put("minecraft:transformation.RZP", Wire.toFloat(v1.z()));
-        Vec3 v2 = c.scale();
-        out.put("minecraft:transformation.SX", Wire.toFloat(v2.x()));
-        out.put("minecraft:transformation.SY", Wire.toFloat(v2.y()));
-        out.put("minecraft:transformation.SZ", Wire.toFloat(v2.z()));
-        Vec3 v3 = c.scalePivot();
-        out.put("minecraft:transformation.SXP", Wire.toFloat(v3.x()));
-        out.put("minecraft:transformation.SYP", Wire.toFloat(v3.y()));
-        out.put("minecraft:transformation.SZP", Wire.toFloat(v3.z()));
-        Vec3 v4 = c.translation();
-        out.put("minecraft:transformation.TX", Wire.toFloat(v4.x()));
-        out.put("minecraft:transformation.TY", Wire.toFloat(v4.y()));
-        out.put("minecraft:transformation.TZ", Wire.toFloat(v4.z()));
+        Vector3f v0 = c.rotation();
+        out.put("minecraft:transformation.RX", Wire.toInt(Math.floorMod(Math.round(((double) v0.getX() / 90.0 + 0.0)), 4L)));
+        out.put("minecraft:transformation.RY", Wire.toInt(Math.floorMod(Math.round(((double) v0.getY() / 90.0 + 0.0)), 4L)));
+        out.put("minecraft:transformation.RZ", Wire.toInt(Math.floorMod(Math.round(((double) v0.getZ() / 90.0 + 0.0)), 4L)));
+        Vector3f v1 = c.rotationPivot();
+        out.put("minecraft:transformation.RXP", Wire.toFloat(v1.getX()));
+        out.put("minecraft:transformation.RYP", Wire.toFloat(v1.getY()));
+        out.put("minecraft:transformation.RZP", Wire.toFloat(v1.getZ()));
+        Vector3f v2 = c.scale();
+        out.put("minecraft:transformation.SX", Wire.toFloat(v2.getX()));
+        out.put("minecraft:transformation.SY", Wire.toFloat(v2.getY()));
+        out.put("minecraft:transformation.SZ", Wire.toFloat(v2.getZ()));
+        Vector3f v3 = c.scalePivot();
+        out.put("minecraft:transformation.SXP", Wire.toFloat(v3.getX()));
+        out.put("minecraft:transformation.SYP", Wire.toFloat(v3.getY()));
+        out.put("minecraft:transformation.SZP", Wire.toFloat(v3.getZ()));
+        Vector3f v4 = c.translation();
+        out.put("minecraft:transformation.TX", Wire.toFloat(v4.getX()));
+        out.put("minecraft:transformation.TY", Wire.toFloat(v4.getY()));
+        out.put("minecraft:transformation.TZ", Wire.toFloat(v4.getZ()));
     }
 
     private static void vibrationProperties(VibrationProperties c, WireContext ctx, WireNode out) {

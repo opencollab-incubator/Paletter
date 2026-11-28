@@ -3,10 +3,10 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.block.component;
 
-import dev.opencollab.paletter.Vec3;
 import java.util.Objects;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
+import org.cloudburstmc.math.vector.Vector3f;
 
 /**
  * (bds-schema 26.70) BDS has this component in its schema; the creator docs do not list it.
@@ -21,9 +21,9 @@ public final class Leashable implements BlockComponent {
      */
     public static final String NAME = "minecraft:leashable";
 
-    private final @NonNull Vec3 offset;
+    private final @NonNull Vector3f offset;
 
-    private Leashable(@NonNull Vec3 offset) {
+    private Leashable(@NonNull Vector3f offset) {
         Objects.requireNonNull(offset, "Leashable.offset");
         this.offset = offset;
     }
@@ -34,7 +34,7 @@ public final class Leashable implements BlockComponent {
      *
      * @return the value
      */
-    public @NonNull Vec3 offset() {
+    public @NonNull Vector3f offset() {
         return offset;
     }
 
@@ -84,7 +84,7 @@ public final class Leashable implements BlockComponent {
      * Builds {@link Leashable}: defaults applied, required fields and ranges checked by {@link #build()}.
      */
     public static final class Builder {
-        private @Nullable Vec3 offset = new Vec3(0.0f, 0.25f, 0.0f);
+        private @Nullable Vector3f offset = Vector3f.from(0.0f, 0.25f, 0.0f);
 
         private Builder() {
         }
@@ -96,7 +96,7 @@ public final class Leashable implements BlockComponent {
          * @return this builder
          * @throws NullPointerException if the value is null
          */
-        public @NonNull Builder offset(@NonNull Vec3 offset) {
+        public @NonNull Builder offset(@NonNull Vector3f offset) {
             this.offset = Objects.requireNonNull(offset, "Leashable.offset");
             return this;
         }
@@ -110,7 +110,7 @@ public final class Leashable implements BlockComponent {
          * @return this builder
          */
         public @NonNull Builder offset(float x, float y, float z) {
-            return offset(new Vec3(x, y, z));
+            return offset(Vector3f.from(x, y, z));
         }
 
         /**

@@ -2,10 +2,10 @@ package dev.opencollab.paletter.internal.component;
 
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
+import org.cloudburstmc.math.vector.Vector3f;
 import org.cloudburstmc.nbt.NbtMap;
 import org.cloudburstmc.nbt.NbtMapBuilder;
 import dev.opencollab.paletter.Molang;
-import dev.opencollab.paletter.Vec3;
 import dev.opencollab.paletter.block.CustomBlock;
 import dev.opencollab.paletter.block.component.BlockComponent;
 import dev.opencollab.paletter.block.component.CollisionBox;
@@ -95,15 +95,15 @@ public final class Transforms {
         out.put("minecraft:collision_box.enabled", (byte) 1);
         out.list("minecraft:collision_box.boxes");
         for (CollisionBox.Entry box : c.boxes()) {
-            Vec3 origin = box.origin() == null ? new Vec3(-8, 0, -8) : box.origin();
-            Vec3 size = box.size() == null ? new Vec3(16, 16, 16) : box.size();
+            Vector3f origin = box.origin() == null ? Vector3f.from(-8, 0, -8) : box.origin();
+            Vector3f size = box.size() == null ? Vector3f.from(16, 16, 16) : box.size();
             WireNode b = out.element("minecraft:collision_box.boxes");
-            float x1 = mirrorX ? 8f - origin.x() - size.x() : 8f + origin.x();
-            float x2 = x1 + size.x();
-            float y1 = origin.y();
-            float y2 = origin.y() + size.y();
-            float z1 = 8f + origin.z();
-            float z2 = z1 + size.z();
+            float x1 = mirrorX ? 8f - origin.getX() - size.getX() : 8f + origin.getX();
+            float x2 = x1 + size.getX();
+            float y1 = origin.getY();
+            float y2 = origin.getY() + size.getY();
+            float z1 = 8f + origin.getZ();
+            float z2 = z1 + size.getZ();
             b.put("minX", Math.min(x1, x2)).put("maxX", Math.max(x1, x2));
             b.put("minY", Math.min(y1, y2)).put("maxY", Math.max(y1, y2));
             b.put("minZ", Math.min(z1, z2)).put("maxZ", Math.max(z1, z2));
@@ -683,11 +683,11 @@ public final class Transforms {
      * the captures, so {@code origin} has no inferred rule.
      */
     public static void selectionBox(@NonNull WireContext ctx, @NonNull WireNode out, @NonNull SelectionBox c) {
-        Vec3 origin = c.origin() == null ? new Vec3(-8, 0, -8) : c.origin();
-        Vec3 size = c.size() == null ? new Vec3(16, 16, 16) : c.size();
+        Vector3f origin = c.origin() == null ? Vector3f.from(-8, 0, -8) : c.origin();
+        Vector3f size = c.size() == null ? Vector3f.from(16, 16, 16) : c.size();
         out.put("minecraft:selection_box.enabled", Wire.bool(c.enabled() == null || c.enabled()));
-        out.put("minecraft:selection_box.origin", Wire.floats(List.of(origin.x(), origin.y(), origin.z())));
-        out.put("minecraft:selection_box.size", Wire.floats(List.of(size.x(), size.y(), size.z())));
+        out.put("minecraft:selection_box.origin", Wire.floats(List.of(origin.getX(), origin.getY(), origin.getZ())));
+        out.put("minecraft:selection_box.size", Wire.floats(List.of(size.getX(), size.getY(), size.getZ())));
     }
 
     // ---- use_animation_id --------------------------------------------------------------------------------------------

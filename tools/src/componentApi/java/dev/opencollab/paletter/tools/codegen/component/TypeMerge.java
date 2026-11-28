@@ -40,7 +40,7 @@ final class TypeMerge {
                 throw new GenerationException("name collision: " + c.id + " has two different types named " + o.name + " ("
                     + other.path + ", " + o.path + "); name one in api.json typeNames");
             }
-            if (o.name.equals(c.className) || c.enums.containsKey(o.name) || o.name.equals("Builder") || (c.usesVec3 && o.name.equals("Vec3"))) {
+            if (o.name.equals(c.className) || c.enums.containsKey(o.name) || o.name.equals("Builder") || (c.usesVec3 && o.name.equals("Vector3f"))) {
                 throw new GenerationException("name collision: " + c.id + " type " + o.name + " (" + o.path + ") clashes with another nested name; name it in api.json typeNames");
             }
         }

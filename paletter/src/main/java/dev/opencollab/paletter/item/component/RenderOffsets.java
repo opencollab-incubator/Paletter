@@ -1,9 +1,9 @@
 package dev.opencollab.paletter.item.component;
 
-import dev.opencollab.paletter.Vec3;
 import dev.opencollab.paletter.annotation.Experimental;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
+import org.cloudburstmc.math.vector.Vector3f;
 
 import java.util.Objects;
 
@@ -338,9 +338,9 @@ public final class RenderOffsets implements WireOnlyItemComponent {
      * @since 1.0.0
      */
     public static final class Offset {
-        private final @Nullable Vec3 position;
-        private final @Nullable Vec3 rotation;
-        private final @Nullable Vec3 scale;
+        private final @Nullable Vector3f position;
+        private final @Nullable Vector3f rotation;
+        private final @Nullable Vector3f scale;
 
         private Offset(Builder builder) {
             this.position = builder.position;
@@ -368,7 +368,7 @@ public final class RenderOffsets implements WireOnlyItemComponent {
          * @since 1.0.0
          */
         public static @NonNull Offset scale(float x, float y, float z) {
-            return builder().scale(Vec3.of(x, y, z)).build();
+            return builder().scale(Vector3f.from(x, y, z)).build();
         }
 
         /**
@@ -377,7 +377,7 @@ public final class RenderOffsets implements WireOnlyItemComponent {
          * @return the position offset, or null
          * @since 1.0.0
          */
-        public @Nullable Vec3 position() {
+        public @Nullable Vector3f position() {
             return position;
         }
 
@@ -387,7 +387,7 @@ public final class RenderOffsets implements WireOnlyItemComponent {
          * @return the rotation, or null
          * @since 1.0.0
          */
-        public @Nullable Vec3 rotation() {
+        public @Nullable Vector3f rotation() {
             return rotation;
         }
 
@@ -397,7 +397,7 @@ public final class RenderOffsets implements WireOnlyItemComponent {
          * @return the scale, or null
          * @since 1.0.0
          */
-        public @Nullable Vec3 scale() {
+        public @Nullable Vector3f scale() {
             return scale;
         }
 
@@ -433,9 +433,9 @@ public final class RenderOffsets implements WireOnlyItemComponent {
          * @since 1.0.0
          */
         public static final class Builder {
-            private @Nullable Vec3 position;
-            private @Nullable Vec3 rotation;
-            private @Nullable Vec3 scale;
+            private @Nullable Vector3f position;
+            private @Nullable Vector3f rotation;
+            private @Nullable Vector3f scale;
 
             private Builder() {
             }
@@ -447,7 +447,7 @@ public final class RenderOffsets implements WireOnlyItemComponent {
              * @return this builder
              * @since 1.0.0
              */
-            public @NonNull Builder position(@Nullable Vec3 position) {
+            public @NonNull Builder position(@Nullable Vector3f position) {
                 this.position = position;
                 return this;
             }
@@ -459,7 +459,7 @@ public final class RenderOffsets implements WireOnlyItemComponent {
              * @return this builder
              * @since 1.0.0
              */
-            public @NonNull Builder rotation(@Nullable Vec3 rotation) {
+            public @NonNull Builder rotation(@Nullable Vector3f rotation) {
                 this.rotation = rotation;
                 return this;
             }
@@ -471,7 +471,7 @@ public final class RenderOffsets implements WireOnlyItemComponent {
              * @return this builder
              * @since 1.0.0
              */
-            public @NonNull Builder scale(@Nullable Vec3 scale) {
+            public @NonNull Builder scale(@Nullable Vector3f scale) {
                 this.scale = scale;
                 return this;
             }

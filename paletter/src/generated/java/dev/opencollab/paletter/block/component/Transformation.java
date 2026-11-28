@@ -3,12 +3,12 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.block.component;
 
-import dev.opencollab.paletter.Vec3;
 import dev.opencollab.paletter.annotation.BedrockFormat;
 import dev.opencollab.paletter.internal.component.Check;
 import java.util.Objects;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
+import org.cloudburstmc.math.vector.Vector3f;
 
 /**
  * The block's translation, rotation and scale with respect to the center of its world position.
@@ -25,22 +25,22 @@ public final class Transformation implements BlockComponent {
      */
     public static final String NAME = "minecraft:transformation";
 
-    private final @NonNull Vec3 rotation;
+    private final @NonNull Vector3f rotation;
 
-    private final @NonNull Vec3 rotationPivot;
+    private final @NonNull Vector3f rotationPivot;
 
-    private final @NonNull Vec3 scale;
+    private final @NonNull Vector3f scale;
 
-    private final @NonNull Vec3 scalePivot;
+    private final @NonNull Vector3f scalePivot;
 
-    private final @NonNull Vec3 translation;
+    private final @NonNull Vector3f translation;
 
-    private Transformation(@NonNull Vec3 rotation, @NonNull Vec3 rotationPivot, @NonNull Vec3 scale,
-            @NonNull Vec3 scalePivot, @NonNull Vec3 translation) {
+    private Transformation(@NonNull Vector3f rotation, @NonNull Vector3f rotationPivot,
+            @NonNull Vector3f scale, @NonNull Vector3f scalePivot, @NonNull Vector3f translation) {
         Objects.requireNonNull(rotation, "Transformation.rotation");
-        Check.multipleOf("Transformation.rotation", rotation.x(), 90.0);
-        Check.multipleOf("Transformation.rotation", rotation.y(), 90.0);
-        Check.multipleOf("Transformation.rotation", rotation.z(), 90.0);
+        Check.multipleOf("Transformation.rotation", rotation.getX(), 90.0);
+        Check.multipleOf("Transformation.rotation", rotation.getY(), 90.0);
+        Check.multipleOf("Transformation.rotation", rotation.getZ(), 90.0);
         Objects.requireNonNull(rotationPivot, "Transformation.rotationPivot");
         Objects.requireNonNull(scale, "Transformation.scale");
         Objects.requireNonNull(scalePivot, "Transformation.scalePivot");
@@ -58,7 +58,7 @@ public final class Transformation implements BlockComponent {
      *
      * @return the value
      */
-    public @NonNull Vec3 rotation() {
+    public @NonNull Vector3f rotation() {
         return rotation;
     }
 
@@ -69,7 +69,7 @@ public final class Transformation implements BlockComponent {
      * @return the value
      */
     @BedrockFormat("1.21.0")
-    public @NonNull Vec3 rotationPivot() {
+    public @NonNull Vector3f rotationPivot() {
         return rotationPivot;
     }
 
@@ -78,7 +78,7 @@ public final class Transformation implements BlockComponent {
      *
      * @return the value
      */
-    public @NonNull Vec3 scale() {
+    public @NonNull Vector3f scale() {
         return scale;
     }
 
@@ -89,7 +89,7 @@ public final class Transformation implements BlockComponent {
      * @return the value
      */
     @BedrockFormat("1.21.0")
-    public @NonNull Vec3 scalePivot() {
+    public @NonNull Vector3f scalePivot() {
         return scalePivot;
     }
 
@@ -98,7 +98,7 @@ public final class Transformation implements BlockComponent {
      *
      * @return the value
      */
-    public @NonNull Vec3 translation() {
+    public @NonNull Vector3f translation() {
         return translation;
     }
 
@@ -160,15 +160,15 @@ public final class Transformation implements BlockComponent {
      * Builds {@link Transformation}: defaults applied, required fields and ranges checked by {@link #build()}.
      */
     public static final class Builder {
-        private @Nullable Vec3 rotation = new Vec3(0.0f, 0.0f, 0.0f);
+        private @Nullable Vector3f rotation = Vector3f.from(0.0f, 0.0f, 0.0f);
 
-        private @Nullable Vec3 rotationPivot = new Vec3(0.0f, 0.0f, 0.0f);
+        private @Nullable Vector3f rotationPivot = Vector3f.from(0.0f, 0.0f, 0.0f);
 
-        private @Nullable Vec3 scale = new Vec3(1.0f, 1.0f, 1.0f);
+        private @Nullable Vector3f scale = Vector3f.from(1.0f, 1.0f, 1.0f);
 
-        private @Nullable Vec3 scalePivot = new Vec3(0.0f, 0.0f, 0.0f);
+        private @Nullable Vector3f scalePivot = Vector3f.from(0.0f, 0.0f, 0.0f);
 
-        private @Nullable Vec3 translation = new Vec3(0.0f, 0.0f, 0.0f);
+        private @Nullable Vector3f translation = Vector3f.from(0.0f, 0.0f, 0.0f);
 
         private Builder() {
         }
@@ -180,7 +180,7 @@ public final class Transformation implements BlockComponent {
          * @return this builder
          * @throws NullPointerException if the value is null
          */
-        public @NonNull Builder rotation(@NonNull Vec3 rotation) {
+        public @NonNull Builder rotation(@NonNull Vector3f rotation) {
             this.rotation = Objects.requireNonNull(rotation, "Transformation.rotation");
             return this;
         }
@@ -194,7 +194,7 @@ public final class Transformation implements BlockComponent {
          * @return this builder
          */
         public @NonNull Builder rotation(float x, float y, float z) {
-            return rotation(new Vec3(x, y, z));
+            return rotation(Vector3f.from(x, y, z));
         }
 
         /**
@@ -204,7 +204,7 @@ public final class Transformation implements BlockComponent {
          * @return this builder
          * @throws NullPointerException if the value is null
          */
-        public @NonNull Builder rotationPivot(@NonNull Vec3 rotationPivot) {
+        public @NonNull Builder rotationPivot(@NonNull Vector3f rotationPivot) {
             this.rotationPivot = Objects.requireNonNull(rotationPivot, "Transformation.rotationPivot");
             return this;
         }
@@ -218,7 +218,7 @@ public final class Transformation implements BlockComponent {
          * @return this builder
          */
         public @NonNull Builder rotationPivot(float x, float y, float z) {
-            return rotationPivot(new Vec3(x, y, z));
+            return rotationPivot(Vector3f.from(x, y, z));
         }
 
         /**
@@ -228,7 +228,7 @@ public final class Transformation implements BlockComponent {
          * @return this builder
          * @throws NullPointerException if the value is null
          */
-        public @NonNull Builder scale(@NonNull Vec3 scale) {
+        public @NonNull Builder scale(@NonNull Vector3f scale) {
             this.scale = Objects.requireNonNull(scale, "Transformation.scale");
             return this;
         }
@@ -242,7 +242,7 @@ public final class Transformation implements BlockComponent {
          * @return this builder
          */
         public @NonNull Builder scale(float x, float y, float z) {
-            return scale(new Vec3(x, y, z));
+            return scale(Vector3f.from(x, y, z));
         }
 
         /**
@@ -252,7 +252,7 @@ public final class Transformation implements BlockComponent {
          * @return this builder
          * @throws NullPointerException if the value is null
          */
-        public @NonNull Builder scalePivot(@NonNull Vec3 scalePivot) {
+        public @NonNull Builder scalePivot(@NonNull Vector3f scalePivot) {
             this.scalePivot = Objects.requireNonNull(scalePivot, "Transformation.scalePivot");
             return this;
         }
@@ -266,7 +266,7 @@ public final class Transformation implements BlockComponent {
          * @return this builder
          */
         public @NonNull Builder scalePivot(float x, float y, float z) {
-            return scalePivot(new Vec3(x, y, z));
+            return scalePivot(Vector3f.from(x, y, z));
         }
 
         /**
@@ -276,7 +276,7 @@ public final class Transformation implements BlockComponent {
          * @return this builder
          * @throws NullPointerException if the value is null
          */
-        public @NonNull Builder translation(@NonNull Vec3 translation) {
+        public @NonNull Builder translation(@NonNull Vector3f translation) {
             this.translation = Objects.requireNonNull(translation, "Transformation.translation");
             return this;
         }
@@ -290,7 +290,7 @@ public final class Transformation implements BlockComponent {
          * @return this builder
          */
         public @NonNull Builder translation(float x, float y, float z) {
-            return translation(new Vec3(x, y, z));
+            return translation(Vector3f.from(x, y, z));
         }
 
         /**

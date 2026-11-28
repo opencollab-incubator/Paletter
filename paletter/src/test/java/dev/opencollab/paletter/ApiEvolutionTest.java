@@ -48,7 +48,7 @@ class ApiEvolutionTest {
         int allowed = 0;
         for (Class<?> type : componentTypes()) {
             if (type.isRecord()) {
-                if (type.getSimpleName().equals("Vec3") || isUnionForm(type)) {
+                if (isUnionForm(type)) {
                     allowed++;
                 } else {
                     records.add(type.getName());

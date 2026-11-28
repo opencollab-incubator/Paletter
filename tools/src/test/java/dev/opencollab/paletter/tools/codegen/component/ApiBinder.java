@@ -16,6 +16,7 @@ import dev.opencollab.paletter.item.CustomItem;
 import dev.opencollab.paletter.item.component.ItemComponent;
 import dev.opencollab.paletter.item.component.UseOnHook;
 import dev.opencollab.paletter.tools.model.Fixtures;
+import org.cloudburstmc.math.vector.Vector3f;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -274,9 +275,9 @@ public final class ApiBinder {
                     }
                 }
             }
-            if (type.isRecord() && value.isJsonArray() && type.getSimpleName().equals("Vec3")) {
+            if (type == Vector3f.class && value.isJsonArray()) {
                 JsonArray a = value.getAsJsonArray();
-                return type.getDeclaredConstructors()[0].newInstance(a.get(0).getAsFloat(), a.get(1).getAsFloat(), a.get(2).getAsFloat());
+                return Vector3f.from(a.get(0).getAsFloat(), a.get(1).getAsFloat(), a.get(2).getAsFloat());
             }
             throw new Unbindable(type.getSimpleName() + " has no form for " + form + " " + value);
         } catch (InvocationTargetException e) {
@@ -352,15 +353,13 @@ public final class ApiBinder {
         // A vector object with some axes: a consumer takes the default vector and changes those axes (or 0, as 1.26.63.1 reads it)
         for (Method m : candidates) {
             Class<?> p = m.getParameterTypes()[0];
-            if (p.isRecord() && p.getSimpleName().equals("Vec3") && value.isJsonObject()) {
+            if (p == Vector3f.class && value.isJsonObject()) {
                 java.lang.reflect.Field current = builder.getClass().getDeclaredField(java);
                 current.setAccessible(true);
                 Object base = current.get(builder);
                 float[] xyz = new float[3];
-                if (base != null && !(missingAxesZero && builder.getClass().getName().contains("CollisionBox"))) {
-                    for (int i = 0; i < 3; i++) {
-                        xyz[i] = (float) p.getRecordComponents()[i].getAccessor().invoke(base);
-                    }
+                if (base instanceof Vector3f vector && !(missingAxesZero && builder.getClass().getName().contains("CollisionBox"))) {
+                    xyz = vector.toArray();
                 }
                 JsonObject o = value.getAsJsonObject();
                 String[] axes = {"x", "y", "z"};
@@ -369,7 +368,7 @@ public final class ApiBinder {
                         xyz[i] = o.get(axes[i]).getAsFloat();
                     }
                 }
-                m.invoke(builder, p.getDeclaredConstructor(float.class, float.class, float.class).newInstance(xyz[0], xyz[1], xyz[2]));
+                m.invoke(builder, Vector3f.from(xyz[0], xyz[1], xyz[2]));
                 return;
             }
         }
@@ -529,32 +528,21 @@ public final class ApiBinder {
             }
             throw new Unbindable(raw.getSimpleName() + " has no form for " + value);
         }
-        if (raw.isRecord() || ComponentIndex.JSON_KEYS.containsKey(raw) || ComponentIndex.FORMS.containsKey(raw)) {
-            if (raw.isRecord() && raw.getSimpleName().equals("Vec3")) {
-                if (value.isJsonArray() && value.getAsJsonArray().size() == 3) {
-                    JsonArray a = value.getAsJsonArray();
-                    try {
-                        RecordComponent[] c = raw.getRecordComponents();
-                        return raw.getDeclaredConstructor(c[0].getType(), c[1].getType(), c[2].getType())
-                            .newInstance(a.get(0).getAsFloat(), a.get(1).getAsFloat(), a.get(2).getAsFloat());
-                    } catch (ReflectiveOperationException e) {
-                        throw new IllegalStateException(e);
-                    }
-                }
-                if (!value.isJsonObject()) {
-                    throw new Unbindable("not a vector");
-                }
-                JsonObject o = value.getAsJsonObject();
-                if (!o.has("x") || !o.has("y") || !o.has("z")) {
-                    throw new Unbindable("a vector object without all of x, y, z");
-                }
-                try {
-                    return raw.getDeclaredConstructor(float.class, float.class, float.class).newInstance(
-                        o.has("x") ? o.get("x").getAsFloat() : 0f, o.has("y") ? o.get("y").getAsFloat() : 0f, o.has("z") ? o.get("z").getAsFloat() : 0f);
-                } catch (ReflectiveOperationException e) {
-                    throw new IllegalStateException(e);
-                }
+        if (raw == Vector3f.class) {
+            if (value.isJsonArray() && value.getAsJsonArray().size() == 3) {
+                JsonArray a = value.getAsJsonArray();
+                return Vector3f.from(a.get(0).getAsFloat(), a.get(1).getAsFloat(), a.get(2).getAsFloat());
             }
+            if (!value.isJsonObject()) {
+                throw new Unbindable("not a vector");
+            }
+            JsonObject o = value.getAsJsonObject();
+            if (!o.has("x") || !o.has("y") || !o.has("z")) {
+                throw new Unbindable("a vector object without all of x, y, z");
+            }
+            return Vector3f.from(o.get("x").getAsFloat(), o.get("y").getAsFloat(), o.get("z").getAsFloat());
+        }
+        if (raw.isRecord() || ComponentIndex.JSON_KEYS.containsKey(raw) || ComponentIndex.FORMS.containsKey(raw)) {
             return bind(raw, value.isJsonArray() && value.getAsJsonArray().isEmpty() ? new JsonObject() : value);
         }
         throw new Unbindable("unsupported parameter " + type);

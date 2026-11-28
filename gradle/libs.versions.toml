@@ -30,6 +30,7 @@ jol = "0.17"
 protocol-codec = { group = "org.cloudburstmc.protocol", name = "bedrock-codec", version.ref = "protocol" }
 protocol-connection = { group = "org.cloudburstmc.protocol", name = "bedrock-connection", version.ref = "protocol" }
 protocol-common = { group = "org.cloudburstmc.protocol", name = "common", version.ref = "protocol" }
+math-api = { group = "org.cloudburstmc.math", name = "api", version.ref = "math" }
 math-immutable = { group = "org.cloudburstmc.math", name = "immutable", version.ref = "math" }
 fastutil-int-object = { group = "org.cloudburstmc.fastutil.maps", name = "int-object-maps", version.ref = "fastutil" }
 fastutil-object-int = { group = "org.cloudburstmc.fastutil.maps", name = "object-int-maps", version.ref = "fastutil" }

@@ -78,12 +78,13 @@ is not packaged, because Cloudburst's dependencies split packages across jars.
 One rule: **what Bedrock defines is open, and what Paletter defines is closed.** A Bedrock update should cost a user
 deprecation warnings, not compile errors. The API is shaped so that the compiler holds users to that:
 
+- **Vectors are Cloudburst's `Vector3f`** (`Vector3f.from(x, y, z)`), as in the protocol types.
 - **Components and recipes are final classes, not records.** A record's canonical constructor is public and its
   components are its deconstruction pattern, so a field Bedrock adds would break both. The generated components, their
   objects, the hand-written wire-only components and the recipes (`Recipe.*`, `Result`, `Unlock`) have a private
   constructor, a `builder()` (or `of(...)`), record-style accessors, `toBuilder()` and value `equals`/`hashCode`/`toString`.
   A new field is a new accessor and builder setter. Records stay only where the shape is fixed by definition, not by
-  Bedrock: the vector (`Vec3`, one type for every component, with `Vec3.of`), `BlockShape.Box`, `PotionMix`, `ContainerMix`, the
+  Bedrock: `BlockShape.Box`, `PotionMix`, `ContainerMix`, the
   one-value forms of a union and the `Ingredient` forms.
 - **Documented string values are open value classes, not enums.** `Wearable.Slot`, `Cooldown.Type` and
   every other generated one have a constant per documented value, `of(String)` for any value (a known one returns its constant, so `==`

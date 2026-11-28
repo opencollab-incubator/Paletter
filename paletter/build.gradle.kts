@@ -10,7 +10,7 @@ description = "Bedrock Edition palette library: blocks, items and components per
 
 paletterApi {
     // The jars the descriptor requires; the checker annotations are static
-    modulePathPrefixes = listOf("bedrock-codec", "common-", "nbt-", "checker-qual")
+    modulePathPrefixes = listOf("bedrock-codec", "common-", "nbt-", "api-2", "checker-qual")
 }
 
 dependencies {
@@ -19,6 +19,8 @@ dependencies {
     // The codec's metadata asks for the floating common:3.0.0.Beta15-SNAPSHOT and, through it, math immutable:2.0-SNAPSHOT.
     // Declared here, the pinned builds win for Gradle (the higher version) and for Maven (the nearest declaration)
     api(libs.protocol.common)
+    // Component vectors are Cloudburst's Vector3f; immutable is its implementation
+    api(libs.math.api)
     runtimeOnly(libs.math.immutable)
     api(libs.fastutil.int.`object`)
     api(libs.fastutil.`object`.int)

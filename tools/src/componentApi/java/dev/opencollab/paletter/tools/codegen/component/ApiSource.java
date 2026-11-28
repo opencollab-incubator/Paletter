@@ -49,8 +49,8 @@ final class ApiSource {
     /** The hand-written value of a Molang expression field ({@link ApiModel.MolangRef}). */
     static final ClassName MOLANG = ClassName.get("dev.opencollab.paletter", "Molang");
     static final ClassName BEDROCK_FORMAT = ClassName.get("dev.opencollab.paletter.annotation", "BedrockFormat");
-    /** The shared vector of every vec3 field (hand-written, next to Molang). */
-    static final ClassName VEC3 = ClassName.get("dev.opencollab.paletter", "Vec3");
+    /** The vector of every vec3 field: Cloudburst's, which the protocol types use too. */
+    static final ClassName VEC3 = ClassName.get("org.cloudburstmc.math.vector", "Vector3f");
     static final ClassName BEDROCK_EXPERIMENT = ClassName.get("dev.opencollab.paletter.annotation", "BedrockExperiment");
     static final ClassName SERVER_ONLY = ClassName.get("dev.opencollab.paletter.annotation", "ServerOnly");
     static final ClassName SINCE_PREVIEW = ClassName.get("dev.opencollab.paletter.annotation", "SincePreview");
@@ -280,7 +280,7 @@ final class ApiSource {
                         xyz.add(Docs.floatLiteral(v.getAsJsonObject().has(k) ? v.getAsJsonObject().get(k).getAsDouble() : 0));
                     }
                 }
-                yield CodeBlock.of("new $T($L)", VEC3, String.join(", ", xyz));
+                yield CodeBlock.of("$T.from($L)", VEC3, String.join(", ", xyz));
             }
             case ListOf l -> {
                 List<CodeBlock> items = new ArrayList<>();

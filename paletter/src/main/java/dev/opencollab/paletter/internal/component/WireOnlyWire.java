@@ -12,6 +12,7 @@ import dev.opencollab.paletter.item.component.RawItemComponent;
 import dev.opencollab.paletter.item.component.RenderOffsets;
 import dev.opencollab.paletter.item.component.UseOnHook;
 import dev.opencollab.paletter.item.component.WireOnlyItemComponent;
+import org.cloudburstmc.math.vector.Vector3f;
 
 import java.util.List;
 
@@ -170,9 +171,9 @@ public final class WireOnlyWire {
         return n;
     }
 
-    private static void vec(WireNode n, String key, dev.opencollab.paletter.@Nullable Vec3 v) {
+    private static void vec(WireNode n, String key, @Nullable Vector3f v) {
         if (v != null) {
-            n.put(key, Wire.floats(List.of(v.x(), v.y(), v.z())));
+            n.put(key, Wire.floats(List.of(v.getX(), v.getY(), v.getZ())));
         }
     }
 }

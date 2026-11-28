@@ -366,7 +366,7 @@ final class ValueClassSource {
                     body.beginControlFlow("if ($N != null)", f.java);
                 }
                 List<CodeBlock> values = f.type instanceof Vec3
-                    ? List.of(CodeBlock.of("$N.x()", f.java), CodeBlock.of("$N.y()", f.java), CodeBlock.of("$N.z()", f.java))
+                    ? List.of(CodeBlock.of("$N.getX()", f.java), CodeBlock.of("$N.getY()", f.java), CodeBlock.of("$N.getZ()", f.java))
                     : List.of(CodeBlock.of("$N", f.java));
                 for (CodeBlock value : values) {
                     body.addStatement("$T.multipleOf($S, $L, $L)", CHECK, name, value, bound(f.multipleOf));

@@ -535,7 +535,7 @@ final class WindowWire {
         if (r.element != null) {
             int k = r.element;
             if (t instanceof Vec3) {
-                expr = CodeBlock.of("$N.$N()", var, List.of("x", "y", "z").get(k));
+                expr = CodeBlock.of("$N.$N()", var, List.of("getX", "getY", "getZ").get(k));
                 t = new Scalar(ScalarKind.FLOAT);
             } else if (t instanceof ListOf l) {
                 b.beginControlFlow("if ($N.size() > $L)", var, k);
