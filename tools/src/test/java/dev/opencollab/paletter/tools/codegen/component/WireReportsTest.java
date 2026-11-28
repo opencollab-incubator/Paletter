@@ -15,15 +15,13 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /** What the encoders report for a value they cannot send, and smaller generator guards. */
 class WireReportsTest {
-    private static final String ITEM_WIRE = "dev/opencollab/paletter/internal/component/ItemWire.java";
-
     @Test
     void aFieldWithADefaultThatAWindowCannotSendReportsAnyOtherValue() {
         // count (default 1) is unknown to BDS in the widget's window: setting it to anything but 1 is reported
         Inputs in = ComponentGeneratorTest.inputs();
         JsonObject widget = ComponentGeneratorTest.window(in.mappings(), "item:test:widget");
         widget.getAsJsonObject("fields").add("count", json("{\"status\": \"rejected\", \"unknownToBds\": true}"));
-        String wire = ComponentGenerator.generate(in).get(ITEM_WIRE);
+        String wire = Encoders.item(ComponentGenerator.generate(in));
         assertTrue(wire.contains("if (c.count() != 1) {\n            ctx.drop(Widget.NAME, \"count does not exist in this Bedrock version\");\n        }"), wire);
     }
 
@@ -33,7 +31,7 @@ class WireReportsTest {
         Inputs in = ComponentGeneratorTest.inputs();
         ComponentGeneratorTest.window(in.mappings(), "item:test:widget").getAsJsonObject("fields").add("tags", json(
             "{\"status\": \"inferred\", \"rules\": [{\"kind\": \"ordered-set\", \"order\": [\"b\", \"a\"], \"nbt\": \"string\", \"tags\": [], \"wire\": \"test:widget.tags[]\"}]}"));
-        String wire = ComponentGenerator.generate(in).get(ITEM_WIRE);
+        String wire = Encoders.item(ComponentGenerator.generate(in));
         assertTrue(java.util.regex.Pattern.compile("ctx\\.drop\\(Widget\\.NAME, \"tags = \" \\+ x\\d*").matcher(wire).find(), wire);
         assertTrue(wire.contains("List.of(\"b\", \"a\").stream().filter("), wire);
     }

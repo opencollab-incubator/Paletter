@@ -76,10 +76,11 @@ class ComponentNamingTest {
     @Test
     void thePrefixFollowsIntoTheInterfaceTheEncodersAndTheirMethods() {
         Map<String, String> files = ComponentGenerator.generate(withBlockWidget(Context.NONE));
-        String block = files.get("dev/opencollab/paletter/internal/component/BlockWire.java");
+        String block = Encoders.block(files);
         assertTrue(block.contains("BlockWidget"), block);
-        assertTrue(block.contains("case BlockWidget c -> out.put(\"test:block_widget.size\""), "the dispatch case carries the prefixed type name");
-        String item = files.get("dev/opencollab/paletter/internal/component/ItemWire.java");
+        assertTrue(block.contains("case BlockWidget c -> BlockWidgetWire.write(c, ctx, out);"), "the dispatch case carries the prefixed type name");
+        assertTrue(Encoders.component(files, "block/BlockWidgetWire.java").contains("out.put(\"test:block_widget.size\""), block);
+        String item = Encoders.item(files);
         assertTrue(item.contains("ItemWidget"), item);
         assertTrue(files.get(ITEM_PKG + "ItemWidget.java").contains("public final class ItemWidget implements ItemComponent"));
     }

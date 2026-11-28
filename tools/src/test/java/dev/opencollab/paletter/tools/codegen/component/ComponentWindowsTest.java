@@ -53,7 +53,7 @@ class ComponentWindowsTest {
 
     private static String itemWire(Inputs in) {
         Map<String, String> files = ComponentGenerator.generate(in);
-        return files.get("dev/opencollab/paletter/internal/component/ItemWire.java");
+        return Encoders.item(files);
     }
 
     @Test
@@ -71,7 +71,7 @@ class ComponentWindowsTest {
         assertEquals(List.of("server-only", "sent"), gadget.windows.stream().map(ApiModel.Window::status).toList());
         assertEquals(gadget.windows.get(1), gadget.latest(), "the API follows the newest window that sends the component");
         String source = itemWire(in);
-        assertTrue(source.contains("gadgetUntil200(c, ctx, out)"), source);
+        assertTrue(source.contains("until200(c, ctx, out)"), source);
         assertTrue(source.contains("ctx.drop(Gadget.NAME, \"is not sent to clients (BDS: server-only)\")"), source);
         assertTrue(source.contains("out.put(\"test:gadget.on\""), source);
     }
@@ -134,7 +134,7 @@ class ComponentWindowsTest {
         // no data version for the capture here: the protocol alone (public Javadoc names no BDS build)
         assertTrue(source.contains("rejected by BDS since protocol 200: test:gadget: gone"), source);
         assertTrue(source.contains("@deprecated replaced by {@link Widget}"), source);
-        assertTrue(files.get("dev/opencollab/paletter/internal/component/ItemWire.java")
+        assertTrue(Encoders.item(files)
             .contains("ctx.drop(Gadget.NAME, \"is not sent to clients (BDS: rejected)\")"));
         assertFalse(source.contains("@BedrockUntil"), "no data version names the window: " + source);
 
@@ -178,9 +178,37 @@ class ComponentWindowsTest {
         assertEquals(List.of(Integer.MIN_VALUE, 200, 300), gadget.windows.stream().map(ApiModel.Window::since).toList());
         assertEquals(List.of(200, 300, Integer.MAX_VALUE), gadget.windows.stream().map(ApiModel.Window::until).toList());
         String source = itemWire(in);
-        assertTrue(source.contains("gadgetUntil200"), source);
-        assertTrue(source.contains("gadgetFrom200Until300"), source);
-        assertTrue(source.contains("gadgetFrom300"), source);
+        assertTrue(source.contains("private static void until200(Gadget c"), source);
+        assertTrue(source.contains("private static void from200Until300(Gadget c"), source);
+        assertTrue(source.contains("private static void from300(Gadget c"), source);
+    }
+
+    @Test
+    void eachComponentHasItsOwnEncoderClassWithAWindowPerDataVersion() {
+        Inputs in = inputs(g -> {
+            g.add(window("on", 100));
+            g.add(window("active", 200));
+        });
+        in.mappings().getAsJsonArray("captures").forEach(capture -> {
+            JsonObject c = capture.getAsJsonObject();
+            int protocol = c.get("protocol").getAsInt();
+            c.addProperty("windowProtocol", protocol);
+            c.addProperty("dataVersion", protocol == 100 ? "8.80" : "9.90");
+        });
+        Map<String, String> files = ComponentGenerator.generate(in);
+        // the kind's dispatch only delegates
+        String dispatch = files.get("dev/opencollab/paletter/internal/component/ItemWire.java");
+        assertTrue(dispatch.contains("case Gadget c -> GadgetWire.write(c, ctx, out);"), dispatch);
+        assertFalse(dispatch.contains("test:gadget"), dispatch);
+        // the component's class has the windows, named and bounded by data version
+        String gadget = Encoders.component(files, "item/GadgetWire.java");
+        assertTrue(gadget.contains("package dev.opencollab.paletter.internal.component.item;"), gadget);
+        assertTrue(gadget.contains("public final class GadgetWire {"), gadget);
+        assertTrue(gadget.matches("(?s).*if \\(protocol < ComponentIndex\\.V9_90\\) \\{\\s*until9_90\\(c, ctx, out\\);\\s*} else \\{\\s*from9_90\\(c, ctx, out\\);.*"), gadget);
+        assertTrue(gadget.contains("private static void until9_90(Gadget c, WireContext ctx, WireNode out) {"), gadget);
+        assertTrue(gadget.contains("private static void from9_90(Gadget c, WireContext ctx, WireNode out) {"), gadget);
+        assertTrue(gadget.contains("out.put(\"test:gadget.on\""), gadget);
+        assertTrue(gadget.contains("out.put(\"test:gadget.active\""), gadget);
     }
 
     @Test
@@ -253,9 +281,9 @@ class ComponentWindowsTest {
         String api = files.get("dev/opencollab/paletter/item/component/Gadget.java");
         assertTrue(api.contains("@BedrockSince(\"9.90\")\n"), api);
         assertTrue(api.contains("Bedrock 9.90 is the first bundled version with it"), api);
-        String wire = files.get("dev/opencollab/paletter/internal/component/ItemWire.java");
-        // Not sent to protocols before 200: the existing per-window drop, with a report entry
-        assertTrue(wire.matches("(?s).*if \\(protocol < 200\\) \\{\\s*gadgetUntil200\\(c, ctx, out\\);.*"), wire);
+        String wire = Encoders.item(files);
+        // Not sent before the first version with it (protocol 200): the existing per-window drop, with a report entry
+        assertTrue(wire.matches("(?s).*if \\(protocol < ComponentIndex\\.V9_90\\) \\{\\s*until9_90\\(c, ctx, out\\);.*"), wire);
         assertTrue(wire.contains("ctx.drop(Gadget.NAME, \"does not exist in this Bedrock version\")"), wire);
         assertTrue(wire.contains("out.put(\"test:gadget.on\""), wire);
     }
@@ -280,8 +308,8 @@ class ComponentWindowsTest {
             g.add(second);
         });
         String source = itemWire(in);
-        assertTrue(source.contains("private static void gadget(Gadget c, WireContext ctx, WireNode out) {\n        Boolean"), source);
-        assertTrue(!source.contains("gadgetUntil200") && !source.contains("gadgetFrom200"), source);
+        assertTrue(source.contains("public static void write(@NonNull Gadget c, @NonNull WireContext ctx, @NonNull WireNode out) {\n        Boolean"), source);
+        assertTrue(!source.contains("until200") && !source.contains("from200"), source);
     }
 
     @Test
@@ -325,7 +353,7 @@ class ComponentWindowsTest {
              "block": []}"""));
         Inputs in = new Inputs(base.components(), base.fixtures(), base.feedback(), mappings, base.transforms(), base.api(), base.since());
         Map<String, String> files = ComponentGenerator.generate(in);
-        String item = files.get("dev/opencollab/paletter/internal/component/ItemWire.java");
+        String item = Encoders.item(files);
         assertTrue(item.contains("""
                 public static void envelope(@NonNull WireContext ctx, @NonNull WireNode out) {
                     int protocol = ctx.protocol();
@@ -337,7 +365,7 @@ class ComponentWindowsTest {
                     }
                 }
             """), item);
-        String block = files.get("dev/opencollab/paletter/internal/component/BlockWire.java");
+        String block = Encoders.block(files);
         assertTrue(block.contains("public static void envelope(@NonNull WireContext ctx, @NonNull WireNode out) {\n    }"), block);
     }
 
@@ -363,7 +391,7 @@ class ComponentWindowsTest {
         Inputs in = new Inputs(components, base.fixtures(), base.feedback(), mappings, base.transforms(), api, base.since());
         String item = itemWire(in);
         assertTrue(item.contains("""
-                public static void menu(@Nullable Menu c, @NonNull WireContext ctx, @NonNull WireNode out) {
+                public static void write(@Nullable Menu c, @NonNull WireContext ctx, @NonNull WireNode out) {
                     if (c == null) {
                         out.put("props.tab", 9);
                         return;

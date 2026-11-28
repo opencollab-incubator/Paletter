@@ -12,15 +12,15 @@ import dev.opencollab.paletter.tools.codegen.component.ApiModel.Comp;
 import dev.opencollab.paletter.tools.codegen.component.ApiModel.Kind;
 
 import javax.lang.model.element.Modifier;
-import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 /**
- * Writes the internal encoders with JavaPoet: per component, the inferred rules of each protocol window as straight line
- * code over the component record ({@code dev.opencollab.paletter.internal.component.ItemWire}, {@code BlockWire},
- * {@code TraitWire}; one {@link ComponentWire} per component, one {@link WindowWire} per window), and
- * {@code ComponentIndex} ({@link IndexSource}).
+ * Writes the internal encoders with JavaPoet: per component a class with the inferred rules of each protocol window as
+ * straight line code over the component ({@code internal.component.item.FoodWire}, {@code internal.component.block.FrictionWire},
+ * ...; one {@link ComponentWire} per component, one {@link WindowWire} per window), per kind the dispatch over them
+ * ({@code ItemWire}, {@code BlockWire}, {@code TraitWire}), and {@code ComponentIndex} ({@link IndexSource}).
  * <p>
  * Semantics of a window's mapping, per object level: the component's {@code constants} first; then every field in docs
  * order. A set field writes its value rules (identity, linear, table, affix, bitset, count) and the constants its presence
@@ -42,6 +42,12 @@ final class WireSource {
     static void write(ApiModel model, Map<String, String> files) {
         for (Kind kind : Kind.values()) {
             files.put(PKG.replace('.', '/') + "/" + wireClass(kind) + ".java", ApiSource.file(PKG, kindClass(kind, model)));
+            Map<String, String> owners = SharedLeaves.owners(model, kind);
+            for (Comp c : model.components.stream().filter(c -> c.kind == kind).toList()) {
+                String pkg = pkg(kind);
+                TypeSpec type = new ComponentWire(c, c.standalone, owners, model.dataVersions).type();
+                files.put(pkg.replace('.', '/') + "/" + type.name() + ".java", ApiSource.file(pkg, type));
+            }
         }
         files.put(PKG.replace('.', '/') + "/ComponentIndex.java", ApiSource.file(PKG, IndexSource.index(model)));
         if (!model.traitStates.isEmpty()) {
@@ -57,30 +63,24 @@ final class WireSource {
         };
     }
 
-    static String method(Comp c) {
-        return JavaNames.camel(c.baseName != null ? c.baseName : c.className);
+    /** @return the package of the component encoders of a kind */
+    static String pkg(Kind kind) {
+        return PKG + "." + kind.name().toLowerCase(Locale.ROOT);
     }
 
     private static TypeSpec kindClass(Kind kind, ApiModel model) {
         List<Comp> members = model.components.stream().filter(c -> c.kind == kind && !c.standalone).toList();
         ClassName iface = ClassName.get(kind.pkg(), kind.iface());
         TypeSpec.Builder type = TypeSpec.classBuilder(wireClass(kind)).addModifiers(Modifier.PUBLIC, Modifier.FINAL)
-            .addJavadoc("Encoders of the generated {@link $T} types: the rules of {@code data/model/mappings.json} per\nprotocol window, "
-                + "hand transforms by name. Not API.\n", iface)
+            .addJavadoc("Writes the generated {@link $T} types through their encoder classes ({@code $L.<Component>Wire}). Not API.\n",
+                iface, pkg(kind))
             .addAnnotation(model.removedComponents.stream().anyMatch(c -> c.kind == kind)
                 ? AnnotationSpec.builder(SuppressWarnings.class).addMember("value", "{$S, $S, $S}", "unused", "deprecation", "removal").build()
                 : AnnotationSpec.builder(SuppressWarnings.class).addMember("value", "{$S, $S}", "unused", "deprecation").build())
             .addMethod(MethodSpec.constructorBuilder().addModifiers(Modifier.PRIVATE).build());
-        List<MethodSpec> encoders = new ArrayList<>();
-        Map<String, String> owners = SharedLeaves.owners(model, kind);
         CodeBlock.Builder dispatch = CodeBlock.builder().beginControlFlow("switch (component)");
         for (Comp c : members) {
-            CodeBlock inline = new ComponentWire(c, false, owners).component(encoders);
-            if (inline == null) {
-                dispatch.addStatement("case $T c -> $N(c, ctx, out)", ApiSource.className(c), method(c));
-            } else {
-                dispatch.add("case $T c -> $L", ApiSource.className(c), inline);
-            }
+            dispatch.addStatement("case $T c -> $T.write(c, ctx, out)", ApiSource.className(c), ComponentWire.className(c));
         }
         // A component that left the model (StandIns): every palette leaves its stand-in out, with a report warning
         for (Comp c : model.removedComponents.stream().filter(c -> c.kind == kind).toList()) {
@@ -99,10 +99,6 @@ final class WireSource {
                 + "trait its element of {@code traits}.\n")
             .addParameter(ApiSource.nonNull(iface), "component").addParameter(ApiSource.nonNull(WIRE_CONTEXT), "ctx")
             .addParameter(ApiSource.nonNull(WIRE_NODE), "out").addCode(dispatch.build()).build());
-        for (Comp c : model.components.stream().filter(c -> c.kind == kind && c.standalone).toList()) {
-            new ComponentWire(c, true, owners).component(encoders);
-        }
-        encoders.forEach(type::addMethod);
         if (kind == Kind.ITEM || kind == Kind.BLOCK) {
             type.addMethod(envelope(kind, model));
         }

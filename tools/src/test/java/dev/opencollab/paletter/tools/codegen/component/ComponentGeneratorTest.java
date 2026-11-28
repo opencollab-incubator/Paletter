@@ -236,8 +236,8 @@ class ComponentGeneratorTest {
         all.put("dev/opencollab/paletter/internal/component/Transforms.java", """
             package dev.opencollab.paletter.internal.component;
 
-            final class Transforms {
-                static void testMap(WireContext ctx, WireNode out, Object owner) {
+            public final class Transforms {
+                public static void testMap(WireContext ctx, WireNode out, Object owner) {
                 }
             }
             """);
@@ -330,7 +330,7 @@ class ComponentGeneratorTest {
         Inputs in = inputs();
         window(in.mappings(), "item:test:widget").getAsJsonObject("fields").getAsJsonObject("speed")
             .getAsJsonArray("rules").get(0).getAsJsonObject().addProperty("scale", 0.011111);
-        String source = ComponentGenerator.generate(in).get("dev/opencollab/paletter/internal/component/ItemWire.java");
+        String source = Encoders.item(ComponentGenerator.generate(in));
         assertTrue(source.contains(" / 90.0 + 0.0)"), source);
     }
 
@@ -363,7 +363,7 @@ class ComponentGeneratorTest {
         assertTrue(widget.contains("public @Nullable Speed mode()"), widget);
         assertTrue(widget.contains("Optional (null: {@code slow})"), widget);
         assertFalse(widget.contains("class Mode"), widget);
-        String wire = files.get("dev/opencollab/paletter/internal/component/ItemWire.java");
+        String wire = Encoders.item(files);
         String encoder = wire.substring(wire.indexOf("Speed v"));
         assertTrue(encoder.contains("switch (v"), encoder);
         assertTrue(encoder.contains(".id())"), encoder);
@@ -412,13 +412,13 @@ class ComponentGeneratorTest {
             .getAsJsonArray("rules").get(0).getAsJsonObject();
         rule.addProperty("arithmetic", "float32");
         rule.addProperty("rounding", "truncate");
-        String source = ComponentGenerator.generate(in).get("dev/opencollab/paletter/internal/component/ItemWire.java");
+        String source = Encoders.item(ComponentGenerator.generate(in));
         assertTrue(source.contains("Wire.toInt((double) ((float) "), source);
         assertTrue(source.contains(" * 20.0f + 0.0f))"), source);
         // a rounding other than truncation rounds before the conversion
         rule.addProperty("arithmetic", "double");
         rule.addProperty("rounding", "half-even");
-        source = ComponentGenerator.generate(in).get("dev/opencollab/paletter/internal/component/ItemWire.java");
+        source = Encoders.item(ComponentGenerator.generate(in));
         assertTrue(source.contains("Wire.toInt(Math.rint((20.0 * "), source);
     }
 
@@ -476,8 +476,8 @@ class ComponentGeneratorTest {
 
     @Test
     void aFieldTransformSitsBesideInferredSiblings() {
-        String wire = ComponentGenerator.generate(lamp()).get("dev/opencollab/paletter/internal/component/BlockWire.java");
-        String lamp = wire.substring(wire.indexOf("private static void lamp("));
+        String wire = Encoders.component(ComponentGenerator.generate(lamp()), "block/LampWire.java");
+        String lamp = wire.substring(wire.indexOf("public static void write("));
         lamp = lamp.substring(0, lamp.indexOf("\n    }\n") + 1);
         // The sibling keeps its inferred rule and its absent value, although the transformed field's variants touched its leaf
         assertTrue(lamp.contains("out.put(\"test:lamp.geo.id\", v1);"), lamp);
@@ -488,7 +488,7 @@ class ComponentGeneratorTest {
         assertFalse(lamp.contains("\"test:lamp.geo.bones\""), lamp);
         assertTrue(lamp.contains("out.put(\"test:lamp.geo.solid\", (byte) 0);"), lamp);
         // so the two windows encode alike and are one
-        assertFalse(wire.contains("lampUntil200") || wire.contains("lampFrom200"), "the windows differ only in a constant the transform overwrites");
+        assertFalse(wire.contains("until200") || wire.contains("from200"), "the windows differ only in a constant the transform overwrites");
     }
 
     @Test
@@ -593,12 +593,10 @@ class ComponentGeneratorTest {
 
     // ---- Forms BDS accepts that the docs do not model ---------------------------------------------------------------
 
-    private static final String WIDGET_WIRE = "dev/opencollab/paletter/internal/component/ItemWire.java";
-
     @Test
     void anOpenEnumSendsWhatBdsSentForUndocumentedValues() {
         // The table has "odd -> common" from an undocumented sample: every string the docs do not list is "common"
-        String wire = ComponentGenerator.generate(inputs()).get(WIDGET_WIRE);
+        String wire = Encoders.item(ComponentGenerator.generate(inputs()));
         assertTrue(wire.contains("default -> out.put(\"test:widget.rarity\", \"common\")"), wire);
         assertTrue(!wire.contains("case \"odd\""), "the undocumented sample is the default, not a case");
         String widget = ComponentGenerator.generate(inputs()).get("dev/opencollab/paletter/item/component/Widget.java");
@@ -612,7 +610,7 @@ class ComponentGeneratorTest {
         Inputs in = inputs();
         window(in.mappings(), "item:test:widget").getAsJsonObject("fields").getAsJsonObject("rarity")
             .getAsJsonArray("rules").get(0).getAsJsonObject().getAsJsonObject("table").addProperty("odd_too", "rare");
-        String wire = ComponentGenerator.generate(in).get(WIDGET_WIRE);
+        String wire = Encoders.item(ComponentGenerator.generate(in));
         assertTrue(wire.contains("case \"odd\" -> out.put(\"test:widget.rarity\", \"common\")"), wire);
         assertTrue(wire.contains("case \"odd_too\" -> out.put(\"test:widget.rarity\", \"rare\")"), wire);
         assertTrue(wire.matches("(?s).*default -> ctx\\.drop\\(Widget\\.NAME, \"rarity = \" \\+ v\\d+ \\+ \" has no known wire value\"\\).*"), wire);
@@ -623,7 +621,7 @@ class ComponentGeneratorTest {
         Inputs in = inputs();
         window(in.mappings(), "item:test:widget").getAsJsonObject("fields").getAsJsonObject("rarity")
             .getAsJsonArray("rules").get(0).getAsJsonObject().getAsJsonObject("table").remove("odd");
-        assertTrue(ComponentGenerator.generate(in).get(WIDGET_WIRE).contains("default -> ctx.drop(Widget.NAME, \"rarity = \""));
+        assertTrue(Encoders.item(ComponentGenerator.generate(in)).contains("default -> ctx.drop(Widget.NAME, \"rarity = \""));
     }
 
     private static JsonObject widgetField(Inputs in, String field) {
@@ -642,13 +640,13 @@ class ComponentGeneratorTest {
             [{"kind": "table", "table": {"fast": "0", "slow": "1"}, "nbt": "byte", "tags": [], "wire": "test:widget.mode"},
              {"kind": "table", "table": {"fast": "2", "slow": "3"}, "nbt": "byte", "tags": [], "wire": "test:widget.mode_bits"},
              {"kind": "identity", "nbt": "string", "tags": [], "wire": "test:widget.mode_name"}]""").getAsJsonArray());
-        String wire = ComponentGenerator.generate(in).get(WIDGET_WIRE);
+        String wire = Encoders.item(ComponentGenerator.generate(in));
         assertEquals(1, count(wire, "\"mode = \""), wire);
         assertTrue(wire.contains("ctx.changed(Widget.NAME, \"mode = \" + v0.value() + \" is sent as test:widget.mode_name, but "
             + "test:widget.mode, test:widget.mode_bits have no known wire value for it and keep their default\")"), wire);
         // Without the leaf that sends the value, the value is left out: still one warning
         widgetField(in, "mode").getAsJsonArray("rules").remove(2);
-        wire = ComponentGenerator.generate(in).get(WIDGET_WIRE);
+        wire = Encoders.item(ComponentGenerator.generate(in));
         assertEquals(1, count(wire, "\"mode = \""), wire);
         assertTrue(wire.contains("ctx.drop(Widget.NAME, \"mode = \" + v0.value() + \" has no known wire value\")"), wire);
     }
@@ -659,7 +657,7 @@ class ComponentGeneratorTest {
         widgetField(in, "tags").add("rules", JsonParser.parseString("""
             [{"kind": "bitset", "bits": {"a": 1, "b": 2}, "nbt": "int", "tags": [], "wire": "test:widget.low"},
              {"kind": "bitset", "bits": {"a": 4, "b": 8}, "nbt": "int", "tags": [], "wire": "test:widget.high"}]""").getAsJsonArray());
-        String wire = ComponentGenerator.generate(in).get(WIDGET_WIRE);
+        String wire = Encoders.item(ComponentGenerator.generate(in));
         assertEquals(1, count(wire, "\"tags = \""), wire);
         assertTrue(wire.matches("(?s).*default -> \\{\\s*ctx\\.drop\\(Widget\\.NAME, \"tags = \" \\+ String\\.valueOf\\(x\\d+\\) \\+ \" has no known wire value\"\\);\\s*yield 0;\\s*}.*"),
             wire);
@@ -869,7 +867,7 @@ class ComponentGeneratorTest {
              "forms": {"array<string>": {"status": "inferred",
                "rules": [{"kind": "ordered-set", "nbt": "string", "tags": [], "wire": "test:labels[]"}]}}}]}"""));
         Map<String, String> files = ComponentGenerator.generate(in);
-        String wire = files.get("dev/opencollab/paletter/internal/component/BlockWire.java");
+        String wire = Encoders.block(files);
         assertTrue(wire.contains("\"test:labels\""), "the list reaches the encoder: " + wire);
         String source = files.get("dev/opencollab/paletter/block/component/Labels.java");
         assertTrue(source.contains("public final class Labels implements BlockComponent"), source);

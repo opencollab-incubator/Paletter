@@ -8,12 +8,14 @@ import dev.opencollab.paletter.block.component.Connection;
 import dev.opencollab.paletter.block.component.MultiBlock;
 import dev.opencollab.paletter.block.component.PlacementDirection;
 import dev.opencollab.paletter.block.component.PlacementPosition;
-import java.util.List;
+import dev.opencollab.paletter.internal.component.trait.ConnectionWire;
+import dev.opencollab.paletter.internal.component.trait.MultiBlockWire;
+import dev.opencollab.paletter.internal.component.trait.PlacementDirectionWire;
+import dev.opencollab.paletter.internal.component.trait.PlacementPositionWire;
 import org.checkerframework.checker.nullness.qual.NonNull;
 
 /**
- * Encoders of the generated {@link BlockTrait} types: the rules of {@code data/model/mappings.json} per
- * protocol window, hand transforms by name. Not API.
+ * Writes the generated {@link BlockTrait} types through their encoder classes ({@code dev.opencollab.paletter.internal.component.trait.<Component>Wire}). Not API.
  */
 @SuppressWarnings({"unused", "deprecation"})
 public final class TraitWire {
@@ -27,142 +29,11 @@ public final class TraitWire {
     public static void write(@NonNull BlockTrait component, @NonNull WireContext ctx,
             @NonNull WireNode out) {
         switch (component) {
-            case Connection c -> connection(c, ctx, out);
-            case MultiBlock c -> multiBlock(c, ctx, out);
-            case PlacementDirection c -> placementDirection(c, ctx, out);
-            case PlacementPosition c -> placementPosition(c, ctx, out);
+            case Connection c -> ConnectionWire.write(c, ctx, out);
+            case MultiBlock c -> MultiBlockWire.write(c, ctx, out);
+            case PlacementDirection c -> PlacementDirectionWire.write(c, ctx, out);
+            case PlacementPosition c -> PlacementPositionWire.write(c, ctx, out);
             default -> throw new IllegalArgumentException(component.toString());
         }
-    }
-
-    private static void connection(Connection c, WireContext ctx, WireNode out) {
-        out.put("enabled_states", 1);
-        out.put("name", "minecraft:connection");
-        out.put("type", 0);
-        out.put("update_flags", 3);
-    }
-
-    private static void multiBlock(MultiBlock c, WireContext ctx, WireNode out) {
-        int protocol = ctx.protocol();
-        if (protocol < 2168) {
-            multiBlockUntil2168(c, ctx, out);
-        } else {
-            multiBlockFrom2168(c, ctx, out);
-        }
-    }
-
-    private static void multiBlockUntil2168(MultiBlock c, WireContext ctx, WireNode out) {
-        out.put("enabled_states.multi_block", (byte) 1);
-        out.put("name", "minecraft:multi_block");
-        out.put("part_count", Wire.toByte(c.parts()));
-        MultiBlock.MultiBlockDirection v0 = c.direction();
-        switch (v0.value()) {
-            case "down" -> out.put("direction", (byte) 0);
-            case "up" -> out.put("direction", (byte) 1);
-            default -> ctx.drop(MultiBlock.NAME, "direction = " + v0.value() + " has no known wire value");
-        }
-    }
-
-    private static void multiBlockFrom2168(MultiBlock c, WireContext ctx, WireNode out) {
-        out.put("enabled_states.multi_block", (byte) 1);
-        out.put("name", "minecraft:multi_block");
-        out.put("place_behavior", (byte) 0);
-        out.put("part_count", Wire.toByte(c.parts()));
-        MultiBlock.MultiBlockDirection v0 = c.direction();
-        switch (v0.value()) {
-            case "down" -> out.put("direction", (byte) 0);
-            case "east" -> out.put("direction", (byte) 5);
-            case "north" -> out.put("direction", (byte) 2);
-            case "south" -> out.put("direction", (byte) 3);
-            case "up" -> out.put("direction", (byte) 1);
-            case "west" -> out.put("direction", (byte) 4);
-            default -> ctx.drop(MultiBlock.NAME, "direction = " + v0.value() + " has no known wire value");
-        }
-    }
-
-    private static void placementDirection(PlacementDirection c, WireContext ctx, WireNode out) {
-        out.put("blocks_to_corner_with", Wire.EMPTY_LIST);
-        out.put("name", "minecraft:placement_direction");
-        List<PlacementDirection.EnabledStates> v0 = c.enabledStates();
-        int bits1 = 0;
-        for (PlacementDirection.EnabledStates x2 : v0) {
-            bits1 |= switch (x2.value()) {
-                        case "minecraft:cardinal_direction" -> 1;
-                        case "minecraft:corner_and_cardinal_direction" -> 0;
-                        case "minecraft:facing_direction" -> 0;
-                        case "minecraft:sixteen_way_rotation" -> 0;
-                        default -> {
-                            ctx.drop(PlacementDirection.NAME, "enabled_states = " + x2.value() + " has no known wire value");
-                            yield 0;
-                        }
-                    };
-        }
-        out.put("enabled_states.cardinal_direction", Wire.toByte(bits1));
-        int bits3 = 0;
-        for (PlacementDirection.EnabledStates x4 : v0) {
-            bits3 |= switch (x4.value()) {
-                        case "minecraft:cardinal_direction" -> 0;
-                        case "minecraft:corner_and_cardinal_direction" -> 1;
-                        case "minecraft:facing_direction" -> 0;
-                        case "minecraft:sixteen_way_rotation" -> 0;
-                        default -> 0;
-                    };
-        }
-        out.put("enabled_states.corner_and_cardinal_direction", Wire.toByte(bits3));
-        int bits5 = 0;
-        for (PlacementDirection.EnabledStates x6 : v0) {
-            bits5 |= switch (x6.value()) {
-                        case "minecraft:cardinal_direction" -> 0;
-                        case "minecraft:corner_and_cardinal_direction" -> 0;
-                        case "minecraft:facing_direction" -> 1;
-                        case "minecraft:sixteen_way_rotation" -> 0;
-                        default -> 0;
-                    };
-        }
-        out.put("enabled_states.facing_direction", Wire.toByte(bits5));
-        int bits7 = 0;
-        for (PlacementDirection.EnabledStates x8 : v0) {
-            bits7 |= switch (x8.value()) {
-                        case "minecraft:cardinal_direction" -> 0;
-                        case "minecraft:corner_and_cardinal_direction" -> 0;
-                        case "minecraft:facing_direction" -> 0;
-                        case "minecraft:sixteen_way_rotation" -> 1;
-                        default -> 0;
-                    };
-        }
-        out.put("enabled_states.sixteen_way_rotation", Wire.toByte(bits7));
-        out.put("y_rotation_offset", Wire.toFloat(c.yRotationOffset()));
-        List<PlacementDirection.BlocksToCornerWith> v9 = c.blocksToCornerWith();
-        if (v9 != null) {
-            if (!v9.isEmpty()) {
-                ctx.drop(PlacementDirection.NAME, "blocks_to_corner_with has no known wire mapping");
-            }
-        }
-    }
-
-    private static void placementPosition(PlacementPosition c, WireContext ctx, WireNode out) {
-        out.put("name", "minecraft:placement_position");
-        List<PlacementPosition.EnabledStates> v0 = c.enabledStates();
-        int bits1 = 0;
-        for (PlacementPosition.EnabledStates x2 : v0) {
-            bits1 |= switch (x2.value()) {
-                        case "minecraft:block_face" -> 1;
-                        case "minecraft:vertical_half" -> 0;
-                        default -> {
-                            ctx.drop(PlacementPosition.NAME, "enabled_states = " + x2.value() + " has no known wire value");
-                            yield 0;
-                        }
-                    };
-        }
-        out.put("enabled_states.block_face", Wire.toByte(bits1));
-        int bits3 = 0;
-        for (PlacementPosition.EnabledStates x4 : v0) {
-            bits3 |= switch (x4.value()) {
-                        case "minecraft:block_face" -> 0;
-                        case "minecraft:vertical_half" -> 1;
-                        default -> 0;
-                    };
-        }
-        out.put("enabled_states.vertical_half", Wire.toByte(bits3));
     }
 }

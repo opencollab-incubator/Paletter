@@ -210,7 +210,7 @@ class ApiHistoryTest {
         assertTrue(gizmo.contains("return o instanceof Gizmo;"), "no stored fields: " + gizmo);
         String iface = out.sources().get("dev/opencollab/paletter/item/component/ItemComponent.java");
         assertTrue(iface.contains("Gizmo"), iface);
-        String wire = out.sources().get("dev/opencollab/paletter/internal/component/ItemWire.java");
+        String wire = Encoders.item(out.sources());
         assertTrue(wire.contains("case Gizmo c -> ctx.drop(Gizmo.NAME, \"was removed from Bedrock (a deprecated stand-in)\");"), wire);
         JsonObject recorded = JsonParser.parseString(out.history()).getAsJsonObject();
         assertEquals("{\"name\":\"Gizmo\",\"removed\":true}", recorded.getAsJsonObject("classes").get("item:test:gizmo").toString());

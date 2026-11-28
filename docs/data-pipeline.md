@@ -809,8 +809,10 @@ versions at which behaviour changes (the format sweep); everything `mappings.jso
 ### Component API
 
 `./gradlew :tools:generateComponentApi` writes the component classes in `item.component` and `block.component`, the
-sealed `ItemComponent`, `BlockComponent` and `BlockTrait`, and the encoders in `internal.component` (`ItemWire`,
-`BlockWire`, `TraitWire`, `ComponentIndex`, `TraitStateTable`). The generator lives in its own `componentApi` source set,
+sealed `ItemComponent`, `BlockComponent` and `BlockTrait`, and the encoders: one class per component in
+`internal.component.item`, `.block` and `.trait` (`FrictionWire`, ...; a method per protocol window, named by data version),
+and in `internal.component` the dispatch over them (`ItemWire`, `BlockWire`, `TraitWire`), `ComponentIndex` and
+`TraitStateTable`. The generator lives in its own `componentApi` source set,
 so it runs even when `paletter` does not compile.
 
 Inputs, all in `data/model` except the last:

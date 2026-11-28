@@ -61,8 +61,8 @@ class SharedLeavesTest {
     @Test
     void theCommittedEncodersKeepTheOwnersValue() throws IOException {
         Path root = Path.of(System.getProperty("paletter.root", ".."));
-        String wire = ComponentGenerator.generate(ComponentGenerator.read(root.resolve("data/model"), Main.version(root), Main.context(root)))
-            .get("dev/opencollab/paletter/internal/component/ItemWire.java");
+        String wire = Encoders.item(ComponentGenerator.generate(ComponentGenerator.read(root.resolve("data/model"), Main.version(root),
+            Main.context(root))));
         assertTrue(wire.contains("out.own(\"item_properties.max_stack_size\", Wire.toInt(v0));"), wire);
         assertTrue(wire.contains("out.own(\"item_properties.allow_off_hand\", Wire.bool(v0));"), wire);
         assertTrue(wire.contains("case \"slot.armor.head\" -> out.putUnowned(\"item_properties.max_stack_size\", 1);"), wire);

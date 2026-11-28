@@ -1,7 +1,11 @@
 package dev.opencollab.paletter.tools.codegen.component;
 
+import com.palantir.javapoet.AnnotationSpec;
+import com.palantir.javapoet.ClassName;
 import com.palantir.javapoet.CodeBlock;
 import com.palantir.javapoet.MethodSpec;
+import com.palantir.javapoet.TypeName;
+import com.palantir.javapoet.TypeSpec;
 import dev.opencollab.paletter.tools.codegen.component.ApiModel.Comp;
 import dev.opencollab.paletter.tools.codegen.component.ApiModel.Field;
 import dev.opencollab.paletter.tools.codegen.component.ApiModel.ObjType;
@@ -20,44 +24,37 @@ import java.util.TreeSet;
 
 import static dev.opencollab.paletter.tools.codegen.component.WireSource.WIRE_CONTEXT;
 import static dev.opencollab.paletter.tools.codegen.component.WireSource.WIRE_NODE;
-import static dev.opencollab.paletter.tools.codegen.component.WireSource.method;
 
 /**
- * The encoder of one component: a body per protocol window ({@link WindowWire}), neighbours that encode the same joined,
- * and with several windows a dispatch on the protocol that covers every protocol.
+ * The encoder class of one component, {@code <Component>Wire} in the kind's package under {@code internal.component}: a
+ * body per protocol window ({@link WindowWire}), neighbours that encode the same joined, and with several windows a
+ * {@code write} that dispatches on the protocol and covers every protocol.
  */
 final class ComponentWire {
+    private static final ClassName COMPONENT_INDEX = ClassName.get(WireSource.PKG, "ComponentIndex");
+
     private final Comp c;
     /** Whether the encoder is called from outside (a standalone type of the definition core, e.g. the menu category). */
     private final boolean exposed;
     /** The owner of each leaf several components of the kind write ({@link SharedLeaves}). */
     private final Map<String, String> owners;
+    /** The data version of each window protocol: it names the window encoders and the bounds of the dispatch. */
+    private final Map<Integer, String> versions;
 
-    ComponentWire(Comp c, boolean exposed, Map<String, String> owners) {
+    ComponentWire(Comp c, boolean exposed, Map<String, String> owners, Map<Integer, String> versions) {
         this.c = c;
         this.exposed = exposed;
         this.owners = owners;
+        this.versions = versions;
     }
 
-    private MethodSpec.Builder encoder(String name) {
-        if (exposed && name.equals(method(c))) {
-            return MethodSpec.methodBuilder(name).addModifiers(Modifier.PUBLIC, Modifier.STATIC)
-                .addJavadoc("Writes the {@link $T} of a definition, or for null what BDS sends for a definition without one.\n", ApiSource.className(c))
-                .addParameter(ApiSource.nullable(ApiSource.className(c)), "c").addParameter(ApiSource.nonNull(WIRE_CONTEXT), "ctx")
-                .addParameter(ApiSource.nonNull(WIRE_NODE), "out");
-        }
-        return MethodSpec.methodBuilder(name).addModifiers(Modifier.PRIVATE, Modifier.STATIC)
-            .addParameter(ApiSource.className(c), "c").addParameter(WIRE_CONTEXT, "ctx").addParameter(WIRE_NODE, "out");
+    /** @return the encoder class of a component */
+    static ClassName className(Comp c) {
+        return ClassName.get(WireSource.pkg(c.kind), c.className + "Wire");
     }
 
-    /**
-     * Adds the encoder methods of the component to {@code sink}.
-     *
-     * @return null if the component has an encoder method; else its whole encoder as the arrow body of a {@code case} of the
-     *         dispatch, for an encoder of one statement or none
-     */
-    CodeBlock component(List<MethodSpec> sink) {
-        String name = method(c);
+    /** @return the encoder class of the component */
+    TypeSpec type() {
         Set<String> transformed = transformedLeaves();
         // The body of each window; neighbours that encode the same (the shapes differ only in what the encoder ignores,
         // or the component is a hand transform that dispatches itself) are one window
@@ -73,14 +70,13 @@ final class ComponentWire {
                 bodies.add(body);
             }
         }
+        TypeSpec.Builder type = TypeSpec.classBuilder(className(c)).addModifiers(Modifier.PUBLIC, Modifier.FINAL)
+            .addJavadoc("Encodes {@link $T} ({@code $L}) for each protocol window: the rules of\n"
+                + "{@code data/model/mappings.json}, hand transforms by name. Not API.\n", ApiSource.className(c), c.name)
+            .addAnnotation(AnnotationSpec.builder(SuppressWarnings.class).addMember("value", "{$S, $S, $S}", "unused", "deprecation", "removal").build())
+            .addMethod(MethodSpec.constructorBuilder().addModifiers(Modifier.PRIVATE).build());
         if (windows.size() <= 1) {
-            String text = bodies.getFirst().toString();
-            if (!exposed && text.lines().count() <= 1 && !text.contains("{")) {
-                // a component that writes one statement (or nothing) is a case of the dispatch
-                return text.isEmpty() ? CodeBlock.of("{ }\n") : text.startsWith("//") ? CodeBlock.of("{ } $L", text) : bodies.getFirst();
-            }
-            sink.add(encoder(name).addCode(bodies.getFirst()).build());
-            return null;
+            return type.addMethod(write().addCode(bodies.getFirst()).build()).build();
         }
         // The windows must cover every protocol: the last is a plain else, so a gap would be a silent hole
         for (int i = 0; i < windows.size(); i++) {
@@ -95,25 +91,57 @@ final class ComponentWire {
         for (int i = 0; i < windows.size(); i++) {
             Window w = windows.get(i);
             if (i == 0) {
-                dispatch.beginControlFlow("if (protocol < $L)", w.until());
+                dispatch.beginControlFlow("if (protocol < $L)", bound(w.until()));
             } else if (i < windows.size() - 1) {
-                dispatch.nextControlFlow("else if (protocol < $L)", w.until());
+                dispatch.nextControlFlow("else if (protocol < $L)", bound(w.until()));
             } else {
                 dispatch.nextControlFlow("else");
             }
-            dispatch.addStatement("$N$L(c, ctx, out)", name, suffix(w));
+            dispatch.addStatement("$N(c, ctx, out)", name(w));
         }
         dispatch.endControlFlow();
-        sink.add(encoder(name).addCode(dispatch.build()).build());
+        type.addMethod(write().addCode(dispatch.build()).build());
         for (int i = 0; i < windows.size(); i++) {
-            sink.add(encoder(name + suffix(windows.get(i))).addCode(bodies.get(i)).build());
+            type.addMethod(window(windows.get(i)).addCode(bodies.get(i)).build());
         }
-        return null;
+        return type.build();
     }
 
-    /** The name suffix of a window's encoder: {@code From<since>Until<until>}, each bound left out where it is open. */
-    private static String suffix(Window w) {
-        return (w.since() == Integer.MIN_VALUE ? "" : "From" + w.since()) + (w.until() == Integer.MAX_VALUE ? "" : "Until" + w.until());
+    private MethodSpec.Builder write() {
+        TypeName component = ApiSource.className(c);
+        MethodSpec.Builder write = MethodSpec.methodBuilder("write").addModifiers(Modifier.PUBLIC, Modifier.STATIC);
+        if (exposed) {
+            write.addJavadoc("Writes the {@link $T} of a definition, or for null what BDS sends for a definition without one.\n", component)
+                .addParameter(ApiSource.nullable(component), "c");
+        } else {
+            write.addJavadoc("Writes the component into {@code out}.\n").addParameter(ApiSource.nonNull(component), "c");
+        }
+        return write.addParameter(ApiSource.nonNull(WIRE_CONTEXT), "ctx").addParameter(ApiSource.nonNull(WIRE_NODE), "out");
+    }
+
+    private MethodSpec.Builder window(Window w) {
+        TypeName component = ApiSource.className(c);
+        return MethodSpec.methodBuilder(name(w)).addModifiers(Modifier.PRIVATE, Modifier.STATIC)
+            .addParameter(exposed ? ApiSource.nullable(component) : component, "c").addParameter(WIRE_CONTEXT, "ctx")
+            .addParameter(WIRE_NODE, "out");
+    }
+
+    /** A bound of the dispatch: the {@code ComponentIndex} constant of its data version, else the protocol. */
+    private CodeBlock bound(int protocol) {
+        String version = versions.get(protocol);
+        return version == null ? CodeBlock.of("$L", protocol) : CodeBlock.of("$T.V$L", COMPONENT_INDEX, version.replace('.', '_'));
+    }
+
+    /** The name of a window's encoder by data version: {@code from<since>Until<until>}, each bound left out where it is open. */
+    private String name(Window w) {
+        String from = w.since() == Integer.MIN_VALUE ? "" : "from" + version(w.since());
+        String until = w.until() == Integer.MAX_VALUE ? "" : (from.isEmpty() ? "until" : "Until") + version(w.until());
+        return from + until;
+    }
+
+    private String version(int protocol) {
+        String version = versions.get(protocol);
+        return version == null ? String.valueOf(protocol) : version.replace('.', '_');
     }
 
     /**

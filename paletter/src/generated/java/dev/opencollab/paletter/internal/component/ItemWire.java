@@ -3,7 +3,51 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component;
 
-import dev.opencollab.paletter.creative.CreativeCategory;
+import dev.opencollab.paletter.internal.component.item.AllowOffHandWire;
+import dev.opencollab.paletter.internal.component.item.BlockPlacerWire;
+import dev.opencollab.paletter.internal.component.item.BundleInteractionWire;
+import dev.opencollab.paletter.internal.component.item.CanDestroyInCreativeWire;
+import dev.opencollab.paletter.internal.component.item.CompostableWire;
+import dev.opencollab.paletter.internal.component.item.CooldownWire;
+import dev.opencollab.paletter.internal.component.item.DamageAbsorptionWire;
+import dev.opencollab.paletter.internal.component.item.DamageWire;
+import dev.opencollab.paletter.internal.component.item.DiggerWire;
+import dev.opencollab.paletter.internal.component.item.DurabilitySensorWire;
+import dev.opencollab.paletter.internal.component.item.DurabilityWire;
+import dev.opencollab.paletter.internal.component.item.DyeableWire;
+import dev.opencollab.paletter.internal.component.item.EnchantableWire;
+import dev.opencollab.paletter.internal.component.item.EntityPlacerWire;
+import dev.opencollab.paletter.internal.component.item.FireResistantWire;
+import dev.opencollab.paletter.internal.component.item.FoodWire;
+import dev.opencollab.paletter.internal.component.item.FuelWire;
+import dev.opencollab.paletter.internal.component.item.GlintWire;
+import dev.opencollab.paletter.internal.component.item.HandEquippedWire;
+import dev.opencollab.paletter.internal.component.item.HoverTextColorWire;
+import dev.opencollab.paletter.internal.component.item.IconWire;
+import dev.opencollab.paletter.internal.component.item.InteractButtonWire;
+import dev.opencollab.paletter.internal.component.item.ItemDisplayNameWire;
+import dev.opencollab.paletter.internal.component.item.KineticWeaponWire;
+import dev.opencollab.paletter.internal.component.item.LiquidClippedWire;
+import dev.opencollab.paletter.internal.component.item.MaxStackSizeWire;
+import dev.opencollab.paletter.internal.component.item.MusicRecordWire;
+import dev.opencollab.paletter.internal.component.item.PiercingWeaponWire;
+import dev.opencollab.paletter.internal.component.item.ProjectileWire;
+import dev.opencollab.paletter.internal.component.item.RarityWire;
+import dev.opencollab.paletter.internal.component.item.RepairableWire;
+import dev.opencollab.paletter.internal.component.item.ShooterWire;
+import dev.opencollab.paletter.internal.component.item.ShouldDespawnWire;
+import dev.opencollab.paletter.internal.component.item.StackedByDataWire;
+import dev.opencollab.paletter.internal.component.item.StorageItemWire;
+import dev.opencollab.paletter.internal.component.item.StorageWeightLimitWire;
+import dev.opencollab.paletter.internal.component.item.StorageWeightModifierWire;
+import dev.opencollab.paletter.internal.component.item.SwingDurationWire;
+import dev.opencollab.paletter.internal.component.item.SwingSoundsWire;
+import dev.opencollab.paletter.internal.component.item.TagsWire;
+import dev.opencollab.paletter.internal.component.item.ThrowableItemWire;
+import dev.opencollab.paletter.internal.component.item.UseAnimationWire;
+import dev.opencollab.paletter.internal.component.item.UseDurationWire;
+import dev.opencollab.paletter.internal.component.item.UseModifiersWire;
+import dev.opencollab.paletter.internal.component.item.WearableWire;
 import dev.opencollab.paletter.item.component.AllowOffHand;
 import dev.opencollab.paletter.item.component.BlockPlacer;
 import dev.opencollab.paletter.item.component.BundleInteraction;
@@ -28,7 +72,6 @@ import dev.opencollab.paletter.item.component.Icon;
 import dev.opencollab.paletter.item.component.InteractButton;
 import dev.opencollab.paletter.item.component.ItemComponent;
 import dev.opencollab.paletter.item.component.ItemDisplayName;
-import dev.opencollab.paletter.item.component.ItemMenuCategory;
 import dev.opencollab.paletter.item.component.KineticWeapon;
 import dev.opencollab.paletter.item.component.LiquidClipped;
 import dev.opencollab.paletter.item.component.MaxStackSize;
@@ -52,13 +95,10 @@ import dev.opencollab.paletter.item.component.UseDuration;
 import dev.opencollab.paletter.item.component.UseModifiers;
 import dev.opencollab.paletter.item.component.Wearable;
 import dev.opencollab.paletter.item.component.WireOnlyItemComponent;
-import java.util.List;
 import org.checkerframework.checker.nullness.qual.NonNull;
-import org.checkerframework.checker.nullness.qual.Nullable;
 
 /**
- * Encoders of the generated {@link ItemComponent} types: the rules of {@code data/model/mappings.json} per
- * protocol window, hand transforms by name. Not API.
+ * Writes the generated {@link ItemComponent} types through their encoder classes ({@code dev.opencollab.paletter.internal.component.item.<Component>Wire}). Not API.
  */
 @SuppressWarnings({"unused", "deprecation"})
 public final class ItemWire {
@@ -72,463 +112,53 @@ public final class ItemWire {
     public static void write(@NonNull ItemComponent component, @NonNull WireContext ctx,
             @NonNull WireNode out) {
         switch (component) {
-            case AllowOffHand c -> allowOffHand(c, ctx, out);
-            case BlockPlacer c -> blockPlacer(c, ctx, out);
-            case BundleInteraction c -> out.put("minecraft:bundle_interaction.num_viewable_slots", Wire.toInt(c.numViewableSlots()));
-            case CanDestroyInCreative c -> canDestroyInCreative(c, ctx, out);
-            case Compostable c -> out.put("minecraft:compostable.composting_chance", Wire.toByte(c.compostingChance()));
-            case Cooldown c -> cooldown(c, ctx, out);
-            case Damage c -> damage(c, ctx, out);
-            case DamageAbsorption c -> { } // server only: BDS sends nothing to clients
-            case Digger c -> digger(c, ctx, out);
-            case ItemDisplayName c -> out.put("minecraft:display_name.value", c.value());
-            case Durability c -> durability(c, ctx, out);
-            case DurabilitySensor c -> { } // server only: BDS sends nothing to clients
-            case Dyeable c -> Transforms.rgbColor(ctx, out, c);
-            case Enchantable c -> enchantable(c, ctx, out);
-            case EntityPlacer c -> entityPlacer(c, ctx, out);
-            case FireResistant c -> out.put("minecraft:fire_resistant.value", Wire.bool(c.value()));
-            case Food c -> food(c, ctx, out);
-            case Fuel c -> out.put("minecraft:fuel.duration", Wire.toFloat(c.duration()));
-            case Glint c -> glint(c, ctx, out);
-            case HandEquipped c -> handEquipped(c, ctx, out);
-            case HoverTextColor c -> Transforms.formattingCode(ctx, out, c);
-            case Icon c -> Transforms.iconTextures(ctx, out, c);
-            case InteractButton c -> interactButton(c, ctx, out);
-            case KineticWeapon c -> kineticWeapon(c, ctx, out);
-            case LiquidClipped c -> liquidClipped(c, ctx, out);
-            case MaxStackSize c -> maxStackSize(c, ctx, out);
-            case PiercingWeapon c -> piercingWeapon(c, ctx, out);
-            case Projectile c -> projectile(c, ctx, out);
-            case Rarity c -> rarity(c, ctx, out);
-            case MusicRecord c -> musicRecord(c, ctx, out);
-            case Repairable c -> Transforms.itemDescriptorList(ctx, out, c);
-            case Shooter c -> shooter(c, ctx, out);
-            case ShouldDespawn c -> shouldDespawn(c, ctx, out);
-            case StackedByData c -> stackedByData(c, ctx, out);
-            case StorageItem c -> storageItem(c, ctx, out);
-            case StorageWeightLimit c -> out.put("minecraft:storage_weight_limit.max_weight_limit", Wire.toInt(c.maxWeightLimit()));
-            case StorageWeightModifier c -> out.put("minecraft:storage_weight_modifier.weight_in_storage_item", Wire.toInt(c.weightInStorageItem()));
-            case SwingDuration c -> out.put("minecraft:swing_duration.value", Wire.toFloat(c.value()));
-            case SwingSounds c -> swingSounds(c, ctx, out);
-            case Tags c -> tags(c, ctx, out);
-            case ThrowableItem c -> throwableItem(c, ctx, out);
-            case UseAnimation c -> Transforms.useAnimationId(ctx, out, c);
-            case UseDuration c -> ctx.drop(UseDuration.NAME, "is not sent to clients (BDS: rejected)");
-            case UseModifiers c -> useModifiers(c, ctx, out);
-            case Wearable c -> wearable(c, ctx, out);
+            case AllowOffHand c -> AllowOffHandWire.write(c, ctx, out);
+            case BlockPlacer c -> BlockPlacerWire.write(c, ctx, out);
+            case BundleInteraction c -> BundleInteractionWire.write(c, ctx, out);
+            case CanDestroyInCreative c -> CanDestroyInCreativeWire.write(c, ctx, out);
+            case Compostable c -> CompostableWire.write(c, ctx, out);
+            case Cooldown c -> CooldownWire.write(c, ctx, out);
+            case Damage c -> DamageWire.write(c, ctx, out);
+            case DamageAbsorption c -> DamageAbsorptionWire.write(c, ctx, out);
+            case Digger c -> DiggerWire.write(c, ctx, out);
+            case ItemDisplayName c -> ItemDisplayNameWire.write(c, ctx, out);
+            case Durability c -> DurabilityWire.write(c, ctx, out);
+            case DurabilitySensor c -> DurabilitySensorWire.write(c, ctx, out);
+            case Dyeable c -> DyeableWire.write(c, ctx, out);
+            case Enchantable c -> EnchantableWire.write(c, ctx, out);
+            case EntityPlacer c -> EntityPlacerWire.write(c, ctx, out);
+            case FireResistant c -> FireResistantWire.write(c, ctx, out);
+            case Food c -> FoodWire.write(c, ctx, out);
+            case Fuel c -> FuelWire.write(c, ctx, out);
+            case Glint c -> GlintWire.write(c, ctx, out);
+            case HandEquipped c -> HandEquippedWire.write(c, ctx, out);
+            case HoverTextColor c -> HoverTextColorWire.write(c, ctx, out);
+            case Icon c -> IconWire.write(c, ctx, out);
+            case InteractButton c -> InteractButtonWire.write(c, ctx, out);
+            case KineticWeapon c -> KineticWeaponWire.write(c, ctx, out);
+            case LiquidClipped c -> LiquidClippedWire.write(c, ctx, out);
+            case MaxStackSize c -> MaxStackSizeWire.write(c, ctx, out);
+            case PiercingWeapon c -> PiercingWeaponWire.write(c, ctx, out);
+            case Projectile c -> ProjectileWire.write(c, ctx, out);
+            case Rarity c -> RarityWire.write(c, ctx, out);
+            case MusicRecord c -> MusicRecordWire.write(c, ctx, out);
+            case Repairable c -> RepairableWire.write(c, ctx, out);
+            case Shooter c -> ShooterWire.write(c, ctx, out);
+            case ShouldDespawn c -> ShouldDespawnWire.write(c, ctx, out);
+            case StackedByData c -> StackedByDataWire.write(c, ctx, out);
+            case StorageItem c -> StorageItemWire.write(c, ctx, out);
+            case StorageWeightLimit c -> StorageWeightLimitWire.write(c, ctx, out);
+            case StorageWeightModifier c -> StorageWeightModifierWire.write(c, ctx, out);
+            case SwingDuration c -> SwingDurationWire.write(c, ctx, out);
+            case SwingSounds c -> SwingSoundsWire.write(c, ctx, out);
+            case Tags c -> TagsWire.write(c, ctx, out);
+            case ThrowableItem c -> ThrowableItemWire.write(c, ctx, out);
+            case UseAnimation c -> UseAnimationWire.write(c, ctx, out);
+            case UseDuration c -> UseDurationWire.write(c, ctx, out);
+            case UseModifiers c -> UseModifiersWire.write(c, ctx, out);
+            case Wearable c -> WearableWire.write(c, ctx, out);
             case WireOnlyItemComponent c -> WireOnlyWire.write(c, ctx, out);
             default -> throw new IllegalArgumentException(component.toString());
-        }
-    }
-
-    private static void allowOffHand(AllowOffHand c, WireContext ctx, WireNode out) {
-        boolean v0 = c.value();
-        out.own("item_properties.allow_off_hand", Wire.bool(v0));
-        out.put("minecraft:allow_off_hand.value", Wire.bool(v0));
-    }
-
-    private static void blockPlacer(BlockPlacer c, WireContext ctx, WireNode out) {
-        out.put("minecraft:block_placer.canUseBlockAsIcon", (byte) 1);
-        out.put("minecraft:publisher_on_use_on.autoSucceedOnClient", (byte) 0);
-        out.put("minecraft:block_placer.alignedPlacement", Wire.bool(c.alignedPlacement()));
-        out.list("minecraft:block_placer.use_on");
-        for (BlockPlacer.UseOn e0 : c.useOn()) {
-            WireNode n1 = out.element("minecraft:block_placer.use_on");
-            Wire.blockDescriptor(ctx, n1, "", e0.name(), e0.states(), e0.tags());
-        }
-        Transforms.blockName(ctx, out, c);
-        Transforms.replaceBlockItem(ctx, out, c);
-    }
-
-    private static void canDestroyInCreative(CanDestroyInCreative c, WireContext ctx,
-            WireNode out) {
-        boolean v0 = c.value();
-        out.put("item_properties.can_destroy_in_creative", Wire.bool(v0));
-        out.put("minecraft:can_destroy_in_creative.value", Wire.bool(v0));
-    }
-
-    private static void cooldown(Cooldown c, WireContext ctx, WireNode out) {
-        out.put("minecraft:cooldown.category", c.category());
-        out.put("minecraft:cooldown.duration", Wire.toFloat(c.duration()));
-        out.put("minecraft:cooldown.type", c.type().value());
-    }
-
-    private static void damage(Damage c, WireContext ctx, WireNode out) {
-        int v0 = c.value();
-        out.put("item_properties.damage", Wire.toInt(v0));
-        out.put("minecraft:damage.value", Wire.toShort(v0));
-    }
-
-    private static void digger(Digger c, WireContext ctx, WireNode out) {
-        out.list("minecraft:digger.destroy_speeds");
-        for (Digger.DestroySpeeds e0 : c.destroySpeeds()) {
-            WireNode n1 = out.element("minecraft:digger.destroy_speeds");
-            Digger.Block v2 = e0.block();
-            n1.remove("block.states.candles");
-            n1.remove("block.states.lever_direction");
-            n1.remove("block.states.lit");
-            n1.remove("block.states.minecraft:cardinal_direction");
-            n1.remove("block.states.open_bit");
-            n1.remove("block.states.pillar_axis");
-            Wire.blockDescriptor(ctx, n1, "block", v2.name(), v2.states(), v2.tags());
-            n1.put("speed", Wire.toInt(e0.speed()));
-        }
-        out.put("minecraft:digger.use_efficiency", Wire.bool(c.useEfficiency()));
-    }
-
-    private static void durability(Durability c, WireContext ctx, WireNode out) {
-        Durability.DamageChance v0 = c.damageChance();
-        out.put("minecraft:durability.damage_chance.max", Wire.toInt(v0.max()));
-        out.put("minecraft:durability.damage_chance.min", Wire.toInt(v0.min()));
-        out.put("minecraft:durability.max_durability", Wire.toInt(c.maxDurability()));
-    }
-
-    private static void enchantable(Enchantable c, WireContext ctx, WireNode out) {
-        String v0 = c.slot();
-        switch (v0) {
-            case "all" -> out.put("item_properties.enchantable_slot", "all");
-            case "armor_feet" -> out.put("item_properties.enchantable_slot", "armor_feet");
-            case "armor_head" -> out.put("item_properties.enchantable_slot", "armor_head");
-            case "armor_legs" -> out.put("item_properties.enchantable_slot", "armor_legs");
-            case "armor_torso" -> out.put("item_properties.enchantable_slot", "armor_torso");
-            case "axe" -> out.put("item_properties.enchantable_slot", "axe");
-            case "bow" -> out.put("item_properties.enchantable_slot", "bow");
-            case "carrot_stick" -> out.put("item_properties.enchantable_slot", "carrot_stick");
-            case "cosmetic_head" -> out.put("item_properties.enchantable_slot", "");
-            case "crossbow" -> out.put("item_properties.enchantable_slot", "crossbow");
-            case "elytra" -> out.put("item_properties.enchantable_slot", "elytra");
-            case "fishing_rod" -> out.put("item_properties.enchantable_slot", "fishing_rod");
-            case "flintsteel" -> out.put("item_properties.enchantable_slot", "flintsteel");
-            case "g_armor" -> out.put("item_properties.enchantable_slot", "g_armor");
-            case "g_digging" -> out.put("item_properties.enchantable_slot", "g_digging");
-            case "g_tool" -> out.put("item_properties.enchantable_slot", "g_tool");
-            case "hoe" -> out.put("item_properties.enchantable_slot", "hoe");
-            case "melee_spear" -> out.put("item_properties.enchantable_slot", "melee_spear");
-            case "none" -> out.put("item_properties.enchantable_slot", "none");
-            case "pickaxe" -> out.put("item_properties.enchantable_slot", "pickaxe");
-            case "shears" -> out.put("item_properties.enchantable_slot", "shears");
-            case "shield" -> out.put("item_properties.enchantable_slot", "shield");
-            case "shovel" -> out.put("item_properties.enchantable_slot", "shovel");
-            case "spear" -> out.put("item_properties.enchantable_slot", "spear");
-            case "sword" -> out.put("item_properties.enchantable_slot", "sword");
-            default -> ctx.changed(Enchantable.NAME, "slot = " + v0 + " is sent as minecraft:enchantable.slot, but item_properties.enchantable_slot has no known wire value for it and keeps its default");
-        }
-        out.put("minecraft:enchantable.slot", v0);
-        int v1 = c.value();
-        out.put("item_properties.enchantable_value", Wire.toInt(v1));
-        out.put("minecraft:enchantable.value", Wire.toByte(v1));
-    }
-
-    private static void entityPlacer(EntityPlacer c, WireContext ctx, WireNode out) {
-        out.put("minecraft:publisher_on_use_on.autoSucceedOnClient", (byte) 0);
-        out.list("minecraft:entity_placer.dispense_on");
-        for (EntityPlacer.UseOn e0 : c.dispenseOn()) {
-            WireNode n1 = out.element("minecraft:entity_placer.dispense_on");
-            Wire.blockDescriptor(ctx, n1, "", e0.name(), e0.states(), e0.tags());
-        }
-        String v2 = c.entity();
-        if (v2 != null) {
-            out.put("minecraft:entity_placer.entity", "" + Wire.namespaced(String.valueOf(v2)) + "<>");
-        } else {
-            out.put("minecraft:entity_placer.entity", "minecraft:<>");
-        }
-        out.list("minecraft:entity_placer.use_on");
-        for (EntityPlacer.UseOn e3 : c.useOn()) {
-            WireNode n4 = out.element("minecraft:entity_placer.use_on");
-            Wire.blockDescriptor(ctx, n4, "", e3.name(), e3.states(), e3.tags());
-        }
-    }
-
-    private static void food(Food c, WireContext ctx, WireNode out) {
-        out.put("minecraft:food.can_always_eat", Wire.bool(c.canAlwaysEat()));
-        out.put("minecraft:food.nutrition", Wire.toInt(c.nutrition()));
-        out.put("minecraft:food.saturation_modifier", Wire.toFloat(c.saturationModifier()));
-        Transforms.usingConvertsTo(ctx, out, c);
-    }
-
-    private static void glint(Glint c, WireContext ctx, WireNode out) {
-        boolean v0 = c.value();
-        out.put("item_properties.foil", Wire.bool(v0));
-        out.put("minecraft:glint.value", Wire.bool(v0));
-    }
-
-    private static void handEquipped(HandEquipped c, WireContext ctx, WireNode out) {
-        boolean v0 = c.value();
-        out.put("item_properties.hand_equipped", Wire.bool(v0));
-        out.put("minecraft:hand_equipped.value", Wire.bool(v0));
-    }
-
-    private static void interactButton(InteractButton c, WireContext ctx, WireNode out) {
-        Boolean v0 = c.enabled();
-        if (v0 != null) {
-            out.put("minecraft:interact_button.interact_text", "action.interact.use");
-            out.put("minecraft:interact_button.requires_interact", Wire.bool(v0));
-        }
-        String v1 = c.text();
-        if (v1 != null) {
-            out.put("minecraft:interact_button.interact_text", v1);
-            out.put("minecraft:interact_button.requires_interact", (byte) 1);
-        }
-    }
-
-    private static void kineticWeapon(KineticWeapon c, WireContext ctx, WireNode out) {
-        KineticWeapon.CreativeReach v0 = c.creativeReach();
-        if (v0 != null) {
-            out.put("minecraft:kinetic_weapon.minecraft:kinetic_weapon.creative_reach.max", Wire.toFloat(v0.max()));
-            out.put("minecraft:kinetic_weapon.minecraft:kinetic_weapon.creative_reach.min", Wire.toFloat(v0.min()));
-        } else {
-            out.remove("minecraft:kinetic_weapon.minecraft:kinetic_weapon.creative_reach.max");
-            out.remove("minecraft:kinetic_weapon.minecraft:kinetic_weapon.creative_reach.min");
-        }
-        KineticWeapon.Conditions v1 = c.damageConditions();
-        if (v1 != null) {
-            out.put("minecraft:kinetic_weapon.minecraft:kinetic_weapon.damage_conditions.max_duration", Wire.toShort(v1.maxDuration()));
-            out.put("minecraft:kinetic_weapon.minecraft:kinetic_weapon.damage_conditions.min_relative_speed", Wire.toFloat(v1.minRelativeSpeed()));
-            out.put("minecraft:kinetic_weapon.minecraft:kinetic_weapon.damage_conditions.min_speed", Wire.toFloat(v1.minSpeed()));
-        } else {
-            out.remove("minecraft:kinetic_weapon.minecraft:kinetic_weapon.damage_conditions.max_duration");
-            out.remove("minecraft:kinetic_weapon.minecraft:kinetic_weapon.damage_conditions.min_relative_speed");
-            out.remove("minecraft:kinetic_weapon.minecraft:kinetic_weapon.damage_conditions.min_speed");
-        }
-        out.put("minecraft:kinetic_weapon.minecraft:kinetic_weapon.damage_modifier", Wire.toFloat(c.damageModifier()));
-        out.put("minecraft:kinetic_weapon.minecraft:kinetic_weapon.damage_multiplier", Wire.toFloat(c.damageMultiplier()));
-        out.put("minecraft:kinetic_weapon.minecraft:kinetic_weapon.delay", Wire.toShort(c.delay()));
-        KineticWeapon.Conditions v2 = c.dismountConditions();
-        if (v2 != null) {
-            out.put("minecraft:kinetic_weapon.minecraft:kinetic_weapon.dismount_conditions.max_duration", Wire.toShort(v2.maxDuration()));
-            out.put("minecraft:kinetic_weapon.minecraft:kinetic_weapon.dismount_conditions.min_relative_speed", Wire.toFloat(v2.minRelativeSpeed()));
-            out.put("minecraft:kinetic_weapon.minecraft:kinetic_weapon.dismount_conditions.min_speed", Wire.toFloat(v2.minSpeed()));
-        } else {
-            out.remove("minecraft:kinetic_weapon.minecraft:kinetic_weapon.dismount_conditions.max_duration");
-            out.remove("minecraft:kinetic_weapon.minecraft:kinetic_weapon.dismount_conditions.min_relative_speed");
-            out.remove("minecraft:kinetic_weapon.minecraft:kinetic_weapon.dismount_conditions.min_speed");
-        }
-        out.put("minecraft:kinetic_weapon.minecraft:kinetic_weapon.hitbox_margin", Wire.toFloat(c.hitboxMargin()));
-        KineticWeapon.Conditions v3 = c.knockbackConditions();
-        if (v3 != null) {
-            out.put("minecraft:kinetic_weapon.minecraft:kinetic_weapon.knockback_conditions.max_duration", Wire.toShort(v3.maxDuration()));
-            out.put("minecraft:kinetic_weapon.minecraft:kinetic_weapon.knockback_conditions.min_relative_speed", Wire.toFloat(v3.minRelativeSpeed()));
-            out.put("minecraft:kinetic_weapon.minecraft:kinetic_weapon.knockback_conditions.min_speed", Wire.toFloat(v3.minSpeed()));
-        } else {
-            out.remove("minecraft:kinetic_weapon.minecraft:kinetic_weapon.knockback_conditions.max_duration");
-            out.remove("minecraft:kinetic_weapon.minecraft:kinetic_weapon.knockback_conditions.min_relative_speed");
-            out.remove("minecraft:kinetic_weapon.minecraft:kinetic_weapon.knockback_conditions.min_speed");
-        }
-        KineticWeapon.Reach v4 = c.reach();
-        out.put("minecraft:kinetic_weapon.minecraft:kinetic_weapon.reach.max", Wire.toFloat(v4.max()));
-        out.put("minecraft:kinetic_weapon.minecraft:kinetic_weapon.reach.min", Wire.toFloat(v4.min()));
-    }
-
-    private static void liquidClipped(LiquidClipped c, WireContext ctx, WireNode out) {
-        boolean v0 = c.value();
-        out.put("item_properties.liquid_clipped", Wire.bool(v0));
-        out.put("minecraft:liquid_clipped.value", Wire.bool(v0));
-    }
-
-    private static void maxStackSize(MaxStackSize c, WireContext ctx, WireNode out) {
-        int v0 = c.value();
-        out.own("item_properties.max_stack_size", Wire.toInt(v0));
-        out.put("minecraft:max_stack_size.value", Wire.toByte(v0));
-    }
-
-    private static void piercingWeapon(PiercingWeapon c, WireContext ctx, WireNode out) {
-        PiercingWeapon.CreativeReach v0 = c.creativeReach();
-        if (v0 != null) {
-            out.put("minecraft:piercing_weapon.creative_reach.max", Wire.toFloat(v0.max()));
-            out.put("minecraft:piercing_weapon.creative_reach.min", Wire.toFloat(v0.min()));
-        } else {
-            out.remove("minecraft:piercing_weapon.creative_reach.max");
-            out.remove("minecraft:piercing_weapon.creative_reach.min");
-        }
-        out.put("minecraft:piercing_weapon.hitbox_margin", Wire.toFloat(c.hitboxMargin()));
-        PiercingWeapon.Reach v1 = c.reach();
-        out.put("minecraft:piercing_weapon.reach.max", Wire.toFloat(v1.max()));
-        out.put("minecraft:piercing_weapon.reach.min", Wire.toFloat(v1.min()));
-    }
-
-    private static void projectile(Projectile c, WireContext ctx, WireNode out) {
-        out.put("minecraft:projectile.minimum_critical_power", Wire.toFloat(c.minimumCriticalPower()));
-        out.put("minecraft:projectile.projectile_entity", "" + Wire.namespaced(String.valueOf(c.projectileEntity())) + "<>");
-    }
-
-    private static void rarity(Rarity c, WireContext ctx, WireNode out) {
-        switch (c.value().value()) {
-            case "common" -> out.put("minecraft:rarity.value", "common");
-            case "epic" -> out.put("minecraft:rarity.value", "epic");
-            case "rare" -> out.put("minecraft:rarity.value", "rare");
-            case "uncommon" -> out.put("minecraft:rarity.value", "uncommon");
-            default -> out.put("minecraft:rarity.value", "common");
-        }
-    }
-
-    private static void musicRecord(MusicRecord c, WireContext ctx, WireNode out) {
-        out.put("minecraft:record.comparator_signal", Wire.toInt(c.comparatorSignal()));
-        out.put("minecraft:record.duration", Wire.toFloat(c.duration()));
-        out.put("minecraft:record.sound_event", c.soundEvent());
-    }
-
-    private static void shooter(Shooter c, WireContext ctx, WireNode out) {
-        out.list("minecraft:shooter.ammunition");
-        for (Shooter.Ammunition e0 : c.ammunition()) {
-            WireNode n1 = out.element("minecraft:shooter.ammunition");
-            n1.put("search_inventory", Wire.bool(e0.searchInventory()));
-            n1.put("use_in_creative", Wire.bool(e0.useInCreative()));
-            n1.put("use_offhand", Wire.bool(e0.useOffhand()));
-            Transforms.ammunitionItemDescriptor(ctx, n1, e0);
-        }
-        out.put("minecraft:shooter.charge_on_draw", Wire.bool(c.chargeOnDraw()));
-        out.put("minecraft:shooter.max_draw_duration", Wire.toFloat(c.maxDrawDuration()));
-        out.put("minecraft:shooter.scale_power_by_draw_duration", Wire.bool(c.scalePowerByDrawDuration()));
-    }
-
-    private static void shouldDespawn(ShouldDespawn c, WireContext ctx, WireNode out) {
-        boolean v0 = c.value();
-        out.put("item_properties.should_despawn", Wire.bool(v0));
-        out.put("minecraft:should_despawn.value", Wire.bool(v0));
-    }
-
-    private static void stackedByData(StackedByData c, WireContext ctx, WireNode out) {
-        boolean v0 = c.value();
-        out.put("item_properties.stacked_by_data", Wire.bool(v0));
-        out.put("minecraft:stacked_by_data.value", Wire.bool(v0));
-    }
-
-    private static void storageItem(StorageItem c, WireContext ctx, WireNode out) {
-        out.put("minecraft:storage_item.allow_nested_storage_items", Wire.bool(c.allowNestedStorageItems()));
-        out.list("minecraft:storage_item.allowed_items");
-        for (String x0 : c.allowedItems()) {
-            out.element("minecraft:storage_item.allowed_items").put("name", x0);
-        }
-        out.list("minecraft:storage_item.banned_items");
-        for (String x1 : c.bannedItems()) {
-            out.element("minecraft:storage_item.banned_items").put("name", x1);
-        }
-        out.put("minecraft:storage_item.max_slots", Wire.toInt(c.maxSlots()));
-    }
-
-    private static void swingSounds(SwingSounds c, WireContext ctx, WireNode out) {
-        String v0 = c.attackCriticalHit();
-        if (v0 != null) {
-            out.put("minecraft:swing_sounds.attack_critical_hit", v0);
-        } else {
-            out.remove("minecraft:swing_sounds.attack_critical_hit");
-        }
-        String v1 = c.attackHit();
-        if (v1 != null) {
-            out.put("minecraft:swing_sounds.attack_hit", v1);
-        } else {
-            out.remove("minecraft:swing_sounds.attack_hit");
-        }
-        String v2 = c.attackMiss();
-        if (v2 != null) {
-            out.put("minecraft:swing_sounds.attack_miss", v2);
-        } else {
-            out.remove("minecraft:swing_sounds.attack_miss");
-        }
-    }
-
-    private static void tags(Tags c, WireContext ctx, WireNode out) {
-        List<String> v0 = c.tags();
-        out.put("item_tags", Wire.strings(v0.stream().distinct().toList()));
-        out.put("minecraft:tags.tags", Wire.strings(v0));
-    }
-
-    private static void throwableItem(ThrowableItem c, WireContext ctx, WireNode out) {
-        out.put("minecraft:throwable.do_swing_animation", Wire.bool(c.doSwingAnimation()));
-        out.put("minecraft:throwable.launch_power_scale", Wire.toFloat(c.launchPowerScale()));
-        out.put("minecraft:throwable.max_draw_duration", Wire.toFloat(c.maxDrawDuration()));
-        out.put("minecraft:throwable.max_launch_power", Wire.toFloat(c.maxLaunchPower()));
-        out.put("minecraft:throwable.min_draw_duration", Wire.toFloat(c.minDrawDuration()));
-        out.put("minecraft:throwable.scale_power_by_draw_duration", Wire.bool(c.scalePowerByDrawDuration()));
-    }
-
-    private static void useModifiers(UseModifiers c, WireContext ctx, WireNode out) {
-        out.put("minecraft:use_modifiers.emit_vibrations", Wire.bool(c.emitVibrations()));
-        Float v0 = c.movementModifier();
-        if (v0 != null) {
-            out.put("minecraft:use_modifiers.movement_modifier", Wire.toFloat(v0));
-        } else {
-            out.remove("minecraft:use_modifiers.movement_modifier");
-        }
-        String v1 = c.startSound();
-        if (v1 != null) {
-            out.put("minecraft:use_modifiers.start_sound", v1);
-        } else {
-            out.remove("minecraft:use_modifiers.start_sound");
-        }
-        UseModifiers.StartUsing v2 = c.startUsing();
-        if (v2 != null) {
-            out.put("minecraft:use_modifiers.start_using", v2.value());
-        } else {
-            out.put("minecraft:use_modifiers.start_using", "if_first");
-        }
-        float v3 = c.useDuration();
-        out.put("item_properties.use_duration", Wire.toInt((double) ((float) (double) v3 * 20.0f + 0.0f)));
-        out.put("minecraft:use_modifiers.use_duration", Wire.toFloat(v3));
-    }
-
-    private static void wearable(Wearable c, WireContext ctx, WireNode out) {
-        out.put("minecraft:wearable.hides_player_location", Wire.bool(c.hidesPlayerLocation()));
-        out.put("minecraft:wearable.protection", Wire.toInt(c.protection()));
-        Wearable.Slot v0 = c.slot();
-        switch (v0.value()) {
-            case "slot.armor.body" -> out.putUnowned("item_properties.allow_off_hand", (byte) 0);
-            case "slot.armor.chest" -> out.putUnowned("item_properties.allow_off_hand", (byte) 0);
-            case "slot.armor.feet" -> out.putUnowned("item_properties.allow_off_hand", (byte) 0);
-            case "slot.armor.head" -> out.putUnowned("item_properties.allow_off_hand", (byte) 0);
-            case "slot.armor.legs" -> out.putUnowned("item_properties.allow_off_hand", (byte) 0);
-            case "slot.weapon.mainhand" -> out.putUnowned("item_properties.allow_off_hand", (byte) 0);
-            case "slot.weapon.offhand" -> out.putUnowned("item_properties.allow_off_hand", (byte) 1);
-            default -> ctx.changed(Wearable.NAME, "slot = " + v0.value() + " is sent as minecraft:wearable.slot, but item_properties.allow_off_hand, item_properties.max_stack_size have no known wire value for it and keep their default");
-        }
-        switch (v0.value()) {
-            case "slot.armor.body" -> out.putUnowned("item_properties.max_stack_size", 1);
-            case "slot.armor.chest" -> out.putUnowned("item_properties.max_stack_size", 1);
-            case "slot.armor.feet" -> out.putUnowned("item_properties.max_stack_size", 1);
-            case "slot.armor.head" -> out.putUnowned("item_properties.max_stack_size", 1);
-            case "slot.armor.legs" -> out.putUnowned("item_properties.max_stack_size", 1);
-            case "slot.weapon.mainhand" -> out.putUnowned("item_properties.max_stack_size", 64);
-            case "slot.weapon.offhand" -> out.putUnowned("item_properties.max_stack_size", 64);
-        }
-        out.put("minecraft:wearable.slot", v0.value());
-    }
-
-    /**
-     * Writes the {@link ItemMenuCategory} of a definition, or for null what BDS sends for a definition without one.
-     */
-    public static void menuCategory(@Nullable ItemMenuCategory c, @NonNull WireContext ctx,
-            @NonNull WireNode out) {
-        if (c == null) {
-            out.put("item_properties.creative_category", 5);
-            out.put("item_properties.creative_group", "");
-            out.put("item_properties.hidden_in_commands", (byte) 2);
-            return;
-        }
-        CreativeCategory v0 = c.category();
-        if (v0 != null) {
-            switch (v0.bedrockName()) {
-                case "construction" -> out.put("item_properties.creative_category", 1);
-                case "equipment" -> out.put("item_properties.creative_category", 3);
-                case "items" -> out.put("item_properties.creative_category", 4);
-                case "nature" -> out.put("item_properties.creative_category", 2);
-                case "none" -> out.put("item_properties.creative_category", 5);
-                default -> ctx.drop(ItemMenuCategory.NAME, "category = " + v0.bedrockName() + " has no known wire value");
-            }
-        } else {
-            out.put("item_properties.creative_category", 5);
-        }
-        String v1 = c.group();
-        if (v1 != null) {
-            out.put("item_properties.creative_group", v1);
-        } else {
-            out.put("item_properties.creative_group", "");
-        }
-        boolean v2 = c.hiddenInCommands();
-        switch (String.valueOf(v2)) {
-            case "false" -> out.put("item_properties.hidden_in_commands", (byte) 2);
-            case "true" -> out.put("item_properties.hidden_in_commands", (byte) 1);
-            default -> ctx.drop(ItemMenuCategory.NAME, "is_hidden_in_commands = " + String.valueOf(v2) + " has no known wire value");
         }
     }
 

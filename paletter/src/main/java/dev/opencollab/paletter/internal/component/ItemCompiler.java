@@ -3,6 +3,7 @@ package dev.opencollab.paletter.internal.component;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.cloudburstmc.nbt.NbtMap;
+import dev.opencollab.paletter.internal.component.item.ItemMenuCategoryWire;
 import dev.opencollab.paletter.item.component.ItemComponent;
 import dev.opencollab.paletter.item.component.ItemMenuCategory;
 
@@ -10,7 +11,7 @@ import java.util.List;
 
 /**
  * Compiles a custom item to the item component data of one protocol: what BDS sends for every custom item
- * ({@link ItemWire#envelope}), the description's menu category ({@link ItemWire#menuCategory}), then each component
+ * ({@link ItemWire#envelope}), the description's menu category ({@link ItemMenuCategoryWire}), then each component
  * through its generated encoder.
  */
 public final class ItemCompiler {
@@ -27,7 +28,7 @@ public final class ItemCompiler {
         WireContext subject = ctx.subject(identifier);
         WireNode out = new WireNode();
         ItemWire.envelope(subject, out);
-        ItemWire.menuCategory(menu(menu), subject, out);
+        ItemMenuCategoryWire.write(menu(menu), subject, out);
         write(out, components, subject);
         return NbtMap.builder()
             .putString("name", identifier)

@@ -8,7 +8,6 @@ import dev.opencollab.paletter.block.component.BlockDisplayName;
 import dev.opencollab.paletter.block.component.BlockEntity;
 import dev.opencollab.paletter.block.component.BlockLightAbsorption;
 import dev.opencollab.paletter.block.component.BlockLightEmission;
-import dev.opencollab.paletter.block.component.BlockMenuCategory;
 import dev.opencollab.paletter.block.component.BlockTags;
 import dev.opencollab.paletter.block.component.ChestObstruction;
 import dev.opencollab.paletter.block.component.CollisionBox;
@@ -50,16 +49,54 @@ import dev.opencollab.paletter.block.component.Tick;
 import dev.opencollab.paletter.block.component.Transformation;
 import dev.opencollab.paletter.block.component.VibrationProperties;
 import dev.opencollab.paletter.block.component.WireOnlyBlockComponent;
-import dev.opencollab.paletter.creative.CreativeCategory;
-import java.util.List;
+import dev.opencollab.paletter.internal.component.block.BlockDisplayNameWire;
+import dev.opencollab.paletter.internal.component.block.BlockEntityWire;
+import dev.opencollab.paletter.internal.component.block.BlockLightAbsorptionWire;
+import dev.opencollab.paletter.internal.component.block.BlockLightEmissionWire;
+import dev.opencollab.paletter.internal.component.block.BlockTagsWire;
+import dev.opencollab.paletter.internal.component.block.ChestObstructionWire;
+import dev.opencollab.paletter.internal.component.block.CollisionBoxWire;
+import dev.opencollab.paletter.internal.component.block.ConnectionRuleWire;
+import dev.opencollab.paletter.internal.component.block.CraftingTableWire;
+import dev.opencollab.paletter.internal.component.block.DestroyTimeWire;
+import dev.opencollab.paletter.internal.component.block.DestructibleByExplosionWire;
+import dev.opencollab.paletter.internal.component.block.DestructibleByMiningWire;
+import dev.opencollab.paletter.internal.component.block.DestructionParticlesWire;
+import dev.opencollab.paletter.internal.component.block.EmbeddedVisualWire;
+import dev.opencollab.paletter.internal.component.block.EnchantmentPowerTransmitterWire;
+import dev.opencollab.paletter.internal.component.block.EntityFallOnWire;
+import dev.opencollab.paletter.internal.component.block.FlammableWire;
+import dev.opencollab.paletter.internal.component.block.FlowerPottableWire;
+import dev.opencollab.paletter.internal.component.block.FrictionWire;
+import dev.opencollab.paletter.internal.component.block.GeometryWire;
+import dev.opencollab.paletter.internal.component.block.InstrumentSoundWire;
+import dev.opencollab.paletter.internal.component.block.ItemVisualWire;
+import dev.opencollab.paletter.internal.component.block.LeashableWire;
+import dev.opencollab.paletter.internal.component.block.LightDampeningWire;
+import dev.opencollab.paletter.internal.component.block.LightEmissionWire;
+import dev.opencollab.paletter.internal.component.block.LiquidDetectionWire;
+import dev.opencollab.paletter.internal.component.block.LootWire;
+import dev.opencollab.paletter.internal.component.block.MapColorWire;
+import dev.opencollab.paletter.internal.component.block.MaterialInstancesWire;
+import dev.opencollab.paletter.internal.component.block.MovableWire;
+import dev.opencollab.paletter.internal.component.block.NeighborChangeWire;
+import dev.opencollab.paletter.internal.component.block.PlacementFilterWire;
+import dev.opencollab.paletter.internal.component.block.PrecipitationInteractionsWire;
+import dev.opencollab.paletter.internal.component.block.RandomOffsetWire;
+import dev.opencollab.paletter.internal.component.block.RedstoneConductivityWire;
+import dev.opencollab.paletter.internal.component.block.RedstoneConsumerWire;
+import dev.opencollab.paletter.internal.component.block.RedstoneProducerWire;
+import dev.opencollab.paletter.internal.component.block.ReplaceableWire;
+import dev.opencollab.paletter.internal.component.block.SelectionBoxWire;
+import dev.opencollab.paletter.internal.component.block.SoundWire;
+import dev.opencollab.paletter.internal.component.block.SupportWire;
+import dev.opencollab.paletter.internal.component.block.TickWire;
+import dev.opencollab.paletter.internal.component.block.TransformationWire;
+import dev.opencollab.paletter.internal.component.block.VibrationPropertiesWire;
 import org.checkerframework.checker.nullness.qual.NonNull;
-import org.checkerframework.checker.nullness.qual.Nullable;
-import org.cloudburstmc.math.vector.Vector3f;
-import org.cloudburstmc.nbt.NbtMap;
 
 /**
- * Encoders of the generated {@link BlockComponent} types: the rules of {@code data/model/mappings.json} per
- * protocol window, hand transforms by name. Not API.
+ * Writes the generated {@link BlockComponent} types through their encoder classes ({@code dev.opencollab.paletter.internal.component.block.<Component>Wire}). Not API.
  */
 @SuppressWarnings({"unused", "deprecation"})
 public final class BlockWire {
@@ -73,550 +110,53 @@ public final class BlockWire {
     public static void write(@NonNull BlockComponent component, @NonNull WireContext ctx,
             @NonNull WireNode out) {
         switch (component) {
-            case BlockEntity c -> blockEntity(c, ctx, out);
-            case BlockLightAbsorption c -> ctx.drop(BlockLightAbsorption.NAME, "is not sent to clients (BDS: rejected)");
-            case BlockLightEmission c -> ctx.drop(BlockLightEmission.NAME, "is not sent to clients (BDS: rejected)");
-            case ChestObstruction c -> { } // server only: BDS sends nothing to clients
-            case CollisionBox c -> collisionBox(c, ctx, out);
-            case ConnectionRule c -> connectionRule(c, ctx, out);
-            case CraftingTable c -> craftingTable(c, ctx, out);
-            case DestroyTime c -> ctx.drop(DestroyTime.NAME, "is not sent to clients (BDS: rejected)");
-            case DestructibleByExplosion c -> { } // server only: BDS sends nothing to clients
-            case DestructibleByMining c -> Transforms.destructibleByMining(ctx, out, c);
-            case DestructionParticles c -> destructionParticles(c, ctx, out);
-            case BlockDisplayName c -> out.put("minecraft:display_name.value", c.value());
-            case EmbeddedVisual c -> embeddedVisual(c, ctx, out);
-            case EnchantmentPowerTransmitter c -> enchantmentPowerTransmitter(c, ctx, out);
-            case EntityFallOn c -> { } // server only: BDS sends nothing to clients
-            case Flammable c -> { } // server only: BDS sends nothing to clients
-            case FlowerPottable c -> out.put("minecraft:flower_pottable.usePreR26U2FlowerPotOffset", (byte) 0);
-            case Friction c -> out.put("minecraft:friction.value", Wire.toFloat(c.value()));
-            case Geometry c -> geometry(c, ctx, out);
-            case InstrumentSound c -> { } // server only: BDS sends nothing to clients
-            case ItemVisual c -> itemVisual(c, ctx, out);
-            case Leashable c -> leashable(c, ctx, out);
-            case LightDampening c -> out.put("minecraft:light_dampening.lightLevel", Wire.toByte(c.value()));
-            case LightEmission c -> out.put("minecraft:light_emission.emission", Wire.toByte(c.value()));
-            case LiquidDetection c -> liquidDetection(c, ctx, out);
-            case Loot c -> { } // server only: BDS sends nothing to clients
-            case MapColor c -> { } // server only: BDS sends nothing to clients
-            case MaterialInstances c -> Transforms.materialInstances(ctx, out, c);
-            case Movable c -> { } // server only: BDS sends nothing to clients
-            case NeighborChange c -> neighborChange(c, ctx, out);
-            case PlacementFilter c -> placementFilter(c, ctx, out);
-            case PrecipitationInteractions c -> out.put("minecraft:precipitation_interactions.precipitation_behavior", c.precipitationBehavior().value());
-            case RandomOffset c -> randomOffset(c, ctx, out);
-            case RedstoneConductivity c -> redstoneConductivity(c, ctx, out);
-            case RedstoneConsumer c -> { } // server only: BDS sends nothing to clients
-            case RedstoneProducer c -> redstoneProducer(c, ctx, out);
-            case Replaceable c -> replaceable(c, ctx, out);
-            case SelectionBox c -> Transforms.selectionBox(ctx, out, c);
-            case Sound c -> sound(c, ctx, out);
-            case Support c -> out.put("minecraft:support.shape", c.shape().value());
-            case BlockTags c -> out.put("blockTags", Wire.strings(c.tags()));
-            case Tick c -> { } // server only: BDS sends nothing to clients
-            case Transformation c -> transformation(c, ctx, out);
-            case VibrationProperties c -> vibrationProperties(c, ctx, out);
+            case BlockEntity c -> BlockEntityWire.write(c, ctx, out);
+            case BlockLightAbsorption c -> BlockLightAbsorptionWire.write(c, ctx, out);
+            case BlockLightEmission c -> BlockLightEmissionWire.write(c, ctx, out);
+            case ChestObstruction c -> ChestObstructionWire.write(c, ctx, out);
+            case CollisionBox c -> CollisionBoxWire.write(c, ctx, out);
+            case ConnectionRule c -> ConnectionRuleWire.write(c, ctx, out);
+            case CraftingTable c -> CraftingTableWire.write(c, ctx, out);
+            case DestroyTime c -> DestroyTimeWire.write(c, ctx, out);
+            case DestructibleByExplosion c -> DestructibleByExplosionWire.write(c, ctx, out);
+            case DestructibleByMining c -> DestructibleByMiningWire.write(c, ctx, out);
+            case DestructionParticles c -> DestructionParticlesWire.write(c, ctx, out);
+            case BlockDisplayName c -> BlockDisplayNameWire.write(c, ctx, out);
+            case EmbeddedVisual c -> EmbeddedVisualWire.write(c, ctx, out);
+            case EnchantmentPowerTransmitter c -> EnchantmentPowerTransmitterWire.write(c, ctx, out);
+            case EntityFallOn c -> EntityFallOnWire.write(c, ctx, out);
+            case Flammable c -> FlammableWire.write(c, ctx, out);
+            case FlowerPottable c -> FlowerPottableWire.write(c, ctx, out);
+            case Friction c -> FrictionWire.write(c, ctx, out);
+            case Geometry c -> GeometryWire.write(c, ctx, out);
+            case InstrumentSound c -> InstrumentSoundWire.write(c, ctx, out);
+            case ItemVisual c -> ItemVisualWire.write(c, ctx, out);
+            case Leashable c -> LeashableWire.write(c, ctx, out);
+            case LightDampening c -> LightDampeningWire.write(c, ctx, out);
+            case LightEmission c -> LightEmissionWire.write(c, ctx, out);
+            case LiquidDetection c -> LiquidDetectionWire.write(c, ctx, out);
+            case Loot c -> LootWire.write(c, ctx, out);
+            case MapColor c -> MapColorWire.write(c, ctx, out);
+            case MaterialInstances c -> MaterialInstancesWire.write(c, ctx, out);
+            case Movable c -> MovableWire.write(c, ctx, out);
+            case NeighborChange c -> NeighborChangeWire.write(c, ctx, out);
+            case PlacementFilter c -> PlacementFilterWire.write(c, ctx, out);
+            case PrecipitationInteractions c -> PrecipitationInteractionsWire.write(c, ctx, out);
+            case RandomOffset c -> RandomOffsetWire.write(c, ctx, out);
+            case RedstoneConductivity c -> RedstoneConductivityWire.write(c, ctx, out);
+            case RedstoneConsumer c -> RedstoneConsumerWire.write(c, ctx, out);
+            case RedstoneProducer c -> RedstoneProducerWire.write(c, ctx, out);
+            case Replaceable c -> ReplaceableWire.write(c, ctx, out);
+            case SelectionBox c -> SelectionBoxWire.write(c, ctx, out);
+            case Sound c -> SoundWire.write(c, ctx, out);
+            case Support c -> SupportWire.write(c, ctx, out);
+            case BlockTags c -> BlockTagsWire.write(c, ctx, out);
+            case Tick c -> TickWire.write(c, ctx, out);
+            case Transformation c -> TransformationWire.write(c, ctx, out);
+            case VibrationProperties c -> VibrationPropertiesWire.write(c, ctx, out);
             case WireOnlyBlockComponent c -> WireOnlyWire.write(c, ctx, out);
             default -> throw new IllegalArgumentException(component.toString());
         }
-    }
-
-    private static void blockEntity(BlockEntity c, WireContext ctx, WireNode out) {
-        int protocol = ctx.protocol();
-        if (protocol < 2193) {
-            blockEntityUntil2193(c, ctx, out);
-        } else if (protocol < 2225) {
-            blockEntityFrom2193Until2225(c, ctx, out);
-        } else if (protocol < 2259) {
-            blockEntityFrom2225Until2259(c, ctx, out);
-        } else {
-            blockEntityFrom2259(c, ctx, out);
-        }
-    }
-
-    private static void blockEntityUntil2193(BlockEntity c, WireContext ctx, WireNode out) {
-        ctx.drop(BlockEntity.NAME, "is not sent to clients (BDS: server-only)");
-    }
-
-    private static void blockEntityFrom2193Until2225(BlockEntity c, WireContext ctx, WireNode out) {
-        BlockEntity.Container v0 = c.container();
-        if (v0 != null) {
-            if (v0.showUiOnInteraction() != true) {
-                ctx.drop(BlockEntity.NAME, "container.show_ui_on_interaction does not exist in this Bedrock version");
-            }
-            out.put("minecraft:container.slot_count", Wire.toByte(v0.slotCount()));
-            if (v0.title() != null) {
-                ctx.drop(BlockEntity.NAME, "container.title does not exist in this Bedrock version");
-            }
-        } else {
-            out.remove("minecraft:container.slot_count");
-        }
-        if (c.entityStorage() != null) {
-            ctx.drop(BlockEntity.NAME, "entity_storage has no known wire mapping");
-        }
-    }
-
-    private static void blockEntityFrom2225Until2259(BlockEntity c, WireContext ctx, WireNode out) {
-        BlockEntity.Container v0 = c.container();
-        if (v0 != null) {
-            if (v0.showUiOnInteraction() != true) {
-                ctx.drop(BlockEntity.NAME, "container.show_ui_on_interaction does not exist in this Bedrock version");
-            }
-            out.put("minecraft:container.slot_count", Wire.toByte(v0.slotCount()));
-            String v1 = v0.title();
-            if (v1 != null) {
-                out.put("minecraft:container.title", v1);
-            } else {
-                out.remove("minecraft:container.title");
-            }
-        } else {
-            out.remove("minecraft:container.slot_count");
-            out.remove("minecraft:container.title");
-        }
-    }
-
-    private static void blockEntityFrom2259(BlockEntity c, WireContext ctx, WireNode out) {
-        BlockEntity.Container v0 = c.container();
-        if (v0 != null) {
-            out.put("minecraft:container.show_ui_on_interaction", Wire.bool(v0.showUiOnInteraction()));
-            out.put("minecraft:container.slot_count", Wire.toByte(v0.slotCount()));
-            String v1 = v0.title();
-            if (v1 != null) {
-                out.put("minecraft:container.title", v1);
-            } else {
-                out.remove("minecraft:container.title");
-            }
-        } else {
-            out.remove("minecraft:container.show_ui_on_interaction");
-            out.remove("minecraft:container.slot_count");
-            out.remove("minecraft:container.title");
-        }
-    }
-
-    private static void collisionBox(CollisionBox c, WireContext ctx, WireNode out) {
-        int protocol = ctx.protocol();
-        if (protocol < 2259) {
-            collisionBoxUntil2259(c, ctx, out);
-        } else {
-            collisionBoxFrom2259(c, ctx, out);
-        }
-    }
-
-    private static void collisionBoxUntil2259(CollisionBox c, WireContext ctx, WireNode out) {
-        Boolean v0 = c.enabled();
-        if (v0 != null) {
-            out.put("minecraft:collision_box.boxes", Wire.EMPTY_LIST);
-            out.put("minecraft:collision_box.enabled", Wire.bool(v0));
-        }
-        Transforms.collisionBoxes(ctx, out, c);
-    }
-
-    private static void collisionBoxFrom2259(CollisionBox c, WireContext ctx, WireNode out) {
-        Boolean v0 = c.enabled();
-        if (v0 != null) {
-            out.put("minecraft:collision_box.boxes", Wire.EMPTY_LIST);
-            out.put("minecraft:collision_box.enabled", Wire.bool(v0));
-            out.put("minecraft:collision_box.shape", "");
-            out.put("minecraft:collision_box.useVoxelShapes", (byte) 0);
-        }
-        Transforms.collisionBoxes(ctx, out, c);
-    }
-
-    private static void connectionRule(ConnectionRule c, WireContext ctx, WireNode out) {
-        out.put("minecraft:connection_rule.accepts_connections_from", c.acceptsConnectionsFrom().value());
-        out.put("minecraft:connection_rule.enabled_directions", Wire.strings(c.enabledDirections().stream().map(x -> x.value()).toList()));
-    }
-
-    private static void craftingTable(CraftingTable c, WireContext ctx, WireNode out) {
-        out.put("minecraft:crafting_table.grid_size", 3);
-        out.put("minecraft:crafting_table.crafting_tags", Wire.strings(c.craftingTags()));
-        String v0 = c.tableName();
-        if (v0 != null) {
-            out.put("minecraft:crafting_table.table_name", v0);
-        } else {
-            out.put("minecraft:crafting_table.table_name", "");
-        }
-    }
-
-    private static void destructionParticles(DestructionParticles c, WireContext ctx,
-            WireNode out) {
-        out.put("minecraft:destruction_particles.particle_count", Wire.toInt(c.particleCount()));
-        String v0 = c.texture();
-        if (v0 != null) {
-            out.put("minecraft:destruction_particles.texture", v0);
-        } else {
-            out.put("minecraft:destruction_particles.texture", "");
-        }
-        out.put("minecraft:destruction_particles.tint_method", c.tintMethod().value());
-    }
-
-    private static void embeddedVisual(EmbeddedVisual c, WireContext ctx, WireNode out) {
-        Transforms.embeddedGeometry(ctx, out, c);
-        Transforms.materialInstancesInline(ctx, out, c);
-    }
-
-    private static void enchantmentPowerTransmitter(EnchantmentPowerTransmitter c, WireContext ctx,
-            WireNode out) {
-        int protocol = ctx.protocol();
-        if (protocol < 2225) {
-            enchantmentPowerTransmitterUntil2225(c, ctx, out);
-        } else {
-            enchantmentPowerTransmitterFrom2225(c, ctx, out);
-        }
-    }
-
-    private static void enchantmentPowerTransmitterUntil2225(EnchantmentPowerTransmitter c,
-            WireContext ctx, WireNode out) {
-        ctx.drop(EnchantmentPowerTransmitter.NAME, "does not exist in this Bedrock version");
-    }
-
-    private static void enchantmentPowerTransmitterFrom2225(EnchantmentPowerTransmitter c,
-            WireContext ctx, WireNode out) {
-        ctx.drop(EnchantmentPowerTransmitter.NAME, "is not sent to clients (BDS: server-only)");
-    }
-
-    private static void geometry(Geometry c, WireContext ctx, WireNode out) {
-        out.put("minecraft:geometry.ignoreGeometryForIsSolid", (byte) 0);
-        out.put("minecraft:geometry.isV1Fullblock", (byte) 0);
-        out.put("minecraft:geometry.needsLegacyTopRotation", (byte) 0);
-        out.put("minecraft:geometry.useBlockTypeLightAbsorption", (byte) 0);
-        Transforms.geometry(ctx, out, c);
-    }
-
-    private static void itemVisual(ItemVisual c, WireContext ctx, WireNode out) {
-        int protocol = ctx.protocol();
-        if (protocol < 2225) {
-            itemVisualUntil2225(c, ctx, out);
-        } else {
-            itemVisualFrom2225(c, ctx, out);
-        }
-    }
-
-    private static void itemVisualUntil2225(ItemVisual c, WireContext ctx, WireNode out) {
-        out.put("minecraft:item_visual.geometryDescription.ignoreGeometryForIsSolid", (byte) 0);
-        out.put("minecraft:item_visual.geometryDescription.isV1Fullblock", (byte) 0);
-        out.put("minecraft:item_visual.geometryDescription.needsLegacyTopRotation", (byte) 0);
-        out.put("minecraft:item_visual.geometryDescription.useBlockTypeLightAbsorption", (byte) 0);
-        out.put("minecraft:item_visual.materialInstancesDescription.mappings", NbtMap.EMPTY);
-        ItemVisual.VisualGeometry v0 = c.geometry();
-        String v1 = v0.culling();
-        if (v1 != null) {
-            out.put("minecraft:item_visual.geometryDescription.culling", v1);
-        } else {
-            out.put("minecraft:item_visual.geometryDescription.culling", "");
-        }
-        String v2 = v0.cullingLayer();
-        if (v2 != null) {
-            out.put("minecraft:item_visual.geometryDescription.culling_layer", v2);
-        } else {
-            out.put("minecraft:item_visual.geometryDescription.culling_layer", "minecraft:culling_layer.undefined");
-        }
-        String v3 = v0.cullingShape();
-        if (v3 != null) {
-            out.put("minecraft:item_visual.geometryDescription.culling_shape", v3);
-        } else {
-            out.put("minecraft:item_visual.geometryDescription.culling_shape", "");
-        }
-        out.put("minecraft:item_visual.geometryDescription.identifier", v0.identifier());
-        Transforms.itemVisualBoneVisibility(ctx, out, v0);
-        Transforms.itemVisualUvLock(ctx, out, v0);
-        Transforms.materialInstancesPacked(ctx, out, c);
-    }
-
-    private static void itemVisualFrom2225(ItemVisual c, WireContext ctx, WireNode out) {
-        out.put("minecraft:item_visual.geometryDescription.ignoreGeometryForIsSolid", (byte) 0);
-        out.put("minecraft:item_visual.geometryDescription.isV1Fullblock", (byte) 0);
-        out.put("minecraft:item_visual.geometryDescription.needsLegacyTopRotation", (byte) 0);
-        out.put("minecraft:item_visual.geometryDescription.useBlockTypeLightAbsorption", (byte) 0);
-        out.put("minecraft:item_visual.materialInstancesDescription.mappings", NbtMap.EMPTY);
-        ItemVisual.VisualGeometry v0 = c.geometry();
-        String v1 = v0.culling();
-        if (v1 != null) {
-            out.put("minecraft:item_visual.geometryDescription.culling", v1);
-        } else {
-            out.put("minecraft:item_visual.geometryDescription.culling", "");
-        }
-        String v2 = v0.cullingLayer();
-        if (v2 != null) {
-            out.put("minecraft:item_visual.geometryDescription.culling_layer", v2);
-        } else {
-            out.put("minecraft:item_visual.geometryDescription.culling_layer", "minecraft:culling_layer.undefined");
-        }
-        String v3 = v0.cullingShape();
-        if (v3 != null) {
-            out.put("minecraft:item_visual.geometryDescription.culling_shape", v3);
-        } else {
-            out.put("minecraft:item_visual.geometryDescription.culling_shape", "");
-        }
-        out.put("minecraft:item_visual.geometryDescription.identifier", v0.identifier());
-        ItemVisual.NWayVisualRotation v4 = v0.nWayVisualRotation();
-        if (v4 != null) {
-            String v5 = v4.x();
-            if (v5 != null) {
-                out.put("minecraft:item_visual.geometryDescription.n_way_visual_rotation.x", v5);
-            } else {
-                out.remove("minecraft:item_visual.geometryDescription.n_way_visual_rotation.x");
-            }
-            String v6 = v4.y();
-            if (v6 != null) {
-                out.put("minecraft:item_visual.geometryDescription.n_way_visual_rotation.y", v6);
-            } else {
-                out.remove("minecraft:item_visual.geometryDescription.n_way_visual_rotation.y");
-            }
-            String v7 = v4.z();
-            if (v7 != null) {
-                out.put("minecraft:item_visual.geometryDescription.n_way_visual_rotation.z", v7);
-            } else {
-                out.remove("minecraft:item_visual.geometryDescription.n_way_visual_rotation.z");
-            }
-        } else {
-            out.remove("minecraft:item_visual.geometryDescription.n_way_visual_rotation.x");
-            out.remove("minecraft:item_visual.geometryDescription.n_way_visual_rotation.y");
-            out.remove("minecraft:item_visual.geometryDescription.n_way_visual_rotation.z");
-        }
-        Transforms.itemVisualBoneVisibility(ctx, out, v0);
-        Transforms.itemVisualUvLock(ctx, out, v0);
-        Transforms.materialInstancesPacked(ctx, out, c);
-    }
-
-    private static void leashable(Leashable c, WireContext ctx, WireNode out) {
-        Vector3f v0 = c.offset();
-        out.put("minecraft:leashable.offset", Wire.floats(List.of(v0.getX(), v0.getY(), v0.getZ())));
-    }
-
-    private static void liquidDetection(LiquidDetection c, WireContext ctx, WireNode out) {
-        out.list("minecraft:liquid_detection.detectionRules");
-        for (LiquidDetection.DetectionRules e0 : c.detectionRules()) {
-            WireNode n1 = out.element("minecraft:liquid_detection.detectionRules");
-            n1.put("liquidType", "water");
-            n1.put("canContainLiquid", Wire.bool(e0.canContainLiquid()));
-            n1.put("onLiquidTouches", e0.onLiquidTouches().value());
-            int bits2 = 0;
-            for (LiquidDetection.StopsLiquidFlowingFromDirection x3 : e0.stopsLiquidFlowingFromDirection()) {
-                bits2 |= switch (x3.value()) {
-                            case "down" -> 1;
-                            case "east" -> 32;
-                            case "north" -> 4;
-                            case "south" -> 8;
-                            case "up" -> 2;
-                            case "west" -> 16;
-                            default -> {
-                                ctx.drop(LiquidDetection.NAME, "detection_rules[].stops_liquid_flowing_from_direction = " + x3.value() + " has no known wire value");
-                                yield 0;
-                            }
-                        };
-            }
-            n1.put("stopsLiquidFromDirection", Wire.toByte(bits2));
-            n1.put("use_liquid_clipping", Wire.bool(e0.useLiquidClipping()));
-        }
-    }
-
-    private static void neighborChange(NeighborChange c, WireContext ctx, WireNode out) {
-        int protocol = ctx.protocol();
-        if (protocol < 2225) {
-            neighborChangeUntil2225(c, ctx, out);
-        } else {
-            neighborChangeFrom2225(c, ctx, out);
-        }
-    }
-
-    private static void neighborChangeUntil2225(NeighborChange c, WireContext ctx, WireNode out) {
-        ctx.drop(NeighborChange.NAME, "does not exist in this Bedrock version");
-    }
-
-    private static void neighborChangeFrom2225(NeighborChange c, WireContext ctx, WireNode out) {
-        ctx.drop(NeighborChange.NAME, "is not sent to clients (BDS: server-only)");
-    }
-
-    private static void placementFilter(PlacementFilter c, WireContext ctx, WireNode out) {
-        out.list("minecraft:placement_filter.conditions");
-        for (PlacementFilter.Conditions e0 : c.conditions()) {
-            WireNode n1 = out.element("minecraft:placement_filter.conditions");
-            int bits2 = 0;
-            for (PlacementFilter.AllowedFaces x3 : e0.allowedFaces()) {
-                bits2 |= switch (x3.value()) {
-                            case "down" -> 1;
-                            case "east" -> 32;
-                            case "north" -> 4;
-                            case "south" -> 8;
-                            case "up" -> 2;
-                            case "west" -> 16;
-                            default -> {
-                                ctx.drop(PlacementFilter.NAME, "conditions[].allowed_faces = " + x3.value() + " has no known wire value");
-                                yield 0;
-                            }
-                        };
-            }
-            n1.put("allowed_faces", Wire.toByte(bits2));
-            n1.put("block_filter", Wire.EMPTY_LIST);
-            n1.list("block_filter");
-            for (PlacementFilter.BlockFilter e4 : e0.blockFilter()) {
-                WireNode n5 = n1.element("block_filter");
-                String v6 = e4.name();
-                if (v6 != null) {
-                    n5.put("name", v6);
-                } else {
-                    n5.remove("name");
-                }
-                String v7 = e4.tags();
-                if (v7 != null) {
-                    n5.put("tags", v7);
-                    n5.put("tags_version", 13);
-                } else {
-                    n5.remove("tags");
-                    n5.remove("tags_version");
-                }
-                Transforms.blockDescriptorStates(ctx, n5, e4);
-            }
-        }
-    }
-
-    private static void randomOffset(RandomOffset c, WireContext ctx, WireNode out) {
-        RandomOffset.Axis v0 = c.x();
-        RandomOffset.Range v1 = v0.range();
-        out.put("minecraft:random_offset.x.range.max", Wire.toFloat(v1.max()));
-        out.put("minecraft:random_offset.x.range.min", Wire.toFloat(v1.min()));
-        out.put("minecraft:random_offset.x.steps", Wire.toInt(v0.steps()));
-        RandomOffset.Axis v2 = c.y();
-        RandomOffset.Range v3 = v2.range();
-        out.put("minecraft:random_offset.y.range.max", Wire.toFloat(v3.max()));
-        out.put("minecraft:random_offset.y.range.min", Wire.toFloat(v3.min()));
-        out.put("minecraft:random_offset.y.steps", Wire.toInt(v2.steps()));
-        RandomOffset.Axis v4 = c.z();
-        RandomOffset.Range v5 = v4.range();
-        out.put("minecraft:random_offset.z.range.max", Wire.toFloat(v5.max()));
-        out.put("minecraft:random_offset.z.range.min", Wire.toFloat(v5.min()));
-        out.put("minecraft:random_offset.z.steps", Wire.toInt(v4.steps()));
-    }
-
-    private static void redstoneConductivity(RedstoneConductivity c, WireContext ctx,
-            WireNode out) {
-        out.put("minecraft:redstone_conductivity.allowsWireToStepDown", Wire.bool(c.allowsWireToStepDown()));
-        out.put("minecraft:redstone_conductivity.redstoneConductor", Wire.bool(c.redstoneConductor()));
-    }
-
-    private static void redstoneProducer(RedstoneProducer c, WireContext ctx, WireNode out) {
-        out.put("minecraft:redstone_producer.allowPowerDown", (byte) 1);
-        out.put("minecraft:redstone_producer.allowPowerUp", (byte) 0);
-        List<RedstoneProducer.ConnectedFaces> v0 = c.connectedFaces();
-        for (String x1 : v0.stream().map(x -> x.value()).toList()) {
-            if (!List.of("down", "up", "north", "south", "west", "east").contains(x1)) {
-                ctx.drop(RedstoneProducer.NAME, "connected_faces = " + x1 + " has no known wire value");
-            }
-        }
-        out.put("minecraft:redstone_producer.connected_faces", Wire.strings(List.of("down", "up", "north", "south", "west", "east").stream().filter(v0.stream().map(x -> x.value()).toList()::contains).toList()));
-        out.put("minecraft:redstone_producer.power", Wire.toByte(c.power()));
-        RedstoneProducer.StronglyPoweredFace v2 = c.stronglyPoweredFace();
-        if (v2 != null) {
-            out.put("minecraft:redstone_producer.strongly_powered_face", v2.value());
-        } else {
-            out.remove("minecraft:redstone_producer.strongly_powered_face");
-        }
-        out.put("minecraft:redstone_producer.transform_relative", Wire.bool(c.transformRelative()));
-    }
-
-    private static void replaceable(Replaceable c, WireContext ctx, WireNode out) {
-        int protocol = ctx.protocol();
-        if (protocol < 2193) {
-            replaceableUntil2193(c, ctx, out);
-        } else {
-            replaceableFrom2193(c, ctx, out);
-        }
-    }
-
-    private static void replaceableUntil2193(Replaceable c, WireContext ctx, WireNode out) {
-        ctx.drop(Replaceable.NAME, "is not sent to clients (BDS: server-only)");
-    }
-
-    private static void replaceableFrom2193(Replaceable c, WireContext ctx, WireNode out) {
-        out.put("minecraft:replaceable", NbtMap.EMPTY);
-    }
-
-    private static void sound(Sound c, WireContext ctx, WireNode out) {
-        int protocol = ctx.protocol();
-        if (protocol < 2168) {
-            soundUntil2168(c, ctx, out);
-        } else {
-            soundFrom2168(c, ctx, out);
-        }
-    }
-
-    private static void soundUntil2168(Sound c, WireContext ctx, WireNode out) {
-        ctx.drop(Sound.NAME, "does not exist in this Bedrock version");
-    }
-
-    private static void soundFrom2168(Sound c, WireContext ctx, WireNode out) {
-        out.put("minecraft:sound.sound", c.sound());
-    }
-
-    private static void transformation(Transformation c, WireContext ctx, WireNode out) {
-        out.put("minecraft:transformation.hasJsonVersionBeforeValidation", (byte) 0);
-        Vector3f v0 = c.rotation();
-        out.put("minecraft:transformation.RX", Wire.toInt(Math.floorMod(Math.round(((double) v0.getX() / 90.0 + 0.0)), 4L)));
-        out.put("minecraft:transformation.RY", Wire.toInt(Math.floorMod(Math.round(((double) v0.getY() / 90.0 + 0.0)), 4L)));
-        out.put("minecraft:transformation.RZ", Wire.toInt(Math.floorMod(Math.round(((double) v0.getZ() / 90.0 + 0.0)), 4L)));
-        Vector3f v1 = c.rotationPivot();
-        out.put("minecraft:transformation.RXP", Wire.toFloat(v1.getX()));
-        out.put("minecraft:transformation.RYP", Wire.toFloat(v1.getY()));
-        out.put("minecraft:transformation.RZP", Wire.toFloat(v1.getZ()));
-        Vector3f v2 = c.scale();
-        out.put("minecraft:transformation.SX", Wire.toFloat(v2.getX()));
-        out.put("minecraft:transformation.SY", Wire.toFloat(v2.getY()));
-        out.put("minecraft:transformation.SZ", Wire.toFloat(v2.getZ()));
-        Vector3f v3 = c.scalePivot();
-        out.put("minecraft:transformation.SXP", Wire.toFloat(v3.getX()));
-        out.put("minecraft:transformation.SYP", Wire.toFloat(v3.getY()));
-        out.put("minecraft:transformation.SZP", Wire.toFloat(v3.getZ()));
-        Vector3f v4 = c.translation();
-        out.put("minecraft:transformation.TX", Wire.toFloat(v4.getX()));
-        out.put("minecraft:transformation.TY", Wire.toFloat(v4.getY()));
-        out.put("minecraft:transformation.TZ", Wire.toFloat(v4.getZ()));
-    }
-
-    private static void vibrationProperties(VibrationProperties c, WireContext ctx, WireNode out) {
-        int protocol = ctx.protocol();
-        if (protocol < 2225) {
-            vibrationPropertiesUntil2225(c, ctx, out);
-        } else {
-            vibrationPropertiesFrom2225(c, ctx, out);
-        }
-    }
-
-    private static void vibrationPropertiesUntil2225(VibrationProperties c, WireContext ctx,
-            WireNode out) {
-        ctx.drop(VibrationProperties.NAME, "does not exist in this Bedrock version");
-    }
-
-    private static void vibrationPropertiesFrom2225(VibrationProperties c, WireContext ctx,
-            WireNode out) {
-        ctx.drop(VibrationProperties.NAME, "is not sent to clients (BDS: server-only)");
-    }
-
-    /**
-     * Writes the {@link BlockMenuCategory} of a definition, or for null what BDS sends for a definition without one.
-     */
-    public static void menuCategory(@Nullable BlockMenuCategory c, @NonNull WireContext ctx,
-            @NonNull WireNode out) {
-        if (c == null) {
-            out.put("menu_category.category", "none");
-            out.put("menu_category.group", "");
-            out.put("menu_category.is_hidden_in_commands", (byte) 0);
-            return;
-        }
-        CreativeCategory v0 = c.category();
-        if (v0 != null) {
-            out.put("menu_category.category", v0.bedrockName());
-        } else {
-            out.put("menu_category.category", "none");
-        }
-        String v1 = c.group();
-        if (v1 != null) {
-            out.put("menu_category.group", v1);
-        } else {
-            out.put("menu_category.group", "");
-        }
-        out.put("menu_category.is_hidden_in_commands", Wire.bool(c.hiddenInCommands()));
     }
 
     /**
