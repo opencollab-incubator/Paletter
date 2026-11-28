@@ -6,7 +6,7 @@ import org.checkerframework.checker.nullness.qual.NonNull;
 import java.util.List;
 import java.util.Objects;
 
-/** A source over a {@link DataLoader} of Paletter's own, e.g. a test's, made through the accessor of this package. */
+/** A source over a {@link DataLoader} of Paletter's own, e.g. a test's, made with {@link PaletteDataSource#of(DataLoader)}. */
 final class LoaderDataSource implements PaletteDataSource {
     final DataLoader loader;
 

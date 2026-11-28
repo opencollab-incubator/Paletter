@@ -1,5 +1,6 @@
 package dev.opencollab.paletter.vanilla;
 
+import dev.opencollab.paletter.annotation.Internal;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import dev.opencollab.paletter.internal.data.Renames;
@@ -87,7 +88,8 @@ public class BedrockItemType {
      * @param identifier an item identifier
      * @return the type of the identifier
      */
-    static @NonNull BedrockItemType fromIdentifier(@NonNull String identifier) {
+    @Internal
+    public static @NonNull BedrockItemType fromIdentifier(@NonNull String identifier) {
         BedrockItemType known = byIdentifier(identifier);
         return known != null ? known : new BedrockItemType(identifier);
     }
@@ -125,7 +127,8 @@ public class BedrockItemType {
      * @param identifier the item identifier
      * @return a new custom type of an identifier, with its base variant. Loads no data
      */
-    static @NonNull BedrockItemType custom(@NonNull String identifier) {
+    @Internal
+    public static @NonNull BedrockItemType custom(@NonNull String identifier) {
         return new BedrockItemType(identifier);
     }
 
@@ -364,7 +367,8 @@ public class BedrockItemType {
      *
      * @return the base variant as an {@link ItemVariant} (of the {@link #resolved()} type)
      */
-    @NonNull ItemVariant toItemVariant() {
+    @Internal
+    public @NonNull ItemVariant toItemVariant() {
         return base.toItemVariant();
     }
 
@@ -374,7 +378,8 @@ public class BedrockItemType {
      * @param canonical the canonical items of a palette
      * @return the canonical id of the base variant in a palette's canonical items, or -1
      */
-    int canonicalIn(@NonNull CanonicalItems canonical) {
+    @Internal
+    public int canonicalIn(@NonNull CanonicalItems canonical) {
         return base.canonicalIn(canonical);
     }
 

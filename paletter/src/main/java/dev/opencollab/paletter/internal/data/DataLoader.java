@@ -1,6 +1,7 @@
 package dev.opencollab.paletter.internal.data;
 
 import dev.opencollab.paletter.data.DataVersion;
+import dev.opencollab.paletter.data.PaletteDataSource;
 import dev.opencollab.paletter.data.VerifiedBuild;
 import dev.opencollab.paletter.internal.shape.VoxelShapeStore;
 import org.checkerframework.checker.nullness.qual.NonNull;
@@ -10,7 +11,7 @@ import java.util.List;
 
 /**
  * The loading contract behind a {@code PaletteDataSource}: what a Paletter reads from its data. The sources of the API
- * implement it; a test or tool makes a source of its own one with {@code Access.data().source(loader)}. Not API.
+ * implement it; a test or tool makes a source of its own one with {@code PaletteDataSource.of(loader)}. Not API.
  */
 public interface DataLoader {
     /**

@@ -11,7 +11,6 @@ import dev.opencollab.paletter.creative.CreativeLayout;
 import dev.opencollab.paletter.creative.CreativeNode;
 import dev.opencollab.paletter.internal.CanonicalBlocks;
 import dev.opencollab.paletter.internal.Canonicals;
-import dev.opencollab.paletter.internal.access.Access;
 import dev.opencollab.paletter.item.BedrockItemStack;
 import dev.opencollab.paletter.vanilla.BedrockBlockState;
 import dev.opencollab.paletter.vanilla.BedrockItemVariant;
@@ -63,7 +62,7 @@ public final class RawConverter {
                     + Canonicals.forwardBlock(blocks, stack.blockState()).detail());
             }
         }
-        return BedrockItemStack.builder(Access.vanilla().itemVariant(stack.identifier(), stack.damage())).count(stack.count())
+        return BedrockItemStack.builder(BedrockItemVariant.fromIdentifier(stack.identifier(), stack.damage())).count(stack.count())
             .nbt(stack.tag()).blockState(state).build();
     }
 }

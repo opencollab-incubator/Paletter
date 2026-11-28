@@ -1,5 +1,6 @@
 package dev.opencollab.paletter.block;
 
+import dev.opencollab.paletter.annotation.Internal;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.cloudburstmc.protocol.bedrock.data.SerializableVoxelShape;
@@ -39,7 +40,8 @@ public final class VoxelShapes {
      * @param names name to id, in the order Bedrock sends the names
      * @param customShapeCount how many shapes the palette has more than vanilla
      */
-    VoxelShapes(@NonNull List<VoxelGrid> shapes, @NonNull Map<String, Integer> names, int customShapeCount) {
+    @Internal
+    public VoxelShapes(@NonNull List<VoxelGrid> shapes, @NonNull Map<String, Integer> names, int customShapeCount) {
         this.shapes = List.copyOf(shapes);
         this.names = Collections.unmodifiableMap(new LinkedHashMap<>(names));
         this.customShapeCount = customShapeCount;
@@ -88,7 +90,8 @@ public final class VoxelShapes {
      *
      * @return the packet to send a client before start game, identical to the one BDS sends for the same content
      */
-    @NonNull VoxelShapesPacket toPacket() {
+    @Internal
+    public @NonNull VoxelShapesPacket toPacket() {
         VoxelShapesPacket packet = new VoxelShapesPacket();
         packet.setShapes(new ArrayList<>(wire));
         packet.setNameMap(new LinkedHashMap<>(names));

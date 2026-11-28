@@ -1,5 +1,6 @@
 package dev.opencollab.paletter.creative;
 
+import dev.opencollab.paletter.annotation.Internal;
 import org.checkerframework.checker.nullness.qual.NonNull;
 
 import java.nio.charset.StandardCharsets;
@@ -65,7 +66,8 @@ public enum CreativeOrdering {
      * @return {@code customBlocks} in placement order
      * @since 1.0.0
      */
-    @NonNull List<String> blockOrder(@NonNull List<String> customBlocks, @NonNull Collection<String> vanillaDataDrivenBlocks) {
+    @Internal
+    public @NonNull List<String> blockOrder(@NonNull List<String> customBlocks, @NonNull Collection<String> vanillaDataDrivenBlocks) {
         if (this == APPEND) {
             return List.copyOf(customBlocks);
         }

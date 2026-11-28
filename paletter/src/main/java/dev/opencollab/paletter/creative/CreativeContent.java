@@ -1,6 +1,7 @@
 package dev.opencollab.paletter.creative;
 
 import dev.opencollab.paletter.PaletteReport;
+import dev.opencollab.paletter.annotation.Internal;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.cloudburstmc.protocol.bedrock.data.inventory.CreativeItemData;
@@ -8,8 +9,6 @@ import org.cloudburstmc.protocol.bedrock.data.inventory.CreativeItemGroup;
 import org.cloudburstmc.protocol.bedrock.data.inventory.ItemData;
 import org.cloudburstmc.protocol.bedrock.packet.CreativeContentPacket;
 import dev.opencollab.paletter.internal.PaletteReportBuilder;
-import dev.opencollab.paletter.internal.access.Access;
-import dev.opencollab.paletter.internal.access.CreativeAccess;
 import dev.opencollab.paletter.item.BedrockItemStack;
 import dev.opencollab.paletter.internal.item.ItemRegistry;
 
@@ -33,31 +32,6 @@ import java.util.List;
  * @since 1.0.0
  */
 public final class CreativeContent {
-    static {
-        Access.setCreative(new CreativeAccess() {
-            @Override
-            public CreativeContent compile(CreativeLayout layout, ItemRegistry items, PaletteReportBuilder report) {
-                return CreativeContent.compile(layout, items, report);
-            }
-
-            @Override
-            public CreativeContentPacket toPacket(CreativeContent content) {
-                return content.toPacket();
-            }
-
-            @Override
-            public List<String> blockOrder(CreativeOrdering ordering, List<String> customBlocks, Collection<String> vanillaDataDrivenBlocks) {
-                return ordering.blockOrder(customBlocks, vanillaDataDrivenBlocks);
-            }
-
-            @Override
-            public boolean place(CreativePlacement placement, CreativeEditor editor, BedrockItemStack stack, CreativeCategory category,
-                                 @Nullable String group, CreativeOrdering ordering) {
-                return Placements.apply(placement, editor, stack, category, group, ordering);
-            }
-        });
-    }
-
     private final List<CreativeItemGroup> groups;
     private final List<CreativeItemData> items;
     private final CreativeEntry[] entries;
@@ -76,7 +50,8 @@ public final class CreativeContent {
      * @param report where left out stacks and groups are reported
      * @return the compiled content
      */
-    static @NonNull CreativeContent compile(@NonNull CreativeLayout layout, @NonNull ItemRegistry items, @NonNull PaletteReportBuilder report) {
+    @Internal
+    public static @NonNull CreativeContent compile(@NonNull CreativeLayout layout, @NonNull ItemRegistry items, @NonNull PaletteReportBuilder report) {
         List<CreativeItemGroup> groups = new ArrayList<>();
         List<CreativeItemData> contents = new ArrayList<>();
         List<CreativeEntry> entries = new ArrayList<>();
@@ -147,7 +122,8 @@ public final class CreativeContent {
      *
      * @return a new packet with the groups and items
      */
-    @NonNull CreativeContentPacket toPacket() {
+    @Internal
+    public @NonNull CreativeContentPacket toPacket() {
         CreativeContentPacket packet = new CreativeContentPacket();
         packet.getGroups().addAll(groups);
         packet.getContents().addAll(items);

@@ -1,5 +1,6 @@
 package dev.opencollab.paletter.item;
 
+import dev.opencollab.paletter.annotation.Internal;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.cloudburstmc.protocol.bedrock.data.inventory.ItemData;
@@ -26,7 +27,17 @@ public final class ResolvedItem {
     private final ResolutionKind kind;
     private final ItemRegistry registry;
 
-    ResolvedItem(@NonNull RegisteredItem definition, int aux, @Nullable RegisteredBlockState block, @NonNull ResolutionKind kind,
+    /**
+     * A resolution of an item variant in a palette.
+     *
+     * @param definition the item definition
+     * @param aux the aux value to send
+     * @param block the block, or null
+     * @param kind how the variant was resolved
+     * @param registry the item registry of the palette
+     */
+    @Internal
+    public ResolvedItem(@NonNull RegisteredItem definition, int aux, @Nullable RegisteredBlockState block, @NonNull ResolutionKind kind,
                  @NonNull ItemRegistry registry) {
         this.definition = definition;
         this.aux = aux;
@@ -106,8 +117,14 @@ public final class ResolvedItem {
         return values;
     }
 
-    /** @return whether another resolution has the same parts, whichever palette made it */
-    boolean sameAs(ResolvedItem other) {
+    /**
+     * Whether another resolution has the same parts, whichever palette made it.
+     *
+     * @param other the other resolution
+     * @return whether the parts are the same
+     */
+    @Internal
+    public boolean sameAs(ResolvedItem other) {
         return aux == other.aux && kind == other.kind && definition.equals(other.definition)
             && Objects.equals(block, other.block);
     }

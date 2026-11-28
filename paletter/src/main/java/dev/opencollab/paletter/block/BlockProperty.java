@@ -1,5 +1,6 @@
 package dev.opencollab.paletter.block;
 
+import dev.opencollab.paletter.annotation.Internal;
 import org.checkerframework.checker.nullness.qual.NonNull;
 
 import java.util.ArrayList;
@@ -42,9 +43,15 @@ public final class BlockProperty<T> {
     }
 
     /**
-     * Internal: a property of values already in their stored types, as a registered block derives it.
+     * A property of values already in their stored types, as a registered block derives it.
+     *
+     * @param name the state name
+     * @param type the value type
+     * @param values the values, in their stored types
+     * @return the property
      */
-    static BlockProperty<?> of(String name, Type type, List<?> values) {
+    @Internal
+    public static BlockProperty<?> of(String name, Type type, List<?> values) {
         return new BlockProperty<>(name, type, values);
     }
 

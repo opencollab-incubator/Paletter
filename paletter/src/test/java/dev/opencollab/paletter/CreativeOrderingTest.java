@@ -10,7 +10,6 @@ import dev.opencollab.paletter.creative.CreativePlacement;
 import dev.opencollab.paletter.item.BedrockItemStack;
 import dev.opencollab.paletter.vanilla.BedrockItemType;
 import dev.opencollab.paletter.creative.ItemMatcher;
-import dev.opencollab.paletter.internal.access.Access;
 import dev.opencollab.paletter.item.CustomItem;
 import org.junit.jupiter.api.Test;
 
@@ -75,10 +74,10 @@ class CreativeOrderingTest {
         List<CreativeNode> items = palette.creativeLayout().nodes(CreativeCategory.ITEMS);
         CreativeGroup sword = assertInstanceOf(CreativeGroup.class, items.getLast());
         assertEquals("itemGroup.name.sword", sword.name());
-        assertEquals(List.of(BedrockItemStack.of(Access.vanilla().itemType("test:wrong_category").base())), sword.stacks());
+        assertEquals(List.of(BedrockItemStack.of(BedrockItemType.fromIdentifier("test:wrong_category").base())), sword.stacks());
 
         List<CreativeNode> nature = palette.creativeLayout().nodes(CreativeCategory.NATURE);
-        assertEquals(new CreativeItem(BedrockItemStack.of(Access.vanilla().itemType("test:loose").base())), nature.getLast());
+        assertEquals(new CreativeItem(BedrockItemStack.of(BedrockItemType.fromIdentifier("test:loose").base())), nature.getLast());
         CreativeGroup created = assertInstanceOf(CreativeGroup.class, nature.get(nature.size() - 2));
         assertEquals("test:itemGroup.new", created.name());
     }
@@ -126,10 +125,10 @@ class CreativeOrderingTest {
             "exp:block_none", "exp:block_a", "exp:block_g1");
         List<String> vanilla = PALETTER.vanilla(PALETTER.version(LATEST)).vanillaData().dataDrivenBlocks().stream()
             .map(block -> block.getName()).toList();
-        List<String> order = Access.creative().blockOrder(CreativeOrdering.BDS, registered, vanilla);
+        List<String> order = CreativeOrdering.BDS.blockOrder(registered, vanilla);
         assertEquals(List.of("exp:block_hidden", "exp:block_sword", "exp:block_planks", "exp:block_g3", "exp:block_nomenu",
             "zzz:block_c", "exp:block_with_item", "exp:block_b", "exp:block_placed", "aaa:block_d", "exp:block_items",
             "exp:block_g1", "exp:block_none", "exp:block_a"), order);
-        assertEquals(registered, Access.creative().blockOrder(CreativeOrdering.APPEND, registered, vanilla));
+        assertEquals(registered, CreativeOrdering.APPEND.blockOrder(registered, vanilla));
     }
 }

@@ -1,5 +1,6 @@
 package dev.opencollab.paletter;
 
+import dev.opencollab.paletter.annotation.Internal;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import dev.opencollab.paletter.internal.shape.VoxelShapeRules;
@@ -11,7 +12,6 @@ import dev.opencollab.paletter.vanilla.BedrockItemType;
 import dev.opencollab.paletter.vanilla.BedrockItemVariant;
 import dev.opencollab.paletter.item.CustomItem;
 import dev.opencollab.paletter.annotation.Experimental;
-import dev.opencollab.paletter.internal.access.Access;
 import dev.opencollab.paletter.item.ItemOverride;
 import dev.opencollab.paletter.internal.item.ItemVariant;
 
@@ -154,7 +154,8 @@ public final class PaletteLayer {
      *
      * @return item variants this layer gives canonical ids to, besides its custom items
      */
-    @NonNull List<ItemVariant> variants() {
+    @Internal
+    public @NonNull List<ItemVariant> variants() {
         return variants;
     }
 
@@ -346,7 +347,7 @@ public final class PaletteLayer {
          * @since 1.0.0
          */
         public @NonNull Builder variant(@NonNull BedrockItemVariant key) {
-            return variant(Access.vanilla().toItemVariant(key));
+            return variant(key.toItemVariant());
         }
 
         /**
@@ -355,7 +356,8 @@ public final class PaletteLayer {
          * @param variants the variants
          * @return this builder
          */
-        @NonNull Builder variants(@NonNull Collection<ItemVariant> variants) {
+        @Internal
+        public @NonNull Builder variants(@NonNull Collection<ItemVariant> variants) {
             variants.forEach(this::variant);
             return this;
         }

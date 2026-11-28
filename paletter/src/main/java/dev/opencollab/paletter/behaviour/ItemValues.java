@@ -1,5 +1,6 @@
 package dev.opencollab.paletter.behaviour;
 
+import dev.opencollab.paletter.annotation.Internal;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import dev.opencollab.paletter.Palette;
 import dev.opencollab.paletter.item.RegisteredItem;
@@ -30,7 +31,8 @@ public final class ItemValues {
      * @param behaviour the palette's behaviour values
      * @param index the position of the item in them
      */
-    ItemValues(@NonNull Behaviour behaviour, int index) {
+    @Internal
+    public ItemValues(@NonNull Behaviour behaviour, int index) {
         this.behaviour = behaviour;
         this.index = index;
     }

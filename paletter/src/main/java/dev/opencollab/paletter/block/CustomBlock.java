@@ -1,6 +1,7 @@
 package dev.opencollab.paletter.block;
 
 import dev.opencollab.paletter.ResolutionKind;
+import dev.opencollab.paletter.annotation.Internal;
 import dev.opencollab.paletter.behaviour.BlockValues;
 import dev.opencollab.paletter.internal.block.BlockStates;
 import dev.opencollab.paletter.internal.block.StateConditions;
@@ -15,8 +16,6 @@ import dev.opencollab.paletter.block.component.BlockMenuCategory;
 import dev.opencollab.paletter.block.component.BlockTags;
 import dev.opencollab.paletter.creative.CreativeCategory;
 import dev.opencollab.paletter.creative.CreativePlacement;
-import dev.opencollab.paletter.internal.access.Access;
-import dev.opencollab.paletter.internal.access.BlockAccess;
 import dev.opencollab.paletter.item.CustomItem;
 import dev.opencollab.paletter.item.component.BlockPlacer;
 import dev.opencollab.paletter.internal.component.Check;
@@ -57,55 +56,6 @@ import org.cloudburstmc.protocol.bedrock.packet.VoxelShapesPacket;
  * @since 1.0.0
  */
 public final class CustomBlock {
-    static {
-        Access.setBlock(new BlockAccess() {
-            @Override
-            public List<BlockProperty<?>> stateProperties(CustomBlock block, int protocol) {
-                return block.stateProperties(protocol);
-            }
-
-            @Override
-            public List<NbtMap> states(CustomBlock block, int protocol) {
-                return block.states(protocol);
-            }
-
-            @Override
-            public NbtMap defaultState(CustomBlock block, int protocol) {
-                return block.defaultState(protocol);
-            }
-
-            @Override
-            public BlockProperty<?> property(String name, BlockProperty.Type type, List<?> values) {
-                return BlockProperty.of(name, type, values);
-            }
-
-            @Override
-            public RegisteredBlockState registeredBlockState(int runtimeId, NbtMap state, boolean custom) {
-                return new RegisteredBlockState(runtimeId, state, custom);
-            }
-
-            @Override
-            public ResolvedBlock resolvedBlock(RegisteredBlockState definition, ResolutionKind kind, BlockValues behaviour) {
-                return new ResolvedBlock(definition, kind, behaviour);
-            }
-
-            @Override
-            public VoxelShapes voxelShapes(List<VoxelGrid> shapes, Map<String, Integer> names, int customShapeCount) {
-                return new VoxelShapes(shapes, names, customShapeCount);
-            }
-
-            @Override
-            public VoxelShapesPacket toPacket(VoxelShapes shapes) {
-                return shapes.toPacket();
-            }
-
-            @Override
-            public VoxelGrid grid(VoxelShape shape) {
-                return shape.grid();
-            }
-        });
-    }
-
     private final String identifier;
     private final List<BlockProperty<?>> properties;
     private final List<BlockTrait> traits;
@@ -168,8 +118,8 @@ public final class CustomBlock {
             converted.put(entry.getKey(), value);
         }
         this.defaultStates = Map.copyOf(converted);
-        this.type = Access.vanilla().customBlockType(identifier, stateProperties, this.defaultStates);
-        this.itemType = this.item instanceof BlockItem.Custom custom ? custom.item().type() : Access.vanilla().customItemType(identifier);
+        this.type = BedrockBlockType.custom(identifier, stateProperties, this.defaultStates);
+        this.itemType = this.item instanceof BlockItem.Custom custom ? custom.item().type() : BedrockItemType.custom(identifier);
     }
 
     /**
@@ -612,8 +562,12 @@ public final class CustomBlock {
     /**
      * The state properties in one protocol: without the states of trait values that protocol's client adds no well-defined
      * states for ({@link TraitStates#of(List, int)}). The palette of a version registers the block with these.
+     *
+     * @param protocol the protocol
+     * @return the state properties
      */
-    List<BlockProperty<?>> stateProperties(int protocol) {
+    @Internal
+    public List<BlockProperty<?>> stateProperties(int protocol) {
         if (traits.isEmpty()) {
             return properties;
         }
@@ -622,13 +576,25 @@ public final class CustomBlock {
         return all;
     }
 
-    /** All states over {@link #stateProperties(int)}, in the order of {@link #states()}. */
-    List<NbtMap> states(int protocol) {
+    /**
+     * All states over {@link #stateProperties(int)}, in the order of {@link #states()}.
+     *
+     * @param protocol the protocol
+     * @return the states
+     */
+    @Internal
+    public List<NbtMap> states(int protocol) {
         return states(stateProperties(protocol));
     }
 
-    /** The default state over {@link #stateProperties(int)}: a default value of a state left out there goes with it. */
-    NbtMap defaultState(int protocol) {
+    /**
+     * The default state over {@link #stateProperties(int)}: a default value of a state left out there goes with it.
+     *
+     * @param protocol the protocol
+     * @return the default state
+     */
+    @Internal
+    public NbtMap defaultState(int protocol) {
         return defaultState(stateProperties(protocol));
     }
 

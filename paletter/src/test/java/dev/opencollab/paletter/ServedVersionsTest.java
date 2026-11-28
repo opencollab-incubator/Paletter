@@ -4,7 +4,6 @@ import dev.opencollab.paletter.data.DataVersion;
 import dev.opencollab.paletter.data.PaletteDataSource;
 import dev.opencollab.paletter.internal.CanonicalBlocks;
 import dev.opencollab.paletter.internal.CanonicalItems;
-import dev.opencollab.paletter.internal.access.Access;
 import dev.opencollab.paletter.internal.block.BlockStates;
 import dev.opencollab.paletter.internal.data.DataLoader;
 import dev.opencollab.paletter.internal.data.Renames;
@@ -41,9 +40,9 @@ class ServedVersionsTest {
 
     /** An instance over data whose newest version is older than the bundled one: its canonical ids are its own. */
     private static Paletter olderData() {
-        DataLoader bundled = Access.data().loader(PaletteDataSource.bundled());
+        DataLoader bundled = PaletteDataSource.loader(PaletteDataSource.bundled());
         List<DataVersion> versions = bundled.versions().subList(0, bundled.versions().size() - 1);
-        return Paletter.builder().data(Access.data().source(new DataLoader() {
+        return Paletter.builder().data(PaletteDataSource.of(new DataLoader() {
             @Override
             public List<DataVersion> versions() {
                 return versions;
@@ -80,7 +79,7 @@ class ServedVersionsTest {
                     continue;
                 }
                 assertEquals(canonical.state(id), BlockStates.normalize(handle.toNbt()), where);
-                assertEquals(id, Access.vanilla().canonicalId(handle, canonical), where);
+                assertEquals(id, handle.canonicalIn(canonical), where);
                 assertEquals(palette.blocks().runtimeId(id), palette.runtimeId(handle), where);
             }
         }
@@ -94,8 +93,8 @@ class ServedVersionsTest {
                 BedrockItemVariant handle = canonical.handle(id);
                 String where = paletter.latest() + " " + canonical.variant(id);
                 assertNotNull(handle, where);
-                assertEquals(canonical.variant(id), Access.vanilla().toItemVariant(handle), where);
-                assertEquals(id, Access.vanilla().canonicalId(handle, canonical), where);
+                assertEquals(canonical.variant(id), handle.toItemVariant(), where);
+                assertEquals(id, handle.canonicalIn(canonical), where);
             }
         }
     }

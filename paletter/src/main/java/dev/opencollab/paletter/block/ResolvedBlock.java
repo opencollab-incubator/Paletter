@@ -1,5 +1,6 @@
 package dev.opencollab.paletter.block;
 
+import dev.opencollab.paletter.annotation.Internal;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import dev.opencollab.paletter.ResolutionKind;
 import dev.opencollab.paletter.behaviour.BlockValues;
@@ -28,7 +29,8 @@ public final class ResolvedBlock {
      * @param kind how the state was resolved, see {@link #kind()}
      * @param behaviour the behaviour values of {@code definition}
      */
-    ResolvedBlock(@NonNull RegisteredBlockState definition, @NonNull ResolutionKind kind, @NonNull BlockValues behaviour) {
+    @Internal
+    public ResolvedBlock(@NonNull RegisteredBlockState definition, @NonNull ResolutionKind kind, @NonNull BlockValues behaviour) {
         this.definition = definition;
         this.kind = Objects.requireNonNull(kind);
         this.behaviour = behaviour;

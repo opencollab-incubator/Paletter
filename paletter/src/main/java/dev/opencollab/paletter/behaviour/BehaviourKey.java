@@ -1,5 +1,6 @@
 package dev.opencollab.paletter.behaviour;
 
+import dev.opencollab.paletter.annotation.Internal;
 import org.checkerframework.checker.nullness.qual.NonNull;
 
 import java.util.Objects;
@@ -75,7 +76,8 @@ public abstract sealed class BehaviourKey<T> permits FloatKey, IntKey, BooleanKe
      *
      * @return the position of the key among every block and item key, {@code 0} to their count - 1
      */
-    int ordinal() {
+    @Internal
+    public int ordinal() {
         return ordinal;
     }
 

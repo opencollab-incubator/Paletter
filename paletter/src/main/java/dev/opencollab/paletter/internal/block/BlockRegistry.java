@@ -21,7 +21,6 @@ import dev.opencollab.paletter.block.BlockHashes;
 import dev.opencollab.paletter.block.CustomBlock;
 import dev.opencollab.paletter.block.RegisteredBlockState;
 import dev.opencollab.paletter.data.DataVersion;
-import dev.opencollab.paletter.internal.access.Access;
 import dev.opencollab.paletter.internal.data.VanillaData;
 import dev.opencollab.paletter.internal.component.BlockCompiler;
 import dev.opencollab.paletter.internal.component.ComponentIndex;
@@ -939,7 +938,7 @@ public final class BlockRegistry implements DefinitionRegistry<BlockDefinition> 
                     throw new PaletteException("Custom block " + block.identifier() + " is registered twice, or collides with a vanilla block",
                         null, block.identifier(), null);
                 }
-                List<NbtMap> blockStates = Access.block().states(block, protocol);
+                List<NbtMap> blockStates = block.states(protocol);
                 versionStates.put(block.identifier(), blockStates);
                 customStates.addAll(blockStates);
                 customByName.put(block.identifier(), block);
@@ -994,7 +993,7 @@ public final class BlockRegistry implements DefinitionRegistry<BlockDefinition> 
                 for (NbtMap state : versionStates.get(custom.identifier())) {
                     int index = customIndex.getInt(state);
                     int id = HashedIds.assign(BlockHashes.hash(state), candidate -> isFree(candidate, state, blockId, byHash));
-                    RegisteredBlockState block = Access.block().registeredBlockState(id, state, true);
+                    RegisteredBlockState block = new RegisteredBlockState(id, state, true);
                     customByState.put(state, block);
                     byHash.put(id, index, block);
                     own[index] = block;
@@ -1023,7 +1022,7 @@ public final class BlockRegistry implements DefinitionRegistry<BlockDefinition> 
                 CustomBlock custom = customByName.get(name);
                 if (custom != null) {
                     blocks.put(name, new RegisteredBlock(name, origins.get(name), entry.getValue(), custom, propertyData.get(name),
-                        Access.block().defaultState(custom, protocol), Access.block().stateProperties(custom, protocol)));
+                        custom.defaultState(protocol), custom.stateProperties(protocol)));
                 } else {
                     blocks.put(name, interner.vanillaType(name, entry.getValue(), propertyData.get(name), data.blockDefaults().get(name)));
                 }
@@ -1034,8 +1033,8 @@ public final class BlockRegistry implements DefinitionRegistry<BlockDefinition> 
                 for (CustomBlock custom : this.customBlocks.subList(0, parent.customBlocks.size())) {
                     RegisteredBlock earlier = parent.block(custom.identifier());
                     blocks.put(custom.identifier(), new RegisteredBlock(custom.identifier(), origins.get(custom.identifier()),
-                        earlier.states(), custom, propertyData.get(custom.identifier()), Access.block().defaultState(custom, protocol),
-                        Access.block().stateProperties(custom, protocol)));
+                        earlier.states(), custom, propertyData.get(custom.identifier()), custom.defaultState(protocol),
+                        custom.stateProperties(protocol)));
                 }
             }
             this.ownBlocks = Collections.unmodifiableMap(blocks);

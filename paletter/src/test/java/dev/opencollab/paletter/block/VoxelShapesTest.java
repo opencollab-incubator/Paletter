@@ -12,7 +12,6 @@ import dev.opencollab.paletter.block.component.MaterialInstances;
 import dev.opencollab.paletter.block.component.Transformation;
 import dev.opencollab.paletter.data.DataVersion;
 import dev.opencollab.paletter.data.PaletteDataSource;
-import dev.opencollab.paletter.internal.access.Access;
 import dev.opencollab.paletter.internal.data.DataLoader;
 import dev.opencollab.paletter.internal.data.VanillaData;
 import dev.opencollab.paletter.internal.shape.VoxelShapeStore;
@@ -176,7 +175,7 @@ class VoxelShapesTest {
 
     @Test
     void aVersionWithoutVanillaShapesFailsWhenItsPaletteIsBuilt() {
-        DataLoader bundled = Access.data().loader(PaletteDataSource.bundled());
+        DataLoader bundled = PaletteDataSource.loader(PaletteDataSource.bundled());
         DataVersion missing = bundled.versions().getFirst();
         // The bundled shapes, less those of one version
         List<VoxelShapeStore.Registry> registries = new ArrayList<>();
@@ -186,7 +185,7 @@ class VoxelShapesTest {
             registries.add(new VoxelShapeStore.Registry(versions, registry.experiment(), registry.shapes()));
         }
         VoxelShapeStore store = new VoxelShapeStore(registries);
-        PaletteDataSource source = Access.data().source(new DataLoader() {
+        PaletteDataSource source = PaletteDataSource.of(new DataLoader() {
             @Override
             public List<DataVersion> versions() {
                 return bundled.versions();

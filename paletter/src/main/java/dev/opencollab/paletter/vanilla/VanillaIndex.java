@@ -10,8 +10,6 @@ import dev.opencollab.paletter.internal.data.Renames;
 import dev.opencollab.paletter.internal.data.VanillaData;
 import dev.opencollab.paletter.internal.vanilla.BlockLayout;
 import dev.opencollab.paletter.internal.CanonicalItems;
-import dev.opencollab.paletter.internal.access.Access;
-import dev.opencollab.paletter.internal.access.PaletteAccess;
 import dev.opencollab.paletter.internal.item.ItemVariant;
 
 import java.util.ArrayList;
@@ -54,7 +52,7 @@ final class VanillaIndex {
     private final Map<String, BedrockItemType> itemsById;
     /** Blocks whose states are not a full product in a stride order, and so use a lookup table. */
     final List<String> tableBlocks;
-    final Renames renames = Access.data().loader(PaletteDataSource.bundled()).renames();
+    final Renames renames = PaletteDataSource.loader(PaletteDataSource.bundled()).renames();
     private final Map<String, BedrockItemType> itemConstants;
     private final Map<String, BedrockBlockType> blockConstants;
 
@@ -80,11 +78,10 @@ final class VanillaIndex {
         this.blockConstants = constantBlocks;
         // The constants of a preview are not in the data of the release: they carry their states (see VanillaTypes.blockWithStates)
         // The loader, not Paletter.bundled(): that compiles every version, which links these constants
-        PaletteAccess access = Access.palette();
-        Paletter paletter = access.bundledLoader();
-        VanillaData latest = access.vanillaData(paletter, paletter.latest());
-        this.blocks = access.canonicalBlocks(paletter);
-        this.items = access.canonicalItems(paletter);
+        Paletter paletter = Paletter.bundledLoader();
+        VanillaData latest = paletter.vanillaData(paletter.latest());
+        this.blocks = paletter.canonicalBlocks();
+        this.items = paletter.canonicalItems();
 
         List<NbtMap> states = latest.blockStates();
         this.byCanonical = new BlockTypeLayout[states.size()];

@@ -1,5 +1,6 @@
 package dev.opencollab.paletter.creative;
 
+import dev.opencollab.paletter.annotation.Internal;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import dev.opencollab.paletter.item.BedrockItemStack;
@@ -8,7 +9,8 @@ import dev.opencollab.paletter.item.BedrockItemStack;
  * Puts the stack of an item or block item in the creative inventory, where its {@link CreativePlacement} says within the
  * category and group of its menu category.
  */
-final class Placements {
+@Internal
+public final class Placements {
     private Placements() {
     }
 
@@ -25,7 +27,8 @@ final class Placements {
      * @param ordering the creative ordering of the palette
      * @return false if an anchor was set but matched nothing, so the default position was used
      */
-    static boolean apply(@NonNull CreativePlacement placement, @NonNull CreativeEditor editor, @NonNull BedrockItemStack stack,
+    @Internal
+    public static boolean apply(@NonNull CreativePlacement placement, @NonNull CreativeEditor editor, @NonNull BedrockItemStack stack,
                          @NonNull CreativeCategory category, @Nullable String group, @NonNull CreativeOrdering ordering) {
         CreativeEditor.Insertion insertion = editor.insert(stack);
         boolean anchored = placement instanceof CreativePlacement.After || placement instanceof CreativePlacement.Before;

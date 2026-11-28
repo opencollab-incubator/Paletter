@@ -1,5 +1,6 @@
 package dev.opencollab.paletter;
 
+import dev.opencollab.paletter.annotation.Internal;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.cloudburstmc.nbt.NbtMap;
@@ -16,7 +17,6 @@ import dev.opencollab.paletter.data.VerifiedBuild;
 import dev.opencollab.paletter.internal.creative.RawLayout;
 import dev.opencollab.paletter.internal.creative.RawStack;
 import dev.opencollab.paletter.internal.data.VanillaData;
-import dev.opencollab.paletter.internal.access.Access;
 import dev.opencollab.paletter.internal.data.DataLoader;
 import dev.opencollab.paletter.internal.data.VanillaItem;
 import dev.opencollab.paletter.internal.CanonicalItems;
@@ -119,7 +119,7 @@ public final class Paletter {
 
     private Paletter(Builder builder) {
         this.source = builder.source;
-        this.sourceData = Access.data().loader(source);
+        this.sourceData = PaletteDataSource.loader(source);
         this.previews = builder.previews;
         this.behaviour = builder.behaviour;
         this.versions = source.versions().stream().filter(this::available).filter(builder.versions).toList();
@@ -325,7 +325,8 @@ public final class Paletter {
      * @return the vanilla data
      * @throws java.io.UncheckedIOException if the data cannot be read
      */
-    @NonNull VanillaData vanillaData(@NonNull DataVersion version) {
+    @Internal
+    public @NonNull VanillaData vanillaData(@NonNull DataVersion version) {
         // A Paletter over the bundled data loads through the shared one; the versions of every such Paletter decide when
         // interning ends
         Paletter loader = loader();
@@ -426,7 +427,8 @@ public final class Paletter {
      *
      * @return canonical block ids: every state of the newest version, in its vanilla palette order
      */
-    @NonNull CanonicalBlocks canonicalBlocks() {
+    @Internal
+    public @NonNull CanonicalBlocks canonicalBlocks() {
         CanonicalBlocks blocks = canonicalBlocks;
         if (blocks == null) {
             synchronized (this) {
@@ -445,7 +447,8 @@ public final class Paletter {
      *
      * @return canonical item ids: every item of the newest version, then its other creative variants
      */
-    @NonNull CanonicalItems canonicalItems() {
+    @Internal
+    public @NonNull CanonicalItems canonicalItems() {
         CanonicalItems items = canonicalItems;
         if (items == null) {
             synchronized (this) {
@@ -464,7 +467,8 @@ public final class Paletter {
      *
      * @return what hashed palettes of this instance share between versions
      */
-    @NonNull BlockInterner blockInterner() {
+    @Internal
+    public @NonNull BlockInterner blockInterner() {
         return blockInterner;
     }
 
@@ -754,7 +758,8 @@ public final class Paletter {
      *
      * @return the loader of the bundled data, without previews
      */
-    static @NonNull Paletter bundledLoader() {
+    @Internal
+    public static @NonNull Paletter bundledLoader() {
         return Loaders.BUNDLED;
     }
 

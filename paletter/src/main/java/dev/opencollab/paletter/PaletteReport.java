@@ -1,5 +1,6 @@
 package dev.opencollab.paletter;
 
+import dev.opencollab.paletter.annotation.Internal;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import dev.opencollab.paletter.data.DataVersion;
@@ -34,7 +35,8 @@ public final class PaletteReport {
      * @param unknownBlocks see {@link #unknownBlocks()}
      * @param unknownItems see {@link #unknownItems()}
      */
-    PaletteReport(@NonNull DataVersion version, @NonNull List<Entry> entries, @NonNull Set<BedrockBlockType> unknownBlocks,
+    @Internal
+    public PaletteReport(@NonNull DataVersion version, @NonNull List<Entry> entries, @NonNull Set<BedrockBlockType> unknownBlocks,
                          @NonNull Set<BedrockItemVariant> unknownItems) {
         this.version = version;
         this.entries = List.copyOf(entries);
@@ -184,7 +186,8 @@ public final class PaletteReport {
          * @param message the description
          * @return the entry
          */
-        static @NonNull Entry of(@NonNull Level level, @NonNull String source, @NonNull String code,
+        @Internal
+        public static @NonNull Entry of(@NonNull Level level, @NonNull String source, @NonNull String code,
                                         @Nullable String subject, @NonNull String message) {
             return new Entry(level, source, code, subject, message);
         }

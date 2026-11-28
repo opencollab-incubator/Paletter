@@ -7,7 +7,6 @@ import dev.opencollab.paletter.Palette;
 import dev.opencollab.paletter.PaletteLayer;
 import dev.opencollab.paletter.Paletter;
 import dev.opencollab.paletter.creative.CreativeCategory;
-import dev.opencollab.paletter.internal.access.Access;
 import dev.opencollab.paletter.internal.item.ItemRegistry;
 import dev.opencollab.paletter.item.component.MaxStackSize;
 import org.junit.jupiter.api.Test;
@@ -41,36 +40,36 @@ class ItemPatchTest {
     void sessionLayerIsAPatchOverTheBase() {
         Palette base = PALETTER.vanilla(PALETTER.latest());
         Palette session = base.extend(ruby());
-        ItemRegistry items = Access.palette().items(session);
+        ItemRegistry items = session.items();
 
         assertEquals(1, items.ownSize());
-        assertTrue(Access.palette().items(base).ownSize() > 1900);
+        assertTrue(base.items().ownSize() > 1900);
         RegisteredItem ruby = items.getDefinition("server:ruby");
         assertNotNull(ruby);
 
         // Merged once, in runtime id order: the base's definitions (the same instances), then the new one
-        List<RegisteredItem> expected = new ArrayList<>(Access.palette().items(base).definitions());
+        List<RegisteredItem> expected = new ArrayList<>(base.items().definitions());
         expected.add(ruby);
         assertEquals(expected, items.definitions());
         assertSame(items.definitions(), items.definitions());
         for (int i = 0; i < expected.size() - 1; i++) {
-            assertSame(Access.palette().items(base).definitions().get(i), items.definitions().get(i));
+            assertSame(base.items().definitions().get(i), items.definitions().get(i));
         }
         assertEquals(expected, items.toPacket().getItems());
 
-        assertSame(Access.palette().items(base).getDefinition("minecraft:apple"), items.getDefinition("minecraft:apple"));
+        assertSame(base.items().getDefinition("minecraft:apple"), items.getDefinition("minecraft:apple"));
         assertSame(ruby, items.getDefinition(ruby.getRuntimeId()));
         assertTrue(items.isRegistered(ruby));
-        assertTrue(items.isRegistered(Access.palette().items(base).getDefinition("minecraft:apple")));
-        assertNull(Access.palette().items(base).getDefinition("server:ruby"));
-        assertFalse(Access.palette().items(base).isRegistered(ruby));
+        assertTrue(items.isRegistered(base.items().getDefinition("minecraft:apple")));
+        assertNull(base.items().getDefinition("server:ruby"));
+        assertFalse(base.items().isRegistered(ruby));
 
         assertEquals(Origin.custom("session"), ruby.origin());
         assertTrue(ruby.isCustom());
         assertEquals("server:ruby", ruby.type().identifier());
         assertNotNull(ruby.customItem());
-        assertTrue(Access.palette().items(base).getDefinition("minecraft:apple").origin().isVanilla());
-        assertTrue(Access.palette().items(base).getDefinition("minecraft:apple").components().isEmpty());
+        assertTrue(base.items().getDefinition("minecraft:apple").origin().isVanilla());
+        assertTrue(base.items().getDefinition("minecraft:apple").components().isEmpty());
     }
 
     @Test
@@ -88,7 +87,7 @@ class ItemPatchTest {
             }
         }
         ResolvedItem ruby = Ids.itemAt(session, baseSize);
-        assertSame(Access.palette().items(session).getDefinition("server:ruby"), ruby.definition());
+        assertSame(session.items().getDefinition("server:ruby"), ruby.definition());
         assertEquals(baseSize, Ids.match(session, data(ruby)));
     }
 
@@ -98,22 +97,22 @@ class ItemPatchTest {
         Palette session = base.extend(PaletteLayer.builder("override")
             .overrideItem("minecraft:cake", item -> item.modifyComponents(MaxStackSize.of(1)))
             .build());
-        RegisteredItem original = Access.palette().items(base).getDefinition("minecraft:cake");
-        RegisteredItem overridden = Access.palette().items(session).getDefinition("minecraft:cake");
+        RegisteredItem original = base.items().getDefinition("minecraft:cake");
+        RegisteredItem overridden = session.items().getDefinition("minecraft:cake");
         assertNotSame(original, overridden);
-        assertEquals(1, Access.palette().items(session).ownSize());
+        assertEquals(1, session.items().ownSize());
         assertEquals(original.getRuntimeId(), overridden.getRuntimeId());
-        assertSame(overridden, Access.palette().items(session).getDefinition(original.getRuntimeId()));
-        assertSame(original, Access.palette().items(base).getDefinition(original.getRuntimeId()));
-        assertTrue(Access.palette().items(session).isRegistered(overridden));
-        assertFalse(Access.palette().items(session).isRegistered(original));
+        assertSame(overridden, session.items().getDefinition(original.getRuntimeId()));
+        assertSame(original, base.items().getDefinition(original.getRuntimeId()));
+        assertTrue(session.items().isRegistered(overridden));
+        assertFalse(session.items().isRegistered(original));
         // The override keeps the origin of the item, and records what it set
         assertTrue(overridden.origin().isVanilla());
         assertEquals(1, overridden.components().size());
-        assertEquals(Access.palette().items(base).definitions().size(), Access.palette().items(session).definitions().size());
-        assertTrue(Access.palette().items(session).definitions().contains(overridden));
-        assertTrue(Access.palette().items(session).definitions().stream().noneMatch(i -> i == original));
-        assertSame(Access.palette().items(base).getDefinition("minecraft:apple"), Access.palette().items(session).getDefinition("minecraft:apple"));
+        assertEquals(base.items().definitions().size(), session.items().definitions().size());
+        assertTrue(session.items().definitions().contains(overridden));
+        assertTrue(session.items().definitions().stream().noneMatch(i -> i == original));
+        assertSame(base.items().getDefinition("minecraft:apple"), session.items().getDefinition("minecraft:apple"));
         // The table is built fully: stacks of the cake resolve to the override
         for (int i = 0; i < Ids.itemCount(base); i++) {
             ResolvedItem resolved = Ids.itemAt(session, i);

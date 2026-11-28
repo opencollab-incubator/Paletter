@@ -1,11 +1,8 @@
 package dev.opencollab.paletter;
 
+import dev.opencollab.paletter.annotation.Internal;
 import dev.opencollab.paletter.internal.PaletteReportBuilder;
 import dev.opencollab.paletter.internal.block.BlockInterner;
-import dev.opencollab.paletter.internal.access.PaletteAccess;
-import dev.opencollab.paletter.internal.access.Access;
-import dev.opencollab.paletter.internal.access.BlockAccess;
-import dev.opencollab.paletter.internal.access.VanillaAccess;
 import dev.opencollab.paletter.internal.behaviour.Behaviour;
 import dev.opencollab.paletter.internal.behaviour.VanillaBehaviour;
 import dev.opencollab.paletter.internal.Canonicals;
@@ -111,80 +108,7 @@ import java.util.function.Supplier;
  * @since 1.0.0
  */
 public final class Palette {
-    static {
-        Access.setPalette(new PaletteAccess() {
-            @Override
-            public Behaviour behaviour(Palette palette) {
-                return palette.behaviour();
-            }
-
-            @Override
-            public VanillaData vanillaData(Palette palette) {
-                return palette.vanillaData();
-            }
-
-            @Override
-            public BlockRegistry blocks(Palette palette) {
-                return palette.blocks();
-            }
-
-            @Override
-            public ItemRegistry items(Palette palette) {
-                return palette.items();
-            }
-
-            @Override
-            public VanillaData vanillaData(Paletter paletter, DataVersion version) {
-                return paletter.vanillaData(version);
-            }
-
-            @Override
-            public CanonicalBlocks canonicalBlocks(Paletter paletter) {
-                return paletter.canonicalBlocks();
-            }
-
-            @Override
-            public CanonicalItems canonicalItems(Paletter paletter) {
-                return paletter.canonicalItems();
-            }
-
-            @Override
-            public BlockInterner blockInterner(Paletter paletter) {
-                return paletter.blockInterner();
-            }
-
-            @Override
-            public Paletter bundledLoader() {
-                return Paletter.bundledLoader();
-            }
-
-            @Override
-            public PaletteReport report(DataVersion version, List<PaletteReport.Entry> entries, Set<BedrockBlockType> unknownBlocks,
-                                        Set<BedrockItemVariant> unknownItems) {
-                return new PaletteReport(version, entries, unknownBlocks, unknownItems);
-            }
-
-            @Override
-            public PaletteReport.Entry entry(PaletteReport.Level level, String source, String code, @Nullable String subject, String message) {
-                return PaletteReport.Entry.of(level, source, code, subject, message);
-            }
-
-            @Override
-            public List<ItemVariant> variants(PaletteLayer layer) {
-                return layer.variants();
-            }
-
-            @Override
-            public void addVariants(PaletteLayer.Builder builder, List<ItemVariant> variants) {
-                builder.variants(variants);
-            }
-        });
-    }
-
     private static final String[] NO_STRINGS = new String[0];
-    /** The internals of the keys and blocks, read on hot paths. */
-    private static final VanillaAccess VANILLA = Access.vanilla();
-    private static final BlockAccess BLOCK = Access.block();
 
     private final VanillaData data;
     private final List<PaletteLayer> layers;
@@ -334,7 +258,8 @@ public final class Palette {
      *
      * @return the behaviour values
      */
-    @NonNull Behaviour behaviour() {
+    @Internal
+    public @NonNull Behaviour behaviour() {
         Behaviour result = behaviour;
         return result != null ? result : buildBehaviour();
     }
@@ -366,7 +291,7 @@ public final class Palette {
         creativeIdentifiers.get();
         items.loadEagerly();
         // The handles of the blocks a preview added or changed are made with the first handle of such a palette
-        VANILLA.blockState(blocks.canonical(), 0);
+        BedrockBlockState.fromCanonical(blocks.canonical(), 0);
         Behaviour values = behaviour();
         if (withBehaviour) {
             values.loadAll();
@@ -396,7 +321,7 @@ public final class Palette {
      * @since 1.0.0
      */
     public @NonNull ResolvedBlock resolve(@NonNull BedrockBlockState state) {
-        int canonical = VANILLA.canonicalId(state, blocks.canonical());
+        int canonical = state.canonicalIn(blocks.canonical());
         return canonical != -1 ? resolveCanonical(canonical) : requireUnavailable(state);
     }
 
@@ -411,7 +336,7 @@ public final class Palette {
      * @since 1.0.0
      */
     public @Nullable ResolvedBlock resolve(@NonNull BedrockBlockState state, @Nullable ResolvedBlock orElse) {
-        int canonical = VANILLA.canonicalId(state, blocks.canonical());
+        int canonical = state.canonicalIn(blocks.canonical());
         if (canonical != -1) {
             return resolveCanonical(canonical);
         }
@@ -438,7 +363,7 @@ public final class Palette {
             RegisteredBlockState block = resolution.block();
             ResolutionKind kind = resolution.kind() == BlockResolution.Kind.DEFAULT && blocks.defaultFallback() == null
                 ? ResolutionKind.MISSING : ResolutionKind.valueOf(resolution.kind().name());
-            resolved = BLOCK.resolvedBlock(block, kind, behaviour().block(blocks.indexOfRuntimeId(block.getRuntimeId())));
+            resolved = new ResolvedBlock(block, kind, behaviour().block(blocks.indexOfRuntimeId(block.getRuntimeId())));
             ResolvedBlock raced = cache.putIfAbsent(state, resolved);
             if (raced != null) {
                 resolved = raced;
@@ -470,7 +395,7 @@ public final class Palette {
             int index = blocks.indexOfRuntimeId(block.getRuntimeId());
             // A state that is the block's own resolves to what its block resolves to by index: one instance for both lookups
             ResolutionKind kind = kindOf(canonical, block);
-            cache[own] = resolved = kind == ResolutionKind.EXACT ? resolveIndex(index) : BLOCK.resolvedBlock(block, kind, behaviour().block(index));
+            cache[own] = resolved = kind == ResolutionKind.EXACT ? resolveIndex(index) : new ResolvedBlock(block, kind, behaviour().block(index));
         }
         return resolved;
     }
@@ -513,7 +438,7 @@ public final class Palette {
         }
         ResolvedBlock resolved = cache[own];
         if (resolved == null) {
-            cache[own] = resolved = BLOCK.resolvedBlock(blocks.byIndex(index), ResolutionKind.EXACT, behaviour().block(index));
+            cache[own] = resolved = new ResolvedBlock(blocks.byIndex(index), ResolutionKind.EXACT, behaviour().block(index));
         }
         return resolved;
     }
@@ -549,7 +474,8 @@ public final class Palette {
      *
      * @return the vanilla data
      */
-    @NonNull VanillaData vanillaData() {
+    @Internal
+    public @NonNull VanillaData vanillaData() {
         return data;
     }
 
@@ -569,7 +495,8 @@ public final class Palette {
      *
      * @return the block registry
      */
-    @NonNull BlockRegistry blocks() {
+    @Internal
+    public @NonNull BlockRegistry blocks() {
         return blocks;
     }
 
@@ -579,7 +506,8 @@ public final class Palette {
      *
      * @return the item registry
      */
-    @NonNull ItemRegistry items() {
+    @Internal
+    public @NonNull ItemRegistry items() {
         return items;
     }
 
@@ -637,7 +565,7 @@ public final class Palette {
         if (custom != null) {
             return custom.stateOf(values);
         }
-        BedrockBlockType vanilla = VANILLA.vanillaBlockType(identifier);
+        BedrockBlockType vanilla = BedrockBlockType.vanillaType(identifier);
         BedrockBlockState state = vanilla == null ? null : vanilla.stateOf(values);
         if (state == null) {
             // Not a state of the newest version: older ones and renames are found by their NBT
@@ -893,7 +821,7 @@ public final class Palette {
      * @since 1.0.0
      */
     public @NonNull RegisteredBlockState blockDefinition(@NonNull BedrockBlockState state) {
-        int canonical = VANILLA.canonicalId(state, blocks.canonical());
+        int canonical = state.canonicalIn(blocks.canonical());
         return canonical != -1 ? blocks.block(canonical) : requireUnavailable(state).definition();
     }
 
@@ -909,7 +837,7 @@ public final class Palette {
      */
     public @Nullable RegisteredBlockState blockDefinition(@NonNull BedrockBlockState state,
                                                           @Nullable RegisteredBlockState orElse) {
-        int canonical = VANILLA.canonicalId(state, blocks.canonical());
+        int canonical = state.canonicalIn(blocks.canonical());
         if (canonical != -1) {
             return blocks.block(canonical);
         }
@@ -928,7 +856,7 @@ public final class Palette {
      * @since 1.0.0
      */
     public int runtimeId(@NonNull BedrockBlockState state) {
-        int canonical = VANILLA.canonicalId(state, blocks.canonical());
+        int canonical = state.canonicalIn(blocks.canonical());
         return canonical != -1 ? blocks.runtimeId(canonical) : requireUnavailable(state).definition().getRuntimeId();
     }
 
@@ -942,7 +870,7 @@ public final class Palette {
      * @since 1.0.0
      */
     public int runtimeId(@NonNull BedrockBlockState state, int orElse) {
-        int canonical = VANILLA.canonicalId(state, blocks.canonical());
+        int canonical = state.canonicalIn(blocks.canonical());
         if (canonical != -1) {
             return blocks.runtimeId(canonical);
         }
@@ -999,7 +927,7 @@ public final class Palette {
             return custom.type();
         }
         String item = data.blockItems().get(block.identifier());
-        return item == null || items.getDefinition(item) == null ? null : VANILLA.itemType(item);
+        return item == null || items.getDefinition(item) == null ? null : BedrockItemType.fromIdentifier(item);
     }
 
     /**
@@ -1531,7 +1459,7 @@ public final class Palette {
      * @since 1.0.0
      */
     public @NonNull VoxelShapesPacket voxelShapesPacket() {
-        return Access.block().toPacket(shapes.compiled());
+        return shapes.compiled().toPacket();
     }
 
     /**
@@ -1551,7 +1479,7 @@ public final class Palette {
      * @since 1.0.0
      */
     public @NonNull CreativeContentPacket creativeContentPacket() {
-        return Access.creative().toPacket(creative);
+        return creative.toPacket();
     }
 
     @Override

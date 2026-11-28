@@ -1,5 +1,6 @@
 package dev.opencollab.paletter.vanilla;
 
+import dev.opencollab.paletter.annotation.Internal;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.cloudburstmc.nbt.NbtMap;
@@ -51,7 +52,8 @@ public final class BedrockBlockState {
      * @param id the canonical id
      * @return the state of a canonical id of any palette lineage, or null if there is no such id
      */
-    static @Nullable BedrockBlockState fromCanonical(@NonNull CanonicalBlocks canonical, int id) {
+    @Internal
+    public static @Nullable BedrockBlockState fromCanonical(@NonNull CanonicalBlocks canonical, int id) {
         if (id < 0 || id >= canonical.size()) {
             return null;
         }
@@ -228,7 +230,8 @@ public final class BedrockBlockState {
      * @param canonical the canonical blocks of a palette
      * @return the canonical id, or -1 if the state is not in it
      */
-    int canonicalIn(@NonNull CanonicalBlocks canonical) {
+    @Internal
+    public int canonicalIn(@NonNull CanonicalBlocks canonical) {
         if (id >= 0) {
             // A state of the bundled constants (only those have an id). This is checked before the root below because no bundled
             // constant has a root of its own (BundledLayoutRootTest): only preview constants do, and they have no id.

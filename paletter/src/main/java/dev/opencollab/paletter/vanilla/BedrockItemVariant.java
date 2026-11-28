@@ -1,5 +1,6 @@
 package dev.opencollab.paletter.vanilla;
 
+import dev.opencollab.paletter.annotation.Internal;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import dev.opencollab.paletter.internal.CanonicalItems;
@@ -41,7 +42,8 @@ public final class BedrockItemVariant {
      * @param id a canonical id
      * @return the variant of a canonical id (not null for an id in range)
      */
-    static @NonNull BedrockItemVariant fromCanonical(@NonNull CanonicalItems canonical, int id) {
+    @Internal
+    public static @NonNull BedrockItemVariant fromCanonical(@NonNull CanonicalItems canonical, int id) {
         VanillaIndex index = VanillaIndex.get();
         if (id < canonical.vanillaSize()) {
             // The ids belong to the palette's own newest version, which is not necessarily the bundled one
@@ -81,7 +83,8 @@ public final class BedrockItemVariant {
      * @param aux the aux value
      * @return the variant, a plain value if Paletter does not know the identifier
      */
-    static @NonNull BedrockItemVariant fromIdentifier(@NonNull String identifier, int aux) {
+    @Internal
+    public static @NonNull BedrockItemVariant fromIdentifier(@NonNull String identifier, int aux) {
         Renames.Split split = VanillaIndex.get().renames.split(identifier, aux);
         if (split != null) {
             return BedrockItemType.fromIdentifier(split.identifier()).variant(split.aux());
@@ -114,7 +117,8 @@ public final class BedrockItemVariant {
      *
      * @return the identifier and aux value of this variant
      */
-    @NonNull ItemVariant toItemVariant() {
+    @Internal
+    public @NonNull ItemVariant toItemVariant() {
         ItemVariant variant = this.variant;
         if (variant == null) {
             variant = ItemVariant.of(type.identifier(), aux);
@@ -132,7 +136,8 @@ public final class BedrockItemVariant {
      * @param canonical the canonical items of a palette
      * @return the canonical id of this variant in a palette's canonical items, or -1
      */
-    int canonicalIn(@NonNull CanonicalItems canonical) {
+    @Internal
+    public int canonicalIn(@NonNull CanonicalItems canonical) {
         if (id < 0 && !type.isCustom() && !type.isAvailable()) {
             int own = canonical.index(toItemVariant());
             return own < canonical.vanillaSize() ? own : -1;

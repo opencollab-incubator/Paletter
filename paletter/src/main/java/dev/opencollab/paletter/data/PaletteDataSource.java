@@ -1,5 +1,7 @@
 package dev.opencollab.paletter.data;
 
+import dev.opencollab.paletter.annotation.Internal;
+import dev.opencollab.paletter.internal.data.DataLoader;
 import org.checkerframework.checker.nullness.qual.NonNull;
 
 import java.nio.file.Path;
@@ -63,5 +65,30 @@ public sealed interface PaletteDataSource permits FileDataSource, LoaderDataSour
      */
     static @NonNull PaletteDataSource directory(@NonNull Path directory) {
         return FileDataSource.directory(directory);
+    }
+
+    /**
+     * The loader that reads a source.
+     *
+     * @param source a source
+     * @return its loader
+     */
+    @Internal
+    static @NonNull DataLoader loader(@NonNull PaletteDataSource source) {
+        return switch (source) {
+            case FileDataSource file -> file;
+            case LoaderDataSource other -> other.loader;
+        };
+    }
+
+    /**
+     * A source over a loader of Paletter's own, e.g. a test's.
+     *
+     * @param loader the loader
+     * @return the source
+     */
+    @Internal
+    static @NonNull PaletteDataSource of(@NonNull DataLoader loader) {
+        return new LoaderDataSource(loader);
     }
 }

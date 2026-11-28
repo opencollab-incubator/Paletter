@@ -10,7 +10,7 @@ import dev.opencollab.paletter.creative.CreativeNode;
 import dev.opencollab.paletter.creative.CreativeOrdering;
 import dev.opencollab.paletter.creative.CreativePlacement;
 import dev.opencollab.paletter.creative.ItemMatcher;
-import dev.opencollab.paletter.internal.access.Access;
+import dev.opencollab.paletter.creative.Placements;
 import dev.opencollab.paletter.item.BedrockItemStack;
 import dev.opencollab.paletter.vanilla.BedrockItemType;
 import org.junit.jupiter.api.Test;
@@ -35,7 +35,7 @@ class CreativeEditorTest {
     private static final BedrockItemStack NEW = stack("test:new");
 
     private static BedrockItemStack stack(String identifier) {
-        return BedrockItemStack.of(Access.vanilla().itemType(identifier).base());
+        return BedrockItemStack.of(BedrockItemType.fromIdentifier(identifier).base());
     }
 
     /**
@@ -144,16 +144,15 @@ class CreativeEditorTest {
     @Test
     void placementPrefersAnchorThenGroupThenLoose() {
         CreativeEditor editor = layout().edit();
-        Access.creative().place(CreativePlacement.after(ItemMatcher.id("test:c")), editor, NEW, CreativeCategory.ITEMS, "g1", CreativeOrdering.APPEND);
+        Placements.apply(CreativePlacement.after(ItemMatcher.id("test:c")), editor, NEW, CreativeCategory.ITEMS, "g1", CreativeOrdering.APPEND);
         assertEquals(List.of(C, NEW), editor.build().group("g2").orElseThrow().stacks());
 
         BedrockItemStack other = stack("test:other");
-        assertFalse(Access.creative().place(CreativePlacement.after(ItemMatcher.id("test:missing")), editor, other, CreativeCategory.NATURE, "new_group",
-            CreativeOrdering.APPEND), "a missing anchor is told");
+        assertFalse(Placements.apply(CreativePlacement.after(ItemMatcher.id("test:missing")), editor, other, CreativeCategory.NATURE, "new_group", CreativeOrdering.APPEND), "a missing anchor is told");
         assertEquals(List.of(other), editor.build().group("new_group").orElseThrow().stacks());
 
         BedrockItemStack third = stack("test:third");
-        assertTrue(Access.creative().place(CreativePlacement.DEFAULT, editor, third, CreativeCategory.ITEMS, null, CreativeOrdering.APPEND));
+        assertTrue(Placements.apply(CreativePlacement.DEFAULT, editor, third, CreativeCategory.ITEMS, null, CreativeOrdering.APPEND));
         assertEquals(new CreativeItem(third), editor.view(CreativeCategory.ITEMS).getLast());
     }
 

@@ -1,5 +1,6 @@
 package dev.opencollab.paletter.block;
 
+import dev.opencollab.paletter.annotation.Internal;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import dev.opencollab.paletter.behaviour.BlockShape;
 import dev.opencollab.paletter.internal.shape.VoxelGrid;
@@ -173,7 +174,8 @@ public final class VoxelShape {
      *
      * @return the grid
      */
-    @NonNull VoxelGrid grid() {
+    @Internal
+    public @NonNull VoxelGrid grid() {
         return grid;
     }
 

@@ -1,5 +1,6 @@
 package dev.opencollab.paletter.item;
 
+import dev.opencollab.paletter.annotation.Internal;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.cloudburstmc.nbt.NbtMap;
@@ -8,8 +9,6 @@ import org.cloudburstmc.protocol.bedrock.data.inventory.ItemVersion;
 import dev.opencollab.paletter.Origin;
 import dev.opencollab.paletter.ResolutionKind;
 import dev.opencollab.paletter.block.RegisteredBlockState;
-import dev.opencollab.paletter.internal.access.Access;
-import dev.opencollab.paletter.internal.access.ItemAccess;
 import dev.opencollab.paletter.internal.component.WireContext;
 import dev.opencollab.paletter.internal.item.ItemRegistry;
 import dev.opencollab.paletter.internal.item.ItemVariant;
@@ -29,58 +28,6 @@ import java.util.List;
  * @since 1.0.0
  */
 public final class RegisteredItem implements ItemDefinition {
-    static {
-        Access.setItem(new ItemAccess() {
-            @Override
-            public RegisteredItem registeredItem(String identifier, int runtimeId, ItemVersion version, boolean componentBased,
-                                                 @Nullable NbtMap componentData, Origin origin, List<ItemComponent> components,
-                                                 @Nullable CustomItem customItem, @Nullable BedrockItemType type) {
-                return new RegisteredItem(identifier, runtimeId, version, componentBased, componentData, origin, components, customItem, type);
-            }
-
-            @Override
-            public ResolvedItem resolvedItem(RegisteredItem definition, int aux, @Nullable RegisteredBlockState block, ResolutionKind kind,
-                                             ItemRegistry registry) {
-                return new ResolvedItem(definition, aux, block, kind, registry);
-            }
-
-            @Override
-            public boolean sameAs(ResolvedItem a, ResolvedItem b) {
-                return a.sameAs(b);
-            }
-
-            @Override
-            public ItemOverride override(RegisteredItem original) {
-                return new ItemOverride(original);
-            }
-
-            @Override
-            public boolean changesDefinition(ItemOverride override) {
-                return override.changesDefinition();
-            }
-
-            @Override
-            public boolean setsBlock(ItemOverride override) {
-                return override.setsBlock();
-            }
-
-            @Override
-            public @Nullable NbtMap block(ItemOverride override) {
-                return override.block();
-            }
-
-            @Override
-            public RegisteredItem apply(ItemOverride override, WireContext context) {
-                return override.apply(context);
-            }
-
-            @Override
-            public ItemVariant variant(CustomItem item) {
-                return item.variant();
-            }
-        });
-    }
-
     private final String identifier;
     private final int runtimeId;
     private final ItemVersion version;
@@ -93,9 +40,20 @@ public final class RegisteredItem implements ItemDefinition {
     private volatile @Nullable Properties properties;
 
     /**
+     * An item definition of a palette.
+     *
+     * @param identifier the identifier
+     * @param runtimeId the runtime id
+     * @param version the item version
+     * @param componentBased whether the item is data driven
+     * @param componentData the component data, or null
+     * @param origin where the item comes from
+     * @param components the components of a custom or overridden item
+     * @param customItem the custom item, or null
      * @param key the type a custom item or block owns, or null for the type of the identifier
      */
-    RegisteredItem(String identifier, int runtimeId, ItemVersion version, boolean componentBased, @Nullable NbtMap componentData,
+    @Internal
+    public RegisteredItem(String identifier, int runtimeId, ItemVersion version, boolean componentBased, @Nullable NbtMap componentData,
                    Origin origin, List<ItemComponent> components, @Nullable CustomItem customItem, @Nullable BedrockItemType key) {
         this.identifier = identifier.intern();
         this.runtimeId = runtimeId;
@@ -156,7 +114,7 @@ public final class RegisteredItem implements ItemDefinition {
     public @NonNull BedrockItemType type() {
         BedrockItemType result = key;
         if (result == null) {
-            result = Access.vanilla().itemType(identifier);
+            result = BedrockItemType.fromIdentifier(identifier);
             key = result;
         }
         return result;

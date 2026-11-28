@@ -1,5 +1,6 @@
 package dev.opencollab.paletter.item;
 
+import dev.opencollab.paletter.annotation.Internal;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.cloudburstmc.nbt.NbtMap;
@@ -48,7 +49,13 @@ public final class ItemOverride {
     private boolean blockSet;
     private @Nullable NbtMap block;
 
-    ItemOverride(RegisteredItem original) {
+    /**
+     * An override of an item, which a layer's callback edits.
+     *
+     * @param original the item overridden
+     */
+    @Internal
+    public ItemOverride(RegisteredItem original) {
         this.original = original;
     }
 
@@ -166,15 +173,33 @@ public final class ItemOverride {
         return this;
     }
 
-    boolean changesDefinition() {
+    /**
+     * Whether the callback changed the item's definition.
+     *
+     * @return whether it changed
+     */
+    @Internal
+    public boolean changesDefinition() {
         return version != null || componentBased != null || !components.isEmpty() || fresh;
     }
 
-    boolean setsBlock() {
+    /**
+     * Whether the callback set or cleared the item's block.
+     *
+     * @return whether it did
+     */
+    @Internal
+    public boolean setsBlock() {
         return blockSet;
     }
 
-    @Nullable NbtMap block() {
+    /**
+     * The block state the callback set.
+     *
+     * @return the block state, or null for none
+     */
+    @Internal
+    public @Nullable NbtMap block() {
         return block;
     }
 
@@ -193,7 +218,14 @@ public final class ItemOverride {
         return componentData.toBuilder().putCompound("components", components.toBuilder().putCompound("item_properties", kept).build()).build();
     }
 
-    RegisteredItem apply(WireContext context) {
+    /**
+     * Applies the override.
+     *
+     * @param context the wire context of the palette
+     * @return the item with the changes
+     */
+    @Internal
+    public RegisteredItem apply(WireContext context) {
         NbtMap componentData = original.getComponentData();
         if (fresh || (componentData == null && !components.isEmpty())) {
             componentData = ItemCompiler.componentData(original.getIdentifier(), original.getRuntimeId(), components, null, context);

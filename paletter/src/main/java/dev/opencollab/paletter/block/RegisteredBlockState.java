@@ -1,5 +1,6 @@
 package dev.opencollab.paletter.block;
 
+import dev.opencollab.paletter.annotation.Internal;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.cloudburstmc.nbt.NbtMap;
 import org.cloudburstmc.protocol.bedrock.data.definitions.BlockDefinition;
@@ -27,7 +28,8 @@ public final class RegisteredBlockState implements BlockDefinition {
      * @param state the state as {@code {name, states}}
      * @param custom whether the state belongs to a custom block added by a layer
      */
-    RegisteredBlockState(int runtimeId, NbtMap state, boolean custom) {
+    @Internal
+    public RegisteredBlockState(int runtimeId, NbtMap state, boolean custom) {
         this.runtimeId = runtimeId;
         this.state = state;
         this.custom = custom;

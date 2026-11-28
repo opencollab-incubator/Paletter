@@ -32,9 +32,6 @@ import dev.opencollab.paletter.block.CustomBlock;
 import dev.opencollab.paletter.block.RegisteredBlockState;
 import dev.opencollab.paletter.creative.CreativeLayout;
 import dev.opencollab.paletter.data.DataVersion;
-import dev.opencollab.paletter.internal.access.Access;
-import dev.opencollab.paletter.internal.access.ItemAccess;
-import dev.opencollab.paletter.internal.access.VanillaAccess;
 import dev.opencollab.paletter.vanilla.BedrockBlockState;
 import dev.opencollab.paletter.vanilla.BedrockItemType;
 import dev.opencollab.paletter.vanilla.BedrockItemVariant;
@@ -83,9 +80,6 @@ import java.util.function.Consumer;
  * @since 1.0.0
  */
 public final class ItemRegistry implements DefinitionRegistry<ItemDefinition> {
-    /** The internals of the keys and items, read on hot paths. */
-    private static final VanillaAccess VANILLA = Access.vanilla();
-    private static final ItemAccess ITEM = Access.item();
     private static final NbtMap NO_BLOCK = NbtMap.builder().putString("name", "paletter:no_block").build();
 
     private final @Nullable ItemRegistry parent;
@@ -150,7 +144,7 @@ public final class ItemRegistry implements DefinitionRegistry<ItemDefinition> {
         if (palette == null) {
             throw new IllegalStateException("no palette owns this item registry");
         }
-        return Access.palette().behaviour(palette);
+        return palette.behaviour();
     }
 
     private ItemRegistry(Builder builder, Map<String, RegisteredBlockState> defaultBlocks, Set<String> multiStateBlockItems) {
@@ -225,8 +219,7 @@ public final class ItemRegistry implements DefinitionRegistry<ItemDefinition> {
     private static RegisteredItem registered(VanillaItem item) {
         ItemVersion itemVersion = ItemVersion.from(item.version());
         return ItemInterner.intern(item.identifier(), item.runtimeId(), itemVersion, item.componentBased(), item.componentData(),
-            () -> ITEM.registeredItem(item.identifier(), item.runtimeId(), itemVersion, item.componentBased(), item.componentData(),
-                Origin.VANILLA, List.of(), null, null));
+            () -> new RegisteredItem(item.identifier(), item.runtimeId(), itemVersion, item.componentBased(), item.componentData(), Origin.VANILLA, List.of(), null, null));
     }
 
     /**
@@ -474,14 +467,14 @@ public final class ItemRegistry implements DefinitionRegistry<ItemDefinition> {
      */
     public @Nullable ResolvedItem resolve(@NonNull BedrockItemVariant key) {
         BedrockItemVariant variant = key;
-        int id = VANILLA.canonicalId(variant, canonical);
+        int id = variant.canonicalIn(canonical);
         if (id != -1) {
             return item(id);
         }
         BedrockItemType type = variant.type();
         // Only the interned variants of such a constant are kept (the base and the named ones): any other aux is the caller's
         return type.isCustom() || type.isAvailable() || type.variant(variant.aux()) != variant
-            ? resolve(VANILLA.toItemVariant(variant)) : unavailable(variant);
+            ? resolve(variant.toItemVariant()) : unavailable(variant);
     }
 
     /**
@@ -493,7 +486,7 @@ public final class ItemRegistry implements DefinitionRegistry<ItemDefinition> {
         Map<BedrockItemVariant, Optional<ResolvedItem>> cache = unavailableItems.get();
         Optional<ResolvedItem> resolved = cache.get(variant);
         if (resolved == null) {
-            resolved = Optional.ofNullable(resolve(VANILLA.toItemVariant(variant)));
+            resolved = Optional.ofNullable(resolve(variant.toItemVariant()));
             Optional<ResolvedItem> raced = cache.putIfAbsent(variant, resolved);
             if (raced != null) {
                 resolved = raced;
@@ -537,8 +530,7 @@ public final class ItemRegistry implements DefinitionRegistry<ItemDefinition> {
         if (result == null && defaultFallback != null) {
             RegisteredItem fallback = getDefinition(defaultFallback.variant().type().identifier());
             if (fallback != null) {
-                defaultResolved = result = ITEM.resolvedItem(fallback, defaultFallback.variant().aux(),
-                    defaultBlockOf(fallback.getIdentifier()), ResolutionKind.DEFAULT, this);
+                defaultResolved = result = new ResolvedItem(fallback, defaultFallback.variant().aux(), defaultBlockOf(fallback.getIdentifier()), ResolutionKind.DEFAULT, this);
             }
         }
         return result;
@@ -575,7 +567,7 @@ public final class ItemRegistry implements DefinitionRegistry<ItemDefinition> {
                 block = resolution.block();
             }
         }
-        return ITEM.resolvedItem(item, damage, block, fallback ? ResolutionKind.FALLBACK : ResolutionKind.EXACT, this);
+        return new ResolvedItem(item, damage, block, fallback ? ResolutionKind.FALLBACK : ResolutionKind.EXACT, this);
     }
 
     // ---- Canonical ids ----
@@ -681,7 +673,7 @@ public final class ItemRegistry implements DefinitionRegistry<ItemDefinition> {
      * @return the block, or null if the state resolves to none
      */
     private @Nullable RegisteredBlockState ownBlock(BedrockBlockState state) {
-        int canonicalId = VANILLA.canonicalId(state, blocks.canonical());
+        int canonicalId = state.canonicalIn(blocks.canonical());
         if (canonicalId != -1 && !blocks.isMissing(canonicalId)) {
             return blocks.block(canonicalId);
         }
@@ -798,7 +790,7 @@ public final class ItemRegistry implements DefinitionRegistry<ItemDefinition> {
     }
 
     private static boolean sameResolution(@Nullable ResolvedItem a, @Nullable ResolvedItem b) {
-        return a == b || a != null && b != null && ITEM.sameAs(a, b);
+        return a == b || a != null && b != null && a.sameAs(b);
     }
 
     /**
@@ -1095,8 +1087,7 @@ public final class ItemRegistry implements DefinitionRegistry<ItemDefinition> {
                     if (componentData != null && componentData.containsKey("id")) {
                         componentData = componentData.toBuilder().putInt("id", runtimeId).build();
                     }
-                    put(ITEM.registeredItem(identifier, runtimeId, item.getVersion(), item.isComponentBased(), componentData, item.origin(),
-                        item.components(), item.customItem(), item.type()));
+                    put(new RegisteredItem(identifier, runtimeId, item.getVersion(), item.isComponentBased(), componentData, item.origin(), item.components(), item.customItem(), item.type()));
                 }
             }
         }
@@ -1170,13 +1161,13 @@ public final class ItemRegistry implements DefinitionRegistry<ItemDefinition> {
             if (original == null) {
                 return false;
             }
-            ItemOverride override = ITEM.override(original);
+            ItemOverride override = new ItemOverride(original);
             modifier.accept(override);
-            if (ITEM.changesDefinition(override)) {
-                put(ITEM.apply(override, context(report, source)));
+            if (override.changesDefinition()) {
+                put(override.apply(context(report, source)));
             }
-            if (ITEM.setsBlock(override)) {
-                NbtMap block = ITEM.block(override);
+            if (override.setsBlock()) {
+                NbtMap block = override.block();
                 blockOverrides.put(identifier, block == null ? NO_BLOCK : block);
             }
             return true;
@@ -1196,8 +1187,7 @@ public final class ItemRegistry implements DefinitionRegistry<ItemDefinition> {
             int runtimeId = nextRuntimeId;
             NbtMap componentData = ItemCompiler.componentData(custom.identifier(), runtimeId, custom.components(), custom.menuCategory(),
                 context(report, source));
-            RegisteredItem item = ITEM.registeredItem(custom.identifier(), runtimeId, ItemVersion.DATA_DRIVEN, true, componentData,
-                Origin.custom(source), custom.components(), custom, custom.type());
+            RegisteredItem item = new RegisteredItem(custom.identifier(), runtimeId, ItemVersion.DATA_DRIVEN, true, componentData, Origin.custom(source), custom.components(), custom, custom.type());
             put(item);
             customItems.add(custom);
             for (String tag : custom.tags()) {
@@ -1241,8 +1231,7 @@ public final class ItemRegistry implements DefinitionRegistry<ItemDefinition> {
                 return null;
             }
             checkUnused(block.identifier());
-            RegisteredItem item = ITEM.registeredItem(block.identifier(), plainBlockItemId(block.identifier()), ItemVersion.NONE, false, null,
-                Origin.custom(source), List.of(), null, block.itemType());
+            RegisteredItem item = new RegisteredItem(block.identifier(), plainBlockItemId(block.identifier()), ItemVersion.NONE, false, null, Origin.custom(source), List.of(), null, block.itemType());
             put(item);
             customBlockItems.add(block.identifier());
             return item;

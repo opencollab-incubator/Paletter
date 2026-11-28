@@ -3,7 +3,6 @@ package dev.opencollab.paletter;
 import dev.opencollab.paletter.data.DataVersion;
 import dev.opencollab.paletter.data.PaletteDataSource;
 import dev.opencollab.paletter.data.VerifiedBuild;
-import dev.opencollab.paletter.internal.access.Access;
 import dev.opencollab.paletter.internal.data.DataLoader;
 import org.junit.jupiter.api.Test;
 
@@ -17,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class VerifiedBuildsTest {
     @Test
     void everyBundledReleaseVersionHasABuildThatServesIt() {
-        DataLoader bundled = Access.data().loader(PaletteDataSource.bundled());
+        DataLoader bundled = PaletteDataSource.loader(PaletteDataSource.bundled());
         Paletter paletter = Paletter.bundled();
         for (DataVersion version : paletter.versions()) {
             List<VerifiedBuild> builds = paletter.verifiedBuilds(version);
@@ -33,7 +32,7 @@ class VerifiedBuildsTest {
 
     @Test
     void aSourceWithoutTheListHasNoBuilds() {
-        PaletteDataSource source = Access.data().source(new DataLoader() {
+        PaletteDataSource source = PaletteDataSource.of(new DataLoader() {
             @Override
             public List<DataVersion> versions() {
                 return PaletteDataSource.bundled().versions();
@@ -41,7 +40,7 @@ class VerifiedBuildsTest {
 
             @Override
             public dev.opencollab.paletter.internal.data.VanillaData load(DataVersion version) throws java.io.IOException {
-                return Access.data().loader(PaletteDataSource.bundled()).load(version);
+                return PaletteDataSource.loader(PaletteDataSource.bundled()).load(version);
             }
         });
         assertTrue(source.verifiedBuilds(Paletter.bundled().latest()).isEmpty());

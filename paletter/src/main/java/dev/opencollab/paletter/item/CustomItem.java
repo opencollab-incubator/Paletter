@@ -1,12 +1,12 @@
 package dev.opencollab.paletter.item;
 
+import dev.opencollab.paletter.annotation.Internal;
 import dev.opencollab.paletter.internal.component.Check;
 import dev.opencollab.paletter.internal.item.ItemVariant;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import dev.opencollab.paletter.creative.CreativeCategory;
 import dev.opencollab.paletter.creative.CreativePlacement;
-import dev.opencollab.paletter.internal.access.Access;
 import dev.opencollab.paletter.item.component.ItemComponent;
 import dev.opencollab.paletter.item.component.ItemMenuCategory;
 import dev.opencollab.paletter.item.component.Tags;
@@ -58,7 +58,7 @@ public final class CustomItem {
         this.components = List.copyOf(components);
         this.menuCategory = menuCategory;
         this.creative = creative;
-        this.type = Access.vanilla().customItemType(identifier);
+        this.type = BedrockItemType.custom(identifier);
     }
 
     /**
@@ -178,7 +178,8 @@ public final class CustomItem {
      *
      * @return the internal variant with aux value 0 and no block state
      */
-    @NonNull ItemVariant variant() {
+    @Internal
+    public @NonNull ItemVariant variant() {
         return ItemVariant.of(identifier);
     }
 

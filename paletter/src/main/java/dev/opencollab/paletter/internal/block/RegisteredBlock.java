@@ -8,7 +8,6 @@ import dev.opencollab.paletter.block.BlockProperty;
 import dev.opencollab.paletter.block.CustomBlock;
 import dev.opencollab.paletter.block.RegisteredBlockState;
 import dev.opencollab.paletter.block.component.BlockComponent;
-import dev.opencollab.paletter.internal.access.Access;
 import dev.opencollab.paletter.internal.property.PropertySplit;
 import dev.opencollab.paletter.property.Properties;
 import dev.opencollab.paletter.vanilla.BedrockBlockType;
@@ -89,7 +88,7 @@ public final class RegisteredBlock {
     public @NonNull BedrockBlockType type() {
         BedrockBlockType key = this.key;
         if (key == null) {
-            key = customBlock != null ? customBlock.type() : Access.vanilla().blockType(identifier);
+            key = customBlock != null ? customBlock.type() : BedrockBlockType.fromIdentifier(identifier);
             this.key = key;
         }
         return key;
@@ -177,7 +176,7 @@ public final class RegisteredBlock {
             } else if (type == BlockProperty.Type.INTEGER) {
                 list.replaceAll(v -> ((Number) v).intValue());
             }
-            result.add(Access.block().property(names.get(i), type, list));
+            result.add(BlockProperty.of(names.get(i), type, list));
         }
         return Collections.unmodifiableList(result);
     }
