@@ -1,5 +1,6 @@
 package dev.opencollab.paletter.internal.behaviour;
 
+import dev.opencollab.paletter.Paletter;
 import dev.opencollab.paletter.behaviour.BlockBehaviour;
 import dev.opencollab.paletter.data.DataVersion;
 import org.cloudburstmc.nbt.NbtMap;
@@ -7,6 +8,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -20,6 +22,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class VanillaRuntimeTest {
     private static final DataVersion V1 = DataVersion.of("1.0", 10);
     private static final DataVersion V2 = DataVersion.of("2.0", 20);
+    private static final DataVersion V3 = DataVersion.of("3.0", 30);
 
     private static NbtMap states(Object... pairs) {
         var builder = NbtMap.builder();
@@ -103,5 +106,63 @@ class VanillaRuntimeTest {
         Map<String, VanillaVersion.BlockEntry> oldest = versions.get(0).blocks;
         long shared = versions.get(1).blocks.entrySet().stream().filter(e -> e.getValue() == oldest.get(e.getKey())).count();
         assertTrue(shared > oldest.size() / 2, shared + " of " + oldest.size() + " blocks shared by the two oldest versions");
+    }
+
+    @Test
+    void retainedValuesKeepTheVersionsTheServedOnesUse() {
+        VanillaBehaviour.Builder behaviour = VanillaBehaviour.builder();
+        behaviour.version(V1);
+        behaviour.version(V2);
+        behaviour.version(V3);
+        Capture capture = new Capture(Provenance.Source.SCRIPT_API, "s", V1);
+        Capture other = new Capture(Provenance.Source.WIRE, "w", V1);
+        behaviour.dispute(V1, V1, capture, BlockBehaviour.FRICTION, "a:only_first", other, 1f);
+        behaviour.dispute(V1, V3, capture, BlockBehaviour.FRICTION, "a:all", other, 2f);
+        behaviour.note(V2, V2, capture, BlockBehaviour.FRICTION, "a:second", "n");
+        VanillaBehaviour full = behaviour.build();
+        assertSame(full, full.retain(List.of(V1, V2, V3)), "all versions used: nothing to drop");
+
+        VanillaBehaviour retained = full.retain(List.of(DataVersion.preview("2.5", 25), V3));
+        assertEquals(List.of(full.versions().get(1), full.versions().get(2)), retained.versions(), "the same values, not copies");
+        assertEquals(Map.of("a:all", 1, "a:second", 1), marksByIdentifier(retained), "the mark of the dropped version only is gone");
+        for (VanillaVersion version : retained.versions()) {
+            for (String identifier : List.of("a:all", "a:second")) {
+                assertEquals(full.disputes(version, capture, BlockBehaviour.FRICTION, identifier, NbtMap.EMPTY),
+                    retained.disputes(version, capture, BlockBehaviour.FRICTION, identifier, NbtMap.EMPTY));
+                assertEquals(full.note(version, capture, BlockBehaviour.FRICTION, identifier, NbtMap.EMPTY),
+                    retained.note(version, capture, BlockBehaviour.FRICTION, identifier, NbtMap.EMPTY));
+            }
+        }
+        assertEquals(full.customDefault(BlockBehaviour.FRICTION), retained.customDefault(BlockBehaviour.FRICTION));
+    }
+
+    @Test
+    void theBundledValuesRetainedForAllButTheOldestVersionAreTheSame() {
+        VanillaBehaviour full = VanillaBehaviour.bundled();
+        List<DataVersion> served = Paletter.bundledVersions().subList(1, Paletter.bundledVersions().size());
+        VanillaBehaviour retained = full.retain(served);
+        for (DataVersion version : served) {
+            VanillaVersion values = full.version(version);
+            assertSame(values, retained.version(version), version.name());
+            if (values == null) {
+                continue;
+            }
+            int before = full.versions().indexOf(values);
+            int after = retained.versions().indexOf(values);
+            full.marks.forEach((key, marks) -> assertEquals(covering(marks, before),
+                covering(retained.marks.getOrDefault(key, List.of()), after), key + " in " + version.name()));
+        }
+    }
+
+    /** @return what the marks that hold for a version say */
+    private static List<List<Object>> covering(List<VanillaBehaviour.Mark> marks, int version) {
+        return marks.stream().filter(mark -> mark.from() <= version && version <= mark.to())
+            .map(mark -> List.of(Objects.requireNonNullElse(mark.alternative(), "note"), mark.value())).toList();
+    }
+
+    private static Map<String, Integer> marksByIdentifier(VanillaBehaviour behaviour) {
+        Map<String, Integer> counts = new java.util.TreeMap<>();
+        behaviour.marks.forEach((key, marks) -> counts.merge(key.identifier(), marks.size(), Integer::sum));
+        return counts;
     }
 }

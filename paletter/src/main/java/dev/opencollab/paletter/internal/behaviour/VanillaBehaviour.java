@@ -7,18 +7,21 @@ import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.cloudburstmc.nbt.NbtMap;
 
+import java.lang.ref.SoftReference;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.function.Supplier;
 
 /**
  * The behaviour values of vanilla blocks and items of every bundled data version, and where they come from: generated
- * code ({@code internal.behaviour.vanilla}, written by {@code behaviour import} in the tools) that builds this once, the
- * first time {@link #bundled()} is called. A {@code Paletter} built with {@code behaviour(false)} never calls it, so the
- * generated classes are never loaded. Immutable.
+ * code ({@code internal.behaviour.vanilla}, written by {@code behaviour import} in the tools) that builds this the
+ * first time {@link #bundled()} is called (again if the garbage collector cleared it). A {@code Paletter} built with {@code behaviour(false)} never calls it, so the
+ * generated classes are never loaded. A {@code Paletter} keeps only the versions it serves ({@link #retain}). Immutable.
  * <p>
  * A palette of a version that has no data of its own uses the newest older one ({@link #version}), as for a preview.
  * Besides the values: what a capture's source said it post-processed, the values other captures disputed, both per
@@ -39,18 +42,19 @@ public final class VanillaBehaviour {
      * {@link Cell}, for the versions {@code from} to {@code to} (positions in {@link #versions()}; a block's states may
      * differ between versions, so a mark holds for the versions its cell was made for).
      */
-    private record Mark(@Nullable Capture alternative, @NonNull Object value, int from, int to) {
+    record Mark(@Nullable Capture alternative, @NonNull Object value, int from, int to) {
     }
 
     /** A mark as the generated data gives it, its versions by name. */
     private record Given(MarkKey key, @Nullable Capture alternative, Object value, String from, String to) {
     }
 
-    private record MarkKey(Capture capture, BehaviourKey<?> key, String identifier) {
+    record MarkKey(Capture capture, BehaviourKey<?> key, String identifier) {
     }
 
     private final List<VanillaVersion> versions;
-    private final Map<MarkKey, List<Mark>> marks;
+    /** The marks by capture, key and block or item; read by the tests. */
+    final Map<MarkKey, List<Mark>> marks;
     private final Map<BehaviourKey<?>, Default> defaults;
 
     private VanillaBehaviour(List<VanillaVersion> versions, Map<MarkKey, List<Mark>> marks, Map<BehaviourKey<?>, Default> defaults) {
@@ -59,26 +63,56 @@ public final class VanillaBehaviour {
         this.defaults = defaults;
     }
 
-    /** @return the bundled values, built on the first call */
+    /** The bundled values, kept softly: each {@code Paletter} holds what it serves ({@link #retain}), not all of them. */
+    private static volatile SoftReference<VanillaBehaviour> bundled = new SoftReference<>(null);
+
+    /** @return the bundled values, built on the first call and again once the garbage collector cleared them */
     public static @NonNull VanillaBehaviour bundled() {
-        return Bundled.DATA;
+        VanillaBehaviour data = bundled.get();
+        if (data != null) {
+            return data;
+        }
+        synchronized (VanillaBehaviour.class) {
+            data = bundled.get();
+            if (data == null) {
+                data = load();
+                bundled = new SoftReference<>(data);
+            }
+            return data;
+        }
     }
 
     /**
-     * Loaded on the first {@link #bundled()}, and the generated classes with it. By name, not by a reference: the library
-     * compiles without the generated package, so the generator (which runs on the compiled library) can always write it
-     * again (docs/updating.md).
+     * @param served the data versions to keep the values of
+     * @return the bundled values of those versions only ({@link #retain}), loaded on the first call and then kept
      */
-    private static final class Bundled {
-        static final VanillaBehaviour DATA = load();
+    public static @NonNull Supplier<VanillaBehaviour> bundled(@NonNull List<DataVersion> served) {
+        List<DataVersion> versions = List.copyOf(served);
+        return new Supplier<>() {
+            private volatile @Nullable VanillaBehaviour retained;
 
-        private static VanillaBehaviour load() {
-            try {
-                return (VanillaBehaviour) Class.forName(GENERATED).getMethod("load").invoke(null);
-            } catch (ReflectiveOperationException e) {
-                throw new IllegalStateException("The generated behaviour data " + GENERATED + " is missing or broken: run "
-                    + "./gradlew :tools:generateBehaviour", e);
+            @Override
+            public VanillaBehaviour get() {
+                VanillaBehaviour data = retained;
+                if (data == null) {
+                    // Two threads may both trim on the first call: equal values, one is kept
+                    retained = data = bundled().retain(versions);
+                }
+                return data;
             }
+        };
+    }
+
+    /**
+     * Loads the generated classes and builds the values. By name, not by a reference: the library compiles without the
+     * generated package, so the generator (which runs on the compiled library) can always write it again (docs/updating.md).
+     */
+    private static VanillaBehaviour load() {
+        try {
+            return (VanillaBehaviour) Class.forName(GENERATED).getMethod("load").invoke(null);
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException("The generated behaviour data " + GENERATED + " is missing or broken: run "
+                + "./gradlew :tools:generateBehaviour", e);
         }
     }
 
@@ -103,6 +137,57 @@ public final class VanillaBehaviour {
             }
         }
         return null;
+    }
+
+    /**
+     * The values a set of data versions uses: the versions they {@linkplain #version resolve to} and the marks of those. The
+     * values themselves are shared with this instance, not copied.
+     *
+     * @param served the data versions to keep the values of
+     * @return the values of those versions only; this instance if they use all of its versions
+     */
+    public @NonNull VanillaBehaviour retain(@NonNull Collection<DataVersion> served) {
+        boolean[] used = new boolean[versions.size()];
+        for (DataVersion version : served) {
+            VanillaVersion values = version(version);
+            if (values != null) {
+                used[versions.indexOf(values)] = true;
+            }
+        }
+        // Old position -> new position, -1 for a version none of them uses
+        int[] kept = new int[versions.size()];
+        List<VanillaVersion> retained = new ArrayList<>();
+        for (int i = 0; i < kept.length; i++) {
+            kept[i] = used[i] ? retained.size() : -1;
+            if (used[i]) {
+                retained.add(versions.get(i));
+            }
+        }
+        if (retained.size() == versions.size()) {
+            return this;
+        }
+        // A mark holds for consecutive versions, so for consecutive kept ones too: from the first kept in its range to the last
+        Map<MarkKey, List<Mark>> retainedMarks = new HashMap<>();
+        marks.forEach((key, list) -> {
+            List<Mark> retainedList = new ArrayList<>();
+            for (Mark mark : list) {
+                int from = -1;
+                int to = -1;
+                for (int i = mark.from(); i <= mark.to(); i++) {
+                    if (kept[i] != -1) {
+                        from = from == -1 ? kept[i] : from;
+                        to = kept[i];
+                    }
+                }
+                if (from != -1) {
+                    retainedList.add(new Mark(mark.alternative(), mark.value(), from, to));
+                }
+            }
+            if (!retainedList.isEmpty()) {
+                retainedMarks.put(key, List.copyOf(retainedList));
+            }
+        });
+        return new VanillaBehaviour(List.copyOf(retained), Map.copyOf(retainedMarks), defaults);
     }
 
     /**

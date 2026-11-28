@@ -43,6 +43,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
+import java.util.function.Supplier;
 
 /**
  * Entry point: vanilla Bedrock data for every supported version, and the palettes compiled from it.
@@ -111,6 +112,8 @@ public final class Paletter {
     /** Whether {@link #releaseCompileData} ran. */
     private volatile boolean compileDataReleased;
     private final BlockInterner blockInterner = new BlockInterner();
+    /** The bundled behaviour values of the served versions, or none ({@link #noBehaviour()}). */
+    private final Supplier<VanillaBehaviour> behaviourData;
     private volatile CanonicalBlocks canonicalBlocks;
     private volatile CanonicalItems canonicalItems;
 
@@ -135,6 +138,7 @@ public final class Paletter {
         this.reports = builder.reports;
         this.failOn = builder.failOn;
         this.globalLayers = List.copyOf(builder.layers);
+        this.behaviourData = behaviour ? VanillaBehaviour.bundled(versions) : Paletter::noBehaviour;
     }
 
     /**
@@ -484,7 +488,7 @@ public final class Paletter {
     private Palette vanillaPalette(DataVersion version) {
         return vanilla.computeIfAbsent(version,
             key -> PaletteCompiler.vanilla(vanillaData(key), canonicalBlocks(), canonicalItems(), blockInterner,
-                fallbacks, vanillaContent, creativeOrdering, behaviour ? VanillaBehaviour::bundled : Paletter::noBehaviour,
+                fallbacks, vanillaContent, creativeOrdering, behaviourData,
                 sourceData.voxelShapes()));
     }
 
