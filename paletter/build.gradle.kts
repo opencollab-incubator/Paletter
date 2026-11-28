@@ -1,5 +1,5 @@
 // Published: paletter.publish-conventions (POM, repositories, strict Javadoc), paletter.api-conventions (module-info,
-// API dump, binary compatibility). See docs/releasing.md and docs/api.md.
+// binary compatibility). See docs/releasing.md and docs/api.md.
 plugins {
     id("paletter.publish-conventions")
     id("paletter.api-conventions")

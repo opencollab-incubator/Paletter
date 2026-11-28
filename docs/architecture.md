@@ -82,5 +82,4 @@ diff, then `./gradlew build`. New components show up as gaps in `data/model/cove
 
 **Adding a layer feature.** Add the builder method, accessor, Javadoc and `@since` to `PaletteLayer` (or to
 `Paletter.Builder` for a policy). Apply it in the matching stage of `PaletteCompiler`, record changes in `PaletteReport`,
-and test it against every bundled version next to `LayerTest` and `CustomContentTest`. Run `:paletter:apiDump` and
-commit `paletter/api/paletter.api`.
+and test it against every bundled version next to `LayerTest` and `CustomContentTest`.

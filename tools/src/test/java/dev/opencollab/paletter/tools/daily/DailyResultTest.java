@@ -116,6 +116,6 @@ class DailyResultTest {
 
     @Test
     void thePathsOfAPatch() {
-        assertEquals(List.of("data/a.json", "paletter/api/paletter.api"), DailyResult.paths(diff("data/a.json") + diff("paletter/api/paletter.api")));
+        assertEquals(List.of("data/a.json", "paletter/src/generated/A.java"), DailyResult.paths(diff("data/a.json") + diff("paletter/src/generated/A.java")));
     }
 }

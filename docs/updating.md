@@ -25,8 +25,8 @@ The Gradle tasks are the commands with their usual arguments:
 ## a. A new BDS release or preview appeared
 
 `bds-data.yml` runs daily (05:17 UTC) and captures only a build it does not know yet (`daily decide`, see
-[data-pipeline.md](data-pipeline.md#the-daily-check)): `update --channel release|preview`, then `generateComponentApi`,
-`:paletter:apiDump` and `:paletter-recipes:apiDump`. New data becomes a pull request from `bds-data/<channel>` with data and generated paths only; a
+[data-pipeline.md](data-pipeline.md#the-daily-check)): `update --channel release|preview`, then `generateComponentApi`
+and a compile of both modules. New data becomes a pull request from `bds-data/<channel>` with data and generated paths only; a
 failure becomes an issue, retried once the next day and then left until a new commit or build (`force` re-runs it). If the patch changes an add-on input
 (`components.json`, `fixtures.json`, `bds-feedback.json`, `bds-keys.json`) the pull request says so at the top: label it
 `recapture` before merging (section b). Nothing recaptures by itself.
@@ -95,7 +95,7 @@ add-ons. After a change to the model, fixtures, `bds-feedback.json` or the add-o
   `components.json` or `bds-keys.json`; the artifact `recapture-guard-diff` has them), commit that change and run again
   until a pass changes nothing.
 - Local equivalent: the same commands ([data-pipeline.md](data-pipeline.md#full-recapture)): `recapture plan --output
-  plan.json`, `update --capture-only` per leg, `recapture assemble`, `./gradlew :paletter:apiDump :paletter-recipes:apiDump`.
+  plan.json`, `update --capture-only` per leg, `recapture assemble`, `./gradlew :paletter:classes :paletter-recipes:classes`.
   `./gradlew :tools:generateAddon` rebuilds the add-on.
 
 ## c. A new data version line (e.g. 26.80)
@@ -130,12 +130,12 @@ add-ons. After a change to the model, fixtures, `bds-feedback.json` or the add-o
    needs a hand transform until type-dispatched rules exist.
 4. Run `check-mappings --strict` (Gradle `checkMappings`): integer bits no field explains, unmapped wire paths and
    `linked` fields fail. Capture again so the generator links them; if that is done, add a rule or hand transform.
-5. `components generate`, then `:paletter:apiDump` for an intended API change. Commit `data/model/api-history.json` with
+5. `components generate`. Commit `data/model/api-history.json` with
    the sources: it keeps the existing Java names (docs/data-pipeline.md); a component or field it reports with a
    `warning:` line left the model and keeps a deprecated stand-in, to review. `ComponentConformanceTest` rebuilds every
    accepted variant through the generated API and has no exceptions: close gaps in the model or a transform.
-6. The two remaining golden files (synthetic variants, API dump fixture): `./gradlew :tools:test -PupdateGolden=true`
-   if their tests fail on an intended change, then review the diff. Any model change that
+6. The remaining golden file (synthetic variants): `./gradlew :tools:test -PupdateGolden=true`
+   if its test fails on an intended change, then review the diff. Any model change that
    alters the add-on needs a recapture (section b).
 
 ## e. The Cloudburst protocol needs a new codec

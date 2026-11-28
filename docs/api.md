@@ -65,9 +65,6 @@ stick at 1.26.60. The client's behaviour for Paletter's overrides is unverified 
 Paletter is only published as `1.0.0-SNAPSHOT` so far, so any build may change or remove API. The build keeps API
 changes visible:
 
-- `:paletter:apiCheck` compares the compiled API with the committed dump
-  [`paletter/api/paletter.api`](../paletter/api/paletter.api). After an intended change, run `:paletter:apiDump` and
-  commit the file.
 - `:paletter:apiCompat` runs japicmp against the release named in `paletter/api/released.version`. The file does not
   exist yet, so the check is skipped.
 - `ApiBoundaryTest` checks that no exported signature uses an internal type, that every exported type has `@since`, and

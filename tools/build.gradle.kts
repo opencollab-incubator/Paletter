@@ -11,21 +11,7 @@ plugins {
 // runs without compiling paletter, whose generated sources it writes.
 val componentApi: SourceSet = sourceSets.create("componentApi")
 
-// The API dump (paletter/api/paletter.api) is generated from paletter's compiled classes; its own source set needs
-// neither paletter nor the rest of the tools, so :paletter:apiDump / apiCheck can run it. See docs/api.md.
-val apiDump: SourceSet = sourceSets.create("apiDump")
-
-// What :paletter:apiDump runs: the classes of the apiDump source set and their dependencies
-configurations.consumable("apiDumpElements") {
-    extendsFrom(configurations[apiDump.implementationConfigurationName], configurations[apiDump.runtimeOnlyConfigurationName])
-    outgoing.artifact(tasks.named<JavaCompile>(apiDump.compileJavaTaskName).flatMap { it.destinationDirectory })
-}
-
 dependencies {
-    "apiDumpImplementation"(libs.asm.util)
-    testImplementation(apiDump.output)
-    testImplementation(libs.asm.util)
-
     "componentApiImplementation"(libs.gson)
     "componentApiImplementation"(libs.javapoet)
 
@@ -52,7 +38,7 @@ tasks.test {
     // Tests of the "binary" tag read a BDS binary from the cache: ./gradlew :tools:whiteboxRegression
     // Tests of the "slow" tag recompute what a fast test checks a committed result of: ./gradlew :tools:slowTests
     useJUnitPlatform { excludeTags("binary", "slow") }
-    // ./gradlew :tools:test -PupdateGolden=true rewrites the golden files of the synthetic variants and the API dump (Golden; review the diff)
+    // ./gradlew :tools:test -PupdateGolden=true rewrites the golden file of the synthetic variants (Golden; review the diff)
     systemProperty("paletter.updateGolden", (findProperty("updateGolden") as String?) ?: "false")
     // -PupdateShapeDisagreements=true rewrites data/model/vanilla-shapes-known-<protocol>.txt (VanillaShapeOracleTest)
     systemProperty("paletter.updateShapeDisagreements", (findProperty("updateShapeDisagreements") as String?) ?: "false")

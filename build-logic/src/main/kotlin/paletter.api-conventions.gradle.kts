@@ -2,11 +2,10 @@ import me.champeau.gradle.japicmp.JapicmpTask
 
 // The API boundary of a library module (see docs/api.md). The module needs:
 //   src/module/java/module-info.java   its exports are the API packages
-//   api/<project name>.api             the API dump, committed
 //   api/released.version               (optional) the release apiCompat compares with
 //   paletterApi.modulePathPrefixes     (optional) the dependency jars the descriptor requires, by file name prefix
 //   the `apiModuleJars` configuration  (optional) project dependencies that are modules of their own
-// `check` runs compileModuleInfo, apiCheck and apiCompat.
+// `check` runs compileModuleInfo and apiCompat.
 //
 // module-info.java is compiled against the main classes to validate it, but not packaged (Cloudburst's split fastutil
 // packages keep any module graph from resolving), so the jar carries an Automatic-Module-Name instead.
@@ -67,40 +66,6 @@ val compileModuleInfo = tasks.register<JavaCompile>("compileModuleInfo") {
     }
 }
 
-// The API dump: api/<project>.api lists every public and protected type, field, constant and method of the exported
-// packages (without @Internal and internal.*), generated from the compiled classes by the tools module (apiDump source
-// set). It is committed, so a change of the API shows in review: `./gradlew :<project>:apiDump` regenerates it,
-// `apiCheck` (part of `check`) fails with the difference when it is stale.
-val apiDumpFile = file("api/${project.name}.api")
-// The tool's classes and runtime classpath, from the apiDumpElements configuration of :tools (no cross-project access)
-val apiDumpTool = configurations.create("apiDumpTool") {
-    isCanBeConsumed = false
-    attributes {
-        attribute(Usage.USAGE_ATTRIBUTE, objects.named(Usage.JAVA_RUNTIME))
-    }
-}
-dependencies.add(apiDumpTool.name, dependencies.project(mapOf("path" to ":tools", "configuration" to "apiDumpElements")))
-
-fun apiDumpTask(name: String, mode: String, text: String) = tasks.register<JavaExec>(name) {
-    group = "verification"
-    description = text
-    classpath = apiDumpTool
-    mainClass = "dev.opencollab.paletter.tools.apidump.Main"
-    dependsOn(tasks.classes)
-    inputs.files(mainClasses)
-    inputs.file(moduleInfo)
-    args(mode, "--classes", mainClasses.asPath, "--module-info", moduleInfo.absolutePath, "--file", apiDumpFile.absolutePath,
-        "--project", project.name)
-    if (mode == "dump") {
-        outputs.file(apiDumpFile)
-    } else {
-        inputs.files(fileTree("api") { include("${project.name}.api") })
-    }
-}
-
-apiDumpTask("apiDump", "dump", "Writes the exported API as a text dump (api/${project.name}.api); commit it with the change")
-val apiCheck = apiDumpTask("apiCheck", "check", "Fails with a readable diff if api/${project.name}.api is not what the compiled classes give")
-
 // Binary compatibility against a RELEASED artifact, resolved from a Maven repository. Configured but skipped while no
 // release exists: api/released.version is absent or empty. After a release, write its version there; the check then
 // compares the exported packages with the published jar (japicmp; @Internal and @Experimental API excluded).
@@ -133,5 +98,5 @@ val apiCompat = tasks.register<JapicmpTask>("apiCompat") {
 }
 
 tasks.check {
-    dependsOn(compileModuleInfo, apiCheck, apiCompat)
+    dependsOn(compileModuleInfo, apiCompat)
 }

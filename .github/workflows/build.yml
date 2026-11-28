@@ -31,7 +31,7 @@ jobs:
         with:
           # Only main writes the Gradle cache; pull requests (also from forks) and dispatched builds only read it
           cache-read-only: ${{ github.ref != 'refs/heads/main' }}
-      # build runs check: all tests, the Javadoc, the API dumps, the generated code (checkConstants, checkComponentApi, checkBehaviour,
+      # build runs check: all tests, the Javadoc, the generated code (checkConstants, checkComponentApi, checkBehaviour,
       # checkBlocks, checkVoxelShapes), the recipe bundles (checkRecipes), builds.txt and builds.md (checkBuilds), the
       # white-box coverage report (checkWhitebox), checkMappings (every captured bit and wire path is explained), checkData (fallback
       # coverage of the bundled versions) and checkReleaseDependencies (no floating snapshot in what is published).

@@ -30,7 +30,7 @@ No other secrets are used: `javadoc.yml` pushes with `GITHUB_TOKEN`.
 created by the first run of `javadoc.yml` (a push to `main`).
 
 **Branch protection** for `main`: require the `build` check of `build.yml`. Its `./gradlew build` runs the tests, the
-Javadoc, the examples, the API dump check and the checks of the generated code and data.
+Javadoc, the examples and the checks of the generated code and data.
 
 **Dependabot** (`.github/dependabot.yml`) proposes action and Gradle updates weekly. The Cloudburst and opencollab
 snapshots are left out: they follow Geyser's `gradle/libs.versions.toml` by hand.
@@ -56,7 +56,7 @@ applying both):
   license, organization, developers, SCM, issues and CI. It also sets the bytecode level (`paletter.javaTarget` in
   `gradle.properties`, built with JDK 21 everywhere), the strict Javadoc (every doclint group including `missing`,
   warnings are errors) and the checks below.
-- `paletter.api-conventions`: `module-info.java` validation, the API dump (`apiDump`/`apiCheck`) and `apiCompat`.
+- `paletter.api-conventions`: `module-info.java` validation and `apiCompat`.
 
 Coordinates: `group` and `version` in the root `gradle.properties`; the artifact id is the project name (`paletter`,
 `paletter-recipes`).

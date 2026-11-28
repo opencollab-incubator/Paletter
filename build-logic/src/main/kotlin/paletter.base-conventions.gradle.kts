@@ -52,7 +52,7 @@ tasks.withType<Test>().configureEach {
     // data changed
     val root = layout.settingsDirectory
     jvmArgumentProviders.add(RepositoryRootProperty(root.asFile))
-    for (dir in listOf("data", "paletter/src", "paletter/api")) {
+    for (dir in listOf("data", "paletter/src")) {
         inputs.dir(root.dir(dir)).withPathSensitivity(PathSensitivity.RELATIVE).withPropertyName("repository $dir")
     }
     // The API boundary tests read their module's build script

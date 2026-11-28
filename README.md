@@ -168,8 +168,7 @@ Java 21 or newer.
 
 ## Status
 
-Until the first release the API can change without a deprecation period. The build already tracks API changes
-(`paletter/api/paletter.api`), so every change is visible in review.
+Until the first release the API can change without a deprecation period.
 
 Bundled versions ([versions.txt](paletter/src/main/resources/paletter/versions.txt)): 26.30, 26.40, 26.50, 26.60 and
 the 26.70 preview (served only with `Paletter.builder().previews(true)`). Known gaps:
