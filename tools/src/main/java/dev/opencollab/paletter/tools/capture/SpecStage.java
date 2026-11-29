@@ -1,5 +1,7 @@
 package dev.opencollab.paletter.tools.capture;
 
+import java.util.Set;
+import dev.opencollab.paletter.tools.Json;
 import dev.opencollab.paletter.tools.acquire.BuildTable;
 import dev.opencollab.paletter.tools.pipeline.UpdateContext;
 import dev.opencollab.paletter.tools.verify.Report;
@@ -124,30 +126,32 @@ public final class SpecStage {
             String earlier = own ? "the committed capture of " + previousBuild : previousBuild;
             Map<String, List<SpecDiff.Change>> byComponent = new java.util.TreeMap<>();
             changes.forEach(change -> byComponent.computeIfAbsent(change.component(), k -> new ArrayList<>()).add(change));
-            ctx.compared(changes.isEmpty(), "Spec capture values",
-                changes.isEmpty() ? "every one of the " + pairing.variants() + " variants both were given alike sent as in " + earlier
-                    : changes.size() + " leaves in " + byComponent.size() + " components differ from " + earlier + ", variant by variant ("
-                    + pairing.variants() + " variants compared)");
-            List<String> lines = new ArrayList<>();
-            byComponent.forEach((component, list) -> {
-                long values = list.stream().filter(SpecDiff.Change::valueChange).count();
-                // Against this build's own capture BDS answers differently now: no new protocol window to check
-                String how = own ? "BDS sends it differently from the committed capture of this build: re-capture and review"
-                    : transformOf(component) != null ? "its hand transform `Transforms." + transformOf(component) + "` needs a protocol check"
-                    : "the inferred mapping gets a protocol window (regenerate with :tools:inferMappings and :tools:generateComponentApi)";
-                if (!own) {
-                    ctx.report.wireChanges.add("spec capture vs " + earlier + ": " + component + ": " + list.size() + " leaves differ (" + values
-                        + " with another value); " + how);
-                }
-                lines.add("- `" + component + "`: " + how);
-                list.stream().limit(6).forEach(change -> lines.add("  - " + change));
-                if (list.size() > 6) {
-                    lines.add("  - ... " + (list.size() - 6) + " more");
-                }
-            });
-            if (!lines.isEmpty()) {
-                ctx.report.evidence("Components", lines);
-                ctx.report.action(own ? "re-capture this build and review these components" : "review the protocol windows of these components");
+            ctx.compared(changes.isEmpty(), "Spec capture values", changes.isEmpty() ? "same as " + earlier + " (" + pairing.variants() + " variants)"
+                : fieldChanges(changes).size() + " field changes in " + byComponent.size() + " components since " + earlier);
+            if (!changes.isEmpty()) {
+                List<String> table = new ArrayList<>(List.of("| Component | Field | Before | After | Scope | Experiment |", "|---|---|---|---|---|---|"));
+                List<String> toggles = newToggles(previous, out);
+                fieldChanges(changes).forEach((key, list) -> {
+                    Set<String> components = new java.util.TreeSet<>(list.stream().map(SpecDiff.Change::component).toList());
+                    String component = components.size() == 1 ? "`" + components.iterator().next() + "`" : "";
+                    String scope = components.size() == 1 ? list.size() + " variants" : components.size() + " components, " + list.size() + " variants";
+                    String experiment = components.size() > 1 ? String.join(", ", toggles) : "";
+                    table.add("| " + component + " | `" + key.get(0) + "` | " + cell(key.get(1)) + " | " + cell(key.get(2)) + " | " + scope + " | " + experiment + " |");
+                });
+                ctx.report.evidence("Fields", table);
+                List<String> components = new ArrayList<>();
+                byComponent.forEach((component, list) -> {
+                    String transform = transformOf(component);
+                    String what = own ? "`" + component + "`: sent differently than in the committed capture of this build"
+                        : transform != null ? "`" + component + "`: check the protocol of its hand transform `" + transform + "`"
+                        : "New version of `" + component + "` detected";
+                    components.add("- " + what);
+                    if (!own) {
+                        ctx.report.wireChanges.add(what.replace("`", ""));
+                    }
+                });
+                ctx.report.evidence("Components", components);
+                ctx.report.action(own ? "re-capture this build" : "regenerate: `./gradlew :tools:inferMappings :tools:generateComponentApi`");
             }
             // What BDS accepts and logs: a variant both builds were given that one accepts and the other rejects, or
             // that logs other lines
@@ -300,5 +304,33 @@ public final class SpecStage {
         if (!gaps.isEmpty()) {
             report.action("import a data version for each build (decided by hand)", "Builds", gaps.stream().map(gap -> "- " + gap).toList());
         }
+    }
+
+    /** The changes by field and values: one entry per {@code [path, before, after]}, over every component and variant. */
+    private static Map<List<String>, List<SpecDiff.Change>> fieldChanges(List<SpecDiff.Change> changes) {
+        Map<List<String>, List<SpecDiff.Change>> fields = new java.util.LinkedHashMap<>();
+        changes.forEach(change -> fields.computeIfAbsent(java.util.Arrays.asList(change.path(), change.before(), change.after()),
+            k -> new ArrayList<>()).add(change));
+        return fields;
+    }
+
+    private static String cell(String value) {
+        return value == null ? "not sent" : "`" + value.replace("|", "\\|") + "`";
+    }
+
+    /** The experiments the later spec capture's world had on and the earlier one's had not. */
+    private static List<String> newToggles(Path earlier, Path later) throws IOException {
+        List<String> before = toggles(earlier);
+        return toggles(later).stream().filter(toggle -> !before.contains(toggle)).toList();
+    }
+
+    private static List<String> toggles(Path capture) throws IOException {
+        Path file = capture.resolve("capture.json");
+        if (!Files.exists(file)) {
+            return List.of();
+        }
+        JsonObject json = Json.object(file);
+        return json.has("experiments") ? json.getAsJsonArray("experiments").asList().stream()
+            .map(toggle -> toggle.getAsString().replace("=true", "")).filter(toggle -> !toggle.endsWith("=false")).toList() : List.of();
     }
 }

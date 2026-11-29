@@ -275,7 +275,7 @@ class SchemaTest {
             + " \"faces\": [\"maxItems 6\", \"minItems 2\"], \"kind\": [\"values 'water', 'mud'\"], \"other\": [\"max 3\"]}}").getAsJsonObject();
         List<String> disputes = schema.disputes(log);
         assertEquals(3, disputes.size(), disputes.toString());
-        assertTrue(disputes.contains("item:minecraft:test power: the content log says `range 0 20`, the schema `range 0 15`"), disputes.toString());
+        assertTrue(disputes.contains("| `item:minecraft:test` | `power` | `range 0 15` | `range 0 20` |"), disputes.toString());
         assertTrue(disputes.stream().anyMatch(d -> d.contains("faces") && d.contains("minItems 2") && d.contains("`minItems 1`")), disputes.toString());
         assertTrue(disputes.stream().anyMatch(d -> d.contains("kind") && d.contains("values 'water', 'mud'")), disputes.toString());
         // The facts the generator reads: the schema's replace the log's of the family, the log's others stay

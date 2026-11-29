@@ -17,6 +17,7 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
 
 /** The Script API dump and the BDS schema against the committed ones. */
@@ -134,9 +135,11 @@ public final class ScriptApiStage {
             List<String> disputes = Files.exists(feedback)
                 ? schema.disputes(JsonParser.parseString(Files.readString(feedback, StandardCharsets.UTF_8)).getAsJsonObject()) : List.of();
             ctx.report.check(disputes.isEmpty() ? Report.Status.PASS : Report.Status.DIFF, "BDS schema vs content log",
-                disputes.isEmpty() ? "no limit or value the log and the schema disagree on" : disputes.size() + " disputes, the add-on tests both");
+                disputes.isEmpty() ? "agree" : disputes.size() + (disputes.size() == 1 ? " field" : " fields"));
             if (!disputes.isEmpty()) {
-                ctx.report.evidence("Schema and content log disagree", disputes.stream().map(line -> "- " + line).toList());
+                List<String> table = new ArrayList<>(List.of("| Component | Field | Schema | BDS log |", "|---|---|---|---|"));
+                table.addAll(disputes);
+                ctx.report.evidence("Fields", table);
             }
             ctx.stage(ctx.bdsData.resolve(build).resolve(Schema.FILE), SchemaExtract.render(extract).getBytes(StandardCharsets.UTF_8), "BDS schema " + build);
             return schema;

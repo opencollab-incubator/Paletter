@@ -286,24 +286,21 @@ public final class CaptureStage {
             give ? 300 : 90, runs.netherNet, give);
         ctx.report.check(Report.Status.PASS, what, (summary.blockNetworkIdsHashed() ? "hashed" : "sequential") + " block ids; protocol "
             + summary.protocol() + (summary.nativeCodec() ? "" : ", decoded with the " + summary.codecProtocol() + " codec"));
-        if (!summary.nativeCodec() && !codecReported) {
+        if (ctx.report.versionLine == null) {
             // Once: every capture of the run decodes with the same codec
-            codecReported = true;
-            runs.codecProtocol = summary.codecProtocol();
-            ctx.report.header.put("Protocol codec", codecNote(summary.protocol(), summary.codecProtocol()));
-            ctx.report.check(Report.Status.DIFF, "Protocol codec", "no codec for " + summary.protocol() + " in the protocol library, "
-                + "captures decoded with the " + summary.codecProtocol() + " codec: update it and rerun");
+            ctx.report.versionLine = versionLine(runs.bdsVersion, summary.protocol(), summary.codecProtocol());
+            if (!summary.nativeCodec()) {
+                runs.codecProtocol = summary.codecProtocol();
+            }
         }
         return summary;
     }
 
-    /** The report header for a capture decoded with another protocol's codec, null for the native one. */
-    public static String codecNote(int protocol, int codecProtocol) {
-        return protocol == codecProtocol ? null : "captures of protocol " + protocol + " decoded with the " + codecProtocol + " codec (codecProtocol in capture.json)";
+    /** The first line of the report: the build, its protocol and the codec the captures were decoded with. */
+    public static String versionLine(String build, int protocol, int codecProtocol) {
+        return "Version " + build + " · protocol " + protocol + " · Cloudburst codec used: " + codecProtocol
+            + (protocol == codecProtocol ? "" : " (newer codec missing)");
     }
-
-    /** Whether the missing protocol codec is reported already. */
-    private boolean codecReported;
 
     void hashCheck(String label, Capture.Summary summary) {
         if (!summary.traitStatesUnknown().isEmpty()) {

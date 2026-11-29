@@ -1,5 +1,10 @@
 package dev.opencollab.paletter.tools.capture;
 
+import java.util.TreeSet;
+import java.util.Objects;
+import java.util.ArrayList;
+import com.google.gson.JsonParser;
+import com.google.gson.JsonElement;
 import dev.opencollab.paletter.tools.pipeline.UpdateContext;
 import dev.opencollab.paletter.tools.verify.Report;
 import com.google.gson.JsonObject;
@@ -109,7 +114,7 @@ public final class BehaviourStage {
         } else {
             ctx.report.fail(name, error);
         }
-        ctx.report.action("run `" + name.toLowerCase(Locale.ROOT).replace(' ', '-') + "` by hand for this build (see the log in the work directory)");
+        ctx.report.action("run `capture " + name.toLowerCase(Locale.ROOT).replace(" ", "-") + "` by hand for this build");
     }
 
     /** Whether a committed file says the same as what this run captured. */
@@ -134,8 +139,9 @@ public final class BehaviourStage {
         BehaviourProbe.run(ctx.root, build, ctx.preview, server, null, ctx.port, ctx.timeout, log);
         BehaviourProbe.Measured measured = BehaviourProbe.fromConsole(ctx.root, log);
         requireBuild(build, ctx.preview, measured.version());
-        boolean changed = compareAndStage(build, "Behaviour probe", PROBE_CAPTURE, "Build ID " + measured.build(),
-            committed -> BehaviourProbe.sameCapture(Files.readString(committed), measured.capture()), measured.capture().getBytes(StandardCharsets.UTF_8));
+        boolean changed = compareAndStage(build, "Behaviour probe", PROBE_CAPTURE, "measured",
+            committed -> BehaviourProbe.sameCapture(Files.readString(committed), measured.capture()), measured.capture().getBytes(StandardCharsets.UTF_8),
+            committed -> changes(JsonParser.parseString(Files.readString(committed)), JsonParser.parseString(measured.capture()), ""));
         // The log carries timestamps: it follows the capture, so an unchanged measurement is no change
         if (changed) {
             ctx.stage(ctx.buildDirectory.resolve(PROBE_LOG), measured.log().getBytes(StandardCharsets.UTF_8), "behaviour probe log " + build);
@@ -167,6 +173,17 @@ public final class BehaviourStage {
      * @return whether the capture was staged
      */
     boolean compareAndStage(String build, String name, String relative, String what, Comparison same, byte[] content) throws IOException {
+        return compareAndStage(build, name, relative, what, same, content, null);
+    }
+
+    /** The values that differ, as rows of a {@code | Value | Before | After |} table. */
+    interface Changes {
+        List<String> rows(Path committed) throws IOException;
+    }
+
+    /** @param changes what differs, for the report; null to only say that it differs */
+    boolean compareAndStage(String build, String name, String relative, String what, Comparison same, byte[] content,
+                            Changes changes) throws IOException {
         String from = ctx.against != null ? ctx.against : UpdateContext.baseline(build, ctx.committedBuilds(relative));
         Path baseline = from == null ? null : ctx.bdsData.resolve(from).resolve(relative);
         Path own = ctx.buildDirectory.resolve(relative);
@@ -176,12 +193,38 @@ public final class BehaviourStage {
             unchanged = false;
         } else {
             boolean alike = same.same(baseline);
-            ctx.compared(alike, name, what + "; " + (alike ? "same as" : "differs from") + " the committed capture of " + from);
+            if (!alike && changes != null) {
+                List<String> rows = changes.rows(baseline);
+                ctx.compared(false, name, rows.size() + (rows.size() == 1 ? " value" : " values") + " changed since " + from);
+                List<String> table = new ArrayList<>(List.of("| Value | " + from + " | " + build + " |", "|---|---|---|"));
+                table.addAll(rows);
+                ctx.report.evidence("Values", table);
+            } else {
+                ctx.compared(alike, name, what + "; " + (alike ? "same as" : "differs from") + " " + from);
+            }
             unchanged = from.equals(build) ? alike : Files.exists(own) && same.same(own);
         }
         if (!unchanged) {
             ctx.stage(own, content, name.toLowerCase(Locale.ROOT) + " " + build);
         }
         return !unchanged;
+    }
+
+    /** The leaves of two JSON trees that differ, the build stamp ({@code bds}) aside: {@code | `path` | before | after |}. */
+    static List<String> changes(JsonElement a, JsonElement b, String path) {
+        List<String> rows = new ArrayList<>();
+        if (a instanceof JsonObject x && b instanceof JsonObject y) {
+            Set<String> keys = new TreeSet<>(x.keySet());
+            keys.addAll(y.keySet());
+            for (String key : keys) {
+                if (path.isEmpty() && key.equals("bds")) {
+                    continue;
+                }
+                rows.addAll(changes(x.get(key), y.get(key), path.isEmpty() ? key : path + "." + key));
+            }
+        } else if (!Objects.equals(a, b)) {
+            rows.add("| `" + path + "` | " + (a == null ? "" : "`" + a + "`") + " | " + (b == null ? "" : "`" + b + "`") + " |");
+        }
+        return rows;
     }
 }

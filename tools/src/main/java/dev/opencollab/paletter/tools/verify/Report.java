@@ -63,6 +63,8 @@ public final class Report {
     private final String title;
     /** The command that wrote the report: its generated marker. */
     public String generatedBy;
+    /** The line under the title: the build, its protocol and the codec used (see {@code CaptureStage#versionLine}). */
+    public String versionLine;
 
     public Report(String title) {
         this.title = title;
@@ -187,6 +189,9 @@ public final class Report {
             out.append(GENERATED_PREFIX).append(generatedBy).append(GENERATED_SUFFIX).append("\n\n");
         }
         out.append("# ").append(title).append("\n\n");
+        if (versionLine != null) {
+            out.append(versionLine).append("\n\n");
+        }
         out.append(verdict()).append("\n\n");
         if (against != null) {
             // A history check: whether this build's captures are the same as the earlier build's, and what differs

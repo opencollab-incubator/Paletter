@@ -101,9 +101,24 @@ public final class ExperimentReportStage {
                 }
             });
             boolean same = new TreeMap<>(data.experiments()).equals(marks);
+            List<String> rows = new ArrayList<>();
+            Set<String> toggles = new TreeSet<>(data.experiments().keySet());
+            toggles.addAll(marks.keySet());
+            for (String toggle : toggles) {
+                ExperimentContent before = data.experiments().get(toggle);
+                ExperimentContent after = marks.get(toggle);
+                if (!java.util.Objects.equals(before, after)) {
+                    rows.add("| `" + toggle + "` | " + (before == null ? "new" : after == null ? "removed" : "content changed") + " |");
+                }
+            }
             ctx.notCompared(same, "Experiment marks vs bundled " + runs.bundledName,
-                same ? "identical" : "bundled " + new TreeSet<>(data.experiments().keySet()) + ", captured " + marks.keySet(),
+                same ? "identical" : rows.size() + (rows.size() == 1 ? " experiment" : " experiments"),
                 "the experiment content is compared build to build in the experiment record");
+            if (!same) {
+                List<String> table = new ArrayList<>(List.of("| Experiment | Change |", "|---|---|"));
+                table.addAll(rows);
+                ctx.report.evidence("Experiments", table);
+            }
             Files.write(file, BundledFiles.bytes(data.withExperiments(marks)));
         }
     }

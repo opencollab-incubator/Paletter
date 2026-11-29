@@ -3,20 +3,20 @@ package dev.opencollab.paletter.tools.verify;
 import dev.opencollab.paletter.tools.capture.CaptureStage;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class CodecReportTest {
     @Test
-    void reportNamesTheCodecOfADecodedCapture() {
+    void theFirstLineNamesTheVersionTheProtocolAndTheCodec() {
         Report report = new Report("t");
-        report.header.put("Protocol codec", CaptureStage.codecNote(2259, 2225));
+        report.versionLine = CaptureStage.versionLine("1.26.70.26", 2259, 2225);
         String markdown = report.render();
-        assertTrue(markdown.contains("- **Protocol codec**: captures of protocol 2259 decoded with the 2225 codec"), markdown);
+        assertTrue(markdown.startsWith("# t\n\nVersion 1.26.70.26 · protocol 2259 · Cloudburst codec used: 2225 (newer codec missing)\n"), markdown);
     }
 
     @Test
-    void aNativeCodecHasNoNote() {
-        assertNull(CaptureStage.codecNote(2225, 2225));
+    void aNativeCodecIsNoGap() {
+        assertEquals("Version 1.26.63.1 · protocol 2225 · Cloudburst codec used: 2225", CaptureStage.versionLine("1.26.63.1", 2225, 2225));
     }
 }
