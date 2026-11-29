@@ -1,7 +1,7 @@
 package dev.opencollab.paletter.tools.model;
 
+import dev.opencollab.paletter.tools.Json;
 import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 
@@ -27,7 +27,7 @@ public record Model(String source, String commit, String license, Map<String, St
              List<Component> components, List<FormatNote> formatNotes) {
     /** The marker every generated JSON file carries as its first key; readers ignore it. */
     public static final String GENERATED_KEY = "_generated";
-    public static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
+    public static final Gson GSON = Json.PRETTY;
 
     /**
      * @param id        {@code <kind>:<name>}, e.g. {@code item:minecraft:durability}, {@code block:description},

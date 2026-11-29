@@ -215,10 +215,6 @@ checkMappings.configure {
     mustRunAfter(inferMappings, generateComponentApi)
 }
 
-// What older bundled versions lack of the newest one (fallback coverage); fails on problems of the bundled data
-val checkData = cliTask("checkData", "verification",
-    "Fails on problems of the bundled data: what older bundled versions lack of the newest one", "verify", "data", check = true)
-
 // What the code of a build can send that its captures do not show (docs/data-pipeline.md, "White-box discovery"). Reads
 // only committed facts and captures, never a BDS binary, and fails on a stale report, not on a gap (that is --strict).
 val checkWhitebox = cliTask("checkWhitebox", "verification",
@@ -233,7 +229,7 @@ val checkRecipes = cliTask("checkRecipes", "verification",
     "Fails if the bundled recipes are not what the recipe captures in data/bds give", "import", "recipes", "--check", check = true)
 
 tasks.named("check") {
-    dependsOn(checkConstants, checkBehaviour, checkBlocks, checkVoxelShapes, checkComponentApi, checkMappings, checkData, checkWhitebox, checkBuilds, checkRecipes)
+    dependsOn(checkConstants, checkBehaviour, checkBlocks, checkVoxelShapes, checkComponentApi, checkMappings, checkWhitebox, checkBuilds, checkRecipes)
 }
 
 // The white-box analysis of a cached BDS binary against the committed whitebox.json. Explicit only (not in check or

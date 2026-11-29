@@ -1,7 +1,6 @@
 package dev.opencollab.paletter.tools.importer.behaviour;
 
 import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -13,7 +12,7 @@ import java.util.Map;
  * hundreds of small entries stays readable and diffs by entry.
  */
 public final class Json {
-    private static final Gson GSON = new GsonBuilder().disableHtmlEscaping().create();
+    private static final Gson GSON = dev.opencollab.paletter.tools.Json.COMPACT;
     private static final int INLINE = 150;
 
     private Json() {

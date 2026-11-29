@@ -1,6 +1,6 @@
 package dev.opencollab.paletter.tools.verify.whitebox;
 
-import com.google.gson.GsonBuilder;
+import dev.opencollab.paletter.tools.Json;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -54,24 +54,8 @@ public final class Whitebox {
         return platform.equals("linux") ? FILE : "whitebox." + platform + ".json";
     }
 
-    /** The newest {@code file} in {@code data/bds} of a build older than {@code version}, or null. */
-    public static Path previous(Path bds, String version, String file) throws IOException {
-        Path result = null;
-        if (!Files.isDirectory(bds)) {
-            return null;
-        }
-        try (var builds = Files.list(bds)) {
-            for (Path build : builds.sorted((a, b) -> Versions.compare(a.getFileName().toString(), b.getFileName().toString())).toList()) {
-                if (Versions.compare(build.getFileName().toString(), version) < 0 && Files.isRegularFile(build.resolve(file))) {
-                    result = build.resolve(file);
-                }
-            }
-        }
-        return result;
-    }
-
     public static String json(JsonObject facts) {
-        return new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(facts) + "\n";
+        return Json.PRETTY.toJson(facts) + "\n";
     }
 
     public static JsonObject parse(Path file) throws IOException {

@@ -1,11 +1,11 @@
 package dev.opencollab.paletter.tools.capture;
 
+import dev.opencollab.paletter.tools.Json;
 import dev.opencollab.paletter.tools.acquire.CapturePlatform;
 import dev.opencollab.paletter.tools.Layout;
 import dev.opencollab.paletter.tools.acquire.BdsDistribution;
 import dev.opencollab.paletter.tools.acquire.BdsServer;
 import dev.opencollab.paletter.tools.generate.constants.ConstantsGenerator;
-import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -210,7 +210,7 @@ public final class SpecCapture {
             JsonArray echoed = new JsonArray();
             summary.experiments().forEach(echoed::add);
             metadata.add("experiments", echoed);
-            Files.writeString(out.resolve("capture.json"), new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(metadata) + "\n");
+            Files.writeString(out.resolve("capture.json"), Json.PRETTY.toJson(metadata) + "\n");
             if (evidence != null) {
                 Map<String, Map<String, Leaf>> leaves = leaves(out);
                 Map<String, List<String>> log = logByVariant(contentLog, generator, new ArrayList<>());

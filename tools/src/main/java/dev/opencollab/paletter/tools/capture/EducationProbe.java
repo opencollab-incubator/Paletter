@@ -1,7 +1,7 @@
 package dev.opencollab.paletter.tools.capture;
 
+import dev.opencollab.paletter.tools.Json;
 import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -42,7 +42,7 @@ import java.util.TreeSet;
  */
 public final class EducationProbe {
     private static final String WORLD = "paletter_education";
-    private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
+    private static final Gson GSON = Json.PRETTY;
 
     private EducationProbe() {
     }

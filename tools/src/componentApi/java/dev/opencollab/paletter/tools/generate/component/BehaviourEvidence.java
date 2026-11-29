@@ -1,5 +1,7 @@
 package dev.opencollab.paletter.tools.generate.component;
 
+import dev.opencollab.paletter.tools.Json;
+import dev.opencollab.paletter.tools.model.Schema;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -47,10 +49,7 @@ record BehaviourEvidence(String dump, Set<String> blockProperties, Set<String> i
         Map<String, Set<String>> dependent = new TreeMap<>();
         Path dumpFile = newest(root, "behaviour-dump.json.gz");
         if (dumpFile != null) {
-            JsonObject dump;
-            try (InputStream in = new GZIPInputStream(Files.newInputStream(dumpFile))) {
-                dump = JsonParser.parseString(new String(in.readAllBytes(), StandardCharsets.UTF_8)).getAsJsonObject();
-            }
+            JsonObject dump = Json.object(dumpFile);
             blocks.addAll(dump.getAsJsonObject("permutation").keySet());
             blocks.addAll(dump.getAsJsonObject("placed").keySet());
             dump.getAsJsonObject("items").entrySet().forEach(item -> items.addAll(item.getValue().getAsJsonObject().keySet()));
@@ -93,7 +92,7 @@ record BehaviourEvidence(String dump, Set<String> blockProperties, Set<String> i
         try (Stream<Path> builds = Files.list(bds)) {
             return builds.filter(build -> build.getFileName().toString().matches("[0-9.]+")).map(build -> build.resolve(file))
                 .filter(Files::isRegularFile)
-                .max(Comparator.comparing(found -> root.resolve("data/bds").relativize(found).getName(0).toString(), Main::compareVersions))
+                .max(Comparator.comparing(found -> root.resolve("data/bds").relativize(found).getName(0).toString(), Schema::compareVersions))
                 .orElse(null);
         }
     }

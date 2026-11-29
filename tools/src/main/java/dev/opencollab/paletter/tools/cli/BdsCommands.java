@@ -87,7 +87,7 @@ final class BdsCommands {
         public Integer call() throws Exception {
             String bds = build.requireVersion();
             Path file = BdsInventory.write(root(), bds, build.preview(), cache);
-            Path previous = BdsInventory.previous(root().resolve(Layout.BDS), bds);
+            Path previous = Layout.previousBuildWith(root().resolve(Layout.BDS), bds, BdsInventory.FILE);
             if (previous != null) {
                 List<String> diff = BdsInventory.diff(
                     BdsInventory.parse(previous), BdsInventory.parse(file));
@@ -151,7 +151,7 @@ final class BdsCommands {
             Files.writeString(file, Whitebox.json(facts));
             System.out.println("Wrote " + file);
             facts.getAsJsonArray("notes").forEach(note -> Console.inform(note.getAsString()));
-            Path previous = Whitebox.previous(root().resolve(Layout.BDS), bds, name);
+            Path previous = Layout.previousBuildWith(root().resolve(Layout.BDS), bds, name);
             if (previous != null) {
                 List<String> diff = WhiteboxDiff.diff(Whitebox.parse(previous), facts);
                 System.out.println(diff.size() + " changes against " + previous + (diff.isEmpty() ? "" : ":"));

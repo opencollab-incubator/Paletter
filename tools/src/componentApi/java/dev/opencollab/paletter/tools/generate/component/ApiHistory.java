@@ -1,6 +1,6 @@
 package dev.opencollab.paletter.tools.generate.component;
 
-import com.google.gson.GsonBuilder;
+import dev.opencollab.paletter.tools.Json;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -362,7 +362,7 @@ final class ApiHistory {
             sorted.forEach(merged::add);
             out.add(section, merged);
         }
-        return new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(out) + "\n";
+        return Json.PRETTY.toJson(out) + "\n";
     }
 
     private static Stream<ObjType> objects(Comp c) {

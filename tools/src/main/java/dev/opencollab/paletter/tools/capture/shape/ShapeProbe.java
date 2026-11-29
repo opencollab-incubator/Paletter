@@ -1,8 +1,8 @@
 package dev.opencollab.paletter.tools.capture.shape;
 
+import dev.opencollab.paletter.tools.Json;
 import dev.opencollab.paletter.tools.acquire.CapturePlatform;
 import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -55,7 +55,7 @@ public final class ShapeProbe {
     public static final String EXPERIMENT = "voxel_shapes";
     static final String GENERATED = "Captured from BDS by `capture voxel-shapes` (:tools:run, also part of `update`); do not edit by hand";
     private static final String PACK = "paletter_shapes";
-    private static final Gson GSON = new GsonBuilder().disableHtmlEscaping().create();
+    private static final Gson GSON = Json.COMPACT;
 
     private ShapeProbe() {
     }
@@ -192,7 +192,7 @@ public final class ShapeProbe {
         CaptureWriter.addProtocol(metadata, protocol, Capture.codecFor(protocol).getProtocolVersion());
         metadata.addProperty("formatVersion", formatVersion);
         metadata.addProperty("experimentChangesPacket", experimentChanges);
-        Files.writeString(out.resolve("capture.json"), new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(metadata) + "\n");
+        Files.writeString(out.resolve("capture.json"), Json.PRETTY.toJson(metadata) + "\n");
         System.out.println("Wrote " + out);
     }
 

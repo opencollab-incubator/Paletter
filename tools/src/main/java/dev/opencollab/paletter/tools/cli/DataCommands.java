@@ -20,7 +20,7 @@ import java.util.concurrent.Callable;
 
 /**
  * The commands on the committed data, none of which starts BDS: {@code import}, {@code data-diff}, {@code verify},
- * {@code baseline}, {@code export}, {@code verify data}, {@code experiment-marks}, {@code recipes-diff},
+ * {@code baseline}, {@code export}, {@code fallback-gaps}, {@code experiment-marks}, {@code recipes-diff},
  * {@code import recipes}, {@code voxel-shapes}.
  */
 final class DataCommands {
@@ -134,12 +134,13 @@ final class DataCommands {
         }
     }
 
-    @Command(name = "data", description = "Lists what older bundled versions lack of the newest one: new content falls back to unknown "
+    @Command(name = "fallback-gaps", description = "Prints what older bundled versions lack of the newest one: content that falls back to unknown unless a consumer defines a fallback"
         + "unless a consumer defines a fallback (Paletter bundles none), and content older versions only have behind an experiment toggle. Exits with 1 on problems of the data.")
     static final class CheckData extends Rooted implements Callable<Integer> {
         @Override
         public Integer call() throws Exception {
-            return new FallbackGaps(resources()).run() ? 0 : 1;
+            new FallbackGaps(resources()).print();
+            return 0;
         }
     }
 

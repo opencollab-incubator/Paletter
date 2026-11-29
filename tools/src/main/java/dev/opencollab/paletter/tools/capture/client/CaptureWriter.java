@@ -1,10 +1,10 @@
 package dev.opencollab.paletter.tools.capture.client;
 
+import dev.opencollab.paletter.tools.Json;
 import dev.opencollab.paletter.tools.acquire.CapturePlatform;
 import dev.opencollab.paletter.tools.importer.Nbt;
 import dev.opencollab.paletter.tools.importer.Importer;
 import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import org.cloudburstmc.nbt.NbtMap;
@@ -44,7 +44,7 @@ import java.util.TreeSet;
  * against the hashes of that palette, which is only possible because BDS sends hashed ids.
  */
 public final class CaptureWriter {
-    private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
+    private static final Gson GSON = Json.PRETTY;
 
     private final CaptureClient.Result result;
     private final VanillaData reference;
@@ -123,7 +123,7 @@ public final class CaptureWriter {
             }
         }
         for (NbtMap state : palette) {
-            NbtMap previous = statesByHash.putIfAbsent(BlockHashes.hash(state), state);
+            NbtMap previous = statesByHash.putIfAbsent(dev.opencollab.paletter.block.BlockHashes.hash(state), state);
             if (previous != null) {
                 collidingBlocks.add(previous.getString("name"));
                 collidingBlocks.add(state.getString("name"));
@@ -280,7 +280,7 @@ public final class CaptureWriter {
             return entry;
         }
         entry.addProperty("states", states.size());
-        entry.addProperty("defaultHash", Integer.toUnsignedString(BlockHashes.hash(states.getFirst())));
+        entry.addProperty("defaultHash", Integer.toUnsignedString(dev.opencollab.paletter.block.BlockHashes.hash(states.getFirst())));
         entry.addProperty("default", Nbt.snbt(states.getFirst().getCompound("states")).replaceAll("\\s+", " "));
         return entry;
     }

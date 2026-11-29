@@ -2,49 +2,24 @@ package dev.opencollab.paletter.tools.capture.client;
 
 import dev.opencollab.paletter.block.BlockProperty;
 import dev.opencollab.paletter.internal.component.TraitStateTable;
-import dev.opencollab.paletter.tools.importer.Nbt;
 import org.cloudburstmc.nbt.NbtList;
 import org.cloudburstmc.nbt.NbtMap;
 import org.cloudburstmc.nbt.NbtMapBuilder;
 import org.cloudburstmc.nbt.NbtType;
 
 import java.io.ByteArrayOutputStream;
-import java.io.IOException;
-import java.io.UncheckedIOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.TreeMap;
 import java.util.TreeSet;
 
 /**
- * Block network ids as BDS sends them with {@code block-network-ids-are-hashes=true}: FNV-1a 32 of the little endian
- * NBT of {@code {name, states}} (no version tag; state keys sorted, root name empty).
+ * The states of custom blocks as the client enumerates them; their hashes are the library's
+ * {@link dev.opencollab.paletter.block.BlockHashes}.
  */
 public final class BlockHashes {
     private BlockHashes() {
-    }
-
-    static int hash(NbtMap state) {
-        NbtMapBuilder states = NbtMap.builder();
-        new TreeMap<>(state.getCompound("states", NbtMap.EMPTY)).forEach(states::put);
-        NbtMap canonical = NbtMap.builder()
-            .putString("name", state.getString("name"))
-            .putCompound("states", states.build())
-            .build();
-        byte[] bytes;
-        try {
-            bytes = Nbt.writeLe(canonical);
-        } catch (IOException e) {
-            throw new UncheckedIOException(e);
-        }
-        int hash = 0x811c9dc5;
-        for (byte b : bytes) {
-            hash ^= b & 0xff;
-            hash *= 0x01000193;
-        }
-        return hash;
     }
 
     /**

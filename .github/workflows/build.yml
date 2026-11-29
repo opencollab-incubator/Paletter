@@ -33,8 +33,8 @@ jobs:
           cache-read-only: ${{ github.ref != 'refs/heads/main' }}
       # build runs check: all tests, the Javadoc, the generated code (checkConstants, checkComponentApi, checkBehaviour,
       # checkBlocks, checkVoxelShapes), the recipe bundles (checkRecipes), builds.txt and builds.md (checkBuilds), the
-      # white-box coverage report (checkWhitebox), checkMappings (every captured bit and wire path is explained), checkData (fallback
-      # coverage of the bundled versions) and checkReleaseDependencies (no floating snapshot in what is published).
+      # white-box coverage report (checkWhitebox), checkMappings (every captured bit and wire path is explained)
+      # and checkReleaseDependencies (no floating snapshot in what is published).
       # Publishing is publish.yml
       - run: ./gradlew build
       # What publish.yml uploads, into the local repository only: the POMs, sources and Javadoc jars build here too

@@ -1,9 +1,9 @@
 package dev.opencollab.paletter.tools.acquire;
 
+import dev.opencollab.paletter.tools.Json;
 import dev.opencollab.paletter.tools.pipeline.Update;
 import dev.opencollab.paletter.tools.pipeline.UpdateOptions;
 import dev.opencollab.paletter.tools.verify.Report;
-import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -424,7 +424,7 @@ public final class BuildHistory {
             entries.add(build.getKey(), value);
         }
         json.add("builds", entries);
-        writeAtomically(root.resolve(Layout.BDS).resolve(RECORD), new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(json) + "\n");
+        writeAtomically(root.resolve(Layout.BDS).resolve(RECORD), Json.PRETTY.toJson(json) + "\n");
     }
 
     /** Writes a file through a temporary file in its directory and a move, so a crash never leaves half of it. */

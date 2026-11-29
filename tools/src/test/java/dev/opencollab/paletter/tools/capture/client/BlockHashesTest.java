@@ -49,8 +49,8 @@ class BlockHashesTest {
 
     @Test
     void vanillaStates() {
-        assertEquals(2186211206L, Integer.toUnsignedLong(BlockHashes.hash(state("minecraft:dirt", Map.of()))));
-        assertEquals(4172483059L, Integer.toUnsignedLong(BlockHashes.hash(state("minecraft:oak_stairs", Map.of(
+        assertEquals(2186211206L, Integer.toUnsignedLong(dev.opencollab.paletter.block.BlockHashes.hash(state("minecraft:dirt", Map.of()))));
+        assertEquals(4172483059L, Integer.toUnsignedLong(dev.opencollab.paletter.block.BlockHashes.hash(state("minecraft:oak_stairs", Map.of(
             "weirdo_direction", 0, "upside_down_bit", (byte) 0, "minecraft:corner", "none")))));
     }
 
@@ -125,8 +125,8 @@ class BlockHashesTest {
                 setApart.put(name, unsupported);
                 continue;
             }
-            assertEquals(sent.get(name), Integer.toUnsignedLong(BlockHashes.hash(states.getFirst())), name);
-            assertEquals(states.size(), states.stream().map(BlockHashes::hash).distinct().count(), name);
+            assertEquals(sent.get(name), Integer.toUnsignedLong(dev.opencollab.paletter.block.BlockHashes.hash(states.getFirst())), name);
+            assertEquals(states.size(), states.stream().map(dev.opencollab.paletter.block.BlockHashes::hash).distinct().count(), name);
             traitBlocks += block.getCompound("properties").containsKey("traits") ? 1 : 0;
         }
         assertTrue(traitBlocks >= 7 + 3 + 1 + 1, "a block per combination of every trait's enabled_states: " + traitBlocks);

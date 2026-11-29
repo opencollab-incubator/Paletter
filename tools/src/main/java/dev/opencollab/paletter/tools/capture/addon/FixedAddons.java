@@ -1,7 +1,7 @@
 package dev.opencollab.paletter.tools.capture.addon;
 
+import dev.opencollab.paletter.tools.Json;
 import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -30,7 +30,7 @@ import java.util.zip.Deflater;
  * is the output of the first. The components of items and blocks are captured by the spec add-on ({@link AddonGenerator}).
  */
 public final class FixedAddons {
-    private static final Gson PRETTY = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
+    private static final Gson PRETTY = Json.PRETTY;
     /** The format version of the committed packs; a build older than it gets packs of its own version ({@code writeCreative(out, formatVersion)}). */
     public static final String FORMAT_VERSION = "1.26.60";
     /** Appended to the description of every generated manifest: the pack is output, never edited by hand. */
@@ -280,7 +280,7 @@ public final class FixedAddons {
             }
             out.append(']');
         } else {
-            out.append(new GsonBuilder().disableHtmlEscaping().create().toJson(element));
+            out.append(Json.COMPACT.toJson(element));
         }
     }
 

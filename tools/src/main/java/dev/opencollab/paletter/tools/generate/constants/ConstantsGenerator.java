@@ -2,7 +2,6 @@ package dev.opencollab.paletter.tools.generate.constants;
 
 import com.palantir.javapoet.ClassName;
 import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
 import com.google.gson.JsonObject;
 import dev.opencollab.paletter.internal.data.PaletteDataCodec;
 import dev.opencollab.paletter.tools.Json;
@@ -55,7 +54,7 @@ public final class ConstantsGenerator {
     public static final String STATE_DIR = PACKAGE_DIR + "/state";
     static final String PACKAGE = "dev.opencollab.paletter.vanilla";
     static final String STATE_PACKAGE = PACKAGE + ".state";
-    static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
+    static final Gson GSON = Json.PRETTY;
     static final Pattern CONSTANT = Pattern.compile("[A-Z_][A-Z0-9_]*");
     static final Pattern CLASS = Pattern.compile("[A-Z][A-Za-z0-9]*");
     /** The hand-written names for content whose default name does not work; see {@link Names}. */

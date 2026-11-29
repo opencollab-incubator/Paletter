@@ -52,7 +52,7 @@ Reviewing the pull request:
    are committed together. New names that collide or are invalid fail generation until
    `data/model/constant-names.txt` names them (`blocks|items|states|enums <key> <name>`).
 5. The build must be green (`./gradlew build`, which includes `checkConstants`, `checkComponentApi`, `checkBlocks`,
-   `checkVoxelShapes`, `checkMappings`, `checkData`, `checkBuilds`).
+   `checkVoxelShapes`, `checkMappings`, `checkBuilds`).
 6. Merge. Decisions the report lists stay manual (below); exit code 2 means "written, decisions open".
 
 When it reports decisions or FAILs:

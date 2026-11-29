@@ -44,6 +44,15 @@ public final class ZipChecksums {
         return HexFormat.of().formatHex(digest.digest());
     }
 
+    /** The lowercase hex sha256 of some bytes. */
+    public static String sha256(byte[] bytes) {
+        try {
+            return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes));
+        } catch (NoSuchAlgorithmException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
     /**
      * The recorded sha256 of a build's zip on a platform ({@code win}, {@code linux}), or null when the repository has no record,
      * the record no zip of the build, or the checksum is {@link #UNKNOWN}.

@@ -1,5 +1,6 @@
 package dev.opencollab.paletter.tools.pipeline;
 
+import dev.opencollab.paletter.tools.acquire.ZipChecksums;
 import dev.opencollab.paletter.tools.acquire.BuildNumber;
 import dev.opencollab.paletter.tools.DataPaths;
 
@@ -7,10 +8,7 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
-import java.util.HexFormat;
 import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -114,11 +112,6 @@ public final class DailyResult {
         if (report.endsWith("\n")) {
             kept.setLength(kept.length() - 1);
         }
-        try {
-            byte[] digest = MessageDigest.getInstance("SHA-256").digest(kept.toString().getBytes(StandardCharsets.UTF_8));
-            return HexFormat.of().formatHex(digest).substring(0, 16);
-        } catch (NoSuchAlgorithmException e) {
-            throw new IllegalStateException(e);
-        }
+        return ZipChecksums.sha256(kept.toString().getBytes(StandardCharsets.UTF_8)).substring(0, 16);
     }
 }

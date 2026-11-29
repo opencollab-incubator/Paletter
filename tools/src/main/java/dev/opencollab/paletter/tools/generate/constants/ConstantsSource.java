@@ -1,5 +1,6 @@
 package dev.opencollab.paletter.tools.generate.constants;
 
+import dev.opencollab.paletter.tools.model.Schema;
 import com.palantir.javapoet.AnnotationSpec;
 import com.palantir.javapoet.ClassName;
 import com.palantir.javapoet.CodeBlock;
@@ -498,7 +499,7 @@ public final class ConstantsSource {
             }
             init.add("$<$<");
             if (!preview) {
-                entries.stream().map(v -> v.constant().since()).min(ConstantsSource::compareVersions).ifPresent(since -> since(memberDoc, since));
+                entries.stream().map(v -> v.constant().since()).min(Schema::compareVersions).ifPresent(since -> since(memberDoc, since));
             }
             if (removed) {
                 memberDoc.add("@deprecated Bedrock removed the potion type");
@@ -514,17 +515,6 @@ public final class ConstantsSource {
         });
         type.addMethod(privateConstructor());
         return file(ConstantsGenerator.PACKAGE, type.build());
-    }
-
-    private static int compareVersions(String a, String b) {
-        String[] x = a.split("\\."), y = b.split("\\.");
-        for (int i = 0; i < Math.max(x.length, y.length); i++) {
-            int c = Integer.compare(i < x.length ? Integer.parseInt(x[i]) : 0, i < y.length ? Integer.parseInt(y[i]) : 0);
-            if (c != 0) {
-                return c;
-            }
-        }
-        return 0;
     }
 
     /** A block state value as a Java literal of its NBT type: {@code (byte) 1}, {@code 3} or {@code "north"}. */

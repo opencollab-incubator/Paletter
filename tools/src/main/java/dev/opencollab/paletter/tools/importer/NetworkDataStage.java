@@ -10,7 +10,6 @@ import dev.opencollab.paletter.tools.acquire.BdsDistribution;
 import dev.opencollab.paletter.tools.capture.bds.BdsDump;
 import dev.opencollab.paletter.tools.capture.client.GiveCapture;
 import dev.opencollab.paletter.tools.capture.client.PaletteIds;
-import dev.opencollab.paletter.tools.verify.FallbackGaps;
 import dev.opencollab.paletter.tools.verify.Diff;
 import org.cloudburstmc.nbt.NbtMap;
 import dev.opencollab.paletter.internal.data.VanillaData;
@@ -139,8 +138,6 @@ public final class NetworkDataStage {
             }
             new Importer(staging.resources).run(runs.vanilla, name, runs.protocol, null, runs.dumpLog, ctx.preview);
             ctx.report.check(Report.Status.INFO, "Import", "imported " + name + " (" + runs.protocol + ")" + (ctx.preview ? " as a preview version" : ""));
-            // Content older versions lack is listed above (INFO); there are no bundled fallbacks to check
-            new FallbackGaps(staging.resources).problems(ctx.preview);
             updateVariantNames(variantNames, name, dump, captured);
         }
         stageVariantNames(variantNames, staging.resources);

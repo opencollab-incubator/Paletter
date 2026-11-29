@@ -1,5 +1,6 @@
 package dev.opencollab.paletter.tools.generate.component;
 
+import dev.opencollab.paletter.tools.model.Schema;
 import com.google.gson.JsonParser;
 import dev.opencollab.paletter.tools.generate.GeneratedSources;
 
@@ -118,22 +119,9 @@ public final class Main {
         }
         try (Stream<Path> builds = Files.list(bds)) {
             return builds.map(build -> build.resolve("behaviour-probe/capture.json")).filter(Files::isRegularFile)
-                .max(Comparator.comparing(capture -> capture.getParent().getParent().getFileName().toString(), Main::compareVersions))
+                .max(Comparator.comparing(capture -> capture.getParent().getParent().getFileName().toString(), Schema::compareVersions))
                 .orElse(null);
         }
-    }
-
-    /** Compares dotted versions number by number ({@code 1.26.63.1} after {@code 1.26.9.0}). */
-    static int compareVersions(String a, String b) {
-        String[] x = a.split("\\.");
-        String[] y = b.split("\\.");
-        for (int i = 0; i < Math.max(x.length, y.length); i++) {
-            int c = Integer.compare(i < x.length ? Integer.parseInt(x[i]) : 0, i < y.length ? Integer.parseInt(y[i]) : 0);
-            if (c != 0) {
-                return c;
-            }
-        }
-        return 0;
     }
 
     static String version(Path root) throws IOException {

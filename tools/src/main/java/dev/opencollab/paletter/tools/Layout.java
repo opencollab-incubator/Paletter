@@ -1,5 +1,10 @@
 package dev.opencollab.paletter.tools;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.stream.Stream;
+
 /** Where the repository keeps its non-code inputs, relative to its root. See docs/data-pipeline.md. */
 public final class Layout {
     /** The component model and the generators' inputs: components.json, mappings.json, ... */
@@ -16,5 +21,21 @@ public final class Layout {
     public static final String PALETTE_PROBE_ADDON = ADDONS + "/palette-probe";
 
     private Layout() {
+    }
+
+    /** The newest {@code file} in {@code data/bds} of a build older than {@code version}, or null. */
+    public static Path previousBuildWith(Path bds, String version, String file) throws IOException {
+        if (!Files.isDirectory(bds)) {
+            return null;
+        }
+        Path result = null;
+        try (Stream<Path> builds = Files.list(bds)) {
+            for (Path build : builds.sorted((a, b) -> Versions.compare(a.getFileName().toString(), b.getFileName().toString())).toList()) {
+                if (Versions.compare(build.getFileName().toString(), version) < 0 && Files.isRegularFile(build.resolve(file))) {
+                    result = build.resolve(file);
+                }
+            }
+        }
+        return result;
     }
 }

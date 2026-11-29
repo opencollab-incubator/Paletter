@@ -1,5 +1,6 @@
 package dev.opencollab.paletter.tools.model.infer;
 
+import dev.opencollab.paletter.tools.Json;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -433,12 +434,10 @@ final class TraitStateTable {
                 continue;
             }
             Map<String, Long> sent = new LinkedHashMap<>();
-            try (Reader reader = new InputStreamReader(new GZIPInputStream(Files.newInputStream(capture.resolve(SpecCapture.CREATIVE_ITEMS))), StandardCharsets.UTF_8)) {
-                for (JsonElement e : JsonParser.parseReader(reader).getAsJsonObject().getAsJsonArray("items")) {
-                    JsonObject item = e.getAsJsonObject();
-                    if (item.has("block_runtime_id")) {
-                        sent.putIfAbsent(item.get("id").getAsString(), item.get("block_runtime_id").getAsLong());
-                    }
+            for (JsonElement e : Json.object(capture.resolve(SpecCapture.CREATIVE_ITEMS)).getAsJsonArray("items")) {
+                JsonObject item = e.getAsJsonObject();
+                if (item.has("block_runtime_id")) {
+                    sent.putIfAbsent(item.get("id").getAsString(), item.get("block_runtime_id").getAsLong());
                 }
             }
             Map<String, JsonObject> traitVariants = new LinkedHashMap<>();

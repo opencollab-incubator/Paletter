@@ -4,19 +4,19 @@ How Paletter's data is captured from Bedrock Dedicated Server (BDS), turned into
 code, and kept up to date. Everything here runs from the `tools` module, which is never published.
 
 ```
-BDS (downloaded and run)   -> update, capture, spec-capture, behaviour-probe, ... -> data/bds/<build>/
-data/bds + Geyser files    -> import / update                    -> paletter/src/main/resources/paletter/*.nbt
-creator docs               -> docs                               -> data/model/components.json
-BDS docgen (`update`)      -> bds-schema                         -> data/bds/<build>/schema.json (merged into the model by `Fixtures#apply`)
-data/model + spec capture  -> infer                              -> data/model/mappings.json, coverage.md
-data/model                 -> generateComponentApi               -> paletter/src/generated/java (components, encoders, behaviour keys)
-bundled data               -> generateConstants                  -> paletter/src/generated/java (vanilla constants)
-BDS binary (not run)       -> whitebox, whitebox-coverage         -> data/bds/<build>/whitebox.json, whitebox-coverage.md
-data/bds + third party     -> behaviour import                   -> data/behaviour/captures.nbt, REPORT.md, generated behaviour data
-data/behaviour/captures.nbt -> generateBehaviour                 -> paletter/src/generated/java (internal.behaviour.vanilla)
-bundled palettes           -> generateBlocks (import / update)   -> paletter/src/generated/java (internal.vanilla.blocks); the
-                                                                    version files lose their block states
-data/bds/<build>/voxel-shapes -> voxel-shapes import             -> paletter/src/generated/java (internal.vanilla.shapes)
+BDS (downloaded and run)   -> update, capture ...                  -> data/bds/<build>/
+data/bds + Geyser files    -> import network / update              -> paletter/src/main/resources/paletter/*.nbt
+creator docs               -> model docs                           -> data/model/components.json
+BDS docgen (`update`)      -> capture bds-schema                   -> data/bds/<build>/schema.json (merged into the model by `Fixtures#apply`)
+data/model + spec capture  -> model infer                          -> data/model/mappings.json, coverage.md
+data/model                 -> generateComponentApi                 -> paletter/src/generated/java (components, encoders, behaviour keys)
+bundled data               -> generate constants                   -> paletter/src/generated/java (vanilla constants)
+BDS binary (not run)       -> verify whitebox, whitebox-coverage   -> data/bds/<build>/whitebox.json, whitebox-coverage.md
+data/bds + third party     -> import behaviour                     -> data/behaviour/captures.nbt, REPORT.md, generated behaviour data
+data/behaviour/captures.nbt -> generate behaviour                  -> paletter/src/generated/java (internal.behaviour.vanilla)
+bundled palettes           -> generate blocks (import / update)    -> paletter/src/generated/java (internal.vanilla.blocks); the
+                                                                      version files lose their block states
+data/bds/<build>/voxel-shapes -> import voxel-shapes               -> paletter/src/generated/java (internal.vanilla.shapes)
 ```
 
 Maintainers: [updating.md](updating.md) is the short runbook for the recurring jobs.
@@ -61,16 +61,15 @@ The commands are grouped like the packages of `tools/` (see [tools/README.md](..
 | `model docs\|infer\|retire <window protocol>` | The component model (below); `retire` drops a protocol from `mappings.json` and `mappings-evidence.json` ([updating.md](updating.md), section h). |
 | `import network\|behaviour\|voxel-shapes\|recipes [--check]\|experiment-marks\|variant-names` | Captures into the bundled data and the capture stores. |
 | `generate constants\|components\|blocks\|behaviour` | The generators (below). |
-| `verify constants\|components\|blocks\|behaviour\|voxel-shapes\|mappings\|data` | Exit 1 if the committed output differs from what the generators or imports write; `data` lists what older versions lack. |
+| `verify constants\|components\|blocks\|behaviour\|voxel-shapes\|mappings` | Exit 1 if the committed output differs from what the generators or imports write. |
 | `verify cloudburst\|data-diff\|bds-compare\|recipes-diff\|compare` | Compare by hand: with CloudburstMC/Data (`cloudburst --against`), between versions, two recipe captures, a capture with a bundled version. |
 | `verify whitebox\|whitebox-coverage\|bds-inventory` | Read the server binary without running it: what each component can send, what no capture shows of it ([below](#white-box-discovery)), its strings. |
-| `dev inspect\|export\|blocks-export\|baseline` | Inspection: `Palette#explain` of a block state or item, a compiled palette in CloudburstMC/Data's formats, the bundled data with block states. |
+| `dev inspect\|export\|blocks-export\|baseline\|fallback-gaps` | Inspection: `Palette#explain` of a block state or item, a compiled palette in CloudburstMC/Data's formats, the bundled data with block states, what older versions lack of the newest one. |
 | `ci daily\|recapture\|bds` | Only for the workflows ([The daily check](#the-daily-check), [full recapture](#full-recapture), [CI](#ci)); hidden from `--help`. |
 
 Gradle tasks (each with the command it runs: [updating.md](updating.md)): `generateConstants`, `generateComponentApi`, `generateComponentApiPreview`, `generateModel`,
 `generateAddon`, `generateBlocks` and `inferMappings` write; `checkConstants`, `checkComponentApi`, `checkBlocks`, `checkVoxelShapes`,
-`checkMappings` (strict) and `checkWhitebox` are part of `./gradlew build` and fail when committed output is stale, `checkData` fails on
-problems of the bundled data.
+`checkMappings` (strict) and `checkWhitebox` are part of `./gradlew build` and fail when committed output is stale.
 
 The generator tests assert on fragments of what they generate from small synthetic fixtures and compile the output (the component
 and the constants generators), and the committed output is held up to date by `checkConstants` and `checkComponentApi`, so a change
@@ -472,8 +471,7 @@ hold nothing Paletter needs.
 ### CI
 
 - `build.yml` runs `./gradlew build` on pushes to `main` and on pull requests. Its `check` includes `:tools:checkMappings`
-  (`verify mappings --strict`: every captured bit and wire path is explained), `:tools:checkData` (`verify data`) and
-  `:tools:checkWhitebox`.
+  (`verify mappings --strict`: every captured bit and wire path is explained) and `:tools:checkWhitebox`.
 - `bds-data.yml` is the daily check of new builds ([below](#the-daily-check)).
 - `recapture.yml` captures every kept build again after the add-on changed ([Full recapture](#full-recapture)).
 - **Downloads from Mojang.** Every read-only job that runs the tools uses `.github/actions/setup-tools` (Java, Gradle

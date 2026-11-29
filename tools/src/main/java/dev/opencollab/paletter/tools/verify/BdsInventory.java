@@ -323,22 +323,6 @@ public final class BdsInventory {
         return lines;
     }
 
-    /** The newest inventory in {@code data/bds} of a build older than {@code version}, or null. */
-    public static Path previous(Path bds, String version) throws IOException {
-        if (!Files.isDirectory(bds)) {
-            return null;
-        }
-        Path result = null;
-        try (var dirs = Files.list(bds)) {
-            for (Path dir : dirs.sorted((a, b) -> Versions.compare(a.getFileName().toString(), b.getFileName().toString())).toList()) {
-                if (Versions.compare(dir.getFileName().toString(), version) < 0 && Files.isRegularFile(dir.resolve(FILE))) {
-                    result = dir.resolve(FILE);
-                }
-            }
-        }
-        return result;
-    }
-
     public static String json(JsonObject inventory) {
         return new GsonBuilder().setPrettyPrinting().serializeNulls().disableHtmlEscaping().create().toJson(inventory) + "\n";
     }

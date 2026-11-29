@@ -1,5 +1,6 @@
 package dev.opencollab.paletter.tools.pipeline;
 
+import dev.opencollab.paletter.tools.acquire.ZipChecksums;
 import dev.opencollab.paletter.tools.acquire.BuildHistory;
 import dev.opencollab.paletter.tools.verify.Report;
 import dev.opencollab.paletter.tools.acquire.BdsDistribution;
@@ -16,11 +17,8 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
 import java.util.Arrays;
 import java.util.Collection;
-import java.util.HexFormat;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -199,13 +197,7 @@ public final class UpdateContext {
             }
             try (Stream<Path> files = Files.walk(path)) {
                 for (Path file : files.filter(Files::isRegularFile).toList()) {
-                    MessageDigest digest;
-                    try {
-                        digest = MessageDigest.getInstance("SHA-256");
-                    } catch (NoSuchAlgorithmException e) {
-                        throw new IllegalStateException(e);
-                    }
-                    digests.put(root.relativize(file).toString().replace('\\', '/'), HexFormat.of().formatHex(digest.digest(Files.readAllBytes(file))));
+                    digests.put(root.relativize(file).toString().replace('\\', '/'), ZipChecksums.sha256(file));
                 }
             }
         }

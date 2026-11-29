@@ -1,5 +1,6 @@
 package dev.opencollab.paletter.tools.generate.component;
 
+import dev.opencollab.paletter.tools.model.Schema;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -99,7 +100,7 @@ public final class Gating {
         List<Path> files;
         try (Stream<Path> builds = Files.list(bds)) {
             files = builds.map(b -> b.resolve(FILE)).filter(Files::isRegularFile)
-                .sorted((a, b) -> Main.compareVersions(build(a), build(b))).toList();
+                .sorted((a, b) -> Schema.compareVersions(build(a), build(b))).toList();
         }
         for (Path file : files) {
             JsonObject json = JsonParser.parseString(Files.readString(file, StandardCharsets.UTF_8)).getAsJsonObject();

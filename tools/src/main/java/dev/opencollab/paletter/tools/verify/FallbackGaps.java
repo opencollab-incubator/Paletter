@@ -28,13 +28,13 @@ import java.util.TreeSet;
 public final class FallbackGaps {
     private final Path output;
     /**
-     * Per older version, the content of the newest version it lacks. Filled by {@link #problems}.
+     * Per older version, the content of the newest version it lacks. Filled by {@link #collect}.
      */
     final Map<String, List<String>> defaulted = new LinkedHashMap<>();
     /**
      * Per older version, content it only has behind an experiment toggle that the newest version has without one. The
      * older palette would send it to clients that never enabled the toggle, unless a consumer defines a fallback with
-     * {@code force}. Filled by {@link #problems}.
+     * {@code force}. Filled by {@link #collect}.
      */
     final Map<String, List<String>> gated = new LinkedHashMap<>();
 
@@ -42,25 +42,22 @@ public final class FallbackGaps {
         this.output = output;
     }
 
-    public boolean run() throws IOException {
-        Map<String, List<String>> problems = problems(false);
-        problems.values().forEach(list -> list.forEach(problem -> System.out.println("  " + problem)));
+    /** Prints, per older version, what it lacks and what it only has behind a toggle. A report: it never fails. */
+    public void print() throws IOException {
+        collect(false);
         defaulted.forEach((version, list) -> System.out.println("  " + version + ": " + list.size()
             + " falls back to unknown unless a consumer defines a fallback: " + list));
         gated.forEach((version, list) -> System.out.println("  " + version + ": " + list.size()
             + " only exist behind an experiment toggle there; they are sent to every client unless a consumer defines a force fallback: " + list));
-        boolean ok = problems.values().stream().allMatch(List::isEmpty);
-        System.out.println(ok ? "All versions are consistent." : "Fix the problems above.");
-        return ok;
     }
 
     /**
+     * Fills {@link #defaulted} and {@link #gated}.
+     *
      * @param includePreviews also treat preview versions of {@code versions.txt} as bundled (the newest one then
      *                        defines the content older versions are compared with); by default they are ignored
-     * @return per older version, the problems of its data (none today: missing content is reported in
-     * {@link #defaulted}, not as a problem)
      */
-    public Map<String, List<String>> problems(boolean includePreviews) throws IOException {
+    void collect(boolean includePreviews) throws IOException {
         List<VanillaData> versions = new ArrayList<>();
         for (Importer.IndexEntry entry : Importer.readIndex(output)) {
             if (entry.preview() && !includePreviews) {
@@ -70,7 +67,6 @@ public final class FallbackGaps {
                 versions.add(PaletteDataCodec.read(stream));
             }
         }
-        Map<String, List<String>> result = new LinkedHashMap<>();
         defaulted.clear();
         gated.clear();
         VanillaData latest = versions.getLast();
@@ -87,9 +83,7 @@ public final class FallbackGaps {
             System.out.println(version + ": " + missing.size() + " blocks and items of " + latest.version()
                 + " are missing and fall back to unknown unless a consumer defines a fallback; " + experimental.size()
                 + " only exist behind an experiment there");
-            result.put(version.name(), List.of());
         }
-        return result;
     }
 
     /**

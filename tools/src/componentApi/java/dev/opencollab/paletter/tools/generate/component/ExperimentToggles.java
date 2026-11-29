@@ -1,5 +1,6 @@
 package dev.opencollab.paletter.tools.generate.component;
 
+import dev.opencollab.paletter.tools.model.Schema;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -59,7 +60,7 @@ public final class ExperimentToggles {
         List<Path> files;
         try (Stream<Path> builds = Files.list(bds)) {
             files = builds.map(b -> b.resolve("experiments.json")).filter(Files::isRegularFile)
-                .sorted((a, b) -> Main.compareVersions(a.getParent().getFileName().toString(), b.getParent().getFileName().toString())).toList();
+                .sorted((a, b) -> Schema.compareVersions(a.getParent().getFileName().toString(), b.getParent().getFileName().toString())).toList();
         }
         Map<String, History> histories = new TreeMap<>();
         for (Path file : files) {

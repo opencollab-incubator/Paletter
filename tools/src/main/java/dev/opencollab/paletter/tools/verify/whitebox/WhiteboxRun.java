@@ -25,7 +25,7 @@ public record WhiteboxRun(JsonObject facts, List<String> problems, List<String> 
         Path bds = root.resolve(Layout.BDS);
         Path buildData = bds.resolve(build);
         JsonObject facts = Whitebox.discover(binary, build);
-        Path previousFile = Whitebox.previous(bds, build, Whitebox.FILE);
+        Path previousFile = Layout.previousBuildWith(bds, build, Whitebox.FILE);
         JsonObject previous = previousFile == null ? null : Whitebox.parse(previousFile);
         boolean captured = Files.isDirectory(buildData);
         WhiteboxCoverage.Captured captures = captured ? WhiteboxCoverage.captured(buildData) : new WhiteboxCoverage.Captured();
