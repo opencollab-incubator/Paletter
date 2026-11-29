@@ -127,6 +127,19 @@ function* dumpBlocks(out) {
             const stack = permutation.getItemStack(1);
             if (stack) {
                 out.block_items[type.id] = stack.typeId;
+                // ItemTypes.getAll() leaves out many block items: their stack and durability come from here
+                if (!out.items[stack.typeId]) {
+                    const item = {
+                        max_stack: stack.maxAmount,
+                        localization_key: stack.localizationKey,
+                        components: stack.getComponents().map((component) => component.typeId).sort(),
+                    };
+                    const durability = stack.getComponent("minecraft:durability");
+                    if (durability) {
+                        item.max_durability = durability.maxDurability;
+                    }
+                    out.items[stack.typeId] = item;
+                }
             }
         } catch {
             // blocks without an item (e.g. technical blocks)

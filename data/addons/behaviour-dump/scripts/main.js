@@ -556,6 +556,26 @@ function* dumpItems(out) {
         out.items[type.id] = values;
         yield;
     }
+    // ItemTypes.getAll() leaves out many block items: the item of each block's default permutation, where it is missing
+    for (const blockType of toArray(BlockTypes.getAll())) {
+        let stack;
+        try {
+            stack = BlockPermutation.resolve(blockType.id).getItemStack(1);
+        } catch {
+            stack = undefined;
+        }
+        if (!stack || out.items[stack.typeId]) {
+            yield;
+            continue;
+        }
+        const values = {};
+        readAll(stack, values);
+        for (const component of toArray(stack.getComponents())) {
+            readAll(component, values);
+        }
+        out.items[stack.typeId] = values;
+        yield;
+    }
 }
 
 function* dump(cells) {
