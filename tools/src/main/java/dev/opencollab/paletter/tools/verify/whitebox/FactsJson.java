@@ -2,6 +2,8 @@ package dev.opencollab.paletter.tools.verify.whitebox;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import com.google.gson.annotations.SerializedName;
+import dev.opencollab.paletter.tools.Json;
 import dev.opencollab.paletter.tools.verify.whitebox.ComponentDiscovery.Component;
 import dev.opencollab.paletter.tools.verify.whitebox.ComponentDiscovery.Layout;
 
@@ -84,42 +86,31 @@ final class FactsJson {
         return json;
     }
 
+    /** One class as the facts list it; Gson leaves out what is null. */
+    private record ClassFacts(@SerializedName("class") String className, Boolean network, String kind, Set<String> writes,
+                              Set<String> writesExtra, Set<String> writesNested, Map<String, String> types, Set<String> reads,
+                              List<String> schema, String code, List<Integer> hooks) {
+    }
+
     private JsonObject json(Component component) {
-        JsonObject json = new JsonObject();
         if (component.table == null) {
-            json.addProperty("kind", "unknown");
-            return json;
+            return Json.COMPACT.toJsonTree(new ClassFacts(null, null, "unknown", null, null, null, null, null, null, null, null)).getAsJsonObject();
         }
-        if (component.table.className() != null) {
-            json.addProperty("class", component.table.className());
-        }
-        json.addProperty("network", Boolean.TRUE.equals(component.network));
-        json.addProperty("kind", component.kind);
-        if (Boolean.TRUE.equals(component.network)) {
-            json.add("writes", array(new TreeSet<>(component.writer.keys)));
-            if (!component.extraKeys.isEmpty()) {
-                json.add("writesExtra", array(component.extraKeys));
-            }
-            if (!component.writer.nestedKeys.isEmpty()) {
-                json.add("writesNested", array(new TreeSet<>(component.writer.nestedKeys)));
-            }
-            if (!component.writer.types.isEmpty()) {
-                json.add("types", object(new TreeMap<>(component.writer.types)));
-            }
-            if (!component.reader.keys.isEmpty()) {
-                json.add("reads", array(new TreeSet<>(component.reader.keys)));
-            }
-            if (component.schema != null) {
-                json.add("schema", array(component.schema));
-            }
-            json.addProperty("code", component.writer.code);
-        }
-        if (!component.overrides.isEmpty()) {
-            JsonArray overrides = new JsonArray();
-            component.overrides.forEach(overrides::add);
-            json.add("hooks", overrides);
-        }
-        return json;
+        boolean sent = Boolean.TRUE.equals(component.network);
+        ClassFacts facts = new ClassFacts(component.table.className(), sent, component.kind,
+            sent ? new TreeSet<>(component.writer.keys) : null,
+            sent ? orNull(component.extraKeys) : null,
+            sent ? orNull(new TreeSet<>(component.writer.nestedKeys)) : null,
+            sent && !component.writer.types.isEmpty() ? new TreeMap<>(component.writer.types) : null,
+            sent ? orNull(new TreeSet<>(component.reader.keys)) : null,
+            sent ? component.schema : null,
+            sent ? component.writer.code : null,
+            component.overrides.isEmpty() ? null : component.overrides);
+        return Json.COMPACT.toJsonTree(facts).getAsJsonObject();
+    }
+
+    private static Set<String> orNull(Set<String> values) {
+        return values.isEmpty() ? null : values;
     }
 
     static JsonArray array(Collection<String> values) {
