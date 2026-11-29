@@ -5,8 +5,8 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonPrimitive;
 import dev.opencollab.paletter.tools.model.Model;
-import dev.opencollab.paletter.tools.model.addon.AddonGenerator;
-import dev.opencollab.paletter.tools.model.addon.JsonPath;
+import dev.opencollab.paletter.tools.capture.addon.AddonGenerator;
+import dev.opencollab.paletter.tools.capture.addon.JsonPath;
 import dev.opencollab.paletter.tools.model.rule.Linear;
 import dev.opencollab.paletter.tools.model.rule.Rule;
 

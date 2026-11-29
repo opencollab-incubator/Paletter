@@ -3,7 +3,7 @@ package dev.opencollab.paletter.tools.model.rule;
 import com.palantir.javapoet.ClassName;
 import com.palantir.javapoet.CodeBlock;
 import com.palantir.javapoet.TypeName;
-import dev.opencollab.paletter.tools.codegen.component.ComponentGenerator.GenerationException;
+import dev.opencollab.paletter.tools.generate.component.ComponentGenerator.GenerationException;
 
 import java.util.List;
 

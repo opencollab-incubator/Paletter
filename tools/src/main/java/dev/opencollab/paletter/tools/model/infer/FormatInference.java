@@ -5,11 +5,11 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import org.cloudburstmc.nbt.NbtMap;
 import org.cloudburstmc.nbt.NbtType;
-import dev.opencollab.paletter.tools.data.Nbt;
+import dev.opencollab.paletter.tools.importer.Nbt;
 import dev.opencollab.paletter.tools.model.Fixtures;
 import dev.opencollab.paletter.tools.model.Model;
 import dev.opencollab.paletter.tools.model.Model.Component;
-import dev.opencollab.paletter.tools.model.addon.AddonGenerator;
+import dev.opencollab.paletter.tools.capture.addon.AddonGenerator;
 import dev.opencollab.paletter.tools.model.infer.SpecCaptures.Obs;
 import dev.opencollab.paletter.tools.model.rule.Leaf;
 

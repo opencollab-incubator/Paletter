@@ -5,8 +5,8 @@ import com.google.gson.JsonParser;
 import dev.opencollab.paletter.behaviour.BlockBehaviour;
 import dev.opencollab.paletter.data.DataVersion;
 import dev.opencollab.paletter.internal.behaviour.Provenance;
-import dev.opencollab.paletter.tools.behaviour.BehaviourGenerator;
-import dev.opencollab.paletter.tools.behaviour.BehaviourStore;
+import dev.opencollab.paletter.tools.generate.behaviour.BehaviourGenerator;
+import dev.opencollab.paletter.tools.importer.behaviour.BehaviourStore;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 

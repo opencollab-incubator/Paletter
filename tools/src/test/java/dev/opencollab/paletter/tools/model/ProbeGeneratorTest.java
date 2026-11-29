@@ -2,7 +2,7 @@ package dev.opencollab.paletter.tools.model;
 
 import com.google.gson.JsonObject;
 import dev.opencollab.paletter.tools.model.Model.Component;
-import dev.opencollab.paletter.tools.model.addon.AddonGenerator;
+import dev.opencollab.paletter.tools.capture.addon.AddonGenerator;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 

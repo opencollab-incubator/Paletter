@@ -4,7 +4,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import dev.opencollab.paletter.tools.Stale;
-import dev.opencollab.paletter.tools.codegen.component.HandTransforms;
+import dev.opencollab.paletter.tools.generate.component.HandTransforms;
 import dev.opencollab.paletter.tools.model.Fixtures;
 import dev.opencollab.paletter.tools.model.MappingWindows;
 import dev.opencollab.paletter.tools.model.Model;
@@ -133,7 +133,7 @@ public final class MappingInference {
         // Several kept builds of one window (hotfixes, with or without a protocol bump): the build its data version was
         // imported from defines it
         Set<String> historyKept = new TreeSet<>();
-        dev.opencollab.paletter.tools.update.BuildHistory.read(root).forEach((build, entry) -> {
+        dev.opencollab.paletter.tools.acquire.BuildHistory.read(root).forEach((build, entry) -> {
             if (entry.keptByHistoryCheck()) {
                 historyKept.add(build);
             }
@@ -269,7 +269,7 @@ public final class MappingInference {
             mappings.add("molangVersions", molangVersions);
         }
         mappings.add("components", components);
-        coverage.wirePaths(dev.opencollab.paletter.tools.data.WireShapes.uncoveredByBuild(root.resolve(dev.opencollab.paletter.tools.Layout.BDS), mappings, model));
+        coverage.wirePaths(dev.opencollab.paletter.tools.verify.WireShapes.uncoveredByBuild(root.resolve(dev.opencollab.paletter.tools.Layout.BDS), mappings, model));
         coverage.findings(findings);
         findings.forEach((id, description) -> {
             if (description.contains(Findings.UNEXPLAINED)) {
@@ -368,7 +368,7 @@ public final class MappingInference {
         }
         JsonObject meta = JsonParser.parseString(Files.readString(file)).getAsJsonObject();
         boolean preview = meta.has("preview") && meta.get("preview").getAsBoolean();
-        return preview ? dev.opencollab.paletter.tools.BuildNumber.parse(capture.bdsVersion()).dataVersion() : null;
+        return preview ? dev.opencollab.paletter.tools.acquire.BuildNumber.parse(capture.bdsVersion()).dataVersion() : null;
     }
 
     /**

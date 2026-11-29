@@ -4,7 +4,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import dev.opencollab.paletter.tools.codegen.component.BdsErrata;
+import dev.opencollab.paletter.tools.generate.component.BdsErrata;
 import dev.opencollab.paletter.tools.model.Model.Component;
 import dev.opencollab.paletter.tools.model.Model.Field;
 import dev.opencollab.paletter.tools.model.Model.JType;

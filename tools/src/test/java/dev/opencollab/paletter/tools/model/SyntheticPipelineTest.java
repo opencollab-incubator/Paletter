@@ -11,9 +11,8 @@ import org.cloudburstmc.nbt.NbtMapBuilder;
 import org.cloudburstmc.nbt.NbtType;
 import org.cloudburstmc.nbt.NbtUtils;
 import dev.opencollab.paletter.tools.Golden;
-import dev.opencollab.paletter.tools.model.addon.AddonGenerator;
+import dev.opencollab.paletter.tools.capture.addon.AddonGenerator;
 import dev.opencollab.paletter.tools.model.infer.MappingInference;
-import dev.opencollab.paletter.tools.model.Model;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 

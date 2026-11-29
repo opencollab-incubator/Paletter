@@ -3,8 +3,8 @@ package dev.opencollab.paletter.tools.model.infer;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import dev.opencollab.paletter.tools.behaviour.BehaviourGenerator;
-import dev.opencollab.paletter.tools.behaviour.BehaviourStore;
+import dev.opencollab.paletter.tools.generate.behaviour.BehaviourGenerator;
+import dev.opencollab.paletter.tools.importer.behaviour.BehaviourStore;
 import dev.opencollab.paletter.tools.model.MappingWindows;
 import dev.opencollab.paletter.tools.model.Model;
 

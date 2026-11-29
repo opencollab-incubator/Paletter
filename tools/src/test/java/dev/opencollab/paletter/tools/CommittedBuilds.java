@@ -1,5 +1,6 @@
 package dev.opencollab.paletter.tools;
 
+import dev.opencollab.paletter.tools.acquire.BuildNumber;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;

@@ -4,7 +4,7 @@ plugins {
 }
 
 // All tooling in one module, never shipped: the BDS update pipeline, the Bedrock capture client, the component model and
-// the code generators. One command line (dev.opencollab.paletter.tools.Cli): ./gradlew :tools:run --args="<command> ..."
+// the code generators. One command line (dev.opencollab.paletter.tools.cli.Cli): ./gradlew :tools:run --args="<command> ..."
 // See docs/data-pipeline.md.
 
 // The component API generator has its own source set: it reads only data/model (and the Transforms source), so it
@@ -54,7 +54,7 @@ tasks.test {
 }
 
 application {
-    mainClass.set("dev.opencollab.paletter.tools.Cli")
+    mainClass.set("dev.opencollab.paletter.tools.cli.Cli")
 }
 
 // The version the tools name in their HTTP user agent (Http.PRODUCT)
@@ -115,7 +115,7 @@ fun cliTask(name: String, group: String, description: String, vararg args: Strin
         this.group = group
         this.description = description
         classpath = sourceSets["main"].runtimeClasspath
-        mainClass.set("dev.opencollab.paletter.tools.Cli")
+        mainClass.set("dev.opencollab.paletter.tools.cli.Cli")
         this.args = args.toList()
         argumentProviders.add(RepositoryRootOption(repositoryRoot))
         workingDir = repositoryRoot
@@ -152,7 +152,7 @@ val generateComponentApi = tasks.register<JavaExec>("generateComponentApi") {
     group = "codegen"
     description = "Regenerates the component API and its encoders from the component model"
     classpath = componentApi.runtimeClasspath
-    mainClass.set("dev.opencollab.paletter.tools.codegen.component.Main")
+    mainClass.set("dev.opencollab.paletter.tools.generate.component.Main")
     args = listOf("generate")
     argumentProviders.add(RepositoryRootOption(repositoryRoot))
     // reads what inferMappings writes: after it when both run
@@ -166,7 +166,7 @@ val checkComponentApi = tasks.register<JavaExec>("checkComponentApi") {
     group = "verification"
     description = "Fails if regenerating the component API from the component model yields a diff"
     classpath = componentApi.runtimeClasspath
-    mainClass.set("dev.opencollab.paletter.tools.codegen.component.Main")
+    mainClass.set("dev.opencollab.paletter.tools.generate.component.Main")
     args = listOf("check")
     argumentProviders.add(RepositoryRootOption(repositoryRoot))
     checkTask()
@@ -178,7 +178,7 @@ tasks.register<JavaExec>("generateComponentApiPreview") {
     group = "codegen"
     description = "Generates the component API into tools/build/component-api, leaving the committed sources alone"
     classpath = componentApi.runtimeClasspath
-    mainClass.set("dev.opencollab.paletter.tools.codegen.component.Main")
+    mainClass.set("dev.opencollab.paletter.tools.generate.component.Main")
     args = listOf("generate", "--sources", layout.buildDirectory.dir("component-api").get().asFile.absolutePath)
     argumentProviders.add(RepositoryRootOption(repositoryRoot))
 }
@@ -190,7 +190,7 @@ tasks.register<JavaExec>("generateModel") {
     group = "spec"
     description = "Parses the creator docs into data/model/components.json"
     classpath = sourceSets["main"].runtimeClasspath
-    mainClass.set("dev.opencollab.paletter.tools.Cli")
+    mainClass.set("dev.opencollab.paletter.tools.cli.Cli")
     workingDir = repositoryRoot
     args = listOf("docs") + (findProperty("docs") as String?).let { if (it == null) listOf() else listOf("--docs", it) }
     argumentProviders.add(RepositoryRootOption(repositoryRoot))
@@ -200,7 +200,7 @@ tasks.register<JavaExec>("generateAddon") {
     group = "spec"
     description = "Generates the spec capture add-on from data/model into build/spec-addon"
     classpath = sourceSets["main"].runtimeClasspath
-    mainClass.set("dev.opencollab.paletter.tools.Cli")
+    mainClass.set("dev.opencollab.paletter.tools.cli.Cli")
     workingDir = repositoryRoot
     args = listOf("addon", "--out", layout.buildDirectory.dir("spec-addon").get().asFile.absolutePath)
     argumentProviders.add(RepositoryRootOption(repositoryRoot))

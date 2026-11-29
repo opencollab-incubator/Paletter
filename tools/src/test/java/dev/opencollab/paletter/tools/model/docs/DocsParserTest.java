@@ -1,8 +1,8 @@
 package dev.opencollab.paletter.tools.model.docs;
 
 import com.google.gson.JsonPrimitive;
-import dev.opencollab.paletter.tools.model.addon.AddonGenerator;
-import dev.opencollab.paletter.tools.model.addon.JsonPath;
+import dev.opencollab.paletter.tools.capture.addon.AddonGenerator;
+import dev.opencollab.paletter.tools.capture.addon.JsonPath;
 import dev.opencollab.paletter.tools.model.Model;
 import org.junit.jupiter.api.Test;
 

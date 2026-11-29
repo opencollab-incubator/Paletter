@@ -4,7 +4,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonPrimitive;
-import dev.opencollab.paletter.tools.codegen.component.Docs;
+import dev.opencollab.paletter.tools.generate.component.Docs;
 
 import java.util.ArrayList;
 import java.util.List;

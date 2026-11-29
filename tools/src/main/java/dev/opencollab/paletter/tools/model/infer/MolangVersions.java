@@ -4,7 +4,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import dev.opencollab.paletter.tools.Layout;
 import dev.opencollab.paletter.tools.model.Schema;
-import dev.opencollab.paletter.tools.model.addon.AddonWriter;
+import dev.opencollab.paletter.tools.capture.addon.AddonWriter;
 import dev.opencollab.paletter.tools.model.infer.SpecCaptures.Capture;
 
 import java.io.IOException;

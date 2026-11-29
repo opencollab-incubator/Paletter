@@ -4,7 +4,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import org.cloudburstmc.nbt.NbtMap;
 import org.cloudburstmc.nbt.NbtType;
-import dev.opencollab.paletter.tools.data.Nbt;
+import dev.opencollab.paletter.tools.importer.Nbt;
 import dev.opencollab.paletter.tools.model.Fixtures;
 import dev.opencollab.paletter.tools.model.Model;
 import org.junit.jupiter.api.Test;

@@ -3,7 +3,7 @@
 # Windows runner has been shown to run it. Nothing starts it on a push or a schedule.
 #
 # To enable: write the dump mod, replace the TODO steps, then delete the `if: false` line (and this paragraph).
-# The file it produces follows tools/.../behaviour/NativeCapture.java; it is uploaded as an artifact only, and a person
+# The file it produces follows tools/.../importer/behaviour/NativeCapture.java; it is uploaded as an artifact only, and a person
 # commits it (the file is independent of the other captures, so no recapture is needed).
 
 name: Native capture

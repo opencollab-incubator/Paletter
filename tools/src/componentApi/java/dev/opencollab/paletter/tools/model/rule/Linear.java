@@ -4,7 +4,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonPrimitive;
 import com.palantir.javapoet.CodeBlock;
-import dev.opencollab.paletter.tools.codegen.component.Docs;
+import dev.opencollab.paletter.tools.generate.component.Docs;
 
 import java.util.List;
 import java.util.Set;

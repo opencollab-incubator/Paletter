@@ -1,7 +1,7 @@
 package dev.opencollab.paletter.tools.model.infer;
 
 import dev.opencollab.paletter.tools.model.rule.Leaf;
-import dev.opencollab.paletter.tools.update.BuildHistory;
+import dev.opencollab.paletter.tools.acquire.BuildHistory;
 
 import java.io.IOException;
 import java.nio.file.Path;

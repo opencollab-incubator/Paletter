@@ -284,7 +284,7 @@ public final class Coverage {
 
     private Map<String, Map<String, List<String>>> wirePaths = Map.of();
 
-    /** The captured wire paths no rule covers, per build and reason ({@link dev.opencollab.paletter.tools.data.WireShapes#uncoveredByBuild}). */
+    /** The captured wire paths no rule covers, per build and reason ({@link dev.opencollab.paletter.tools.verify.WireShapes#uncoveredByBuild}). */
     void wirePaths(Map<String, Map<String, List<String>>> wirePaths) {
         this.wirePaths = wirePaths;
     }

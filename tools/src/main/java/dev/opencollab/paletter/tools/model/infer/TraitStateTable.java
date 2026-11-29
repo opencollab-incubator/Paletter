@@ -11,11 +11,11 @@ import org.cloudburstmc.nbt.NbtMapBuilder;
 import org.cloudburstmc.nbt.NbtType;
 import dev.opencollab.paletter.block.BlockHashes;
 import dev.opencollab.paletter.tools.Layout;
-import dev.opencollab.paletter.tools.bds.BdsDump;
-import dev.opencollab.paletter.tools.data.Nbt;
+import dev.opencollab.paletter.tools.capture.bds.BdsDump;
+import dev.opencollab.paletter.tools.importer.Nbt;
 import dev.opencollab.paletter.tools.model.Model;
 import dev.opencollab.paletter.tools.model.Schema;
-import dev.opencollab.paletter.tools.update.SpecCapture;
+import dev.opencollab.paletter.tools.capture.SpecCapture;
 
 import java.io.IOException;
 import java.io.InputStreamReader;
