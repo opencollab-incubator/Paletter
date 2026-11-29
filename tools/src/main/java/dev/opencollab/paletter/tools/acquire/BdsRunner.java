@@ -93,13 +93,33 @@ public final class BdsRunner {
      * {@code level.dat} (BDS applies them when it loads the world).
      */
     public void rerun(Path server, Path log, int timeoutSeconds, int port, Collection<String> toggles) throws IOException, InterruptedException {
+        LevelDat.setExperiments(dumpWorld(server), toggles);
+        configure(server, port);
+        dump(server, log, timeoutSeconds, false);
+    }
+
+    /**
+     * Runs the dump again on the world of the last {@link #run} with Education Edition content on
+     * ({@code educationFeaturesEnabled} in its {@code level.dat}): BDS registers the education items only then. The world
+     * is switched back afterwards, for the reruns that follow.
+     */
+    public void rerunWithEducation(Path server, Path log, int timeoutSeconds, int port) throws IOException, InterruptedException {
+        Path levelDat = dumpWorld(server);
+        LevelDat.setEducation(levelDat, true);
+        try {
+            configure(server, port);
+            dump(server, log, timeoutSeconds, false);
+        } finally {
+            LevelDat.setEducation(levelDat, false);
+        }
+    }
+
+    private static Path dumpWorld(Path server) throws IOException {
         Path levelDat = server.resolve("worlds").resolve(WORLD).resolve("level.dat");
         if (!Files.exists(levelDat)) {
             throw new IOException("No dump world to rerun in " + levelDat.getParent());
         }
-        LevelDat.setExperiments(levelDat, toggles);
-        configure(server, port);
-        dump(server, log, timeoutSeconds, false);
+        return levelDat;
     }
 
     public static void configure(Path server, int port) throws IOException {

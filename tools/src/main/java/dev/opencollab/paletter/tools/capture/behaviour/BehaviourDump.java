@@ -7,6 +7,7 @@ import com.google.gson.JsonParser;
 import dev.opencollab.paletter.tools.Layout;
 import dev.opencollab.paletter.tools.acquire.BdsDistribution;
 import dev.opencollab.paletter.tools.capture.bds.BdsDump;
+import dev.opencollab.paletter.tools.capture.bds.ScriptApiDump;
 import dev.opencollab.paletter.tools.acquire.BdsRunner;
 
 import java.io.ByteArrayInputStream;
@@ -59,9 +60,13 @@ public final class BehaviourDump {
         BdsRunner runner = new BdsRunner(root.resolve(Layout.BEHAVIOUR_DUMP_ADDON), MARKER, PACK).withBetaApis(betaModule);
         if (server != null) {
             runner.run(server, log, timeout, port, false);
+            ScriptApiDump.withEducation(runner, server, log, timeout, port);
         } else {
             BdsDistribution.resolve(preview, bdsVersion).onServer(cache == null ? BdsDistribution.defaultCache() : cache, root,
-                extracted -> runner.run(extracted, log, timeout, port, false));
+                extracted -> {
+                    runner.run(extracted, log, timeout, port, false);
+                    ScriptApiDump.withEducation(runner, extracted, log, timeout, port);
+                });
         }
     }
 
@@ -82,6 +87,9 @@ public final class BehaviourDump {
      */
     public static Rendered render(Path console) throws IOException {
         String[] json = BdsDump.json(console, MARKER);
+        if (Files.exists(ScriptApiDump.educationLog(console))) {
+            json[1] = ScriptApiDump.withItemsOf(json[1], BdsDump.json(ScriptApiDump.educationLog(console), MARKER)[1]);
+        }
         JsonObject dump = JsonParser.parseString(json[1]).getAsJsonObject();
         List<String> unread = new ArrayList<>();
         dump.getAsJsonArray("unread").forEach(member -> unread.add(member.getAsString()));

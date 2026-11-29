@@ -238,7 +238,7 @@ public final class Update {
             Path docs = ScriptApiDump.run(ctx.root, server, dumpLog, ctx.timeout, ctx.port);
             scriptApi.scriptModules(distribution, docs, runs);
             runs.schema = scriptApi.schema(cache, distribution, docs);
-            String[] json = BdsDump.json(dumpLog);
+            String[] json = ScriptApiDump.json(dumpLog);
             dump = BdsDump.parse(json[1], json[0]);
             Files.writeString(work.resolve("bds-dump.json"), json[1]);
             runs.dumpLog = dumpLog;

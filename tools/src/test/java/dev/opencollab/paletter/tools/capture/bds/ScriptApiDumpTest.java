@@ -28,4 +28,12 @@ class ScriptApiDumpTest {
     void noEffectsGiveNoTables() {
         assertEquals(Map.of(), ScriptApiDump.lootTables(List.of()));
     }
+
+    @Test
+    void theEducationDumpAddsOnlyItsOwnItems() {
+        String dump = "{\"items\":{\"minecraft:stick\":{\"max_stack\":64}},\"errors\":[]}";
+        String education = "{\"items\":{\"minecraft:stick\":{\"max_stack\":1},\"minecraft:element_1\":{\"max_stack\":64}},\"errors\":[]}";
+        assertEquals("{\"items\":{\"minecraft:stick\":{\"max_stack\":64},\"minecraft:element_1\":{\"max_stack\":64}},\"errors\":[]}",
+            ScriptApiDump.withItemsOf(dump, education));
+    }
 }
