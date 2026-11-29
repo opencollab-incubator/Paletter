@@ -20,11 +20,7 @@ final class RecaptureCommands {
 
     @Command(name = "recapture", mixinStandardHelpOptions = true, description ="A full recapture: `plan` lists the legs, each leg runs `update --capture-only`, `assemble` "
         + "stages their captures and runs the rest.", subcommands = {Recapture.Plan.class, Recapture.Assemble.class})
-    static final class Recapture implements Runnable {
-        @Override
-        public void run() {
-            CommandLine.usage(this, System.out);
-        }
+    static final class Recapture {
 
         @Command(name = "plan", description = "The builds a full recapture captures (every kept release build and the preview with captures in "
             + "data/bds, read from the checkout without the network), as a GitHub Actions matrix; frozen builds are listed as skipped.")
@@ -60,10 +56,10 @@ final class RecaptureCommands {
         }
 
         @Command(name = "assemble", description = "Validates the artifacts of the capture legs (all or nothing), lays them over data/bds/<build>, "
-            + "runs the steps after the captures in their order, check-mappings --strict for the report, and writes --out/report.md. Exit 3: a step "
+            + "runs the steps after the captures in their order, verify mappings --strict for the report, and writes --out/report.md. Exit 3: a step "
             + "changed an input of the spec add-on (addon-inputs/ and model.diff in --out): commit it and recapture again.")
         static final class Assemble extends Rooted implements Callable<Integer> {
-            @Option(names = "--plan", required = true, description = "The matrix of `recapture plan`") Path plan;
+            @Option(names = "--plan", required = true, description = "The matrix of `ci recapture plan`") Path plan;
             @Option(names = "--in", required = true, description = "The downloaded artifacts: captures-<build>/ with captures/ and report.md") Path in;
             @Option(names = "--out", required = true, description = "Where the report goes (and the evidence of a changed add-on input)") Path out;
             @Option(names = "--fetch-sources", required = true, description = "An empty directory the third-party behaviour dumps are cloned "

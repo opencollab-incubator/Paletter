@@ -13,15 +13,9 @@ final class GeneratorCommands {
     private GeneratorCommands() {
     }
 
-    @Command(name = "constants", description = "Vanilla constants classes: generate, or check that the committed ones are up to date",
-        subcommands = {Constants.Generate.class, Constants.Check.class})
-    static final class Constants implements Runnable {
-        @Override
-        public void run() {
-            CommandLine.usage(this, System.out);
-        }
+    static final class Constants {
 
-        @Command(name = "generate", description = "Writes the constants classes from the bundled data, the names and the history")
+        @Command(name = "constants", description = "Writes the constants classes from the bundled data, the names and the history")
         static final class Generate extends Rooted implements Callable<Integer> {
             @Override
             public Integer call() throws IOException {
@@ -29,7 +23,7 @@ final class GeneratorCommands {
             }
         }
 
-        @Command(name = "check", description = "Exits with 1 if the committed constants differ from what generate writes")
+        @Command(name = "constants", description = "Exits with 1 if the committed constants differ from what generate writes")
         static final class Check extends Rooted implements Callable<Integer> {
             @Override
             public Integer call() throws IOException {
@@ -38,16 +32,9 @@ final class GeneratorCommands {
         }
     }
 
-    @Command(name = "blocks", description = "Vanilla block definitions as generated code: generate (and drop the block states from the "
-        + "version files), check that the committed ones are up to date, or export the palettes as data",
-        subcommands = {Blocks.Generate.class, Blocks.Check.class, Blocks.Export.class})
-    static final class Blocks implements Runnable {
-        @Override
-        public void run() {
-            CommandLine.usage(this, System.out);
-        }
+    static final class Blocks {
 
-        @Command(name = "generate", description = "Writes the block definitions of the bundled palettes and the version files without block states")
+        @Command(name = "blocks", description = "Writes the block definitions of the bundled palettes and the version files without block states")
         static final class Generate extends Rooted implements Callable<Integer> {
             @Override
             public Integer call() throws IOException {
@@ -55,7 +42,7 @@ final class GeneratorCommands {
             }
         }
 
-        @Command(name = "check", description = "Exits with 1 if the committed block definitions differ from what generate writes, or a version "
+        @Command(name = "blocks", description = "Exits with 1 if the committed block definitions differ from what generate writes, or a version "
             + "file still has its block states")
         static final class Check extends Rooted implements Callable<Integer> {
             @Override
@@ -64,7 +51,7 @@ final class GeneratorCommands {
             }
         }
 
-        @Command(name = "export", description = "Writes the bundled data with the block states of every version (from the generated definitions) "
+        @Command(name = "blocks-export", description = "Writes the bundled data with the block states of every version (from the generated definitions) "
             + "into a directory: the palettes as data, to recover from or to compare")
         static final class Export extends Rooted implements Callable<Integer> {
             @Option(names = "--out", required = true, description = "The directory to write") Path out;
@@ -90,15 +77,9 @@ final class GeneratorCommands {
         }
     }
 
-    @Command(name = "components", description = "The custom item/block component API and its encoders: generate, or check that the committed ones are up to date",
-        subcommands = {Components.Generate.class, Components.Check.class})
-    static final class Components implements Runnable {
-        @Override
-        public void run() {
-            CommandLine.usage(this, System.out);
-        }
+    static final class Components {
 
-        @Command(name = "generate", description = "Writes the component API from data/model")
+        @Command(name = "components", description = "Writes the component API from data/model")
         static final class Generate extends Rooted implements Callable<Integer> {
             @Option(names = "--sources", description = "Write here instead of paletter/src/generated/java") Path sources;
 
@@ -109,7 +90,7 @@ final class GeneratorCommands {
             }
         }
 
-        @Command(name = "check", description = "Exits with 1 if the committed component API differs from what generate writes")
+        @Command(name = "components", description = "Exits with 1 if the committed component API differs from what generate writes")
         static final class Check extends Rooted implements Callable<Integer> {
             @Override
             public Integer call() throws Exception {

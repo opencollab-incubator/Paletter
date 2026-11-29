@@ -140,7 +140,7 @@ Paletter's choices, all **unverified on a client** (no client test exists; vanil
 - Custom items in the `minecraft` namespace, and creative groups without a namespace, are rejected.
 - To be captured: whether a block whose item is replaced shows in the creative inventory when the block's `menu_category` and
   the replacing item's differ. `paletter:replaced_hidden_block` has block category `none` and item category `items`;
-  `paletter:replaced_shown_block` has block category `construction` and item category `none` (the `creative-probe` capture: the creative order probe).
+  `paletter:replaced_shown_block` has block category `construction` and item category `none` (the `capture creative-probe` capture: the creative order probe).
 
 ## Creative inventory order
 
@@ -194,11 +194,11 @@ categories, as in BDS.
 probably differs; it has not been captured. Each layer runs both passes over its own content after earlier layers, so
 content split across layers is ordered layer by layer.
 
-**Evidence.** The `creative-probe`, `creative-large` (700 blocks, 40 items, random identifiers; the map grows
+**Evidence.** The `capture creative-probe`, `creative-large` (700 blocks, 40 items, random identifiers; the map grows
 to 1024 buckets) and `creative-probe-file-order` captures in `data/bds/1.26.63.1/`. Repeated server starts give identical
 packets. `CreativeOrderCheckTest` compiles each capture's custom content through Paletter and compares the whole creative
 inventory with the captured packet, and `update` repeats the check on every new build. To probe by hand:
-`./gradlew :tools:run --args="creative-probe --version <build> --addon <dir> --out <dir> --starts 2"`.
+`./gradlew :tools:run --args="capture creative-probe --version <build> --addon <dir> --out <dir> --starts 2"`.
 
 ## Recipe unlock
 

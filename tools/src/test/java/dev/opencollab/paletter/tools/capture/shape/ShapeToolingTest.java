@@ -132,6 +132,6 @@ class ShapeToolingTest {
 
     @Test
     void theBundledVoxelShapesAreWhatTheCapturesGive() throws IOException {
-        assertEquals(0, ShapeImport.check(ROOT), "the generated shapes are stale: run ./gradlew :tools:run --args=\"voxel-shapes import\"");
+        assertEquals(0, ShapeImport.check(ROOT), "the generated shapes are stale: run ./gradlew :tools:run --args=\"import voxel-shapes\"");
     }
 }

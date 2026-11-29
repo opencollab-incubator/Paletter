@@ -73,7 +73,7 @@ diff, then `./gradlew build`. New components show up as gaps in `data/model/cove
 **Adding or fixing a component.**
 
 1. Fix the model: hand corrections go in `data/model/fixtures.json` (errata) or `data/model/api.json` (Java shape).
-2. Capture and infer: `spec-capture`, then `./gradlew :tools:inferMappings`.
+2. Capture and infer: `capture spec`, then `./gradlew :tools:inferMappings`.
 3. Regenerate: `./gradlew :tools:generateComponentApi` and review the diff of `paletter/src/generated`; the generator tests
    assert on fragments and compile their synthetic output.
 4. Only when no inferred rule can describe the wire shape: add a public static method to

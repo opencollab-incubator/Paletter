@@ -63,7 +63,7 @@ runs:
       run: |
         echo "$BUILD" | grep -Eq "$BUILD_RE" || { echo "Not a build: '$BUILD'"; exit 1; }
         echo "$CHANNEL" | grep -Eqx 'release|preview' || { echo "Not a channel: '$CHANNEL'"; exit 1; }
-        "$TOOLS" bds cache-key --channel "$CHANNEL" --version "$BUILD" --output "$CI_TEMP/zip-key.txt"
+        "$TOOLS" ci bds cache-key --channel "$CHANNEL" --version "$BUILD" --output "$CI_TEMP/zip-key.txt"
         KEY=$(head -n1 "$CI_TEMP/zip-key.txt")
         echo "$KEY" | grep -Eq '^bds-zips-1(\.[0-9]{1,9}){3}-([0-9a-f]{16}|new)$' || { echo "Bad cache key: '$KEY'"; exit 1; }
         echo "key=$KEY" >> "$GITHUB_OUTPUT"
@@ -82,7 +82,7 @@ runs:
       env:
         BUILD: ${{ inputs.build }}
         CHANNEL: ${{ inputs.channel }}
-      run: '"$TOOLS" bds fetch --channel "$CHANNEL" --version "$BUILD"'
+      run: '"$TOOLS" ci bds fetch --channel "$CHANNEL" --version "$BUILD"'
     - name: Save the BDS zips
       if: inputs.build != '' && steps.restore.outputs.cache-hit != 'true'
       uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0

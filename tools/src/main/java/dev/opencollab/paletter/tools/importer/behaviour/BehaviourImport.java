@@ -58,7 +58,7 @@ public final class BehaviourImport {
     static final double MIN_SIMILARITY = 0.99;
 
     /** Where the importer writes the generated files, for the generated-by headers and the metadata. */
-    static final String COMMAND = "./gradlew :tools:run --args=\"behaviour import --cloudburst-data <checkout of https://github.com/CloudburstMC/Data> "
+    static final String COMMAND = "./gradlew :tools:run --args=\"import behaviour --cloudburst-data <checkout of https://github.com/CloudburstMC/Data> "
         + "--allay <checkout of https://github.com/AllayMC/Allay>\"";
 
     /** The BDS default of a key for custom content, captured by a source named in {@code source}. */

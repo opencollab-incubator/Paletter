@@ -76,34 +76,34 @@ class CliTest {
         cli.parseArgs("update", "--channel", "preview", "--version", "1.26.70.24", "--verify-only");
         cli.parseArgs("update", "--channel", "release", "--version", "1.26.63.1", "--capture-only", "out/captures", "--report", "out/report.md");
         cli.parseArgs("builds", "resolve", "--channel", "preview", "--output", "build.txt");
-        cli.parseArgs("bds", "cache-key", "--channel", "preview", "--version", "1.26.70.24", "--output", "key.txt");
-        cli.parseArgs("bds", "fetch", "--channel", "release", "--version", "1.26.63.1");
-        cli.parseArgs("daily", "decide", "--channel", "both", "--commit", "a".repeat(40), "--data-tree", "c".repeat(64), "--issues", "issues.json", "--pulls", "pulls.json",
+        cli.parseArgs("ci", "bds", "cache-key", "--channel", "preview", "--version", "1.26.70.24", "--output", "key.txt");
+        cli.parseArgs("ci", "bds", "fetch", "--channel", "release", "--version", "1.26.63.1");
+        cli.parseArgs("ci", "daily", "decide", "--channel", "both", "--commit", "a".repeat(40), "--data-tree", "c".repeat(64), "--issues", "issues.json", "--pulls", "pulls.json",
             "--outputs", "out.txt", "--summary", "summary.md");
-        cli.parseArgs("daily", "decide", "--channel", "preview", "--version", "1.26.70.24", "--force", "--commit", "a".repeat(40), "--data-tree", "c".repeat(64),
+        cli.parseArgs("ci", "daily", "decide", "--channel", "preview", "--version", "1.26.70.24", "--force", "--commit", "a".repeat(40), "--data-tree", "c".repeat(64),
             "--issues", "issues.json", "--pulls", "pulls.json", "--outputs", "out.txt");
-        cli.parseArgs("daily", "result", "--channel", "release", "--version", "1.26.66.1", "--update-exit", "2", "--codegen-exit", "0",
+        cli.parseArgs("ci", "daily", "result", "--channel", "release", "--version", "1.26.66.1", "--update-exit", "2", "--codegen-exit", "0",
             "--patch", "out/data.patch", "--out", "out", "--run-id", "123", "--summary", "summary.md", "--verify-only");
-        cli.parseArgs("recapture", "plan", "--output", "matrix.json", "--outputs", "out.txt", "--summary", "summary.md");
-        cli.parseArgs("recapture", "plan", "--output", "matrix.json", "--build", "1.26.63.1", "--build", "1.26.70.24");
-        cli.parseArgs("recapture", "assemble", "--plan", "plan.json", "--in", "in", "--out", "out", "--fetch-sources", "sources", "--commit", "a".repeat(40));
+        cli.parseArgs("ci", "recapture", "plan", "--output", "matrix.json", "--outputs", "out.txt", "--summary", "summary.md");
+        cli.parseArgs("ci", "recapture", "plan", "--output", "matrix.json", "--build", "1.26.63.1", "--build", "1.26.70.24");
+        cli.parseArgs("ci", "recapture", "assemble", "--plan", "plan.json", "--in", "in", "--out", "out", "--fetch-sources", "sources", "--commit", "a".repeat(40));
         // The steps of recapture assemble, in-process
         for (var step : dev.opencollab.paletter.tools.pipeline.RecaptureAssemble.STEPS) {
             List<String> arguments = new ArrayList<>(step.arguments().stream().map(a -> a.startsWith("{") ? "dir" : a).toList());
             arguments.addAll(List.of("--root", "."));
             cli.parseArgs(arguments.toArray(String[]::new));
         }
-        cli.parseArgs("check-mappings", "--strict", "--root", ".");
-        cli.parseArgs("export", "--data-version", "26.60", "--out", "out", "--all-experiments");
-        cli.parseArgs("verify", "--source", "cb", "--data-version", "26.60", "--against", "out", "--report", "r.md");
+        cli.parseArgs("verify", "mappings", "--strict", "--root", ".");
+        cli.parseArgs("dev", "export", "--data-version", "26.60", "--out", "out", "--all-experiments");
+        cli.parseArgs("verify", "cloudburst", "--source", "cb", "--data-version", "26.60", "--against", "out", "--report", "r.md");
     }
 
-    /** build.yml's launcher smoke test runs `recapture --help`. */
+    /** build.yml's launcher smoke test runs `ci recapture --help`. */
     @Test
     void theRecaptureCommandsPrintTheirHelp() {
         CommandLine cli = Cli.commandLine();
         cli.setOut(new PrintWriter(new StringWriter()));
-        assertEquals(0, cli.execute("recapture", "--help"));
+        assertEquals(0, cli.execute("ci", "recapture", "--help"));
     }
 
     @Test

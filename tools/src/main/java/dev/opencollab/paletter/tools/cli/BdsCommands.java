@@ -45,11 +45,7 @@ final class BdsCommands {
 
     @Command(name = "bds", description = "The BDS zips of a build in the cache: `fetch` downloads what the cache lacks, `cache-key` names the "
         + "workflows' cache entry. Downloading BDS means accepting the Minecraft EULA.", subcommands = {Bds.Fetch.class, Bds.CacheKey.class})
-    static final class Bds implements Runnable {
-        @Override
-        public void run() {
-            CommandLine.usage(this, System.out);
-        }
+    static final class Bds {
 
         @Command(name = "fetch", description = "Downloads and verifies the Windows and Linux zips of a build into the cache, nothing else; no "
             + "request when the cached zips are whole and match the recorded sha256. Exit 4: minecraft.net refused (403, 429); 5: the zip is gone (404).")
@@ -240,15 +236,9 @@ final class BdsCommands {
         }
     }
 
-    @Command(name = "behaviour", description = "Behaviour values of vanilla blocks and items (friction, shapes, max stack size, ...)",
-        subcommands = {BehaviourCommand.Import.class, BehaviourCommand.Generate.class, BehaviourCommand.Check.class})
-    static final class BehaviourCommand implements Runnable {
-        @Override
-        public void run() {
-            CommandLine.usage(this, System.out);
-        }
+    static final class BehaviourCommand {
 
-        @Command(name = "import", description = "Reads the git history of the dump sources and the Script API dumps of data/bds, "
+        @Command(name = "behaviour", description = "Reads the git history of the dump sources and the Script API dumps of data/bds, "
             + "writes data/behaviour/captures.nbt, the generated behaviour data and data/behaviour/REPORT.md")
         static final class Import extends Rooted implements Callable<Integer> {
             @Option(names = "--cloudburst-data", description = "Checkout of https://github.com/CloudburstMC/Data") Path cloudburstData;
@@ -261,7 +251,7 @@ final class BdsCommands {
             }
         }
 
-        @Command(name = "generate", description = "Writes the generated behaviour data (paletter internal.behaviour.vanilla) from the "
+        @Command(name = "behaviour", description = "Writes the generated behaviour data (paletter internal.behaviour.vanilla) from the "
             + "committed capture store and the bundled palettes")
         static final class Generate extends Rooted implements Callable<Integer> {
             @Override
@@ -270,7 +260,7 @@ final class BdsCommands {
             }
         }
 
-        @Command(name = "check", description = "Fails if regenerating the behaviour data from the committed capture store and palettes yields a diff")
+        @Command(name = "behaviour", description = "Fails if regenerating the behaviour data from the committed capture store and palettes yields a diff")
         static final class Check extends Rooted implements Callable<Integer> {
             @Override
             public Integer call() throws Exception {

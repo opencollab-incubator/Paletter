@@ -10,7 +10,7 @@ third-party dumps. They are the `NATIVE:` sources in `BehaviourKeys` and in
 ## Output
 
 Both options below would write the same file, `data/bds/<build>/native.json`, so a CI capture and a local one can be
-diffed. The reader is `NativeCapture` in `tools` (`behaviour import` merges it); its Javadoc is the schema:
+diffed. The reader is `NativeCapture` in `tools` (`import behaviour` merges it); its Javadoc is the schema:
 
 ```
 {
@@ -27,14 +27,14 @@ diffed. The reader is `NativeCapture` in `tools` (`behaviour import` merges it);
 ```
 
 - The file records the build (it must be the name of its directory), the campaign tag and the dumper's name and version.
-- A build the dumper does not support has `"status": "not captured"` and a `"reason"`, and no sections. `behaviour import`
+- A build the dumper does not support has `"status": "not captured"` and a `"reason"`, and no sections. `import behaviour`
   logs it, and the keys stay as they are.
 - A member is named like a key's source in `BehaviourKeys`, `<Type>.<member>` (BDS's own names, as the LeviLamina headers
   spell them), so `NATIVE:BlockType.mThickness` names the member `BlockType.mThickness`. A flag such as
   `NATIVE:BlockType.mProperties.Climbable` is true when the list `BlockType.mProperties` has `Climbable`.
 - A block type's members hold for every state of the block; a state's own members win. Block states are keyed by their
   network hash, like every other capture. A key without a member has no native value.
-- `behaviour import` reads the file as the `NATIVE` source, ranked with the Script API above the third-party dumps. Until
+- `import behaviour` reads the file as the `NATIVE` source, ranked with the Script API above the third-party dumps. Until
   a file exists, the `NATIVE:` keys stay unverified. The tests use synthetic files in `tools/src/test/resources/native`;
   they are marked as such and are not data.
 

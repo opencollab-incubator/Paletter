@@ -27,7 +27,7 @@ import java.util.stream.Stream;
 /**
  * {@code recapture assemble}: the sequential half of a full recapture (docs/data-pipeline.md, "Full recapture"), after the
  * capture legs. The artifacts of the legs are data: every one is validated before anything is copied, then each is laid
- * over {@code data/bds/<build>} (deleting nothing), the {@link #STEPS} run in their order, {@code check-mappings --strict}
+ * over {@code data/bds/<build>} (deleting nothing), the {@link #STEPS} run in their order, {@code verify mappings --strict}
  * gives its verdict for the report, and the report is written. When a step changed an input of the spec add-on
  * ({@link DataPaths#ADDON_INPUTS}, compared byte for byte), the captures answer for an add-on that is not the final one:
  * the run ends with {@link #EXIT_ADDON_CHANGED}, the changed inputs in {@code addon-inputs/} and {@code model.diff} in the
@@ -62,17 +62,17 @@ public final class RecaptureAssemble {
      * what the generators wrote.
      */
     public static final List<Step> STEPS = List.of(
-        new Step("experiment-marks", List.of("experiment-marks")),
-        new Step("infer", List.of("infer")),
-        new Step("behaviour import", List.of("behaviour", "import", "--cloudburst-data", CLOUDBURST_DATA, "--allay", ALLAY)),
-        new Step("whitebox-coverage", List.of("whitebox-coverage")),
-        new Step("components generate", List.of("components", "generate")),
-        new Step("voxel-shapes import", List.of("voxel-shapes", "import")),
-        new Step("recipes-import", List.of("recipes-import")),
-        new Step("variant-names", List.of("variant-names")),
-        new Step("constants generate", List.of("constants", "generate")));
+        new Step("import experiment-marks", List.of("import", "experiment-marks")),
+        new Step("model infer", List.of("model", "infer")),
+        new Step("import behaviour", List.of("import", "behaviour", "--cloudburst-data", CLOUDBURST_DATA, "--allay", ALLAY)),
+        new Step("verify whitebox-coverage", List.of("verify", "whitebox-coverage")),
+        new Step("generate components", List.of("generate", "components")),
+        new Step("import voxel-shapes", List.of("import", "voxel-shapes")),
+        new Step("import recipes", List.of("import", "recipes")),
+        new Step("import variant-names", List.of("import", "variant-names")),
+        new Step("generate constants", List.of("generate", "constants")));
     /** The check whose verdict goes into the report without failing the run. */
-    public static final List<String> STRICT = List.of("check-mappings", "--strict");
+    public static final List<String> STRICT = List.of("verify", "mappings", "--strict");
 
     /** Runs a command of the tools; returns its exit code. */
     @FunctionalInterface
@@ -307,7 +307,7 @@ public final class RecaptureAssemble {
         }
     }
 
-    /** The verdict of {@code check-mappings --strict}: what it leaves unexplained, or that it leaves nothing. */
+    /** The verdict of {@code verify mappings --strict}: what it leaves unexplained, or that it leaves nothing. */
     static String strict(Path root, Runner runner) throws Exception {
         PrintStream original = System.out;
         ByteArrayOutputStream captured = new ByteArrayOutputStream();
@@ -337,7 +337,7 @@ public final class RecaptureAssemble {
             return "no residual bits, unclassified wire paths or linked fields";
         }
         List<String> unexplained = captured.toString(StandardCharsets.UTF_8).lines().filter(line -> line.startsWith("UNEXPLAINED")).limit(40).toList();
-        return "residual bits, unclassified wire paths or linked fields (check-mappings --strict):\n" + String.join("\n", unexplained);
+        return "residual bits, unclassified wire paths or linked fields (verify mappings --strict):\n" + String.join("\n", unexplained);
     }
 
     /** The pull request body: a verdict per leg, the strict line, and every leg's report collapsed; at most {@link #MAX_REPORT} bytes. */

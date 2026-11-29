@@ -20,7 +20,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.Callable;
 
-/** The commands of the component model: {@code docs}, {@code addon}, {@code infer}, {@code check-mappings}, {@code retire}. */
+/** The commands of the component model: {@code docs}, {@code addon}, {@code infer}, {@code verify mappings}, {@code retire}. */
 final class ModelCommands {
     private ModelCommands() {
     }
@@ -125,7 +125,7 @@ final class ModelCommands {
         }
     }
 
-    @Command(name = "check-mappings", description = "infer, but fail if the committed outputs differ")
+    @Command(name = "mappings", description = "infer, but fail if the committed outputs differ")
     static final class CheckMappings extends Rooted implements Callable<Integer> {
         @Option(names = "--strict", description = "also fail on residual bits, captured wire paths nothing explains and fields whose "
             + "evidence another field decided (CI and update)")

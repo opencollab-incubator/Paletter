@@ -50,14 +50,14 @@ class RecaptureAssembleTest {
             () -> Map.of("CloudburstMC/Data", Path.of("cb"), "AllayMC/Allay", Path.of("allay")), "c".repeat(40), 1 << 20);
     }
 
-    /** Records every command; check-mappings --strict finds one unexplained bit. */
+    /** Records every command; verify mappings --strict finds one unexplained bit. */
     private static final class Steps implements RecaptureAssemble.Runner {
         final List<List<String>> commands = new ArrayList<>();
 
         @Override
         public int run(List<String> arguments) {
             commands.add(arguments);
-            if (arguments.get(0).equals("check-mappings")) {
+            if (arguments.get(1).equals("mappings")) {
                 System.out.println("UNEXPLAINED minecraft:foo bit 3");
                 return 1;
             }
@@ -84,7 +84,7 @@ class RecaptureAssembleTest {
         List<String> names = steps.commands.stream().map(command -> String.join(" ", command.subList(0, command.indexOf("--root")))).toList();
         List<String> expected = new ArrayList<>(RecaptureAssemble.STEPS.stream().map(step -> String.join(" ", step.arguments())
             .replace(RecaptureAssemble.CLOUDBURST_DATA, "cb").replace(RecaptureAssemble.ALLAY, "allay")).toList());
-        expected.add("check-mappings --strict");
+        expected.add("verify mappings --strict");
         assertEquals(expected, names);
         assertTrue(steps.commands.stream().allMatch(command -> command.get(command.size() - 1).equals(root.toString())), "every step gets --root");
     }
@@ -120,7 +120,7 @@ class RecaptureAssembleTest {
         assertTrue(report.contains("`" + "c".repeat(40) + "`"), report);
         assertTrue(report.contains("| " + A + " | release | OK: no changes |"), report);
         assertTrue(report.contains("| " + B + " | release | Changed: 2 \\| 3 components |"), report);
-        assertTrue(report.contains("Mappings: residual bits, unclassified wire paths or linked fields (check-mappings --strict):\nUNEXPLAINED minecraft:foo bit 3"), report);
+        assertTrue(report.contains("Mappings: residual bits, unclassified wire paths or linked fields (verify mappings --strict):\nUNEXPLAINED minecraft:foo bit 3"), report);
         assertTrue(report.contains("<details><summary>BDS " + B + "</summary>"), report);
     }
 
@@ -148,7 +148,7 @@ class RecaptureAssembleTest {
         artifact(in, A, "OK: no changes");
         artifact(in, B, "OK: no changes");
         RecaptureAssemble.Runner inference = arguments -> {
-            if (arguments.get(0).equals("infer")) {
+            if (arguments.get(1).equals("infer")) {
                 Files.writeString(root.resolve("data/model/fixtures.json"), "{\"changed\": true}");
             }
             return 0;
@@ -165,7 +165,7 @@ class RecaptureAssembleTest {
         artifact(in, A, "OK: no changes");
         artifact(in, B, "OK: no changes");
         RecaptureAssemble.Runner inference = arguments -> {
-            if (arguments.get(0).equals("infer")) {
+            if (arguments.get(1).equals("infer")) {
                 Files.writeString(root.resolve("data/model/mappings.json"), "{\"changed\": true}");
             }
             return 0;
@@ -181,8 +181,8 @@ class RecaptureAssembleTest {
         artifact(in, B, "OK: no changes");
         List<String> ran = new ArrayList<>();
         assertEquals(1, RecaptureAssemble.run(root, options(in, out), arguments -> {
-            ran.add(arguments.get(0));
-            return arguments.get(0).equals("whitebox-coverage") ? 2 : 0;
+            ran.add(arguments.get(1));
+            return arguments.get(1).equals("whitebox-coverage") ? 2 : 0;
         }));
         assertEquals(List.of("experiment-marks", "infer", "behaviour", "whitebox-coverage"), ran, "nothing after the failed step");
     }

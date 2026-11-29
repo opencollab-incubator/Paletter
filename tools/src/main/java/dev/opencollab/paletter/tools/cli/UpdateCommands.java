@@ -71,7 +71,7 @@ final class UpdateCommands {
         }
     }
 
-    @Command(name = "spec-capture", description = "Generates the spec add-on from data/model, loads it in BDS with experiments on and writes the "
+    @Command(name = "spec", description = "Generates the spec add-on from data/model, loads it in BDS with experiments on and writes the "
         + "content log, the custom item registry and block properties and variants.json to data/bds/VERSION/spec (input of infer).")
     static final class SpecCaptureCommand extends Rooted implements Callable<Integer> {
         @Mixin BdsOptions bds;
@@ -121,7 +121,7 @@ final class UpdateCommands {
         }
     }
 
-    @Command(name = "education-capture", description = "Starts a world on BDS with Education Edition features off and on, captures both and "
+    @Command(name = "education", description = "Starts a world on BDS with Education Edition features off and on, captures both and "
         + "writes the identifiers only the education world has to data/bds/VERSION/education.json (input of constants generate).")
     static final class EducationCaptureCommand extends Rooted implements Callable<Integer> {
         @Mixin BdsOptions bds;
@@ -136,7 +136,7 @@ final class UpdateCommands {
         }
     }
 
-    @Command(name = "recipes-capture", description = "Captures a vanilla world of one BDS build and writes only its crafting and trim data "
+    @Command(name = "recipes", description = "Captures a vanilla world of one BDS build and writes only its crafting and trim data "
         + "to data/bds/VERSION/vanilla.")
     static final class RecipesCaptureCommand extends Rooted implements Callable<Integer> {
         @Mixin BdsOptions bds;
@@ -153,11 +153,7 @@ final class UpdateCommands {
     @Command(name = "builds", description = "Every BDS release build, one by one: list them, or check the ones data/bds/builds.json lacks "
         + "against the previous kept build (captures kept only when they differ).",
         subcommands = {Builds.ListBuilds.class, Builds.Check.class, Builds.Table.class, Builds.Resolve.class, Builds.Record.class})
-    static final class Builds implements Runnable {
-        @Override
-        public void run() {
-            CommandLine.usage(this, System.out);
-        }
+    static final class Builds {
 
         @Command(name = "list", description = "Prints the Windows release builds of the range, oldest first, with what data/bds/builds.json says of each.")
         static final class ListBuilds extends Rooted implements Callable<Integer> {

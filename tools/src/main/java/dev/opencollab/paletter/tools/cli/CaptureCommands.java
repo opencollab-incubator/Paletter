@@ -22,7 +22,7 @@ final class CaptureCommands {
     private CaptureCommands() {
     }
 
-    @Command(name = "capture", description = "Records what a Bedrock Dedicated Server sends a client. See docs/wire-notes.md.")
+    @Command(name = "client", description = "Records what a Bedrock Dedicated Server sends a client. See docs/wire-notes.md.")
     static final class CaptureCommand implements Callable<Integer> {
         enum Transport {
             RAKNET, NETHERNET

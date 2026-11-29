@@ -29,11 +29,7 @@ final class DailyCommands {
 
     @Command(name = "daily", description = "The decisions of the daily BDS data workflow (docs/data-pipeline.md, \"The daily check\").",
         subcommands = {Daily.Decide.class, Daily.Result.class})
-    static final class Daily implements Runnable {
-        @Override
-        public void run() {
-            CommandLine.usage(this, System.out);
-        }
+    static final class Daily {
 
         @Command(name = "decide", description = "Which newest builds the daily check captures: one request to the download links API for every "
             + "channel (none with --version); a build that is recorded, has data/bds/<build>, waits in the open data pull request (built on this commit's data) or failed "

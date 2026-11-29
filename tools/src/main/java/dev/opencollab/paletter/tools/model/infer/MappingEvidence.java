@@ -12,7 +12,7 @@ import java.util.Map;
  * which no generator reads: the counts of accepted and rejected variants, BDS's messages and the values it refused, the
  * range it enforces, and the leaves no rule explains. {@code mappings.json} keeps what the generators read (windows,
  * statuses, rules, absent values, transforms). Both are written by {@code infer} from one result: {@link Coverage} reads
- * these keys from that result before the split, {@code check-mappings} compares both files.
+ * these keys from that result before the split, {@code verify mappings} compares both files.
  * <p>
  * The file has the shape of {@code mappings.json}: {@code components -> id -> windows[] -> {protocols, fields, forms}},
  * the windows those of {@code mappings.json}, a field only where it has evidence.

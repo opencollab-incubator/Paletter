@@ -53,7 +53,7 @@ import java.util.zip.GZIPOutputStream;
 public final class ShapeProbe {
     public static final String DIRECTORY = "voxel-shapes";
     public static final String EXPERIMENT = "voxel_shapes";
-    static final String GENERATED = "Captured from BDS by `voxel-shapes capture` (:tools:run, also part of `update`); do not edit by hand";
+    static final String GENERATED = "Captured from BDS by `capture voxel-shapes` (:tools:run, also part of `update`); do not edit by hand";
     private static final String PACK = "paletter_shapes";
     private static final Gson GSON = new GsonBuilder().disableHtmlEscaping().create();
 
@@ -278,7 +278,7 @@ public final class ShapeProbe {
     /** One shape per line, by pack: {@code "<identifier>": [[minX, minY, minZ, maxX, maxY, maxZ], ...]}, in pixels. */
     static String shapesJson(String bdsVersion, Map<String, Map<String, List<ShapeAddon.Box>>> packs) {
         StringBuilder text = new StringBuilder("{\n");
-        text.append("  \"_generated\": \"Read from the behavior packs of BDS by `voxel-shapes capture` (:tools:run, also part of `update`); do not edit by hand\",\n");
+        text.append("  \"_generated\": \"Read from the behavior packs of BDS by `capture voxel-shapes` (:tools:run, also part of `update`); do not edit by hand\",\n");
         text.append("  \"bdsVersion\": ").append(GSON.toJson(bdsVersion)).append(",\n");
         text.append("  \"packs\": {");
         String packSeparator = "\n";

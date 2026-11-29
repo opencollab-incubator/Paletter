@@ -465,7 +465,7 @@ variant, checked before its type's entry.
 `blockAndItem(block, replacement)` sets the block fallback and the item fallback of the same identifiers at once.
 
 `.forced()` replaces content even in versions that have it. Paletter ships no fallbacks: which replacement is right is
-your decision. `./gradlew :tools:run --args="check-data"` lists what each older version lacks.
+your decision. `./gradlew :tools:run --args="verify data"` lists what each older version lacks.
 
 Content that a Bedrock version only has behind an experiment toggle is missing by default: lookups do not find it, it
 resolves through the fallbacks, and the creative content leaves it out. Its items stay in the item registry

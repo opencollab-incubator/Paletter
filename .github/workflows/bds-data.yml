@@ -93,7 +93,7 @@ jobs:
         run: |
           # The data tree: the marker of a data pull request carries the one it was built on (publish computes it the same way)
           DATA_TREE=$(git ls-tree HEAD -- $(cat .github/data-paths.txt) | sha256sum | cut -c1-64)
-          ARGS=(daily decide --channel "$CHANNEL" --commit "$COMMIT" --data-tree "$DATA_TREE" --issues "$RUNNER_TEMP/issues.json"
+          ARGS=(ci daily decide --channel "$CHANNEL" --commit "$COMMIT" --data-tree "$DATA_TREE" --issues "$RUNNER_TEMP/issues.json"
             --pulls "$RUNNER_TEMP/pulls.json" --outputs "$GITHUB_OUTPUT" --summary "$GITHUB_STEP_SUMMARY")
           if [ -n "$INPUT_VERSION" ]; then ARGS+=(--version "$INPUT_VERSION"); fi
           if [ "$FORCE" = true ]; then ARGS+=(--force); fi
@@ -174,7 +174,7 @@ jobs:
           # Only the data paths, new files included, without renames (publish checks every path)
           git add -A -- $(cat .github/data-paths.txt)
           git diff --cached --binary --no-renames -- $(cat .github/data-paths.txt) > "$OUT/data.patch"
-          ARGS=(daily result --channel "$CHANNEL" --version "$BDS_VERSION" --update-exit "$UPDATE_EXIT" --codegen-exit "$CODEGEN_EXIT"
+          ARGS=(ci daily result --channel "$CHANNEL" --version "$BDS_VERSION" --update-exit "$UPDATE_EXIT" --codegen-exit "$CODEGEN_EXIT"
             --patch "$OUT/data.patch" --out "$OUT" --run-id "$GITHUB_RUN_ID" --summary "$GITHUB_STEP_SUMMARY")
           if [ "$VERIFY_ONLY" = true ]; then ARGS+=(--verify-only); fi
           # Without the tools (the setup failed) the run is a failure with no report

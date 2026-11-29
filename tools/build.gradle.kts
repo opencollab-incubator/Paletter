@@ -126,25 +126,25 @@ fun cliTask(name: String, group: String, description: String, vararg args: Strin
 
 // Vanilla constants (dev.opencollab.paletter.vanilla.BedrockBlocks, BedrockStates, BedrockItems, the state enums):
 // from the newest bundled release, renames.txt and constants-history.json (committed, updated).
-cliTask("generateConstants", "codegen", "Regenerates the vanilla constants classes from the bundled data", "constants", "generate")
+cliTask("generateConstants", "codegen", "Regenerates the vanilla constants classes from the bundled data", "generate", "constants")
 val checkConstants = cliTask("checkConstants", "verification",
-    "Fails if regenerating the vanilla constants from the committed data, names and history yields a diff", "constants", "check", check = true)
+    "Fails if regenerating the vanilla constants from the committed data, names and history yields a diff", "verify", "constants", check = true)
 
 // The vanilla behaviour values (paletter internal.behaviour.vanilla) from the capture store and the bundled palettes.
 // behaviour import writes the store and generates too.
-cliTask("generateBehaviour", "codegen", "Regenerates the vanilla behaviour data classes from the capture store", "behaviour", "generate")
+cliTask("generateBehaviour", "codegen", "Regenerates the vanilla behaviour data classes from the capture store", "generate", "behaviour")
 val checkBehaviour = cliTask("checkBehaviour", "verification",
-    "Fails if regenerating the vanilla behaviour data from the committed capture store and palettes yields a diff", "behaviour", "check", check = true)
+    "Fails if regenerating the vanilla behaviour data from the committed capture store and palettes yields a diff", "verify", "behaviour", check = true)
 
 // The vanilla block definitions (paletter internal.vanilla.blocks) from the bundled palettes; generate also drops the block
 // states of the version files, which the definitions give.
-cliTask("generateBlocks", "codegen", "Regenerates the vanilla block definitions from the bundled palettes", "blocks", "generate")
+cliTask("generateBlocks", "codegen", "Regenerates the vanilla block definitions from the bundled palettes", "generate", "blocks")
 val checkBlocks = cliTask("checkBlocks", "verification",
-    "Fails if regenerating the vanilla block definitions from the bundled palettes yields a diff", "blocks", "check", check = true)
+    "Fails if regenerating the vanilla block definitions from the bundled palettes yields a diff", "verify", "blocks", check = true)
 
 // The vanilla voxel shapes (paletter internal.vanilla.shapes) from the shape captures in data/bds (voxel-shapes import writes them)
 val checkVoxelShapes = cliTask("checkVoxelShapes", "verification",
-    "Fails if importing the voxel shape captures again yields a diff of the generated shape classes", "voxel-shapes", "check", check = true)
+    "Fails if importing the voxel shape captures again yields a diff of the generated shape classes", "verify", "voxel-shapes", check = true)
 
 // The custom item/block component API (dev.opencollab.paletter.item.component, block.component and the internal encoders)
 // from the component model. Runs on the componentApi source set only, so it works while paletter does not compile.
@@ -192,7 +192,7 @@ tasks.register<JavaExec>("generateModel") {
     classpath = sourceSets["main"].runtimeClasspath
     mainClass.set("dev.opencollab.paletter.tools.cli.Cli")
     workingDir = repositoryRoot
-    args = listOf("docs") + (findProperty("docs") as String?).let { if (it == null) listOf() else listOf("--docs", it) }
+    args = listOf("model", "docs") + (findProperty("docs") as String?).let { if (it == null) listOf() else listOf("--docs", it) }
     argumentProviders.add(RepositoryRootOption(repositoryRoot))
 }
 
@@ -202,11 +202,11 @@ tasks.register<JavaExec>("generateAddon") {
     classpath = sourceSets["main"].runtimeClasspath
     mainClass.set("dev.opencollab.paletter.tools.cli.Cli")
     workingDir = repositoryRoot
-    args = listOf("addon", "--out", layout.buildDirectory.dir("spec-addon").get().asFile.absolutePath)
+    args = listOf("capture", "addon", "--out", layout.buildDirectory.dir("spec-addon").get().asFile.absolutePath)
     argumentProviders.add(RepositoryRootOption(repositoryRoot))
 }
 
-val inferMappings = cliTask("inferMappings", "spec", "Infers data/model/mappings.json and coverage.md from the committed captures", "infer")
+val inferMappings = cliTask("inferMappings", "spec", "Infers data/model/mappings.json and coverage.md from the committed captures", "model", "infer")
 inferMappings.configure {
     outputs.files(rootProject.file("data/model/mappings.json"), rootProject.file("data/model/mappings-evidence.json"),
         rootProject.file("data/model/coverage.md"))
@@ -215,19 +215,19 @@ inferMappings.configure {
 }
 val checkMappings = cliTask("checkMappings", "verification",
     "Fails if inferring the mappings from the committed model and captures yields a diff, or leaves a captured bit or wire path unexplained",
-    "check-mappings", "--strict", check = true)
+    "verify", "mappings", "--strict", check = true)
 checkMappings.configure {
     mustRunAfter(inferMappings, generateComponentApi)
 }
 
 // What older bundled versions lack of the newest one (fallback coverage); fails on problems of the bundled data
 val checkData = cliTask("checkData", "verification",
-    "Fails on problems of the bundled data: what older bundled versions lack of the newest one", "check-data", check = true)
+    "Fails on problems of the bundled data: what older bundled versions lack of the newest one", "verify", "data", check = true)
 
 // What the code of a build can send that its captures do not show (docs/data-pipeline.md, "White-box discovery"). Reads
 // only committed facts and captures, never a BDS binary, and fails on a stale report, not on a gap (that is --strict).
 val checkWhitebox = cliTask("checkWhitebox", "verification",
-    "Fails if a committed whitebox-coverage.md is not what the committed whitebox.json and captures give", "whitebox-coverage", "--check", check = true)
+    "Fails if a committed whitebox-coverage.md is not what the committed whitebox.json and captures give", "verify", "whitebox-coverage", "--check", check = true)
 
 // What data/bds/builds.json says per bundled data version: the library's builds.txt and data/bds/builds.md
 val checkBuilds = cliTask("checkBuilds", "verification",
@@ -235,7 +235,7 @@ val checkBuilds = cliTask("checkBuilds", "verification",
 
 // The bundled recipes of paletter-recipes (recipes/<version>.nbt) from the recipe captures in data/bds
 val checkRecipes = cliTask("checkRecipes", "verification",
-    "Fails if the bundled recipes are not what the recipe captures in data/bds give", "recipes-import", "--check", check = true)
+    "Fails if the bundled recipes are not what the recipe captures in data/bds give", "import", "recipes", "--check", check = true)
 
 tasks.named("check") {
     dependsOn(checkConstants, checkBehaviour, checkBlocks, checkVoxelShapes, checkComponentApi, checkMappings, checkData, checkWhitebox, checkBuilds, checkRecipes)

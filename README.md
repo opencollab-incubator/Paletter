@@ -113,7 +113,7 @@ Where the data of each version comes from is in the generated reports, not repea
 - [data/model/coverage.md](data/model/coverage.md): the component API, generated from Microsoft's creator
   documentation, against what BDS sends for every variant of every component.
 - [data/behaviour/REPORT.md](data/behaviour/REPORT.md): which source decides each behaviour key in each version.
-- `Palette#explain`, or `./gradlew :tools:run --args="inspect ..."`: one block state or item.
+- `Palette#explain`, or `./gradlew :tools:run --args="dev inspect ..."`: one block state or item.
 
 [docs/data-pipeline.md](docs/data-pipeline.md) explains how data is captured and generated, and how to update it for
 a new Bedrock version.

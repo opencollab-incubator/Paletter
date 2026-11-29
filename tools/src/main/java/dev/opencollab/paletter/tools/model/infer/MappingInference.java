@@ -62,7 +62,7 @@ public final class MappingInference {
 
     /**
      * The findings of the last {@link #run} whose bits no format sweep explains: bits every value sets and nothing explains.
-     * A human has to name them in the hand transform. {@code check-mappings --strict} and {@code update} fail on them.
+     * A human has to name them in the hand transform. {@code verify mappings --strict} and {@code update} fail on them.
      */
     public List<String> unexplainedBits() {
         return unexplainedBits;
@@ -73,7 +73,7 @@ public final class MappingInference {
      * while the messages of their variants name another field: what BDS sent says nothing about them, as the other field
      * decided it (status {@code linked}). The add-on
      * generator varies them with that field ({@code bds-feedback.json} links) once the capture shows how they are tied.
-     * {@code check-mappings --strict} and {@code update} fail on them.
+     * {@code verify mappings --strict} and {@code update} fail on them.
      */
     public List<String> linkedFields() {
         return linkedFields.list();

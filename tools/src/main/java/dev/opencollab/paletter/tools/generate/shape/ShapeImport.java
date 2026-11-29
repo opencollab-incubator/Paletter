@@ -233,7 +233,7 @@ public final class ShapeImport {
     public static void run(Path root) throws IOException {
         VoxelShapeStore store = store(root);
         List<String> changes = GeneratedSources.sync(root, ShapeCode.generate(store), List.of(ShapeCode.DIRECTORY), ShapeCode.GENERATOR, false);
-        GeneratedSources.report(changes, false, ":tools:run --args=\"voxel-shapes import\"");
+        GeneratedSources.report(changes, false, ":tools:run --args=\"import voxel-shapes\"");
         for (VoxelShapeStore.Registry registry : store.registries()) {
             long ambiguous = registry.shapes().stream().filter(entry -> entry.block() != null && !entry.block().equals(entry.lastBlock())).count();
             System.out.println(registry.versions() + (registry.experiment() ? " with the experiment" : "") + ": " + registry.shapes().size() + " shapes, "
@@ -245,6 +245,6 @@ public final class ShapeImport {
     /** @return the exit code: 1 if the generated shape classes are not what the captures give */
     public static int check(Path root) throws IOException {
         List<String> changes = GeneratedSources.sync(root, ShapeCode.generate(store(root)), List.of(ShapeCode.DIRECTORY), ShapeCode.GENERATOR, true);
-        return GeneratedSources.report(changes, true, ":tools:run --args=\"voxel-shapes import\"");
+        return GeneratedSources.report(changes, true, ":tools:run --args=\"import voxel-shapes\"");
     }
 }

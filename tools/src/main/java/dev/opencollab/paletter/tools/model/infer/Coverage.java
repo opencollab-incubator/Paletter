@@ -268,7 +268,7 @@ public final class Coverage {
         }
         wirePathsSection(md);
         // Every capture's, all of them: a variant such a line belongs to counts as accepted, so a new line (a new BDS
-        // message format) must show as a diff of this file, which check-mappings compares
+        // message format) must show as a diff of this file, which verify mappings compares
         if (captures.stream().anyMatch(c -> !c.unattributed().isEmpty())) {
             md.append("\n## Content log lines without a variant\n\n");
             md.append("BDS names no variant in these; a variant they belong to is counted as accepted. A new line is a change to review.\n");

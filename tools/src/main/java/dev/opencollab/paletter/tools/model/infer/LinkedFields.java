@@ -20,7 +20,7 @@ import java.util.TreeSet;
 final class LinkedFields {
     private final Set<String> found = new TreeSet<>();
 
-    /** @return the linked fields found, for {@code check-mappings --strict} and {@code update}, which fail on them */
+    /** @return the linked fields found, for {@code verify mappings --strict} and {@code update}, which fail on them */
     List<String> list() {
         return List.copyOf(found);
     }

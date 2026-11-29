@@ -21,14 +21,14 @@ import java.util.concurrent.Callable;
 
 /**
  * The commands on the committed data, none of which starts BDS: {@code import}, {@code data-diff}, {@code verify},
- * {@code baseline}, {@code export}, {@code check-data}, {@code experiment-marks}, {@code recipes-diff},
- * {@code recipes-import}, {@code voxel-shapes}.
+ * {@code baseline}, {@code export}, {@code verify data}, {@code experiment-marks}, {@code recipes-diff},
+ * {@code import recipes}, {@code voxel-shapes}.
  */
 final class DataCommands {
     private DataCommands() {
     }
 
-    @Command(name = "import", description = "Converts a palette dump (CloudburstMC/Data layout, as produced from BDS) into the bundled format. "
+    @Command(name = "network", description = "Converts a palette dump (CloudburstMC/Data layout, as produced from BDS) into the bundled format. "
         + "Paletter bundles no fallbacks. With --bds-dump the block to item relation, item tags and block defaults are imported too.")
     static final class Import extends Rooted implements Callable<Integer> {
         @Option(names = "--source", required = true, description = "The palette dump directory (CloudburstMC/Data layout)") Path source;
@@ -58,7 +58,7 @@ final class DataCommands {
         }
     }
 
-    @Command(name = "verify", description = "Diffs a directory in the CloudburstMC/Data layout (or Geyser's versioned names) against the bundled version "
+    @Command(name = "cloudburst", description = "Diffs a directory in the CloudburstMC/Data layout (or Geyser's versioned names) against the bundled version "
         + "(or the Paletter data file --bundled), in memory. Writes nothing but the report; exits with 1 on any difference.")
     static final class VerifyCommand extends Rooted implements Callable<Integer> {
         @Option(names = "--source", required = true, description = "The directory in the CloudburstMC/Data layout") Path source;
@@ -135,7 +135,7 @@ final class DataCommands {
         }
     }
 
-    @Command(name = "check-data", description = "Lists what older bundled versions lack of the newest one: new content falls back to unknown "
+    @Command(name = "data", description = "Lists what older bundled versions lack of the newest one: new content falls back to unknown "
         + "unless a consumer defines a fallback (Paletter bundles none), and content older versions only have behind an experiment toggle. Exits with 1 on problems of the data.")
     static final class CheckData extends Rooted implements Callable<Integer> {
         @Override
@@ -181,7 +181,7 @@ final class DataCommands {
         }
     }
 
-    @Command(name = "recipes-import", description = "The recipe captures of data/bds -> the bundled recipes/<version>.nbt of paletter-recipes (--check: fail if they differ).")
+    @Command(name = "recipes", description = "The recipe captures of data/bds -> the bundled recipes/<version>.nbt of paletter-recipes (--check: fail if they differ).")
     static final class RecipesImportCommand extends Rooted implements Callable<Integer> {
         @Option(names = "--check", description = "Write nothing; fail if the bundled files are not what the captures give") boolean check;
 
@@ -195,21 +195,15 @@ final class DataCommands {
             // Each problem names its file and what is wrong with it
             problems.forEach(System.err::println);
             if (!problems.isEmpty()) {
-                System.err.println("The recipes are stale: run recipes-import");
+                System.err.println("The recipes are stale: run import recipes");
             }
             return problems.isEmpty() ? 0 : 1;
         }
     }
 
-    @Command(name = "voxel-shapes", description = "Bedrock's voxel shapes: capture what a BDS build says about them",
-        subcommands = {VoxelShapesCommand.CaptureShapes.class, VoxelShapesCommand.ImportShapes.class, VoxelShapesCommand.CheckShapes.class})
-    static final class VoxelShapesCommand implements Runnable {
-        @Override
-        public void run() {
-            CommandLine.usage(this, System.out);
-        }
+    static final class VoxelShapesCommand {
 
-        @Command(name = "capture", description = "Runs BDS without packs, with the voxel shape experiment and with the probe add-on (shapes with "
+        @Command(name = "voxel-shapes", description = "Runs BDS without packs, with the voxel shape experiment and with the probe add-on (shapes with "
             + "varied boxes) and writes the voxel shapes packet of each, with the boxes that went in, to data/bds/VERSION/voxel-shapes.")
         static final class CaptureShapes extends Rooted implements Callable<Integer> {
             @Mixin BdsOptions bds;
@@ -222,7 +216,7 @@ final class DataCommands {
             }
         }
 
-        @Command(name = "import", description = "The captures of data/bds/*/voxel-shapes -> the generated shape classes (internal.vanilla.shapes)")
+        @Command(name = "voxel-shapes", description = "The captures of data/bds/*/voxel-shapes -> the generated shape classes (internal.vanilla.shapes)")
         static final class ImportShapes extends Rooted implements Callable<Integer> {
             @Override
             public Integer call() throws Exception {
@@ -231,7 +225,7 @@ final class DataCommands {
             }
         }
 
-        @Command(name = "check", description = "import, but fail if the generated shape classes differ")
+        @Command(name = "voxel-shapes", description = "import, but fail if the generated shape classes differ")
         static final class CheckShapes extends Rooted implements Callable<Integer> {
             @Override
             public Integer call() throws Exception {

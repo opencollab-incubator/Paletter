@@ -226,7 +226,7 @@ public final class WireShapes {
     public static final String UNDOCUMENTED = "the creator docs do not describe the component, so the model has no fields for it";
 
     /**
-     * The lines {@code check-mappings --strict} fails on for one build's classified paths: the unclassified ones, those of a
+     * The lines {@code verify mappings --strict} fails on for one build's classified paths: the unclassified ones, those of a
      * component the docs do not describe and those of a documented component the inference never mapped
      * ({@link #NOT_INFERRED_YET}: strict runs after the inference, so nothing is left to infer). All are for a human to look
      * at; coverage.md lists the rest, which have a standing reason. Only the report paths of the capture-only and verify runs

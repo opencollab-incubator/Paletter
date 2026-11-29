@@ -45,7 +45,7 @@ public final class BehaviourSources {
         }
         for (String required : new String[] {CLOUDBURST_DATA, ALLAY}) {
             if (!result.containsKey(required)) {
-                throw new IOException(FILE + " has no pin for " + required + ": `behaviour import` needs one for each of "
+                throw new IOException(FILE + " has no pin for " + required + ": `import behaviour` needs one for each of "
                     + CLOUDBURST_DATA + " and " + ALLAY + " (a repository url and a full commit hash)");
             }
         }

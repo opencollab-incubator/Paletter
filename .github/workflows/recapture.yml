@@ -107,7 +107,7 @@ jobs:
         id: plan
         run: |
           set -f
-          ARGS=(recapture plan --outputs "$GITHUB_OUTPUT" --summary "$GITHUB_STEP_SUMMARY")
+          ARGS=(ci recapture plan --outputs "$GITHUB_OUTPUT" --summary "$GITHUB_STEP_SUMMARY")
           for B in $(echo "$INPUT_BUILDS" | tr ',' ' '); do
             echo "$B" | grep -Eq "$BUILD_RE" || { echo "Not a build: '$B'"; exit 1; }
             ARGS+=(--build "$B")
@@ -214,7 +214,7 @@ jobs:
         run: |
           printf '%s' "$MATRIX" > "$RUNNER_TEMP/plan.json"
           set +e
-          "$TOOLS" recapture assemble --plan "$RUNNER_TEMP/plan.json" --in "$RUNNER_TEMP/in" --out "$RUNNER_TEMP/out" \
+          "$TOOLS" ci recapture assemble --plan "$RUNNER_TEMP/plan.json" --in "$RUNNER_TEMP/in" --out "$RUNNER_TEMP/out" \
             --fetch-sources "$RUNNER_TEMP/sources" --commit "$SHA"
           CODE=$?
           if [ -f "$RUNNER_TEMP/out/report.md" ]; then head -c 60000 "$RUNNER_TEMP/out/report.md" >> "$GITHUB_STEP_SUMMARY"; fi

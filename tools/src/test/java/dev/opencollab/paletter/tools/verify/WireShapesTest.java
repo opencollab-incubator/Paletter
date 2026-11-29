@@ -70,7 +70,7 @@ class WireShapesTest {
         assertEquals(Map.of(WireShapes.UNCLASSIFIED, List.of("item:minecraft:covered extra")), uncovered.get("1.26.36.1"));
     }
 
-    /** {@code check-mappings --strict} fails on the paths of an undocumented component too, not only on unclassified ones. */
+    /** {@code verify mappings --strict} fails on the paths of an undocumented component too, not only on unclassified ones. */
     @Test
     void strictFlagsTheWirePathsOfUndocumentedComponents(@TempDir Path root) throws IOException {
         Path bdsData = Files.createDirectories(root.resolve("bds"));
