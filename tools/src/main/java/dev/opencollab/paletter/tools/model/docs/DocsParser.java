@@ -209,7 +209,7 @@ public final class DocsParser {
         Field group = fields.get("menu_category.group");
         if (groups != null && group != null) {
             List<JsonElement> values = new ArrayList<>();
-            groups.bullets().forEach(b -> values.add(new JsonPrimitive(b.text().replace("`", ""))));
+            groups.bullets().forEach(b -> values.add(new JsonPrimitive(b.replace("`", ""))));
             fields.replace(new Field(group.path(), List.of(JType.of("string")), group.defaultValue(), group.required(), values,
                 group.range(), group.minFormatVersion(), group.examples(), group.doc()));
         }

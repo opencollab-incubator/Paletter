@@ -20,6 +20,9 @@ dependencies {
     implementation(libs.gson)
     implementation(libs.javapoet)
     implementation(libs.picocli)
+    implementation(libs.commonmark)
+    implementation(libs.commonmark.tables)
+    implementation(libs.commonmark.front.matter)
     implementation(libs.iced.x86)
     // The capture client: BDS 1.26.70+ only speaks NetherNet (WebRTC, HTTP signaling on server-port); RakNet from the same build
     implementation(libs.protocol.connection)
