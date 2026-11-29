@@ -704,11 +704,11 @@ final class BehaviourSources26_40 {
                         "top", SCRIPT_API_26_40_MAP_COLOR, "unknown", CLOUDBURST_DATA_26_40,
                         "west", SCRIPT_API_26_40_MAP_COLOR);
         v.blockSources("minecraft:trip_wire")
-                .solid(SOURCES_ATTACHED_BIT_DISARMED_BIT_POWERED_BIT_SUSPENDED_BIT_B7E5B2)
-                .mapColor(SOURCES_ATTACHED_BIT_DISARMED_BIT_POWERED_BIT_SUSPENDED_BIT_237F34);
+                .solid(SOURCES_ATTACHED_BIT_DISARMED_BIT_POWERED_BIT_SUSPENDED_BIT_41A5A2)
+                .mapColor(SOURCES_ATTACHED_BIT_DISARMED_BIT_POWERED_BIT_SUSPENDED_BIT_AD3F24);
         v.blockSources("minecraft:tripwire_hook")
-                .solid(SOURCES_ATTACHED_BIT_POWERED_BIT_C6095E)
-                .mapColor(SOURCES_ATTACHED_BIT_POWERED_BIT_7CDDE0);
+                .solid(SOURCES_ATTACHED_BIT_POWERED_BIT_1FAD5A)
+                .mapColor(SOURCES_ATTACHED_BIT_POWERED_BIT_D681DC);
         v.blockSources("minecraft:tube_coral")
                 .tintMethod(SCRIPT_API_26_40_TINT_METHOD);
         v.blockSources("minecraft:tube_coral_fan")

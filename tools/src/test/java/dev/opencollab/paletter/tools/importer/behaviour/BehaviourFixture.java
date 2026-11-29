@@ -86,7 +86,7 @@ public final class BehaviourFixture {
         List<Integer> states = List.of(1, 2, 3, 11, 12, 13, 14, 21);
         int[] ids = {1, 2, 3, 11, 12, 13, 14, 21};
         BehaviourStore.Builder builder = new BehaviourStore.Builder(List.of(V1, V2, V3));
-        int allay = builder.capture(V1, Source.ALLAY_DATA, "AllayMC/Allay@" + "c".repeat(40), List.of(11, 12, 13, 14), List.of());
+        int allay = builder.capture(V1, Source.CLOUDBURST_DATA, "AllayMC/Allay@" + "c".repeat(40), List.of(11, 12, 13, 14), List.of());
         builder.blocks(BlockBehaviour.COLLISION_SHAPE, allay, Map.of(11, SLAB, 12, SLAB, 13, BlockShape.FULL_CUBE, 14, BlockShape.EMPTY));
         int cb1 = builder.capture(V1, Source.CLOUDBURST_DATA, "CloudburstMC/Data@" + "a".repeat(40), states, List.of());
         builder.blocks(BlockBehaviour.DESTROY_TIME, cb1, Map.of(1, 0f, 2, 0.5f, 3, 1f, 11, 3f, 12, 3f, 13, 3f, 14, 3f, 21, 1.5f));

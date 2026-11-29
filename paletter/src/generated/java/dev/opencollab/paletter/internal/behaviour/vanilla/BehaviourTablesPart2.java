@@ -43,7 +43,7 @@ final class BehaviourTablesPart2 {
      * Used by:
      * - minecraft:trip_wire map_color (captures)
      */
-    static final Cell SOURCES_ATTACHED_BIT_DISARMED_BIT_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_POWERED_BIT_SUSPENDED_BIT_AC1CE4 = Cell.table(new String[] {"attached_bit", "disarmed_bit", "minecraft:connection_east", "minecraft:connection_north", "minecraft:connection_south", "minecraft:connection_west", "powered_bit", "suspended_bit"},
+    static final Cell SOURCES_ATTACHED_BIT_DISARMED_BIT_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_POWERED_BIT_SUSPENDED_BIT_DC1AE4 = Cell.table(new String[] {"attached_bit", "disarmed_bit", "minecraft:connection_east", "minecraft:connection_north", "minecraft:connection_south", "minecraft:connection_west", "powered_bit", "suspended_bit"},
     new Object[][] {{false, true}, {false, true}, {false, true}, {false, true}, {false, true}, {false, true}, {false, true}, {false, true}},
     CLOUDBURST_DATA_26_50, SCRIPT_API_26_50_MAP_COLOR, CLOUDBURST_DATA_26_50, CLOUDBURST_DATA_26_50,
             CLOUDBURST_DATA_26_50, CLOUDBURST_DATA_26_50, CLOUDBURST_DATA_26_50,
@@ -217,7 +217,7 @@ final class BehaviourTablesPart2 {
      * Used by:
      * - minecraft:tripwire_hook solid (captures)
      */
-    static final Cell SOURCES_ATTACHED_BIT_POWERED_BIT_37E5E2 = Cell.table(new String[] {"attached_bit", "powered_bit"},
+    static final Cell SOURCES_ATTACHED_BIT_POWERED_BIT_EB2DDA = Cell.table(new String[] {"attached_bit", "powered_bit"},
     new Object[][] {{false, true}, {false, true}},
     SCRIPT_API_26_50_SOLID, CLOUDBURST_DATA_26_50, CLOUDBURST_DATA_26_50, CLOUDBURST_DATA_26_50);
 
@@ -225,7 +225,7 @@ final class BehaviourTablesPart2 {
      * Used by:
      * - minecraft:tripwire_hook map_color (captures)
      */
-    static final Cell SOURCES_ATTACHED_BIT_POWERED_BIT_EEBA64 = Cell.table(new String[] {"attached_bit", "powered_bit"},
+    static final Cell SOURCES_ATTACHED_BIT_POWERED_BIT_A2025C = Cell.table(new String[] {"attached_bit", "powered_bit"},
     new Object[][] {{false, true}, {false, true}},
     SCRIPT_API_26_50_MAP_COLOR, CLOUDBURST_DATA_26_50, CLOUDBURST_DATA_26_50,
             CLOUDBURST_DATA_26_50);
@@ -240,7 +240,7 @@ final class BehaviourTablesPart2 {
      * - minecraft:brown_stained_glass_pane solid (captures)
      * - and 51 more
      */
-    static final Cell SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_58504E = Cell.table(new String[] {"minecraft:connection_east", "minecraft:connection_north", "minecraft:connection_south", "minecraft:connection_west"},
+    static final Cell SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_6BD02E = Cell.table(new String[] {"minecraft:connection_east", "minecraft:connection_north", "minecraft:connection_south", "minecraft:connection_west"},
     new Object[][] {{false, true}, {false, true}, {false, true}, {false, true}},
     SCRIPT_API_26_60_SOLID, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
             CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
@@ -258,7 +258,7 @@ final class BehaviourTablesPart2 {
      * - minecraft:brown_stained_glass_pane map_color (captures)
      * - and 51 more
      */
-    static final Cell SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_3D3225 = Cell.table(new String[] {"minecraft:connection_east", "minecraft:connection_north", "minecraft:connection_south", "minecraft:connection_west"},
+    static final Cell SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_8AD8B0 = Cell.table(new String[] {"minecraft:connection_east", "minecraft:connection_north", "minecraft:connection_south", "minecraft:connection_west"},
     new Object[][] {{false, true}, {false, true}, {false, true}, {false, true}},
     SCRIPT_API_26_60_MAP_COLOR, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
             CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
@@ -270,7 +270,7 @@ final class BehaviourTablesPart2 {
      * Used by:
      * - minecraft:chorus_plant solid (captures)
      */
-    static final Cell SOURCES_CONNECTION_DOWN_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_UP_CONNECTION_WEST_65568D = Cell.table(new String[] {"minecraft:connection_down", "minecraft:connection_east", "minecraft:connection_north", "minecraft:connection_south", "minecraft:connection_up", "minecraft:connection_west"},
+    static final Cell SOURCES_CONNECTION_DOWN_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_UP_CONNECTION_WEST_19560D = Cell.table(new String[] {"minecraft:connection_down", "minecraft:connection_east", "minecraft:connection_north", "minecraft:connection_south", "minecraft:connection_up", "minecraft:connection_west"},
     new Object[][] {{false, true}, {false, true}, {false, true}, {false, true}, {false, true}, {false, true}},
     SCRIPT_API_26_60_SOLID, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
             CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
@@ -334,7 +334,7 @@ final class BehaviourTablesPart2 {
      * Used by:
      * - minecraft:chorus_plant map_color (captures)
      */
-    static final Cell SOURCES_CONNECTION_DOWN_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_UP_CONNECTION_WEST_5B9064 = Cell.table(new String[] {"minecraft:connection_down", "minecraft:connection_east", "minecraft:connection_north", "minecraft:connection_south", "minecraft:connection_up", "minecraft:connection_west"},
+    static final Cell SOURCES_CONNECTION_DOWN_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_UP_CONNECTION_WEST_A92E8F = Cell.table(new String[] {"minecraft:connection_down", "minecraft:connection_east", "minecraft:connection_north", "minecraft:connection_south", "minecraft:connection_up", "minecraft:connection_west"},
     new Object[][] {{false, true}, {false, true}, {false, true}, {false, true}, {false, true}, {false, true}},
     SCRIPT_API_26_60_MAP_COLOR, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
             CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
@@ -413,7 +413,7 @@ final class BehaviourTablesPart2 {
      * Used by:
      * - minecraft:fire solid (captures)
      */
-    static final Cell SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_UP_CONNECTION_WEST_2EDB62 = Cell.table(new String[] {"minecraft:connection_east", "minecraft:connection_north", "minecraft:connection_south", "minecraft:connection_up", "minecraft:connection_west"},
+    static final Cell SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_UP_CONNECTION_WEST_66DB22 = Cell.table(new String[] {"minecraft:connection_east", "minecraft:connection_north", "minecraft:connection_south", "minecraft:connection_up", "minecraft:connection_west"},
     new Object[][] {{false, true}, {false, true}, {false, true}, {false, true}, {false, true}},
     SCRIPT_API_26_60_SOLID, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
             CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
@@ -441,7 +441,7 @@ final class BehaviourTablesPart2 {
      * Used by:
      * - minecraft:fire map_color (captures)
      */
-    static final Cell SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_UP_CONNECTION_WEST_598539 = Cell.table(new String[] {"minecraft:connection_east", "minecraft:connection_north", "minecraft:connection_south", "minecraft:connection_up", "minecraft:connection_west"},
+    static final Cell SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_UP_CONNECTION_WEST_80D3A4 = Cell.table(new String[] {"minecraft:connection_east", "minecraft:connection_north", "minecraft:connection_south", "minecraft:connection_up", "minecraft:connection_west"},
     new Object[][] {{false, true}, {false, true}, {false, true}, {false, true}, {false, true}},
     SCRIPT_API_26_60_MAP_COLOR, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
             CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,

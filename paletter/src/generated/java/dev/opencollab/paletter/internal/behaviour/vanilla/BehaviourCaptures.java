@@ -19,13 +19,6 @@ final class BehaviourCaptures {
     static final DataVersion V26_60 = DataVersion.of("26.60", 2225);
 
     /**
-     * AllayMC/Allay cf68fe1 (third party).
-     */
-    static final Capture ALLAY_DATA_26_30 = new Capture(Provenance.Source.ALLAY_DATA,
-    "AllayMC/Allay@cf68fe1ff0ab3a9c1d2df6b4af061be4653c9151",
-    V26_30);
-
-    /**
      * CloudburstMC/Data fb969c5 (third party).
      */
     static final Capture CLOUDBURST_DATA_26_30 = new Capture(Provenance.Source.CLOUDBURST_DATA,
@@ -178,13 +171,6 @@ final class BehaviourCaptures {
     static final Capture SCRIPT_API_26_40_COMPOST_CHANCE = new Capture(Provenance.Source.SCRIPT_API,
     "Paletter data/bds/1.26.45.1/behaviour-dump.json.gz (compost_chance)",
     V26_40);
-
-    /**
-     * AllayMC/Allay f8c660e (third party).
-     */
-    static final Capture ALLAY_DATA_26_50 = new Capture(Provenance.Source.ALLAY_DATA,
-    "AllayMC/Allay@f8c660ed3a7f773aec11536cb958c0433ecef9d6",
-    V26_50);
 
     /**
      * CloudburstMC/Data 88a2436 (third party).

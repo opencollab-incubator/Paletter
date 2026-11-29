@@ -3,7 +3,6 @@
 package dev.opencollab.paletter.internal.behaviour.vanilla;
 
 import static dev.opencollab.paletter.internal.behaviour.vanilla.BehaviourCaptures.*;
-import static dev.opencollab.paletter.internal.behaviour.vanilla.BehaviourShapes.*;
 
 import dev.opencollab.paletter.internal.behaviour.Cell;
 
@@ -15,7 +14,7 @@ final class BehaviourTablesPart3 {
      * Used by:
      * - minecraft:trip_wire solid (captures)
      */
-    static final Cell SOURCES_ATTACHED_BIT_DISARMED_BIT_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_POWERED_BIT_SUSPENDED_BIT_849362 = Cell.table(new String[] {"attached_bit", "disarmed_bit", "minecraft:connection_east", "minecraft:connection_north", "minecraft:connection_south", "minecraft:connection_west", "powered_bit", "suspended_bit"},
+    static final Cell SOURCES_ATTACHED_BIT_DISARMED_BIT_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_POWERED_BIT_SUSPENDED_BIT_B49162 = Cell.table(new String[] {"attached_bit", "disarmed_bit", "minecraft:connection_east", "minecraft:connection_north", "minecraft:connection_south", "minecraft:connection_west", "powered_bit", "suspended_bit"},
     new Object[][] {{false, true}, {false, true}, {false, true}, {false, true}, {false, true}, {false, true}, {false, true}, {false, true}},
     CLOUDBURST_DATA_26_60, SCRIPT_API_26_60_SOLID, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
             CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
@@ -107,7 +106,7 @@ final class BehaviourTablesPart3 {
      * Used by:
      * - minecraft:trip_wire map_color (captures)
      */
-    static final Cell SOURCES_ATTACHED_BIT_DISARMED_BIT_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_POWERED_BIT_SUSPENDED_BIT_CCB0B9 = Cell.table(new String[] {"attached_bit", "disarmed_bit", "minecraft:connection_east", "minecraft:connection_north", "minecraft:connection_south", "minecraft:connection_west", "powered_bit", "suspended_bit"},
+    static final Cell SOURCES_ATTACHED_BIT_DISARMED_BIT_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_POWERED_BIT_SUSPENDED_BIT_DC3AE4 = Cell.table(new String[] {"attached_bit", "disarmed_bit", "minecraft:connection_east", "minecraft:connection_north", "minecraft:connection_south", "minecraft:connection_west", "powered_bit", "suspended_bit"},
     new Object[][] {{false, true}, {false, true}, {false, true}, {false, true}, {false, true}, {false, true}, {false, true}, {false, true}},
     CLOUDBURST_DATA_26_60, SCRIPT_API_26_60_MAP_COLOR, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
             CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
@@ -199,7 +198,7 @@ final class BehaviourTablesPart3 {
      * Used by:
      * - minecraft:tripwire_hook solid (captures)
      */
-    static final Cell SOURCES_ATTACHED_BIT_POWERED_BIT_036662 = Cell.table(new String[] {"attached_bit", "powered_bit"},
+    static final Cell SOURCES_ATTACHED_BIT_POWERED_BIT_B6AE5A = Cell.table(new String[] {"attached_bit", "powered_bit"},
     new Object[][] {{false, true}, {false, true}},
     SCRIPT_API_26_60_SOLID, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60);
 
@@ -207,37 +206,10 @@ final class BehaviourTablesPart3 {
      * Used by:
      * - minecraft:tripwire_hook map_color (captures)
      */
-    static final Cell SOURCES_ATTACHED_BIT_POWERED_BIT_B9F239 = Cell.table(new String[] {"attached_bit", "powered_bit"},
+    static final Cell SOURCES_ATTACHED_BIT_POWERED_BIT_6D82DC = Cell.table(new String[] {"attached_bit", "powered_bit"},
     new Object[][] {{false, true}, {false, true}},
     SCRIPT_API_26_60_MAP_COLOR, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
             CLOUDBURST_DATA_26_60);
-
-    /**
-     * Used by:
-     * - minecraft:pointed_dripstone collision_shape (dispute)
-     * - minecraft:sulfur_spike collision_shape (dispute)
-     * - minecraft:pointed_dripstone outline_shape (dispute)
-     * - minecraft:sulfur_spike outline_shape (dispute)
-     */
-    static final Cell MARKS_DRIPSTONE_THICKNESS_HANGING_456F2E = Cell.table(new String[] {"dripstone_thickness", "hanging"},
-    new Object[][] {{"base", "frustum", "merge", "middle", "tip"}, {false, true}},
-    SHAPE_POINTED_DRIPSTONE_COLLISION_SHAPE, SHAPE_POINTED_DRIPSTONE_COLLISION_SHAPE,
-            SHAPE_POINTED_DRIPSTONE_COLLISION_SHAPE_2, SHAPE_POINTED_DRIPSTONE_COLLISION_SHAPE_2,
-            SHAPE_POINTED_DRIPSTONE_COLLISION_SHAPE_3, SHAPE_POINTED_DRIPSTONE_COLLISION_SHAPE_3,
-            SHAPE_POINTED_DRIPSTONE_COLLISION_SHAPE_4, SHAPE_POINTED_DRIPSTONE_COLLISION_SHAPE_4,
-            SHAPE_POINTED_DRIPSTONE_COLLISION_SHAPE_5, SHAPE_POINTED_DRIPSTONE_COLLISION_SHAPE_6);
-
-    /**
-     * Used by:
-     * - minecraft:mangrove_propagule outline_shape (dispute)
-     */
-    static final Cell MARKS_HANGING_PROPAGULE_STAGE_355CDB = Cell.table(new String[] {"hanging", "propagule_stage"},
-    new Object[][] {{false, true}, {0, 1, 2, 3, 4}},
-    SHAPE_MANGROVE_PROPAGULE_OUTLINE_SHAPE, SHAPE_MANGROVE_PROPAGULE_OUTLINE_SHAPE,
-            SHAPE_MANGROVE_PROPAGULE_OUTLINE_SHAPE, SHAPE_MANGROVE_PROPAGULE_OUTLINE_SHAPE,
-            SHAPE_MANGROVE_PROPAGULE_OUTLINE_SHAPE, SHAPE_MANGROVE_PROPAGULE_OUTLINE_SHAPE_2,
-            SHAPE_MANGROVE_PROPAGULE_OUTLINE_SHAPE_3, SHAPE_MANGROVE_PROPAGULE_OUTLINE_SHAPE_4,
-            SHAPE_MANGROVE_PROPAGULE_OUTLINE_SHAPE_5, SHAPE_MANGROVE_PROPAGULE_OUTLINE_SHAPE);
 
     private BehaviourTablesPart3() {
     }

@@ -47,7 +47,6 @@ public final class RecaptureAssemble {
     private static final Pattern VERDICT = Pattern.compile("(?m)^(?:OK|Changed|Failed): .*$");
     /** The placeholders of the behaviour import's checkouts in {@link #STEPS}. */
     static final String CLOUDBURST_DATA = "{cloudburst-data}";
-    static final String ALLAY = "{allay}";
 
     /** One step: a command of the tools, run in-process with {@code --root}. */
     public record Step(String name, List<String> arguments) {
@@ -64,7 +63,7 @@ public final class RecaptureAssemble {
     public static final List<Step> STEPS = List.of(
         new Step("import experiment-marks", List.of("import", "experiment-marks")),
         new Step("model infer", List.of("model", "infer")),
-        new Step("import behaviour", List.of("import", "behaviour", "--cloudburst-data", CLOUDBURST_DATA, "--allay", ALLAY)),
+        new Step("import behaviour", List.of("import", "behaviour", "--cloudburst-data", CLOUDBURST_DATA)),
         new Step("verify whitebox-coverage", List.of("verify", "whitebox-coverage")),
         new Step("generate components", List.of("generate", "components")),
         new Step("import voxel-shapes", List.of("import", "voxel-shapes")),
@@ -120,7 +119,6 @@ public final class RecaptureAssemble {
             for (String argument : step.arguments()) {
                 arguments.add(switch (argument) {
                     case CLOUDBURST_DATA -> sources.get("CloudburstMC/Data").toString();
-                    case ALLAY -> sources.get("AllayMC/Allay").toString();
                     default -> argument;
                 });
             }

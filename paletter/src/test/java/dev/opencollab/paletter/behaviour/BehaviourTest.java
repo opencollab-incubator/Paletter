@@ -123,7 +123,7 @@ class BehaviourTest {
         DataVersion older = versions.get(versions.indexOf(LATEST) - 1);
         String sword = BedrockItems.DIAMOND_SWORD.identifier();
         String stone = "minecraft:stone";
-        Capture allay = new Capture(Provenance.Source.ALLAY_DATA, "AllayMC/Allay@" + "a".repeat(40), older);
+        Capture allay = new Capture(Provenance.Source.CLOUDBURST_DATA, "CloudburstMC/Data@" + "a".repeat(40), older);
         Capture data = new Capture(Provenance.Source.CLOUDBURST_DATA, "CloudburstMC/Data@" + "0123456789".repeat(4), LATEST);
         Capture script = new Capture(Provenance.Source.SCRIPT_API, "script", LATEST);
         VanillaBehaviour.Builder store = VanillaBehaviour.builder();
@@ -151,7 +151,7 @@ class BehaviourTest {
         // No capture of the newest version: the value is inherited from an older one
         RegisteredItem sword = Objects.requireNonNull(palette.itemDefinition(BedrockItems.DIAMOND_SWORD.identifier()));
         Provenance item = behaviour.provenance(sword, ItemBehaviour.ATTACK_DAMAGE);
-        assertEquals(Provenance.Source.ALLAY_DATA, item.source());
+        assertEquals(Provenance.Source.CLOUDBURST_DATA, item.source());
         assertTrue(item.inherited());
         assertEquals(LATEST, item.version());
         assertTrue(item.captured().compareTo(LATEST) < 0);
@@ -168,7 +168,7 @@ class BehaviourTest {
             RegisteredBlockState stone = palette.blockDefinition(BedrockBlocks.STONE.defaultState());
             RegisteredItem sword = Objects.requireNonNull(palette.itemDefinition(BedrockItems.DIAMOND_SWORD.identifier()));
             List<Provenance> provenances = List.of(palette.behaviour().provenance(stone, BlockBehaviour.FRICTION),
-                palette.behaviour().provenance(sword, ItemBehaviour.ATTACK_DAMAGE), palette.behaviour().provenance(sword, ItemBehaviour.MAX_STACK_SIZE));
+                palette.behaviour().provenance(sword, ItemBehaviour.MAX_STACK_SIZE));
             for (Provenance provenance : provenances) {
                 assertEquals(version, provenance.version());
                 assertTrue(provenance.captured().compareTo(version) <= 0, provenance.toString());
@@ -188,14 +188,14 @@ class BehaviourTest {
 
         RegisteredItem diamondSword = Objects.requireNonNull(palette.itemDefinition(BedrockItems.DIAMOND_SWORD.identifier()));
         String sword = behaviour.explain(diamondSword, ItemBehaviour.ATTACK_DAMAGE);
-        assertTrue(sword.contains("(ALLAY_DATA, third party)") && sword.endsWith("inherited by " + LATEST.name()), sword);
+        assertTrue(sword.contains("(CLOUDBURST_DATA, third party)") && sword.endsWith("inherited by " + LATEST.name()), sword);
 
-        // the probe measured the collision of a door in every version, and composed the box; the outline stays the dumps', disputed
+        // the probe measured the collision of a door in every version, and composed the box; the outline stays CloudburstMC/Data's
         var oldestDoor = PALETTER.vanilla(PALETTER.versions().getFirst()).resolve(BedrockBlocks.IRON_DOOR.defaultState()).behaviour();
         String door = oldestDoor.explain(BlockBehaviour.COLLISION_SHAPE);
         assertTrue(door.contains("(BDS_PROBE)") && door.contains("; post-processed: composed: "), door);
         String outline = oldestDoor.explain(BlockBehaviour.OUTLINE_SHAPE);
-        assertTrue(outline.contains("; disputed: ") && outline.contains("(ALLAY_DATA)"), outline);
+        assertTrue(outline.contains("(CLOUDBURST_DATA, third party)"), outline);
 
         CustomBlock plain = CustomBlock.builder("test:plain").build();
         Palette custom = palette.extend(PaletteLayer.builder("test").block(plain).build());
@@ -278,11 +278,9 @@ class BehaviourTest {
         assertFalse(palette.behaviour().provenance(stone, BlockBehaviour.FRICTION).userSet());
         RegisteredItem sword = Objects.requireNonNull(palette.itemDefinition(BedrockItems.DIAMOND_SWORD.identifier()));
         assertFalse(palette.behaviour().provenance(sword, ItemBehaviour.MAX_STACK_SIZE).thirdParty(), "own Script API capture");
-        assertTrue(palette.behaviour().provenance(sword, ItemBehaviour.ATTACK_DAMAGE).thirdParty());
         assertFalse(Provenance.Source.WIRE.thirdParty());
         assertEquals(0, Provenance.Source.USER.ordinal(), "what the user set beats everything");
-        assertTrue(Provenance.Source.ALLAY_DATA.ordinal() < Provenance.Source.BDS_DEFAULT.ordinal());
-        assertTrue(Provenance.Source.CLOUDBURST_DATA.ordinal() < Provenance.Source.ALLAY_DATA.ordinal(), "Data ranks above Allay");
+        assertTrue(Provenance.Source.CLOUDBURST_DATA.ordinal() < Provenance.Source.BDS_DEFAULT.ordinal());
         assertTrue(Provenance.Source.WIRE.ordinal() < Provenance.Source.CLOUDBURST_DATA.ordinal(), "BDS evidence ranks above third parties");
         assertFalse(Provenance.Source.BDS_PROBE.thirdParty());
         assertTrue(Provenance.Source.BDS_PROBE.ordinal() < Provenance.Source.CLOUDBURST_DATA.ordinal(), "the probe is direct BDS evidence");
@@ -318,17 +316,17 @@ class BehaviourTest {
                 assertEquals(expected, palette.resolveBlock(state.getRuntimeId()).behaviour().get(BlockBehaviour.COLLISION_SHAPE), state.toString());
                 assertEquals(Provenance.Source.BDS_PROBE, provenance.source(), state.toString());
                 assertFalse(provenance.thirdParty());
-                assertFalse(provenance.disputed(), "BDS settled the dispute of Data (0.1875) and Allay (0.1825)");
+                assertFalse(provenance.disputed());
                 assertTrue(provenance.postProcessing().startsWith("composed:"), provenance.postProcessing());
                 checked++;
             }
         }
         assertEquals(4 * 32, checked);
-        // The probe measured the collision, not the outline: that stays what the dumps say, disputed
+        // The probe measured the collision, not the outline: that stays what CloudburstMC/Data says
         RegisteredBlockState door = palette.blocks().states("minecraft:iron_door").getFirst();
         Provenance outline = palette.behaviour().provenance(door, BlockBehaviour.OUTLINE_SHAPE);
         assertEquals(Provenance.Source.CLOUDBURST_DATA, outline.source());
-        assertTrue(outline.disputed());
+        assertFalse(outline.disputed());
     }
 
     @Test

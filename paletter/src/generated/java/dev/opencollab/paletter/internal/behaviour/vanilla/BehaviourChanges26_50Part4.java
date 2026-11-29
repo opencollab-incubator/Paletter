@@ -567,343 +567,226 @@ final class BehaviourChanges26_50Part4 {
                         "none", false, "outer_left", null, "outer_right", null)
                 .obstructsRain("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", true, "outer_left", null, "outer_right", null);
-        // new in 26.50: values from AllayMC/Allay f8c660e
-        v.item("minecraft:black_concrete_double_slab").weightUnknown();
-        // new in 26.50: values from AllayMC/Allay f8c660e, BDS Script API dump 1.26.52.3
+        // new in 26.50: values from BDS Script API dump 1.26.52.3
         v.item("minecraft:black_concrete_slab");
-        // new in 26.50: values from AllayMC/Allay f8c660e, BDS Script API dump 1.26.52.3
+        // new in 26.50: values from BDS Script API dump 1.26.52.3
         v.item("minecraft:black_concrete_stairs");
-        // first coverage, max_stack_size = 16: BDS Script API dump 1.26.52.3, confirmed by AllayMC/Allay f8c660e
-        // first coverage, furnace_burn_duration = 50: AllayMC/Allay f8c660e; only a third-party dump has it
+        // first coverage, max_stack_size = 16: BDS Script API dump 1.26.52.3
         // first coverage, weight = 4: BDS Script API dump 1.26.52.3
-        v.item("minecraft:black_cushion").maxStackSize(16).furnaceBurnDuration(50).weight(4);
-        // new in 26.50: values from AllayMC/Allay f8c660e
-        v.item("minecraft:black_wool_double_slab").weightUnknown();
-        // new in 26.50: values from AllayMC/Allay f8c660e, BDS Script API dump 1.26.52.3
+        v.item("minecraft:black_cushion").maxStackSize(16).weight(4);
+        // new in 26.50: values from BDS Script API dump 1.26.52.3
         v.item("minecraft:black_wool_slab");
-        // new in 26.50: values from AllayMC/Allay f8c660e, BDS Script API dump 1.26.52.3
+        // new in 26.50: values from BDS Script API dump 1.26.52.3
         v.item("minecraft:black_wool_stairs");
-        // new in 26.50: values from AllayMC/Allay f8c660e
-        v.item("minecraft:blue_concrete_double_slab").weightUnknown();
-        // new in 26.50: values from AllayMC/Allay f8c660e, BDS Script API dump 1.26.52.3
+        // new in 26.50: values from BDS Script API dump 1.26.52.3
         v.item("minecraft:blue_concrete_slab");
-        // new in 26.50: values from AllayMC/Allay f8c660e, BDS Script API dump 1.26.52.3
+        // new in 26.50: values from BDS Script API dump 1.26.52.3
         v.item("minecraft:blue_concrete_stairs");
-        // first coverage, max_stack_size = 16: BDS Script API dump 1.26.52.3, confirmed by AllayMC/Allay f8c660e
-        // first coverage, furnace_burn_duration = 50: AllayMC/Allay f8c660e; only a third-party dump has it
+        // first coverage, max_stack_size = 16: BDS Script API dump 1.26.52.3
         // first coverage, weight = 4: BDS Script API dump 1.26.52.3
-        v.item("minecraft:blue_cushion").maxStackSize(16).furnaceBurnDuration(50).weight(4);
-        // new in 26.50: values from AllayMC/Allay f8c660e
-        v.item("minecraft:blue_wool_double_slab").weightUnknown();
-        // new in 26.50: values from AllayMC/Allay f8c660e, BDS Script API dump 1.26.52.3
+        v.item("minecraft:blue_cushion").maxStackSize(16).weight(4);
+        // new in 26.50: values from BDS Script API dump 1.26.52.3
         v.item("minecraft:blue_wool_slab");
-        // new in 26.50: values from AllayMC/Allay f8c660e, BDS Script API dump 1.26.52.3
+        // new in 26.50: values from BDS Script API dump 1.26.52.3
         v.item("minecraft:blue_wool_stairs");
-        // new in 26.50: values from AllayMC/Allay f8c660e
-        v.item("minecraft:brown_concrete_double_slab").weightUnknown();
-        // new in 26.50: values from AllayMC/Allay f8c660e, BDS Script API dump 1.26.52.3
+        // new in 26.50: values from BDS Script API dump 1.26.52.3
         v.item("minecraft:brown_concrete_slab");
-        // new in 26.50: values from AllayMC/Allay f8c660e, BDS Script API dump 1.26.52.3
+        // new in 26.50: values from BDS Script API dump 1.26.52.3
         v.item("minecraft:brown_concrete_stairs");
-        // first coverage, max_stack_size = 16: BDS Script API dump 1.26.52.3, confirmed by AllayMC/Allay f8c660e
-        // first coverage, furnace_burn_duration = 50: AllayMC/Allay f8c660e; only a third-party dump has it
+        // first coverage, max_stack_size = 16: BDS Script API dump 1.26.52.3
         // first coverage, weight = 4: BDS Script API dump 1.26.52.3
-        v.item("minecraft:brown_cushion").maxStackSize(16).furnaceBurnDuration(50).weight(4);
-        // new in 26.50: values from AllayMC/Allay f8c660e
-        v.item("minecraft:brown_wool_double_slab").weightUnknown();
-        // new in 26.50: values from AllayMC/Allay f8c660e, BDS Script API dump 1.26.52.3
+        v.item("minecraft:brown_cushion").maxStackSize(16).weight(4);
+        // new in 26.50: values from BDS Script API dump 1.26.52.3
         v.item("minecraft:brown_wool_slab");
-        // new in 26.50: values from AllayMC/Allay f8c660e, BDS Script API dump 1.26.52.3
+        // new in 26.50: values from BDS Script API dump 1.26.52.3
         v.item("minecraft:brown_wool_stairs");
-        // new in 26.50: values from AllayMC/Allay f8c660e
-        v.item("minecraft:cyan_concrete_double_slab").weightUnknown();
-        // new in 26.50: values from AllayMC/Allay f8c660e, BDS Script API dump 1.26.52.3
+        // new in 26.50: values from BDS Script API dump 1.26.52.3
         v.item("minecraft:cyan_concrete_slab");
-        // new in 26.50: values from AllayMC/Allay f8c660e, BDS Script API dump 1.26.52.3
+        // new in 26.50: values from BDS Script API dump 1.26.52.3
         v.item("minecraft:cyan_concrete_stairs");
-        // first coverage, max_stack_size = 16: BDS Script API dump 1.26.52.3, confirmed by AllayMC/Allay f8c660e
-        // first coverage, furnace_burn_duration = 50: AllayMC/Allay f8c660e; only a third-party dump has it
+        // first coverage, max_stack_size = 16: BDS Script API dump 1.26.52.3
         // first coverage, weight = 4: BDS Script API dump 1.26.52.3
-        v.item("minecraft:cyan_cushion").maxStackSize(16).furnaceBurnDuration(50).weight(4);
-        // new in 26.50: values from AllayMC/Allay f8c660e
-        v.item("minecraft:cyan_wool_double_slab").weightUnknown();
-        // new in 26.50: values from AllayMC/Allay f8c660e, BDS Script API dump 1.26.52.3
+        v.item("minecraft:cyan_cushion").maxStackSize(16).weight(4);
+        // new in 26.50: values from BDS Script API dump 1.26.52.3
         v.item("minecraft:cyan_wool_slab");
-        // new in 26.50: values from AllayMC/Allay f8c660e, BDS Script API dump 1.26.52.3
+        // new in 26.50: values from BDS Script API dump 1.26.52.3
         v.item("minecraft:cyan_wool_stairs");
-        // new in 26.50: values from AllayMC/Allay f8c660e
-        v.item("minecraft:gray_concrete_double_slab").weightUnknown();
-        // new in 26.50: values from AllayMC/Allay f8c660e, BDS Script API dump 1.26.52.3
+        // new in 26.50: values from BDS Script API dump 1.26.52.3
         v.item("minecraft:gray_concrete_slab");
-        // new in 26.50: values from AllayMC/Allay f8c660e, BDS Script API dump 1.26.52.3
+        // new in 26.50: values from BDS Script API dump 1.26.52.3
         v.item("minecraft:gray_concrete_stairs");
-        // first coverage, max_stack_size = 16: BDS Script API dump 1.26.52.3, confirmed by AllayMC/Allay f8c660e
-        // first coverage, furnace_burn_duration = 50: AllayMC/Allay f8c660e; only a third-party dump has it
+        // first coverage, max_stack_size = 16: BDS Script API dump 1.26.52.3
         // first coverage, weight = 4: BDS Script API dump 1.26.52.3
-        v.item("minecraft:gray_cushion").maxStackSize(16).furnaceBurnDuration(50).weight(4);
-        // new in 26.50: values from AllayMC/Allay f8c660e
-        v.item("minecraft:gray_wool_double_slab").weightUnknown();
-        // new in 26.50: values from AllayMC/Allay f8c660e, BDS Script API dump 1.26.52.3
+        v.item("minecraft:gray_cushion").maxStackSize(16).weight(4);
+        // new in 26.50: values from BDS Script API dump 1.26.52.3
         v.item("minecraft:gray_wool_slab");
-        // new in 26.50: values from AllayMC/Allay f8c660e, BDS Script API dump 1.26.52.3
+        // new in 26.50: values from BDS Script API dump 1.26.52.3
         v.item("minecraft:gray_wool_stairs");
-        // new in 26.50: values from AllayMC/Allay f8c660e
-        v.item("minecraft:green_concrete_double_slab").weightUnknown();
-        // new in 26.50: values from AllayMC/Allay f8c660e, BDS Script API dump 1.26.52.3
+        // new in 26.50: values from BDS Script API dump 1.26.52.3
         v.item("minecraft:green_concrete_slab");
-        // new in 26.50: values from AllayMC/Allay f8c660e, BDS Script API dump 1.26.52.3
+        // new in 26.50: values from BDS Script API dump 1.26.52.3
         v.item("minecraft:green_concrete_stairs");
-        // first coverage, max_stack_size = 16: BDS Script API dump 1.26.52.3, confirmed by AllayMC/Allay f8c660e
-        // first coverage, furnace_burn_duration = 50: AllayMC/Allay f8c660e; only a third-party dump has it
+        // first coverage, max_stack_size = 16: BDS Script API dump 1.26.52.3
         // first coverage, weight = 4: BDS Script API dump 1.26.52.3
-        v.item("minecraft:green_cushion").maxStackSize(16).furnaceBurnDuration(50).weight(4);
-        // new in 26.50: values from AllayMC/Allay f8c660e
-        v.item("minecraft:green_wool_double_slab").weightUnknown();
-        // new in 26.50: values from AllayMC/Allay f8c660e, BDS Script API dump 1.26.52.3
+        v.item("minecraft:green_cushion").maxStackSize(16).weight(4);
+        // new in 26.50: values from BDS Script API dump 1.26.52.3
         v.item("minecraft:green_wool_slab");
-        // new in 26.50: values from AllayMC/Allay f8c660e, BDS Script API dump 1.26.52.3
+        // new in 26.50: values from BDS Script API dump 1.26.52.3
         v.item("minecraft:green_wool_stairs");
-        // weight stays unknown (not what every item starts from)
-        v.item("minecraft:item.straw_bed").weightUnknown();
-        // new in 26.50: values from AllayMC/Allay f8c660e
-        v.item("minecraft:light_blue_concrete_double_slab").weightUnknown();
-        // new in 26.50: values from AllayMC/Allay f8c660e, BDS Script API dump 1.26.52.3
+        // new in 26.50: values from BDS Script API dump 1.26.52.3
         v.item("minecraft:light_blue_concrete_slab");
-        // new in 26.50: values from AllayMC/Allay f8c660e, BDS Script API dump 1.26.52.3
+        // new in 26.50: values from BDS Script API dump 1.26.52.3
         v.item("minecraft:light_blue_concrete_stairs");
-        // first coverage, max_stack_size = 16: BDS Script API dump 1.26.52.3, confirmed by AllayMC/Allay f8c660e
-        // first coverage, furnace_burn_duration = 50: AllayMC/Allay f8c660e; only a third-party dump has it
+        // first coverage, max_stack_size = 16: BDS Script API dump 1.26.52.3
         // first coverage, weight = 4: BDS Script API dump 1.26.52.3
-        v.item("minecraft:light_blue_cushion").maxStackSize(16).furnaceBurnDuration(50).weight(4);
-        // new in 26.50: values from AllayMC/Allay f8c660e
-        v.item("minecraft:light_blue_wool_double_slab").weightUnknown();
-        // new in 26.50: values from AllayMC/Allay f8c660e, BDS Script API dump 1.26.52.3
+        v.item("minecraft:light_blue_cushion").maxStackSize(16).weight(4);
+        // new in 26.50: values from BDS Script API dump 1.26.52.3
         v.item("minecraft:light_blue_wool_slab");
-        // new in 26.50: values from AllayMC/Allay f8c660e, BDS Script API dump 1.26.52.3
+        // new in 26.50: values from BDS Script API dump 1.26.52.3
         v.item("minecraft:light_blue_wool_stairs");
-        // new in 26.50: values from AllayMC/Allay f8c660e
-        v.item("minecraft:light_gray_concrete_double_slab").weightUnknown();
-        // new in 26.50: values from AllayMC/Allay f8c660e, BDS Script API dump 1.26.52.3
+        // new in 26.50: values from BDS Script API dump 1.26.52.3
         v.item("minecraft:light_gray_concrete_slab");
-        // new in 26.50: values from AllayMC/Allay f8c660e, BDS Script API dump 1.26.52.3
+        // new in 26.50: values from BDS Script API dump 1.26.52.3
         v.item("minecraft:light_gray_concrete_stairs");
-        // first coverage, max_stack_size = 16: BDS Script API dump 1.26.52.3, confirmed by AllayMC/Allay f8c660e
-        // first coverage, furnace_burn_duration = 50: AllayMC/Allay f8c660e; only a third-party dump has it
+        // first coverage, max_stack_size = 16: BDS Script API dump 1.26.52.3
         // first coverage, weight = 4: BDS Script API dump 1.26.52.3
-        v.item("minecraft:light_gray_cushion").maxStackSize(16).furnaceBurnDuration(50).weight(4);
-        // new in 26.50: values from AllayMC/Allay f8c660e
-        v.item("minecraft:light_gray_wool_double_slab").weightUnknown();
+        v.item("minecraft:light_gray_cushion").maxStackSize(16).weight(4);
+        // new in 26.50: values from BDS Script API dump 1.26.52.3
+        v.item("minecraft:light_gray_wool_slab");
+        // new in 26.50: values from BDS Script API dump 1.26.52.3
+        v.item("minecraft:light_gray_wool_stairs");
+        // new in 26.50: values from BDS Script API dump 1.26.52.3
+        v.item("minecraft:lime_concrete_slab");
+        // new in 26.50: values from BDS Script API dump 1.26.52.3
+        v.item("minecraft:lime_concrete_stairs");
+        // first coverage, max_stack_size = 16: BDS Script API dump 1.26.52.3
+        // first coverage, weight = 4: BDS Script API dump 1.26.52.3
+        v.item("minecraft:lime_cushion").maxStackSize(16).weight(4);
+        // new in 26.50: values from BDS Script API dump 1.26.52.3
+        v.item("minecraft:lime_wool_slab");
+        // new in 26.50: values from BDS Script API dump 1.26.52.3
+        v.item("minecraft:lime_wool_stairs");
+        // new in 26.50: values from BDS Script API dump 1.26.52.3
+        v.item("minecraft:magenta_concrete_slab");
+        // new in 26.50: values from BDS Script API dump 1.26.52.3
+        v.item("minecraft:magenta_concrete_stairs");
+        // first coverage, max_stack_size = 16: BDS Script API dump 1.26.52.3
+        // first coverage, weight = 4: BDS Script API dump 1.26.52.3
+        v.item("minecraft:magenta_cushion").maxStackSize(16).weight(4);
+        // new in 26.50: values from BDS Script API dump 1.26.52.3
+        v.item("minecraft:magenta_wool_slab");
+        // new in 26.50: values from BDS Script API dump 1.26.52.3
+        v.item("minecraft:magenta_wool_stairs");
+        // new in 26.50: values from BDS Script API dump 1.26.52.3
+        v.item("minecraft:orange_concrete_slab");
+        // new in 26.50: values from BDS Script API dump 1.26.52.3
+        v.item("minecraft:orange_concrete_stairs");
+        // first coverage, max_stack_size = 16: BDS Script API dump 1.26.52.3
+        // first coverage, weight = 4: BDS Script API dump 1.26.52.3
+        v.item("minecraft:orange_cushion").maxStackSize(16).weight(4);
+        // first coverage, compost_chance = 30: BDS Script API dump 1.26.52.3
+        v.item("minecraft:orange_poplar_leaves").compostChance(30);
+        // new in 26.50: values from BDS Script API dump 1.26.52.3
+        v.item("minecraft:orange_wool_slab");
     }
 
     static void part28(Changes v) {
-        // new in 26.50: values from AllayMC/Allay f8c660e, BDS Script API dump 1.26.52.3
-        v.item("minecraft:light_gray_wool_slab");
-        // new in 26.50: values from AllayMC/Allay f8c660e, BDS Script API dump 1.26.52.3
-        v.item("minecraft:light_gray_wool_stairs");
-        // new in 26.50: values from AllayMC/Allay f8c660e
-        v.item("minecraft:lime_concrete_double_slab").weightUnknown();
-        // new in 26.50: values from AllayMC/Allay f8c660e, BDS Script API dump 1.26.52.3
-        v.item("minecraft:lime_concrete_slab");
-        // new in 26.50: values from AllayMC/Allay f8c660e, BDS Script API dump 1.26.52.3
-        v.item("minecraft:lime_concrete_stairs");
-        // first coverage, max_stack_size = 16: BDS Script API dump 1.26.52.3, confirmed by AllayMC/Allay f8c660e
-        // first coverage, furnace_burn_duration = 50: AllayMC/Allay f8c660e; only a third-party dump has it
-        // first coverage, weight = 4: BDS Script API dump 1.26.52.3
-        v.item("minecraft:lime_cushion").maxStackSize(16).furnaceBurnDuration(50).weight(4);
-        // new in 26.50: values from AllayMC/Allay f8c660e
-        v.item("minecraft:lime_wool_double_slab").weightUnknown();
-        // new in 26.50: values from AllayMC/Allay f8c660e, BDS Script API dump 1.26.52.3
-        v.item("minecraft:lime_wool_slab");
-        // new in 26.50: values from AllayMC/Allay f8c660e, BDS Script API dump 1.26.52.3
-        v.item("minecraft:lime_wool_stairs");
-        // new in 26.50: values from AllayMC/Allay f8c660e
-        v.item("minecraft:magenta_concrete_double_slab").weightUnknown();
-        // new in 26.50: values from AllayMC/Allay f8c660e, BDS Script API dump 1.26.52.3
-        v.item("minecraft:magenta_concrete_slab");
-        // new in 26.50: values from AllayMC/Allay f8c660e, BDS Script API dump 1.26.52.3
-        v.item("minecraft:magenta_concrete_stairs");
-        // first coverage, max_stack_size = 16: BDS Script API dump 1.26.52.3, confirmed by AllayMC/Allay f8c660e
-        // first coverage, furnace_burn_duration = 50: AllayMC/Allay f8c660e; only a third-party dump has it
-        // first coverage, weight = 4: BDS Script API dump 1.26.52.3
-        v.item("minecraft:magenta_cushion").maxStackSize(16).furnaceBurnDuration(50).weight(4);
-        // new in 26.50: values from AllayMC/Allay f8c660e
-        v.item("minecraft:magenta_wool_double_slab").weightUnknown();
-        // new in 26.50: values from AllayMC/Allay f8c660e, BDS Script API dump 1.26.52.3
-        v.item("minecraft:magenta_wool_slab");
-        // new in 26.50: values from AllayMC/Allay f8c660e, BDS Script API dump 1.26.52.3
-        v.item("minecraft:magenta_wool_stairs");
-        // new in 26.50: values from AllayMC/Allay f8c660e
-        v.item("minecraft:orange_concrete_double_slab").weightUnknown();
-        // new in 26.50: values from AllayMC/Allay f8c660e, BDS Script API dump 1.26.52.3
-        v.item("minecraft:orange_concrete_slab");
-        // new in 26.50: values from AllayMC/Allay f8c660e, BDS Script API dump 1.26.52.3
-        v.item("minecraft:orange_concrete_stairs");
-        // first coverage, max_stack_size = 16: BDS Script API dump 1.26.52.3, confirmed by AllayMC/Allay f8c660e
-        // first coverage, furnace_burn_duration = 50: AllayMC/Allay f8c660e; only a third-party dump has it
-        // first coverage, weight = 4: BDS Script API dump 1.26.52.3
-        v.item("minecraft:orange_cushion").maxStackSize(16).furnaceBurnDuration(50).weight(4);
-        // first coverage, compost_chance = 30: BDS Script API dump 1.26.52.3
-        v.item("minecraft:orange_poplar_leaves").compostChance(30);
-        // new in 26.50: values from AllayMC/Allay f8c660e
-        v.item("minecraft:orange_wool_double_slab").weightUnknown();
-        // new in 26.50: values from AllayMC/Allay f8c660e, BDS Script API dump 1.26.52.3
-        v.item("minecraft:orange_wool_slab");
-        // new in 26.50: values from AllayMC/Allay f8c660e, BDS Script API dump 1.26.52.3
+        // new in 26.50: values from BDS Script API dump 1.26.52.3
         v.item("minecraft:orange_wool_stairs");
-        // new in 26.50: values from AllayMC/Allay f8c660e
-        v.item("minecraft:photo_item").maxStackSize(1).weightUnknown();
-        // new in 26.50: values from AllayMC/Allay f8c660e
-        v.item("minecraft:pink_concrete_double_slab").weightUnknown();
-        // new in 26.50: values from AllayMC/Allay f8c660e, BDS Script API dump 1.26.52.3
+        // new in 26.50: values from BDS Script API dump 1.26.52.3
         v.item("minecraft:pink_concrete_slab");
-        // new in 26.50: values from AllayMC/Allay f8c660e, BDS Script API dump 1.26.52.3
+        // new in 26.50: values from BDS Script API dump 1.26.52.3
         v.item("minecraft:pink_concrete_stairs");
-        // first coverage, max_stack_size = 16: BDS Script API dump 1.26.52.3, confirmed by AllayMC/Allay f8c660e
-        // first coverage, furnace_burn_duration = 50: AllayMC/Allay f8c660e; only a third-party dump has it
+        // first coverage, max_stack_size = 16: BDS Script API dump 1.26.52.3
         // first coverage, weight = 4: BDS Script API dump 1.26.52.3
-        v.item("minecraft:pink_cushion").maxStackSize(16).furnaceBurnDuration(50).weight(4);
-        // new in 26.50: values from AllayMC/Allay f8c660e
-        v.item("minecraft:pink_wool_double_slab").weightUnknown();
-        // new in 26.50: values from AllayMC/Allay f8c660e, BDS Script API dump 1.26.52.3
+        v.item("minecraft:pink_cushion").maxStackSize(16).weight(4);
+        // new in 26.50: values from BDS Script API dump 1.26.52.3
         v.item("minecraft:pink_wool_slab");
-        // new in 26.50: values from AllayMC/Allay f8c660e, BDS Script API dump 1.26.52.3
+        // new in 26.50: values from BDS Script API dump 1.26.52.3
         v.item("minecraft:pink_wool_stairs");
-        // first coverage, max_stack_size = 1: BDS Script API dump 1.26.52.3, confirmed by AllayMC/Allay f8c660e
-        // first coverage, furnace_burn_duration = 1200: AllayMC/Allay f8c660e; only a third-party dump has it
+        // first coverage, max_stack_size = 1: BDS Script API dump 1.26.52.3
         // first coverage, weight = 64: BDS Script API dump 1.26.52.3
-        v.item("minecraft:poplar_boat").maxStackSize(1).furnaceBurnDuration(1200).weight(64);
-        // first coverage, furnace_burn_duration = 100: AllayMC/Allay f8c660e; only a third-party dump has it
-        v.item("minecraft:poplar_button").furnaceBurnDuration(100);
-        // first coverage, max_stack_size = 1: BDS Script API dump 1.26.52.3, confirmed by AllayMC/Allay f8c660e
-        // first coverage, furnace_burn_duration = 1200: AllayMC/Allay f8c660e; only a third-party dump has it
+        v.item("minecraft:poplar_boat").maxStackSize(1).weight(64);
+        v.item("minecraft:poplar_button");
+        // first coverage, max_stack_size = 1: BDS Script API dump 1.26.52.3
         // first coverage, weight = 64: BDS Script API dump 1.26.52.3
-        v.item("minecraft:poplar_chest_boat").maxStackSize(1).furnaceBurnDuration(1200).weight(64);
-        // first coverage, furnace_burn_duration = 200: AllayMC/Allay f8c660e; only a third-party dump has it
-        v.item("minecraft:poplar_door").furnaceBurnDuration(200);
-        // first coverage, furnace_burn_duration = 300: AllayMC/Allay f8c660e; only a third-party dump has it
-        // weight stays unknown (not what every item starts from)
-        v.item("minecraft:poplar_double_slab").furnaceBurnDuration(300).weightUnknown();
-        // first coverage, furnace_burn_duration = 300: AllayMC/Allay f8c660e; only a third-party dump has it
-        v.item("minecraft:poplar_fence").furnaceBurnDuration(300);
-        // first coverage, furnace_burn_duration = 300: AllayMC/Allay f8c660e; only a third-party dump has it
-        v.item("minecraft:poplar_fence_gate").furnaceBurnDuration(300);
-        // first coverage, max_stack_size = 16: BDS Script API dump 1.26.52.3, confirmed by AllayMC/Allay f8c660e
-        // first coverage, furnace_burn_duration = 800: AllayMC/Allay f8c660e; only a third-party dump has it
+        v.item("minecraft:poplar_chest_boat").maxStackSize(1).weight(64);
+        v.item("minecraft:poplar_door");
+        v.item("minecraft:poplar_fence");
+        v.item("minecraft:poplar_fence_gate");
+        // first coverage, max_stack_size = 16: BDS Script API dump 1.26.52.3
         // first coverage, weight = 4: BDS Script API dump 1.26.52.3
-        v.item("minecraft:poplar_hanging_sign").maxStackSize(16).furnaceBurnDuration(800).weight(4);
-        // first coverage, furnace_burn_duration = 300: AllayMC/Allay f8c660e; only a third-party dump has it
-        v.item("minecraft:poplar_log").furnaceBurnDuration(300);
-        // first coverage, furnace_burn_duration = 300: AllayMC/Allay f8c660e; only a third-party dump has it
-        v.item("minecraft:poplar_planks").furnaceBurnDuration(300);
-        // first coverage, furnace_burn_duration = 300: AllayMC/Allay f8c660e; only a third-party dump has it
-        v.item("minecraft:poplar_pressure_plate").furnaceBurnDuration(300);
-        // first coverage, furnace_burn_duration = 100: AllayMC/Allay f8c660e; only a third-party dump has it
+        v.item("minecraft:poplar_hanging_sign").maxStackSize(16).weight(4);
+        v.item("minecraft:poplar_log");
+        v.item("minecraft:poplar_planks");
+        v.item("minecraft:poplar_pressure_plate");
         // first coverage, compost_chance = 30: BDS Script API dump 1.26.52.3
-        v.item("minecraft:poplar_sapling").furnaceBurnDuration(100).compostChance(30);
-        // first coverage, furnace_burn_duration = 300: AllayMC/Allay f8c660e; only a third-party dump has it
-        v.item("minecraft:poplar_shelf").furnaceBurnDuration(300);
-        // first coverage, max_stack_size = 16: BDS Script API dump 1.26.52.3, confirmed by AllayMC/Allay f8c660e
-        // first coverage, furnace_burn_duration = 200: AllayMC/Allay f8c660e; only a third-party dump has it
+        v.item("minecraft:poplar_sapling").compostChance(30);
+        v.item("minecraft:poplar_shelf");
+        // first coverage, max_stack_size = 16: BDS Script API dump 1.26.52.3
         // first coverage, weight = 4: BDS Script API dump 1.26.52.3
-        v.item("minecraft:poplar_sign").maxStackSize(16).furnaceBurnDuration(200).weight(4);
-        // first coverage, furnace_burn_duration = 300: AllayMC/Allay f8c660e; only a third-party dump has it
-        v.item("minecraft:poplar_slab").furnaceBurnDuration(300);
-        // first coverage, furnace_burn_duration = 300: AllayMC/Allay f8c660e; only a third-party dump has it
-        v.item("minecraft:poplar_stairs").furnaceBurnDuration(300);
-        // first coverage, furnace_burn_duration = 300: AllayMC/Allay f8c660e; only a third-party dump has it
-        // weight stays unknown (not what every item starts from)
-        v.item("minecraft:poplar_standing_sign").furnaceBurnDuration(300).weightUnknown();
-        // first coverage, furnace_burn_duration = 300: AllayMC/Allay f8c660e; only a third-party dump has it
-        v.item("minecraft:poplar_trapdoor").furnaceBurnDuration(300);
-        // first coverage, furnace_burn_duration = 300: AllayMC/Allay f8c660e; only a third-party dump has it
-        // weight stays unknown (not what every item starts from)
-        v.item("minecraft:poplar_wall_sign").furnaceBurnDuration(300).weightUnknown();
-        // first coverage, furnace_burn_duration = 300: AllayMC/Allay f8c660e; only a third-party dump has it
-        v.item("minecraft:poplar_wood").furnaceBurnDuration(300);
-        // new in 26.50: values from AllayMC/Allay f8c660e
-        v.item("minecraft:portfolio").maxStackSize(1).weightUnknown();
-        // new in 26.50: values from AllayMC/Allay f8c660e
-        v.item("minecraft:purple_concrete_double_slab").weightUnknown();
-        // new in 26.50: values from AllayMC/Allay f8c660e, BDS Script API dump 1.26.52.3
+        v.item("minecraft:poplar_sign").maxStackSize(16).weight(4);
+        v.item("minecraft:poplar_slab");
+        v.item("minecraft:poplar_stairs");
+        v.item("minecraft:poplar_trapdoor");
+        v.item("minecraft:poplar_wood");
+        // new in 26.50: values from BDS Script API dump 1.26.52.3
         v.item("minecraft:purple_concrete_slab");
-        // new in 26.50: values from AllayMC/Allay f8c660e, BDS Script API dump 1.26.52.3
+        // new in 26.50: values from BDS Script API dump 1.26.52.3
         v.item("minecraft:purple_concrete_stairs");
-        // first coverage, max_stack_size = 16: BDS Script API dump 1.26.52.3, confirmed by AllayMC/Allay f8c660e
-        // first coverage, furnace_burn_duration = 50: AllayMC/Allay f8c660e; only a third-party dump has it
+        // first coverage, max_stack_size = 16: BDS Script API dump 1.26.52.3
         // first coverage, weight = 4: BDS Script API dump 1.26.52.3
-        v.item("minecraft:purple_cushion").maxStackSize(16).furnaceBurnDuration(50).weight(4);
-        // new in 26.50: values from AllayMC/Allay f8c660e
-        v.item("minecraft:purple_wool_double_slab").weightUnknown();
-        // new in 26.50: values from AllayMC/Allay f8c660e, BDS Script API dump 1.26.52.3
+        v.item("minecraft:purple_cushion").maxStackSize(16).weight(4);
+        // new in 26.50: values from BDS Script API dump 1.26.52.3
         v.item("minecraft:purple_wool_slab");
-        // new in 26.50: values from AllayMC/Allay f8c660e, BDS Script API dump 1.26.52.3
+        // new in 26.50: values from BDS Script API dump 1.26.52.3
         v.item("minecraft:purple_wool_stairs");
-    }
-
-    static void part29(Changes v) {
-        // new in 26.50: values from AllayMC/Allay f8c660e
-        v.item("minecraft:red_concrete_double_slab").weightUnknown();
-        // new in 26.50: values from AllayMC/Allay f8c660e, BDS Script API dump 1.26.52.3
+        // new in 26.50: values from BDS Script API dump 1.26.52.3
         v.item("minecraft:red_concrete_slab");
-        // new in 26.50: values from AllayMC/Allay f8c660e, BDS Script API dump 1.26.52.3
+        // new in 26.50: values from BDS Script API dump 1.26.52.3
         v.item("minecraft:red_concrete_stairs");
-        // first coverage, max_stack_size = 16: BDS Script API dump 1.26.52.3, confirmed by AllayMC/Allay f8c660e
-        // first coverage, furnace_burn_duration = 50: AllayMC/Allay f8c660e; only a third-party dump has it
+        // first coverage, max_stack_size = 16: BDS Script API dump 1.26.52.3
         // first coverage, weight = 4: BDS Script API dump 1.26.52.3
-        v.item("minecraft:red_cushion").maxStackSize(16).furnaceBurnDuration(50).weight(4);
+        v.item("minecraft:red_cushion").maxStackSize(16).weight(4);
         // first coverage, compost_chance = 30: BDS Script API dump 1.26.52.3
         v.item("minecraft:red_poplar_leaves").compostChance(30);
-        // new in 26.50: values from AllayMC/Allay f8c660e, BDS Script API dump 1.26.52.3
+        // new in 26.50: values from BDS Script API dump 1.26.52.3
         v.item("minecraft:red_shrub").compostChance(30);
-        // new in 26.50: values from AllayMC/Allay f8c660e
-        v.item("minecraft:red_wool_double_slab").weightUnknown();
-        // new in 26.50: values from AllayMC/Allay f8c660e, BDS Script API dump 1.26.52.3
+        // new in 26.50: values from BDS Script API dump 1.26.52.3
         v.item("minecraft:red_wool_slab");
-        // new in 26.50: values from AllayMC/Allay f8c660e, BDS Script API dump 1.26.52.3
+        // new in 26.50: values from BDS Script API dump 1.26.52.3
         v.item("minecraft:red_wool_stairs");
-        // new in 26.50: values from AllayMC/Allay f8c660e, BDS Script API dump 1.26.52.3
+        // new in 26.50: values from BDS Script API dump 1.26.52.3
         v.item("minecraft:shelf_mushroom").compostChance(65);
-        // first coverage, max_stack_size = 16: BDS Script API dump 1.26.52.3, confirmed by AllayMC/Allay f8c660e
+        // first coverage, max_stack_size = 16: BDS Script API dump 1.26.52.3
         // first coverage, weight = 4: BDS Script API dump 1.26.52.3
         // first coverage, compost_chance = 85: BDS Script API dump 1.26.52.3
         v.item("minecraft:straw_bed").maxStackSize(16).weight(4).compostChance(85);
-        // first coverage, furnace_burn_duration = 300: AllayMC/Allay f8c660e; only a third-party dump has it
-        v.item("minecraft:stripped_poplar_log").furnaceBurnDuration(300);
-        // first coverage, furnace_burn_duration = 300: AllayMC/Allay f8c660e; only a third-party dump has it
-        v.item("minecraft:stripped_poplar_wood").furnaceBurnDuration(300);
-        // new in 26.50: values from AllayMC/Allay f8c660e
-        v.item("minecraft:white_concrete_double_slab").weightUnknown();
-        // new in 26.50: values from AllayMC/Allay f8c660e, BDS Script API dump 1.26.52.3
+        v.item("minecraft:stripped_poplar_log");
+        v.item("minecraft:stripped_poplar_wood");
+        // new in 26.50: values from BDS Script API dump 1.26.52.3
         v.item("minecraft:white_concrete_slab");
-        // new in 26.50: values from AllayMC/Allay f8c660e, BDS Script API dump 1.26.52.3
+        // new in 26.50: values from BDS Script API dump 1.26.52.3
         v.item("minecraft:white_concrete_stairs");
-        // first coverage, max_stack_size = 16: BDS Script API dump 1.26.52.3, confirmed by AllayMC/Allay f8c660e
-        // first coverage, furnace_burn_duration = 50: AllayMC/Allay f8c660e; only a third-party dump has it
+        // first coverage, max_stack_size = 16: BDS Script API dump 1.26.52.3
         // first coverage, weight = 4: BDS Script API dump 1.26.52.3
-        v.item("minecraft:white_cushion").maxStackSize(16).furnaceBurnDuration(50).weight(4);
-        // new in 26.50: values from AllayMC/Allay f8c660e
-        v.item("minecraft:white_wool_double_slab").weightUnknown();
-        // new in 26.50: values from AllayMC/Allay f8c660e, BDS Script API dump 1.26.52.3
+        v.item("minecraft:white_cushion").maxStackSize(16).weight(4);
+        // new in 26.50: values from BDS Script API dump 1.26.52.3
         v.item("minecraft:white_wool_slab");
-        // new in 26.50: values from AllayMC/Allay f8c660e, BDS Script API dump 1.26.52.3
+        // new in 26.50: values from BDS Script API dump 1.26.52.3
         v.item("minecraft:white_wool_stairs");
-        // new in 26.50: values from AllayMC/Allay f8c660e
-        v.item("minecraft:yellow_concrete_double_slab").weightUnknown();
-        // new in 26.50: values from AllayMC/Allay f8c660e, BDS Script API dump 1.26.52.3
+        // new in 26.50: values from BDS Script API dump 1.26.52.3
         v.item("minecraft:yellow_concrete_slab");
-        // new in 26.50: values from AllayMC/Allay f8c660e, BDS Script API dump 1.26.52.3
+        // new in 26.50: values from BDS Script API dump 1.26.52.3
         v.item("minecraft:yellow_concrete_stairs");
-        // first coverage, max_stack_size = 16: BDS Script API dump 1.26.52.3, confirmed by AllayMC/Allay f8c660e
-        // first coverage, furnace_burn_duration = 50: AllayMC/Allay f8c660e; only a third-party dump has it
+        // first coverage, max_stack_size = 16: BDS Script API dump 1.26.52.3
         // first coverage, weight = 4: BDS Script API dump 1.26.52.3
-        v.item("minecraft:yellow_cushion").maxStackSize(16).furnaceBurnDuration(50).weight(4);
+        v.item("minecraft:yellow_cushion").maxStackSize(16).weight(4);
         // first coverage, compost_chance = 30: BDS Script API dump 1.26.52.3
         v.item("minecraft:yellow_poplar_leaves").compostChance(30);
-        // new in 26.50: values from AllayMC/Allay f8c660e
-        v.item("minecraft:yellow_wool_double_slab").weightUnknown();
-        // new in 26.50: values from AllayMC/Allay f8c660e, BDS Script API dump 1.26.52.3
+        // new in 26.50: values from BDS Script API dump 1.26.52.3
         v.item("minecraft:yellow_wool_slab");
-        // new in 26.50: values from AllayMC/Allay f8c660e, BDS Script API dump 1.26.52.3
+        // new in 26.50: values from BDS Script API dump 1.26.52.3
         v.item("minecraft:yellow_wool_stairs");
     }
 }

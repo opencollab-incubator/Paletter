@@ -43,14 +43,14 @@ import java.util.stream.Stream;
 import java.util.zip.GZIPInputStream;
 
 /**
- * Builds the capture store {@code data/behaviour/captures.nbt} from the sources that dump BDS: CloudburstMC/Data and
- * AllayMC/Allay (git checkouts, every commit of their dump files is read and identified by its block state hashes), and
+ * Builds the capture store {@code data/behaviour/captures.nbt} from the sources that dump BDS: CloudburstMC/Data (a git
+ * checkout, every commit of its dump files is read and identified by its block state hashes), and
  * Paletter's own Script API dumps in {@code data/bds}; then generates the library's behaviour data from it
  * ({@link BehaviourGenerator}). See {@link BehaviourStore} for the format and {@link BehaviourReport} for what it reports.
  * <p>
  * Ranking, strongest first: Paletter's own captures of BDS (native, Script API, the behaviour probe; the wire is ranked at
- * runtime), then CloudburstMC/Data, then Allay. Allay only decides what Data does not have (items). Third-party values the sources
- * disagree on without BDS evidence settling it are stored as disputes next to the value that is used, and values Data
+ * runtime), then CloudburstMC/Data. Values a source disagrees on without BDS evidence settling it are stored as disputes
+ * next to the value that is used, and values Data
  * says it post-processed are marked. The output has no timestamps: the same inputs give the same bytes.
  */
 public final class BehaviourImport {
@@ -58,8 +58,7 @@ public final class BehaviourImport {
     static final double MIN_SIMILARITY = 0.99;
 
     /** Where the importer writes the generated files, for the generated-by headers and the metadata. */
-    static final String COMMAND = "./gradlew :tools:run --args=\"import behaviour --cloudburst-data <checkout of https://github.com/CloudburstMC/Data> "
-        + "--allay <checkout of https://github.com/AllayMC/Allay>\"";
+    static final String COMMAND = "./gradlew :tools:run --args=\"import behaviour --cloudburst-data <checkout of https://github.com/CloudburstMC/Data>\"";
 
     /** The BDS default of a key for custom content, captured by a source named in {@code source}. */
     record CustomDefault(BehaviourKey<?> key, Object value, Provenance.Source source, String reference) {
@@ -105,17 +104,13 @@ public final class BehaviourImport {
      * Reads every source and writes the capture store, the generated behaviour data and the report.
      *
      * @param cloudburstData a checkout of https://github.com/CloudburstMC/Data, or null
-     * @param allay a checkout of https://github.com/AllayMC/Allay (a partial clone is enough), or null
      */
-    public static void run(Path root, @Nullable Path cloudburstData, @Nullable Path allay) throws IOException {
+    public static void run(Path root, @Nullable Path cloudburstData) throws IOException {
         Path resources = root.resolve("paletter/src/main/resources/paletter");
         // The checkouts must be at the pins of data/behaviour/sources.json, which the recapture workflow fetches too
         Map<String, BehaviourSources.Source> pins = BehaviourSources.read(root);
         if (cloudburstData != null) {
             BehaviourSources.requirePinned(pins.get(BehaviourSources.CLOUDBURST_DATA), new GitHistory(cloudburstData).head());
-        }
-        if (allay != null) {
-            BehaviourSources.requirePinned(pins.get(BehaviourSources.ALLAY), new GitHistory(allay).head());
         }
         BehaviourImport importer = new BehaviourImport(bundled(resources));
         importer.behaviourDumps(root.resolve("data/bds"));
@@ -125,9 +120,6 @@ public final class BehaviourImport {
         importer.customDefaults(root.resolve("data/bds"));
         if (cloudburstData != null) {
             importer.cloudburstData(new GitHistory(cloudburstData));
-        }
-        if (allay != null) {
-            importer.allay(new GitHistory(allay));
         }
         // What retire did stays done, and the captures of a retired version stay when its palette is gone
         BehaviourStore store = importer.build(Files.exists(root.resolve(BehaviourGenerator.CAPTURES)) ? BehaviourGenerator.read(root) : null);
@@ -480,20 +472,15 @@ public final class BehaviourImport {
 
     /** {@code blocks.json}, before October 2026 {@code block_properties.json}; no items. */
     void cloudburstData(GitHistory git) {
-        walk(git, Provenance.Source.CLOUDBURST_DATA, List.of("blocks.json", "block_properties.json"), null);
+        walk(git, Provenance.Source.CLOUDBURST_DATA, List.of("blocks.json", "block_properties.json"));
     }
 
-    /** {@code data/resources/unpacked/block_states_raw.json} and {@code items_raw.json} of the same commit. */
-    void allay(GitHistory git) {
-        walk(git, Provenance.Source.ALLAY_DATA, List.of("data/resources/unpacked/block_states_raw.json"),
-            "data/resources/unpacked/items_raw.json");
-    }
 
     /**
      * Reads the commits of a source newest first; the newest commit of each version wins. History before the first
      * commit that identifies no version after one that did is older than every bundled version and is not read.
      */
-    private void walk(GitHistory git, Provenance.Source source, List<String> blockFiles, @Nullable String itemFile) {
+    private void walk(GitHistory git, Provenance.Source source, List<String> blockFiles) {
         Set<DataVersion> found = new HashSet<>();
         for (GitHistory.Commit commit : git.commits(blockFiles.toArray(String[]::new))) {
             Values<Integer> blocks = null;
@@ -526,8 +513,7 @@ public final class BehaviourImport {
                     + ", older than the commit used");
                 continue;
             }
-            Values<String> items = itemFile != null && git.exists(commit, itemFile)
-                ? EndstoneDump.items(new StringReader(git.text(commit, itemFile))) : new Values<>();
+            Values<String> items = new Values<>();
             captures.add(new Capture(source, git.reference(commit), commit.date(), identified.version(), match, blocks, items));
             log.add(source + " " + commit.shortHash() + " " + commit.date() + " (" + commit.subject() + "): " + identified.version().name() + ", " + match);
         }
@@ -879,7 +865,7 @@ public final class BehaviourImport {
         return NbtMap.builder()
             .putString("command", COMMAND)
             .putString("reproducible", "The same sources at the same commits give the same bytes: no timestamps, ordered output")
-            .putString("ranking", "Direct BDS evidence (native capture, Script API, behaviour probe, wire) > CloudburstMC/Data > Allay")
+            .putString("ranking", "Direct BDS evidence (native capture, Script API, behaviour probe, wire) > CloudburstMC/Data")
             .putList("bundled_versions", org.cloudburstmc.nbt.NbtType.STRING, bundled.stream().map(b -> b.version().name()).toList())
             .putList("sources", org.cloudburstmc.nbt.NbtType.COMPOUND, sources)
             .putInt("custom_defaults", customDefaults.size())
@@ -889,7 +875,6 @@ public final class BehaviourImport {
     static String describe(Provenance.Source source) {
         return switch (source) {
             case CLOUDBURST_DATA -> "https://github.com/CloudburstMC/Data (Apache-2.0): native BDS dump; post-processes some values (shapeSource)";
-            case ALLAY_DATA -> "https://github.com/AllayMC/Allay data/ (MIT): raw Endstone DevTools dump of BDS";
             case NATIVE -> "Paletter data/bds: BDS members dumped by a native mod (native.json)";
             case SCRIPT_API -> "Paletter data/bds: BDS Script API dumps (behaviour-dump.json.gz; dump.json.gz before)";
             case BDS_PROBE -> "Paletter data/bds: experiments on BDS (behaviour-probe): door collision, climbing";

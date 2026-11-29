@@ -30,7 +30,7 @@ class BehaviourStoreTest {
     /** V1: two sources, V2: nothing, V3: the strong source changes one value and adds a state. */
     private static BehaviourStore store() {
         BehaviourStore.Builder builder = new BehaviourStore.Builder(List.of(V3, V1, V2));
-        int weak = builder.capture(V1, Source.ALLAY_DATA, "allay", List.of(3), List.of("a:x"));
+        int weak = builder.capture(V1, Source.CLOUDBURST_DATA, "allay", List.of(3), List.of("a:x"));
         builder.blocks(BlockBehaviour.FRICTION, weak, Map.of(3, 0.5f));
         builder.items(ItemBehaviour.ATTACK_DAMAGE, weak, Map.of("a:x", 4));
         int strong = builder.capture(V1, Source.CLOUDBURST_DATA, "cb1", List.of(2, 1), List.of());
@@ -66,7 +66,7 @@ class BehaviourStoreTest {
     void theStrongerSourceDecidesAndTheWeakerFillsTheRest() {
         BehaviourStore store = store();
         assertEquals(Source.CLOUDBURST_DATA, store.block(BlockBehaviour.FRICTION, 1, V1).capture().source());
-        assertEquals(Source.ALLAY_DATA, store.block(BlockBehaviour.FRICTION, 3, V3).capture().source(), "only the weak source has it");
+        assertEquals(Source.CLOUDBURST_DATA, store.block(BlockBehaviour.FRICTION, 3, V3).capture().source(), "only the weak source has it");
         assertEquals(4, store.item(ItemBehaviour.ATTACK_DAMAGE, "a:x", V3).value());
         assertNull(store.item(ItemBehaviour.MAX_STACK_SIZE, "a:x", V3), "no source has the key");
     }
@@ -109,7 +109,7 @@ class BehaviourStoreTest {
     /** Two sources of V1 that disagree on state 1 (with a note on the stronger one), an item, a default and metadata. */
     private static BehaviourStore marked() {
         BehaviourStore.Builder builder = new BehaviourStore.Builder(List.of(V1, V2));
-        int weak = builder.capture(V1, Source.ALLAY_DATA, "allay", List.of(1, 2), List.of("a:x", "a:y"));
+        int weak = builder.capture(V1, Source.CLOUDBURST_DATA, "allay", List.of(1, 2), List.of("a:x", "a:y"));
         builder.blocks(BlockBehaviour.COLLISION_SHAPE, weak, Map.of(1, SLAB, 2, BlockShape.FULL_CUBE));
         int strong = builder.capture(V1, Source.CLOUDBURST_DATA, "cb", List.of(1, 2), List.of());
         builder.blocks(BlockBehaviour.COLLISION_SHAPE, strong, Map.of(1, BlockShape.FULL_CUBE, 2, BlockShape.FULL_CUBE));
@@ -131,7 +131,7 @@ class BehaviourStoreTest {
             assertEquals("shapeSource: corrected", disputed.postProcessing());
             assertEquals(1, disputed.disputes().size());
             assertEquals(SLAB, disputed.disputes().getFirst().value());
-            assertEquals(Source.ALLAY_DATA, disputed.disputes().getFirst().capture().source());
+            assertEquals(Source.CLOUDBURST_DATA, disputed.disputes().getFirst().capture().source());
             BehaviourStore.Resolved plain = store.block(BlockBehaviour.COLLISION_SHAPE, 2, V1);
             assertNull(plain.postProcessing());
             assertEquals(List.of(), plain.disputes());
@@ -159,7 +159,7 @@ class BehaviourStoreTest {
     void marksNeedCoveredIdsAndAnotherCapture() {
         BehaviourStore.Builder builder = new BehaviourStore.Builder(List.of(V1));
         int a = builder.capture(V1, Source.CLOUDBURST_DATA, "a", List.of(1), List.of());
-        int b = builder.capture(V1, Source.ALLAY_DATA, "b", List.of(1), List.of());
+        int b = builder.capture(V1, Source.CLOUDBURST_DATA, "b", List.of(1), List.of());
         assertThrows(IllegalArgumentException.class, () -> builder.postProcessed(BlockBehaviour.FRICTION, a, List.of(2), "x"));
         assertThrows(IllegalArgumentException.class, () -> builder.dispute(BlockBehaviour.FRICTION, a, a, Map.of(1, 0.5f)));
     }

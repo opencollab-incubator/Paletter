@@ -76,25 +76,14 @@ class BehaviourImportTest {
         assertEquals(List.of(V2, V1), importer.captures().stream().map(BehaviourImport.Capture::version).toList(),
             "newest commit per version");
 
-        // A weaker source of V1 that disagrees on one state, and covers an item
-        Values<Integer> allayBlocks = new Values<>();
-        allayBlocks.put(BlockBehaviour.FRICTION, 1, 0.5f);
-        Values<String> allayItems = new Values<>();
-        allayItems.put(ItemBehaviour.ATTACK_DAMAGE, "minecraft:sword", 7);
-        importer.captures().add(new BehaviourImport.Capture(Provenance.Source.ALLAY_DATA, "allay", "", V1, "test", allayBlocks, allayItems));
-
         BehaviourStore store = importer.build();
-        assertEquals(0.7f, store.block(BlockBehaviour.FRICTION, 1, V1).value(), "the fix, from the stronger source");
+        assertEquals(0.7f, store.block(BlockBehaviour.FRICTION, 1, V1).value(), "the fix");
         assertEquals(0.98f, store.block(BlockBehaviour.FRICTION, 1, V3).value(), "V3 inherits V2");
         assertEquals("2.0", store.block(BlockBehaviour.FRICTION, 1, V3).capture().version().name());
         assertNull(store.block(BlockBehaviour.FRICTION, 101, V1));
-        assertEquals(7, store.item(ItemBehaviour.ATTACK_DAMAGE, "minecraft:sword", V3).value());
 
         String report = new BehaviourReport(bundled(), importer.captures(), store, importer.log, importer.customDefaults(), "").render();
-        assertTrue(report.contains("| 1.0: ALLAY_DATA vs CLOUDBURST_DATA") || report.contains("### 1.0: ALLAY_DATA vs CLOUDBURST_DATA"), report);
-        assertTrue(report.contains("b1[] (1): 0.5 / 0.7"), report);
         assertTrue(report.contains("inherited from 2.0 CLOUDBURST_DATA 101"), report);
-        assertTrue(report.contains("inherited from 1.0 ALLAY_DATA 1"), report);
         // keys no dump has, and what serves them instead: the component data if a wire rule reads the key
         assertTrue(report.contains("- `block:light_emission`: read at runtime from the component data (WIRE) of component based blocks"), report);
         assertTrue(report.contains("- `item:use_duration`: read at runtime from the component data (WIRE) of component based items"), report);
@@ -113,38 +102,15 @@ class BehaviourImportTest {
         return blocks;
     }
 
-    /** V1: Data and Allay disagree on state 1; a direct source settles state 2. V2: only Data, the same values. */
+    /** V1: Data, and a direct source that decides state 2. V2: only Data, the same values. */
     private static BehaviourImport disputeScenario() {
         BehaviourImport importer = new BehaviourImport(bundled());
         importer.captures().add(capture(Provenance.Source.CLOUDBURST_DATA, V1, friction(0.7f, 0.7f, 0.7f)));
-        importer.captures().add(capture(Provenance.Source.ALLAY_DATA, V1, friction(0.5f, 0.5f, 0.7f)));
         Values<Integer> direct = new Values<>();
         direct.put(BlockBehaviour.FRICTION, 2, 0.6f);
         importer.captures().add(capture(Provenance.Source.SCRIPT_API, V1, direct));
         importer.captures().add(capture(Provenance.Source.CLOUDBURST_DATA, V2, friction(0.7f, 0.7f, 0.7f)));
         return importer;
-    }
-
-    @Test
-    void disagreementsAreDisputedUnlessBdsSettlesThem() {
-        BehaviourStore store = disputeScenario().build();
-        BehaviourStore.Resolved one = store.block(BlockBehaviour.FRICTION, 1, V1);
-        assertEquals(0.7f, one.value(), "CloudburstMC/Data ranks above Allay");
-        assertEquals(1, one.disputes().size());
-        assertEquals(0.5f, one.disputes().getFirst().value());
-        assertEquals(Provenance.Source.ALLAY_DATA, one.disputes().getFirst().capture().source());
-        assertEquals(0.6f, store.block(BlockBehaviour.FRICTION, 2, V1).value(), "the direct capture decides");
-        assertTrue(store.block(BlockBehaviour.FRICTION, 2, V1).disputes().isEmpty(), "BDS settled it");
-        assertTrue(store.block(BlockBehaviour.FRICTION, 3, V1).disputes().isEmpty(), "they agree");
-    }
-
-    @Test
-    void aDisputeIsCarriedToVersionsWithTheSameValueAndNoOtherSource() {
-        BehaviourStore store = disputeScenario().build();
-        BehaviourStore.Resolved carried = store.block(BlockBehaviour.FRICTION, 1, V2);
-        assertEquals(1, carried.disputes().size(), "V2 only has Data, but its value is the one Allay disputed in V1");
-        assertEquals("1.0", carried.disputes().getFirst().capture().version().name());
-        assertTrue(store.block(BlockBehaviour.FRICTION, 3, V2).disputes().isEmpty());
     }
 
     /** Retire 1.0 and drop its palette: the next import takes its captures over, so what 2.0 inherits stays. */
@@ -190,7 +156,7 @@ class BehaviourImportTest {
         BehaviourStore read = BehaviourStore.read(new java.io.ByteArrayInputStream(first));
         NbtMap metadata = read.metadata();
         assertEquals(BehaviourImport.COMMAND, metadata.getString("command"));
-        assertEquals(4, metadata.getList("sources", org.cloudburstmc.nbt.NbtType.COMPOUND).size());
+        assertEquals(3, metadata.getList("sources", org.cloudburstmc.nbt.NbtType.COMPOUND).size());
         NbtMap source = metadata.getList("sources", org.cloudburstmc.nbt.NbtType.COMPOUND).stream()
             .filter(m -> m.getString("source").equals("CLOUDBURST_DATA")).findFirst().orElseThrow();
         assertEquals("third-party dump of BDS", source.getString("kind"));
@@ -198,8 +164,6 @@ class BehaviourImportTest {
         BehaviourImport importer = disputeScenario();
         String report = new BehaviourReport(bundled(), importer.captures(), importer.build(), importer.log, importer.customDefaults(), "").render();
         assertTrue(report.startsWith("<!-- Generated by `import behaviour`"), report.substring(0, 60));
-        assertTrue(report.contains("## Disputed values"), report);
-        assertTrue(report.contains("0.7 (CLOUDBURST_DATA) / 0.5 (ALLAY_DATA@1.0)"), report);
     }
 
     private static NbtMap door(String name, String direction, boolean open, boolean hinge, boolean upper) {
@@ -247,15 +211,12 @@ class BehaviourImportTest {
         assertEquals("BDS 1.0.0.1, Build ID 42", probe.match());
         assertEquals(Set.of(1, 2), probe.blocks().ids, "the states of the capture, found in the palette by name and state values");
 
-        // Data says 0.1875 (corrected), Allay 0.1825 raw: disputed everywhere but where the probe measured
+        // Data says 0.1875 (corrected); the probe decides where it measured
         Values<Integer> data = new Values<>();
-        Values<Integer> allay = new Values<>();
         for (int hash = 1; hash <= 4; hash++) {
             data.put(BlockBehaviour.COLLISION_SHAPE, hash, BlockShape.of(0, 0, 0, 0.1875f, 1, 1));
-            allay.put(BlockBehaviour.COLLISION_SHAPE, hash, BlockShape.of(0, 0, 0, 0.1825f, 1, 1));
         }
         importer.captures().add(capture(Provenance.Source.CLOUDBURST_DATA, V1, data));
-        importer.captures().add(capture(Provenance.Source.ALLAY_DATA, V1, allay));
         BehaviourStore store = importer.build();
 
         BehaviourStore.Resolved north = store.block(BlockBehaviour.COLLISION_SHAPE, 1, V1);
@@ -267,8 +228,7 @@ class BehaviourImportTest {
 
         BehaviourStore.Resolved unmeasured = store.block(BlockBehaviour.COLLISION_SHAPE, 3, V1);
         assertEquals(Provenance.Source.CLOUDBURST_DATA, unmeasured.capture().source());
-        assertEquals(1, unmeasured.disputes().size(), "a door state the probe did not measure stays disputed");
-        assertEquals(1, store.block(BlockBehaviour.COLLISION_SHAPE, 4, V1).disputes().size());
+        assertEquals(BlockShape.of(0, 0, 0, 0.1875f, 1, 1), unmeasured.value(), "a door state the probe did not measure keeps Data's value");
         assertNull(store.block(BlockBehaviour.OUTLINE_SHAPE, 1, V1), "the probe measured collision only");
     }
 

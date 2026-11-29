@@ -993,14 +993,14 @@ palettes: if they stop compiling after a change of `BlockDefinitions`, see updat
 ## Behaviour data
 
 ```
-./gradlew :tools:run --args="import behaviour --cloudburst-data <checkout> --allay <checkout>"
+./gradlew :tools:run --args="import behaviour --cloudburst-data <checkout>"
 ```
 
 writes the capture store `data/behaviour/captures.nbt`, the generated behaviour data and `data/behaviour/REPORT.md` from:
 
 - Paletter's own captures under `data/bds`: Script API dumps (`capture behaviour-dump`, run with the Beta APIs), and
   experiments on BDS (`capture behaviour-probe`: door collision, climbing, and the defaults of custom blocks);
-- CloudburstMC/Data (Apache-2.0) and AllayMC/Allay (MIT), read from their git history and matched to versions by block
+- CloudburstMC/Data (Apache-2.0), read from its git history and matched to versions by block
   state hashes. These are third-party and labelled as such.
 
 `update` (and `update --capture-only`, the capture half of a full recapture) runs `capture behaviour-dump`, `capture behaviour-probe` and
@@ -1009,7 +1009,7 @@ captures: only when they differ from the committed ones of the build. A step tha
 probes (`BehaviourStage.OPTIONAL`, listed in the report header: the behaviour probe, whose measurements come from one
 reference build; and the behaviour dump of a preview, as BDS 1.26.70.24 and 1.26.70.26 exit without a word in its world sample,
 around `minecraft:straw_bed`, cause unverified), which are a skipped row and a TODO. The recapture's assemble job then runs `import behaviour` on the staged captures and on CloudburstMC/Data and
-AllayMC/Allay at the commits pinned in `data/behaviour/sources.json`. That file is the one place of the pins: the workflow
+at the commit pinned in `data/behaviour/sources.json`. That file is the one place of the pins: the workflow
 fetches those commits, `import behaviour` fails when a checkout is at another one, and `BehaviourSourcesTest` fails when the
 workflow writes a commit of its own. Move a pin together with the regenerated `captures.nbt`, generated classes and
 `REPORT.md`.

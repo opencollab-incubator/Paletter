@@ -97,8 +97,8 @@ class BehaviourCodeTest {
     void marksHoldForTheVersionsTheirCaptureDecidesIn() {
         BehaviourCode.Result result = generate(store());
         String marks = file(result, "BehaviourMarks");
-        assertTrue(marks.contains("b.note(V1_1, V1_1, CLOUDBURST_DATA_1_1, BlockBehaviour.COLLISION_SHAPE, \"test:door\", \"shapeSource: corrected\");"), marks);
-        assertTrue(marks.contains("b.dispute(V1_1, V1_1, CLOUDBURST_DATA_1_1, BlockBehaviour.COLLISION_SHAPE, \"test:door\", ALLAY_DATA_1_1,"), marks);
+        assertTrue(marks.contains("b.note(V1_1, V1_1, CLOUDBURST_DATA_1_1_2, BlockBehaviour.COLLISION_SHAPE, \"test:door\", \"shapeSource: corrected\");"), marks);
+        assertTrue(marks.contains("b.dispute(V1_1, V1_1, CLOUDBURST_DATA_1_1_2, BlockBehaviour.COLLISION_SHAPE, \"test:door\", CLOUDBURST_DATA_1_1,"), marks);
         // the Script API's destroy time of 1.1 kept in 1.2 and 1.3 against CloudburstMC/Data of 1.2
         assertTrue(marks.contains("b.dispute(V1_2, V1_2, SCRIPT_API_1_1_DESTROY_TIME, BlockBehaviour.DESTROY_TIME, \"test:stone\", CLOUDBURST_DATA_1_2, 2.0f);"),
             marks);

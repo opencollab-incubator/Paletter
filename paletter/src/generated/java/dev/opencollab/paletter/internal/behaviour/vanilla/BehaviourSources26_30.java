@@ -698,11 +698,11 @@ final class BehaviourSources26_30 {
                         "top", SCRIPT_API_26_30_MAP_COLOR, "unknown", CLOUDBURST_DATA_26_30,
                         "west", SCRIPT_API_26_30_MAP_COLOR);
         v.blockSources("minecraft:trip_wire")
-                .solid(SOURCES_ATTACHED_BIT_DISARMED_BIT_POWERED_BIT_SUSPENDED_BIT_5932A2)
-                .mapColor(SOURCES_ATTACHED_BIT_DISARMED_BIT_POWERED_BIT_SUSPENDED_BIT_9AB7A4);
+                .solid(SOURCES_ATTACHED_BIT_DISARMED_BIT_POWERED_BIT_SUSPENDED_BIT_C02FA2)
+                .mapColor(SOURCES_ATTACHED_BIT_DISARMED_BIT_POWERED_BIT_SUSPENDED_BIT_01B4A4);
         v.blockSources("minecraft:tripwire_hook")
-                .solid(SOURCES_ATTACHED_BIT_POWERED_BIT_51BDA4)
-                .mapColor(SOURCES_ATTACHED_BIT_POWERED_BIT_B50862);
+                .solid(SOURCES_ATTACHED_BIT_POWERED_BIT_A6CCE4)
+                .mapColor(SOURCES_ATTACHED_BIT_POWERED_BIT_0A17A2);
         v.blockSources("minecraft:tube_coral")
                 .tintMethod(SCRIPT_API_26_30_TINT_METHOD);
         v.blockSources("minecraft:tube_coral_fan")
@@ -802,12 +802,6 @@ final class BehaviourSources26_30 {
         v.itemSources()
                 .maxStackSize(SCRIPT_API_26_30_MAX_STACK_SIZE)
                 .maxDamage(SCRIPT_API_26_30_MAX_STACK_SIZE)
-                .attackDamage(ALLAY_DATA_26_30)
-                .armorValue(ALLAY_DATA_26_30)
-                .toughness(ALLAY_DATA_26_30)
-                .enchantValue(ALLAY_DATA_26_30)
-                .furnaceBurnDuration(ALLAY_DATA_26_30)
-                .furnaceXpMultiplier(ALLAY_DATA_26_30)
                 .weight(SCRIPT_API_26_30_MAX_STACK_SIZE)
                 .nutrition(SCRIPT_API_26_30_NUTRITION)
                 .saturationModifier(SCRIPT_API_26_30_NUTRITION)
@@ -815,105 +809,6 @@ final class BehaviourSources26_30 {
                 .cooldownCategory(SCRIPT_API_26_30_COOLDOWN_CATEGORY)
                 .cooldownTicks(SCRIPT_API_26_30_COOLDOWN_CATEGORY)
                 .compostChance(SCRIPT_API_26_30_COMPOST_CHANCE);
-        v.itemSources("minecraft:acacia_double_slab")
-                .maxStackSize(ALLAY_DATA_26_30)
-                .maxDamage(ALLAY_DATA_26_30);
-        v.itemSources("minecraft:acacia_standing_sign")
-                .maxStackSize(ALLAY_DATA_26_30)
-                .maxDamage(ALLAY_DATA_26_30);
-        v.itemSources("minecraft:acacia_wall_sign")
-                .maxStackSize(ALLAY_DATA_26_30)
-                .maxDamage(ALLAY_DATA_26_30);
-        v.itemSources("minecraft:agent_spawn_egg")
-                .maxStackSize(ALLAY_DATA_26_30)
-                .maxDamage(ALLAY_DATA_26_30);
-        v.itemSources("minecraft:air")
-                .maxStackSize(ALLAY_DATA_26_30)
-                .maxDamage(ALLAY_DATA_26_30);
-        v.itemSources("minecraft:andesite_double_slab")
-                .maxStackSize(ALLAY_DATA_26_30)
-                .maxDamage(ALLAY_DATA_26_30);
-        v.itemSources("minecraft:balloon")
-                .maxStackSize(ALLAY_DATA_26_30)
-                .maxDamage(ALLAY_DATA_26_30);
-        v.itemSources("minecraft:bamboo_double_slab")
-                .maxStackSize(ALLAY_DATA_26_30)
-                .maxDamage(ALLAY_DATA_26_30);
-        v.itemSources("minecraft:bamboo_mosaic_double_slab")
-                .maxStackSize(ALLAY_DATA_26_30)
-                .maxDamage(ALLAY_DATA_26_30);
-        v.itemSources("minecraft:bamboo_sapling")
-                .maxStackSize(ALLAY_DATA_26_30)
-                .maxDamage(ALLAY_DATA_26_30);
-        v.itemSources("minecraft:bamboo_standing_sign")
-                .maxStackSize(ALLAY_DATA_26_30)
-                .maxDamage(ALLAY_DATA_26_30);
-        v.itemSources("minecraft:bamboo_wall_sign")
-                .maxStackSize(ALLAY_DATA_26_30)
-                .maxDamage(ALLAY_DATA_26_30);
-        v.itemSources("minecraft:banner_pattern")
-                .maxStackSize(ALLAY_DATA_26_30)
-                .maxDamage(ALLAY_DATA_26_30);
-        v.itemSources("minecraft:birch_double_slab")
-                .maxStackSize(ALLAY_DATA_26_30)
-                .maxDamage(ALLAY_DATA_26_30);
-        v.itemSources("minecraft:birch_standing_sign")
-                .maxStackSize(ALLAY_DATA_26_30)
-                .maxDamage(ALLAY_DATA_26_30);
-        v.itemSources("minecraft:birch_wall_sign")
-                .maxStackSize(ALLAY_DATA_26_30)
-                .maxDamage(ALLAY_DATA_26_30);
-        v.itemSources("minecraft:black_candle_cake")
-                .maxStackSize(ALLAY_DATA_26_30)
-                .maxDamage(ALLAY_DATA_26_30);
-        v.itemSources("minecraft:blackstone_double_slab")
-                .maxStackSize(ALLAY_DATA_26_30)
-                .maxDamage(ALLAY_DATA_26_30);
-        v.itemSources("minecraft:bleach")
-                .maxStackSize(ALLAY_DATA_26_30)
-                .maxDamage(ALLAY_DATA_26_30);
-        v.itemSources("minecraft:blue_candle_cake")
-                .maxStackSize(ALLAY_DATA_26_30)
-                .maxDamage(ALLAY_DATA_26_30);
-        v.itemSources("minecraft:board")
-                .maxStackSize(ALLAY_DATA_26_30)
-                .maxDamage(ALLAY_DATA_26_30);
-        v.itemSources("minecraft:boat")
-                .maxStackSize(ALLAY_DATA_26_30)
-                .maxDamage(ALLAY_DATA_26_30);
-        v.itemSources("minecraft:brain_coral_wall_fan")
-                .maxStackSize(ALLAY_DATA_26_30)
-                .maxDamage(ALLAY_DATA_26_30);
-        v.itemSources("minecraft:brick_double_slab")
-                .maxStackSize(ALLAY_DATA_26_30)
-                .maxDamage(ALLAY_DATA_26_30);
-        v.itemSources("minecraft:brown_candle_cake")
-                .maxStackSize(ALLAY_DATA_26_30)
-                .maxDamage(ALLAY_DATA_26_30);
-        v.itemSources("minecraft:bubble_column")
-                .maxStackSize(ALLAY_DATA_26_30)
-                .maxDamage(ALLAY_DATA_26_30);
-        v.itemSources("minecraft:bubble_coral_wall_fan")
-                .maxStackSize(ALLAY_DATA_26_30)
-                .maxDamage(ALLAY_DATA_26_30);
-        v.itemSources("minecraft:camera")
-                .maxStackSize(ALLAY_DATA_26_30)
-                .maxDamage(ALLAY_DATA_26_30);
-        v.itemSources("minecraft:candle_cake")
-                .maxStackSize(ALLAY_DATA_26_30)
-                .maxDamage(ALLAY_DATA_26_30);
-        v.itemSources("minecraft:carpet")
-                .maxStackSize(ALLAY_DATA_26_30)
-                .maxDamage(ALLAY_DATA_26_30);
-        v.itemSources("minecraft:carrots")
-                .maxStackSize(ALLAY_DATA_26_30)
-                .maxDamage(ALLAY_DATA_26_30);
-        v.itemSources("minecraft:cave_vines")
-                .maxStackSize(ALLAY_DATA_26_30)
-                .maxDamage(ALLAY_DATA_26_30);
-        v.itemSources("minecraft:cave_vines_body_with_berries")
-                .maxStackSize(ALLAY_DATA_26_30)
-                .maxDamage(ALLAY_DATA_26_30);
     }
 
     static void load(Changes v) {
@@ -925,12 +820,5 @@ final class BehaviourSources26_30 {
         part5(v);
         part6(v);
         part7(v);
-        BehaviourSources26_30Part2.part8(v);
-        BehaviourSources26_30Part2.part9(v);
-        BehaviourSources26_30Part2.part10(v);
-        BehaviourSources26_30Part2.part11(v);
-        BehaviourSources26_30Part2.part12(v);
-        BehaviourSources26_30Part2.part13(v);
-        BehaviourSources26_30Part2.part14(v);
     }
 }

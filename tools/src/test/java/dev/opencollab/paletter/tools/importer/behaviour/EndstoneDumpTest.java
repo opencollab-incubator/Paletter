@@ -78,17 +78,6 @@ class EndstoneDumpTest {
     }
 
     @Test
-    void readsItems() {
-        Values<String> values = EndstoneDump.items(new StringReader("""
-            {"minecraft:coal": {"maxStackSize": 64, "furnaceBurnDuration": 1600.0, "id": 1, "tags": []}}
-            """));
-        assertEquals(Map.of("minecraft:coal", 1600), values.byKey.get(ItemBehaviour.FURNACE_BURN_DURATION));
-        assertEquals(Map.of("minecraft:coal", 64), values.byKey.get(ItemBehaviour.MAX_STACK_SIZE));
-        assertThrows(IllegalArgumentException.class,
-            () -> EndstoneDump.items(new StringReader("{\"minecraft:odd\": {\"furnaceBurnDuration\": 0.5}}")));
-    }
-
-    @Test
     void recognisesBlockDumps() throws IOException {
         assertTrue(EndstoneDump.isBlockDump(new StringReader(OLD)));
         assertFalse(EndstoneDump.isBlockDump(new StringReader("[{\"name\": \"minecraft:x\", \"properties\": {}}]")));

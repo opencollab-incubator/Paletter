@@ -19,10 +19,9 @@ import java.util.Set;
 import java.util.function.Function;
 
 /**
- * Reads the JSON a native BDS dump in the Endstone DevTools schema writes: block states (an array of objects keyed by
- * {@code blockStateHash}) and items (an object keyed by identifier). CloudburstMC/Data ({@code blocks.json}, earlier
- * {@code block_properties.json}) and AllayMC/Allay ({@code unpacked/block_states_raw.json}, {@code items_raw.json})
- * publish this schema; CloudburstMC/Data moved the shapes under {@code geometry} in October 2026, both forms are read.
+ * Reads the block states (an array of objects keyed by {@code blockStateHash}) a native BDS dump in the Endstone DevTools
+ * schema writes. CloudburstMC/Data publishes this schema ({@code blocks.json}, earlier {@code block_properties.json}); it
+ * moved the shapes under {@code geometry} in October 2026, both forms are read.
  * <p>
  * The tables below are the whole mapping from source fields to keys; any other field is reported as unmapped.
  */
@@ -63,18 +62,6 @@ final class EndstoneDump {
     /** Fields that are read elsewhere or deliberately not: identity, and shapes older dumps filled with garbage. */
     private static final Set<String> BLOCK_IGNORED = Set.of("name", "blockStateHash", "translationKey", "visualShape",
         "uiShape", "liquidClipShape", "geometry.visual", "geometry.ui", "geometry.liquidClip", "geometry.modelPosition");
-
-    private static final Map<String, Field> ITEM_FIELDS = Map.of(
-        "maxStackSize", new Field(ItemBehaviour.MAX_STACK_SIZE, JsonElement::getAsInt),
-        "maxDamage", new Field(ItemBehaviour.MAX_DAMAGE, JsonElement::getAsInt),
-        "attackDamage", new Field(ItemBehaviour.ATTACK_DAMAGE, JsonElement::getAsInt),
-        "armorValue", new Field(ItemBehaviour.ARMOR_VALUE, JsonElement::getAsInt),
-        "toughnessValue", new Field(ItemBehaviour.TOUGHNESS, JsonElement::getAsInt),
-        "enchantValue", new Field(ItemBehaviour.ENCHANT_VALUE, JsonElement::getAsInt),
-        "furnaceBurnDuration", new Field(ItemBehaviour.FURNACE_BURN_DURATION, EndstoneDump::wholeNumber),
-        "furnaceXPMultiplier", new Field(ItemBehaviour.FURNACE_XP_MULTIPLIER, EndstoneDump::toFloat)
-    );
-    private static final Set<String> ITEM_IGNORED = Set.of("id", "isDamageable", "tags");
 
     private record Field(BehaviourKey<?> key, Function<JsonElement, Object> read) {
     }
@@ -124,17 +111,6 @@ final class EndstoneDump {
         return values;
     }
 
-    static Values<String> items(Reader reader) {
-        Values<String> values = new Values<>();
-        JsonObject root = JsonParser.parseReader(reader).getAsJsonObject();
-        for (Map.Entry<String, JsonElement> item : root.entrySet()) {
-            for (Map.Entry<String, JsonElement> entry : item.getValue().getAsJsonObject().entrySet()) {
-                read(values, item.getKey(), entry.getKey(), entry.getValue(), ITEM_FIELDS, ITEM_IGNORED);
-            }
-        }
-        return values;
-    }
-
     private static <I> void read(Values<I> values, I id, String name, JsonElement value, Map<String, Field> fields, Set<String> ignored) {
         if (name.equals("liquidReactionOnTouch") && fields == BLOCK_FIELDS) {
             List<Boolean> reaction = LIQUID_REACTIONS.get(value.getAsString());
@@ -162,7 +138,7 @@ final class EndstoneDump {
 
     /**
      * The float a printed number stands for. Dumps print floats either exactly (the shortest or the full double form) or,
-     * since CloudburstMC/Data's and Allay's 26.50 dumps for destroy times and shapes, truncated to six decimals
+     * since CloudburstMC/Data's 26.50 dumps for destroy times and shapes, truncated to six decimals
      * ({@code 1.8f} = 1.7999999523 printed as {@code 1.799999}, {@code 0.7f} as {@code 0.699999}). A number that no
      * float truncates to but the float one millionth further from zero does is read as that float, and so is one both
      * floats truncate to if that float is the shorter decimal ({@code 0.899999} is {@code 0.9f}); checked against what

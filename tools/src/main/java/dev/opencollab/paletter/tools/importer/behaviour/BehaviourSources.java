@@ -20,7 +20,6 @@ import java.util.regex.Pattern;
 public final class BehaviourSources {
     public static final String FILE = "data/behaviour/sources.json";
     public static final String CLOUDBURST_DATA = "CloudburstMC/Data";
-    public static final String ALLAY = "AllayMC/Allay";
     private static final Pattern COMMIT = Pattern.compile("[0-9a-f]{40}");
     private static final Pattern REPOSITORY = Pattern.compile("https://github\\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+\\.git");
 
@@ -43,10 +42,10 @@ public final class BehaviourSources {
             }
             result.put(source.name(), source);
         }
-        for (String required : new String[] {CLOUDBURST_DATA, ALLAY}) {
+        for (String required : new String[] {CLOUDBURST_DATA}) {
             if (!result.containsKey(required)) {
                 throw new IOException(FILE + " has no pin for " + required + ": `import behaviour` needs one for each of "
-                    + CLOUDBURST_DATA + " and " + ALLAY + " (a repository url and a full commit hash)");
+                    + CLOUDBURST_DATA + " (a repository url and a full commit hash)");
             }
         }
         return result;

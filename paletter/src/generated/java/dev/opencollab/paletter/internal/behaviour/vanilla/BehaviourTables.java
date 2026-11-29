@@ -545,7 +545,7 @@ final class BehaviourTables {
      * Used by:
      * - minecraft:trip_wire solid (captures)
      */
-    static final Cell SOURCES_ATTACHED_BIT_DISARMED_BIT_POWERED_BIT_SUSPENDED_BIT_5932A2 = Cell.table(new String[] {"attached_bit", "disarmed_bit", "powered_bit", "suspended_bit"},
+    static final Cell SOURCES_ATTACHED_BIT_DISARMED_BIT_POWERED_BIT_SUSPENDED_BIT_C02FA2 = Cell.table(new String[] {"attached_bit", "disarmed_bit", "powered_bit", "suspended_bit"},
     new Object[][] {{false, true}, {false, true}, {false, true}, {false, true}},
     CLOUDBURST_DATA_26_30, SCRIPT_API_26_30_SOLID, CLOUDBURST_DATA_26_30, CLOUDBURST_DATA_26_30,
             CLOUDBURST_DATA_26_30, CLOUDBURST_DATA_26_30, CLOUDBURST_DATA_26_30,
@@ -574,7 +574,7 @@ final class BehaviourTables {
      * Used by:
      * - minecraft:trip_wire map_color (captures)
      */
-    static final Cell SOURCES_ATTACHED_BIT_DISARMED_BIT_POWERED_BIT_SUSPENDED_BIT_9AB7A4 = Cell.table(new String[] {"attached_bit", "disarmed_bit", "powered_bit", "suspended_bit"},
+    static final Cell SOURCES_ATTACHED_BIT_DISARMED_BIT_POWERED_BIT_SUSPENDED_BIT_01B4A4 = Cell.table(new String[] {"attached_bit", "disarmed_bit", "powered_bit", "suspended_bit"},
     new Object[][] {{false, true}, {false, true}, {false, true}, {false, true}},
     CLOUDBURST_DATA_26_30, SCRIPT_API_26_30_MAP_COLOR, CLOUDBURST_DATA_26_30, CLOUDBURST_DATA_26_30,
             CLOUDBURST_DATA_26_30, CLOUDBURST_DATA_26_30, CLOUDBURST_DATA_26_30,
@@ -615,7 +615,7 @@ final class BehaviourTables {
      * Used by:
      * - minecraft:tripwire_hook solid (captures)
      */
-    static final Cell SOURCES_ATTACHED_BIT_POWERED_BIT_51BDA4 = Cell.table(new String[] {"attached_bit", "powered_bit"},
+    static final Cell SOURCES_ATTACHED_BIT_POWERED_BIT_A6CCE4 = Cell.table(new String[] {"attached_bit", "powered_bit"},
     new Object[][] {{false, true}, {false, true}},
     SCRIPT_API_26_30_SOLID, CLOUDBURST_DATA_26_30, CLOUDBURST_DATA_26_30, CLOUDBURST_DATA_26_30);
 
@@ -631,7 +631,7 @@ final class BehaviourTables {
      * Used by:
      * - minecraft:tripwire_hook map_color (captures)
      */
-    static final Cell SOURCES_ATTACHED_BIT_POWERED_BIT_B50862 = Cell.table(new String[] {"attached_bit", "powered_bit"},
+    static final Cell SOURCES_ATTACHED_BIT_POWERED_BIT_0A17A2 = Cell.table(new String[] {"attached_bit", "powered_bit"},
     new Object[][] {{false, true}, {false, true}},
     SCRIPT_API_26_30_MAP_COLOR, CLOUDBURST_DATA_26_30, CLOUDBURST_DATA_26_30,
             CLOUDBURST_DATA_26_30);
@@ -668,7 +668,7 @@ final class BehaviourTables {
      * Used by:
      * - minecraft:trip_wire solid (captures)
      */
-    static final Cell SOURCES_ATTACHED_BIT_DISARMED_BIT_POWERED_BIT_SUSPENDED_BIT_B7E5B2 = Cell.table(new String[] {"attached_bit", "disarmed_bit", "powered_bit", "suspended_bit"},
+    static final Cell SOURCES_ATTACHED_BIT_DISARMED_BIT_POWERED_BIT_SUSPENDED_BIT_41A5A2 = Cell.table(new String[] {"attached_bit", "disarmed_bit", "powered_bit", "suspended_bit"},
     new Object[][] {{false, true}, {false, true}, {false, true}, {false, true}},
     CLOUDBURST_DATA_26_40, SCRIPT_API_26_40_SOLID, CLOUDBURST_DATA_26_40, CLOUDBURST_DATA_26_40,
             CLOUDBURST_DATA_26_40, CLOUDBURST_DATA_26_40, CLOUDBURST_DATA_26_40,
@@ -680,7 +680,7 @@ final class BehaviourTables {
      * Used by:
      * - minecraft:trip_wire map_color (captures)
      */
-    static final Cell SOURCES_ATTACHED_BIT_DISARMED_BIT_POWERED_BIT_SUSPENDED_BIT_237F34 = Cell.table(new String[] {"attached_bit", "disarmed_bit", "powered_bit", "suspended_bit"},
+    static final Cell SOURCES_ATTACHED_BIT_DISARMED_BIT_POWERED_BIT_SUSPENDED_BIT_AD3F24 = Cell.table(new String[] {"attached_bit", "disarmed_bit", "powered_bit", "suspended_bit"},
     new Object[][] {{false, true}, {false, true}, {false, true}, {false, true}},
     CLOUDBURST_DATA_26_40, SCRIPT_API_26_40_MAP_COLOR, CLOUDBURST_DATA_26_40, CLOUDBURST_DATA_26_40,
             CLOUDBURST_DATA_26_40, CLOUDBURST_DATA_26_40, CLOUDBURST_DATA_26_40,
@@ -692,7 +692,7 @@ final class BehaviourTables {
      * Used by:
      * - minecraft:tripwire_hook solid (captures)
      */
-    static final Cell SOURCES_ATTACHED_BIT_POWERED_BIT_C6095E = Cell.table(new String[] {"attached_bit", "powered_bit"},
+    static final Cell SOURCES_ATTACHED_BIT_POWERED_BIT_1FAD5A = Cell.table(new String[] {"attached_bit", "powered_bit"},
     new Object[][] {{false, true}, {false, true}},
     SCRIPT_API_26_40_SOLID, CLOUDBURST_DATA_26_40, CLOUDBURST_DATA_26_40, CLOUDBURST_DATA_26_40);
 
@@ -700,7 +700,7 @@ final class BehaviourTables {
      * Used by:
      * - minecraft:tripwire_hook map_color (captures)
      */
-    static final Cell SOURCES_ATTACHED_BIT_POWERED_BIT_7CDDE0 = Cell.table(new String[] {"attached_bit", "powered_bit"},
+    static final Cell SOURCES_ATTACHED_BIT_POWERED_BIT_D681DC = Cell.table(new String[] {"attached_bit", "powered_bit"},
     new Object[][] {{false, true}, {false, true}},
     SCRIPT_API_26_40_MAP_COLOR, CLOUDBURST_DATA_26_40, CLOUDBURST_DATA_26_40,
             CLOUDBURST_DATA_26_40);
@@ -715,7 +715,7 @@ final class BehaviourTables {
      * - minecraft:brown_stained_glass_pane solid (captures)
      * - and 51 more
      */
-    static final Cell SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_904E4E = Cell.table(new String[] {"minecraft:connection_east", "minecraft:connection_north", "minecraft:connection_south", "minecraft:connection_west"},
+    static final Cell SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_A3CE2E = Cell.table(new String[] {"minecraft:connection_east", "minecraft:connection_north", "minecraft:connection_south", "minecraft:connection_west"},
     new Object[][] {{false, true}, {false, true}, {false, true}, {false, true}},
     SCRIPT_API_26_50_SOLID, CLOUDBURST_DATA_26_50, CLOUDBURST_DATA_26_50, CLOUDBURST_DATA_26_50,
             CLOUDBURST_DATA_26_50, CLOUDBURST_DATA_26_50, CLOUDBURST_DATA_26_50,
@@ -783,7 +783,7 @@ final class BehaviourTables {
      * - minecraft:brown_stained_glass_pane map_color (captures)
      * - and 51 more
      */
-    static final Cell SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_AF56D0 = Cell.table(new String[] {"minecraft:connection_east", "minecraft:connection_north", "minecraft:connection_south", "minecraft:connection_west"},
+    static final Cell SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_C2D6B0 = Cell.table(new String[] {"minecraft:connection_east", "minecraft:connection_north", "minecraft:connection_south", "minecraft:connection_west"},
     new Object[][] {{false, true}, {false, true}, {false, true}, {false, true}},
     SCRIPT_API_26_50_MAP_COLOR, CLOUDBURST_DATA_26_50, CLOUDBURST_DATA_26_50, CLOUDBURST_DATA_26_50,
             CLOUDBURST_DATA_26_50, CLOUDBURST_DATA_26_50, CLOUDBURST_DATA_26_50,
@@ -985,7 +985,7 @@ final class BehaviourTables {
      * Used by:
      * - minecraft:trip_wire solid (captures)
      */
-    static final Cell SOURCES_ATTACHED_BIT_DISARMED_BIT_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_POWERED_BIT_SUSPENDED_BIT_847362 = Cell.table(new String[] {"attached_bit", "disarmed_bit", "minecraft:connection_east", "minecraft:connection_north", "minecraft:connection_south", "minecraft:connection_west", "powered_bit", "suspended_bit"},
+    static final Cell SOURCES_ATTACHED_BIT_DISARMED_BIT_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_POWERED_BIT_SUSPENDED_BIT_B47162 = Cell.table(new String[] {"attached_bit", "disarmed_bit", "minecraft:connection_east", "minecraft:connection_north", "minecraft:connection_south", "minecraft:connection_west", "powered_bit", "suspended_bit"},
     new Object[][] {{false, true}, {false, true}, {false, true}, {false, true}, {false, true}, {false, true}, {false, true}, {false, true}},
     CLOUDBURST_DATA_26_50, SCRIPT_API_26_50_SOLID, CLOUDBURST_DATA_26_50, CLOUDBURST_DATA_26_50,
             CLOUDBURST_DATA_26_50, CLOUDBURST_DATA_26_50, CLOUDBURST_DATA_26_50,

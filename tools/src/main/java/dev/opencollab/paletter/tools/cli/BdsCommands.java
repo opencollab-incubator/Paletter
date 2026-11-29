@@ -241,11 +241,10 @@ final class BdsCommands {
             + "writes data/behaviour/captures.nbt, the generated behaviour data and data/behaviour/REPORT.md")
         static final class Import extends Rooted implements Callable<Integer> {
             @Option(names = "--cloudburst-data", description = "Checkout of https://github.com/CloudburstMC/Data") Path cloudburstData;
-            @Option(names = "--allay", description = "Checkout of https://github.com/AllayMC/Allay (git clone --filter=blob:none is enough)") Path allay;
 
             @Override
             public Integer call() throws Exception {
-                dev.opencollab.paletter.tools.importer.behaviour.BehaviourImport.run(root(), cloudburstData, allay);
+                dev.opencollab.paletter.tools.importer.behaviour.BehaviourImport.run(root(), cloudburstData);
                 return 0;
             }
         }

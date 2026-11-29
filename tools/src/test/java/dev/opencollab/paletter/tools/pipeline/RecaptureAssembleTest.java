@@ -47,7 +47,7 @@ class RecaptureAssembleTest {
 
     private static RecaptureAssemble.Options options(Path in, Path out) {
         return new RecaptureAssemble.Options(List.of(new RecapturePlan.Leg(A, false), new RecapturePlan.Leg(B, false)), in, out,
-            () -> Map.of("CloudburstMC/Data", Path.of("cb"), "AllayMC/Allay", Path.of("allay")), "c".repeat(40), 1 << 20);
+            () -> Map.of("CloudburstMC/Data", Path.of("cb")), "c".repeat(40), 1 << 20);
     }
 
     /** Records every command; verify mappings --strict finds one unexplained bit. */
@@ -83,7 +83,7 @@ class RecaptureAssembleTest {
         }
         List<String> names = steps.commands.stream().map(command -> String.join(" ", command.subList(0, command.indexOf("--root")))).toList();
         List<String> expected = new ArrayList<>(RecaptureAssemble.STEPS.stream().map(step -> String.join(" ", step.arguments())
-            .replace(RecaptureAssemble.CLOUDBURST_DATA, "cb").replace(RecaptureAssemble.ALLAY, "allay")).toList());
+            .replace(RecaptureAssemble.CLOUDBURST_DATA, "cb")).toList());
         expected.add("verify mappings --strict");
         assertEquals(expected, names);
         assertTrue(steps.commands.stream().allMatch(command -> command.get(command.size() - 1).equals(root.toString())), "every step gets --root");
@@ -97,7 +97,7 @@ class RecaptureAssembleTest {
         Files.writeString(captures.resolve("capture.json"), "{\"protocol\": 1, \"new\": true}");
         Files.writeString(in.resolve("report.md"), "# Report of " + A + "\n\nOK: no changes\n");
         RecaptureAssemble.Options one = new RecaptureAssemble.Options(List.of(new RecapturePlan.Leg(A, false)), in, out,
-            () -> Map.of("CloudburstMC/Data", Path.of("cb"), "AllayMC/Allay", Path.of("allay")), "c".repeat(40), 1 << 20);
+            () -> Map.of("CloudburstMC/Data", Path.of("cb")), "c".repeat(40), 1 << 20);
         assertEquals(0, RecaptureAssemble.run(root, one, new Steps()));
         assertEquals("{\"protocol\": 1, \"new\": true}", Files.readString(root.resolve("data/bds").resolve(A).resolve("spec/capture.json")));
     }
