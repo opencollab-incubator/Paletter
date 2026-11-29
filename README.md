@@ -184,6 +184,7 @@ the 26.70 preview (served only with `Paletter.builder().previews(true)`). Known 
 
 - [docs/api.md](docs/api.md): using the library, and what counts as API.
 - [docs/architecture.md](docs/architecture.md): how the library is put together, for contributors.
+- [tools/README.md](tools/README.md): what each part of the tools does, stage by stage.
 - [docs/data-pipeline.md](docs/data-pipeline.md): the tools, BDS captures, code generation and CI.
 - [docs/updating.md](docs/updating.md): the maintainer runbook for new BDS builds, recaptures, components and codecs.
 - [docs/wire-notes.md](docs/wire-notes.md): what BDS sends and how it orders custom content.
