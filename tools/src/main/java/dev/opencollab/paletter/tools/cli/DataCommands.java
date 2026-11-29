@@ -10,7 +10,6 @@ import dev.opencollab.paletter.tools.verify.Export;
 import dev.opencollab.paletter.tools.verify.FallbackGaps;
 import dev.opencollab.paletter.tools.importer.Importer;
 import dev.opencollab.paletter.tools.importer.ExperimentMarks;
-import picocli.CommandLine;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Mixin;
 import picocli.CommandLine.Option;

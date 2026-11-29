@@ -107,7 +107,7 @@ class BdsDistributionTest {
             BdsDistribution distribution = new BdsDistribution("1.0.0.1", false, "linux", url);
             Path cached = distribution.zipFile(cache);
             // Without the minute minecraft.net waits between tries
-            Http fast = new Http(Duration.ofSeconds(2), Duration.ofSeconds(2), 2, Duration.ofMillis(1), Duration.ofSeconds(30));
+            Http fast = new Http(2, Duration.ofMillis(1), Duration.ofSeconds(30));
             IOException wrong = assertThrows(IOException.class, () -> distribution.zip(cache, "00".repeat(32), fast));
             assertTrue(wrong.getMessage().contains(sha256) && wrong.getMessage().contains("00".repeat(32)), wrong.getMessage());
             assertFalse(Files.exists(cached), "a zip with another checksum is never kept");

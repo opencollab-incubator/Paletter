@@ -57,11 +57,6 @@ application {
     mainClass.set("dev.opencollab.paletter.tools.cli.Cli")
 }
 
-// The version the tools name in their HTTP user agent (Http.PRODUCT)
-tasks.jar {
-    manifest { attributes("Implementation-Version" to project.version.toString()) }
-}
-
 // installDist is what the workflows and scripts use (tools/build/install); the archives are about 94 MB nobody reads
 tasks.distZip { enabled = false }
 tasks.distTar { enabled = false }

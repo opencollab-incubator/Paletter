@@ -30,9 +30,9 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** Against a local server: retries, timeouts, the deadline, cut bodies, the user agent and checked downloads. */
+/** Against a local server: retries, timeouts, cut bodies, the user agent and checked downloads. */
 class HttpTest {
-    private static final Http FAST = new Http(Duration.ofSeconds(2), Duration.ofMillis(300), 3, Duration.ofMillis(1), Duration.ofSeconds(10));
+    private static final Http FAST = new Http(3, Duration.ofMillis(1), Duration.ofMillis(500));
 
     /** One answer per request, in order; the last one repeats. */
     @FunctionalInterface
@@ -102,7 +102,7 @@ class HttpTest {
     /** The agent names the project, never a person or an address. */
     @Test
     void theAgentNamesTheProjectOnly() {
-        assertTrue(Http.USER_AGENT.startsWith("Paletter-tools/"), Http.USER_AGENT);
+        assertTrue(Http.USER_AGENT.startsWith("Paletter-tools "), Http.USER_AGENT);
         assertTrue(Http.USER_AGENT.contains(Http.PROJECT_URL), Http.USER_AGENT);
         assertFalse(Http.USER_AGENT.contains("@"), Http.USER_AGENT);
         String user = System.getProperty("user.name");
@@ -111,8 +111,7 @@ class HttpTest {
 
     /** The policy of {@link Http#MINECRAFT}, with the waits counted instead of spent. */
     private static Http minecraft(List<Long> waits) {
-        return new Http(Duration.ofSeconds(2), Duration.ofMillis(300), Http.MINECRAFT.tries(), Http.MINECRAFT.backoff(), Duration.ofMinutes(30),
-            Http.MINECRAFT.retryAfterLimit(), waits::add);
+        return new Http(Http.MINECRAFT.tries(), Http.MINECRAFT.backoff(), Duration.ofSeconds(2), Http.MINECRAFT.retryAfterLimit(), waits::add);
     }
 
     private static Answer refused(int status, String retryAfter) {
@@ -254,52 +253,44 @@ class HttpTest {
     }
 
     @Test
-    void aBodyThatTricklesInEndsAtTheDeadline() {
+    void aBodyThatTricklesInEndsAtTheTimeout() {
         answers.add(exchange -> {
             exchange.sendResponseHeaders(200, 100);
             OutputStream out = exchange.getResponseBody();
             for (int i = 0; i < 100; i++) {
-                // Each byte well within the read timeout, the whole body far beyond the deadline
+                // The whole body far beyond the timeout of a try
                 out.write('x');
                 out.flush();
                 Thread.sleep(100);
             }
         });
-        Http slow = new Http(Duration.ofSeconds(2), Duration.ofMillis(300), 3, Duration.ofMillis(1), Duration.ofSeconds(1));
         long start = System.nanoTime();
-        Http.NetworkException e = assertThrows(Http.NetworkException.class, () -> slow.get(url()));
-        assertTrue(e.getMessage().contains("deadline"), e.getMessage());
+        Http.NetworkException e = assertThrows(Http.NetworkException.class, () -> FAST.get(url()));
         assertEquals(0, e.status());
-        assertEquals(1, requests.get());
-        assertTrue(Duration.ofNanos(System.nanoTime() - start).compareTo(Duration.ofSeconds(5)) < 0);
+        assertEquals(3, requests.get());
+        assertTrue(Duration.ofNanos(System.nanoTime() - start).compareTo(Duration.ofSeconds(8)) < 0);
     }
 
     @Test
-    void aDownloadThatFailsItsCheckIsDownloadedAgain(@TempDir Path directory) throws Exception {
-        answers.add(body("broken"));
-        answers.add(body("whole"));
-        Path file = directory.resolve("file.zip");
-        FAST.download(url(), file, Map.of(), part -> {
-            if (!Files.readString(part).equals("whole")) {
-                throw new IOException("not whole");
-            }
-        });
-        assertEquals("whole", Files.readString(file));
-        assertFalse(Files.exists(directory.resolve("file.zip.part")));
-        assertEquals(2, requests.get());
-    }
-
-    @Test
-    void aDownloadThatNeverPassesIsDownloadedOnceMoreAndLeavesNothing(@TempDir Path directory) {
+    void aDownloadThatFailsItsCheckLeavesNothing(@TempDir Path directory) {
         answers.add(body("broken"));
         Path file = directory.resolve("file.zip");
-        // A local error, not the network: its own exception, after one more download
+        // A local error, not the network: its own exception, no second download
         IOException e = assertThrows(IOException.class, () -> FAST.download(url(), file, Map.of(), part -> {
             throw new IOException("not whole");
         }));
         assertEquals("not whole", e.getMessage());
         assertFalse(Files.exists(file));
         assertFalse(Files.exists(directory.resolve("file.zip.part")));
-        assertEquals(2, requests.get());
+        assertEquals(1, requests.get());
+    }
+
+    @Test
+    void aDownloadThatPassesItsCheckIsMovedIntoPlace(@TempDir Path directory) throws Exception {
+        answers.add(body("whole"));
+        Path file = directory.resolve("file.zip");
+        FAST.download(url(), file, Map.of(), part -> assertEquals("whole", Files.readString(part)));
+        assertEquals("whole", Files.readString(file));
+        assertFalse(Files.exists(directory.resolve("file.zip.part")));
     }
 }

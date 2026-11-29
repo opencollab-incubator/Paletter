@@ -3,7 +3,6 @@ package dev.opencollab.paletter.tools.cli;
 import dev.opencollab.paletter.tools.importer.behaviour.BehaviourSources;
 import dev.opencollab.paletter.tools.pipeline.RecaptureAssemble;
 import dev.opencollab.paletter.tools.pipeline.RecapturePlan;
-import picocli.CommandLine;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Option;
 

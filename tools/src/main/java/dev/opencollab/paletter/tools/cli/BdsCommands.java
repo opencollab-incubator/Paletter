@@ -21,7 +21,6 @@ import dev.opencollab.paletter.tools.model.SchemaExtract;
 import dev.opencollab.paletter.tools.verify.whitebox.Whitebox;
 import dev.opencollab.paletter.tools.verify.whitebox.WhiteboxCoverage;
 import dev.opencollab.paletter.tools.verify.whitebox.WhiteboxDiff;
-import picocli.CommandLine;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Mixin;
 import picocli.CommandLine.Option;

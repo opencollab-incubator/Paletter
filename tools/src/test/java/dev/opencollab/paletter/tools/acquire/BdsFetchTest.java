@@ -69,8 +69,7 @@ class BdsFetchTest {
 
     /** The policy of minecraft.net, with the waits counted instead of spent. */
     private static Http minecraft(List<Long> waits) {
-        return new Http(Duration.ofSeconds(2), Duration.ofSeconds(2), Http.MINECRAFT.tries(), Http.MINECRAFT.backoff(), Duration.ofMinutes(30),
-            Http.MINECRAFT.retryAfterLimit(), waits::add);
+        return new Http(Http.MINECRAFT.tries(), Http.MINECRAFT.backoff(), Duration.ofSeconds(30), Http.MINECRAFT.retryAfterLimit(), waits::add);
     }
 
     private static void record(Path root, String version, String sha256) throws IOException {

@@ -12,7 +12,7 @@ import dev.opencollab.paletter.tools.capture.SpecCapture;
 import dev.opencollab.paletter.tools.capture.SpecCaptureOptions;
 import dev.opencollab.paletter.tools.pipeline.Update;
 import dev.opencollab.paletter.tools.pipeline.UpdateOptions;
-import picocli.CommandLine;
+import picocli.CommandLine.ArgGroup;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Mixin;
 import picocli.CommandLine.Option;
@@ -80,23 +80,25 @@ final class UpdateCommands {
         @Option(names = "--experiments", split = ",", description = "The toggles of the world, a,b (default: the ones recorded for the build)")
         List<String> experiments;
         @Option(names = "--protocol", defaultValue = "0", description = "The protocol to capture with when the server's status carries none") int protocol;
-        @Option(names = "--probe-keys", description = "Ask BDS about keys the docs do not list (from the BDS binary, wiki.bedrock.dev and vanilla packs) "
-            + "instead of the spec; writes data/bds/VERSION/spec-keys and data/model/bds-keys.json") boolean probeKeys;
-        @Option(names = "--format-sweep", description = "Capture the components at the format versions around their Versioned boundaries "
-            + "instead of the spec; writes data/bds/VERSION/spec-format with format-sweep.json") boolean formatSweep;
-        @Option(names = "--gating", description = "Load only the experiment-gated components in a world without experiments, to verify what the creator docs "
-            + "say of their experiments; writes data/bds/VERSION/spec-gating with gating.json") boolean gating;
+        @ArgGroup(exclusive = true) Capture capture = new Capture();
         @Option(names = "--vanilla-pack", description = "A pack with vanilla block and item files, a source of keys for --probe-keys") Path vanillaPack;
 
         @Override
         public Integer call() throws Exception {
-            if ((probeKeys ? 1 : 0) + (formatSweep ? 1 : 0) + (gating ? 1 : 0) > 1) {
-                throw new IllegalArgumentException("--probe-keys, --format-sweep and --gating are three captures: give at most one");
-            }
-            SpecCaptureOptions.Mode mode = probeKeys ? SpecCaptureOptions.Mode.KEYS : formatSweep ? SpecCaptureOptions.Mode.FORMAT_SWEEP
-                : gating ? SpecCaptureOptions.Mode.GATING : SpecCaptureOptions.Mode.SPEC;
+            SpecCaptureOptions.Mode mode = capture.probeKeys ? SpecCaptureOptions.Mode.KEYS : capture.formatSweep ? SpecCaptureOptions.Mode.FORMAT_SWEEP
+                : capture.gating ? SpecCaptureOptions.Mode.GATING : SpecCaptureOptions.Mode.SPEC;
             return new SpecCapture(root(), new SpecCaptureOptions(bds.run(19270, 600, keepServer), mode, out, vanillaPack, toggles(experiments),
                 protocol, false, false, false)).run();
+        }
+
+        /** Instead of the spec, at most one of: */
+        static final class Capture {
+            @Option(names = "--probe-keys", description = "Ask BDS about keys the docs do not list (from the BDS binary, wiki.bedrock.dev and vanilla packs); "
+                + "writes data/bds/VERSION/spec-keys and data/model/bds-keys.json") boolean probeKeys;
+            @Option(names = "--format-sweep", description = "Capture the components at the format versions around their Versioned boundaries; "
+                + "writes data/bds/VERSION/spec-format with format-sweep.json") boolean formatSweep;
+            @Option(names = "--gating", description = "Load only the experiment-gated components in a world without experiments, to verify what the creator docs "
+                + "say of their experiments; writes data/bds/VERSION/spec-gating with gating.json") boolean gating;
         }
     }
 

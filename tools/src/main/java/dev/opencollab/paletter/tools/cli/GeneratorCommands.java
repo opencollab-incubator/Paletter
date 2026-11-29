@@ -1,6 +1,5 @@
 package dev.opencollab.paletter.tools.cli;
 
-import picocli.CommandLine;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Option;
 

@@ -2,12 +2,9 @@ package dev.opencollab.paletter.tools.model.docs;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonParser;
+import dev.opencollab.paletter.tools.acquire.Http;
 
 import java.io.IOException;
-import java.net.URI;
-import java.net.http.HttpClient;
-import java.net.http.HttpRequest;
-import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -23,7 +20,6 @@ public final class DocsFetcher implements DocsParser.DocsSource {
     public static final String REPOSITORY = "MicrosoftDocs/minecraft-creator";
     /** The docs commit the committed model was generated from (MicrosoftDocs/minecraft-creator main, 2026-11-06): a pin, see docs/updating.md. */
     public static final String PINNED_COMMIT = "457cdeaa5aa428429884b092895f3979b1f69ad3";
-    private static final HttpClient HTTP = HttpClient.newBuilder().followRedirects(HttpClient.Redirect.NORMAL).build();
 
     private final String commit;
     private final Path cache;
@@ -92,12 +88,7 @@ public final class DocsFetcher implements DocsParser.DocsSource {
 
     private static String get(String url) throws IOException {
         try {
-            HttpResponse<String> response = HTTP.send(HttpRequest.newBuilder(URI.create(url)).header("User-Agent", "Paletter").build(),
-                HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
-            if (response.statusCode() != 200) {
-                throw new IOException("HTTP " + response.statusCode() + " for " + url);
-            }
-            return response.body();
+            return Http.DEFAULT.get(url);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
             throw new IOException(e);
