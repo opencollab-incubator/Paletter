@@ -131,7 +131,8 @@ final class ExperimentStage {
             Path dumpLog = work.resolve("experiments/bds-dump-all.log");
             try {
                 runner.rerun(server, dumpLog, ctx.timeout, ctx.port, toggles);
-                result.all = ExperimentAttribution.diff(base, CapturedData.read(work.resolve("experiments/all")), dump, BdsDump.read(dumpLog));
+                CapturedData allCapture = CapturedData.read(work.resolve("experiments/all"));
+                result.all = ExperimentAttribution.diff(base, allCapture, dump, BdsDump.read(dumpLog));
                 if (mode.equals("each")) {
                     for (String toggle : result.current) {
                         LevelDat.setExperiments(levelDat, List.of(toggle));
@@ -149,14 +150,17 @@ final class ExperimentStage {
                         }
                         Path log = work.resolve("experiments/bds-dump-" + toggle + ".log");
                         runner.rerun(server, log, ctx.timeout, ctx.port, List.of(toggle));
-                        ExperimentAttribution.Diff diff = ExperimentAttribution.diff(base, CapturedData.read(out), dump, BdsDump.read(log));
+                        CapturedData with = CapturedData.read(out);
+                        ExperimentAttribution.Diff diff = ExperimentAttribution.diff(base, with, dump, BdsDump.read(log));
                         result.each.put(toggle, diff);
+                        result.changedItems.put(toggle, ExperimentAttribution.changedItems(diff, with));
                         result.content.put(toggle, diff.content(creativeBefore));
                         recipes(result, toggle, runs.vanilla, out);
                     }
                     result.unexplained = ExperimentAttribution.unexplained(result.all, result.each);
                 } else if (result.current.size() == 1) {
                     result.content.put(result.current.getFirst(), result.all.content(creativeBefore));
+                    result.changedItems.put(result.current.getFirst(), ExperimentAttribution.changedItems(result.all, allCapture));
                 }
             } finally {
                 // The dump world back without experiments

@@ -9,6 +9,9 @@ import dev.opencollab.paletter.internal.data.VanillaData;
 import dev.opencollab.paletter.tools.Json;
 import dev.opencollab.paletter.tools.Layout;
 import dev.opencollab.paletter.tools.generate.constants.ConstantsGenerator;
+import org.cloudburstmc.nbt.NbtMap;
+import org.cloudburstmc.nbt.NbtMapBuilder;
+import org.cloudburstmc.protocol.bedrock.data.BlockPropertyData;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -27,24 +30,37 @@ import java.util.stream.Stream;
 /**
  * {@code experiment-marks}: the experiment marks of the bundled versions ({@code VanillaData#experiments()}, what content
  * is only there behind a toggle) from the experiment records of the BDS captures,
- * {@code data/bds/<bds version>/experiments.json}. A record belongs to the bundled version of its protocol; of several
- * records of one version the last (by directory name) counts. The marks are the same as the {@code update} pipeline writes
- * for a version it captured itself ({@link #marks}).
+ * {@code data/bds/<bds version>/experiments.json}, and the values of the items a toggle changes, captured next to it
+ * ({@value #CHANGED_ITEMS}). A record belongs to the bundled version of its protocol; of several records of one version the
+ * last (by directory name) counts. The {@code update} pipeline writes the same marks for a version it captured itself.
  */
 public final class ExperimentMarks {
+    /**
+     * The values of the items each toggle changes ({@code itemsChanged} of the record), from the capture with the toggle:
+     * gzipped NBT {@code {toggle: {item: {version, componentBased, data}}}}, next to {@code experiments.json}.
+     */
+    public static final String CHANGED_ITEMS = "experiment-items.nbt";
+
     private ExperimentMarks() {
     }
 
     /**
-     * What the current toggles of a record add: items the toggle adds to the item registry or the Script API, changes, or
-     * puts into the creative inventory for the first time; blocks it adds to the Script API or the data driven blocks; and
-     * the creative stacks it adds.
+     * The marks of the current toggles of a record. A mark hides what the toggle adds unless the toggle is enabled: items it
+     * adds to the item registry or the Script API or first puts into the creative inventory, blocks it adds to the Script
+     * API or the data driven blocks, and the creative stacks it adds. Items it only changes are not hidden: the mark carries
+     * their values with the toggle, which a palette that enables it uses.
      *
      * @param record a parsed {@code experiments.json}
      * @param creativeBefore the identifiers of the creative inventory of the version without any experiment
-     * @return toggle to content, only toggles that add something
+     * @param dataDrivenBefore the data driven blocks of the version without any experiment
+     * @param changedItems the record's {@value #CHANGED_ITEMS}, empty if it has none
+     * @return toggle to content, only toggles that add or change something
+     * @throws IllegalStateException when a toggle changes an item whose values were not captured, or a data driven block
+     *                               of the version (no values with the toggle are kept for blocks)
      */
-    public static Map<String, ExperimentContent> marks(JsonObject record, Set<String> creativeBefore) {
+    public static Map<String, ExperimentContent> marks(JsonObject record, Set<String> creativeBefore, Set<String> dataDrivenBefore,
+                                                       NbtMap changedItems) {
+        String build = record.has("bdsVersion") ? record.get("bdsVersion").getAsString() : "?";
         Map<String, ExperimentContent> marks = new TreeMap<>();
         for (Map.Entry<String, JsonElement> toggle : record.getAsJsonObject("toggles").entrySet()) {
             JsonObject value = toggle.getValue().getAsJsonObject();
@@ -54,7 +70,6 @@ public final class ExperimentMarks {
             JsonObject content = value.getAsJsonObject("content");
             TreeSet<String> items = new TreeSet<>();
             items.addAll(strings(content, "itemsAdded"));
-            items.addAll(strings(content, "itemsChanged"));
             items.addAll(strings(content, "scriptItemsAdded"));
             List<String> creative = strings(content, "creativeAdded");
             for (String stack : creative) {
@@ -65,13 +80,64 @@ public final class ExperimentMarks {
             }
             TreeSet<String> blocks = new TreeSet<>();
             blocks.addAll(strings(content, "blocksAdded"));
-            blocks.addAll(strings(content, "dataDrivenBlocks"));
-            ExperimentContent mark = new ExperimentContent(List.copyOf(items), List.copyOf(blocks), creative, strings(content, "creativeWithoutBlock"));
+            for (String block : strings(content, "dataDrivenBlocks")) {
+                if (dataDrivenBefore.contains(block)) {
+                    throw new IllegalStateException(build + ": `" + toggle.getKey() + "` changes the data driven block " + block
+                        + ", which the version has without it; the values of a changed block are not kept");
+                }
+                blocks.add(block);
+            }
+            ExperimentContent mark = new ExperimentContent(List.copyOf(items), List.copyOf(blocks), creative, strings(content, "creativeWithoutBlock"),
+                changed(build, toggle.getKey(), strings(content, "itemsChanged"), changedItems.getCompound(toggle.getKey(), NbtMap.EMPTY)));
             if (!mark.isEmpty()) {
                 marks.put(toggle.getKey(), mark);
             }
         }
         return marks;
+    }
+
+    /** The captured values of the items a toggle changes; they must be exactly the ones of the record. */
+    private static Map<String, ExperimentContent.ItemValues> changed(String build, String toggle, List<String> names, NbtMap captured) {
+        if (!new TreeSet<>(names).equals(new TreeSet<>(captured.keySet()))) {
+            throw new IllegalStateException(build + ": the record lists " + names.size() + " items `" + toggle + "` changes, " + CHANGED_ITEMS
+                + " has values of " + captured.keySet() + "; capture the build again (update) to record them");
+        }
+        Map<String, ExperimentContent.ItemValues> changed = new TreeMap<>();
+        captured.forEach((name, item) -> {
+            NbtMap values = (NbtMap) item;
+            changed.put(name, new ExperimentContent.ItemValues(values.getInt("version"), values.getBoolean("componentBased"),
+                values.getCompound("data")));
+        });
+        return changed;
+    }
+
+    /** {@code ExperimentRun#changedItems} as the content of {@value #CHANGED_ITEMS}; empty when no toggle changes an item. */
+    public static NbtMap changedItems(Map<String, Map<String, NbtMap>> perToggle) {
+        NbtMapBuilder root = NbtMap.builder();
+        new TreeMap<>(perToggle).forEach((toggle, items) -> {
+            if (!items.isEmpty()) {
+                NbtMapBuilder entry = NbtMap.builder();
+                new TreeMap<>(items).forEach(entry::putCompound);
+                root.putCompound(toggle, entry.build());
+            }
+        });
+        return root.build();
+    }
+
+    /** The names of the data driven blocks of a version. */
+    public static Set<String> dataDriven(VanillaData data) {
+        Set<String> names = new TreeSet<>();
+        for (BlockPropertyData block : data.dataDrivenBlocks()) {
+            names.add(block.getName());
+        }
+        return names;
+    }
+
+    /** The identifiers of the creative inventory of a version. */
+    public static Set<String> creative(VanillaData data) {
+        Set<String> identifiers = new TreeSet<>();
+        data.creative().forEachStack(stack -> identifiers.add(stack.identifier()));
+        return identifiers;
     }
 
     private static List<String> strings(JsonObject object, String key) {
@@ -103,7 +169,7 @@ public final class ExperimentMarks {
         Path data = root.resolve(ConstantsGenerator.DATA);
         // A preview's record marks the preview, not the release before it
         List<ConstantsGenerator.Bundle> bundles = ConstantsGenerator.readIndex(data);
-        Map<String, JsonObject> records = new TreeMap<>();
+        Map<String, Path> records = new TreeMap<>();
         try (Stream<Path> captures = Files.list(root.resolve(Layout.BDS))) {
             for (Path capture : captures.filter(Files::isDirectory).sorted().toList()) {
                 Path file = capture.resolve("experiments.json");
@@ -111,22 +177,24 @@ public final class ExperimentMarks {
                     JsonObject record = Json.objectOrEmpty(file);
                     String release = ConstantsGenerator.Sources.releaseOf(bundles, record.get("protocol").getAsInt());
                     if (release != null) {
-                        records.put(release, record);
+                        records.put(release, capture);
                     }
                 }
             }
         }
         List<String> changed = new ArrayList<>();
-        for (Map.Entry<String, JsonObject> entry : records.entrySet()) {
+        for (Map.Entry<String, Path> entry : records.entrySet()) {
             Path file = data.resolve(entry.getKey() + ".nbt");
             byte[] before = Files.readAllBytes(file);
             VanillaData version;
             try (InputStream stream = Files.newInputStream(file)) {
                 version = PaletteDataCodec.read(stream);
             }
-            Set<String> creativeBefore = new TreeSet<>();
-            version.creative().forEachStack(stack -> creativeBefore.add(stack.identifier()));
-            Map<String, ExperimentContent> marks = marks(entry.getValue(), creativeBefore);
+            Path changedFile = entry.getValue().resolve(CHANGED_ITEMS);
+            NbtMap changedItems = Files.exists(changedFile) ? Nbt.readGzip(changedFile) : NbtMap.EMPTY;
+            // The data driven blocks are in the property store, which the plain read leaves out
+            Map<String, ExperimentContent> marks = marks(Json.objectOrEmpty(entry.getValue().resolve("experiments.json")), creative(version),
+                dataDriven(BundledFiles.read(file)), changedItems);
             if (new TreeMap<>(version.experiments()).equals(marks)) {
                 continue;
             }

@@ -122,8 +122,11 @@ class ExperimentAttributionTest {
         assertEquals(List.of(), diff.removed());
 
         ExperimentContent content = diff.content(ExperimentAttribution.creativeItems(BASE));
-        // arrow:48 is a new variant of an item already in the creative inventory, not a gated item
-        assertEquals(List.of("minecraft:frostbite_spawn_egg", "minecraft:ice_ball", "minecraft:icicle"), content.items());
+        // arrow:48 is a new variant of an item already in the creative inventory, not a gated item; icicle is only changed
+        // (no Script API item of its own here), so it stays usable without the toggle, with its values from the capture
+        assertEquals(List.of("minecraft:frostbite_spawn_egg", "minecraft:ice_ball"), content.items());
+        assertEquals(Map.of("minecraft:icicle", NbtMap.builder().putBoolean("componentBased", true).putInt("version", 1)
+            .putCompound("data", NbtMap.EMPTY).build()), ExperimentAttribution.changedItems(diff, with));
         assertEquals(List.of("minecraft:frost_block", "minecraft:icicle"), content.blocks());
         assertEquals(diff.creativeAdded(), content.creative());
         assertEquals(diff.creativeWithoutBlock(), content.creativeWithoutBlock());

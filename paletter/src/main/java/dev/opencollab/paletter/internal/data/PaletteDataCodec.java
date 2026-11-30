@@ -60,9 +60,11 @@ import java.util.zip.GZIPInputStream;
  *                                  optional, and not part of the bundled data (consumers define fallbacks);
  *                                  custom data sources may carry it
  * block_defaults: {name: states}   optional, only with blocks: the defaults that are not the first state of their block
- * experiments: {toggle: {items: [name], blocks: [name], creative: [id or id:damage], creative_without_block?: [name]}}
+ * experiments: {toggle: {items: [name], blocks: [name], creative: [id or id:damage], creative_without_block?: [name],
+ *               changed_items?: {name: {version, component_based, components}}}}
  *                                  optional; only written when the version was captured with experiments.
- *                                  creative_without_block: the items of the toggle's stacks BDS sends without a block
+ *                                  creative_without_block: the items of the toggle's stacks BDS sends without a block;
+ *                                  changed_items: items of the data the toggle changes, with their values under the toggle
  * block_items: {block: item}       optional: the item that places each block. With blocks_without_item only the blocks
  *                                  whose item has another identifier (or that are not in the palette)
  * blocks_without_item: [block]     optional: the blocks of the palette no item places; with it, every other block of the
@@ -200,9 +202,15 @@ public final class PaletteDataCodec {
         Map<String, ExperimentContent> experiments = new HashMap<>();
         root.getCompound("experiments", NbtMap.EMPTY).forEach((toggle, value) -> {
             NbtMap content = (NbtMap) value;
+            Map<String, ExperimentContent.ItemValues> changed = new HashMap<>();
+            content.getCompound("changed_items", NbtMap.EMPTY).forEach((name, item) -> {
+                NbtMap values = (NbtMap) item;
+                changed.put(name, new ExperimentContent.ItemValues(values.getInt("version"), values.getBoolean("component_based"),
+                    values.getCompound("components")));
+            });
             experiments.put(toggle, new ExperimentContent(content.getList("items", NbtType.STRING, List.of()),
                 content.getList("blocks", NbtType.STRING, List.of()), content.getList("creative", NbtType.STRING, List.of()),
-                content.getList("creative_without_block", NbtType.STRING, List.of())));
+                content.getList("creative_without_block", NbtType.STRING, List.of()), changed));
         });
 
         Map<String, String> blockItems = new HashMap<>();
@@ -376,6 +384,15 @@ public final class PaletteDataCodec {
                 // Only when present, so content without such items keeps its bytes
                 if (!content.creativeWithoutBlock().isEmpty()) {
                     entry.putList("creative_without_block", NbtType.STRING, new ArrayList<>(new TreeSet<>(content.creativeWithoutBlock())));
+                }
+                if (!content.changedItems().isEmpty()) {
+                    NbtMapBuilder changed = NbtMap.builder();
+                    new TreeMap<>(content.changedItems()).forEach((name, values) -> changed.putCompound(name, NbtMap.builder()
+                        .putInt("version", values.version())
+                        .putBoolean("component_based", values.componentBased())
+                        .putCompound("components", values.componentData())
+                        .build()));
+                    entry.putCompound("changed_items", changed.build());
                 }
                 experiments.putCompound(toggle, entry.build());
             });

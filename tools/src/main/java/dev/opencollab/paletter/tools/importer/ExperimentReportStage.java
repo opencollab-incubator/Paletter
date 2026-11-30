@@ -14,6 +14,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import dev.opencollab.paletter.internal.data.ExperimentContent;
 import dev.opencollab.paletter.internal.data.VanillaData;
+import org.cloudburstmc.nbt.NbtMap;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -91,15 +92,16 @@ public final class ExperimentReportStage {
                 : "`" + ctx.root.relativize(earlier) + "` is missing or lists other toggles or content");
         }
         ctx.stage(ctx.bdsData.resolve(distribution.version()).resolve("experiments.json"), record, "experiment record");
+        NbtMap changedItems = ExperimentMarks.changedItems(result.changedItems);
+        if (!changedItems.isEmpty()) {
+            ctx.stage(ctx.bdsData.resolve(distribution.version()).resolve(ExperimentMarks.CHANGED_ITEMS), Nbt.gzipBytes(changedItems),
+                "values of the items the experiments change");
+        }
         if (runs.bundledName != null && result.attribution.equals("each")) {
             Path file = staging.resources.resolve(runs.bundledName + ".nbt");
             VanillaData data = BundledFiles.read(file);
-            Map<String, ExperimentContent> marks = new TreeMap<>();
-            result.content.forEach((toggle, content) -> {
-                if (!content.isEmpty()) {
-                    marks.put(toggle, content);
-                }
-            });
+            Map<String, ExperimentContent> marks = ExperimentMarks.marks(JsonParser.parseString(new String(record, StandardCharsets.UTF_8))
+                .getAsJsonObject(), ExperimentMarks.creative(data), ExperimentMarks.dataDriven(data), changedItems);
             boolean same = new TreeMap<>(data.experiments()).equals(marks);
             List<String> rows = new ArrayList<>();
             Set<String> toggles = new TreeSet<>(data.experiments().keySet());

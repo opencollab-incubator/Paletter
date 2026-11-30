@@ -29,6 +29,8 @@ public final class ExperimentRun {
     public ExperimentAttribution.Diff all;
     public Map<String, ExperimentAttribution.Diff> each = new TreeMap<>();
     public Map<String, ExperimentContent> content = new TreeMap<>();
+    /** Per toggle, the items of {@code itemsChanged} as the capture with the toggle has them ({@link ExperimentAttribution#changedItems}). */
+    public Map<String, Map<String, org.cloudburstmc.nbt.NbtMap>> changedItems = new TreeMap<>();
     /** Per toggle the recipes it adds, removes or changes, by section; only toggles that touch recipes. */
     public Map<String, Map<String, List<String>>> recipes = new TreeMap<>();
     public List<String> unexplained = List.of();

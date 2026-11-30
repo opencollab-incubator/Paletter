@@ -14,6 +14,7 @@ import dev.opencollab.paletter.item.CustomItem;
 import dev.opencollab.paletter.item.ItemFallback;
 import dev.opencollab.paletter.internal.item.ItemVariant;
 import dev.opencollab.paletter.vanilla.BedrockItems;
+import org.cloudburstmc.nbt.NbtMap;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -28,6 +29,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -176,6 +178,14 @@ class PaletterBuilderTest {
 
     /** The bundled data without experiment marks, plus marks of our own. */
     private static PaletteDataSource experimental() {
+        return withMarks(Map.of(
+            "test_toggle", new ExperimentContent(List.of("minecraft:apple"), List.of(), List.of()),
+            "other_toggle", new ExperimentContent(List.of("minecraft:golden_apple", "minecraft:carrot"), List.of(), List.of()),
+            "shared_toggle", new ExperimentContent(List.of("minecraft:carrot"), List.of(), List.of())));
+    }
+
+    /** The bundled data with {@code marks} instead of its own. */
+    private static PaletteDataSource withMarks(Map<String, ExperimentContent> marks) {
         DataLoader bundled = PaletteDataSource.loader(PaletteDataSource.bundled());
         return PaletteDataSource.of(new DataLoader() {
             @Override
@@ -185,10 +195,7 @@ class PaletterBuilderTest {
 
             @Override
             public VanillaData load(DataVersion version) throws IOException {
-                return bundled.load(version).withExperiments(Map.of(
-                    "test_toggle", new ExperimentContent(List.of("minecraft:apple"), List.of(), List.of()),
-                    "other_toggle", new ExperimentContent(List.of("minecraft:golden_apple", "minecraft:carrot"), List.of(), List.of()),
-                    "shared_toggle", new ExperimentContent(List.of("minecraft:carrot"), List.of(), List.of())));
+                return bundled.load(version).withExperiments(marks);
             }
 
             @Override
@@ -201,6 +208,45 @@ class PaletterBuilderTest {
                 return bundled.voxelShapes();
             }
         });
+    }
+
+    /**
+     * A toggle that adds one item and changes another: the added item is missing without the toggle, the changed one is
+     * there either way, with its own values without the toggle and the toggle's values with it.
+     */
+    @Test
+    void aToggleHidesWhatItAddsAndChangesWhatItChanges() {
+        NbtMap changed = NbtMap.builder().putCompound("components", NbtMap.builder()
+            .putCompound("item_properties", NbtMap.builder().putByte("allow_off_hand", (byte) 1).build()).build()).build();
+        PaletteDataSource data = withMarks(Map.of("change_toggle", new ExperimentContent(List.of("minecraft:apple"), List.of(), List.of(), List.of(),
+            Map.of("minecraft:carrot", new ExperimentContent.ItemValues(2, true, changed)))));
+
+        Palette without = Paletter.builder().data(data).build().palette(OLDEST);
+        assertNull(without.items().getDefinition("minecraft:apple"));
+        NbtMap own = Paletter.builder().build().palette(OLDEST).items().getDefinition("minecraft:carrot").getComponentData();
+        assertNotEquals(changed, own);
+        assertEquals(own, without.items().getDefinition("minecraft:carrot").getComponentData());
+        assertEquals(List.of(), without.experiments());
+
+        Palette with = Paletter.builder().data(data).experiments("change_toggle").build().palette(OLDEST);
+        assertNotNull(with.items().getDefinition("minecraft:apple"));
+        assertEquals(changed, with.items().getDefinition("minecraft:carrot").getComponentData());
+        assertTrue(with.items().getDefinition("minecraft:carrot").isComponentBased());
+        assertEquals(List.of("change_toggle"), with.experiments());
+    }
+
+    /** The values of changed items survive the bundled format. */
+    @Test
+    void changedItemsRoundTrip() throws IOException {
+        NbtMap components = NbtMap.builder().putCompound("components", NbtMap.builder().putInt("marker", 7).build()).build();
+        Map<String, ExperimentContent> marks = Map.of("change_toggle", new ExperimentContent(List.of(), List.of(), List.of(), List.of(),
+            Map.of("minecraft:carrot", new ExperimentContent.ItemValues(1, true, components))));
+        DataLoader bundled = PaletteDataSource.loader(PaletteDataSource.bundled());
+        VanillaData data = bundled.load(bundled.versions().getFirst()).withExperiments(marks);
+        java.io.ByteArrayOutputStream bytes = new java.io.ByteArrayOutputStream();
+        dev.opencollab.paletter.internal.data.PaletteDataCodec.write(data, bytes);
+        VanillaData read = dev.opencollab.paletter.internal.data.PaletteDataCodec.read(new java.io.ByteArrayInputStream(bytes.toByteArray()));
+        assertEquals(marks, read.experiments());
     }
 
     @Test

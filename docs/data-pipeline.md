@@ -390,6 +390,15 @@ toggle, the items, blocks and creative stacks it adds, and the items of those st
 capture with the toggle (`creativeWithoutBlock`; doors, signs, beds): a palette with the toggle sends such an item without a
 block, as it does for the items of the regular creative inventory. The bundle itself is captured without experiments.
 
+A mark hides only what the toggle adds: items new to the item registry or the Script API, or new to the creative
+inventory, blocks new to the Script API or the data driven blocks. Items of the data that the toggle only changes
+(`itemsChanged`: version, component based flag or components; `offhand_parity` turns `allow_off_hand` on for 34 items in
+1.26.70) stay usable without it. Their values in the capture with the toggle are committed next to the record
+(`data/bds/<build>/experiment-items.nbt`, `{toggle: {item: {version, componentBased, data}}}`) and bundled with the mark
+(`changed_items`); a palette that enables the toggle uses them instead of the values of the data. `import experiment-marks`
+fails when a record lists a changed item without captured values, or a toggle changes a data driven block the version has
+without it (no values with the toggle are kept for blocks).
+
 The record also lists, per toggle, the recipes it adds, removes or changes (`content.recipes`, the recipe diff of the
 toggle's capture against the one without experiments). They are not part of the bundle's marks: the recipes module
 bundles them. A history check does not count a toggle's recipes as a difference when the earlier record lacks them (none of the

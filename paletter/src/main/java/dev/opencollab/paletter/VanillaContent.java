@@ -27,7 +27,8 @@ import java.util.TreeSet;
  * <p>
  * Content a version has only behind an experiment toggle (BDS offers it only to worlds with that experiment, see
  * {@code Paletter.Builder#experiments}) is missing unless the toggle is enabled, so ordinary (non-forced) fallbacks apply to it.
- * Its items stay in the item registry, as BDS registers them in a world without the toggle as well.
+ * Its items stay in the item registry, as BDS registers them in a world without the toggle as well. Items a toggle only
+ * changes stay present either way; with the toggle enabled they have the values BDS sends with it.
  *
  * @since 1.0.0
  */
@@ -121,6 +122,22 @@ final class VanillaContent {
         });
         enabled.sort(null);
 
+        // The values of the items an enabled toggle changes, as BDS sends them with it. Two enabled toggles that change one
+        // item differently were never captured together: the item keeps the values of the data
+        Map<String, ExperimentContent.ItemValues> changed = new TreeMap<>();
+        Set<String> conflicting = new TreeSet<>();
+        marks.forEach((toggle, content) -> {
+            if (requests(data.version(), toggle)) {
+                content.changedItems().forEach((item, values) -> {
+                    ExperimentContent.ItemValues other = changed.putIfAbsent(item, values);
+                    if (other != null && !other.equals(values)) {
+                        conflicting.add(item);
+                    }
+                });
+            }
+        });
+        conflicting.forEach(changed::remove);
+
         // A block whose item only exists behind a toggle is gated with it (poplar planks and the poplar boat)
         data.blockItems().forEach((block, item) -> {
             String toggle = enabledItems.get(item);
@@ -159,6 +176,9 @@ final class VanillaContent {
                     + "` use fallbacks; enable with experiments(\"" + toggle + "\")");
             }
         });
+        if (!conflicting.isEmpty()) {
+            notes.add(data.version().name() + ": enabled experiments change " + conflicting + " differently; those items keep the values without experiments");
+        }
         // A toggle enabled for this version alone that gates nothing in it is most likely a mistake
         new TreeSet<>(versionExperiments.getOrDefault(data.version(), Set.of())).forEach(toggle -> {
             if (!marks.containsKey(toggle) && !componentToggles.contains(toggle) && !toggle.equals(VoxelShapeStore.EXPERIMENT)) {
@@ -167,12 +187,16 @@ final class VanillaContent {
         });
         ExperimentGating gating = new ExperimentGating(List.copyOf(enabled), Map.copyOf(enabledItems), Map.copyOf(enabledBlocks),
             Set.copyOf(missingBlocks), Map.copyOf(disabledItems), Map.copyOf(disabledBlocks), Set.copyOf(removed), List.copyOf(notes));
-        if (remove.isEmpty() && missingBlocks.isEmpty()) {
+        if (remove.isEmpty() && missingBlocks.isEmpty() && changed.isEmpty()) {
             return new Applied(data, List.of(), gating);
         }
         List<VanillaItem> items = new ArrayList<>();
         List<VanillaItem> gated = new ArrayList<>();
         for (VanillaItem item : data.items()) {
+            ExperimentContent.ItemValues values = changed.get(item.identifier());
+            if (values != null) {
+                item = new VanillaItem(item.identifier(), item.runtimeId(), values.version(), values.componentBased(), values.componentData());
+            }
             if (!remove.contains(item.identifier())) {
                 items.add(item);
             } else if (!removed.contains(item.identifier())) {

@@ -14,6 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.TreeMap;
 import java.util.TreeSet;
 
 /**
@@ -43,10 +44,12 @@ public final class ExperimentAttribution {
                 && dataDrivenBlocks.isEmpty() && creativeAdded.isEmpty() && creativeWithoutBlock.isEmpty() && removed.isEmpty();
         }
 
-        /** What goes into the bundle: every item and block the toggles add or turn on. */
+        /**
+         * The items and blocks the toggles add (not the items they only change: those stay usable without them). The
+         * counts of the report; the bundle's marks are {@code ExperimentMarks#marks} of the record.
+         */
         ExperimentContent content(Set<String> creativeBefore) {
             Set<String> items = new TreeSet<>(itemsAdded);
-            items.addAll(itemsChanged);
             items.addAll(scriptItemsAdded);
             for (String stack : creativeAdded) {
                 String id = stack.contains(":") && stack.lastIndexOf(':') > stack.indexOf(':') ? stack.substring(0, stack.lastIndexOf(':')) : stack;
@@ -158,6 +161,20 @@ public final class ExperimentAttribution {
 
     private static String key(RawStack stack) {
         return stack.damage() == 0 ? stack.identifier() : stack.identifier() + ":" + stack.damage();
+    }
+
+    /**
+     * The items of {@code diff.itemsChanged()} as {@code with} has them, without name and runtime id: {@code {item: {version,
+     * componentBased, data}}}, the values a palette with the toggles uses for them.
+     */
+    public static Map<String, NbtMap> changedItems(Diff diff, CapturedData with) {
+        Map<String, NbtMap> changed = new TreeMap<>();
+        for (String name : diff.itemsChanged()) {
+            org.cloudburstmc.nbt.NbtMapBuilder builder = withoutId(with.items().get(name)).toBuilder();
+            builder.remove("name");
+            changed.put(name, builder.build());
+        }
+        return changed;
     }
 
     private static NbtMap withoutId(NbtMap item) {

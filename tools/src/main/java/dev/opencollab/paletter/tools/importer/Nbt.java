@@ -84,6 +84,15 @@ public final class Nbt {
         return Base64.getEncoder().encodeToString(writeLe(tag));
     }
 
+    /** Gzipped big endian NBT bytes. */
+    public static byte[] gzipBytes(NbtMap tag) throws IOException {
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        try (NBTOutputStream output = NbtUtils.createGZIPWriter(bytes)) {
+            output.writeTag(tag);
+        }
+        return bytes.toByteArray();
+    }
+
     public static void writeGzip(Path file, NbtMap tag) throws IOException {
         try (OutputStream stream = Files.newOutputStream(file); NBTOutputStream output = NbtUtils.createGZIPWriter(stream)) {
             output.writeTag(tag);

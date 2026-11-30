@@ -1,5 +1,6 @@
 package dev.opencollab.paletter.tools.verify;
 
+import dev.opencollab.paletter.tools.importer.ExperimentMarks;
 import dev.opencollab.paletter.tools.importer.Nbt;
 import dev.opencollab.paletter.tools.importer.RecipeImport;
 import dev.opencollab.paletter.tools.importer.VariantNames;
@@ -42,7 +43,8 @@ class GeneratedMarkersTest {
     private static final Set<String> GENERATED_BUILD = Set.of("inventory.json", "schema.json", "script-modules.json", "whitebox.json", "whitebox-coverage.md", "update-report.md",
         "vanilla/crafting_data.json.gz", "vanilla/trim_data.json");
     /** What BDS (or its Script API dump) gave, kept as it came; everything in a subdirectory of a build is a capture too. */
-    private static final Set<String> CAPTURED_BUILD = Set.of("dump.json.gz", "behaviour-dump.json.gz", "education.json", "experiments.json");
+    private static final Set<String> CAPTURED_BUILD = Set.of("dump.json.gz", "behaviour-dump.json.gz", "education.json", "experiments.json",
+        ExperimentMarks.CHANGED_ITEMS);
 
     /** What a spec capture directory ({@code spec} in a build) holds, all of it from BDS; the raw log is the sorted one in BDS's order. */
     private static final Set<String> CAPTURED_SPEC = Set.of("spec/capture.json", "spec/content-log.txt", "spec/" + SpecCapture.RAW_CONTENT_LOG,
