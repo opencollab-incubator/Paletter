@@ -49,9 +49,8 @@ import java.util.zip.GZIPInputStream;
  * ({@link BehaviourGenerator}). See {@link BehaviourStore} for the format and {@link BehaviourReport} for what it reports.
  * <p>
  * Ranking, strongest first: Paletter's own captures of BDS (native, Script API, the behaviour probe; the wire is ranked at
- * runtime), then CloudburstMC/Data. Values a source disagrees on without BDS evidence settling it are stored as disputes
- * next to the value that is used, and values Data
- * says it post-processed are marked. The output has no timestamps: the same inputs give the same bytes.
+ * runtime), then CloudburstMC/Data. Values Data says it post-processed are marked. The output has no timestamps: the same
+ * inputs give the same bytes.
  */
 public final class BehaviourImport {
     /** A dump identifies a version when this share of its block states and the version's palette are the same states. */
@@ -631,29 +630,12 @@ public final class BehaviourImport {
 
     /** The captures taken over from the store before, with the order of the block states they covered there. */
     private final Map<Capture, List<Integer>> carriedOrder = new LinkedHashMap<>();
-    /** The captures taken over, with their index in the store before ({@link #previous}). */
-    private final Map<Capture, Integer> carriedFrom = new LinkedHashMap<>();
-    private @Nullable BehaviourStore previous;
-
-    /** Puts the disputes the store before had for a capture taken over, the other captures by their index here. */
-    @SuppressWarnings("unchecked")
-    private <I> void seed(Map<BehaviourKey<?>, Map<I, Map<Integer, Object>>> disputed, Capture capture, Values<I> own) {
-        previous.disputesOf(carriedFrom.get(capture)).forEach((key, byId) -> byId.forEach((id, alternatives) -> {
-            if (!own.byKey.getOrDefault(key, Map.of()).containsKey((I) id)) {
-                return; // an id of the other kind (items vs. blocks)
-            }
-            alternatives.forEach((old, value) -> carriedFrom.entrySet().stream().filter(e -> e.getValue() == old.intValue()).findFirst()
-                .ifPresent(e -> disputed.computeIfAbsent(key, k -> new LinkedHashMap<>()).computeIfAbsent((I) id, k -> new LinkedHashMap<>())
-                    .put(captures.indexOf(e.getKey()), value)));
-        }));
-    }
 
     /**
      * Takes over the captures of the versions the store before retired whose palettes are no longer bundled: read back from
-     * the store as the sources gave them, so they take part in the ranking, disputes and carries as before.
+     * the store as the sources gave them, so they take part in the ranking and carries as before.
      */
     private void carry(BehaviourStore previous) {
-        this.previous = previous;
         for (BehaviourStore.Capture old : previous.captures()) {
             String version = old.version().name();
             if (!previous.retired().contains(version) || bundled.stream().anyMatch(b -> b.version().name().equals(version))) {
@@ -676,20 +658,16 @@ public final class BehaviourImport {
                 + " (retired " + version + ")", blocks, items);
             captures.add(capture);
             carriedOrder.put(capture, java.util.Arrays.stream(old.order()).boxed().toList());
-            carriedFrom.put(capture, old.index());
         }
     }
 
     /** Capture {@code i} of {@link #captures} is capture {@code i} of the builder. */
     private <I> void marks(BehaviourStore.Builder builder, List<Set<I>> covered, java.util.function.Function<Capture, Values<I>> values) {
         int n = captures.size();
-        // Own observations: [capture] -> key -> id -> (alternative capture -> its value), and -> note
-        List<Map<BehaviourKey<?>, Map<I, Map<Integer, Object>>>> disputes = new ArrayList<>();
+        // Own observations: [capture] -> key -> id -> note
         List<Map<BehaviourKey<?>, Map<I, String>>> notes = new ArrayList<>();
         for (int a = 0; a < n; a++) {
-            Map<BehaviourKey<?>, Map<I, Map<Integer, Object>>> disputed = new LinkedHashMap<>();
             Map<BehaviourKey<?>, Map<I, String>> noted = new LinkedHashMap<>();
-            disputes.add(disputed);
             notes.add(noted);
             Capture capture = captures.get(a);
             Values<I> own = values.apply(capture);
@@ -699,42 +677,10 @@ public final class BehaviourImport {
                     noted.computeIfAbsent(key, k -> new LinkedHashMap<>()).put(id, note);
                 }
             }));
-            if (carriedFrom.containsKey(capture)) {
-                // Taken over: its disputes are the store's, which the sources can no longer be asked for
-                seed(disputed, capture, own);
-                continue;
-            }
-            if (!capture.source().thirdParty()) {
-                continue;
-            }
-            for (int b = 0; b < n; b++) {
-                Capture other = captures.get(b);
-                if (b == a || !other.version().equals(capture.version()) || !other.source().thirdParty()
-                    || other.source().ordinal() <= capture.source().ordinal()) {
-                    continue;
-                }
-                Values<I> weaker = values.apply(other);
-                int alternative = b;
-                own.byKey.forEach((key, byId) -> {
-                    Map<I, Object> theirs = weaker.byKey.get(key);
-                    if (theirs == null) {
-                        return;
-                    }
-                    byId.forEach((id, value) -> {
-                        Object alt = theirs.get(id);
-                        // The capture must decide the id: no stronger capture of the version has the key for it (a
-                        // direct one would settle it: the sources are only cross-checked then)
-                        if (alt != null && !alt.equals(value) && covered.get(self).contains(id) && !strongerHas(capture, key, id, values)) {
-                            disputed.computeIfAbsent(key, k -> new LinkedHashMap<>()).computeIfAbsent(id, k -> new LinkedHashMap<>())
-                                .put(alternative, alt);
-                        }
-                    });
-                });
-            }
         }
-        // Carry: a source's value that no other source of its version could be checked against, and that is the same
-        // as in a version where it was disputed or post-processed, is disputed / post-processed in the same way. Only
-        // what a source's capture itself observed is carried, never what was carried: applied after the loop
+        // Carry: a source's value that is the same as in a version where it was post-processed is post-processed in the
+        // same way. Only what a source's capture itself observed is carried,
+        // never what was carried: applied after the loop
         List<Runnable> carried = new ArrayList<>();
         for (int a = 0; a < n; a++) {
             int self = a;
@@ -750,16 +696,6 @@ public final class BehaviourImport {
                     if (!covered.get(a).contains(id)) {
                         continue;
                     }
-                    if (!checkedAgainstAnother(a, key, id, values)) {
-                        for (int c : nearest(a)) {
-                            Map<Integer, Object> alts = disputes.get(c).getOrDefault(key, Map.of()).get(id);
-                            if (alts != null && Objects.equals(values.apply(captures.get(c)).byKey.get(key).get(id), value.getValue())) {
-                                carried.add(() -> disputes.get(self).computeIfAbsent(key, k -> new LinkedHashMap<>())
-                                    .computeIfAbsent(id, k -> new LinkedHashMap<>()).putAll(alts));
-                                break;
-                            }
-                        }
-                    }
                     if (!own.reportsPostProcessing.contains(key) && !notes.get(a).getOrDefault(key, Map.of()).containsKey(id)) {
                         for (int c : nearest(a)) {
                             String note = notes.get(c).getOrDefault(key, Map.of()).get(id);
@@ -774,30 +710,7 @@ public final class BehaviourImport {
             }
         }
         carried.forEach(Runnable::run);
-        emit(builder, disputes, notes);
-    }
-
-    private <I> boolean strongerHas(Capture capture, BehaviourKey<?> key, I id, java.util.function.Function<Capture, Values<I>> values) {
-        for (Capture other : captures) {
-            if (other != capture && other.version().equals(capture.version()) && other.source().ordinal() < capture.source().ordinal()
-                && values.apply(other).byKey.getOrDefault(key, Map.of()).containsKey(id)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    /** @return true if another third-party capture of the version has a value for the key and id, equal or not */
-    private <I> boolean checkedAgainstAnother(int a, BehaviourKey<?> key, I id, java.util.function.Function<Capture, Values<I>> values) {
-        Capture capture = captures.get(a);
-        for (int b = 0; b < captures.size(); b++) {
-            Capture other = captures.get(b);
-            if (b != a && other.version().equals(capture.version()) && other.source().thirdParty()
-                && values.apply(other).byKey.getOrDefault(key, Map.of()).containsKey(id)) {
-                return true;
-            }
-        }
-        return false;
+        emit(builder, notes);
     }
 
     /** @return the other captures of the source of capture {@code a}, the nearest version first, older before newer */
@@ -827,16 +740,9 @@ public final class BehaviourImport {
         return index;
     }
 
-    private <I> void emit(BehaviourStore.Builder builder, List<Map<BehaviourKey<?>, Map<I, Map<Integer, Object>>>> disputes,
-                          List<Map<BehaviourKey<?>, Map<I, String>>> notes) {
-        for (int a = 0; a < disputes.size(); a++) {
+    private <I> void emit(BehaviourStore.Builder builder, List<Map<BehaviourKey<?>, Map<I, String>>> notes) {
+        for (int a = 0; a < notes.size(); a++) {
             int capture = a;
-            disputes.get(a).forEach((key, byId) -> {
-                Map<Integer, Map<I, Object>> byAlternative = new TreeMap<>();
-                byId.forEach((id, alts) -> alts.forEach((alt, value) ->
-                    byAlternative.computeIfAbsent(alt, k -> new LinkedHashMap<>()).put(id, value)));
-                byAlternative.forEach((alt, values) -> builder.dispute(raw(key), capture, alt, values));
-            });
             notes.get(a).forEach((key, byId) -> {
                 Map<String, List<I>> byNote = new TreeMap<>();
                 byId.forEach((id, note) -> byNote.computeIfAbsent(note, k -> new ArrayList<>()).add(id));

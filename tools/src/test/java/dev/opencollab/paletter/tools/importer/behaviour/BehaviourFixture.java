@@ -16,8 +16,8 @@ import java.util.Set;
 /**
  * A small capture store over three versions for the generator's tests:
  * <ul>
- *     <li>1.1: test:crop (growth 0 to 2; hashes 1-3), test:door (facing 0-1, open bit; 11-14), test:stone (21). AllayMC/Allay
- *     (disputes the door's collision of state 11), CloudburstMC/Data (notes the door's collision as corrected), and the
+ *     <li>1.1: test:crop (growth 0 to 2; hashes 1-3), test:door (facing 0-1, open bit; 11-14), test:stone (21). CloudburstMC/Data
+ *     (notes the door's collision as corrected), and the
  *     Script API for destroy time.</li>
  *     <li>1.2: adds test:new (31) that nothing covers. CloudburstMC/Data says stone's destroy time is 2.0 against the Script
  *     API's 1.5 of 1.1 (the BDS value stays: needs recapture), changes the crop's collision and the stone's tint (a string
@@ -86,15 +86,12 @@ public final class BehaviourFixture {
         List<Integer> states = List.of(1, 2, 3, 11, 12, 13, 14, 21);
         int[] ids = {1, 2, 3, 11, 12, 13, 14, 21};
         BehaviourStore.Builder builder = new BehaviourStore.Builder(List.of(V1, V2, V3));
-        int allay = builder.capture(V1, Source.CLOUDBURST_DATA, "AllayMC/Allay@" + "c".repeat(40), List.of(11, 12, 13, 14), List.of());
-        builder.blocks(BlockBehaviour.COLLISION_SHAPE, allay, Map.of(11, SLAB, 12, SLAB, 13, BlockShape.FULL_CUBE, 14, BlockShape.EMPTY));
         int cb1 = builder.capture(V1, Source.CLOUDBURST_DATA, "CloudburstMC/Data@" + "a".repeat(40), states, List.of());
         builder.blocks(BlockBehaviour.DESTROY_TIME, cb1, Map.of(1, 0f, 2, 0.5f, 3, 1f, 11, 3f, 12, 3f, 13, 3f, 14, 3f, 21, 1.5f));
         builder.blocks(BlockBehaviour.FRICTION, cb1, all(0.6f, ids));
         builder.blocks(BlockBehaviour.COLLISION_SHAPE, cb1, Map.of(1, BlockShape.EMPTY, 2, BlockShape.EMPTY, 3, BlockShape.EMPTY,
             11, PANEL, 12, SLAB, 13, BlockShape.FULL_CUBE, 14, BlockShape.EMPTY, 21, BlockShape.FULL_CUBE));
         builder.blocks(BlockBehaviour.TINT_METHOD, cb1, all("None", ids));
-        builder.dispute(BlockBehaviour.COLLISION_SHAPE, cb1, allay, Map.of(11, SLAB));
         builder.postProcessed(BlockBehaviour.COLLISION_SHAPE, cb1, List.of(11, 12, 13, 14), "shapeSource: corrected");
         int sapi1 = builder.capture(V1, Source.SCRIPT_API, "Paletter data/bds/1.1.0/behaviour-dump.json.gz (destroy_time)", states, List.of());
         builder.blocks(BlockBehaviour.DESTROY_TIME, sapi1, Map.of(1, 0f, 2, 0.5f, 3, 1f, 11, 3f, 12, 3f, 13, 3f, 14, 3f, 21, 1.5f));

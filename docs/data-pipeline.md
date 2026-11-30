@@ -1014,7 +1014,7 @@ fetches those commits, `import behaviour` fails when a checkout is at another on
 workflow writes a commit of its own. Move a pin together with the regenerated `captures.nbt`, generated classes and
 `REPORT.md`.
 
-The report lists the ranking, which source decides each key in each version, disputes, post-processed values and the
+The report lists the ranking, which source decides each key in each version, post-processed values and the
 changes only a third-party dump shows (below). The same sources at the same commits give the same bytes. Keys that only
 have third-party sources are the `NATIVE:` ones in the report; [native-capture.md](native-capture.md) is the plan for
 capturing them from BDS.
@@ -1022,7 +1022,7 @@ capturing them from BDS.
 ### Captures and generated code
 
 `data/behaviour/captures.nbt` is the importer's own store (`BehaviourStore` in the tools): every capture with its
-coverage and values, disputes, post-processing notes, the defaults of custom content, and the versions `retire` retired.
+coverage and values, post-processing notes, the defaults of custom content, and the versions `retire` retired.
 The library does not read it. `./gradlew :tools:generateBehaviour` (also run by `import behaviour`; checked by
 `:tools:checkBehaviour` in `check`) writes `dev.opencollab.paletter.internal.behaviour.vanilla` from it and the bundled
 palettes, with JavaPoet (`BehaviourCode`):

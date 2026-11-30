@@ -59,8 +59,6 @@ import java.util.TreeSet;
  *                                   the column has a value for it; no mask: every covered id
  * items: {key: [{capture: int, mask?: byte[], values}]}
  * postprocessed: [{key, capture, ids, note}]   the capture's values of these ids were post-processed by its source
- * disputes: [{key, capture, alt_capture, ids, values}]   another capture of the same version said {@code values} for
- *                                   these ids while the capture decided; nothing direct from BDS settled it
  * defaults: [{key, source, reference, values: [one]}]   the BDS default of custom content without the component
  * metadata: {...}                   what generated the file and from which sources (informational)
  * _generated: string                who wrote the file; readers ignore it, tests check it
@@ -131,10 +129,9 @@ public final class BehaviourStore {
     }
 
     /**
-     * Facts about the values one capture decided for some ids of a key: post-processed by the source ({@code note}), or
-     * disputed by the capture {@code altCapture} ({@code altValues[i]} is its value for {@code ids[i]}).
+     * Facts about the values one capture decided for some ids of a key: post-processed by the source ({@code note}).
      */
-    private record Mark<I>(int capture, I ids, @Nullable String note, int altCapture, Object @Nullable [] altValues) {
+    private record Mark<I>(int capture, I ids, @NonNull String note) {
     }
 
     private final List<String> versions;
@@ -274,7 +271,6 @@ public final class BehaviourStore {
     private <I> Resolved resolved(Object value, Capture capture, @Nullable List<Mark<I>> marks, Object id,
                                   java.util.function.ToIntBiFunction<I, Object> find) {
         String note = null;
-        List<Dispute> disputes = List.of();
         if (marks != null) {
             for (Mark<I> mark : marks) {
                 if (mark.capture() != capture.index()) {
@@ -284,17 +280,10 @@ public final class BehaviourStore {
                 if (at < 0) {
                     continue;
                 }
-                if (mark.altCapture() < 0) {
-                    note = mark.note();
-                } else {
-                    if (disputes.isEmpty()) {
-                        disputes = new ArrayList<>();
-                    }
-                    disputes.add(new Dispute(captures.get(mark.altCapture()), mark.altValues()[at]));
-                }
+                note = mark.note();
             }
         }
-        return note == null && disputes.isEmpty() ? new Resolved(value, capture) : new Resolved(value, capture, note, List.copyOf(disputes));
+        return note == null ? new Resolved(value, capture) : new Resolved(value, capture, note, List.of());
     }
 
     /** @return the value of an item in a version, or null if no capture covers it */
@@ -398,35 +387,13 @@ public final class BehaviourStore {
         return result;
     }
 
-    /**
-     * @return per key and id (state hash or item), what other captures said where they disagreed with one capture: by the
-     * index of the other capture, its value
-     */
-    public @NonNull Map<BehaviourKey<?>, Map<Object, Map<Integer, Object>>> disputesOf(int capture) {
-        Map<BehaviourKey<?>, Map<Object, Map<Integer, Object>>> result = new LinkedHashMap<>();
-        for (Map<BehaviourKey<?>, ? extends List<? extends Mark<?>>> marks : List.of(blockMarks, itemMarks)) {
-            marks.forEach((key, list) -> {
-                for (Mark<?> mark : list) {
-                    if (mark.capture() == capture && mark.altCapture() >= 0) {
-                        Object[] ids = mark.ids() instanceof int[] hashes ? Arrays.stream(hashes).boxed().toArray() : (Object[]) mark.ids();
-                        for (int i = 0; i < ids.length; i++) {
-                            result.computeIfAbsent(key, k -> new LinkedHashMap<>()).computeIfAbsent(ids[i], k -> new LinkedHashMap<>())
-                                .put(mark.altCapture(), mark.altValues()[i]);
-                        }
-                    }
-                }
-            });
-        }
-        return result;
-    }
-
     /** @return per key, what the source of one capture said it post-processed, by state hash or item */
     public @NonNull Map<BehaviourKey<?>, Map<Object, String>> notes(int capture) {
         Map<BehaviourKey<?>, Map<Object, String>> result = new LinkedHashMap<>();
         for (Map<BehaviourKey<?>, ? extends List<? extends Mark<?>>> marks : List.of(blockMarks, itemMarks)) {
             marks.forEach((key, list) -> {
                 for (Mark<?> mark : list) {
-                    if (mark.capture() == capture && mark.altCapture() < 0) {
+                    if (mark.capture() == capture) {
                         Object[] ids = mark.ids() instanceof int[] hashes ? Arrays.stream(hashes).boxed().toArray() : (Object[]) mark.ids();
                         for (Object id : ids) {
                             result.computeIfAbsent(key, k -> new LinkedHashMap<>()).put(id, mark.note());
@@ -529,28 +496,7 @@ public final class BehaviourStore {
          */
         public @NonNull Builder postProcessed(@NonNull BehaviourKey<?> key, int capture, @NonNull Collection<?> ids, @NonNull String note) {
             checkMark(key, capture, ids);
-            addMark(key, new MarkInput(capture, sorted(key, ids), Objects.requireNonNull(note), -1, null));
-            return this;
-        }
-
-        /**
-         * Says that another capture, {@code altCapture}, gave other values than the capture that decided, and that nothing
-         * direct from BDS settles which is right. It is a capture of the same version, or of another one if the deciding
-         * capture's value is the same as in the version where the dispute was seen.
-         *
-         * @param values the alternative value of every disputed id the capture covers
-         */
-        public <T> @NonNull Builder dispute(@NonNull BehaviourKey<T> key, int capture, int altCapture, @NonNull Map<?, T> values) {
-            checkMark(key, capture, values.keySet());
-            if (altCapture == capture || altCapture < 0 || altCapture >= captures.size()) {
-                throw new IllegalArgumentException(key + ": capture " + altCapture + " is not another capture than " + capture);
-            }
-            for (Object value : values.values()) {
-                if (!key.type().isInstance(value)) {
-                    throw new IllegalArgumentException(key + ": dispute value " + value);
-                }
-            }
-            addMark(key, new MarkInput(capture, sorted(key, values.keySet()), null, altCapture, values));
+            addMark(key, new MarkInput(capture, sorted(key, ids), Objects.requireNonNull(note)));
             return this;
         }
 
@@ -578,7 +524,7 @@ public final class BehaviourStore {
             return this;
         }
 
-        private record MarkInput(int capture, Object[] ids, @Nullable String note, int altCapture, @Nullable Map<?, ?> alt) {
+        private record MarkInput(int capture, Object[] ids, String note) {
         }
 
         private void checkMark(BehaviourKey<?> key, int capture, Collection<?> ids) {
@@ -600,15 +546,13 @@ public final class BehaviourStore {
                 ? ids.stream().map(Integer.class::cast).sorted().toArray() : ids.stream().map(String.class::cast).sorted().toArray();
         }
 
-        @SuppressWarnings("unchecked")
         private void addMark(BehaviourKey<?> key, MarkInput input) {
-            Object[] alt = input.alt() == null ? null : Arrays.stream(input.ids()).map(id -> input.alt().get(id)).toArray();
             if (key.owner() == BehaviourKey.Owner.BLOCK) {
                 blockMarks.computeIfAbsent(key, k -> new ArrayList<>()).add(new Mark<>(input.capture(),
-                    Arrays.stream(input.ids()).mapToInt(id -> (Integer) id).toArray(), input.note(), input.altCapture(), alt));
+                    Arrays.stream(input.ids()).mapToInt(id -> (Integer) id).toArray(), input.note()));
             } else {
                 itemMarks.computeIfAbsent(key, k -> new ArrayList<>()).add(new Mark<>(input.capture(),
-                    Arrays.copyOf(input.ids(), input.ids().length, String[].class), input.note(), input.altCapture(), alt));
+                    Arrays.copyOf(input.ids(), input.ids().length, String[].class), input.note()));
             }
         }
 
@@ -750,8 +694,7 @@ public final class BehaviourStore {
         }
         Map<BehaviourKey<?>, List<Mark<int[]>>> blockMarks = new LinkedHashMap<>();
         Map<BehaviourKey<?>, List<Mark<String[]>>> itemMarks = new LinkedHashMap<>();
-        readMarks(root.getList("postprocessed", NbtType.COMPOUND), false, shapes, blockMarks, itemMarks);
-        readMarks(root.getList("disputes", NbtType.COMPOUND), true, shapes, blockMarks, itemMarks);
+        readMarks(root.getList("postprocessed", NbtType.COMPOUND), blockMarks, itemMarks);
         Map<BehaviourKey<?>, Default> defaults = new LinkedHashMap<>();
         for (NbtMap entry : root.getList("defaults", NbtType.COMPOUND)) {
             BehaviourKey<?> key = keyOf(entry.getString("key"));
@@ -772,27 +715,19 @@ public final class BehaviourStore {
         return qualified.startsWith("item:") ? ItemBehaviour.key(qualified.substring("item:".length())) : null;
     }
 
-    private static void readMarks(List<NbtMap> entries, boolean disputes, List<BlockShape> shapes,
-                                  Map<BehaviourKey<?>, List<Mark<int[]>>> blockMarks, Map<BehaviourKey<?>, List<Mark<String[]>>> itemMarks)
-        throws IOException {
+    private static void readMarks(List<NbtMap> entries, Map<BehaviourKey<?>, List<Mark<int[]>>> blockMarks,
+                                  Map<BehaviourKey<?>, List<Mark<String[]>>> itemMarks) {
         for (NbtMap entry : entries) {
             BehaviourKey<?> key = keyOf(entry.getString("key"));
             if (key == null) {
                 continue;
             }
-            int size;
             if (key.owner() == BehaviourKey.Owner.BLOCK) {
-                int[] ids = entry.getIntArray("ids");
-                size = ids.length;
-                blockMarks.computeIfAbsent(key, k -> new ArrayList<>()).add(new Mark<>(entry.getInt("capture"), ids,
-                    disputes ? null : entry.getString("note"), disputes ? entry.getInt("alt_capture") : -1,
-                    disputes ? readValues(key, entry, size, shapes, new HashMap<>()) : null));
+                blockMarks.computeIfAbsent(key, k -> new ArrayList<>()).add(new Mark<>(entry.getInt("capture"), entry.getIntArray("ids"),
+                    entry.getString("note")));
             } else {
-                String[] ids = entry.getList("ids", NbtType.STRING).toArray(String[]::new);
-                size = ids.length;
-                itemMarks.computeIfAbsent(key, k -> new ArrayList<>()).add(new Mark<>(entry.getInt("capture"), ids,
-                    disputes ? null : entry.getString("note"), disputes ? entry.getInt("alt_capture") : -1,
-                    disputes ? readValues(key, entry, size, shapes, new HashMap<>()) : null));
+                itemMarks.computeIfAbsent(key, k -> new ArrayList<>()).add(new Mark<>(entry.getInt("capture"),
+                    entry.getList("ids", NbtType.STRING).toArray(String[]::new), entry.getString("note")));
             }
         }
     }
@@ -876,9 +811,8 @@ public final class BehaviourStore {
             itemKeys.putList(key.name(), NbtType.COMPOUND, list);
         });
         List<NbtMap> postProcessed = new ArrayList<>();
-        List<NbtMap> disputes = new ArrayList<>();
-        writeMarks(blockMarks, postProcessed, disputes, shapes);
-        writeMarks(itemMarks, postProcessed, disputes, shapes);
+        writeMarks(blockMarks, postProcessed);
+        writeMarks(itemMarks, postProcessed);
         List<NbtMap> defaultList = new ArrayList<>();
         defaults.forEach((key, value) -> defaultList.add(writeValues(key, NbtMap.builder().putString("key", key.toString())
             .putString("source", value.source().name()).putString("reference", value.reference()), new Object[] {value.value()}, shapes).build()));
@@ -902,7 +836,6 @@ public final class BehaviourStore {
             .putCompound("blocks", blockKeys.build())
             .putCompound("items", itemKeys.build())
             .putList("postprocessed", NbtType.COMPOUND, postProcessed)
-            .putList("disputes", NbtType.COMPOUND, disputes)
             .putList("defaults", NbtType.COMPOUND, defaultList)
             .putCompound("metadata", metadata)
             .putList("retired", NbtType.STRING, retired)
@@ -912,8 +845,7 @@ public final class BehaviourStore {
         }
     }
 
-    private static <I> void writeMarks(Map<BehaviourKey<?>, List<Mark<I>>> marks, List<NbtMap> postProcessed, List<NbtMap> disputes,
-                                       Map<BlockShape, Integer> shapes) {
+    private static <I> void writeMarks(Map<BehaviourKey<?>, List<Mark<I>>> marks, List<NbtMap> postProcessed) {
         marks.forEach((key, list) -> {
             for (Mark<I> mark : list) {
                 NbtMapBuilder entry = NbtMap.builder().putString("key", key.toString()).putInt("capture", mark.capture());
@@ -922,12 +854,7 @@ public final class BehaviourStore {
                 } else {
                     entry.putList("ids", NbtType.STRING, Arrays.asList((String[]) mark.ids()));
                 }
-                if (mark.altCapture() < 0) {
-                    postProcessed.add(entry.putString("note", mark.note()).build());
-                } else {
-                    entry.putInt("alt_capture", mark.altCapture());
-                    disputes.add(writeValues(key, entry, mark.altValues(), shapes).build());
-                }
+                postProcessed.add(entry.putString("note", mark.note()).build());
             }
         });
     }

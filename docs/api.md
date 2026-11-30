@@ -542,7 +542,7 @@ block.behaviour();    // the values of the block that is sent
   cannot bring values of its own. A state of such a palette gets a bundled block's values when it has the same properties
   and each value is one the bundled version has.
 
-The sources, their ranking, disputed values and the custom block defaults are listed in the generated
+The sources, their ranking and the custom block defaults are listed in the generated
 [data/behaviour/REPORT.md](../data/behaviour/REPORT.md).
 
 ## Voxel shapes

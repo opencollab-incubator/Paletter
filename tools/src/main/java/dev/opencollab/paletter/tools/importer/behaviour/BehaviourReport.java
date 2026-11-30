@@ -57,7 +57,6 @@ final class BehaviourReport {
         sources(out);
         coverage(out);
         out.append(changes);
-        disputes(out);
         postProcessed(out);
         customDefaults(out);
         disagreements(out);
@@ -75,8 +74,7 @@ final class BehaviourReport {
             + "component data of the palette).\n"
             + "2. `CLOUDBURST_DATA`: CloudburstMC/Data (Apache-2.0), a native BDS dump. Third party. It post-processes some values "
             + "(see Post-processed values).\n"
-            + "Where sources disagree and no BDS evidence settles it, the value of the stronger one is used and marked disputed "
-            + "(`explain` lists the other values).\n\n");
+            + "A value a direct capture gave is never replaced by a dump (see Version changes to check).\n\n");
     }
 
     /** The naming table: which BDS property each key is (BehaviourKeys), and the properties of the dump that are no key. */
@@ -150,41 +148,6 @@ final class BehaviourReport {
         }
         String kind = key.owner() == BehaviourKey.Owner.BLOCK ? "blocks" : "items";
         return "read at runtime from the component data (WIRE) of component based " + kind + "; native " + kind + " need the native capture";
-    }
-
-    private void disputes(StringBuilder out) {
-        out.append("## Disputed values\n\nStored values a second third-party source disagrees on, with no direct BDS capture of the key "
-            + "in the version (a data driven block's wire data settles it at runtime and wins; the cross-check test shows no "
-            + "disagreement there). `explain` lists the other source's value for these. "
-            + "A dispute is carried to the versions where the source's value is unchanged and nothing else could be checked "
-            + "(the alternative then names the version it was seen in).\n\n");
-        Map<String, Map<String, Integer>> counts = new TreeMap<>();
-        Map<String, String> examples = new TreeMap<>();
-        for (BehaviourImport.Bundled version : bundled) {
-            for (BehaviourKey<?> key : BlockBehaviour.keys()) {
-                for (Map.Entry<Integer, NbtMap> state : version.states().entrySet()) {
-                    BehaviourStore.Resolved resolved = store.block(key, state.getKey(), version.version());
-                    if (resolved == null || resolved.disputes().isEmpty()) {
-                        continue;
-                    }
-                    String name = state.getValue().getString("name").replace("minecraft:", "");
-                    counts.computeIfAbsent(version.version().name() + " " + key, k -> new TreeMap<>()).merge(name, 1, Integer::sum);
-                    String alternative = resolved.disputes().getFirst().capture().source() + "@" + resolved.disputes().getFirst().capture().version().name();
-                    examples.putIfAbsent(version.version().name() + " " + key, describe(state.getValue(), state.getKey()) + ": "
-                        + format(resolved.value()) + " (" + resolved.capture().source() + ") / " + format(resolved.disputes().getFirst().value())
-                        + " (" + alternative + ")");
-                }
-            }
-        }
-        if (counts.isEmpty()) {
-            out.append("None.\n\n");
-            return;
-        }
-        out.append("| Version and key | States | Blocks | Example (used / alternative) |\n|---|---|---|---|\n");
-        counts.forEach((label, byName) -> out.append("| ").append(label).append(" | ").append(byName.values().stream().mapToInt(Integer::intValue).sum())
-            .append(" | ").append(byName.size() <= 30 ? String.join(", ", byName.keySet()) : byName.size() + " blocks")
-            .append(" | ").append(examples.get(label)).append(" |\n"));
-        out.append('\n');
     }
 
     private void postProcessed(StringBuilder out) {

@@ -63,15 +63,15 @@ final class ChangesSection {
         return out.toString();
     }
 
-    /** @return the report with the section replaced (or added before {@code ## Disputed values}, else at the end) */
+    /** @return the report with the section replaced (or added before {@code ## Post-processed values}, else at the end) */
     static String replace(String report, String section) {
         int start = report.indexOf("\n" + HEADING + "\n");
         if (start >= 0) {
             int end = report.indexOf("\n## ", start + 1);
             return report.substring(0, start + 1) + section + (end < 0 ? "" : report.substring(end + 1));
         }
-        int disputes = report.indexOf("\n## Disputed values\n");
-        return disputes < 0 ? report + "\n" + section : report.substring(0, disputes + 1) + section + report.substring(disputes + 1);
+        int next = report.indexOf("\n## Post-processed values\n");
+        return next < 0 ? report + "\n" + section : report.substring(0, next + 1) + section + report.substring(next + 1);
     }
 
     /**
