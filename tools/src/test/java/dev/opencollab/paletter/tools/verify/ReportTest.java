@@ -21,7 +21,7 @@ class ReportTest {
         List<String> visible = markdown.lines().takeWhile(line -> !line.startsWith("<details>")).filter(line -> !line.isBlank()).toList();
         assertEquals(List.of("# Paletter data verification: BDS 1.0.0.1", "OK: no changes", "## Details"), visible);
         assertTrue(markdown.contains("<details><summary>All checks (1 passed)</summary>"), markdown);
-        assertTrue(markdown.contains("- **Date**: 2026-01-01"), markdown);
+        assertTrue(markdown.contains("| Date | 2026-01-01 |"), markdown);
         assertFalse(markdown.contains("Needs attention"), markdown);
     }
 
@@ -61,5 +61,14 @@ class ReportTest {
         report.check(Report.Status.DIFF, "Experiments: resource pack stack", "lists [a], start game [b]");
         assertEquals(List.of("Experiments: resource pack stack: lists [a], start game [b]"), report.changes());
         assertTrue(report.render().contains("## Changes against 1.26.45.1\n\n- Experiments: resource pack stack: lists [a]"));
+    }
+
+    @Test
+    void longDetailsAreCutInTheChecksTableAndAnEmptyRunIsLeftOut() {
+        Report report = new Report("t");
+        report.check(Report.Status.PASS, "Long", "word ".repeat(40));
+        String markdown = report.render();
+        assertTrue(markdown.contains("| Pass | Long | " + "word ".repeat(20).stripTrailing() + " ... |"), markdown);
+        assertFalse(markdown.contains("<summary>Run</summary>"), markdown);
     }
 }

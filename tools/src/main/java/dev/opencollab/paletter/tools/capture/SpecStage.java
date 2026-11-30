@@ -142,15 +142,19 @@ public final class SpecStage {
                 List<String> components = new ArrayList<>();
                 byComponent.forEach((component, list) -> {
                     String transform = transformOf(component);
+                    // Only what the Fields table does not say: a plain new version is a row there already
                     String what = own ? "`" + component + "`: sent differently than in the committed capture of this build"
-                        : transform != null ? "`" + component + "`: check the protocol of its hand transform `" + transform + "`"
-                        : "New version of `" + component + "` detected";
-                    components.add("- " + what);
+                        : transform != null ? "`" + component + "`: check the protocol of its hand transform `" + transform + "`" : null;
+                    if (what != null) {
+                        components.add("- " + what);
+                    }
                     if (!own) {
-                        ctx.report.wireChanges.add(what.replace("`", ""));
+                        ctx.report.wireChanges.add(what != null ? what.replace("`", "") : "New version of " + component + " detected");
                     }
                 });
-                ctx.report.evidence("Components", components);
+                if (!components.isEmpty()) {
+                    ctx.report.evidence("Components", components);
+                }
                 ctx.report.action(own ? "re-capture this build" : "regenerate: `./gradlew :tools:inferMappings :tools:generateComponentApi`");
             }
             // What BDS accepts and logs: a variant both builds were given that one accepts and the other rejects, or

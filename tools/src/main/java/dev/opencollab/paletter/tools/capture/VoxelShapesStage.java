@@ -1,7 +1,5 @@
 package dev.opencollab.paletter.tools.capture;
 
-import java.util.TreeSet;
-import java.util.Set;
 import java.util.Objects;
 import java.io.IOException;
 import dev.opencollab.paletter.tools.Json;
@@ -67,25 +65,24 @@ public final class VoxelShapesStage {
         }
     }
 
-    /** What differs, in shapes: a new build, or how many named shapes changed. */
+    /** What differs, in plain words: named vanilla shapes added, removed and changed, or that the build had no capture yet. */
     private static String change(Path captured, Path committed, String build) throws IOException {
         Path before = committed.resolve("vanilla.json");
         Path now = captured.resolve("vanilla.json");
-        if (!Files.exists(before) || !Files.exists(now)) {
-            return "new capture for " + build;
+        JsonObject b = Json.object(now);
+        if (!Files.exists(before)) {
+            return "not captured for " + build + " before; " + b.getAsJsonObject("names").size() + " named shapes captured now";
         }
         JsonObject a = Json.object(before);
-        JsonObject b = Json.object(now);
         JsonObject namesA = a.getAsJsonObject("names");
         JsonObject namesB = b.getAsJsonObject("names");
-        Set<String> names = new TreeSet<>(namesA.keySet());
-        names.addAll(namesB.keySet());
-        long changed = names.stream().filter(name -> !Objects.equals(namesA.get(name), namesB.get(name))).count();
-        int shapesA = a.getAsJsonArray("shapes").size();
-        int shapesB = b.getAsJsonArray("shapes").size();
-        if (changed == 0 && a.getAsJsonArray("shapes").equals(b.getAsJsonArray("shapes"))) {
-            return "same vanilla shapes; the probe add-on's captures changed";
+        long added = namesB.keySet().stream().filter(name -> !namesA.has(name)).count();
+        long removed = namesA.keySet().stream().filter(name -> !namesB.has(name)).count();
+        long changed = namesA.keySet().stream().filter(name -> namesB.has(name) && !Objects.equals(namesA.get(name), namesB.get(name))).count();
+        if (added + removed + changed == 0 && a.getAsJsonArray("shapes").equals(b.getAsJsonArray("shapes"))) {
+            return "no vanilla shape changed; only the add-on's own captures differ";
         }
-        return "changed: " + changed + " named shapes" + (shapesA == shapesB ? "" : ", " + shapesA + " → " + shapesB + " shapes");
+        return "vanilla shapes: " + added + " added, " + removed + " removed, " + changed + " changed (" + a.getAsJsonArray("shapes").size()
+            + " → " + b.getAsJsonArray("shapes").size() + " distinct shapes)";
     }
 }

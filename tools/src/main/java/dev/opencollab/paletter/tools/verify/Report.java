@@ -46,6 +46,8 @@ public final class Report {
     private static final int SECTION_LIMIT = 200;
     /** Longer decisions show their start and collapse the full text. */
     private static final int DECISION_LIMIT = 200;
+    /** Longer details of the checks table are cut. */
+    private static final int CELL_LIMIT = 100;
 
     public final Map<String, String> header = new LinkedHashMap<>();
     private final List<Check> checks = new ArrayList<>();
@@ -269,12 +271,14 @@ public final class Report {
         long passed = checks.stream().filter(check -> check.status == Status.PASS).count();
         List<String> table = new ArrayList<>(List.of("| Status | Check | Detail |", "|---|---|---|"));
         for (Check check : checks) {
-            table.add("| " + check.status.label + " | " + check.name + " | " + oneLine(check.detail).replace("|", "\\|") + " |");
+            table.add("| " + check.status.label + " | " + check.name + " | " + terse(oneLine(check.detail)).replace("|", "\\|") + " |");
         }
         details(out, "All checks (" + passed + " passed)", table, "");
-        List<String> run = new ArrayList<>();
-        header.forEach((key, value) -> run.add("- **" + key + "**: " + value));
-        details(out, "Run", run, "");
+        if (!header.isEmpty()) {
+            List<String> run = new ArrayList<>(List.of("| Item | Value |", "|---|---|"));
+            header.forEach((key, value) -> run.add("| " + key + " | " + oneLine(value).replace("|", "\\|") + " |"));
+            details(out, "Run", run, "");
+        }
         if (!repoChanges.isEmpty()) {
             details(out, "Repository files (" + repoChanges.size() + ")", repoChanges.stream().map(change -> "- " + change).toList(), "");
         }
@@ -292,6 +296,15 @@ public final class Report {
         out.append(indent).append("<details><summary>").append(summary.replace("<", "&lt;")).append("</summary>\n\n");
         lines.forEach(line -> out.append(line.isEmpty() ? "" : indent + line).append('\n'));
         out.append('\n').append(indent).append("</details>\n\n");
+    }
+
+    /** A table cell stays short: the start of longer text (the console and the evidence sections have all of it). */
+    private static String terse(String text) {
+        if (text.length() <= CELL_LIMIT) {
+            return text;
+        }
+        int cut = text.lastIndexOf(' ', CELL_LIMIT);
+        return text.substring(0, cut > 0 ? cut : CELL_LIMIT) + " ...";
     }
 
     private static String oneLine(String text) {

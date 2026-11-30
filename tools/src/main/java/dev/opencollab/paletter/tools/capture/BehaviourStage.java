@@ -4,6 +4,7 @@ import java.util.TreeSet;
 import java.util.Objects;
 import java.util.ArrayList;
 import com.google.gson.JsonParser;
+import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import dev.opencollab.paletter.tools.pipeline.UpdateContext;
 import dev.opencollab.paletter.tools.verify.Report;
@@ -210,17 +211,25 @@ public final class BehaviourStage {
         return !unchanged;
     }
 
-    /** The leaves of two JSON trees that differ, the build stamp ({@code bds}) aside: {@code | `path` | before | after |}. */
+    /**
+     * The values of two probe captures that differ: {@code | `path` | before | after |}. The build stamp ({@code bds}) and the
+     * {@code method} texts (they quote random sample counts) are no difference; list entries are named by their {@code key}.
+     */
     static List<String> changes(JsonElement a, JsonElement b, String path) {
         List<String> rows = new ArrayList<>();
         if (a instanceof JsonObject x && b instanceof JsonObject y) {
             Set<String> keys = new TreeSet<>(x.keySet());
             keys.addAll(y.keySet());
             for (String key : keys) {
-                if (path.isEmpty() && key.equals("bds")) {
+                if (key.equals("method") || (path.isEmpty() && key.equals("bds"))) {
                     continue;
                 }
                 rows.addAll(changes(x.get(key), y.get(key), path.isEmpty() ? key : path + "." + key));
+            }
+        } else if (a instanceof JsonArray x && b instanceof JsonArray y && x.size() == y.size()) {
+            for (int i = 0; i < x.size(); i++) {
+                String name = x.get(i) instanceof JsonObject o && o.has("key") ? o.get("key").getAsString() : String.valueOf(i);
+                rows.addAll(changes(x.get(i), y.get(i), path + "[" + name + "]"));
             }
         } else if (!Objects.equals(a, b)) {
             rows.add("| `" + path + "` | " + (a == null ? "" : "`" + a + "`") + " | " + (b == null ? "" : "`" + b + "`") + " |");

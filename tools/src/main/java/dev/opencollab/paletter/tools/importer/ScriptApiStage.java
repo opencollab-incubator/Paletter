@@ -82,7 +82,7 @@ public final class ScriptApiStage {
             runs.scriptModules = ScriptModules.parse(docs);
             ctx.stage(ScriptModules.file(ctx.bdsData, build), ScriptModules.render(build, runs.scriptModules).getBytes(StandardCharsets.UTF_8),
                 "Script API modules " + build);
-            ctx.report.check(Report.Status.PASS, "Script API modules", "BDS " + build + " has @minecraft/server " + runs.scriptModules);
+            ctx.report.check(Report.Status.PASS, "Script API modules", runs.scriptModules.size() + " @minecraft/server versions");
         } catch (IOException e) {
             ctx.report.check(Report.Status.FAIL, "Script API modules", e.getMessage());
             ctx.report.action("the behaviour dump needs data/bds/" + build + "/" + ScriptModules.FILE + ": fix the parser or write it by hand");

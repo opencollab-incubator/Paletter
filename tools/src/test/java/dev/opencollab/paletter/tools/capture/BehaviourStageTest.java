@@ -99,6 +99,13 @@ class BehaviourStageTest {
         String capture = Files.readString(ROOT.resolve("data/bds/" + BUILD + "/behaviour-probe/capture.json"));
         assertTrue(BehaviourProbe.sameCapture(capture, capture.replace("\"build\":\"", "\"build\":\"9")));
         assertFalse(BehaviourProbe.sameCapture(capture, capture.replace("\"friction\"", "\"friction_x\"")));
+        // The method texts quote random sample counts: no difference, and no JSON in the rows of one that is
+        String sampled = capture.replaceAll("\"method\": \"[^\"]*\"", "\"method\": \"other counts\"");
+        assertTrue(BehaviourProbe.sameCapture(capture, sampled));
+        assertEquals(java.util.List.of(), BehaviourStage.changes(JsonParser.parseString(capture), JsonParser.parseString(sampled), ""));
+        String friction = capture.replaceFirst("\"key\": \"block:friction\",\\s*\"value\": [0-9.]+", "\"key\": \"block:friction\", \"value\": 0.5");
+        assertEquals(java.util.List.of("| `defaults[block:friction].value` | `0.6` | `0.5` |"),
+            BehaviourStage.changes(JsonParser.parseString(capture), JsonParser.parseString(friction), ""));
     }
 
     @Test

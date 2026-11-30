@@ -349,7 +349,7 @@ public final class Schema {
                 for (String fact : disputed(component, path, facts)) {
                     List<String> schema = schemaFacts(node(definition(component), path)).stream()
                         .filter(f -> family(f).equals(family(fact))).toList();
-                    lines.add("| `" + component + "` | " + (path.isEmpty() ? "" : "`" + path + "`") + " | `" + String.join("`, `", schema)
+                    lines.add("| `" + component + "` | " + (path.isEmpty() ? "(whole component)" : "`" + path + "`") + " | `" + String.join("`, `", schema)
                         + "` | `" + fact + "` |");
                 }
             }

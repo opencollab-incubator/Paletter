@@ -120,14 +120,26 @@ public final class BehaviourProbe {
         return new Measured(log.version(), log.build(), String.join("\n", log.extract()) + "\n", Json.pretty(capture));
     }
 
-    /** Whether two {@link #CAPTURE} files say the same about BDS: the build they were taken on is left out. */
+    /**
+     * Whether two {@link #CAPTURE} files say the same about BDS: the build they were taken on and the {@code method} texts (they
+     * quote random sample counts) are left out.
+     */
     public static boolean sameCapture(String a, String b) {
-        return withoutBuild(a).equals(withoutBuild(b));
+        return withoutNoise(JsonParser.parseString(a)).equals(withoutNoise(JsonParser.parseString(b)));
     }
 
-    private static JsonObject withoutBuild(String capture) {
-        JsonObject json = JsonParser.parseString(capture).getAsJsonObject();
-        json.remove("bds");
+    private static JsonElement withoutNoise(JsonElement json) {
+        if (json instanceof JsonObject object) {
+            JsonObject kept = new JsonObject();
+            object.entrySet().stream().filter(entry -> !entry.getKey().equals("method") && !entry.getKey().equals("bds"))
+                .forEach(entry -> kept.add(entry.getKey(), withoutNoise(entry.getValue())));
+            return kept;
+        }
+        if (json instanceof JsonArray array) {
+            JsonArray kept = new JsonArray();
+            array.forEach(element -> kept.add(withoutNoise(element)));
+            return kept;
+        }
         return json;
     }
 
