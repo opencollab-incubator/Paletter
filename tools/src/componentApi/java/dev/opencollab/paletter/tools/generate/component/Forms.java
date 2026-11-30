@@ -63,6 +63,7 @@ final class Forms {
         }
         limits.orders(c, c.root);
         limits.conflicts(c, c.root);
+        limits.forms(c, c.root);
         keyedExtras(c);
         // Forms: synthetic fields, or shorthands of a field
         for (Map.Entry<String, JsonObject> form : c.pendingForms.entrySet()) {

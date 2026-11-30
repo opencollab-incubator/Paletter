@@ -287,6 +287,12 @@ final class ApiModel {
         final List<Field> removedFields = new ArrayList<>();
         /** A stand-in type rebuilt from {@code api-history.json}: the type left the model with the field that held it. */
         boolean removed;
+        /**
+         * Groups of fields BDS rejects together ({@code bds-feedback.json}: {@code constraint "origin"/"size" cannot be combined
+         * with "min"/"max"}): two forms of the object, of which the constructor allows one. Empty for most.
+         */
+        final List<List<Field>> forms = new ArrayList<>();
+        String formsSource;
     }
 
     sealed interface Type permits Scalar, EnumRef, ObjRef, Vec3, ListOf, MapOf, States, ComponentRef, UnionRef, MolangRef {
@@ -434,6 +440,8 @@ final class ApiModel {
         Field conflictsWith;
         String conflictValue;
         String conflictSource;
+        /** The fields of the other form of the object ({@link ObjType#forms}) this one excludes, or null. */
+        List<Field> otherForm;
         List<Double> allowed;
         /** The step BDS takes the values in (an inferred rule's {@code multipleOf}: it refused the others); null if none. */
         Double multipleOf;

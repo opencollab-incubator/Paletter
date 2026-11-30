@@ -211,6 +211,10 @@ final class ComponentDocs {
         if (f.multipleOf != null) {
             s.append(" Multiples of ").append(Docs.number(f.multipleOf)).append(" only (BDS refuses the others).");
         }
+        if (f.otherForm != null) {
+            s.append(" Not together with ").append(String.join(" or ", f.otherForm.stream().map(x -> "{@code " + x.json + "}").toList()))
+                .append(" (BDS rejects the two forms together).");
+        }
         if (f.documentedValues != null && f.type instanceof ApiModel.Scalar && f.documentedValues.size() <= 10 && !f.documentedValues.stream().allMatch(f.doc::contains)) {
             s.append(" Documented values: ").append(String.join(", ", f.documentedValues.stream().map(v -> "{@code " + Docs.escape(v) + "}").toList()))
                 .append("; BDS takes other strings too.");

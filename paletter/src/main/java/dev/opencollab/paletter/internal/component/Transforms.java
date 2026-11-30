@@ -33,6 +33,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.regex.Pattern;
 
 /**
@@ -79,10 +80,29 @@ public final class Transforms {
 
     /** The experiment toggle under which BDS takes {@code collision_box} in its 1.26.70 form ({@link #collisionBox}). */
     public static final String VOXEL_SHAPES = "voxel_shapes";
-    /** The {@code min} of a box of the 1.26.70 form when it is not set: BDS 1.26.70.26 sends (0, 0, 0) then. */
+    /** The experiment toggle without which BDS 1.26.63.1 rejects boxes of {@code min} and {@code max} ({@link #collisionBox}). */
+    public static final String UPCOMING_CREATOR_FEATURES = "upcoming_creator_features";
+    /** The {@code origin} of a box of {@code origin} and {@code size} when it is not set: BDS's schema default, which every captured build sends. */
+    public static final Vector3f BOX_ORIGIN = Vector3f.from(-8, 0, -8);
+    /** The {@code size} of a box of {@code origin} and {@code size} when it is not set: BDS's schema default, which every captured build sends. */
+    public static final Vector3f BOX_SIZE = Vector3f.from(16, 16, 16);
+    /**
+     * The {@code min} of a box of {@code min} and {@code max} when it is not set: BDS 1.26.63.1 (with
+     * {@link #UPCOMING_CREATOR_FEATURES}) and 1.26.70.26 send (0, 0, 0) then.
+     */
     public static final Vector3f BOX_MIN = Vector3f.ZERO;
-    /** The {@code max} of a box of the 1.26.70 form when it is not set: BDS 1.26.70.26 sends (16, 16, 16) then. */
+    /**
+     * The {@code max} of a box of {@code min} and {@code max} when it is not set: BDS 1.26.63.1 (with
+     * {@link #UPCOMING_CREATOR_FEATURES}) and 1.26.70.26 send (16, 16, 16) then.
+     */
     public static final Vector3f BOX_MAX = Vector3f.from(16, 16, 16);
+    /**
+     * The highest {@code min} and {@code max} per axis, x, y and z; the lowest is 0 on every axis. BDS 1.26.63.1 and 1.26.70.26
+     * take (16, 24, 16) and reject 17, 25 and 17 on one axis, and -1 on each, for both ("Expected [x, y, z]"; {@code spec} and
+     * {@code spec-experiments/upcoming_creator_features}); their schema says the same ("The area covered by all boxes must
+     * be within Vec3(0,0,0) to Vec3(16,24,16)").
+     */
+    static final Vector3f BOX_LIMIT = Vector3f.from(16, 24, 16);
     /**
      * The voxel shape names BDS 1.26.70.26 takes, as its content log states it for a name it rejects
      * ({@code data/bds/1.26.70.26/spec}: "expected string to match the ... regex").
@@ -90,18 +110,36 @@ public final class Transforms {
     private static final Pattern VOXEL_SHAPE_NAME = Pattern.compile("^(?:minecraft:empty|minecraft:unit_cube|(?!minecraft:)[a-z0-9].*[a-z0-9])$");
 
     /**
+     * The experiment toggles the output of the hand transforms depends on in a version, besides the experiment overlays of
+     * {@link ComponentIndex}: a palette that requests one enables it, though no vanilla content needs it.
+     *
+     * @param protocol the protocol of the version
+     * @return the toggles
+     */
+    public static @NonNull Set<String> toggles(int protocol) {
+        if (protocol >= ComponentIndex.V26_70) {
+            return Set.of(VOXEL_SHAPES);
+        }
+        return protocol >= ComponentIndex.V26_60 ? Set.of(UPCOMING_CREATOR_FEATURES) : Set.of();
+    }
+
+    /**
      * {@code minecraft:collision_box}, every form: no inferred rule fits, as each box leaf depends on two fields of a box (and
-     * BDS orders min and max per axis), and the 1.26.70 form follows the experiment {@code voxel_shapes} rather than a value.
+     * BDS orders min and max per axis), and the forms follow experiments rather than values.
      * <ul>
      *   <li>Boolean: {@code enabled}, no boxes.</li>
      *   <li>Boxes of {@code origin} and {@code size}: y is {@code origin.y} to {@code origin.y + size.y}, z {@code 8 + origin.z}
      *   to that plus {@code size.z}. x runs like z in the captures of BDS 1.26.36.1 to 1.26.52.3; from 1.26.63.1 BDS mirrors
-     *   it: {@code minX = 8 - origin.x - size.x}, {@code maxX = 8 - origin.x}. The defaults are origin (-8, 0, -8) and size
-     *   (16, 16, 16).</li>
-     *   <li>Boxes of {@code min} and {@code max} (format 1.26.70): BDS 1.26.70.26 sends them on the same leaves as they are, with
-     *   the defaults (0, 0, 0) and (16, 16, 16). A box with either is written so; its origin and size are not used (BDS rejects
-     *   a box of both: "origin"/"size" cannot be combined with "min"/"max"). BDS before 1.26.70 has no such keys at any
-     *   format, so older versions leave the component out.</li>
+     *   it: {@code minX = 8 - origin.x - size.x}, {@code maxX = 8 - origin.x}. Unset, origin is {@link #BOX_ORIGIN} and size
+     *   {@link #BOX_SIZE}. An empty list is {@code enabled} 1 without boxes (every captured build takes it).</li>
+     *   <li>Boxes of {@code min} and {@code max}: BDS sends them on the same leaves, the lower of the two per axis as the
+     *   minimum, with the defaults {@link #BOX_MIN} and {@link #BOX_MAX}, each inside 0 to {@link #BOX_LIMIT} (a palette leaves
+     *   the component out past it). BDS 1.26.36.1 to 1.26.52.3 have no such keys at any format; 1.26.63.1 takes them at format
+     *   1.26.60 only with {@link #UPCOMING_CREATOR_FEATURES} ("Upcoming Creator Features experiment is required to use
+     *   "min"/"max""; {@code data/bds/1.26.63.1/spec-experiments/upcoming_creator_features}); 1.26.70.26 at format 1.26.70
+     *   without experiments. A palette without them leaves the component out. One box has one of the two forms (BDS
+     *   1.26.63.1: "origin"/"size" cannot be combined with "min"/"max"; the generated Entry checks it); boxes of both forms in
+     *   one list are each written as the leaves they are.</li>
      *   <li>A voxel shape name (format 1.26.70): {@code shape} is the name, no boxes, {@code enabled} 1. BDS 1.26.70.26 rejects it
      *   without the experiment ("Voxel Shapes experiment is required to use voxel shape identifiers"), and a name its regex
      *   does not match ({@link #VOXEL_SHAPE_NAME}); the component is left out then.</li>
@@ -109,7 +147,9 @@ public final class Transforms {
      * From 1.26.70 BDS also sends {@code shape} ("" without a name) and {@code useVoxelShapes}: 0 without the experiment; with
      * it, 1 for every value written in the 1.26.70 form ({@code data/bds/1.26.70.26/spec-experiments/voxel_shapes}), and 0 for
      * the older form of the add-on's own format. A palette that enables {@code voxel_shapes} gets the 1.26.70 form for every
-     * value: a box of origin and size is the same leaves there, as the capture of both forms shows.
+     * value the form can write: a box of origin and size is the same leaves there, as the capture of both forms shows. An
+     * empty list it cannot (BDS 1.26.70.26: "Expected collision box to not be empty"), so that one keeps the older form, as
+     * BDS sends it with the experiment.
      */
     public static void collisionBox(@NonNull WireContext ctx, @NonNull WireNode out, @NonNull CollisionBox c) {
         boolean newer = ctx.protocol() >= ComponentIndex.V26_70;
@@ -129,9 +169,24 @@ public final class Transforms {
             out.put("minecraft:collision_box.useVoxelShapes", (byte) 1);
             return;
         }
-        if (!newer && c.boxes().stream().anyMatch(box -> box.min() != null || box.max() != null)) {
-            ctx.drop(CollisionBox.NAME, "boxes of min and max need Bedrock 26.70 (give origin and size)");
-            return;
+        List<CollisionBox.Entry> corners = c.boxes().stream().filter(box -> box.min() != null || box.max() != null).toList();
+        if (!corners.isEmpty()) {
+            if (ctx.protocol() < ComponentIndex.V26_60) {
+                ctx.drop(CollisionBox.NAME, "boxes of min and max need Bedrock 26.60 (give origin and size)");
+                return;
+            }
+            if (!newer && !ctx.experiment(UPCOMING_CREATOR_FEATURES)) {
+                ctx.drop(CollisionBox.NAME, "boxes of min and max need the experiment " + UPCOMING_CREATOR_FEATURES + " in Bedrock 26.60 (BDS rejects them without it)");
+                return;
+            }
+            for (CollisionBox.Entry box : corners) {
+                for (Vector3f corner : new Vector3f[] {box.min(), box.max()}) {
+                    if (corner != null && !insideBoxLimit(corner)) {
+                        ctx.drop(CollisionBox.NAME, "box corner " + corner + " is outside (0, 0, 0) to " + BOX_LIMIT + " (BDS rejects it)");
+                        return;
+                    }
+                }
+            }
         }
         if (c.enabled() != null) {
             out.put("minecraft:collision_box.boxes", Wire.EMPTY_LIST);
@@ -142,31 +197,42 @@ public final class Transforms {
             out.list("minecraft:collision_box.boxes");
             for (CollisionBox.Entry box : c.boxes()) {
                 WireNode b = out.element("minecraft:collision_box.boxes");
+                float x1, x2, y1, y2, z1, z2;
                 if (box.min() != null || box.max() != null) {
                     Vector3f min = box.min() == null ? BOX_MIN : box.min();
                     Vector3f max = box.max() == null ? BOX_MAX : box.max();
-                    b.put("minX", min.getX()).put("maxX", max.getX());
-                    b.put("minY", min.getY()).put("maxY", max.getY());
-                    b.put("minZ", min.getZ()).put("maxZ", max.getZ());
-                    continue;
+                    x1 = min.getX();
+                    x2 = max.getX();
+                    y1 = min.getY();
+                    y2 = max.getY();
+                    z1 = min.getZ();
+                    z2 = max.getZ();
+                } else {
+                    Vector3f origin = box.origin() == null ? BOX_ORIGIN : box.origin();
+                    Vector3f size = box.size() == null ? BOX_SIZE : box.size();
+                    x1 = mirrorX ? 8f - origin.getX() - size.getX() : 8f + origin.getX();
+                    x2 = x1 + size.getX();
+                    y1 = origin.getY();
+                    y2 = origin.getY() + size.getY();
+                    z1 = 8f + origin.getZ();
+                    z2 = z1 + size.getZ();
                 }
-                Vector3f origin = box.origin() == null ? Vector3f.from(-8, 0, -8) : box.origin();
-                Vector3f size = box.size() == null ? Vector3f.from(16, 16, 16) : box.size();
-                float x1 = mirrorX ? 8f - origin.getX() - size.getX() : 8f + origin.getX();
-                float x2 = x1 + size.getX();
-                float y1 = origin.getY();
-                float y2 = origin.getY() + size.getY();
-                float z1 = 8f + origin.getZ();
-                float z2 = z1 + size.getZ();
                 b.put("minX", Math.min(x1, x2)).put("maxX", Math.max(x1, x2));
                 b.put("minY", Math.min(y1, y2)).put("maxY", Math.max(y1, y2));
                 b.put("minZ", Math.min(z1, z2)).put("maxZ", Math.max(z1, z2));
             }
         }
         if (newer) {
+            boolean emptyList = c.enabled() == null && c.boxes().isEmpty();
             out.put("minecraft:collision_box.shape", "");
-            out.put("minecraft:collision_box.useVoxelShapes", (byte) (voxelShapes ? 1 : 0));
+            out.put("minecraft:collision_box.useVoxelShapes", (byte) (voxelShapes && !emptyList ? 1 : 0));
         }
+    }
+
+    /** Whether a {@code min} or {@code max} is inside 0 to {@link #BOX_LIMIT} on every axis. */
+    private static boolean insideBoxLimit(@NonNull Vector3f corner) {
+        return corner.getX() >= 0 && corner.getY() >= 0 && corner.getZ() >= 0
+            && corner.getX() <= BOX_LIMIT.getX() && corner.getY() <= BOX_LIMIT.getY() && corner.getZ() <= BOX_LIMIT.getZ();
     }
 
     // ---- geometry ----------------------------------------------------------------------------------------------------

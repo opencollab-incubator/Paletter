@@ -498,8 +498,9 @@ final class VariantValues {
 
     /**
      * The lowest and highest value of a vector field per element, or null when no data gives them: the docs' range of the
-     * field, or BDS's limit of the sum of two members ({@code box origin size -8,0,-8 8,24,8} on the component: "origin" +
-     * "size" must be inside Vec3(-8,0,-8) and Vec3(8,24,8)), less the partner's value in the base.
+     * field, BDS's limit of the sum of two members ({@code box origin size -8,0,-8 8,24,8} on the component: "origin" +
+     * "size" must be inside Vec3(-8,0,-8) and Vec3(8,24,8)) less the partner's value in the base, or BDS's bounds of every
+     * box ({@code within 0,0,0 16,24,16}: "The area covered by all boxes must be within Vec3(0,0,0) to Vec3(16,24,16)").
      */
     private double[][] vectorLimits(Component c, String path, Field field) {
         if (field != null && field.range() != null && field.range().min() != null && field.range().max() != null) {
@@ -524,6 +525,13 @@ final class VariantValues {
                         hi[i] -= p;
                     }
                     return new double[][]{lo, hi};
+                }
+            }
+            // else the bounds of every box of the object ({@code within 0,0,0 16,24,16}): the corners of a box are in them
+            for (String fact : fixtures.facts(c.id(), parentOf(scope))) {
+                String[] parts = fact.split(" ");
+                if (parts[0].equals("within") && parts.length == 3) {
+                    return new double[][]{vec(parts[1]), vec(parts[2])};
                 }
             }
             if (scope.isEmpty()) {
@@ -1167,12 +1175,8 @@ final class VariantValues {
                     return null;
                 }
                 JsonObject object = current.getAsJsonObject();
+                removeExclusive(object, token);
                 if (last) {
-                    for (List<String> group : fixtures.exclusive()) {
-                        if (group.contains(token)) {
-                            group.stream().filter(other -> !other.equals(token)).forEach(object::remove);
-                        }
-                    }
                     object.add(token, value.deepCopy());
                     fixtures.together(c.id(), path).entrySet().forEach(e -> object.add(e.getKey(), e.getValue().deepCopy()));
                     return root;
@@ -1190,6 +1194,14 @@ final class VariantValues {
             prefix.append(here);
         }
         return root;
+    }
+
+    /** Removes the siblings an object may not hold next to {@code token} ({@link Fixtures#exclusive}). */
+    private void removeExclusive(JsonObject object, String token) {
+        for (List<List<String>> group : fixtures.exclusive()) {
+            group.stream().filter(member -> member.contains(token)).findFirst().ifPresent(own -> group.stream()
+                .filter(member -> member != own).flatMap(List::stream).forEach(object::remove));
+        }
     }
 
     private JsonElement container(Component c, String path, String nextToken) {

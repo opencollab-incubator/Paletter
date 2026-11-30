@@ -516,6 +516,27 @@ class ComponentGeneratorTest {
     }
 
     @Test
+    void theRecordConstructorAllowsOneOfTwoFormsBdsRejectsTogether() {
+        // bds-feedback.json: BDS refused an object with both forms ("origin"/"size" cannot be combined with "min"/"max")
+        Inputs in = lamp();
+        in.components().getAsJsonArray("components").asList().stream().map(JsonElement::getAsJsonObject)
+            .filter(c -> c.get("id").getAsString().equals("block:test:lamp")).findFirst().orElseThrow().getAsJsonArray("fields").addAll(json("""
+                {"fields": [
+                  {"path": "geo.box", "types": [{"type": "object", "ref": "Box"}], "required": false, "enumValues": [], "examples": [], "doc": ""},
+                  {"path": "geo.box.origin", "types": [{"type": "vec3"}], "defaultValue": [-8, 0, -8], "required": false, "enumValues": [], "examples": [], "doc": ""},
+                  {"path": "geo.box.size", "types": [{"type": "vec3"}], "defaultValue": [16, 16, 16], "required": false, "enumValues": [], "examples": [], "doc": ""},
+                  {"path": "geo.box.min", "types": [{"type": "vec3"}], "required": false, "enumValues": [], "examples": [], "doc": ""},
+                  {"path": "geo.box.max", "types": [{"type": "vec3"}], "required": false, "enumValues": [], "examples": [], "doc": ""}
+                ]}""").getAsJsonArray("fields"));
+        in.feedback().add("block:test:lamp", json("{\"\": [\"constraint \\\"origin\\\"/\\\"size\\\" cannot be combined with \\\"min\\\"/\\\"max\\\"\"]}"));
+        String lamp = ComponentGenerator.generate(in).get("dev/opencollab/paletter/block/component/Lamp.java");
+        assertTrue(lamp.contains("Check.oneForm(\"Lamp.Box\", \"origin/size\", origin != null || size != null, \"min/max\", min != null || max != null);"), lamp);
+        // the fields of a form are unset by default, so that the form is known
+        assertFalse(lamp.contains("origin = Vector3f.from("), lamp);
+        assertTrue(lamp.contains("Not together with {@code min} or {@code max}"), lamp);
+    }
+
+    @Test
     void theRecordConstructorChecksAValueBdsRefusesAMapWith() {
         // bds-feedback.json: BDS refused the entries of bones for the id the variants had
         Inputs in = lamp();

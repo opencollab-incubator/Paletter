@@ -242,14 +242,13 @@ public final class CollisionBox implements BlockComponent {
 
         private final @Nullable Vector3f min;
 
-        private final @NonNull Vector3f origin;
+        private final @Nullable Vector3f origin;
 
-        private final @NonNull Vector3f size;
+        private final @Nullable Vector3f size;
 
-        private Entry(@Nullable Vector3f max, @Nullable Vector3f min, @NonNull Vector3f origin,
-                @NonNull Vector3f size) {
-            Objects.requireNonNull(origin, "CollisionBox.Entry.origin");
-            Objects.requireNonNull(size, "CollisionBox.Entry.size");
+        private Entry(@Nullable Vector3f max, @Nullable Vector3f min, @Nullable Vector3f origin,
+                @Nullable Vector3f size) {
+            Check.oneForm("CollisionBox.Entry", "origin/size", origin != null || size != null, "min/max", min != null || max != null);
             this.max = max;
             this.min = min;
             this.origin = origin;
@@ -259,7 +258,8 @@ public final class CollisionBox implements BlockComponent {
         /**
          * Maximum position of the bounds of the collision box. "max" is specified as [x, y, z] and must be in the range
          * (0, 0, 0) to (16, 24, 16), inclusive. Add-on JSON {@code max}. Optional (null: not set). The docs give the
-         * default <code>[16,24,16]</code>; unset, BDS behaves differently (see api.json noDefaults).
+         * default <code>[16,24,16]</code>; unset, BDS behaves differently (see api.json noDefaults). Not together with
+         * {@code origin} or {@code size} (BDS rejects the two forms together).
          *
          * @return the value
          */
@@ -270,7 +270,8 @@ public final class CollisionBox implements BlockComponent {
         /**
          * Minimal position of the bounds of the collision box. "min" is specified as [x, y, z] and must be in the range
          * (0, 0, 0) to (16, 24, 16), inclusive. Add-on JSON {@code min}. Optional (null: not set). The docs give the
-         * default <code>[0,0,0]</code>; unset, BDS behaves differently (see api.json noDefaults).
+         * default <code>[0,0,0]</code>; unset, BDS behaves differently (see api.json noDefaults). Not together with
+         * {@code origin} or {@code size} (BDS rejects the two forms together).
          *
          * @return the value
          */
@@ -279,22 +280,26 @@ public final class CollisionBox implements BlockComponent {
         }
 
         /**
-         * (bds-schema 26.70) BDS accepts this key; the creator docs do not list it. Add-on JSON {@code origin}. Default:
-         * <code>[-8.0,0.0,-8.0]</code>.
+         * (bds-schema 26.70) BDS accepts this key; the creator docs do not list it. Add-on JSON {@code origin}. Optional
+         * (null: not set). Unset by default, so that the form is known; unset in a box of this form, it is
+         * <code>[-8.0,0.0,-8.0]</code>. Not together with {@code min} or {@code max} (BDS rejects the two forms
+         * together).
          *
          * @return the value
          */
-        public @NonNull Vector3f origin() {
+        public @Nullable Vector3f origin() {
             return origin;
         }
 
         /**
-         * (bds-schema 26.70) BDS accepts this key; the creator docs do not list it. Add-on JSON {@code size}. Default:
-         * <code>[16.0,16.0,16.0]</code>.
+         * (bds-schema 26.70) BDS accepts this key; the creator docs do not list it. Add-on JSON {@code size}. Optional
+         * (null: not set). Unset by default, so that the form is known; unset in a box of this form, it is
+         * <code>[16.0,16.0,16.0]</code>. Not together with {@code min} or {@code max} (BDS rejects the two forms
+         * together).
          *
          * @return the value
          */
-        public @NonNull Vector3f size() {
+        public @Nullable Vector3f size() {
             return size;
         }
 
@@ -352,9 +357,9 @@ public final class CollisionBox implements BlockComponent {
 
             private @Nullable Vector3f min;
 
-            private @Nullable Vector3f origin = Vector3f.from(-8.0f, 0.0f, -8.0f);
+            private @Nullable Vector3f origin;
 
-            private @Nullable Vector3f size = Vector3f.from(16.0f, 16.0f, 16.0f);
+            private @Nullable Vector3f size;
 
             private Builder() {
             }
@@ -410,10 +415,9 @@ public final class CollisionBox implements BlockComponent {
              *
              * @param origin the value
              * @return this builder
-             * @throws NullPointerException if the value is null
              */
-            public @NonNull Builder origin(@NonNull Vector3f origin) {
-                this.origin = Objects.requireNonNull(origin, "CollisionBox.Entry.origin");
+            public @NonNull Builder origin(@Nullable Vector3f origin) {
+                this.origin = origin;
                 return this;
             }
 
@@ -434,10 +438,9 @@ public final class CollisionBox implements BlockComponent {
              *
              * @param size the value
              * @return this builder
-             * @throws NullPointerException if the value is null
              */
-            public @NonNull Builder size(@NonNull Vector3f size) {
-                this.size = Objects.requireNonNull(size, "CollisionBox.Entry.size");
+            public @NonNull Builder size(@Nullable Vector3f size) {
+                this.size = size;
                 return this;
             }
 

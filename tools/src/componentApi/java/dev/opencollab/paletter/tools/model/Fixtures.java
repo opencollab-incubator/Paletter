@@ -121,6 +121,11 @@ public final class Fixtures {
         return new Fixtures(json, new JsonObject(), keys, schema.forFormat(formatVersion), bdsData);
     }
 
+    /** Whether BDS's schema has the field at the format of these fixtures. */
+    public boolean schemaHas(String component, String path) {
+        return schema.has(component, path);
+    }
+
     /** The stable formats newer than the add-on's in which the component has other fields ({@link Schema#newerFormats}). */
     public List<String> newerFormats(String id) {
         return schema.newerFormats(id);
@@ -165,11 +170,17 @@ public final class Fixtures {
         return facts(component, path).stream().anyMatch(f -> f.equals(fact) || f.startsWith(fact + " "));
     }
 
-    /** Groups of sibling fields of which an object may hold only one (block descriptors: name or tags). */
-    public List<List<String>> exclusive() {
-        List<List<String>> groups = new ArrayList<>();
+    /**
+     * Groups of sibling fields of which an object may hold only one member (block descriptors: name or tags). A member is a
+     * field or a list of fields that go together (collision_box's origin and size, or min and max: BDS rejects a box of both
+     * forms), so setting one field of a member removes the fields of the other members.
+     */
+    public List<List<List<String>>> exclusive() {
+        List<List<List<String>>> groups = new ArrayList<>();
         if (json.has("exclusive")) {
-            json.getAsJsonArray("exclusive").forEach(g -> groups.add(g.getAsJsonArray().asList().stream().map(JsonElement::getAsString).toList()));
+            json.getAsJsonArray("exclusive").forEach(g -> groups.add(g.getAsJsonArray().asList().stream()
+                .map(m -> m.isJsonArray() ? m.getAsJsonArray().asList().stream().map(JsonElement::getAsString).toList() : List.of(m.getAsString()))
+                .toList()));
         }
         return groups;
     }

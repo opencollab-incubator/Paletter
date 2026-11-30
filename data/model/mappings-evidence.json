@@ -998,51 +998,74 @@
           "fields": {
             "[].max": {
               "accepted": 0,
-              "rejected": 8,
+              "rejected": 15,
               "rejectedValues": [
+                "vec3:0,0,0",
+                "vec3:-1,0,0",
+                "vec3:0,-1,0",
+                "vec3:0,0,-1",
+                "vec3:16,24,16",
+                "vec3:17,24,16",
+                "vec3:16,25,16",
+                "vec3:16,24,17",
                 "vec3:1,2",
                 "vec3:1,2,3,4",
                 "vec3:1,2,3",
                 "vec3:-4,5.5,0",
-                "vec3:0,0,0",
                 "vec3:16,16,16",
                 "vec3:-2,1,1",
                 "object:{}"
               ],
               "bdsErrors": [
+                "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_16.json | Upcoming Creator Features experiment is required to use \"min\"/\"max\" in \"minecraft:collision_box\" from version 1.26.60 and after",
                 "minecraft:collision_box: invalid numeric value",
                 "max: Expected [x, y, z].",
-                "minecraft:collision_box: \"origin\"/\"size\" cannot be combined with \"min\"/\"max\""
+                "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_20.json | Upcoming Creator Features experiment is required to use \"min\"/\"max\" in \"minecraft:collision_box\" from version 1.26.60 and after"
               ]
             },
             "[].min": {
               "accepted": 0,
-              "rejected": 8,
+              "rejected": 15,
               "rejectedValues": [
+                "vec3:0,0,0",
+                "vec3:-1,0,0",
+                "vec3:0,-1,0",
+                "vec3:0,0,-1",
+                "vec3:16,24,16",
+                "vec3:17,24,16",
+                "vec3:16,25,16",
+                "vec3:16,24,17",
                 "vec3:1,2",
                 "vec3:1,2,3,4",
                 "vec3:1,2,3",
                 "vec3:-4,5.5,0",
-                "vec3:0,0,0",
                 "vec3:16,16,16",
                 "vec3:-2,1,1",
                 "object:{}"
               ],
               "bdsErrors": [
+                "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_31.json | Upcoming Creator Features experiment is required to use \"min\"/\"max\" in \"minecraft:collision_box\" from version 1.26.60 and after",
                 "minecraft:collision_box: invalid numeric value",
                 "min: Expected [x, y, z].",
-                "minecraft:collision_box: \"origin\"/\"size\" cannot be combined with \"min\"/\"max\""
+                "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_35.json | Upcoming Creator Features experiment is required to use \"min\"/\"max\" in \"minecraft:collision_box\" from version 1.26.60 and after"
               ]
             },
             "origin": {
               "accepted": 0,
-              "rejected": 7,
+              "rejected": 14,
               "rejectedValues": [
+                "vec3:0,0,0",
+                "vec3:-1,0,0",
+                "vec3:0,-1,0",
+                "vec3:0,0,-1",
+                "vec3:16,24,16",
+                "vec3:17,24,16",
+                "vec3:16,25,16",
+                "vec3:16,24,17",
                 "vec3:1,2",
                 "vec3:1,2,3,4",
                 "vec3:1,2,3",
                 "vec3:-4,5.5,0",
-                "vec3:0,0,0",
                 "vec3:16,16,16",
                 "vec3:-2,1,1"
               ],
@@ -1053,13 +1076,20 @@
             },
             "size": {
               "accepted": 0,
-              "rejected": 7,
+              "rejected": 14,
               "rejectedValues": [
+                "vec3:0,0,0",
+                "vec3:-1,0,0",
+                "vec3:0,-1,0",
+                "vec3:0,0,-1",
+                "vec3:16,24,16",
+                "vec3:17,24,16",
+                "vec3:16,25,16",
+                "vec3:16,24,17",
                 "vec3:1,2",
                 "vec3:1,2,3,4",
                 "vec3:1,2,3",
                 "vec3:-4,5.5,0",
-                "vec3:0,0,0",
                 "vec3:16,16,16",
                 "vec3:-2,1,1"
               ],
@@ -1070,21 +1100,28 @@
             },
             "[].origin": {
               "accepted": 0,
-              "rejected": 8,
+              "rejected": 15,
               "rejectedValues": [
+                "vec3:0,0,0",
+                "vec3:-1,0,0",
+                "vec3:0,-1,0",
+                "vec3:0,0,-1",
+                "vec3:16,24,16",
+                "vec3:17,24,16",
+                "vec3:16,25,16",
+                "vec3:16,24,17",
                 "vec3:1,2",
                 "vec3:1,2,3,4",
                 "vec3:1,2,3",
                 "vec3:-4,5.5,0",
-                "vec3:0,0,0",
                 "vec3:16,16,16",
                 "vec3:-2,1,1",
                 "object:{}"
               ],
               "bdsErrors": [
+                "minecraft:collision_box: Invalid box boundsThe area covered by all boxes must be within Vec3(0,0,0) to Vec3(16,24,16)",
                 "minecraft:collision_box: invalid numeric value",
-                "origin: Expected [x, y, z].",
-                "minecraft:collision_box: Invalid box boundsThe area covered by all boxes must be within Vec3(0,0,0) to Vec3(16,24,16)"
+                "origin: Expected [x, y, z]."
               ]
             },
             "[].origin.x": {
@@ -1151,18 +1188,24 @@
               ]
             },
             "[].size": {
-              "accepted": 4,
-              "rejected": 4,
+              "accepted": 5,
+              "rejected": 10,
               "rejectedValues": [
+                "vec3:-1,0,0",
+                "vec3:0,-1,0",
+                "vec3:0,0,-1",
+                "vec3:17,24,16",
+                "vec3:16,25,16",
+                "vec3:16,24,17",
                 "vec3:1,2",
                 "vec3:1,2,3,4",
                 "vec3:-4,5.5,0",
                 "vec3:-2,1,1"
               ],
               "bdsErrors": [
+                "minecraft:collision_box: Invalid box boundsThe area covered by all boxes must be within Vec3(0,0,0) to Vec3(16,24,16)",
                 "minecraft:collision_box: invalid numeric value",
-                "size: Expected [x, y, z].",
-                "minecraft:collision_box: Invalid box boundsThe area covered by all boxes must be within Vec3(0,0,0) to Vec3(16,24,16)"
+                "size: Expected [x, y, z]."
               ]
             },
             "[].size.x": {
@@ -1258,6 +1301,328 @@
                 "minecraft:collision_box: expected an array",
                 "minecraft:collision_box: invalid numeric value"
               ]
+            }
+          },
+          "experiments": {
+            "upcoming_creator_features": {
+              "fields": {
+                "[].max": {
+                  "accepted": 5,
+                  "rejected": 10,
+                  "rejectedValues": [
+                    "vec3:-1,0,0",
+                    "vec3:0,-1,0",
+                    "vec3:0,0,-1",
+                    "vec3:17,24,16",
+                    "vec3:16,25,16",
+                    "vec3:16,24,17",
+                    "vec3:1,2",
+                    "vec3:1,2,3,4",
+                    "vec3:-4,5.5,0",
+                    "vec3:-2,1,1"
+                  ],
+                  "bdsErrors": [
+                    "minecraft:collision_box: invalid numeric value",
+                    "max: Expected [x, y, z]."
+                  ]
+                },
+                "[].min": {
+                  "accepted": 5,
+                  "rejected": 10,
+                  "rejectedValues": [
+                    "vec3:-1,0,0",
+                    "vec3:0,-1,0",
+                    "vec3:0,0,-1",
+                    "vec3:17,24,16",
+                    "vec3:16,25,16",
+                    "vec3:16,24,17",
+                    "vec3:1,2",
+                    "vec3:1,2,3,4",
+                    "vec3:-4,5.5,0",
+                    "vec3:-2,1,1"
+                  ],
+                  "bdsErrors": [
+                    "minecraft:collision_box: invalid numeric value",
+                    "min: Expected [x, y, z]."
+                  ],
+                  "unexplained": [
+                    {
+                      "wire": "minecraft:collision_box.boxes[0].maxY",
+                      "samples": [
+                        "<absent> -> -",
+                        "[0,0,0] -> 16.0 (float)",
+                        "[16,24,16] -> 24.0 (float)",
+                        "[1,2,3] -> 16.0 (float)",
+                        "[16,16,16] -> 16.0 (float)",
+                        "{} -> 16.0 (float)"
+                      ]
+                    },
+                    {
+                      "wire": "minecraft:collision_box.boxes[0].minY",
+                      "samples": [
+                        "<absent> -> -",
+                        "[0,0,0] -> 0.0 (float)",
+                        "[16,24,16] -> 16.0 (float)",
+                        "[1,2,3] -> 2.0 (float)",
+                        "[16,16,16] -> 16.0 (float)",
+                        "{} -> 0.0 (float)"
+                      ]
+                    }
+                  ]
+                },
+                "origin": {
+                  "accepted": 0,
+                  "rejected": 14,
+                  "rejectedValues": [
+                    "vec3:0,0,0",
+                    "vec3:-1,0,0",
+                    "vec3:0,-1,0",
+                    "vec3:0,0,-1",
+                    "vec3:16,24,16",
+                    "vec3:17,24,16",
+                    "vec3:16,25,16",
+                    "vec3:16,24,17",
+                    "vec3:1,2",
+                    "vec3:1,2,3,4",
+                    "vec3:1,2,3",
+                    "vec3:-4,5.5,0",
+                    "vec3:16,16,16",
+                    "vec3:-2,1,1"
+                  ],
+                  "bdsErrors": [
+                    "minecraft:collision_box: expected an array",
+                    "minecraft:collision_box: invalid numeric value"
+                  ]
+                },
+                "size": {
+                  "accepted": 0,
+                  "rejected": 14,
+                  "rejectedValues": [
+                    "vec3:0,0,0",
+                    "vec3:-1,0,0",
+                    "vec3:0,-1,0",
+                    "vec3:0,0,-1",
+                    "vec3:16,24,16",
+                    "vec3:17,24,16",
+                    "vec3:16,25,16",
+                    "vec3:16,24,17",
+                    "vec3:1,2",
+                    "vec3:1,2,3,4",
+                    "vec3:1,2,3",
+                    "vec3:-4,5.5,0",
+                    "vec3:16,16,16",
+                    "vec3:-2,1,1"
+                  ],
+                  "bdsErrors": [
+                    "minecraft:collision_box: expected an array",
+                    "minecraft:collision_box: invalid numeric value"
+                  ]
+                },
+                "[].origin": {
+                  "accepted": 0,
+                  "rejected": 15,
+                  "rejectedValues": [
+                    "vec3:0,0,0",
+                    "vec3:-1,0,0",
+                    "vec3:0,-1,0",
+                    "vec3:0,0,-1",
+                    "vec3:16,24,16",
+                    "vec3:17,24,16",
+                    "vec3:16,25,16",
+                    "vec3:16,24,17",
+                    "vec3:1,2",
+                    "vec3:1,2,3,4",
+                    "vec3:1,2,3",
+                    "vec3:-4,5.5,0",
+                    "vec3:16,16,16",
+                    "vec3:-2,1,1",
+                    "object:{}"
+                  ],
+                  "bdsErrors": [
+                    "minecraft:collision_box: Invalid box boundsThe area covered by all boxes must be within Vec3(0,0,0) to Vec3(16,24,16)",
+                    "minecraft:collision_box: invalid numeric value",
+                    "origin: Expected [x, y, z]."
+                  ]
+                },
+                "[].origin.x": {
+                  "accepted": 0,
+                  "rejected": 10,
+                  "rejectedValues": [
+                    "number:0",
+                    "number:0.5",
+                    "number:1",
+                    "number:2.25",
+                    "number:30",
+                    "number:-1",
+                    "number:90",
+                    "number:-90",
+                    "number:450",
+                    "number:45"
+                  ],
+                  "bdsErrors": [
+                    "minecraft:collision_box: Invalid box boundsThe area covered by all boxes must be within Vec3(0,0,0) to Vec3(16,24,16)",
+                    "minecraft:collision_box: invalid numeric value",
+                    "origin: Expected [x, y, z]."
+                  ]
+                },
+                "[].origin.y": {
+                  "accepted": 0,
+                  "rejected": 10,
+                  "rejectedValues": [
+                    "number:0",
+                    "number:0.5",
+                    "number:1",
+                    "number:2.25",
+                    "number:30",
+                    "number:-1",
+                    "number:90",
+                    "number:-90",
+                    "number:450",
+                    "number:45"
+                  ],
+                  "bdsErrors": [
+                    "minecraft:collision_box: Invalid box boundsThe area covered by all boxes must be within Vec3(0,0,0) to Vec3(16,24,16)",
+                    "minecraft:collision_box: invalid numeric value",
+                    "origin: Expected [x, y, z]."
+                  ]
+                },
+                "[].origin.z": {
+                  "accepted": 0,
+                  "rejected": 10,
+                  "rejectedValues": [
+                    "number:0",
+                    "number:0.5",
+                    "number:1",
+                    "number:2.25",
+                    "number:30",
+                    "number:-1",
+                    "number:90",
+                    "number:-90",
+                    "number:450",
+                    "number:45"
+                  ],
+                  "bdsErrors": [
+                    "minecraft:collision_box: Invalid box boundsThe area covered by all boxes must be within Vec3(0,0,0) to Vec3(16,24,16)",
+                    "minecraft:collision_box: invalid numeric value",
+                    "origin: Expected [x, y, z]."
+                  ]
+                },
+                "[].size": {
+                  "accepted": 5,
+                  "rejected": 10,
+                  "rejectedValues": [
+                    "vec3:-1,0,0",
+                    "vec3:0,-1,0",
+                    "vec3:0,0,-1",
+                    "vec3:17,24,16",
+                    "vec3:16,25,16",
+                    "vec3:16,24,17",
+                    "vec3:1,2",
+                    "vec3:1,2,3,4",
+                    "vec3:-4,5.5,0",
+                    "vec3:-2,1,1"
+                  ],
+                  "bdsErrors": [
+                    "minecraft:collision_box: Invalid box boundsThe area covered by all boxes must be within Vec3(0,0,0) to Vec3(16,24,16)",
+                    "minecraft:collision_box: invalid numeric value",
+                    "size: Expected [x, y, z]."
+                  ]
+                },
+                "[].size.x": {
+                  "accepted": 4,
+                  "rejected": 6,
+                  "rejectedValues": [
+                    "number:30",
+                    "number:-1",
+                    "number:90",
+                    "number:-90",
+                    "number:450",
+                    "number:45"
+                  ],
+                  "bdsErrors": [
+                    "minecraft:collision_box: invalid numeric value",
+                    "size: Expected [x, y, z].",
+                    "minecraft:collision_box: Invalid box boundsThe area covered by all boxes must be within Vec3(0,0,0) to Vec3(16,24,16)"
+                  ]
+                },
+                "[].size.y": {
+                  "accepted": 4,
+                  "rejected": 6,
+                  "rejectedValues": [
+                    "number:30",
+                    "number:-1",
+                    "number:90",
+                    "number:-90",
+                    "number:450",
+                    "number:45"
+                  ],
+                  "bdsErrors": [
+                    "minecraft:collision_box: invalid numeric value",
+                    "size: Expected [x, y, z].",
+                    "minecraft:collision_box: Invalid box boundsThe area covered by all boxes must be within Vec3(0,0,0) to Vec3(16,24,16)"
+                  ]
+                },
+                "[].size.z": {
+                  "accepted": 4,
+                  "rejected": 6,
+                  "rejectedValues": [
+                    "number:30",
+                    "number:-1",
+                    "number:90",
+                    "number:-90",
+                    "number:450",
+                    "number:45"
+                  ],
+                  "bdsErrors": [
+                    "minecraft:collision_box: invalid numeric value",
+                    "size: Expected [x, y, z].",
+                    "minecraft:collision_box: Invalid box boundsThe area covered by all boxes must be within Vec3(0,0,0) to Vec3(16,24,16)"
+                  ]
+                }
+              },
+              "forms": {
+                "boolean": {
+                  "accepted": 2,
+                  "rejected": 0
+                },
+                "string": {
+                  "accepted": 0,
+                  "rejected": 5,
+                  "rejectedValues": [
+                    "string:minecraft:unit_cube",
+                    "string:paletter_b",
+                    "string:",
+                    "string:unit_cube",
+                    "string:minecraft:paletter_unknown"
+                  ],
+                  "bdsErrors": [
+                    "minecraft:collision_box: expected an array",
+                    "minecraft:collision_box: invalid numeric value"
+                  ]
+                },
+                "array<object>": {
+                  "accepted": 4,
+                  "rejected": 1,
+                  "rejectedValues": [
+                    "array<object>:[17x]"
+                  ],
+                  "bdsErrors": [
+                    "minecraft:collision_box: invalid numeric value",
+                    "minecraft:collision_box: too many input elements, expected no more than 16"
+                  ]
+                },
+                "object": {
+                  "accepted": 0,
+                  "rejected": 1,
+                  "rejectedValues": [
+                    "object:{}"
+                  ],
+                  "bdsErrors": [
+                    "minecraft:collision_box: expected an array",
+                    "minecraft:collision_box: invalid numeric value"
+                  ]
+                }
+              }
             }
           }
         },

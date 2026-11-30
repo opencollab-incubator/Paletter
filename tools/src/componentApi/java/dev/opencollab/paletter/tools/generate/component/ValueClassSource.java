@@ -407,6 +407,15 @@ final class ValueClassSource {
         if (o == c.root) {
             oneForm(body, owner, o);
         }
+        if (o.forms.size() == 2 && o.forms.stream().flatMap(List::stream).allMatch(ApiSource::nullable)) {
+            List<String> names = new ArrayList<>();
+            List<String> used = new ArrayList<>();
+            for (List<Field> form : o.forms) {
+                names.add(String.join("/", form.stream().map(f -> f.java).toList()));
+                used.add(String.join(" || ", form.stream().map(f -> f.java + " != null").toList()));
+            }
+            body.addStatement("$T.oneForm($S, $S, $L, $S, $L)", CHECK, owner, names.get(0), used.get(0), names.get(1), used.get(1));
+        }
         return body.build();
     }
 

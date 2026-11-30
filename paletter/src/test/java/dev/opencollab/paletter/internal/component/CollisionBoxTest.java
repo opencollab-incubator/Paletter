@@ -12,13 +12,15 @@ import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * {@code minecraft:collision_box} in both forms ({@link Transforms#collisionBox}): the boxes of origin and size, and from
- * Bedrock 26.70 the boxes of min and max and a voxel shape name, which take the form of the experiment {@code voxel_shapes}.
- * The values are those BDS 1.26.70.26 sent for the spec add-on without experiments and with {@code voxel_shapes}
- * ({@code data/bds/1.26.70.26/spec}, {@code spec-experiments/voxel_shapes}).
+ * {@code minecraft:collision_box} in both forms ({@link Transforms#collisionBox}): the boxes of origin and size, the boxes of
+ * min and max (Bedrock 26.60 with the experiment {@code upcoming_creator_features}, from 26.70 without), and from 26.70 a
+ * voxel shape name, which take the form of the experiment {@code voxel_shapes}. The values are those BDS 1.26.63.1 and
+ * 1.26.70.26 sent for the spec add-on without experiments and with them ({@code data/bds/<build>/spec},
+ * {@code spec-experiments/upcoming_creator_features}, {@code spec-experiments/voxel_shapes}).
  */
 class CollisionBoxTest {
     private static final Paletter PREVIEWS = Paletter.builder().previews(true).build();
@@ -56,15 +58,60 @@ class CollisionBoxTest {
     }
 
     @Test
-    void minAndMaxAreSentAsTheyAreFrom26_70() {
+    void minAndMaxAreSentOrderedPerAxisFrom26_60WithTheirExperiment() {
         CollisionBox minMax = CollisionBox.of(CollisionBox.Entry.builder().min(1, 2, 3).build());
         assertEquals(List.of(1f, 2f, 3f, 16f, 16f, 16f), box(encode(minMax, ComponentIndex.V26_70)));
         assertEquals((byte) 0, encode(minMax, ComponentIndex.V26_70).getByte("useVoxelShapes"));
         assertEquals((byte) 1, encode(minMax, ComponentIndex.V26_70, "voxel_shapes").getByte("useVoxelShapes"));
         assertEquals(List.of(0f, 0f, 0f, 1f, 2f, 3f), box(encode(CollisionBox.of(CollisionBox.Entry.builder().max(1, 2, 3).build()), ComponentIndex.V26_70)));
+        // BDS 1.26.63.1 with upcoming_creator_features (variant 41: min [1, 2, 3]): the same leaves, without shape and useVoxelShapes
+        NbtMap at26_60 = encode(minMax, ComponentIndex.V26_60, "upcoming_creator_features");
+        assertEquals(List.of(1f, 2f, 3f, 16f, 16f, 16f), box(at26_60));
+        assertFalse(at26_60.containsKey("useVoxelShapes"));
+        // min [16, 24, 16] with the default max (16, 16, 16): BDS 1.26.63.1 sends y from 16 to 24 (variant 35)
+        assertEquals(List.of(16f, 16f, 16f, 16f, 24f, 16f),
+            box(encode(CollisionBox.of(CollisionBox.Entry.builder().min(16, 24, 16).build()), ComponentIndex.V26_60, "upcoming_creator_features")));
 
-        assertTrue(encode(minMax, ComponentIndex.V26_60).isEmpty(), "BDS before 1.26.70 has no min and max");
-        assertTrue(report.warnings().stream().anyMatch(w -> w.message().contains("min and max")), report.warnings().toString());
+        assertTrue(encode(minMax, ComponentIndex.V26_60).isEmpty(), "BDS 1.26.63.1 rejects min and max without upcoming_creator_features");
+        assertTrue(encode(minMax, ComponentIndex.V26_50, "upcoming_creator_features").isEmpty(), "BDS before 1.26.63.1 has no min and max");
+        assertEquals(2, report.warnings().stream().filter(w -> w.message().contains("min and max")).count(), report.warnings().toString());
+    }
+
+    @Test
+    void minAndMaxOutsideTheirBoundsAreLeftOut() {
+        // BDS 1.26.63.1 and 1.26.70.26 take (16, 24, 16) and reject 17, 25 and 17 on one axis, and -1 on each
+        assertFalse(encode(CollisionBox.of(CollisionBox.Entry.builder().max(16, 24, 16).build()), ComponentIndex.V26_70).isEmpty());
+        for (CollisionBox.Entry entry : List.of(CollisionBox.Entry.builder().max(17, 24, 16).build(), CollisionBox.Entry.builder().max(16, 25, 16).build(),
+            CollisionBox.Entry.builder().min(0, 0, 17).build(), CollisionBox.Entry.builder().min(-1, 0, 0).build(),
+            CollisionBox.Entry.builder().max(-2, 1, 1).build())) {
+            assertTrue(encode(CollisionBox.of(entry), ComponentIndex.V26_70).isEmpty(), entry.toString());
+            assertTrue(encode(CollisionBox.of(entry), ComponentIndex.V26_60, "upcoming_creator_features").isEmpty(), entry.toString());
+        }
+        assertTrue(report.warnings().stream().allMatch(w -> w.message().contains("outside")), report.warnings().toString());
+    }
+
+    @Test
+    void aBoxHasOneForm() {
+        // BDS 1.26.63.1: "origin"/"size" cannot be combined with "min"/"max" (variant of role forms)
+        assertThrows(IllegalArgumentException.class, () -> CollisionBox.Entry.builder().origin(-4, 0, -4).size(8, 8, 8).min(0, 0, 0).build());
+        assertThrows(IllegalArgumentException.class, () -> CollisionBox.Entry.builder().size(8, 8, 8).max(16, 16, 16).build());
+        // boxes of both forms in one list are each the leaves they are
+        NbtMap both = encode(CollisionBox.builder().boxes(CollisionBox.Entry.builder().size(1, 2, 3).build(),
+            CollisionBox.Entry.builder().min(1, 2, 3).build()).build(), ComponentIndex.V26_70);
+        assertEquals(2, both.getList("boxes", NbtType.COMPOUND).size());
+    }
+
+    @Test
+    void anEmptyListIsEnabledWithoutBoxesAndKeepsTheOlderFormWithTheToggle() {
+        // every build takes [] at the add-on's format (variant 10); BDS 1.26.70.26 rejects it in the 1.26.70 form ("Expected
+        // collision box to not be empty"), and sends it with voxel_shapes as without
+        CollisionBox empty = CollisionBox.builder().build();
+        for (NbtMap sent : List.of(encode(empty, ComponentIndex.V26_70), encode(empty, ComponentIndex.V26_70, "voxel_shapes"))) {
+            assertEquals((byte) 1, sent.getByte("enabled"));
+            assertTrue(sent.getList("boxes", NbtType.COMPOUND).isEmpty());
+            assertEquals((byte) 0, sent.getByte("useVoxelShapes"));
+        }
+        assertTrue(encode(empty, ComponentIndex.V26_60).getList("boxes", NbtType.COMPOUND).isEmpty());
     }
 
     @Test

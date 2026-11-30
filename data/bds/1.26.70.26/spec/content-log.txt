@@ -227,6 +227,30 @@ ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_colli
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_10.json |  -> components -> minecraft:collision_box: expected an object
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_10.json |  -> components -> minecraft:collision_box: invalid numeric value
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_10.json |  -> components -> minecraft:collision_box: invalid string
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_100.json |  -> components -> minecraft:collision_box: expected an object
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_100.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_100.json |  -> components -> minecraft:collision_box: invalid string
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_100.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_101.json |  -> components -> minecraft:collision_box: expected an object
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_101.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_101.json |  -> components -> minecraft:collision_box: invalid string
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_101.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_102.json |  -> components -> minecraft:collision_box: expected an object
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_102.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_102.json |  -> components -> minecraft:collision_box: invalid string
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_102.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_103.json |  -> components -> minecraft:collision_box: expected an object
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_103.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_103.json |  -> components -> minecraft:collision_box: invalid string
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_103.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_104.json |  -> components -> minecraft:collision_box: expected an object
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_104.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_104.json |  -> components -> minecraft:collision_box: invalid string
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_104.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_105.json |  -> components -> minecraft:collision_box: expected an object
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_105.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_105.json |  -> components -> minecraft:collision_box: invalid string
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_105.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_11.json |  -> components -> minecraft:collision_box: expected an object
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_11.json |  -> components -> minecraft:collision_box: invalid numeric value
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_11.json |  -> components -> minecraft:collision_box: invalid string
@@ -243,79 +267,87 @@ ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_colli
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_14.json |  -> components -> minecraft:collision_box: invalid numeric value
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_14.json |  -> components -> minecraft:collision_box: invalid string
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_14.json |  -> components -> minecraft:collision_box[0]: At least 1 properties expected but only 0 available
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_16.json |  -> components -> minecraft:collision_box: expected an object
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_16.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_16.json |  -> components -> minecraft:collision_box: invalid string
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_16.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_17.json |  -> components -> minecraft:collision_box: expected an object
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_17.json |  -> components -> minecraft:collision_box: invalid numeric value
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_17.json |  -> components -> minecraft:collision_box: invalid string
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_17.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_18.json |  -> components -> minecraft:collision_box: expected an object
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_18.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_18.json |  -> components -> minecraft:collision_box: invalid string
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_18.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_19.json |  -> components -> minecraft:collision_box: expected an object
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_19.json |  -> components -> minecraft:collision_box: invalid numeric value
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_19.json |  -> components -> minecraft:collision_box: invalid string
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_19.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_2.json | Voxel Shapes experiment is required to use voxel shape identifiers in "minecraft:collision_box" from version 1.26.70 and after
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_21.json |  -> components -> minecraft:collision_box: expected an object
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_21.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_21.json |  -> components -> minecraft:collision_box: invalid string
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_21.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_22.json |  -> components -> minecraft:collision_box: expected an object
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_22.json |  -> components -> minecraft:collision_box: invalid numeric value
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_22.json |  -> components -> minecraft:collision_box: invalid string
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_22.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_23.json |  -> components -> minecraft:collision_box: expected an object
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_23.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_23.json |  -> components -> minecraft:collision_box: invalid string
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_23.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_24.json |  -> components -> minecraft:collision_box: expected an object
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_24.json |  -> components -> minecraft:collision_box: invalid numeric value
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_24.json |  -> components -> minecraft:collision_box: invalid string
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_24.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_24.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_25.json |  -> components -> minecraft:collision_box: expected an object
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_25.json |  -> components -> minecraft:collision_box: invalid numeric value
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_25.json |  -> components -> minecraft:collision_box: invalid string
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_25.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_25.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_27.json |  -> components -> minecraft:collision_box: expected an object
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_27.json |  -> components -> minecraft:collision_box: invalid numeric value
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_27.json |  -> components -> minecraft:collision_box: invalid string
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_27.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_30.json |  -> components -> minecraft:collision_box: expected an object
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_30.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_30.json |  -> components -> minecraft:collision_box: invalid string
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_30.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_27.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_29.json |  -> components -> minecraft:collision_box: expected an object
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_29.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_29.json |  -> components -> minecraft:collision_box: invalid string
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_29.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_32.json |  -> components -> minecraft:collision_box: expected an object
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_32.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_32.json |  -> components -> minecraft:collision_box: invalid string
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_32.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_33.json |  -> components -> minecraft:collision_box: expected an object
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_33.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_33.json |  -> components -> minecraft:collision_box: invalid string
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_33.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_34.json |  -> components -> minecraft:collision_box: expected an object
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_34.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_34.json |  -> components -> minecraft:collision_box: invalid string
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_34.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_36.json |  -> components -> minecraft:collision_box: expected an object
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_36.json |  -> components -> minecraft:collision_box: invalid numeric value
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_36.json |  -> components -> minecraft:collision_box: invalid string
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_36.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_36.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_37.json |  -> components -> minecraft:collision_box: expected an object
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_37.json |  -> components -> minecraft:collision_box: invalid numeric value
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_37.json |  -> components -> minecraft:collision_box: invalid string
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_37.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_37.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_38.json |  -> components -> minecraft:collision_box: expected an object
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_38.json |  -> components -> minecraft:collision_box: invalid numeric value
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_38.json |  -> components -> minecraft:collision_box: invalid string
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_38.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_38.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_39.json |  -> components -> minecraft:collision_box: expected an object
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_39.json |  -> components -> minecraft:collision_box: invalid numeric value
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_39.json |  -> components -> minecraft:collision_box: invalid string
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_39.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_39.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_40.json |  -> components -> minecraft:collision_box: expected an object
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_40.json |  -> components -> minecraft:collision_box: invalid numeric value
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_40.json |  -> components -> minecraft:collision_box: invalid string
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_40.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_41.json |  -> components -> minecraft:collision_box: expected an object
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_41.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_41.json |  -> components -> minecraft:collision_box: invalid string
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_41.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_46.json |  -> components -> minecraft:collision_box: expected an object
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_46.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_46.json |  -> components -> minecraft:collision_box: invalid string
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_46.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_47.json |  -> components -> minecraft:collision_box: expected an object
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_47.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_47.json |  -> components -> minecraft:collision_box: invalid string
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_47.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_48.json |  -> components -> minecraft:collision_box: expected an object
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_48.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_48.json |  -> components -> minecraft:collision_box: invalid string
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_48.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_49.json |  -> components -> minecraft:collision_box: expected an object
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_49.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_49.json |  -> components -> minecraft:collision_box: invalid string
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_49.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_40.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_42.json |  -> components -> minecraft:collision_box: expected an object
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_42.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_42.json |  -> components -> minecraft:collision_box: invalid string
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_42.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_44.json |  -> components -> minecraft:collision_box: expected an object
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_44.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_44.json |  -> components -> minecraft:collision_box: invalid string
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_44.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_5.json | Voxel Shapes experiment is required to use voxel shape identifiers in "minecraft:collision_box" from version 1.26.70 and after
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_50.json |  -> components -> minecraft:collision_box: expected an object
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_50.json |  -> components -> minecraft:collision_box: invalid numeric value
@@ -325,22 +357,22 @@ ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_colli
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_51.json |  -> components -> minecraft:collision_box: invalid numeric value
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_51.json |  -> components -> minecraft:collision_box: invalid string
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_51.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_56.json |  -> components -> minecraft:collision_box: expected an object
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_56.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_56.json |  -> components -> minecraft:collision_box: invalid string
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_56.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_57.json |  -> components -> minecraft:collision_box: expected an object
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_57.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_57.json |  -> components -> minecraft:collision_box: invalid string
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_57.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_58.json |  -> components -> minecraft:collision_box: expected an object
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_58.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_58.json |  -> components -> minecraft:collision_box: invalid string
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_58.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_59.json |  -> components -> minecraft:collision_box: expected an object
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_59.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_59.json |  -> components -> minecraft:collision_box: invalid string
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_59.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_52.json |  -> components -> minecraft:collision_box: expected an object
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_52.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_52.json |  -> components -> minecraft:collision_box: invalid string
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_52.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_53.json |  -> components -> minecraft:collision_box: expected an object
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_53.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_53.json |  -> components -> minecraft:collision_box: invalid string
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_53.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_54.json |  -> components -> minecraft:collision_box: expected an object
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_54.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_54.json |  -> components -> minecraft:collision_box: invalid string
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_54.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_55.json |  -> components -> minecraft:collision_box: expected an object
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_55.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_55.json |  -> components -> minecraft:collision_box: invalid string
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_55.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_6.json | Voxel Shapes experiment is required to use voxel shape identifiers in "minecraft:collision_box" from version 1.26.70 and after
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_60.json |  -> components -> minecraft:collision_box: expected an object
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_60.json |  -> components -> minecraft:collision_box: invalid numeric value
@@ -350,22 +382,22 @@ ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_colli
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_61.json |  -> components -> minecraft:collision_box: invalid numeric value
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_61.json |  -> components -> minecraft:collision_box: invalid string
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_61.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_66.json |  -> components -> minecraft:collision_box: expected an object
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_66.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_66.json |  -> components -> minecraft:collision_box: invalid string
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_66.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_67.json |  -> components -> minecraft:collision_box: expected an object
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_67.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_67.json |  -> components -> minecraft:collision_box: invalid string
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_67.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_68.json |  -> components -> minecraft:collision_box: expected an object
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_68.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_68.json |  -> components -> minecraft:collision_box: invalid string
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_68.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_69.json |  -> components -> minecraft:collision_box: expected an object
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_69.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_69.json |  -> components -> minecraft:collision_box: invalid string
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_69.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_62.json |  -> components -> minecraft:collision_box: expected an object
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_62.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_62.json |  -> components -> minecraft:collision_box: invalid string
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_62.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_63.json |  -> components -> minecraft:collision_box: expected an object
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_63.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_63.json |  -> components -> minecraft:collision_box: invalid string
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_63.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_64.json |  -> components -> minecraft:collision_box: expected an object
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_64.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_64.json |  -> components -> minecraft:collision_box: invalid string
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_64.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_65.json |  -> components -> minecraft:collision_box: expected an object
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_65.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_65.json |  -> components -> minecraft:collision_box: invalid string
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_65.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_7.json |  -> components -> minecraft:collision_box: expected an array
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_7.json |  -> components -> minecraft:collision_box: expected an object
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_7.json |  -> components -> minecraft:collision_box: expected string to match the "^(?:minecraft:empty|minecraft:unit_cube|(?!minecraft:)[a-z0-9].*[a-z0-9])$" regex
@@ -373,27 +405,27 @@ ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_colli
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_70.json |  -> components -> minecraft:collision_box: expected an object
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_70.json |  -> components -> minecraft:collision_box: invalid numeric value
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_70.json |  -> components -> minecraft:collision_box: invalid string
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_70.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_70.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_71.json |  -> components -> minecraft:collision_box: expected an object
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_71.json |  -> components -> minecraft:collision_box: invalid numeric value
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_71.json |  -> components -> minecraft:collision_box: invalid string
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_71.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_76.json |  -> components -> minecraft:collision_box: expected an object
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_76.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_76.json |  -> components -> minecraft:collision_box: invalid string
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_76.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_77.json |  -> components -> minecraft:collision_box: expected an object
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_77.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_77.json |  -> components -> minecraft:collision_box: invalid string
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_77.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_78.json |  -> components -> minecraft:collision_box: expected an object
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_78.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_78.json |  -> components -> minecraft:collision_box: invalid string
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_78.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_79.json |  -> components -> minecraft:collision_box: expected an object
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_79.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_79.json |  -> components -> minecraft:collision_box: invalid string
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_79.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_71.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_72.json |  -> components -> minecraft:collision_box: expected an object
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_72.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_72.json |  -> components -> minecraft:collision_box: invalid string
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_72.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_73.json |  -> components -> minecraft:collision_box: expected an object
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_73.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_73.json |  -> components -> minecraft:collision_box: invalid string
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_73.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_74.json |  -> components -> minecraft:collision_box: expected an object
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_74.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_74.json |  -> components -> minecraft:collision_box: invalid string
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_74.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_75.json |  -> components -> minecraft:collision_box: expected an object
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_75.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_75.json |  -> components -> minecraft:collision_box: invalid string
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_75.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_8.json | Voxel Shapes experiment is required to use voxel shape identifiers in "minecraft:collision_box" from version 1.26.70 and after
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_80.json |  -> components -> minecraft:collision_box: expected an object
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_80.json |  -> components -> minecraft:collision_box: invalid numeric value
@@ -403,22 +435,22 @@ ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_colli
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_81.json |  -> components -> minecraft:collision_box: invalid numeric value
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_81.json |  -> components -> minecraft:collision_box: invalid string
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_81.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_86.json |  -> components -> minecraft:collision_box: expected an object
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_86.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_86.json |  -> components -> minecraft:collision_box: invalid string
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_86.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_87.json |  -> components -> minecraft:collision_box: expected an object
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_87.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_87.json |  -> components -> minecraft:collision_box: invalid string
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_87.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_88.json |  -> components -> minecraft:collision_box: expected an object
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_88.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_88.json |  -> components -> minecraft:collision_box: invalid string
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_88.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_89.json |  -> components -> minecraft:collision_box: expected an object
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_89.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_89.json |  -> components -> minecraft:collision_box: invalid string
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_89.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_82.json |  -> components -> minecraft:collision_box: expected an object
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_82.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_82.json |  -> components -> minecraft:collision_box: invalid string
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_82.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_83.json |  -> components -> minecraft:collision_box: expected an object
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_83.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_83.json |  -> components -> minecraft:collision_box: invalid string
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_83.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_84.json |  -> components -> minecraft:collision_box: expected an object
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_84.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_84.json |  -> components -> minecraft:collision_box: invalid string
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_84.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_85.json |  -> components -> minecraft:collision_box: expected an object
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_85.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_85.json |  -> components -> minecraft:collision_box: invalid string
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_85.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_9.json |  -> components -> minecraft:collision_box: expected an array
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_9.json |  -> components -> minecraft:collision_box: expected an object
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_9.json |  -> components -> minecraft:collision_box: expected string to match the "^(?:minecraft:empty|minecraft:unit_cube|(?!minecraft:)[a-z0-9].*[a-z0-9])$" regex
@@ -431,6 +463,22 @@ ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_colli
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_91.json |  -> components -> minecraft:collision_box: invalid numeric value
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_91.json |  -> components -> minecraft:collision_box: invalid string
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_91.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_92.json |  -> components -> minecraft:collision_box: expected an object
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_92.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_92.json |  -> components -> minecraft:collision_box: invalid string
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_92.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_93.json |  -> components -> minecraft:collision_box: expected an object
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_93.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_93.json |  -> components -> minecraft:collision_box: invalid string
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_93.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_94.json |  -> components -> minecraft:collision_box: expected an object
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_94.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_94.json |  -> components -> minecraft:collision_box: invalid string
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_94.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_95.json |  -> components -> minecraft:collision_box: expected an object
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_95.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_95.json |  -> components -> minecraft:collision_box: invalid string
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_95.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_connection_rule_24.json |  -> components -> minecraft:connection_rule -> enabled_directions: No duplicates allowed
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_connection_rule_25.json |  -> components -> minecraft:connection_rule -> enabled_directions: expected an array
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_connection_rule_26.json |  -> components -> minecraft:connection_rule -> enabled_directions: expected an array

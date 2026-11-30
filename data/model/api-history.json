@@ -570,11 +570,7 @@
         "minecraft:collision_box.useVoxelShapes"
       ],
       "type": "vec3",
-      "default": [
-        -8.0,
-        0.0,
-        -8.0
-      ]
+      "nullable": true
     },
     "block:minecraft:collision_box:[].size": {
       "name": "size",
@@ -590,11 +586,7 @@
         "minecraft:collision_box.useVoxelShapes"
       ],
       "type": "vec3",
-      "default": [
-        16.0,
-        16.0,
-        16.0
-      ]
+      "nullable": true
     },
     "block:minecraft:connection_rule:accepts_connections_from": {
       "name": "acceptsConnectionsFrom",

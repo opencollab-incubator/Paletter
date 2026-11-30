@@ -630,6 +630,14 @@ generator adds them, and `SamplesTest` checks each against a model of its own an
   `box origin size ...`, which BDS reports on the component). A component without that fact yet also gets one box past any limit
   (`(past any limit)`), so that BDS says its limit and the next `infer` records it; until then its boxes stay inside the tightest limit
   of the other components: **borrowed, unverified** for it ([Recapture to-do](#recapture-to-do): `collision_box`; a test checks the fallback).
+- *Bounds of every box*: where BDS's schema bounds all boxes of a component ("The area covered by all boxes must be within
+  Vec3(0,0,0) to Vec3(16,24,16)", the fact `within 0,0,0 16,24,16`), each vector of a box takes both bounds and one past each per
+  axis (`collision_box`'s `min` and `max`).
+- *Two forms of one object* (`fixtures.json` `exclusive`, a group whose members are field lists): a variant that sets a field of one
+  form removes the fields of the other (`collision_box`'s origin and size, min and max), and one variant of role `forms` sets them
+  all, where BDS's schema has every field of the group at the add-on's format, so the capture keeps what BDS says of both together.
+  The component generator reads that message (`bds-feedback.json` `constraint ... cannot be combined with ...`) into a check of the
+  record (`Check.oneForm`).
 - *Vectors* the schema also describes by `x`, `y`, `z` stay vectors in the base (as an object they would have no member without a default).
 - *Fractions not exact in binary* (`fixtures.json` `probeValues` of a number field): `use_modifiers.use_duration` 0.35, 0.7 and 0.95, which
   its linear rule scales by 20 onto an integer, so the capture says how BDS rounds the product.

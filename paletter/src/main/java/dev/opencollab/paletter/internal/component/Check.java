@@ -70,6 +70,16 @@ public final class Check {
     }
 
     /**
+     * Two forms of an object's fields that BDS rejects together (collision_box: "origin"/"size" cannot be combined with
+     * "min"/"max").
+     */
+    public static void oneForm(@NonNull String owner, @NonNull String form, boolean used, @NonNull String other, boolean otherUsed) {
+        if (used && otherUsed) {
+            throw new IllegalArgumentException(owner + ": " + form + " and " + other + " are two forms of it: set one, not both");
+        }
+    }
+
+    /**
      * The identifier of a custom item or block: {@code namespace:name}, both parts non-empty, no second {@code :} and no
      * white space. BDS rejects custom items in the {@code minecraft} namespace (vanilla items are changed with an override).
      *

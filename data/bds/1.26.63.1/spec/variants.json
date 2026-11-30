@@ -2094,26 +2094,18 @@
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].max",
-    "label": "vec3:1,2",
+    "label": "vec3:0,0,0",
     "value": [
-      1,
-      2
+      0,
+      0,
+      0
     ],
     "json": [
       {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
         "max": [
-          1,
-          2
+          0,
+          0,
+          0
         ]
       }
     ]
@@ -2125,30 +2117,18 @@
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].max",
-    "label": "vec3:1,2,3,4",
+    "label": "vec3:-1,0,0",
     "value": [
-      1,
-      2,
-      3,
-      4
+      -1,
+      0,
+      0
     ],
     "json": [
       {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
         "max": [
-          1,
-          2,
-          3,
-          4
+          -1,
+          0,
+          0
         ]
       }
     ]
@@ -2160,28 +2140,18 @@
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].max",
-    "label": "vec3:1,2,3",
+    "label": "vec3:0,-1,0",
     "value": [
-      1,
-      2,
-      3
+      0,
+      -1,
+      0
     ],
     "json": [
       {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
         "max": [
-          1,
-          2,
-          3
+          0,
+          -1,
+          0
         ]
       }
     ]
@@ -2193,28 +2163,18 @@
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].max",
-    "label": "vec3:-4,5.5,0",
+    "label": "vec3:0,0,-1",
     "value": [
-      -4,
-      5.5,
-      0
+      0,
+      0,
+      -1
     ],
     "json": [
       {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
         "max": [
-          -4,
-          5.5,
-          0
+          0,
+          0,
+          -1
         ]
       }
     ]
@@ -2226,28 +2186,18 @@
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].max",
-    "label": "vec3:0,0,0",
+    "label": "vec3:16,24,16",
     "value": [
-      0,
-      0,
-      0
+      16,
+      24,
+      16
     ],
     "json": [
       {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
         "max": [
-          0,
-          0,
-          0
+          16,
+          24,
+          16
         ]
       }
     ]
@@ -2259,27 +2209,17 @@
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].max",
-    "label": "vec3:16,16,16",
+    "label": "vec3:17,24,16",
     "value": [
-      16,
-      16,
+      17,
+      24,
       16
     ],
     "json": [
       {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
         "max": [
-          16,
-          16,
+          17,
+          24,
           16
         ]
       }
@@ -2292,28 +2232,18 @@
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].max",
-    "label": "vec3:-2,1,1",
+    "label": "vec3:16,25,16",
     "value": [
-      -2,
-      1,
-      1
+      16,
+      25,
+      16
     ],
     "json": [
       {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
         "max": [
-          -2,
-          1,
-          1
+          16,
+          25,
+          16
         ]
       }
     ]
@@ -2325,21 +2255,19 @@
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].max",
-    "label": "object:{}",
-    "value": {},
+    "label": "vec3:16,24,17",
+    "value": [
+      16,
+      24,
+      17
+    ],
     "json": [
       {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
+        "max": [
           16,
-          16,
-          16
-        ],
-        "max": {}
+          24,
+          17
+        ]
       }
     ]
   },
@@ -2349,7 +2277,7 @@
     "file": "blocks/b_collision_box_24.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
-    "path": "[].min",
+    "path": "[].max",
     "label": "vec3:1,2",
     "value": [
       1,
@@ -2357,17 +2285,7 @@
     ],
     "json": [
       {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
-        "min": [
+        "max": [
           1,
           2
         ]
@@ -2380,7 +2298,7 @@
     "file": "blocks/b_collision_box_25.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
-    "path": "[].min",
+    "path": "[].max",
     "label": "vec3:1,2,3,4",
     "value": [
       1,
@@ -2390,17 +2308,7 @@
     ],
     "json": [
       {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
-        "min": [
+        "max": [
           1,
           2,
           3,
@@ -2415,7 +2323,7 @@
     "file": "blocks/b_collision_box_26.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
-    "path": "[].min",
+    "path": "[].max",
     "label": "vec3:1,2,3",
     "value": [
       1,
@@ -2424,17 +2332,7 @@
     ],
     "json": [
       {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
-        "min": [
+        "max": [
           1,
           2,
           3
@@ -2448,7 +2346,7 @@
     "file": "blocks/b_collision_box_27.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
-    "path": "[].min",
+    "path": "[].max",
     "label": "vec3:-4,5.5,0",
     "value": [
       -4,
@@ -2457,17 +2355,7 @@
     ],
     "json": [
       {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
-        "min": [
+        "max": [
           -4,
           5.5,
           0
@@ -2481,29 +2369,19 @@
     "file": "blocks/b_collision_box_28.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
-    "path": "[].min",
-    "label": "vec3:0,0,0",
+    "path": "[].max",
+    "label": "vec3:16,16,16",
     "value": [
-      0,
-      0,
-      0
+      16,
+      16,
+      16
     ],
     "json": [
       {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
+        "max": [
           16,
           16,
           16
-        ],
-        "min": [
-          0,
-          0,
-          0
         ]
       }
     ]
@@ -2514,29 +2392,19 @@
     "file": "blocks/b_collision_box_29.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
-    "path": "[].min",
-    "label": "vec3:16,16,16",
+    "path": "[].max",
+    "label": "vec3:-2,1,1",
     "value": [
-      16,
-      16,
-      16
+      -2,
+      1,
+      1
     ],
     "json": [
       {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
-        "min": [
-          16,
-          16,
-          16
+        "max": [
+          -2,
+          1,
+          1
         ]
       }
     ]
@@ -2547,30 +2415,12 @@
     "file": "blocks/b_collision_box_30.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
-    "path": "[].min",
-    "label": "vec3:-2,1,1",
-    "value": [
-      -2,
-      1,
-      1
-    ],
+    "path": "[].max",
+    "label": "object:{}",
+    "value": {},
     "json": [
       {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
-        "min": [
-          -2,
-          1,
-          1
-        ]
+        "max": {}
       }
     ]
   },
@@ -2581,21 +2431,19 @@
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].min",
-    "label": "object:{}",
-    "value": {},
+    "label": "vec3:0,0,0",
+    "value": [
+      0,
+      0,
+      0
+    ],
     "json": [
       {
-        "origin": [
-          -8,
+        "min": [
           0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
-        "min": {}
+          0,
+          0
+        ]
       }
     ]
   },
@@ -2605,18 +2453,22 @@
     "file": "blocks/b_collision_box_32.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
-    "path": "origin",
-    "label": "vec3:1,2",
+    "path": "[].min",
+    "label": "vec3:-1,0,0",
     "value": [
-      1,
-      2
+      -1,
+      0,
+      0
     ],
-    "json": {
-      "origin": [
-        1,
-        2
-      ]
-    }
+    "json": [
+      {
+        "min": [
+          -1,
+          0,
+          0
+        ]
+      }
+    ]
   },
   {
     "identifier": "paletter:b_collision_box_33",
@@ -2624,22 +2476,22 @@
     "file": "blocks/b_collision_box_33.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
-    "path": "origin",
-    "label": "vec3:1,2,3,4",
+    "path": "[].min",
+    "label": "vec3:0,-1,0",
     "value": [
-      1,
-      2,
-      3,
-      4
+      0,
+      -1,
+      0
     ],
-    "json": {
-      "origin": [
-        1,
-        2,
-        3,
-        4
-      ]
-    }
+    "json": [
+      {
+        "min": [
+          0,
+          -1,
+          0
+        ]
+      }
+    ]
   },
   {
     "identifier": "paletter:b_collision_box_34",
@@ -2647,20 +2499,22 @@
     "file": "blocks/b_collision_box_34.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
-    "path": "origin",
-    "label": "vec3:1,2,3",
+    "path": "[].min",
+    "label": "vec3:0,0,-1",
     "value": [
-      1,
-      2,
-      3
+      0,
+      0,
+      -1
     ],
-    "json": {
-      "origin": [
-        1,
-        2,
-        3
-      ]
-    }
+    "json": [
+      {
+        "min": [
+          0,
+          0,
+          -1
+        ]
+      }
+    ]
   },
   {
     "identifier": "paletter:b_collision_box_35",
@@ -2668,25 +2522,249 @@
     "file": "blocks/b_collision_box_35.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
-    "path": "origin",
+    "path": "[].min",
+    "label": "vec3:16,24,16",
+    "value": [
+      16,
+      24,
+      16
+    ],
+    "json": [
+      {
+        "min": [
+          16,
+          24,
+          16
+        ]
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_36",
+    "kind": "block",
+    "file": "blocks/b_collision_box_36.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "[].min",
+    "label": "vec3:17,24,16",
+    "value": [
+      17,
+      24,
+      16
+    ],
+    "json": [
+      {
+        "min": [
+          17,
+          24,
+          16
+        ]
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_37",
+    "kind": "block",
+    "file": "blocks/b_collision_box_37.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "[].min",
+    "label": "vec3:16,25,16",
+    "value": [
+      16,
+      25,
+      16
+    ],
+    "json": [
+      {
+        "min": [
+          16,
+          25,
+          16
+        ]
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_38",
+    "kind": "block",
+    "file": "blocks/b_collision_box_38.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "[].min",
+    "label": "vec3:16,24,17",
+    "value": [
+      16,
+      24,
+      17
+    ],
+    "json": [
+      {
+        "min": [
+          16,
+          24,
+          17
+        ]
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_39",
+    "kind": "block",
+    "file": "blocks/b_collision_box_39.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "[].min",
+    "label": "vec3:1,2",
+    "value": [
+      1,
+      2
+    ],
+    "json": [
+      {
+        "min": [
+          1,
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_40",
+    "kind": "block",
+    "file": "blocks/b_collision_box_40.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "[].min",
+    "label": "vec3:1,2,3,4",
+    "value": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "json": [
+      {
+        "min": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_41",
+    "kind": "block",
+    "file": "blocks/b_collision_box_41.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "[].min",
+    "label": "vec3:1,2,3",
+    "value": [
+      1,
+      2,
+      3
+    ],
+    "json": [
+      {
+        "min": [
+          1,
+          2,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_42",
+    "kind": "block",
+    "file": "blocks/b_collision_box_42.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "[].min",
     "label": "vec3:-4,5.5,0",
     "value": [
       -4,
       5.5,
       0
     ],
-    "json": {
-      "origin": [
-        -4,
-        5.5,
-        0
-      ]
-    }
+    "json": [
+      {
+        "min": [
+          -4,
+          5.5,
+          0
+        ]
+      }
+    ]
   },
   {
-    "identifier": "paletter:b_collision_box_36",
+    "identifier": "paletter:b_collision_box_43",
     "kind": "block",
-    "file": "blocks/b_collision_box_36.json",
+    "file": "blocks/b_collision_box_43.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "[].min",
+    "label": "vec3:16,16,16",
+    "value": [
+      16,
+      16,
+      16
+    ],
+    "json": [
+      {
+        "min": [
+          16,
+          16,
+          16
+        ]
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_44",
+    "kind": "block",
+    "file": "blocks/b_collision_box_44.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "[].min",
+    "label": "vec3:-2,1,1",
+    "value": [
+      -2,
+      1,
+      1
+    ],
+    "json": [
+      {
+        "min": [
+          -2,
+          1,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_45",
+    "kind": "block",
+    "file": "blocks/b_collision_box_45.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "[].min",
+    "label": "object:{}",
+    "value": {},
+    "json": [
+      {
+        "min": {}
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_46",
+    "kind": "block",
+    "file": "blocks/b_collision_box_46.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "origin",
@@ -2705,9 +2783,240 @@
     }
   },
   {
-    "identifier": "paletter:b_collision_box_37",
+    "identifier": "paletter:b_collision_box_47",
     "kind": "block",
-    "file": "blocks/b_collision_box_37.json",
+    "file": "blocks/b_collision_box_47.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "origin",
+    "label": "vec3:-1,0,0",
+    "value": [
+      -1,
+      0,
+      0
+    ],
+    "json": {
+      "origin": [
+        -1,
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "identifier": "paletter:b_collision_box_48",
+    "kind": "block",
+    "file": "blocks/b_collision_box_48.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "origin",
+    "label": "vec3:0,-1,0",
+    "value": [
+      0,
+      -1,
+      0
+    ],
+    "json": {
+      "origin": [
+        0,
+        -1,
+        0
+      ]
+    }
+  },
+  {
+    "identifier": "paletter:b_collision_box_49",
+    "kind": "block",
+    "file": "blocks/b_collision_box_49.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "origin",
+    "label": "vec3:0,0,-1",
+    "value": [
+      0,
+      0,
+      -1
+    ],
+    "json": {
+      "origin": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  {
+    "identifier": "paletter:b_collision_box_50",
+    "kind": "block",
+    "file": "blocks/b_collision_box_50.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "origin",
+    "label": "vec3:16,24,16",
+    "value": [
+      16,
+      24,
+      16
+    ],
+    "json": {
+      "origin": [
+        16,
+        24,
+        16
+      ]
+    }
+  },
+  {
+    "identifier": "paletter:b_collision_box_51",
+    "kind": "block",
+    "file": "blocks/b_collision_box_51.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "origin",
+    "label": "vec3:17,24,16",
+    "value": [
+      17,
+      24,
+      16
+    ],
+    "json": {
+      "origin": [
+        17,
+        24,
+        16
+      ]
+    }
+  },
+  {
+    "identifier": "paletter:b_collision_box_52",
+    "kind": "block",
+    "file": "blocks/b_collision_box_52.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "origin",
+    "label": "vec3:16,25,16",
+    "value": [
+      16,
+      25,
+      16
+    ],
+    "json": {
+      "origin": [
+        16,
+        25,
+        16
+      ]
+    }
+  },
+  {
+    "identifier": "paletter:b_collision_box_53",
+    "kind": "block",
+    "file": "blocks/b_collision_box_53.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "origin",
+    "label": "vec3:16,24,17",
+    "value": [
+      16,
+      24,
+      17
+    ],
+    "json": {
+      "origin": [
+        16,
+        24,
+        17
+      ]
+    }
+  },
+  {
+    "identifier": "paletter:b_collision_box_54",
+    "kind": "block",
+    "file": "blocks/b_collision_box_54.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "origin",
+    "label": "vec3:1,2",
+    "value": [
+      1,
+      2
+    ],
+    "json": {
+      "origin": [
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "identifier": "paletter:b_collision_box_55",
+    "kind": "block",
+    "file": "blocks/b_collision_box_55.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "origin",
+    "label": "vec3:1,2,3,4",
+    "value": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "json": {
+      "origin": [
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  },
+  {
+    "identifier": "paletter:b_collision_box_56",
+    "kind": "block",
+    "file": "blocks/b_collision_box_56.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "origin",
+    "label": "vec3:1,2,3",
+    "value": [
+      1,
+      2,
+      3
+    ],
+    "json": {
+      "origin": [
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  {
+    "identifier": "paletter:b_collision_box_57",
+    "kind": "block",
+    "file": "blocks/b_collision_box_57.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "origin",
+    "label": "vec3:-4,5.5,0",
+    "value": [
+      -4,
+      5.5,
+      0
+    ],
+    "json": {
+      "origin": [
+        -4,
+        5.5,
+        0
+      ]
+    }
+  },
+  {
+    "identifier": "paletter:b_collision_box_58",
+    "kind": "block",
+    "file": "blocks/b_collision_box_58.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "origin",
@@ -2726,9 +3035,9 @@
     }
   },
   {
-    "identifier": "paletter:b_collision_box_38",
+    "identifier": "paletter:b_collision_box_59",
     "kind": "block",
-    "file": "blocks/b_collision_box_38.json",
+    "file": "blocks/b_collision_box_59.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "origin",
@@ -2747,9 +3056,177 @@
     }
   },
   {
-    "identifier": "paletter:b_collision_box_39",
+    "identifier": "paletter:b_collision_box_60",
     "kind": "block",
-    "file": "blocks/b_collision_box_39.json",
+    "file": "blocks/b_collision_box_60.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "size",
+    "label": "vec3:0,0,0",
+    "value": [
+      0,
+      0,
+      0
+    ],
+    "json": {
+      "size": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "identifier": "paletter:b_collision_box_61",
+    "kind": "block",
+    "file": "blocks/b_collision_box_61.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "size",
+    "label": "vec3:-1,0,0",
+    "value": [
+      -1,
+      0,
+      0
+    ],
+    "json": {
+      "size": [
+        -1,
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "identifier": "paletter:b_collision_box_62",
+    "kind": "block",
+    "file": "blocks/b_collision_box_62.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "size",
+    "label": "vec3:0,-1,0",
+    "value": [
+      0,
+      -1,
+      0
+    ],
+    "json": {
+      "size": [
+        0,
+        -1,
+        0
+      ]
+    }
+  },
+  {
+    "identifier": "paletter:b_collision_box_63",
+    "kind": "block",
+    "file": "blocks/b_collision_box_63.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "size",
+    "label": "vec3:0,0,-1",
+    "value": [
+      0,
+      0,
+      -1
+    ],
+    "json": {
+      "size": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  {
+    "identifier": "paletter:b_collision_box_64",
+    "kind": "block",
+    "file": "blocks/b_collision_box_64.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "size",
+    "label": "vec3:16,24,16",
+    "value": [
+      16,
+      24,
+      16
+    ],
+    "json": {
+      "size": [
+        16,
+        24,
+        16
+      ]
+    }
+  },
+  {
+    "identifier": "paletter:b_collision_box_65",
+    "kind": "block",
+    "file": "blocks/b_collision_box_65.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "size",
+    "label": "vec3:17,24,16",
+    "value": [
+      17,
+      24,
+      16
+    ],
+    "json": {
+      "size": [
+        17,
+        24,
+        16
+      ]
+    }
+  },
+  {
+    "identifier": "paletter:b_collision_box_66",
+    "kind": "block",
+    "file": "blocks/b_collision_box_66.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "size",
+    "label": "vec3:16,25,16",
+    "value": [
+      16,
+      25,
+      16
+    ],
+    "json": {
+      "size": [
+        16,
+        25,
+        16
+      ]
+    }
+  },
+  {
+    "identifier": "paletter:b_collision_box_67",
+    "kind": "block",
+    "file": "blocks/b_collision_box_67.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "size",
+    "label": "vec3:16,24,17",
+    "value": [
+      16,
+      24,
+      17
+    ],
+    "json": {
+      "size": [
+        16,
+        24,
+        17
+      ]
+    }
+  },
+  {
+    "identifier": "paletter:b_collision_box_68",
+    "kind": "block",
+    "file": "blocks/b_collision_box_68.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "size",
@@ -2766,9 +3243,9 @@
     }
   },
   {
-    "identifier": "paletter:b_collision_box_40",
+    "identifier": "paletter:b_collision_box_69",
     "kind": "block",
-    "file": "blocks/b_collision_box_40.json",
+    "file": "blocks/b_collision_box_69.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "size",
@@ -2789,9 +3266,9 @@
     }
   },
   {
-    "identifier": "paletter:b_collision_box_41",
+    "identifier": "paletter:b_collision_box_70",
     "kind": "block",
-    "file": "blocks/b_collision_box_41.json",
+    "file": "blocks/b_collision_box_70.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "size",
@@ -2810,9 +3287,9 @@
     }
   },
   {
-    "identifier": "paletter:b_collision_box_42",
+    "identifier": "paletter:b_collision_box_71",
     "kind": "block",
-    "file": "blocks/b_collision_box_42.json",
+    "file": "blocks/b_collision_box_71.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "size",
@@ -2831,30 +3308,9 @@
     }
   },
   {
-    "identifier": "paletter:b_collision_box_43",
+    "identifier": "paletter:b_collision_box_72",
     "kind": "block",
-    "file": "blocks/b_collision_box_43.json",
-    "component": "block:minecraft:collision_box",
-    "role": "field",
-    "path": "size",
-    "label": "vec3:0,0,0",
-    "value": [
-      0,
-      0,
-      0
-    ],
-    "json": {
-      "size": [
-        0,
-        0,
-        0
-      ]
-    }
-  },
-  {
-    "identifier": "paletter:b_collision_box_44",
-    "kind": "block",
-    "file": "blocks/b_collision_box_44.json",
+    "file": "blocks/b_collision_box_72.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "size",
@@ -2873,9 +3329,9 @@
     }
   },
   {
-    "identifier": "paletter:b_collision_box_45",
+    "identifier": "paletter:b_collision_box_73",
     "kind": "block",
-    "file": "blocks/b_collision_box_45.json",
+    "file": "blocks/b_collision_box_73.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "size",
@@ -2894,784 +3350,18 @@
     }
   },
   {
-    "identifier": "paletter:b_collision_box_46",
-    "kind": "block",
-    "file": "blocks/b_collision_box_46.json",
-    "component": "block:minecraft:collision_box",
-    "role": "field",
-    "path": "[].max.x",
-    "label": "number:0",
-    "value": 0,
-    "json": [
-      {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
-        "max": {
-          "x": 0
-        }
-      }
-    ]
-  },
-  {
-    "identifier": "paletter:b_collision_box_47",
-    "kind": "block",
-    "file": "blocks/b_collision_box_47.json",
-    "component": "block:minecraft:collision_box",
-    "role": "field",
-    "path": "[].max.x",
-    "label": "number:0.5",
-    "value": 0.5,
-    "json": [
-      {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
-        "max": {
-          "x": 0.5
-        }
-      }
-    ]
-  },
-  {
-    "identifier": "paletter:b_collision_box_48",
-    "kind": "block",
-    "file": "blocks/b_collision_box_48.json",
-    "component": "block:minecraft:collision_box",
-    "role": "field",
-    "path": "[].max.x",
-    "label": "number:1",
-    "value": 1,
-    "json": [
-      {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
-        "max": {
-          "x": 1
-        }
-      }
-    ]
-  },
-  {
-    "identifier": "paletter:b_collision_box_49",
-    "kind": "block",
-    "file": "blocks/b_collision_box_49.json",
-    "component": "block:minecraft:collision_box",
-    "role": "field",
-    "path": "[].max.x",
-    "label": "number:2.25",
-    "value": 2.25,
-    "json": [
-      {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
-        "max": {
-          "x": 2.25
-        }
-      }
-    ]
-  },
-  {
-    "identifier": "paletter:b_collision_box_50",
-    "kind": "block",
-    "file": "blocks/b_collision_box_50.json",
-    "component": "block:minecraft:collision_box",
-    "role": "field",
-    "path": "[].max.x",
-    "label": "number:30",
-    "value": 30,
-    "json": [
-      {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
-        "max": {
-          "x": 30
-        }
-      }
-    ]
-  },
-  {
-    "identifier": "paletter:b_collision_box_51",
-    "kind": "block",
-    "file": "blocks/b_collision_box_51.json",
-    "component": "block:minecraft:collision_box",
-    "role": "field",
-    "path": "[].max.x",
-    "label": "number:-1",
-    "value": -1,
-    "json": [
-      {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
-        "max": {
-          "x": -1
-        }
-      }
-    ]
-  },
-  {
-    "identifier": "paletter:b_collision_box_52",
-    "kind": "block",
-    "file": "blocks/b_collision_box_52.json",
-    "component": "block:minecraft:collision_box",
-    "role": "field",
-    "path": "[].max.x",
-    "label": "number:90",
-    "value": 90,
-    "json": [
-      {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
-        "max": {
-          "x": 90
-        }
-      }
-    ]
-  },
-  {
-    "identifier": "paletter:b_collision_box_53",
-    "kind": "block",
-    "file": "blocks/b_collision_box_53.json",
-    "component": "block:minecraft:collision_box",
-    "role": "field",
-    "path": "[].max.x",
-    "label": "number:-90",
-    "value": -90,
-    "json": [
-      {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
-        "max": {
-          "x": -90
-        }
-      }
-    ]
-  },
-  {
-    "identifier": "paletter:b_collision_box_54",
-    "kind": "block",
-    "file": "blocks/b_collision_box_54.json",
-    "component": "block:minecraft:collision_box",
-    "role": "field",
-    "path": "[].max.x",
-    "label": "number:450",
-    "value": 450,
-    "json": [
-      {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
-        "max": {
-          "x": 450
-        }
-      }
-    ]
-  },
-  {
-    "identifier": "paletter:b_collision_box_55",
-    "kind": "block",
-    "file": "blocks/b_collision_box_55.json",
-    "component": "block:minecraft:collision_box",
-    "role": "field",
-    "path": "[].max.x",
-    "label": "number:45",
-    "value": 45,
-    "json": [
-      {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
-        "max": {
-          "x": 45
-        }
-      }
-    ]
-  },
-  {
-    "identifier": "paletter:b_collision_box_56",
-    "kind": "block",
-    "file": "blocks/b_collision_box_56.json",
-    "component": "block:minecraft:collision_box",
-    "role": "field",
-    "path": "[].max.y",
-    "label": "number:0",
-    "value": 0,
-    "json": [
-      {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
-        "max": {
-          "y": 0
-        }
-      }
-    ]
-  },
-  {
-    "identifier": "paletter:b_collision_box_57",
-    "kind": "block",
-    "file": "blocks/b_collision_box_57.json",
-    "component": "block:minecraft:collision_box",
-    "role": "field",
-    "path": "[].max.y",
-    "label": "number:0.5",
-    "value": 0.5,
-    "json": [
-      {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
-        "max": {
-          "y": 0.5
-        }
-      }
-    ]
-  },
-  {
-    "identifier": "paletter:b_collision_box_58",
-    "kind": "block",
-    "file": "blocks/b_collision_box_58.json",
-    "component": "block:minecraft:collision_box",
-    "role": "field",
-    "path": "[].max.y",
-    "label": "number:1",
-    "value": 1,
-    "json": [
-      {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
-        "max": {
-          "y": 1
-        }
-      }
-    ]
-  },
-  {
-    "identifier": "paletter:b_collision_box_59",
-    "kind": "block",
-    "file": "blocks/b_collision_box_59.json",
-    "component": "block:minecraft:collision_box",
-    "role": "field",
-    "path": "[].max.y",
-    "label": "number:2.25",
-    "value": 2.25,
-    "json": [
-      {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
-        "max": {
-          "y": 2.25
-        }
-      }
-    ]
-  },
-  {
-    "identifier": "paletter:b_collision_box_60",
-    "kind": "block",
-    "file": "blocks/b_collision_box_60.json",
-    "component": "block:minecraft:collision_box",
-    "role": "field",
-    "path": "[].max.y",
-    "label": "number:30",
-    "value": 30,
-    "json": [
-      {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
-        "max": {
-          "y": 30
-        }
-      }
-    ]
-  },
-  {
-    "identifier": "paletter:b_collision_box_61",
-    "kind": "block",
-    "file": "blocks/b_collision_box_61.json",
-    "component": "block:minecraft:collision_box",
-    "role": "field",
-    "path": "[].max.y",
-    "label": "number:-1",
-    "value": -1,
-    "json": [
-      {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
-        "max": {
-          "y": -1
-        }
-      }
-    ]
-  },
-  {
-    "identifier": "paletter:b_collision_box_62",
-    "kind": "block",
-    "file": "blocks/b_collision_box_62.json",
-    "component": "block:minecraft:collision_box",
-    "role": "field",
-    "path": "[].max.y",
-    "label": "number:90",
-    "value": 90,
-    "json": [
-      {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
-        "max": {
-          "y": 90
-        }
-      }
-    ]
-  },
-  {
-    "identifier": "paletter:b_collision_box_63",
-    "kind": "block",
-    "file": "blocks/b_collision_box_63.json",
-    "component": "block:minecraft:collision_box",
-    "role": "field",
-    "path": "[].max.y",
-    "label": "number:-90",
-    "value": -90,
-    "json": [
-      {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
-        "max": {
-          "y": -90
-        }
-      }
-    ]
-  },
-  {
-    "identifier": "paletter:b_collision_box_64",
-    "kind": "block",
-    "file": "blocks/b_collision_box_64.json",
-    "component": "block:minecraft:collision_box",
-    "role": "field",
-    "path": "[].max.y",
-    "label": "number:450",
-    "value": 450,
-    "json": [
-      {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
-        "max": {
-          "y": 450
-        }
-      }
-    ]
-  },
-  {
-    "identifier": "paletter:b_collision_box_65",
-    "kind": "block",
-    "file": "blocks/b_collision_box_65.json",
-    "component": "block:minecraft:collision_box",
-    "role": "field",
-    "path": "[].max.y",
-    "label": "number:45",
-    "value": 45,
-    "json": [
-      {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
-        "max": {
-          "y": 45
-        }
-      }
-    ]
-  },
-  {
-    "identifier": "paletter:b_collision_box_66",
-    "kind": "block",
-    "file": "blocks/b_collision_box_66.json",
-    "component": "block:minecraft:collision_box",
-    "role": "field",
-    "path": "[].max.z",
-    "label": "number:0",
-    "value": 0,
-    "json": [
-      {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
-        "max": {
-          "z": 0
-        }
-      }
-    ]
-  },
-  {
-    "identifier": "paletter:b_collision_box_67",
-    "kind": "block",
-    "file": "blocks/b_collision_box_67.json",
-    "component": "block:minecraft:collision_box",
-    "role": "field",
-    "path": "[].max.z",
-    "label": "number:0.5",
-    "value": 0.5,
-    "json": [
-      {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
-        "max": {
-          "z": 0.5
-        }
-      }
-    ]
-  },
-  {
-    "identifier": "paletter:b_collision_box_68",
-    "kind": "block",
-    "file": "blocks/b_collision_box_68.json",
-    "component": "block:minecraft:collision_box",
-    "role": "field",
-    "path": "[].max.z",
-    "label": "number:1",
-    "value": 1,
-    "json": [
-      {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
-        "max": {
-          "z": 1
-        }
-      }
-    ]
-  },
-  {
-    "identifier": "paletter:b_collision_box_69",
-    "kind": "block",
-    "file": "blocks/b_collision_box_69.json",
-    "component": "block:minecraft:collision_box",
-    "role": "field",
-    "path": "[].max.z",
-    "label": "number:2.25",
-    "value": 2.25,
-    "json": [
-      {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
-        "max": {
-          "z": 2.25
-        }
-      }
-    ]
-  },
-  {
-    "identifier": "paletter:b_collision_box_70",
-    "kind": "block",
-    "file": "blocks/b_collision_box_70.json",
-    "component": "block:minecraft:collision_box",
-    "role": "field",
-    "path": "[].max.z",
-    "label": "number:30",
-    "value": 30,
-    "json": [
-      {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
-        "max": {
-          "z": 30
-        }
-      }
-    ]
-  },
-  {
-    "identifier": "paletter:b_collision_box_71",
-    "kind": "block",
-    "file": "blocks/b_collision_box_71.json",
-    "component": "block:minecraft:collision_box",
-    "role": "field",
-    "path": "[].max.z",
-    "label": "number:-1",
-    "value": -1,
-    "json": [
-      {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
-        "max": {
-          "z": -1
-        }
-      }
-    ]
-  },
-  {
-    "identifier": "paletter:b_collision_box_72",
-    "kind": "block",
-    "file": "blocks/b_collision_box_72.json",
-    "component": "block:minecraft:collision_box",
-    "role": "field",
-    "path": "[].max.z",
-    "label": "number:90",
-    "value": 90,
-    "json": [
-      {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
-        "max": {
-          "z": 90
-        }
-      }
-    ]
-  },
-  {
-    "identifier": "paletter:b_collision_box_73",
-    "kind": "block",
-    "file": "blocks/b_collision_box_73.json",
-    "component": "block:minecraft:collision_box",
-    "role": "field",
-    "path": "[].max.z",
-    "label": "number:-90",
-    "value": -90,
-    "json": [
-      {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
-        "max": {
-          "z": -90
-        }
-      }
-    ]
-  },
-  {
     "identifier": "paletter:b_collision_box_74",
     "kind": "block",
     "file": "blocks/b_collision_box_74.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
-    "path": "[].max.z",
-    "label": "number:450",
-    "value": 450,
+    "path": "[].max.x",
+    "label": "number:0",
+    "value": 0,
     "json": [
       {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
         "max": {
-          "z": 450
+          "x": 0
         }
       }
     ]
@@ -3682,23 +3372,13 @@
     "file": "blocks/b_collision_box_75.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
-    "path": "[].max.z",
-    "label": "number:45",
-    "value": 45,
+    "path": "[].max.x",
+    "label": "number:0.5",
+    "value": 0.5,
     "json": [
       {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
         "max": {
-          "z": 45
+          "x": 0.5
         }
       }
     ]
@@ -3709,23 +3389,13 @@
     "file": "blocks/b_collision_box_76.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
-    "path": "[].min.x",
-    "label": "number:0",
-    "value": 0,
+    "path": "[].max.x",
+    "label": "number:1",
+    "value": 1,
     "json": [
       {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
-        "min": {
-          "x": 0
+        "max": {
+          "x": 1
         }
       }
     ]
@@ -3736,23 +3406,13 @@
     "file": "blocks/b_collision_box_77.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
-    "path": "[].min.x",
-    "label": "number:0.5",
-    "value": 0.5,
+    "path": "[].max.x",
+    "label": "number:2.25",
+    "value": 2.25,
     "json": [
       {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
-        "min": {
-          "x": 0.5
+        "max": {
+          "x": 2.25
         }
       }
     ]
@@ -3763,23 +3423,13 @@
     "file": "blocks/b_collision_box_78.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
-    "path": "[].min.x",
-    "label": "number:1",
-    "value": 1,
+    "path": "[].max.x",
+    "label": "number:30",
+    "value": 30,
     "json": [
       {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
-        "min": {
-          "x": 1
+        "max": {
+          "x": 30
         }
       }
     ]
@@ -3790,23 +3440,13 @@
     "file": "blocks/b_collision_box_79.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
-    "path": "[].min.x",
-    "label": "number:2.25",
-    "value": 2.25,
+    "path": "[].max.x",
+    "label": "number:-1",
+    "value": -1,
     "json": [
       {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
-        "min": {
-          "x": 2.25
+        "max": {
+          "x": -1
         }
       }
     ]
@@ -3817,23 +3457,13 @@
     "file": "blocks/b_collision_box_80.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
-    "path": "[].min.x",
-    "label": "number:30",
-    "value": 30,
+    "path": "[].max.x",
+    "label": "number:90",
+    "value": 90,
     "json": [
       {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
-        "min": {
-          "x": 30
+        "max": {
+          "x": 90
         }
       }
     ]
@@ -3844,23 +3474,13 @@
     "file": "blocks/b_collision_box_81.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
-    "path": "[].min.x",
-    "label": "number:-1",
-    "value": -1,
+    "path": "[].max.x",
+    "label": "number:-90",
+    "value": -90,
     "json": [
       {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
-        "min": {
-          "x": -1
+        "max": {
+          "x": -90
         }
       }
     ]
@@ -3871,23 +3491,13 @@
     "file": "blocks/b_collision_box_82.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
-    "path": "[].min.x",
-    "label": "number:90",
-    "value": 90,
+    "path": "[].max.x",
+    "label": "number:450",
+    "value": 450,
     "json": [
       {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
-        "min": {
-          "x": 90
+        "max": {
+          "x": 450
         }
       }
     ]
@@ -3898,23 +3508,13 @@
     "file": "blocks/b_collision_box_83.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
-    "path": "[].min.x",
-    "label": "number:-90",
-    "value": -90,
+    "path": "[].max.x",
+    "label": "number:45",
+    "value": 45,
     "json": [
       {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
-        "min": {
-          "x": -90
+        "max": {
+          "x": 45
         }
       }
     ]
@@ -3925,23 +3525,13 @@
     "file": "blocks/b_collision_box_84.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
-    "path": "[].min.x",
-    "label": "number:450",
-    "value": 450,
+    "path": "[].max.y",
+    "label": "number:0",
+    "value": 0,
     "json": [
       {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
-        "min": {
-          "x": 450
+        "max": {
+          "y": 0
         }
       }
     ]
@@ -3952,23 +3542,13 @@
     "file": "blocks/b_collision_box_85.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
-    "path": "[].min.x",
-    "label": "number:45",
-    "value": 45,
+    "path": "[].max.y",
+    "label": "number:0.5",
+    "value": 0.5,
     "json": [
       {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
-        "min": {
-          "x": 45
+        "max": {
+          "y": 0.5
         }
       }
     ]
@@ -3979,23 +3559,13 @@
     "file": "blocks/b_collision_box_86.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
-    "path": "[].min.y",
-    "label": "number:0",
-    "value": 0,
+    "path": "[].max.y",
+    "label": "number:1",
+    "value": 1,
     "json": [
       {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
-        "min": {
-          "y": 0
+        "max": {
+          "y": 1
         }
       }
     ]
@@ -4006,23 +3576,13 @@
     "file": "blocks/b_collision_box_87.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
-    "path": "[].min.y",
-    "label": "number:0.5",
-    "value": 0.5,
+    "path": "[].max.y",
+    "label": "number:2.25",
+    "value": 2.25,
     "json": [
       {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
-        "min": {
-          "y": 0.5
+        "max": {
+          "y": 2.25
         }
       }
     ]
@@ -4033,23 +3593,13 @@
     "file": "blocks/b_collision_box_88.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
-    "path": "[].min.y",
-    "label": "number:1",
-    "value": 1,
+    "path": "[].max.y",
+    "label": "number:30",
+    "value": 30,
     "json": [
       {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
-        "min": {
-          "y": 1
+        "max": {
+          "y": 30
         }
       }
     ]
@@ -4060,23 +3610,13 @@
     "file": "blocks/b_collision_box_89.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
-    "path": "[].min.y",
-    "label": "number:2.25",
-    "value": 2.25,
+    "path": "[].max.y",
+    "label": "number:-1",
+    "value": -1,
     "json": [
       {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
-        "min": {
-          "y": 2.25
+        "max": {
+          "y": -1
         }
       }
     ]
@@ -4087,23 +3627,13 @@
     "file": "blocks/b_collision_box_90.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
-    "path": "[].min.y",
-    "label": "number:30",
-    "value": 30,
+    "path": "[].max.y",
+    "label": "number:90",
+    "value": 90,
     "json": [
       {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
-        "min": {
-          "y": 30
+        "max": {
+          "y": 90
         }
       }
     ]
@@ -4114,23 +3644,13 @@
     "file": "blocks/b_collision_box_91.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
-    "path": "[].min.y",
-    "label": "number:-1",
-    "value": -1,
+    "path": "[].max.y",
+    "label": "number:-90",
+    "value": -90,
     "json": [
       {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
-        "min": {
-          "y": -1
+        "max": {
+          "y": -90
         }
       }
     ]
@@ -4141,23 +3661,13 @@
     "file": "blocks/b_collision_box_92.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
-    "path": "[].min.y",
-    "label": "number:90",
-    "value": 90,
+    "path": "[].max.y",
+    "label": "number:450",
+    "value": 450,
     "json": [
       {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
-        "min": {
-          "y": 90
+        "max": {
+          "y": 450
         }
       }
     ]
@@ -4168,23 +3678,13 @@
     "file": "blocks/b_collision_box_93.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
-    "path": "[].min.y",
-    "label": "number:-90",
-    "value": -90,
+    "path": "[].max.y",
+    "label": "number:45",
+    "value": 45,
     "json": [
       {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
-        "min": {
-          "y": -90
+        "max": {
+          "y": 45
         }
       }
     ]
@@ -4195,23 +3695,13 @@
     "file": "blocks/b_collision_box_94.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
-    "path": "[].min.y",
-    "label": "number:450",
-    "value": 450,
+    "path": "[].max.z",
+    "label": "number:0",
+    "value": 0,
     "json": [
       {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
-        "min": {
-          "y": 450
+        "max": {
+          "z": 0
         }
       }
     ]
@@ -4222,23 +3712,13 @@
     "file": "blocks/b_collision_box_95.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
-    "path": "[].min.y",
-    "label": "number:45",
-    "value": 45,
+    "path": "[].max.z",
+    "label": "number:0.5",
+    "value": 0.5,
     "json": [
       {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
-        "min": {
-          "y": 45
+        "max": {
+          "z": 0.5
         }
       }
     ]
@@ -4249,23 +3729,13 @@
     "file": "blocks/b_collision_box_96.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
-    "path": "[].min.z",
-    "label": "number:0",
-    "value": 0,
+    "path": "[].max.z",
+    "label": "number:1",
+    "value": 1,
     "json": [
       {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
-        "min": {
-          "z": 0
+        "max": {
+          "z": 1
         }
       }
     ]
@@ -4276,23 +3746,13 @@
     "file": "blocks/b_collision_box_97.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
-    "path": "[].min.z",
-    "label": "number:0.5",
-    "value": 0.5,
+    "path": "[].max.z",
+    "label": "number:2.25",
+    "value": 2.25,
     "json": [
       {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
-        "min": {
-          "z": 0.5
+        "max": {
+          "z": 2.25
         }
       }
     ]
@@ -4303,23 +3763,13 @@
     "file": "blocks/b_collision_box_98.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
-    "path": "[].min.z",
-    "label": "number:1",
-    "value": 1,
+    "path": "[].max.z",
+    "label": "number:30",
+    "value": 30,
     "json": [
       {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
-        "min": {
-          "z": 1
+        "max": {
+          "z": 30
         }
       }
     ]
@@ -4330,23 +3780,13 @@
     "file": "blocks/b_collision_box_99.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
-    "path": "[].min.z",
-    "label": "number:2.25",
-    "value": 2.25,
+    "path": "[].max.z",
+    "label": "number:-1",
+    "value": -1,
     "json": [
       {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
-        "min": {
-          "z": 2.25
+        "max": {
+          "z": -1
         }
       }
     ]
@@ -4357,23 +3797,13 @@
     "file": "blocks/b_collision_box_100.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
-    "path": "[].min.z",
-    "label": "number:30",
-    "value": 30,
+    "path": "[].max.z",
+    "label": "number:90",
+    "value": 90,
     "json": [
       {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
-        "min": {
-          "z": 30
+        "max": {
+          "z": 90
         }
       }
     ]
@@ -4384,23 +3814,13 @@
     "file": "blocks/b_collision_box_101.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
-    "path": "[].min.z",
-    "label": "number:-1",
-    "value": -1,
+    "path": "[].max.z",
+    "label": "number:-90",
+    "value": -90,
     "json": [
       {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
-        "min": {
-          "z": -1
+        "max": {
+          "z": -90
         }
       }
     ]
@@ -4411,23 +3831,13 @@
     "file": "blocks/b_collision_box_102.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
-    "path": "[].min.z",
-    "label": "number:90",
-    "value": 90,
+    "path": "[].max.z",
+    "label": "number:450",
+    "value": 450,
     "json": [
       {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
-        "min": {
-          "z": 90
+        "max": {
+          "z": 450
         }
       }
     ]
@@ -4438,23 +3848,13 @@
     "file": "blocks/b_collision_box_103.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
-    "path": "[].min.z",
-    "label": "number:-90",
-    "value": -90,
+    "path": "[].max.z",
+    "label": "number:45",
+    "value": 45,
     "json": [
       {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
-        "min": {
-          "z": -90
+        "max": {
+          "z": 45
         }
       }
     ]
@@ -4465,23 +3865,13 @@
     "file": "blocks/b_collision_box_104.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
-    "path": "[].min.z",
-    "label": "number:450",
-    "value": 450,
+    "path": "[].min.x",
+    "label": "number:0",
+    "value": 0,
     "json": [
       {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
         "min": {
-          "z": 450
+          "x": 0
         }
       }
     ]
@@ -4492,23 +3882,13 @@
     "file": "blocks/b_collision_box_105.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
-    "path": "[].min.z",
-    "label": "number:45",
-    "value": 45,
+    "path": "[].min.x",
+    "label": "number:0.5",
+    "value": 0.5,
     "json": [
       {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ],
         "min": {
-          "z": 45
+          "x": 0.5
         }
       }
     ]
@@ -4517,6 +3897,706 @@
     "identifier": "paletter:b_collision_box_106",
     "kind": "block",
     "file": "blocks/b_collision_box_106.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "[].min.x",
+    "label": "number:1",
+    "value": 1,
+    "json": [
+      {
+        "min": {
+          "x": 1
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_107",
+    "kind": "block",
+    "file": "blocks/b_collision_box_107.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "[].min.x",
+    "label": "number:2.25",
+    "value": 2.25,
+    "json": [
+      {
+        "min": {
+          "x": 2.25
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_108",
+    "kind": "block",
+    "file": "blocks/b_collision_box_108.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "[].min.x",
+    "label": "number:30",
+    "value": 30,
+    "json": [
+      {
+        "min": {
+          "x": 30
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_109",
+    "kind": "block",
+    "file": "blocks/b_collision_box_109.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "[].min.x",
+    "label": "number:-1",
+    "value": -1,
+    "json": [
+      {
+        "min": {
+          "x": -1
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_110",
+    "kind": "block",
+    "file": "blocks/b_collision_box_110.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "[].min.x",
+    "label": "number:90",
+    "value": 90,
+    "json": [
+      {
+        "min": {
+          "x": 90
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_111",
+    "kind": "block",
+    "file": "blocks/b_collision_box_111.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "[].min.x",
+    "label": "number:-90",
+    "value": -90,
+    "json": [
+      {
+        "min": {
+          "x": -90
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_112",
+    "kind": "block",
+    "file": "blocks/b_collision_box_112.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "[].min.x",
+    "label": "number:450",
+    "value": 450,
+    "json": [
+      {
+        "min": {
+          "x": 450
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_113",
+    "kind": "block",
+    "file": "blocks/b_collision_box_113.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "[].min.x",
+    "label": "number:45",
+    "value": 45,
+    "json": [
+      {
+        "min": {
+          "x": 45
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_114",
+    "kind": "block",
+    "file": "blocks/b_collision_box_114.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "[].min.y",
+    "label": "number:0",
+    "value": 0,
+    "json": [
+      {
+        "min": {
+          "y": 0
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_115",
+    "kind": "block",
+    "file": "blocks/b_collision_box_115.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "[].min.y",
+    "label": "number:0.5",
+    "value": 0.5,
+    "json": [
+      {
+        "min": {
+          "y": 0.5
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_116",
+    "kind": "block",
+    "file": "blocks/b_collision_box_116.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "[].min.y",
+    "label": "number:1",
+    "value": 1,
+    "json": [
+      {
+        "min": {
+          "y": 1
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_117",
+    "kind": "block",
+    "file": "blocks/b_collision_box_117.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "[].min.y",
+    "label": "number:2.25",
+    "value": 2.25,
+    "json": [
+      {
+        "min": {
+          "y": 2.25
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_118",
+    "kind": "block",
+    "file": "blocks/b_collision_box_118.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "[].min.y",
+    "label": "number:30",
+    "value": 30,
+    "json": [
+      {
+        "min": {
+          "y": 30
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_119",
+    "kind": "block",
+    "file": "blocks/b_collision_box_119.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "[].min.y",
+    "label": "number:-1",
+    "value": -1,
+    "json": [
+      {
+        "min": {
+          "y": -1
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_120",
+    "kind": "block",
+    "file": "blocks/b_collision_box_120.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "[].min.y",
+    "label": "number:90",
+    "value": 90,
+    "json": [
+      {
+        "min": {
+          "y": 90
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_121",
+    "kind": "block",
+    "file": "blocks/b_collision_box_121.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "[].min.y",
+    "label": "number:-90",
+    "value": -90,
+    "json": [
+      {
+        "min": {
+          "y": -90
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_122",
+    "kind": "block",
+    "file": "blocks/b_collision_box_122.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "[].min.y",
+    "label": "number:450",
+    "value": 450,
+    "json": [
+      {
+        "min": {
+          "y": 450
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_123",
+    "kind": "block",
+    "file": "blocks/b_collision_box_123.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "[].min.y",
+    "label": "number:45",
+    "value": 45,
+    "json": [
+      {
+        "min": {
+          "y": 45
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_124",
+    "kind": "block",
+    "file": "blocks/b_collision_box_124.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "[].min.z",
+    "label": "number:0",
+    "value": 0,
+    "json": [
+      {
+        "min": {
+          "z": 0
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_125",
+    "kind": "block",
+    "file": "blocks/b_collision_box_125.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "[].min.z",
+    "label": "number:0.5",
+    "value": 0.5,
+    "json": [
+      {
+        "min": {
+          "z": 0.5
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_126",
+    "kind": "block",
+    "file": "blocks/b_collision_box_126.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "[].min.z",
+    "label": "number:1",
+    "value": 1,
+    "json": [
+      {
+        "min": {
+          "z": 1
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_127",
+    "kind": "block",
+    "file": "blocks/b_collision_box_127.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "[].min.z",
+    "label": "number:2.25",
+    "value": 2.25,
+    "json": [
+      {
+        "min": {
+          "z": 2.25
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_128",
+    "kind": "block",
+    "file": "blocks/b_collision_box_128.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "[].min.z",
+    "label": "number:30",
+    "value": 30,
+    "json": [
+      {
+        "min": {
+          "z": 30
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_129",
+    "kind": "block",
+    "file": "blocks/b_collision_box_129.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "[].min.z",
+    "label": "number:-1",
+    "value": -1,
+    "json": [
+      {
+        "min": {
+          "z": -1
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_130",
+    "kind": "block",
+    "file": "blocks/b_collision_box_130.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "[].min.z",
+    "label": "number:90",
+    "value": 90,
+    "json": [
+      {
+        "min": {
+          "z": 90
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_131",
+    "kind": "block",
+    "file": "blocks/b_collision_box_131.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "[].min.z",
+    "label": "number:-90",
+    "value": -90,
+    "json": [
+      {
+        "min": {
+          "z": -90
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_132",
+    "kind": "block",
+    "file": "blocks/b_collision_box_132.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "[].min.z",
+    "label": "number:450",
+    "value": 450,
+    "json": [
+      {
+        "min": {
+          "z": 450
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_133",
+    "kind": "block",
+    "file": "blocks/b_collision_box_133.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "[].min.z",
+    "label": "number:45",
+    "value": 45,
+    "json": [
+      {
+        "min": {
+          "z": 45
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_134",
+    "kind": "block",
+    "file": "blocks/b_collision_box_134.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "[].origin",
+    "label": "vec3:0,0,0",
+    "value": [
+      0,
+      0,
+      0
+    ],
+    "json": [
+      {
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          16,
+          16,
+          16
+        ]
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_135",
+    "kind": "block",
+    "file": "blocks/b_collision_box_135.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "[].origin",
+    "label": "vec3:-1,0,0",
+    "value": [
+      -1,
+      0,
+      0
+    ],
+    "json": [
+      {
+        "origin": [
+          -1,
+          0,
+          0
+        ],
+        "size": [
+          16,
+          16,
+          16
+        ]
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_136",
+    "kind": "block",
+    "file": "blocks/b_collision_box_136.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "[].origin",
+    "label": "vec3:0,-1,0",
+    "value": [
+      0,
+      -1,
+      0
+    ],
+    "json": [
+      {
+        "origin": [
+          0,
+          -1,
+          0
+        ],
+        "size": [
+          16,
+          16,
+          16
+        ]
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_137",
+    "kind": "block",
+    "file": "blocks/b_collision_box_137.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "[].origin",
+    "label": "vec3:0,0,-1",
+    "value": [
+      0,
+      0,
+      -1
+    ],
+    "json": [
+      {
+        "origin": [
+          0,
+          0,
+          -1
+        ],
+        "size": [
+          16,
+          16,
+          16
+        ]
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_138",
+    "kind": "block",
+    "file": "blocks/b_collision_box_138.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "[].origin",
+    "label": "vec3:16,24,16",
+    "value": [
+      16,
+      24,
+      16
+    ],
+    "json": [
+      {
+        "origin": [
+          16,
+          24,
+          16
+        ],
+        "size": [
+          16,
+          16,
+          16
+        ]
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_139",
+    "kind": "block",
+    "file": "blocks/b_collision_box_139.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "[].origin",
+    "label": "vec3:17,24,16",
+    "value": [
+      17,
+      24,
+      16
+    ],
+    "json": [
+      {
+        "origin": [
+          17,
+          24,
+          16
+        ],
+        "size": [
+          16,
+          16,
+          16
+        ]
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_140",
+    "kind": "block",
+    "file": "blocks/b_collision_box_140.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "[].origin",
+    "label": "vec3:16,25,16",
+    "value": [
+      16,
+      25,
+      16
+    ],
+    "json": [
+      {
+        "origin": [
+          16,
+          25,
+          16
+        ],
+        "size": [
+          16,
+          16,
+          16
+        ]
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_141",
+    "kind": "block",
+    "file": "blocks/b_collision_box_141.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "[].origin",
+    "label": "vec3:16,24,17",
+    "value": [
+      16,
+      24,
+      17
+    ],
+    "json": [
+      {
+        "origin": [
+          16,
+          24,
+          17
+        ],
+        "size": [
+          16,
+          16,
+          16
+        ]
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_142",
+    "kind": "block",
+    "file": "blocks/b_collision_box_142.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].origin",
@@ -4540,9 +4620,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_107",
+    "identifier": "paletter:b_collision_box_143",
     "kind": "block",
-    "file": "blocks/b_collision_box_107.json",
+    "file": "blocks/b_collision_box_143.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].origin",
@@ -4570,9 +4650,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_108",
+    "identifier": "paletter:b_collision_box_144",
     "kind": "block",
-    "file": "blocks/b_collision_box_108.json",
+    "file": "blocks/b_collision_box_144.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].origin",
@@ -4598,9 +4678,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_109",
+    "identifier": "paletter:b_collision_box_145",
     "kind": "block",
-    "file": "blocks/b_collision_box_109.json",
+    "file": "blocks/b_collision_box_145.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].origin",
@@ -4626,37 +4706,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_110",
+    "identifier": "paletter:b_collision_box_146",
     "kind": "block",
-    "file": "blocks/b_collision_box_110.json",
-    "component": "block:minecraft:collision_box",
-    "role": "field",
-    "path": "[].origin",
-    "label": "vec3:0,0,0",
-    "value": [
-      0,
-      0,
-      0
-    ],
-    "json": [
-      {
-        "origin": [
-          0,
-          0,
-          0
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ]
-      }
-    ]
-  },
-  {
-    "identifier": "paletter:b_collision_box_111",
-    "kind": "block",
-    "file": "blocks/b_collision_box_111.json",
+    "file": "blocks/b_collision_box_146.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].origin",
@@ -4682,9 +4734,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_112",
+    "identifier": "paletter:b_collision_box_147",
     "kind": "block",
-    "file": "blocks/b_collision_box_112.json",
+    "file": "blocks/b_collision_box_147.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].origin",
@@ -4710,9 +4762,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_113",
+    "identifier": "paletter:b_collision_box_148",
     "kind": "block",
-    "file": "blocks/b_collision_box_113.json",
+    "file": "blocks/b_collision_box_148.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].origin",
@@ -4730,9 +4782,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_114",
+    "identifier": "paletter:b_collision_box_149",
     "kind": "block",
-    "file": "blocks/b_collision_box_114.json",
+    "file": "blocks/b_collision_box_149.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].origin.x",
@@ -4752,9 +4804,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_115",
+    "identifier": "paletter:b_collision_box_150",
     "kind": "block",
-    "file": "blocks/b_collision_box_115.json",
+    "file": "blocks/b_collision_box_150.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].origin.x",
@@ -4774,9 +4826,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_116",
+    "identifier": "paletter:b_collision_box_151",
     "kind": "block",
-    "file": "blocks/b_collision_box_116.json",
+    "file": "blocks/b_collision_box_151.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].origin.x",
@@ -4796,9 +4848,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_117",
+    "identifier": "paletter:b_collision_box_152",
     "kind": "block",
-    "file": "blocks/b_collision_box_117.json",
+    "file": "blocks/b_collision_box_152.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].origin.x",
@@ -4818,9 +4870,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_118",
+    "identifier": "paletter:b_collision_box_153",
     "kind": "block",
-    "file": "blocks/b_collision_box_118.json",
+    "file": "blocks/b_collision_box_153.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].origin.x",
@@ -4840,9 +4892,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_119",
+    "identifier": "paletter:b_collision_box_154",
     "kind": "block",
-    "file": "blocks/b_collision_box_119.json",
+    "file": "blocks/b_collision_box_154.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].origin.x",
@@ -4862,9 +4914,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_120",
+    "identifier": "paletter:b_collision_box_155",
     "kind": "block",
-    "file": "blocks/b_collision_box_120.json",
+    "file": "blocks/b_collision_box_155.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].origin.x",
@@ -4884,9 +4936,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_121",
+    "identifier": "paletter:b_collision_box_156",
     "kind": "block",
-    "file": "blocks/b_collision_box_121.json",
+    "file": "blocks/b_collision_box_156.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].origin.x",
@@ -4906,9 +4958,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_122",
+    "identifier": "paletter:b_collision_box_157",
     "kind": "block",
-    "file": "blocks/b_collision_box_122.json",
+    "file": "blocks/b_collision_box_157.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].origin.x",
@@ -4928,9 +4980,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_123",
+    "identifier": "paletter:b_collision_box_158",
     "kind": "block",
-    "file": "blocks/b_collision_box_123.json",
+    "file": "blocks/b_collision_box_158.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].origin.x",
@@ -4950,9 +5002,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_124",
+    "identifier": "paletter:b_collision_box_159",
     "kind": "block",
-    "file": "blocks/b_collision_box_124.json",
+    "file": "blocks/b_collision_box_159.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].origin.y",
@@ -4972,9 +5024,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_125",
+    "identifier": "paletter:b_collision_box_160",
     "kind": "block",
-    "file": "blocks/b_collision_box_125.json",
+    "file": "blocks/b_collision_box_160.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].origin.y",
@@ -4994,9 +5046,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_126",
+    "identifier": "paletter:b_collision_box_161",
     "kind": "block",
-    "file": "blocks/b_collision_box_126.json",
+    "file": "blocks/b_collision_box_161.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].origin.y",
@@ -5016,9 +5068,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_127",
+    "identifier": "paletter:b_collision_box_162",
     "kind": "block",
-    "file": "blocks/b_collision_box_127.json",
+    "file": "blocks/b_collision_box_162.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].origin.y",
@@ -5038,9 +5090,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_128",
+    "identifier": "paletter:b_collision_box_163",
     "kind": "block",
-    "file": "blocks/b_collision_box_128.json",
+    "file": "blocks/b_collision_box_163.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].origin.y",
@@ -5060,9 +5112,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_129",
+    "identifier": "paletter:b_collision_box_164",
     "kind": "block",
-    "file": "blocks/b_collision_box_129.json",
+    "file": "blocks/b_collision_box_164.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].origin.y",
@@ -5082,9 +5134,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_130",
+    "identifier": "paletter:b_collision_box_165",
     "kind": "block",
-    "file": "blocks/b_collision_box_130.json",
+    "file": "blocks/b_collision_box_165.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].origin.y",
@@ -5104,9 +5156,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_131",
+    "identifier": "paletter:b_collision_box_166",
     "kind": "block",
-    "file": "blocks/b_collision_box_131.json",
+    "file": "blocks/b_collision_box_166.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].origin.y",
@@ -5126,9 +5178,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_132",
+    "identifier": "paletter:b_collision_box_167",
     "kind": "block",
-    "file": "blocks/b_collision_box_132.json",
+    "file": "blocks/b_collision_box_167.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].origin.y",
@@ -5148,9 +5200,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_133",
+    "identifier": "paletter:b_collision_box_168",
     "kind": "block",
-    "file": "blocks/b_collision_box_133.json",
+    "file": "blocks/b_collision_box_168.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].origin.y",
@@ -5170,9 +5222,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_134",
+    "identifier": "paletter:b_collision_box_169",
     "kind": "block",
-    "file": "blocks/b_collision_box_134.json",
+    "file": "blocks/b_collision_box_169.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].origin.z",
@@ -5192,9 +5244,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_135",
+    "identifier": "paletter:b_collision_box_170",
     "kind": "block",
-    "file": "blocks/b_collision_box_135.json",
+    "file": "blocks/b_collision_box_170.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].origin.z",
@@ -5214,9 +5266,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_136",
+    "identifier": "paletter:b_collision_box_171",
     "kind": "block",
-    "file": "blocks/b_collision_box_136.json",
+    "file": "blocks/b_collision_box_171.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].origin.z",
@@ -5236,9 +5288,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_137",
+    "identifier": "paletter:b_collision_box_172",
     "kind": "block",
-    "file": "blocks/b_collision_box_137.json",
+    "file": "blocks/b_collision_box_172.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].origin.z",
@@ -5258,9 +5310,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_138",
+    "identifier": "paletter:b_collision_box_173",
     "kind": "block",
-    "file": "blocks/b_collision_box_138.json",
+    "file": "blocks/b_collision_box_173.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].origin.z",
@@ -5280,9 +5332,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_139",
+    "identifier": "paletter:b_collision_box_174",
     "kind": "block",
-    "file": "blocks/b_collision_box_139.json",
+    "file": "blocks/b_collision_box_174.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].origin.z",
@@ -5302,9 +5354,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_140",
+    "identifier": "paletter:b_collision_box_175",
     "kind": "block",
-    "file": "blocks/b_collision_box_140.json",
+    "file": "blocks/b_collision_box_175.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].origin.z",
@@ -5324,9 +5376,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_141",
+    "identifier": "paletter:b_collision_box_176",
     "kind": "block",
-    "file": "blocks/b_collision_box_141.json",
+    "file": "blocks/b_collision_box_176.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].origin.z",
@@ -5346,9 +5398,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_142",
+    "identifier": "paletter:b_collision_box_177",
     "kind": "block",
-    "file": "blocks/b_collision_box_142.json",
+    "file": "blocks/b_collision_box_177.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].origin.z",
@@ -5368,9 +5420,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_143",
+    "identifier": "paletter:b_collision_box_178",
     "kind": "block",
-    "file": "blocks/b_collision_box_143.json",
+    "file": "blocks/b_collision_box_178.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].origin.z",
@@ -5390,9 +5442,233 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_144",
+    "identifier": "paletter:b_collision_box_179",
     "kind": "block",
-    "file": "blocks/b_collision_box_144.json",
+    "file": "blocks/b_collision_box_179.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "[].size",
+    "label": "vec3:0,0,0",
+    "value": [
+      0,
+      0,
+      0
+    ],
+    "json": [
+      {
+        "origin": [
+          -8,
+          0,
+          -8
+        ],
+        "size": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_180",
+    "kind": "block",
+    "file": "blocks/b_collision_box_180.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "[].size",
+    "label": "vec3:-1,0,0",
+    "value": [
+      -1,
+      0,
+      0
+    ],
+    "json": [
+      {
+        "origin": [
+          -8,
+          0,
+          -8
+        ],
+        "size": [
+          -1,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_181",
+    "kind": "block",
+    "file": "blocks/b_collision_box_181.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "[].size",
+    "label": "vec3:0,-1,0",
+    "value": [
+      0,
+      -1,
+      0
+    ],
+    "json": [
+      {
+        "origin": [
+          -8,
+          0,
+          -8
+        ],
+        "size": [
+          0,
+          -1,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_182",
+    "kind": "block",
+    "file": "blocks/b_collision_box_182.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "[].size",
+    "label": "vec3:0,0,-1",
+    "value": [
+      0,
+      0,
+      -1
+    ],
+    "json": [
+      {
+        "origin": [
+          -8,
+          0,
+          -8
+        ],
+        "size": [
+          0,
+          0,
+          -1
+        ]
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_183",
+    "kind": "block",
+    "file": "blocks/b_collision_box_183.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "[].size",
+    "label": "vec3:16,24,16",
+    "value": [
+      16,
+      24,
+      16
+    ],
+    "json": [
+      {
+        "origin": [
+          -8,
+          0,
+          -8
+        ],
+        "size": [
+          16,
+          24,
+          16
+        ]
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_184",
+    "kind": "block",
+    "file": "blocks/b_collision_box_184.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "[].size",
+    "label": "vec3:17,24,16",
+    "value": [
+      17,
+      24,
+      16
+    ],
+    "json": [
+      {
+        "origin": [
+          -8,
+          0,
+          -8
+        ],
+        "size": [
+          17,
+          24,
+          16
+        ]
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_185",
+    "kind": "block",
+    "file": "blocks/b_collision_box_185.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "[].size",
+    "label": "vec3:16,25,16",
+    "value": [
+      16,
+      25,
+      16
+    ],
+    "json": [
+      {
+        "origin": [
+          -8,
+          0,
+          -8
+        ],
+        "size": [
+          16,
+          25,
+          16
+        ]
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_186",
+    "kind": "block",
+    "file": "blocks/b_collision_box_186.json",
+    "component": "block:minecraft:collision_box",
+    "role": "field",
+    "path": "[].size",
+    "label": "vec3:16,24,17",
+    "value": [
+      16,
+      24,
+      17
+    ],
+    "json": [
+      {
+        "origin": [
+          -8,
+          0,
+          -8
+        ],
+        "size": [
+          16,
+          24,
+          17
+        ]
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_187",
+    "kind": "block",
+    "file": "blocks/b_collision_box_187.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].size",
@@ -5416,9 +5692,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_145",
+    "identifier": "paletter:b_collision_box_188",
     "kind": "block",
-    "file": "blocks/b_collision_box_145.json",
+    "file": "blocks/b_collision_box_188.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].size",
@@ -5446,9 +5722,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_146",
+    "identifier": "paletter:b_collision_box_189",
     "kind": "block",
-    "file": "blocks/b_collision_box_146.json",
+    "file": "blocks/b_collision_box_189.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].size",
@@ -5474,9 +5750,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_147",
+    "identifier": "paletter:b_collision_box_190",
     "kind": "block",
-    "file": "blocks/b_collision_box_147.json",
+    "file": "blocks/b_collision_box_190.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].size",
@@ -5502,37 +5778,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_148",
+    "identifier": "paletter:b_collision_box_191",
     "kind": "block",
-    "file": "blocks/b_collision_box_148.json",
-    "component": "block:minecraft:collision_box",
-    "role": "field",
-    "path": "[].size",
-    "label": "vec3:0,0,0",
-    "value": [
-      0,
-      0,
-      0
-    ],
-    "json": [
-      {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          0,
-          0,
-          0
-        ]
-      }
-    ]
-  },
-  {
-    "identifier": "paletter:b_collision_box_149",
-    "kind": "block",
-    "file": "blocks/b_collision_box_149.json",
+    "file": "blocks/b_collision_box_191.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].size",
@@ -5558,9 +5806,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_150",
+    "identifier": "paletter:b_collision_box_192",
     "kind": "block",
-    "file": "blocks/b_collision_box_150.json",
+    "file": "blocks/b_collision_box_192.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].size",
@@ -5586,9 +5834,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_151",
+    "identifier": "paletter:b_collision_box_193",
     "kind": "block",
-    "file": "blocks/b_collision_box_151.json",
+    "file": "blocks/b_collision_box_193.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].size",
@@ -5606,9 +5854,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_152",
+    "identifier": "paletter:b_collision_box_194",
     "kind": "block",
-    "file": "blocks/b_collision_box_152.json",
+    "file": "blocks/b_collision_box_194.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].size.x",
@@ -5628,9 +5876,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_153",
+    "identifier": "paletter:b_collision_box_195",
     "kind": "block",
-    "file": "blocks/b_collision_box_153.json",
+    "file": "blocks/b_collision_box_195.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].size.x",
@@ -5650,9 +5898,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_154",
+    "identifier": "paletter:b_collision_box_196",
     "kind": "block",
-    "file": "blocks/b_collision_box_154.json",
+    "file": "blocks/b_collision_box_196.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].size.x",
@@ -5672,9 +5920,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_155",
+    "identifier": "paletter:b_collision_box_197",
     "kind": "block",
-    "file": "blocks/b_collision_box_155.json",
+    "file": "blocks/b_collision_box_197.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].size.x",
@@ -5694,9 +5942,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_156",
+    "identifier": "paletter:b_collision_box_198",
     "kind": "block",
-    "file": "blocks/b_collision_box_156.json",
+    "file": "blocks/b_collision_box_198.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].size.x",
@@ -5716,9 +5964,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_157",
+    "identifier": "paletter:b_collision_box_199",
     "kind": "block",
-    "file": "blocks/b_collision_box_157.json",
+    "file": "blocks/b_collision_box_199.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].size.x",
@@ -5738,9 +5986,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_158",
+    "identifier": "paletter:b_collision_box_200",
     "kind": "block",
-    "file": "blocks/b_collision_box_158.json",
+    "file": "blocks/b_collision_box_200.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].size.x",
@@ -5760,9 +6008,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_159",
+    "identifier": "paletter:b_collision_box_201",
     "kind": "block",
-    "file": "blocks/b_collision_box_159.json",
+    "file": "blocks/b_collision_box_201.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].size.x",
@@ -5782,9 +6030,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_160",
+    "identifier": "paletter:b_collision_box_202",
     "kind": "block",
-    "file": "blocks/b_collision_box_160.json",
+    "file": "blocks/b_collision_box_202.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].size.x",
@@ -5804,9 +6052,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_161",
+    "identifier": "paletter:b_collision_box_203",
     "kind": "block",
-    "file": "blocks/b_collision_box_161.json",
+    "file": "blocks/b_collision_box_203.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].size.x",
@@ -5826,9 +6074,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_162",
+    "identifier": "paletter:b_collision_box_204",
     "kind": "block",
-    "file": "blocks/b_collision_box_162.json",
+    "file": "blocks/b_collision_box_204.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].size.y",
@@ -5848,9 +6096,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_163",
+    "identifier": "paletter:b_collision_box_205",
     "kind": "block",
-    "file": "blocks/b_collision_box_163.json",
+    "file": "blocks/b_collision_box_205.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].size.y",
@@ -5870,9 +6118,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_164",
+    "identifier": "paletter:b_collision_box_206",
     "kind": "block",
-    "file": "blocks/b_collision_box_164.json",
+    "file": "blocks/b_collision_box_206.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].size.y",
@@ -5892,9 +6140,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_165",
+    "identifier": "paletter:b_collision_box_207",
     "kind": "block",
-    "file": "blocks/b_collision_box_165.json",
+    "file": "blocks/b_collision_box_207.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].size.y",
@@ -5914,9 +6162,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_166",
+    "identifier": "paletter:b_collision_box_208",
     "kind": "block",
-    "file": "blocks/b_collision_box_166.json",
+    "file": "blocks/b_collision_box_208.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].size.y",
@@ -5936,9 +6184,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_167",
+    "identifier": "paletter:b_collision_box_209",
     "kind": "block",
-    "file": "blocks/b_collision_box_167.json",
+    "file": "blocks/b_collision_box_209.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].size.y",
@@ -5958,9 +6206,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_168",
+    "identifier": "paletter:b_collision_box_210",
     "kind": "block",
-    "file": "blocks/b_collision_box_168.json",
+    "file": "blocks/b_collision_box_210.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].size.y",
@@ -5980,9 +6228,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_169",
+    "identifier": "paletter:b_collision_box_211",
     "kind": "block",
-    "file": "blocks/b_collision_box_169.json",
+    "file": "blocks/b_collision_box_211.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].size.y",
@@ -6002,9 +6250,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_170",
+    "identifier": "paletter:b_collision_box_212",
     "kind": "block",
-    "file": "blocks/b_collision_box_170.json",
+    "file": "blocks/b_collision_box_212.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].size.y",
@@ -6024,9 +6272,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_171",
+    "identifier": "paletter:b_collision_box_213",
     "kind": "block",
-    "file": "blocks/b_collision_box_171.json",
+    "file": "blocks/b_collision_box_213.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].size.y",
@@ -6046,9 +6294,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_172",
+    "identifier": "paletter:b_collision_box_214",
     "kind": "block",
-    "file": "blocks/b_collision_box_172.json",
+    "file": "blocks/b_collision_box_214.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].size.z",
@@ -6068,9 +6316,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_173",
+    "identifier": "paletter:b_collision_box_215",
     "kind": "block",
-    "file": "blocks/b_collision_box_173.json",
+    "file": "blocks/b_collision_box_215.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].size.z",
@@ -6090,9 +6338,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_174",
+    "identifier": "paletter:b_collision_box_216",
     "kind": "block",
-    "file": "blocks/b_collision_box_174.json",
+    "file": "blocks/b_collision_box_216.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].size.z",
@@ -6112,9 +6360,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_175",
+    "identifier": "paletter:b_collision_box_217",
     "kind": "block",
-    "file": "blocks/b_collision_box_175.json",
+    "file": "blocks/b_collision_box_217.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].size.z",
@@ -6134,9 +6382,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_176",
+    "identifier": "paletter:b_collision_box_218",
     "kind": "block",
-    "file": "blocks/b_collision_box_176.json",
+    "file": "blocks/b_collision_box_218.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].size.z",
@@ -6156,9 +6404,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_177",
+    "identifier": "paletter:b_collision_box_219",
     "kind": "block",
-    "file": "blocks/b_collision_box_177.json",
+    "file": "blocks/b_collision_box_219.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].size.z",
@@ -6178,9 +6426,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_178",
+    "identifier": "paletter:b_collision_box_220",
     "kind": "block",
-    "file": "blocks/b_collision_box_178.json",
+    "file": "blocks/b_collision_box_220.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].size.z",
@@ -6200,9 +6448,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_179",
+    "identifier": "paletter:b_collision_box_221",
     "kind": "block",
-    "file": "blocks/b_collision_box_179.json",
+    "file": "blocks/b_collision_box_221.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].size.z",
@@ -6222,9 +6470,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_180",
+    "identifier": "paletter:b_collision_box_222",
     "kind": "block",
-    "file": "blocks/b_collision_box_180.json",
+    "file": "blocks/b_collision_box_222.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].size.z",
@@ -6244,9 +6492,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_181",
+    "identifier": "paletter:b_collision_box_223",
     "kind": "block",
-    "file": "blocks/b_collision_box_181.json",
+    "file": "blocks/b_collision_box_223.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[].size.z",
@@ -6266,9 +6514,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_182",
+    "identifier": "paletter:b_collision_box_224",
     "kind": "block",
-    "file": "blocks/b_collision_box_182.json",
+    "file": "blocks/b_collision_box_224.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[]",
@@ -6301,9 +6549,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_183",
+    "identifier": "paletter:b_collision_box_225",
     "kind": "block",
-    "file": "blocks/b_collision_box_183.json",
+    "file": "blocks/b_collision_box_225.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[]",
@@ -6336,9 +6584,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_184",
+    "identifier": "paletter:b_collision_box_226",
     "kind": "block",
-    "file": "blocks/b_collision_box_184.json",
+    "file": "blocks/b_collision_box_226.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[]",
@@ -6371,9 +6619,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_185",
+    "identifier": "paletter:b_collision_box_227",
     "kind": "block",
-    "file": "blocks/b_collision_box_185.json",
+    "file": "blocks/b_collision_box_227.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[]",
@@ -6406,9 +6654,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_186",
+    "identifier": "paletter:b_collision_box_228",
     "kind": "block",
-    "file": "blocks/b_collision_box_186.json",
+    "file": "blocks/b_collision_box_228.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[]",
@@ -6441,9 +6689,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_187",
+    "identifier": "paletter:b_collision_box_229",
     "kind": "block",
-    "file": "blocks/b_collision_box_187.json",
+    "file": "blocks/b_collision_box_229.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[]",
@@ -6476,9 +6724,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_188",
+    "identifier": "paletter:b_collision_box_230",
     "kind": "block",
-    "file": "blocks/b_collision_box_188.json",
+    "file": "blocks/b_collision_box_230.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[]",
@@ -6511,9 +6759,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_189",
+    "identifier": "paletter:b_collision_box_231",
     "kind": "block",
-    "file": "blocks/b_collision_box_189.json",
+    "file": "blocks/b_collision_box_231.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[]",
@@ -6546,9 +6794,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_190",
+    "identifier": "paletter:b_collision_box_232",
     "kind": "block",
-    "file": "blocks/b_collision_box_190.json",
+    "file": "blocks/b_collision_box_232.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[]",
@@ -6581,9 +6829,9 @@
     ]
   },
   {
-    "identifier": "paletter:b_collision_box_191",
+    "identifier": "paletter:b_collision_box_233",
     "kind": "block",
-    "file": "blocks/b_collision_box_191.json",
+    "file": "blocks/b_collision_box_233.json",
     "component": "block:minecraft:collision_box",
     "role": "field",
     "path": "[]",
@@ -6611,6 +6859,61 @@
           4,
           1,
           2
+        ]
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_234",
+    "kind": "block",
+    "file": "blocks/b_collision_box_234.json",
+    "component": "block:minecraft:collision_box",
+    "role": "forms",
+    "path": "[]",
+    "label": "object:origin size min max",
+    "value": {
+      "origin": [
+        -8,
+        0,
+        -8
+      ],
+      "size": [
+        16,
+        16,
+        16
+      ],
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        16,
+        24,
+        16
+      ]
+    },
+    "json": [
+      {
+        "origin": [
+          -8,
+          0,
+          -8
+        ],
+        "size": [
+          16,
+          16,
+          16
+        ],
+        "min": [
+          0,
+          0,
+          0
+        ],
+        "max": [
+          16,
+          24,
+          16
         ]
       }
     ]

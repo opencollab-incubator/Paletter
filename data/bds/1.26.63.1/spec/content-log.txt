@@ -61,87 +61,75 @@ ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_breat
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_breathability_7.json |  -> components -> minecraft:breathability: member "minecraft:breathability" is deprecated
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_chest_obstruction_3.json |  -> components -> minecraft:chest_obstruction -> obstruction_rule: This value is bound to 'Chest Obstruction rule' and expects one of the following strings: 'always', 'never', 'shape'. Found: 'paletter_invalid'
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_100.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_100.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_100.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_101.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_101.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_101.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_102.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_102.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_102.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_103.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_103.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_104.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_104.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_105.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_105.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_106.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_106.json |  -> components -> minecraft:collision_box[0] -> origin: Expected [x, y, z].
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_107.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_107.json |  -> components -> minecraft:collision_box[0] -> origin: Expected [x, y, z].
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_108.json |  -> components -> minecraft:collision_box: Invalid box boundsThe area covered by all boxes must be within Vec3(0,0,0) to Vec3(16,24,16)
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_103.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_104.json | Upcoming Creator Features experiment is required to use "min"/"max" in "minecraft:collision_box" from version 1.26.60 and after
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_105.json | Upcoming Creator Features experiment is required to use "min"/"max" in "minecraft:collision_box" from version 1.26.60 and after
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_106.json | Upcoming Creator Features experiment is required to use "min"/"max" in "minecraft:collision_box" from version 1.26.60 and after
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_107.json | Upcoming Creator Features experiment is required to use "min"/"max" in "minecraft:collision_box" from version 1.26.60 and after
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_108.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_109.json |  -> components -> minecraft:collision_box: Invalid box boundsThe area covered by all boxes must be within Vec3(0,0,0) to Vec3(16,24,16)
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_108.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_109.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_110.json |  -> components -> minecraft:collision_box: Invalid box boundsThe area covered by all boxes must be within Vec3(0,0,0) to Vec3(16,24,16)
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_109.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_110.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_110.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_111.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_111.json |  -> components -> minecraft:collision_box[0] -> origin: Expected [x, y, z].
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_112.json |  -> components -> minecraft:collision_box: Invalid box boundsThe area covered by all boxes must be within Vec3(0,0,0) to Vec3(16,24,16)
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_111.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_112.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_113.json |  -> components -> minecraft:collision_box: Invalid box boundsThe area covered by all boxes must be within Vec3(0,0,0) to Vec3(16,24,16)
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_112.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_113.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_114.json |  -> components -> minecraft:collision_box: Invalid box boundsThe area covered by all boxes must be within Vec3(0,0,0) to Vec3(16,24,16)
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_114.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_115.json |  -> components -> minecraft:collision_box: Invalid box boundsThe area covered by all boxes must be within Vec3(0,0,0) to Vec3(16,24,16)
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_115.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_116.json |  -> components -> minecraft:collision_box: Invalid box boundsThe area covered by all boxes must be within Vec3(0,0,0) to Vec3(16,24,16)
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_116.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_117.json |  -> components -> minecraft:collision_box: Invalid box boundsThe area covered by all boxes must be within Vec3(0,0,0) to Vec3(16,24,16)
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_117.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_113.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_114.json | Upcoming Creator Features experiment is required to use "min"/"max" in "minecraft:collision_box" from version 1.26.60 and after
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_115.json | Upcoming Creator Features experiment is required to use "min"/"max" in "minecraft:collision_box" from version 1.26.60 and after
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_116.json | Upcoming Creator Features experiment is required to use "min"/"max" in "minecraft:collision_box" from version 1.26.60 and after
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_117.json | Upcoming Creator Features experiment is required to use "min"/"max" in "minecraft:collision_box" from version 1.26.60 and after
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_118.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_118.json |  -> components -> minecraft:collision_box[0] -> origin: Expected [x, y, z].
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_119.json |  -> components -> minecraft:collision_box: Invalid box boundsThe area covered by all boxes must be within Vec3(0,0,0) to Vec3(16,24,16)
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_118.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_119.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_119.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_12.json |  -> components -> minecraft:collision_box: invalid numeric value
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_12.json |  -> components -> minecraft:collision_box: too many input elements, expected no more than 16
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_120.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_120.json |  -> components -> minecraft:collision_box[0] -> origin: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_120.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_121.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_121.json |  -> components -> minecraft:collision_box[0] -> origin: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_121.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_122.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_122.json |  -> components -> minecraft:collision_box[0] -> origin: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_122.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_123.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_123.json |  -> components -> minecraft:collision_box[0] -> origin: Expected [x, y, z].
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_124.json |  -> components -> minecraft:collision_box: Invalid box boundsThe area covered by all boxes must be within Vec3(0,0,0) to Vec3(16,24,16)
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_124.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_125.json |  -> components -> minecraft:collision_box: Invalid box boundsThe area covered by all boxes must be within Vec3(0,0,0) to Vec3(16,24,16)
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_125.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_126.json |  -> components -> minecraft:collision_box: Invalid box boundsThe area covered by all boxes must be within Vec3(0,0,0) to Vec3(16,24,16)
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_126.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_127.json |  -> components -> minecraft:collision_box: Invalid box boundsThe area covered by all boxes must be within Vec3(0,0,0) to Vec3(16,24,16)
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_127.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_123.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_124.json | Upcoming Creator Features experiment is required to use "min"/"max" in "minecraft:collision_box" from version 1.26.60 and after
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_125.json | Upcoming Creator Features experiment is required to use "min"/"max" in "minecraft:collision_box" from version 1.26.60 and after
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_126.json | Upcoming Creator Features experiment is required to use "min"/"max" in "minecraft:collision_box" from version 1.26.60 and after
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_127.json | Upcoming Creator Features experiment is required to use "min"/"max" in "minecraft:collision_box" from version 1.26.60 and after
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_128.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_128.json |  -> components -> minecraft:collision_box[0] -> origin: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_128.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_129.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_129.json |  -> components -> minecraft:collision_box[0] -> origin: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_129.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_130.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_130.json |  -> components -> minecraft:collision_box[0] -> origin: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_130.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_131.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_131.json |  -> components -> minecraft:collision_box[0] -> origin: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_131.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_132.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_132.json |  -> components -> minecraft:collision_box[0] -> origin: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_132.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_133.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_133.json |  -> components -> minecraft:collision_box[0] -> origin: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_133.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_134.json |  -> components -> minecraft:collision_box: Invalid box boundsThe area covered by all boxes must be within Vec3(0,0,0) to Vec3(16,24,16)
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_134.json |  -> components -> minecraft:collision_box: invalid numeric value
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_135.json |  -> components -> minecraft:collision_box: Invalid box boundsThe area covered by all boxes must be within Vec3(0,0,0) to Vec3(16,24,16)
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_135.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_136.json |  -> components -> minecraft:collision_box: Invalid box boundsThe area covered by all boxes must be within Vec3(0,0,0) to Vec3(16,24,16)
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_136.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_136.json |  -> components -> minecraft:collision_box[0] -> origin: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_137.json |  -> components -> minecraft:collision_box: Invalid box boundsThe area covered by all boxes must be within Vec3(0,0,0) to Vec3(16,24,16)
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_137.json |  -> components -> minecraft:collision_box: invalid numeric value
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_138.json |  -> components -> minecraft:collision_box: invalid numeric value
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_138.json |  -> components -> minecraft:collision_box[0] -> origin: Expected [x, y, z].
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_139.json |  -> components -> minecraft:collision_box: Invalid box boundsThe area covered by all boxes must be within Vec3(0,0,0) to Vec3(16,24,16)
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_139.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_139.json |  -> components -> minecraft:collision_box[0] -> origin: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_140.json |  -> components -> minecraft:collision_box: invalid numeric value
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_140.json |  -> components -> minecraft:collision_box[0] -> origin: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_141.json |  -> components -> minecraft:collision_box: invalid numeric value
@@ -150,234 +138,296 @@ ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_colli
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_142.json |  -> components -> minecraft:collision_box[0] -> origin: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_143.json |  -> components -> minecraft:collision_box: invalid numeric value
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_143.json |  -> components -> minecraft:collision_box[0] -> origin: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_144.json |  -> components -> minecraft:collision_box: Invalid box boundsThe area covered by all boxes must be within Vec3(0,0,0) to Vec3(16,24,16)
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_144.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_144.json |  -> components -> minecraft:collision_box[0] -> size: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_145.json |  -> components -> minecraft:collision_box: Invalid box boundsThe area covered by all boxes must be within Vec3(0,0,0) to Vec3(16,24,16)
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_145.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_145.json |  -> components -> minecraft:collision_box[0] -> size: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_146.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_146.json |  -> components -> minecraft:collision_box[0] -> origin: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_147.json |  -> components -> minecraft:collision_box: Invalid box boundsThe area covered by all boxes must be within Vec3(0,0,0) to Vec3(16,24,16)
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_147.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_148.json |  -> components -> minecraft:collision_box: Invalid box boundsThe area covered by all boxes must be within Vec3(0,0,0) to Vec3(16,24,16)
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_148.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_149.json |  -> components -> minecraft:collision_box: Invalid box boundsThe area covered by all boxes must be within Vec3(0,0,0) to Vec3(16,24,16)
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_149.json |  -> components -> minecraft:collision_box: invalid numeric value
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_15.json |  -> components -> minecraft:collision_box: expected an array
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_15.json |  -> components -> minecraft:collision_box: invalid numeric value
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_150.json |  -> components -> minecraft:collision_box: Invalid box boundsThe area covered by all boxes must be within Vec3(0,0,0) to Vec3(16,24,16)
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_150.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_151.json |  -> components -> minecraft:collision_box: Invalid box boundsThe area covered by all boxes must be within Vec3(0,0,0) to Vec3(16,24,16)
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_151.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_152.json |  -> components -> minecraft:collision_box: Invalid box boundsThe area covered by all boxes must be within Vec3(0,0,0) to Vec3(16,24,16)
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_152.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_153.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_153.json |  -> components -> minecraft:collision_box[0] -> origin: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_154.json |  -> components -> minecraft:collision_box: Invalid box boundsThe area covered by all boxes must be within Vec3(0,0,0) to Vec3(16,24,16)
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_154.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_155.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_155.json |  -> components -> minecraft:collision_box[0] -> origin: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_156.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_156.json |  -> components -> minecraft:collision_box[0] -> size: Expected [x, y, z].
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_157.json |  -> components -> minecraft:collision_box: Invalid box boundsThe area covered by all boxes must be within Vec3(0,0,0) to Vec3(16,24,16)
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_156.json |  -> components -> minecraft:collision_box[0] -> origin: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_157.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_157.json |  -> components -> minecraft:collision_box[0] -> origin: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_158.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_158.json |  -> components -> minecraft:collision_box[0] -> size: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_158.json |  -> components -> minecraft:collision_box[0] -> origin: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_159.json |  -> components -> minecraft:collision_box: Invalid box boundsThe area covered by all boxes must be within Vec3(0,0,0) to Vec3(16,24,16)
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_159.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_159.json |  -> components -> minecraft:collision_box[0] -> size: Expected [x, y, z].
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_16.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_16.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_16.json | Upcoming Creator Features experiment is required to use "min"/"max" in "minecraft:collision_box" from version 1.26.60 and after
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_160.json |  -> components -> minecraft:collision_box: Invalid box boundsThe area covered by all boxes must be within Vec3(0,0,0) to Vec3(16,24,16)
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_160.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_160.json |  -> components -> minecraft:collision_box[0] -> size: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_161.json |  -> components -> minecraft:collision_box: Invalid box boundsThe area covered by all boxes must be within Vec3(0,0,0) to Vec3(16,24,16)
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_161.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_161.json |  -> components -> minecraft:collision_box[0] -> size: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_162.json |  -> components -> minecraft:collision_box: Invalid box boundsThe area covered by all boxes must be within Vec3(0,0,0) to Vec3(16,24,16)
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_162.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_163.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_163.json |  -> components -> minecraft:collision_box[0] -> origin: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_164.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_164.json |  -> components -> minecraft:collision_box[0] -> origin: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_165.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_165.json |  -> components -> minecraft:collision_box[0] -> origin: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_166.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_166.json |  -> components -> minecraft:collision_box[0] -> size: Expected [x, y, z].
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_167.json |  -> components -> minecraft:collision_box: Invalid box boundsThe area covered by all boxes must be within Vec3(0,0,0) to Vec3(16,24,16)
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_166.json |  -> components -> minecraft:collision_box[0] -> origin: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_167.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_167.json |  -> components -> minecraft:collision_box[0] -> origin: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_168.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_168.json |  -> components -> minecraft:collision_box[0] -> size: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_168.json |  -> components -> minecraft:collision_box[0] -> origin: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_169.json |  -> components -> minecraft:collision_box: Invalid box boundsThe area covered by all boxes must be within Vec3(0,0,0) to Vec3(16,24,16)
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_169.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_169.json |  -> components -> minecraft:collision_box[0] -> size: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_17.json |  -> components -> minecraft:collision_box: invalid numeric value
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_17.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_170.json |  -> components -> minecraft:collision_box: Invalid box boundsThe area covered by all boxes must be within Vec3(0,0,0) to Vec3(16,24,16)
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_170.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_170.json |  -> components -> minecraft:collision_box[0] -> size: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_171.json |  -> components -> minecraft:collision_box: Invalid box boundsThe area covered by all boxes must be within Vec3(0,0,0) to Vec3(16,24,16)
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_171.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_171.json |  -> components -> minecraft:collision_box[0] -> size: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_172.json |  -> components -> minecraft:collision_box: Invalid box boundsThe area covered by all boxes must be within Vec3(0,0,0) to Vec3(16,24,16)
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_172.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_173.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_173.json |  -> components -> minecraft:collision_box[0] -> origin: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_174.json |  -> components -> minecraft:collision_box: Invalid box boundsThe area covered by all boxes must be within Vec3(0,0,0) to Vec3(16,24,16)
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_174.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_175.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_175.json |  -> components -> minecraft:collision_box[0] -> origin: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_176.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_176.json |  -> components -> minecraft:collision_box[0] -> size: Expected [x, y, z].
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_177.json |  -> components -> minecraft:collision_box: Invalid box boundsThe area covered by all boxes must be within Vec3(0,0,0) to Vec3(16,24,16)
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_176.json |  -> components -> minecraft:collision_box[0] -> origin: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_177.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_177.json |  -> components -> minecraft:collision_box[0] -> origin: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_178.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_178.json |  -> components -> minecraft:collision_box[0] -> size: Expected [x, y, z].
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_179.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_179.json |  -> components -> minecraft:collision_box[0] -> size: Expected [x, y, z].
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_18.json |  -> components -> minecraft:collision_box: "origin"/"size" cannot be combined with "min"/"max"
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_178.json |  -> components -> minecraft:collision_box[0] -> origin: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_18.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_18.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_180.json |  -> components -> minecraft:collision_box: Invalid box boundsThe area covered by all boxes must be within Vec3(0,0,0) to Vec3(16,24,16)
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_180.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_180.json |  -> components -> minecraft:collision_box[0] -> size: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_181.json |  -> components -> minecraft:collision_box: Invalid box boundsThe area covered by all boxes must be within Vec3(0,0,0) to Vec3(16,24,16)
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_181.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_181.json |  -> components -> minecraft:collision_box[0] -> size: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_182.json |  -> components -> minecraft:collision_box: Invalid box boundsThe area covered by all boxes must be within Vec3(0,0,0) to Vec3(16,24,16)
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_182.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_182.json |  -> components -> minecraft:collision_box[0] -> size: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_184.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_184.json |  -> components -> minecraft:collision_box[0] -> size: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_185.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_185.json |  -> components -> minecraft:collision_box[0] -> size: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_186.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_186.json |  -> components -> minecraft:collision_box[0] -> size: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_187.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_187.json |  -> components -> minecraft:collision_box[0] -> size: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_188.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_188.json |  -> components -> minecraft:collision_box[0] -> size: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_19.json |  -> components -> minecraft:collision_box: invalid numeric value
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_19.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_190.json |  -> components -> minecraft:collision_box: Invalid box boundsThe area covered by all boxes must be within Vec3(0,0,0) to Vec3(16,24,16)
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_190.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_192.json |  -> components -> minecraft:collision_box: Invalid box boundsThe area covered by all boxes must be within Vec3(0,0,0) to Vec3(16,24,16)
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_192.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_198.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_198.json |  -> components -> minecraft:collision_box[0] -> size: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_199.json |  -> components -> minecraft:collision_box: Invalid box boundsThe area covered by all boxes must be within Vec3(0,0,0) to Vec3(16,24,16)
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_199.json |  -> components -> minecraft:collision_box: invalid numeric value
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_2.json |  -> components -> minecraft:collision_box: expected an array
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_2.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_20.json |  -> components -> minecraft:collision_box: "origin"/"size" cannot be combined with "min"/"max"
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_20.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_21.json |  -> components -> minecraft:collision_box: "origin"/"size" cannot be combined with "min"/"max"
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_20.json | Upcoming Creator Features experiment is required to use "min"/"max" in "minecraft:collision_box" from version 1.26.60 and after
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_200.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_200.json |  -> components -> minecraft:collision_box[0] -> size: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_201.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_201.json |  -> components -> minecraft:collision_box[0] -> size: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_202.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_202.json |  -> components -> minecraft:collision_box[0] -> size: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_203.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_203.json |  -> components -> minecraft:collision_box[0] -> size: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_208.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_208.json |  -> components -> minecraft:collision_box[0] -> size: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_209.json |  -> components -> minecraft:collision_box: Invalid box boundsThe area covered by all boxes must be within Vec3(0,0,0) to Vec3(16,24,16)
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_209.json |  -> components -> minecraft:collision_box: invalid numeric value
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_21.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_21.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_210.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_210.json |  -> components -> minecraft:collision_box[0] -> size: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_211.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_211.json |  -> components -> minecraft:collision_box[0] -> size: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_212.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_212.json |  -> components -> minecraft:collision_box[0] -> size: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_213.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_213.json |  -> components -> minecraft:collision_box[0] -> size: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_218.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_218.json |  -> components -> minecraft:collision_box[0] -> size: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_219.json |  -> components -> minecraft:collision_box: Invalid box boundsThe area covered by all boxes must be within Vec3(0,0,0) to Vec3(16,24,16)
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_219.json |  -> components -> minecraft:collision_box: invalid numeric value
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_22.json |  -> components -> minecraft:collision_box: invalid numeric value
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_22.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_23.json |  -> components -> minecraft:collision_box: "origin"/"size" cannot be combined with "min"/"max"
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_220.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_220.json |  -> components -> minecraft:collision_box[0] -> size: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_221.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_221.json |  -> components -> minecraft:collision_box[0] -> size: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_222.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_222.json |  -> components -> minecraft:collision_box[0] -> size: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_223.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_223.json |  -> components -> minecraft:collision_box[0] -> size: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_224.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_224.json |  -> components -> minecraft:collision_box[0] -> size: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_23.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_23.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_234.json |  -> components -> minecraft:collision_box: "origin"/"size" cannot be combined with "min"/"max"
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_234.json |  -> components -> minecraft:collision_box: invalid numeric value
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_24.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_24.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_24.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_25.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_25.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_26.json |  -> components -> minecraft:collision_box: "origin"/"size" cannot be combined with "min"/"max"
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_26.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_25.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_26.json | Upcoming Creator Features experiment is required to use "min"/"max" in "minecraft:collision_box" from version 1.26.60 and after
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_27.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_27.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_28.json |  -> components -> minecraft:collision_box: "origin"/"size" cannot be combined with "min"/"max"
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_28.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_29.json |  -> components -> minecraft:collision_box: "origin"/"size" cannot be combined with "min"/"max"
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_27.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_28.json | Upcoming Creator Features experiment is required to use "min"/"max" in "minecraft:collision_box" from version 1.26.60 and after
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_29.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_30.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_30.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_31.json |  -> components -> minecraft:collision_box: "origin"/"size" cannot be combined with "min"/"max"
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_31.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_32.json |  -> components -> minecraft:collision_box: expected an array
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_29.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_30.json | Upcoming Creator Features experiment is required to use "min"/"max" in "minecraft:collision_box" from version 1.26.60 and after
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_31.json | Upcoming Creator Features experiment is required to use "min"/"max" in "minecraft:collision_box" from version 1.26.60 and after
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_32.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_33.json |  -> components -> minecraft:collision_box: expected an array
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_32.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_33.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_34.json |  -> components -> minecraft:collision_box: expected an array
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_33.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_34.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_35.json |  -> components -> minecraft:collision_box: expected an array
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_35.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_36.json |  -> components -> minecraft:collision_box: expected an array
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_34.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_35.json | Upcoming Creator Features experiment is required to use "min"/"max" in "minecraft:collision_box" from version 1.26.60 and after
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_36.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_37.json |  -> components -> minecraft:collision_box: expected an array
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_36.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_37.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_38.json |  -> components -> minecraft:collision_box: expected an array
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_37.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_38.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_39.json |  -> components -> minecraft:collision_box: expected an array
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_38.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_39.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_40.json |  -> components -> minecraft:collision_box: expected an array
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_39.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_40.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_41.json |  -> components -> minecraft:collision_box: expected an array
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_41.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_42.json |  -> components -> minecraft:collision_box: expected an array
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_40.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_41.json | Upcoming Creator Features experiment is required to use "min"/"max" in "minecraft:collision_box" from version 1.26.60 and after
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_42.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_43.json |  -> components -> minecraft:collision_box: expected an array
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_43.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_44.json |  -> components -> minecraft:collision_box: expected an array
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_42.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_43.json | Upcoming Creator Features experiment is required to use "min"/"max" in "minecraft:collision_box" from version 1.26.60 and after
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_44.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_45.json |  -> components -> minecraft:collision_box: expected an array
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_45.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_46.json |  -> components -> minecraft:collision_box: "origin"/"size" cannot be combined with "min"/"max"
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_44.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_45.json | Upcoming Creator Features experiment is required to use "min"/"max" in "minecraft:collision_box" from version 1.26.60 and after
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_46.json |  -> components -> minecraft:collision_box: expected an array
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_46.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_47.json |  -> components -> minecraft:collision_box: "origin"/"size" cannot be combined with "min"/"max"
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_47.json |  -> components -> minecraft:collision_box: expected an array
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_47.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_48.json |  -> components -> minecraft:collision_box: "origin"/"size" cannot be combined with "min"/"max"
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_48.json |  -> components -> minecraft:collision_box: expected an array
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_48.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_49.json |  -> components -> minecraft:collision_box: "origin"/"size" cannot be combined with "min"/"max"
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_49.json |  -> components -> minecraft:collision_box: expected an array
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_49.json |  -> components -> minecraft:collision_box: invalid numeric value
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_5.json |  -> components -> minecraft:collision_box: expected an array
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_5.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_50.json |  -> components -> minecraft:collision_box: expected an array
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_50.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_50.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_51.json |  -> components -> minecraft:collision_box: expected an array
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_51.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_51.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_52.json |  -> components -> minecraft:collision_box: expected an array
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_52.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_52.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_53.json |  -> components -> minecraft:collision_box: expected an array
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_53.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_53.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_54.json |  -> components -> minecraft:collision_box: expected an array
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_54.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_54.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_55.json |  -> components -> minecraft:collision_box: expected an array
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_55.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_55.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_56.json |  -> components -> minecraft:collision_box: "origin"/"size" cannot be combined with "min"/"max"
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_56.json |  -> components -> minecraft:collision_box: expected an array
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_56.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_57.json |  -> components -> minecraft:collision_box: "origin"/"size" cannot be combined with "min"/"max"
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_57.json |  -> components -> minecraft:collision_box: expected an array
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_57.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_58.json |  -> components -> minecraft:collision_box: "origin"/"size" cannot be combined with "min"/"max"
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_58.json |  -> components -> minecraft:collision_box: expected an array
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_58.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_59.json |  -> components -> minecraft:collision_box: "origin"/"size" cannot be combined with "min"/"max"
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_59.json |  -> components -> minecraft:collision_box: expected an array
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_59.json |  -> components -> minecraft:collision_box: invalid numeric value
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_6.json |  -> components -> minecraft:collision_box: expected an array
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_6.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_60.json |  -> components -> minecraft:collision_box: expected an array
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_60.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_60.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_61.json |  -> components -> minecraft:collision_box: expected an array
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_61.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_61.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_62.json |  -> components -> minecraft:collision_box: expected an array
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_62.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_62.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_63.json |  -> components -> minecraft:collision_box: expected an array
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_63.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_63.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_64.json |  -> components -> minecraft:collision_box: expected an array
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_64.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_64.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_65.json |  -> components -> minecraft:collision_box: expected an array
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_65.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_65.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_66.json |  -> components -> minecraft:collision_box: "origin"/"size" cannot be combined with "min"/"max"
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_66.json |  -> components -> minecraft:collision_box: expected an array
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_66.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_67.json |  -> components -> minecraft:collision_box: "origin"/"size" cannot be combined with "min"/"max"
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_67.json |  -> components -> minecraft:collision_box: expected an array
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_67.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_68.json |  -> components -> minecraft:collision_box: "origin"/"size" cannot be combined with "min"/"max"
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_68.json |  -> components -> minecraft:collision_box: expected an array
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_68.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_69.json |  -> components -> minecraft:collision_box: "origin"/"size" cannot be combined with "min"/"max"
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_69.json |  -> components -> minecraft:collision_box: expected an array
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_69.json |  -> components -> minecraft:collision_box: invalid numeric value
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_7.json |  -> components -> minecraft:collision_box: expected an array
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_7.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_70.json |  -> components -> minecraft:collision_box: expected an array
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_70.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_70.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_71.json |  -> components -> minecraft:collision_box: expected an array
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_71.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_71.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_72.json |  -> components -> minecraft:collision_box: expected an array
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_72.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_72.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_73.json |  -> components -> minecraft:collision_box: expected an array
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_73.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_73.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_74.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_74.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_75.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_75.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_76.json |  -> components -> minecraft:collision_box: "origin"/"size" cannot be combined with "min"/"max"
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_76.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_77.json |  -> components -> minecraft:collision_box: "origin"/"size" cannot be combined with "min"/"max"
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_77.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_78.json |  -> components -> minecraft:collision_box: "origin"/"size" cannot be combined with "min"/"max"
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_74.json | Upcoming Creator Features experiment is required to use "min"/"max" in "minecraft:collision_box" from version 1.26.60 and after
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_75.json | Upcoming Creator Features experiment is required to use "min"/"max" in "minecraft:collision_box" from version 1.26.60 and after
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_76.json | Upcoming Creator Features experiment is required to use "min"/"max" in "minecraft:collision_box" from version 1.26.60 and after
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_77.json | Upcoming Creator Features experiment is required to use "min"/"max" in "minecraft:collision_box" from version 1.26.60 and after
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_78.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_79.json |  -> components -> minecraft:collision_box: "origin"/"size" cannot be combined with "min"/"max"
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_78.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_79.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_79.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_8.json |  -> components -> minecraft:collision_box: expected an array
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_8.json |  -> components -> minecraft:collision_box: invalid numeric value
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_80.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_80.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_80.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_81.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_81.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_81.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_82.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_82.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_82.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_83.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_83.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_84.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_84.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_85.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_85.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_86.json |  -> components -> minecraft:collision_box: "origin"/"size" cannot be combined with "min"/"max"
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_86.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_87.json |  -> components -> minecraft:collision_box: "origin"/"size" cannot be combined with "min"/"max"
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_87.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_88.json |  -> components -> minecraft:collision_box: "origin"/"size" cannot be combined with "min"/"max"
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_83.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_84.json | Upcoming Creator Features experiment is required to use "min"/"max" in "minecraft:collision_box" from version 1.26.60 and after
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_85.json | Upcoming Creator Features experiment is required to use "min"/"max" in "minecraft:collision_box" from version 1.26.60 and after
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_86.json | Upcoming Creator Features experiment is required to use "min"/"max" in "minecraft:collision_box" from version 1.26.60 and after
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_87.json | Upcoming Creator Features experiment is required to use "min"/"max" in "minecraft:collision_box" from version 1.26.60 and after
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_88.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_89.json |  -> components -> minecraft:collision_box: "origin"/"size" cannot be combined with "min"/"max"
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_88.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_89.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_89.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_9.json |  -> components -> minecraft:collision_box: expected an array
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_9.json |  -> components -> minecraft:collision_box: invalid numeric value
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_90.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_90.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_90.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_91.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_91.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_91.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_92.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_92.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_92.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_93.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_93.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_94.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_94.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_95.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_95.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_96.json |  -> components -> minecraft:collision_box: "origin"/"size" cannot be combined with "min"/"max"
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_96.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_97.json |  -> components -> minecraft:collision_box: "origin"/"size" cannot be combined with "min"/"max"
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_97.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_98.json |  -> components -> minecraft:collision_box: "origin"/"size" cannot be combined with "min"/"max"
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_93.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_94.json | Upcoming Creator Features experiment is required to use "min"/"max" in "minecraft:collision_box" from version 1.26.60 and after
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_95.json | Upcoming Creator Features experiment is required to use "min"/"max" in "minecraft:collision_box" from version 1.26.60 and after
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_96.json | Upcoming Creator Features experiment is required to use "min"/"max" in "minecraft:collision_box" from version 1.26.60 and after
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_97.json | Upcoming Creator Features experiment is required to use "min"/"max" in "minecraft:collision_box" from version 1.26.60 and after
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_98.json |  -> components -> minecraft:collision_box: invalid numeric value
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_99.json |  -> components -> minecraft:collision_box: "origin"/"size" cannot be combined with "min"/"max"
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_98.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_99.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_99.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_connection_rule_24.json |  -> components -> minecraft:connection_rule -> enabled_directions: No duplicates allowed
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_connection_rule_25.json |  -> components -> minecraft:connection_rule -> enabled_directions: expected an array
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_connection_rule_26.json |  -> components -> minecraft:connection_rule -> enabled_directions: expected an array

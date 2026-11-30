@@ -9,13 +9,14 @@ import dev.opencollab.paletter.tools.generate.component.ApiModel.MapOf;
 import dev.opencollab.paletter.tools.generate.component.ApiModel.ObjType;
 import dev.opencollab.paletter.tools.generate.component.ApiModel.Scalar;
 import dev.opencollab.paletter.tools.generate.component.ApiModel.ScalarKind;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
  * The limits BDS puts on the values of a field and between fields ({@code bds-feedback.json}), which the generated records
- * check: ranges, steps, orders of two numbers, values a field conflicts with.
+ * check: ranges, steps, orders of two numbers, values a field conflicts with, forms of an object that exclude each other.
  */
 final class Limits {
     private final Hand hand;
@@ -117,6 +118,38 @@ final class Limits {
                         f.conflictValue = conflict.group(2);
                         f.conflictSource = "BDS " + hand.bdsVersion();
                     });
+            }
+        }
+    }
+
+    private static final Pattern FORMS = Pattern.compile("constraint (\"[a-z_]+\"(?:/\"[a-z_]+\")*) cannot be combined with (\"[a-z_]+\"(?:/\"[a-z_]+\")*)");
+
+    /**
+     * The forms of an object BDS rejects together ({@code bds-feedback.json}: {@code constraint "origin"/"size" cannot be
+     * combined with "min"/"max"} on the component, from the content log): the record's constructor allows one of them. Only
+     * where the object has every field of both forms.
+     */
+    void forms(Comp c, ObjType o) {
+        for (String note : hand.notes(c, c.standalone ? hand.standalonePrefix(c.id) : "")) {
+            Matcher m = FORMS.matcher(note);
+            if (!m.matches()) {
+                continue;
+            }
+            List<List<Field>> forms = new ArrayList<>();
+            for (String side : List.of(m.group(1), m.group(2))) {
+                List<Field> form = new ArrayList<>();
+                for (String name : side.replace("\"", "").split("/")) {
+                    o.fields.stream().filter(f -> name.equals(f.json)).findFirst().ifPresent(form::add);
+                }
+                if (form.size() == side.split("/").length) {
+                    forms.add(form);
+                }
+            }
+            if (forms.size() == 2) {
+                o.forms.addAll(forms);
+                o.formsSource = "BDS " + hand.bdsVersion();
+                forms.get(0).forEach(f -> f.otherForm = forms.get(1));
+                forms.get(1).forEach(f -> f.otherForm = forms.get(0));
             }
         }
     }

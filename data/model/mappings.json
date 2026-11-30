@@ -40,8 +40,8 @@
       "protocol": 2225,
       "windowProtocol": 2225,
       "dataVersion": "26.60",
-      "variants": 4224,
-      "accepted": 3212,
+      "variants": 4267,
+      "accepted": 3213,
       "firstCustomBlockId": 10000,
       "blockItemIdPlusBlockId": 255
     },
@@ -52,8 +52,8 @@
       "windowProtocol": 2259,
       "dataVersion": "26.70",
       "preview": "26.70",
-      "variants": 4221,
-      "accepted": 3235,
+      "variants": 4235,
+      "accepted": 3237,
       "firstCustomBlockId": 10000,
       "blockItemIdPlusBlockId": 255
     }
@@ -2002,8 +2002,8 @@
             2225
           ],
           "variants": {
-            "accepted": 31,
-            "rejected": 159
+            "accepted": 32,
+            "rejected": 201
           },
           "wire": [
             "minecraft:collision_box"
@@ -2472,7 +2472,7 @@
             "": {
               "verified": {
                 "build": "1.26.63.1",
-                "variants": 31
+                "variants": 32
               },
               "rejectedFields": [
                 "[].max",
@@ -2484,6 +2484,635 @@
                 "[].origin.y",
                 "[].origin.z"
               ]
+            }
+          },
+          "experiments": {
+            "upcoming_creator_features": {
+              "variants": {
+                "accepted": 66,
+                "rejected": 167
+              },
+              "wire": [
+                "minecraft:collision_box"
+              ],
+              "status": "sent",
+              "baseRejected": "minecraft:collision_box: expected an array; minecraft:collision_box: invalid numeric value",
+              "forms": {
+                "boolean": {
+                  "transform": "collisionBox",
+                  "status": "hand-rule",
+                  "rules": [
+                    {
+                      "kind": "constant",
+                      "value": "[]",
+                      "nbt": "list<void>",
+                      "tags": [
+                        "injected-default"
+                      ],
+                      "wire": "minecraft:collision_box.boxes"
+                    },
+                    {
+                      "kind": "identity",
+                      "nbt": "byte",
+                      "tags": [
+                        "type:boolean->byte"
+                      ],
+                      "wire": "minecraft:collision_box.enabled"
+                    }
+                  ]
+                },
+                "string": {
+                  "status": "rejected"
+                },
+                "array<object>": {
+                  "transform": "collisionBox",
+                  "status": "hand-rule",
+                  "rules": [
+                    {
+                      "kind": "empty-list",
+                      "nbt": "list<void>",
+                      "tags": [
+                        "injected-default"
+                      ],
+                      "wire": "minecraft:collision_box.boxes"
+                    },
+                    {
+                      "kind": "structure",
+                      "tags": [
+                        "explained-by-child-fields"
+                      ],
+                      "wire": "minecraft:collision_box.boxes[].maxX"
+                    },
+                    {
+                      "kind": "structure",
+                      "tags": [
+                        "explained-by-child-fields"
+                      ],
+                      "wire": "minecraft:collision_box.boxes[].maxY"
+                    },
+                    {
+                      "kind": "structure",
+                      "tags": [
+                        "explained-by-child-fields"
+                      ],
+                      "wire": "minecraft:collision_box.boxes[].maxZ"
+                    },
+                    {
+                      "kind": "structure",
+                      "tags": [
+                        "explained-by-child-fields"
+                      ],
+                      "wire": "minecraft:collision_box.boxes[].minX"
+                    },
+                    {
+                      "kind": "structure",
+                      "tags": [
+                        "explained-by-child-fields"
+                      ],
+                      "wire": "minecraft:collision_box.boxes[].minY"
+                    },
+                    {
+                      "kind": "structure",
+                      "tags": [
+                        "explained-by-child-fields"
+                      ],
+                      "wire": "minecraft:collision_box.boxes[].minZ"
+                    },
+                    {
+                      "kind": "constant",
+                      "value": "1",
+                      "nbt": "byte",
+                      "tags": [
+                        "injected-default"
+                      ],
+                      "wire": "minecraft:collision_box.enabled"
+                    }
+                  ]
+                },
+                "object": {
+                  "status": "rejected"
+                }
+              },
+              "fields": {
+                "[].max": {
+                  "transform": "collisionBox",
+                  "status": "hand-rule",
+                  "rules": [
+                    {
+                      "kind": "identity",
+                      "element": 0,
+                      "nbt": "float",
+                      "tags": [
+                        "renamed",
+                        "nested",
+                        "list-element"
+                      ],
+                      "wire": "minecraft:collision_box.boxes[].maxX"
+                    },
+                    {
+                      "kind": "identity",
+                      "element": 1,
+                      "nbt": "float",
+                      "tags": [
+                        "renamed",
+                        "nested",
+                        "list-element"
+                      ],
+                      "wire": "minecraft:collision_box.boxes[].maxY"
+                    },
+                    {
+                      "kind": "identity",
+                      "element": 2,
+                      "nbt": "float",
+                      "tags": [
+                        "renamed",
+                        "nested",
+                        "list-element"
+                      ],
+                      "wire": "minecraft:collision_box.boxes[].maxZ"
+                    },
+                    {
+                      "kind": "constant",
+                      "value": "0.0",
+                      "nbt": "float",
+                      "tags": [
+                        "injected-default"
+                      ],
+                      "wire": "minecraft:collision_box.boxes[].minX"
+                    },
+                    {
+                      "kind": "constant",
+                      "value": "0.0",
+                      "nbt": "float",
+                      "tags": [
+                        "injected-default"
+                      ],
+                      "wire": "minecraft:collision_box.boxes[].minY"
+                    },
+                    {
+                      "kind": "constant",
+                      "value": "0.0",
+                      "nbt": "float",
+                      "tags": [
+                        "injected-default"
+                      ],
+                      "wire": "minecraft:collision_box.boxes[].minZ"
+                    },
+                    {
+                      "kind": "constant",
+                      "value": "1",
+                      "nbt": "byte",
+                      "tags": [
+                        "injected-default"
+                      ],
+                      "wire": "minecraft:collision_box.enabled"
+                    }
+                  ],
+                  "whenAbsent": {
+                    "minecraft:collision_box.boxes[].maxX": "omitted",
+                    "minecraft:collision_box.boxes[].maxY": "omitted",
+                    "minecraft:collision_box.boxes[].maxZ": "omitted",
+                    "minecraft:collision_box.boxes[].minX": "omitted",
+                    "minecraft:collision_box.boxes[].minY": "omitted",
+                    "minecraft:collision_box.boxes[].minZ": "omitted",
+                    "minecraft:collision_box.enabled": "omitted"
+                  },
+                  "reference": "control (the base was rejected)"
+                },
+                "[].min": {
+                  "transform": "collisionBox",
+                  "status": "hand-rule",
+                  "rules": [
+                    {
+                      "kind": "constant",
+                      "value": "16.0",
+                      "nbt": "float",
+                      "tags": [
+                        "injected-default"
+                      ],
+                      "wire": "minecraft:collision_box.boxes[].maxX"
+                    },
+                    {
+                      "kind": "constant",
+                      "value": "16.0",
+                      "nbt": "float",
+                      "tags": [
+                        "injected-default"
+                      ],
+                      "wire": "minecraft:collision_box.boxes[].maxZ"
+                    },
+                    {
+                      "kind": "identity",
+                      "element": 0,
+                      "nbt": "float",
+                      "tags": [
+                        "renamed",
+                        "nested",
+                        "list-element"
+                      ],
+                      "wire": "minecraft:collision_box.boxes[].minX"
+                    },
+                    {
+                      "kind": "identity",
+                      "element": 2,
+                      "nbt": "float",
+                      "tags": [
+                        "renamed",
+                        "nested",
+                        "list-element"
+                      ],
+                      "wire": "minecraft:collision_box.boxes[].minZ"
+                    },
+                    {
+                      "kind": "constant",
+                      "value": "1",
+                      "nbt": "byte",
+                      "tags": [
+                        "injected-default"
+                      ],
+                      "wire": "minecraft:collision_box.enabled"
+                    }
+                  ],
+                  "whenAbsent": {
+                    "minecraft:collision_box.boxes[].maxX": "omitted",
+                    "minecraft:collision_box.boxes[].maxY": "omitted",
+                    "minecraft:collision_box.boxes[].maxZ": "omitted",
+                    "minecraft:collision_box.boxes[].minX": "omitted",
+                    "minecraft:collision_box.boxes[].minY": "omitted",
+                    "minecraft:collision_box.boxes[].minZ": "omitted",
+                    "minecraft:collision_box.enabled": "omitted"
+                  },
+                  "reference": "control (the base was rejected)"
+                },
+                "origin": {
+                  "status": "rejected",
+                  "reference": "control (the base was rejected)"
+                },
+                "size": {
+                  "status": "rejected",
+                  "reference": "control (the base was rejected)"
+                },
+                "[].origin": {
+                  "status": "rejected",
+                  "reference": "control (the base was rejected)"
+                },
+                "[].origin.x": {
+                  "status": "rejected",
+                  "reference": "control (the base was rejected)"
+                },
+                "[].origin.y": {
+                  "status": "rejected",
+                  "reference": "control (the base was rejected)"
+                },
+                "[].origin.z": {
+                  "status": "rejected",
+                  "reference": "control (the base was rejected)"
+                },
+                "[].size": {
+                  "transform": "collisionBox",
+                  "status": "hand-rule",
+                  "rules": [
+                    {
+                      "kind": "constant",
+                      "value": "16.0",
+                      "nbt": "float",
+                      "tags": [
+                        "injected-default"
+                      ],
+                      "wire": "minecraft:collision_box.boxes[].maxX"
+                    },
+                    {
+                      "kind": "identity",
+                      "element": 1,
+                      "nbt": "float",
+                      "tags": [
+                        "renamed",
+                        "nested",
+                        "list-element"
+                      ],
+                      "wire": "minecraft:collision_box.boxes[].maxY"
+                    },
+                    {
+                      "kind": "identity",
+                      "element": 2,
+                      "nbt": "float",
+                      "tags": [
+                        "renamed",
+                        "nested",
+                        "list-element"
+                      ],
+                      "wire": "minecraft:collision_box.boxes[].maxZ"
+                    },
+                    {
+                      "kind": "linear",
+                      "scale": -1.0,
+                      "offset": 16.0,
+                      "element": 0,
+                      "nbt": "float",
+                      "tags": [
+                        "renamed",
+                        "nested",
+                        "unit-conversion",
+                        "list-element"
+                      ],
+                      "wire": "minecraft:collision_box.boxes[].minX"
+                    },
+                    {
+                      "kind": "constant",
+                      "value": "0.0",
+                      "nbt": "float",
+                      "tags": [
+                        "injected-default"
+                      ],
+                      "wire": "minecraft:collision_box.boxes[].minY"
+                    },
+                    {
+                      "kind": "constant",
+                      "value": "0.0",
+                      "nbt": "float",
+                      "tags": [
+                        "injected-default"
+                      ],
+                      "wire": "minecraft:collision_box.boxes[].minZ"
+                    },
+                    {
+                      "kind": "constant",
+                      "value": "1",
+                      "nbt": "byte",
+                      "tags": [
+                        "injected-default"
+                      ],
+                      "wire": "minecraft:collision_box.enabled"
+                    }
+                  ],
+                  "whenAbsent": {
+                    "minecraft:collision_box.boxes[].maxX": "omitted",
+                    "minecraft:collision_box.boxes[].maxY": "omitted",
+                    "minecraft:collision_box.boxes[].maxZ": "omitted",
+                    "minecraft:collision_box.boxes[].minX": "omitted",
+                    "minecraft:collision_box.boxes[].minY": "omitted",
+                    "minecraft:collision_box.boxes[].minZ": "omitted",
+                    "minecraft:collision_box.enabled": "omitted"
+                  },
+                  "reference": "control (the base was rejected)"
+                },
+                "[].size.x": {
+                  "transform": "collisionBox",
+                  "status": "hand-rule",
+                  "rules": [
+                    {
+                      "kind": "constant",
+                      "value": "16.0",
+                      "nbt": "float",
+                      "tags": [
+                        "injected-default"
+                      ],
+                      "wire": "minecraft:collision_box.boxes[].maxX"
+                    },
+                    {
+                      "kind": "constant",
+                      "value": "0.0",
+                      "nbt": "float",
+                      "tags": [
+                        "injected-default"
+                      ],
+                      "wire": "minecraft:collision_box.boxes[].maxY"
+                    },
+                    {
+                      "kind": "constant",
+                      "value": "0.0",
+                      "nbt": "float",
+                      "tags": [
+                        "injected-default"
+                      ],
+                      "wire": "minecraft:collision_box.boxes[].maxZ"
+                    },
+                    {
+                      "kind": "linear",
+                      "scale": -1.0,
+                      "offset": 16.0,
+                      "nbt": "float",
+                      "tags": [
+                        "renamed",
+                        "type:integer->float",
+                        "unit-conversion"
+                      ],
+                      "wire": "minecraft:collision_box.boxes[].minX"
+                    },
+                    {
+                      "kind": "constant",
+                      "value": "0.0",
+                      "nbt": "float",
+                      "tags": [
+                        "injected-default"
+                      ],
+                      "wire": "minecraft:collision_box.boxes[].minY"
+                    },
+                    {
+                      "kind": "constant",
+                      "value": "0.0",
+                      "nbt": "float",
+                      "tags": [
+                        "injected-default"
+                      ],
+                      "wire": "minecraft:collision_box.boxes[].minZ"
+                    },
+                    {
+                      "kind": "constant",
+                      "value": "1",
+                      "nbt": "byte",
+                      "tags": [
+                        "injected-default"
+                      ],
+                      "wire": "minecraft:collision_box.enabled"
+                    }
+                  ],
+                  "whenAbsent": {
+                    "minecraft:collision_box.boxes[].maxX": "omitted",
+                    "minecraft:collision_box.boxes[].maxY": "omitted",
+                    "minecraft:collision_box.boxes[].maxZ": "omitted",
+                    "minecraft:collision_box.boxes[].minX": "omitted",
+                    "minecraft:collision_box.boxes[].minY": "omitted",
+                    "minecraft:collision_box.boxes[].minZ": "omitted",
+                    "minecraft:collision_box.enabled": "omitted"
+                  },
+                  "reference": "control (the base was rejected)"
+                },
+                "[].size.y": {
+                  "transform": "collisionBox",
+                  "status": "hand-rule",
+                  "rules": [
+                    {
+                      "kind": "constant",
+                      "value": "16.0",
+                      "nbt": "float",
+                      "tags": [
+                        "injected-default"
+                      ],
+                      "wire": "minecraft:collision_box.boxes[].maxX"
+                    },
+                    {
+                      "kind": "identity",
+                      "nbt": "float",
+                      "tags": [
+                        "renamed",
+                        "type:integer->float"
+                      ],
+                      "wire": "minecraft:collision_box.boxes[].maxY"
+                    },
+                    {
+                      "kind": "constant",
+                      "value": "0.0",
+                      "nbt": "float",
+                      "tags": [
+                        "injected-default"
+                      ],
+                      "wire": "minecraft:collision_box.boxes[].maxZ"
+                    },
+                    {
+                      "kind": "constant",
+                      "value": "16.0",
+                      "nbt": "float",
+                      "tags": [
+                        "injected-default"
+                      ],
+                      "wire": "minecraft:collision_box.boxes[].minX"
+                    },
+                    {
+                      "kind": "constant",
+                      "value": "0.0",
+                      "nbt": "float",
+                      "tags": [
+                        "injected-default"
+                      ],
+                      "wire": "minecraft:collision_box.boxes[].minY"
+                    },
+                    {
+                      "kind": "constant",
+                      "value": "0.0",
+                      "nbt": "float",
+                      "tags": [
+                        "injected-default"
+                      ],
+                      "wire": "minecraft:collision_box.boxes[].minZ"
+                    },
+                    {
+                      "kind": "constant",
+                      "value": "1",
+                      "nbt": "byte",
+                      "tags": [
+                        "injected-default"
+                      ],
+                      "wire": "minecraft:collision_box.enabled"
+                    }
+                  ],
+                  "whenAbsent": {
+                    "minecraft:collision_box.boxes[].maxX": "omitted",
+                    "minecraft:collision_box.boxes[].maxY": "omitted",
+                    "minecraft:collision_box.boxes[].maxZ": "omitted",
+                    "minecraft:collision_box.boxes[].minX": "omitted",
+                    "minecraft:collision_box.boxes[].minY": "omitted",
+                    "minecraft:collision_box.boxes[].minZ": "omitted",
+                    "minecraft:collision_box.enabled": "omitted"
+                  },
+                  "reference": "control (the base was rejected)"
+                },
+                "[].size.z": {
+                  "transform": "collisionBox",
+                  "status": "hand-rule",
+                  "rules": [
+                    {
+                      "kind": "constant",
+                      "value": "16.0",
+                      "nbt": "float",
+                      "tags": [
+                        "injected-default"
+                      ],
+                      "wire": "minecraft:collision_box.boxes[].maxX"
+                    },
+                    {
+                      "kind": "constant",
+                      "value": "0.0",
+                      "nbt": "float",
+                      "tags": [
+                        "injected-default"
+                      ],
+                      "wire": "minecraft:collision_box.boxes[].maxY"
+                    },
+                    {
+                      "kind": "identity",
+                      "nbt": "float",
+                      "tags": [
+                        "renamed",
+                        "type:integer->float"
+                      ],
+                      "wire": "minecraft:collision_box.boxes[].maxZ"
+                    },
+                    {
+                      "kind": "constant",
+                      "value": "16.0",
+                      "nbt": "float",
+                      "tags": [
+                        "injected-default"
+                      ],
+                      "wire": "minecraft:collision_box.boxes[].minX"
+                    },
+                    {
+                      "kind": "constant",
+                      "value": "0.0",
+                      "nbt": "float",
+                      "tags": [
+                        "injected-default"
+                      ],
+                      "wire": "minecraft:collision_box.boxes[].minY"
+                    },
+                    {
+                      "kind": "constant",
+                      "value": "0.0",
+                      "nbt": "float",
+                      "tags": [
+                        "injected-default"
+                      ],
+                      "wire": "minecraft:collision_box.boxes[].minZ"
+                    },
+                    {
+                      "kind": "constant",
+                      "value": "1",
+                      "nbt": "byte",
+                      "tags": [
+                        "injected-default"
+                      ],
+                      "wire": "minecraft:collision_box.enabled"
+                    }
+                  ],
+                  "whenAbsent": {
+                    "minecraft:collision_box.boxes[].maxX": "omitted",
+                    "minecraft:collision_box.boxes[].maxY": "omitted",
+                    "minecraft:collision_box.boxes[].maxZ": "omitted",
+                    "minecraft:collision_box.boxes[].minX": "omitted",
+                    "minecraft:collision_box.boxes[].minY": "omitted",
+                    "minecraft:collision_box.boxes[].minZ": "omitted",
+                    "minecraft:collision_box.enabled": "omitted"
+                  },
+                  "reference": "control (the base was rejected)"
+                }
+              },
+              "transforms": {
+                "": {
+                  "verified": {
+                    "build": "1.26.63.1",
+                    "variants": 66
+                  },
+                  "rejectedFields": [
+                    "origin",
+                    "size",
+                    "[].origin",
+                    "[].origin.x",
+                    "[].origin.y",
+                    "[].origin.z"
+                  ]
+                }
+              }
             }
           }
         },

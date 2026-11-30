@@ -306,11 +306,46 @@ public final class AddonGenerator {
                 variant(c, joint.path().isEmpty() ? "form" : "field", joint.path(), "object:" + joint.value().label(), joint.value().value(), json);
             }
         }
+        formsTogether(c, base);
         if (newer == null) {
             scriptVariants(c); // the placers: with a script component that has onUseOn
             // With another component that writes the same wire leaf: which value BDS keeps
             for (JsonObject components : fixtures.combinations(c.id())) {
                 variant(c, "combination", "", components.toString(), null, components.deepCopy());
+            }
+        }
+    }
+
+    /**
+     * An object of every form of an {@code exclusive} group whose forms are field lists (collision_box's origin and size, and
+     * min and max), role {@code forms}: the field variants hold one form each, and this one shows that BDS rejects them
+     * together. Only where BDS's schema has every field of the group under one object, so that no build is asked about a key
+     * its format does not have. Each field takes its sample, else its default.
+     */
+    private void formsTogether(Component c, JsonElement base) {
+        for (List<List<String>> group : fixtures.exclusive()) {
+            if (group.stream().allMatch(member -> member.size() == 1)) {
+                continue;
+            }
+            for (String parent : c.fields().stream().map(Field::path).map(JsonPath::parentOf).distinct().toList()) {
+                JsonObject both = new JsonObject();
+                for (String name : group.stream().flatMap(List::stream).toList()) {
+                    String path = parent.isEmpty() ? name : parent + "." + name;
+                    Field field = c.fields().stream().filter(f -> f.path().equals(path)).findFirst().orElse(null);
+                    JsonElement value = field == null ? null : fixtures.sample(c.id(), path, null);
+                    if (value == null && field != null) {
+                        value = field.defaultValue();
+                    }
+                    if (value == null || !fixtures.schemaHas(c.id(), path)) {
+                        both = null;
+                        break;
+                    }
+                    both.add(name, value.deepCopy());
+                }
+                JsonElement json = both == null ? null : values.with(c, base, parent, both);
+                if (json != null) {
+                    variant(c, "forms", parent, "object:" + String.join(" ", both.keySet()), both, json);
+                }
             }
         }
     }

@@ -18,7 +18,7 @@
     {"component": "block:trait:minecraft:placement_direction", "path": "blocks_to_corner_with[].tags", "types": ["string"], "why": "Docs: 'A list of block descriptors'; the example uses {tags}.", "schema": "has it with a default, which leaves it out of the base descriptor"}
   ],
   "probeOnly": ["block:permutations:[].component", "block:minecraft:collision_box:origin", "block:minecraft:collision_box:size", "block:minecraft:material_instances:*.alpha_masked_tint", "block:minecraft:material_instances:down.alpha_masked_tint", "block:minecraft:material_instances:east.alpha_masked_tint", "block:minecraft:material_instances:north.alpha_masked_tint", "block:minecraft:material_instances:south.alpha_masked_tint", "block:minecraft:material_instances:up.alpha_masked_tint", "block:minecraft:material_instances:west.alpha_masked_tint"],
-  "exclusive": [["name", "tags"]],
+  "exclusive": [["name", "tags"], [["origin", "size"], ["min", "max"]]],
   "together": {
     "block:trait:minecraft:placement_direction:blocks_to_corner_with": {"enabled_states": ["minecraft:corner_and_cardinal_direction"]},
     "block:trait:minecraft:placement_direction:blocks_to_corner_with[].tags": {"enabled_states": ["minecraft:corner_and_cardinal_direction"]},

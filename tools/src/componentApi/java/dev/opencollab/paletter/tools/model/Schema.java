@@ -18,6 +18,8 @@ import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
 /**
@@ -295,6 +297,12 @@ public final class Schema {
         return node.getAsJsonArray("enum").asList().stream().filter(v -> v.getAsJsonPrimitive().isString()).map(JsonElement::getAsString).toList();
     }
 
+    /** Whether the schema has the field (a path of the component's definition at this format). */
+    public boolean has(String component, String path) {
+        JsonObject definition = definition(component);
+        return definition != null && node(definition, path) != null;
+    }
+
     /** A member of the object alternative of a map's element ({@link #element}): its name, JSON types and whether the schema requires it. */
     public record Member(String name, List<String> types, boolean required) {
     }
@@ -336,7 +344,13 @@ public final class Schema {
         };
     }
 
-    /** The schema's facts of a field, in the notation of {@code bds-feedback.json}: limits, list lengths, values. */
+    /**
+     * The bounds of every box of a component (collision_box's 1.26.70 form: "The area covered by all boxes must be within
+     * Vec3(0,0,0) to Vec3(16,24,16)"), as the fact {@code within 0,0,0 16,24,16}.
+     */
+    private static final Pattern WITHIN = Pattern.compile("must be within Vec3\\(([-\\d.,]+)\\) to Vec3\\(([-\\d.,]+)\\)");
+
+    /** The schema's facts of a field, in the notation of {@code bds-feedback.json}: limits, list lengths, values, box bounds. */
     private static List<String> schemaFacts(JsonObject node) {
         List<String> facts = new ArrayList<>();
         Double min = bound(node, "minimum");
@@ -358,6 +372,10 @@ public final class Schema {
         }
         if (node.has("enum") && node.getAsJsonArray("enum").asList().stream().allMatch(v -> v.getAsJsonPrimitive().isString())) {
             facts.add("values " + String.join(", ", node.getAsJsonArray("enum").asList().stream().map(v -> "'" + v.getAsString() + "'").toList()));
+        }
+        Matcher within = node.has("runtimeConstraint") ? WITHIN.matcher(node.get("runtimeConstraint").getAsString()) : null;
+        if (within != null && within.find()) {
+            facts.add("within " + within.group(1) + " " + within.group(2));
         }
         return facts;
     }
@@ -411,7 +429,7 @@ public final class Schema {
 
     private static List<String> quoted(String fact) {
         List<String> values = new ArrayList<>();
-        java.util.regex.Matcher m = java.util.regex.Pattern.compile("'([^']*)'").matcher(fact);
+        Matcher m = Pattern.compile("'([^']*)'").matcher(fact);
         while (m.find()) {
             values.add(m.group(1));
         }
@@ -496,14 +514,14 @@ public final class Schema {
             types(root, "", definition.getAsJsonObject("fields")), fields, List.of());
     }
 
-    private static final java.util.regex.Pattern TOGGLE = java.util.regex.Pattern.compile("'([a-z0-9_]+)' experimental toggle");
+    private static final Pattern TOGGLE = Pattern.compile("'([a-z0-9_]+)' experimental toggle");
 
     /** The experiments a component's runtime constraint names ({@code upcoming_creator_features}), as the docs write them ("Upcoming Creator Features"). */
     private static List<String> experiments(JsonObject root) {
         if (!root.has("runtimeConstraint")) {
             return List.of();
         }
-        java.util.regex.Matcher m = TOGGLE.matcher(root.get("runtimeConstraint").getAsString());
+        Matcher m = TOGGLE.matcher(root.get("runtimeConstraint").getAsString());
         if (!m.find()) {
             return List.of();
         }

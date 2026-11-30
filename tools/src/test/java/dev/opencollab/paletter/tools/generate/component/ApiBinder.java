@@ -10,8 +10,10 @@ import dev.opencollab.paletter.block.BlockProperty;
 import dev.opencollab.paletter.block.CustomBlock;
 import dev.opencollab.paletter.block.component.BlockComponent;
 import dev.opencollab.paletter.block.component.BlockTrait;
+import dev.opencollab.paletter.block.component.CollisionBox;
 import dev.opencollab.paletter.block.component.ScriptHooks;
 import dev.opencollab.paletter.internal.component.ComponentIndex;
+import dev.opencollab.paletter.internal.component.Transforms;
 import dev.opencollab.paletter.item.CustomItem;
 import dev.opencollab.paletter.item.component.ItemComponent;
 import dev.opencollab.paletter.item.component.UseOnHook;
@@ -357,13 +359,18 @@ public final class ApiBinder {
                 java.lang.reflect.Field current = builder.getClass().getDeclaredField(java);
                 current.setAccessible(true);
                 Object base = current.get(builder);
+                if (base == null && builder instanceof CollisionBox.Entry.Builder) {
+                    // the fields of a box have no default in the API: an unset one is the hand transform's, BDS's default
+                    base = switch (java) {
+                        case "max" -> Transforms.BOX_MAX;
+                        case "min" -> Transforms.BOX_MIN;
+                        case "origin" -> Transforms.BOX_ORIGIN;
+                        default -> Transforms.BOX_SIZE;
+                    };
+                }
                 float[] xyz = new float[3];
                 if (base instanceof Vector3f vector && !(missingAxesZero && builder.getClass().getName().contains("CollisionBox"))) {
                     xyz = vector.toArray();
-                } else if (base == null && builder instanceof dev.opencollab.paletter.block.component.CollisionBox.Entry.Builder) {
-                    // min and max have no default in the API: an unset one is the hand transform's, BDS's default
-                    xyz = (java.equals("max") ? dev.opencollab.paletter.internal.component.Transforms.BOX_MAX
-                        : dev.opencollab.paletter.internal.component.Transforms.BOX_MIN).toArray();
                 }
                 JsonObject o = value.getAsJsonObject();
                 String[] axes = {"x", "y", "z"};

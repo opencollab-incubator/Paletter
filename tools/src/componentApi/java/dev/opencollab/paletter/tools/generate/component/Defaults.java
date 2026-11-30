@@ -68,6 +68,11 @@ final class Defaults {
                 f.defaultNote = "The docs give the default " + render(d) + "; unset, BDS behaves differently (see api.json noDefaults).";
                 continue;
             }
+            if (f.otherForm != null) {
+                // a field of one of two forms (Limits#forms): unset tells the forms apart; the encoder applies the default
+                f.defaultNote = "Unset by default, so that the form is known; unset in a box of this form, it is " + render(d) + ".";
+                continue;
+            }
             if (!fits(f.type, d)) {
                 f.defaultNote = "The docs give the default " + d + ", which is not a value of this type; unset, BDS's behaviour applies.";
                 continue;

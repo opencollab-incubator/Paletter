@@ -1,7 +1,9 @@
 package dev.opencollab.paletter.tools.capture.addon;
 
+import com.google.gson.JsonParser;
 import dev.opencollab.paletter.tools.model.Fixtures;
 import dev.opencollab.paletter.tools.model.Model;
+import dev.opencollab.paletter.tools.model.Schema;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -138,5 +140,48 @@ class EdgeCaseTest {
     void mapsGetAnUnknownKey(@TempDir Path root) throws IOException {
         assertEquals(List.of("{}", "{1}", "{2}", "{unknown key}"), labels(root, "bones"));
         assertFalse(labels(root, "bones").contains("[]"));
+    }
+
+    @Test
+    void boxesOfTwoFormsGetOneFormEachTheCornersOfTheirBoundsAndOneVariantOfBoth(@TempDir Path root) throws IOException {
+        // collision_box of BDS 1.26.63.1 at format 1.26.60: boxes of origin and size or of min and max, which BDS rejects together
+        // ("origin"/"size" cannot be combined with "min"/"max"), all inside Vec3(0,0,0) to Vec3(16,24,16)
+        Path model = Files.createDirectories(root.resolve("model"));
+        Files.writeString(model.resolve("components.json"), """
+            {"source": "test", "commit": "test", "license": "test", "formatNotes": [], "components": [
+              {"id": "block:minecraft:boxes", "kind": "block", "category": "component", "name": "minecraft:boxes", "status": "active",
+               "doc": "", "page": "", "experiments": [], "notes": [], "forms": [{"type": "array", "items": {"type": "object"}}],
+               "fields": [
+                 {"path": "[].origin", "types": [{"type": "vec3"}], "required": true, "enumValues": [], "examples": [], "doc": ""},
+                 {"path": "[].size", "types": [{"type": "vec3"}], "required": true, "enumValues": [], "examples": [], "doc": ""},
+                 {"path": "[].min", "types": [{"type": "vec3"}], "required": false, "defaultValue": [0, 0, 0], "enumValues": [], "examples": [], "doc": ""},
+                 {"path": "[].max", "types": [{"type": "vec3"}], "required": false, "defaultValue": [16, 24, 16], "enumValues": [], "examples": [], "doc": ""}
+               ]}
+            ]}""");
+        Files.writeString(model.resolve("fixtures.json"), """
+            {"formatVersion": "1.26.60", "filler": {}, "errata": [], "context": {}, "skip": {}, "requires": {},
+             "exclusive": [[["origin", "size"], ["min", "max"]]],
+             "samples": {"block:minecraft:boxes:[].origin": [-8, 0, -8], "block:minecraft:boxes:[].size": [16, 16, 16]}}""");
+        String vec3 = "{\"types\": [\"array\", \"object\"], \"minItems\": 3, \"maxItems\": 3}";
+        Schema schema = Schema.of(JsonParser.parseString("""
+            {"bdsVersion": "1.26.63.1", "formats": {"block": ["1.26.60"]}, "block": {"minecraft:boxes": [{"formats": ["1.26.60"],
+              "root": {"types": ["boolean", "array"], "runtimeConstraint": "The area covered by all boxes must be within Vec3(0,0,0) to Vec3(16,24,16)"},
+              "fields": {"[]": {"types": ["object"]}, "[].origin": %s, "[].size": %s, "[].min": %s, "[].max": %s}}]}}""".formatted(vec3, vec3, vec3, vec3))
+            .getAsJsonObject());
+        AddonGenerator generator = new AddonGenerator(Model.read(model.resolve("components.json")), Fixtures.read(model).withSchema(schema), "1.26.60");
+        List<AddonGenerator.Variant> max = generator.variants().stream().filter(v -> v.role().equals("field") && v.path().startsWith("[].max")).toList();
+        assertFalse(max.isEmpty());
+        for (AddonGenerator.Variant v : max) {
+            String json = v.component().toString();
+            assertFalse(json.contains("origin") || json.contains("size"), "a box of min and max holds no origin or size: " + json);
+        }
+        assertTrue(generator.variants().stream().filter(v -> v.role().equals("field") && v.path().equals("[].origin"))
+            .noneMatch(v -> v.component().toString().contains("max")));
+        List<String> labels = max.stream().filter(v -> v.path().equals("[].max")).map(v -> v.label().substring(v.label().indexOf(':') + 1)).toList();
+        assertEquals(List.of("0,0,0", "-1,0,0", "0,-1,0", "0,0,-1", "16,24,16", "17,24,16", "16,25,16", "16,24,17"), labels.subList(0, 8),
+            "each bound of the schema and one past it per axis");
+        List<AddonGenerator.Variant> both = generator.variants().stream().filter(v -> v.role().equals("forms")).toList();
+        assertEquals(1, both.size());
+        assertEquals("[{\"origin\":[-8,0,-8],\"size\":[16,16,16],\"min\":[0,0,0],\"max\":[16,24,16]}]", both.getFirst().component().toString());
     }
 }

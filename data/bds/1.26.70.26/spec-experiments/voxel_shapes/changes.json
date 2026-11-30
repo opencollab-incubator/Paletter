@@ -20,7 +20,7 @@
         }
       }
     },
-    "paletter:b_collision_box_v1_26_70_18": {
+    "paletter:b_collision_box_v1_26_70_16": {
       "sent": [
         "block"
       ],
@@ -39,30 +39,6 @@
       "log": []
     },
     "paletter:b_collision_box_v1_26_70_20": {
-      "sent": [
-        "block"
-      ],
-      "log": [],
-      "wire": {
-        "block components.minecraft:collision_box.useVoxelShapes": {
-          "without": "0 (byte)",
-          "with": "1 (byte)"
-        }
-      }
-    },
-    "paletter:b_collision_box_v1_26_70_21": {
-      "sent": [
-        "block"
-      ],
-      "log": [],
-      "wire": {
-        "block components.minecraft:collision_box.useVoxelShapes": {
-          "without": "0 (byte)",
-          "with": "1 (byte)"
-        }
-      }
-    },
-    "paletter:b_collision_box_v1_26_70_23": {
       "sent": [
         "block"
       ],
@@ -98,13 +74,11 @@
         }
       }
     },
-    "paletter:b_collision_box_v1_26_70_29": {
+    "paletter:b_collision_box_v1_26_70_3": {
       "sent": [
         "block"
       ],
-      "log": [
-        "WARN [VoxelShape] Collision voxel shape for block \"paletter:b_collision_box_v1_26_70_29\" is entirely outside the supported bounds and will be treated as empty."
-      ],
+      "log": [],
       "wire": {
         "block components.minecraft:collision_box.useVoxelShapes": {
           "without": "0 (byte)",
@@ -112,7 +86,7 @@
         }
       }
     },
-    "paletter:b_collision_box_v1_26_70_3": {
+    "paletter:b_collision_box_v1_26_70_30": {
       "sent": [
         "block"
       ],
@@ -136,47 +110,13 @@
         }
       }
     },
-    "paletter:b_collision_box_v1_26_70_32": {
-      "sent": [
-        "block"
-      ],
-      "log": [],
-      "wire": {
-        "block components.minecraft:collision_box.useVoxelShapes": {
-          "without": "0 (byte)",
-          "with": "1 (byte)"
-        }
-      }
-    },
-    "paletter:b_collision_box_v1_26_70_33": {
-      "sent": [
-        "block"
-      ],
-      "log": [],
-      "wire": {
-        "block components.minecraft:collision_box.useVoxelShapes": {
-          "without": "0 (byte)",
-          "with": "1 (byte)"
-        }
-      }
-    },
-    "paletter:b_collision_box_v1_26_70_34": {
-      "sent": [
-        "block"
-      ],
-      "log": [],
-      "wire": {
-        "block components.minecraft:collision_box.useVoxelShapes": {
-          "without": "0 (byte)",
-          "with": "1 (byte)"
-        }
-      }
-    },
     "paletter:b_collision_box_v1_26_70_35": {
       "sent": [
         "block"
       ],
-      "log": [],
+      "log": [
+        "WARN [VoxelShape] Collision voxel shape for block \"paletter:b_collision_box_v1_26_70_35\" is entirely outside the supported bounds and will be treated as empty."
+      ],
       "wire": {
         "block components.minecraft:collision_box.useVoxelShapes": {
           "without": "0 (byte)",
@@ -196,7 +136,7 @@
         }
       }
     },
-    "paletter:b_collision_box_v1_26_70_42": {
+    "paletter:b_collision_box_v1_26_70_41": {
       "sent": [
         "block"
       ],
@@ -212,19 +152,9 @@
       "sent": [
         "block"
       ],
-      "log": [],
-      "wire": {
-        "block components.minecraft:collision_box.useVoxelShapes": {
-          "without": "0 (byte)",
-          "with": "1 (byte)"
-        }
-      }
-    },
-    "paletter:b_collision_box_v1_26_70_44": {
-      "sent": [
-        "block"
+      "log": [
+        "WARN [VoxelShape] Collision voxel shape for block \"paletter:b_collision_box_v1_26_70_43\" is entirely outside the supported bounds and will be treated as empty."
       ],
-      "log": [],
       "wire": {
         "block components.minecraft:collision_box.useVoxelShapes": {
           "without": "0 (byte)",
@@ -244,13 +174,61 @@
         }
       }
     },
+    "paletter:b_collision_box_v1_26_70_46": {
+      "sent": [
+        "block"
+      ],
+      "log": [],
+      "wire": {
+        "block components.minecraft:collision_box.useVoxelShapes": {
+          "without": "0 (byte)",
+          "with": "1 (byte)"
+        }
+      }
+    },
+    "paletter:b_collision_box_v1_26_70_47": {
+      "sent": [
+        "block"
+      ],
+      "log": [],
+      "wire": {
+        "block components.minecraft:collision_box.useVoxelShapes": {
+          "without": "0 (byte)",
+          "with": "1 (byte)"
+        }
+      }
+    },
+    "paletter:b_collision_box_v1_26_70_48": {
+      "sent": [
+        "block"
+      ],
+      "log": [],
+      "wire": {
+        "block components.minecraft:collision_box.useVoxelShapes": {
+          "without": "0 (byte)",
+          "with": "1 (byte)"
+        }
+      }
+    },
+    "paletter:b_collision_box_v1_26_70_49": {
+      "sent": [
+        "block"
+      ],
+      "log": [],
+      "wire": {
+        "block components.minecraft:collision_box.useVoxelShapes": {
+          "without": "0 (byte)",
+          "with": "1 (byte)"
+        }
+      }
+    },
     "paletter:b_collision_box_v1_26_70_5": {
       "sent": [
         "block"
       ],
       "log": []
     },
-    "paletter:b_collision_box_v1_26_70_52": {
+    "paletter:b_collision_box_v1_26_70_56": {
       "sent": [
         "block"
       ],
@@ -262,7 +240,7 @@
         }
       }
     },
-    "paletter:b_collision_box_v1_26_70_53": {
+    "paletter:b_collision_box_v1_26_70_57": {
       "sent": [
         "block"
       ],
@@ -274,7 +252,7 @@
         }
       }
     },
-    "paletter:b_collision_box_v1_26_70_54": {
+    "paletter:b_collision_box_v1_26_70_58": {
       "sent": [
         "block"
       ],
@@ -286,7 +264,7 @@
         }
       }
     },
-    "paletter:b_collision_box_v1_26_70_55": {
+    "paletter:b_collision_box_v1_26_70_59": {
       "sent": [
         "block"
       ],
@@ -304,7 +282,7 @@
       ],
       "log": []
     },
-    "paletter:b_collision_box_v1_26_70_62": {
+    "paletter:b_collision_box_v1_26_70_66": {
       "sent": [
         "block"
       ],
@@ -316,7 +294,7 @@
         }
       }
     },
-    "paletter:b_collision_box_v1_26_70_63": {
+    "paletter:b_collision_box_v1_26_70_67": {
       "sent": [
         "block"
       ],
@@ -328,7 +306,7 @@
         }
       }
     },
-    "paletter:b_collision_box_v1_26_70_64": {
+    "paletter:b_collision_box_v1_26_70_68": {
       "sent": [
         "block"
       ],
@@ -340,7 +318,7 @@
         }
       }
     },
-    "paletter:b_collision_box_v1_26_70_65": {
+    "paletter:b_collision_box_v1_26_70_69": {
       "sent": [
         "block"
       ],
@@ -352,7 +330,7 @@
         }
       }
     },
-    "paletter:b_collision_box_v1_26_70_72": {
+    "paletter:b_collision_box_v1_26_70_76": {
       "sent": [
         "block"
       ],
@@ -364,7 +342,7 @@
         }
       }
     },
-    "paletter:b_collision_box_v1_26_70_73": {
+    "paletter:b_collision_box_v1_26_70_77": {
       "sent": [
         "block"
       ],
@@ -376,7 +354,7 @@
         }
       }
     },
-    "paletter:b_collision_box_v1_26_70_74": {
+    "paletter:b_collision_box_v1_26_70_78": {
       "sent": [
         "block"
       ],
@@ -388,7 +366,7 @@
         }
       }
     },
-    "paletter:b_collision_box_v1_26_70_75": {
+    "paletter:b_collision_box_v1_26_70_79": {
       "sent": [
         "block"
       ],
@@ -406,7 +384,7 @@
       ],
       "log": []
     },
-    "paletter:b_collision_box_v1_26_70_82": {
+    "paletter:b_collision_box_v1_26_70_86": {
       "sent": [
         "block"
       ],
@@ -418,7 +396,7 @@
         }
       }
     },
-    "paletter:b_collision_box_v1_26_70_83": {
+    "paletter:b_collision_box_v1_26_70_87": {
       "sent": [
         "block"
       ],
@@ -430,7 +408,7 @@
         }
       }
     },
-    "paletter:b_collision_box_v1_26_70_84": {
+    "paletter:b_collision_box_v1_26_70_88": {
       "sent": [
         "block"
       ],
@@ -442,7 +420,55 @@
         }
       }
     },
-    "paletter:b_collision_box_v1_26_70_85": {
+    "paletter:b_collision_box_v1_26_70_89": {
+      "sent": [
+        "block"
+      ],
+      "log": [],
+      "wire": {
+        "block components.minecraft:collision_box.useVoxelShapes": {
+          "without": "0 (byte)",
+          "with": "1 (byte)"
+        }
+      }
+    },
+    "paletter:b_collision_box_v1_26_70_96": {
+      "sent": [
+        "block"
+      ],
+      "log": [],
+      "wire": {
+        "block components.minecraft:collision_box.useVoxelShapes": {
+          "without": "0 (byte)",
+          "with": "1 (byte)"
+        }
+      }
+    },
+    "paletter:b_collision_box_v1_26_70_97": {
+      "sent": [
+        "block"
+      ],
+      "log": [],
+      "wire": {
+        "block components.minecraft:collision_box.useVoxelShapes": {
+          "without": "0 (byte)",
+          "with": "1 (byte)"
+        }
+      }
+    },
+    "paletter:b_collision_box_v1_26_70_98": {
+      "sent": [
+        "block"
+      ],
+      "log": [],
+      "wire": {
+        "block components.minecraft:collision_box.useVoxelShapes": {
+          "without": "0 (byte)",
+          "with": "1 (byte)"
+        }
+      }
+    },
+    "paletter:b_collision_box_v1_26_70_99": {
       "sent": [
         "block"
       ],

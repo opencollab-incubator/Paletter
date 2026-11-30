@@ -190,14 +190,14 @@ final class FieldAnalysis {
 
     /**
      * The observations of the component on its own: without the variants that set it next to other components (roles
-     * {@code script}, {@code tag} and {@code combination}), which write leaves of their own into the item or block (a script
+     * {@code script}, {@code tag} and {@code combination}) or set two forms of it together ({@code forms}), which write leaves of their own into the item or block (a script
      * component's {@code onUseOn} sends {@code publisher_on_use_on.autoSucceedOnClient} 1 next to a placer, {@code max_stack_size}
      * next to {@code wearable} its {@code minecraft:max_stack_size}). Those are evidence of how components combine
      * ({@code SharedLeaves}, {@code UseOnHook}), not of the component's footprint or constants. A component with no other
      * variants ({@code custom_components}, whose variants are all script ones) keeps them all.
      */
     private static List<Obs> own(List<Obs> observations) {
-        List<Obs> alone = observations.stream().filter(o -> !List.of("script", "tag", "combination").contains(o.variant().role())).toList();
+        List<Obs> alone = observations.stream().filter(o -> !List.of("script", "tag", "combination", "forms").contains(o.variant().role())).toList();
         return alone.stream().anyMatch(o -> o.accepted() && !o.variant().role().equals("control")) ? alone : observations;
     }
 

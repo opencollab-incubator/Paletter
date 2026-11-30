@@ -361,5 +361,6 @@ final class TypeBuilder {
         c.allTypes.add(o);
         limits.orders(c, o);
         limits.conflicts(c, o);
+        limits.forms(c, o);
     }
 }
