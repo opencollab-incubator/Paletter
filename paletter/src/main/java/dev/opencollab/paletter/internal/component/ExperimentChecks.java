@@ -43,7 +43,7 @@ public final class ExperimentChecks {
                               PaletteReportBuilder report, String source) {
         for (Object component : components) {
             Map<Integer, String> gated = ComponentIndex.GATED.get(component.getClass());
-            String toggle = gated == null ? null : gated.get(protocol);
+            String toggle = gated == null ? null : gated.get(ComponentIndex.window(protocol));
             if (toggle != null && !enabled.contains(toggle)) {
                 report.warn(source, PaletteReport.EXPERIMENT, identifier, identifier + ": " + component.getClass().getSimpleName() + " needs the experiment " + toggle
                     + " in this version (BDS rejects it without), which the palette does not enable; it is sent anyway");

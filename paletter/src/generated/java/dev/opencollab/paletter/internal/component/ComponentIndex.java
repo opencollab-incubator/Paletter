@@ -479,6 +479,29 @@ public final class ComponentIndex {
         return 0;
     }
 
+    /**
+     * The first protocol of the capture window the encoders use for a protocol (the keys of {@link #GATED} and
+     * {@link #EXPERIMENT_OVERLAYS}): the newest window that starts at or below it; the oldest window for an older protocol.
+     *
+     * @param protocol a protocol version
+     * @return the first protocol of its window
+     */
+    public static int window(int protocol) {
+        if (protocol >= 2259) {
+            return 2259;
+        }
+        if (protocol >= 2225) {
+            return 2225;
+        }
+        if (protocol >= 2193) {
+            return 2193;
+        }
+        if (protocol >= 2168) {
+            return 2168;
+        }
+        return 1001;
+    }
+
     private static void keys(Class<?> type, String... keys) {
         Map<String, String> map = new LinkedHashMap<>();
         for (int i = 0; i < keys.length; i += 2) {

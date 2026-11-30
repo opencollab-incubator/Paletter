@@ -3,6 +3,7 @@ package dev.opencollab.paletter.tools.generate.component;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonNull;
 import com.google.gson.JsonObject;
+import dev.opencollab.paletter.tools.model.MappingWindows;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -17,8 +18,11 @@ import java.util.TreeSet;
  * conflict: the encoder then fails instead of picking one.
  */
 final class OverlayMerge {
-    /** The parts of a window mapping the encoder reads as a whole. */
-    private static final List<String> WHOLE = List.of("status", "wire", "transforms");
+    /**
+     * The parts of a window mapping the encoder reads as a whole: what it writes, and what its drop messages say
+     * ({@code unknownToBds}, {@code note}, {@code baseRejected}).
+     */
+    private static final List<String> WHOLE = List.of("status", "wire", "transforms", "unknownToBds", "note", "baseRejected");
     /** The parts it reads entry by entry: a field (by JSON path), a constant leaf, a form. */
     private static final List<String> ENTRIES = List.of("fields", "constants", "forms");
 
@@ -51,7 +55,7 @@ final class OverlayMerge {
             }
         }
         JsonObject merged = base.deepCopy();
-        merged.remove(dev.opencollab.paletter.tools.model.MappingWindows.EXPERIMENTS);
+        merged.remove(MappingWindows.EXPERIMENTS);
         changes.forEach((key, value) -> {
             int dot = key.indexOf('.');
             if (dot < 0) {

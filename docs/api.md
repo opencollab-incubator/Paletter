@@ -498,7 +498,8 @@ A toggle enabled this way is sent where it is current even when it gates no cont
 
 Toggles that change how custom components are encoded (`offhand_parity` turns `allow_off_hand` on) apply together when
 several are enabled. BDS was captured with one toggle on at a time, so where two would set the same value differently the
-palette does not pick one: compiling content with that component fails, naming both toggles.
+palette does not pick one: compiling content with that component fails, naming both toggles. The same holds for vanilla
+items two enabled toggles change differently: building the palette fails, naming both toggles and the item.
 
 ## Previews
 

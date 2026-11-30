@@ -17,6 +17,7 @@ import dev.opencollab.paletter.tools.generate.component.ComponentGenerator.Gener
 
 import javax.lang.model.element.Modifier;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -154,6 +155,9 @@ final class IndexSource {
                     + "the hand transforms compare {@code WireContext.protocol()} with where that version changed the wire.\n", version, bds, bds)
                 .initializer("$L", protocol).build());
         });
+        if (!model.windowProtocols.isEmpty()) {
+            type.addMethod(window(model));
+        }
         String captures = String.join(", ", model.windowProtocols.keySet());
         if (model.firstCustomBlockId != null) {
             type.addField(FieldSpec.builder(int.class, "CUSTOM_BLOCK_ID_START", Modifier.PUBLIC, Modifier.STATIC, Modifier.FINAL)
@@ -174,6 +178,23 @@ final class IndexSource {
             .beginControlFlow("for (int i = 0; i < keys.length; i += 2)").addStatement("map.put(keys[i], keys[i + 1])").endControlFlow()
             .addStatement("JSON_KEYS.put(type, $T.unmodifiableMap(map))", ClassName.get("java.util", "Collections")).build());
         return type.build();
+    }
+
+    /**
+     * {@code window(protocol)}: the first protocol of the capture window whose shapes the encoders write for a protocol, as
+     * they compare it with the {@code V*} constants: the newest window that starts at or below it, the oldest below that.
+     */
+    private static MethodSpec window(ApiModel model) {
+        List<Integer> starts = model.windowProtocols.values().stream().distinct().sorted(Comparator.reverseOrder()).toList();
+        MethodSpec.Builder method = MethodSpec.methodBuilder("window").addModifiers(Modifier.PUBLIC, Modifier.STATIC).returns(int.class)
+            .addJavadoc("The first protocol of the capture window the encoders use for a protocol (the keys of {@link #GATED} and\n"
+                + "{@link #EXPERIMENT_OVERLAYS}): the newest window that starts at or below it; the oldest window for an older protocol.\n\n"
+                + "@param protocol a protocol version\n@return the first protocol of its window\n")
+            .addParameter(int.class, "protocol");
+        for (int start : starts.subList(0, starts.size() - 1)) {
+            method.beginControlFlow("if (protocol >= $L)", start).addStatement("return $L", start).endControlFlow();
+        }
+        return method.addStatement("return $L", starts.getLast()).build();
     }
 
     private static void descriptors(CodeBlock.Builder init, ClassName cls, ObjType o) {

@@ -6,8 +6,11 @@ import org.cloudburstmc.protocol.bedrock.packet.StartGamePacket;
 import org.cloudburstmc.nbt.NbtMap;
 import dev.opencollab.paletter.block.BlockFallback;
 import dev.opencollab.paletter.data.DataVersion;
+import dev.opencollab.paletter.data.ExperimentStatuses;
 import dev.opencollab.paletter.data.PaletteDataSource;
 import dev.opencollab.paletter.internal.block.BlockStates;
+import dev.opencollab.paletter.internal.component.ComponentIndex;
+import dev.opencollab.paletter.internal.component.Transforms;
 import dev.opencollab.paletter.internal.data.DataLoader;
 import dev.opencollab.paletter.internal.data.ExperimentContent;
 import dev.opencollab.paletter.internal.data.Renames;
@@ -17,6 +20,7 @@ import dev.opencollab.paletter.item.ItemFallback;
 import dev.opencollab.paletter.item.RegisteredItem;
 import dev.opencollab.paletter.vanilla.BedrockBlockState;
 import dev.opencollab.paletter.vanilla.BedrockBlocks;
+import dev.opencollab.paletter.vanilla.BedrockExperiments;
 import dev.opencollab.paletter.vanilla.BedrockItems;
 import org.junit.jupiter.api.Test;
 
@@ -241,5 +245,68 @@ class ExperimentGatingTest {
         assertEquals("block_toggle", present.experimentOf(BedrockBlocks.GLASS));
         assertEquals(List.of("block_toggle"), present.experiments());
         assertNull(present.experimentOf(BedrockBlocks.STONE));
+    }
+
+    /** The bundled 26.60 data with only these toggles marked. */
+    private static VanillaData withMarks(Map<String, ExperimentContent> marks) throws IOException {
+        VanillaData data = PaletteDataSource.loader(PaletteDataSource.bundled()).load(Paletter.builder().build().version(2225));
+        return new VanillaData(data.version(), data.blockStates(), data.items(), data.dataDrivenBlocks(), data.creative(), data.itemTags(),
+            data.fallbacks(), data.blockDefaults(), marks, data.blockItems());
+    }
+
+    private static ExperimentContent changes(String item, int value) {
+        return new ExperimentContent(List.of(), List.of(), List.of(), List.of(),
+            Map.of(item, new ExperimentContent.ItemValues(1, true, NbtMap.builder().putInt("paletter_test", value).build())));
+    }
+
+    /** No capture has two toggles on: where two enabled ones change one item differently, nothing BDS sends is known. */
+    @Test
+    void twoEnabledTogglesThatChangeOneItemDifferentlyFail() throws IOException {
+        String apple = BedrockItems.APPLE.identifier();
+        VanillaContent content = new VanillaContent();
+        content.experiments("toggle_a", "toggle_b");
+        VanillaData conflicting = withMarks(Map.of("toggle_a", changes(apple, 1), "toggle_b", changes(apple, 2)));
+        IllegalStateException e = assertThrows(IllegalStateException.class, () -> content.apply(conflicting, null));
+        assertTrue(e.getMessage().contains("toggle_a") && e.getMessage().contains("toggle_b") && e.getMessage().contains(apple), e.getMessage());
+
+        // The same values from both, or one toggle: the item has them
+        for (VanillaData data : List.of(withMarks(Map.of("toggle_a", changes(apple, 1), "toggle_b", changes(apple, 1))),
+            withMarks(Map.of("toggle_a", changes(apple, 1))))) {
+            VanillaContent.Applied applied = content.apply(data, null);
+            assertEquals(1, applied.data().items().stream().filter(item -> item.identifier().equals(apple)).findFirst().orElseThrow()
+                .componentData().getInt("paletter_test"));
+        }
+    }
+
+    /** The data contradicts its statuses when a toggle that gates its content is not current: the palette cannot be built. */
+    @Test
+    void anEnabledTogglePastItsTimeFails() throws IOException {
+        VanillaContent content = new VanillaContent();
+        content.experiments("toggle_a");
+        VanillaData data = withMarks(Map.of("toggle_a", changes(BedrockItems.APPLE.identifier(), 1)));
+        IllegalStateException retired = assertThrows(IllegalStateException.class,
+            () -> content.apply(data, ExperimentStatuses.of(List.of(), List.of(), List.of("toggle_a"))));
+        assertTrue(retired.getMessage().contains("`toggle_a`") && retired.getMessage().contains("retired"), retired.getMessage());
+        IllegalStateException absent = assertThrows(IllegalStateException.class,
+            () -> content.apply(data, ExperimentStatuses.of(List.of(), List.of("other"), List.of())));
+        assertTrue(absent.getMessage().contains("not at all"), absent.getMessage());
+        assertEquals(List.of("toggle_a"), content.apply(data, ExperimentStatuses.of(List.of(), List.of("toggle_a"), List.of())).gating().sent());
+    }
+
+    /**
+     * A version whose protocol is no capture window's first (a data source of its own) gets the toggles of the window the
+     * encoders use for it: climbable is gated by upcoming_creator_features from 26.70, so a palette that asks for it enables it.
+     */
+    @Test
+    void theComponentTogglesOfAVersionAreThoseOfItsWindow() throws IOException {
+        assertEquals(ComponentIndex.V26_70, ComponentIndex.window(ComponentIndex.V26_70 + 1));
+        assertEquals(ComponentIndex.V26_60, ComponentIndex.window(ComponentIndex.V26_70 - 1));
+        assertEquals(ComponentIndex.V26_30, ComponentIndex.window(1));
+        VanillaData data = withMarks(Map.of());
+        VanillaData later = new VanillaData(DataVersion.of("26.71", ComponentIndex.V26_70 + 1), data.blockStates(), data.items(),
+            data.dataDrivenBlocks(), data.creative(), data.itemTags(), data.fallbacks(), data.blockDefaults(), Map.of(), data.blockItems());
+        VanillaContent content = new VanillaContent();
+        content.experiments(BedrockExperiments.UPCOMING_CREATOR_FEATURES, Transforms.VOXEL_SHAPES);
+        assertEquals(List.of(BedrockExperiments.UPCOMING_CREATOR_FEATURES, Transforms.VOXEL_SHAPES), content.apply(later, null).gating().enabled());
     }
 }

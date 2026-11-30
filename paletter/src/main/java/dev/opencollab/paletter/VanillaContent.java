@@ -5,6 +5,8 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 import org.cloudburstmc.protocol.bedrock.data.BlockPropertyData;
 import dev.opencollab.paletter.data.DataVersion;
 import dev.opencollab.paletter.data.ExperimentStatuses;
+import dev.opencollab.paletter.internal.component.ComponentIndex;
+import dev.opencollab.paletter.internal.component.Transforms;
 import dev.opencollab.paletter.internal.data.ExperimentContent;
 import dev.opencollab.paletter.internal.data.VanillaData;
 import dev.opencollab.paletter.internal.data.VanillaItem;
@@ -94,7 +96,7 @@ final class VanillaContent {
      * @param statuses the experiment statuses of the version, null if the data source records none
      * @return the data without the removed items and the content of disabled experiments, and what that did
      * @throws IllegalStateException if a toggle that gates content of the version is not current in it (the data
-     *                               contradicts its statuses)
+     *                               contradicts its statuses), or two enabled toggles change one item differently
      */
     Applied apply(VanillaData data, @Nullable ExperimentStatuses statuses) {
         // Toggles that gate something in this version
@@ -104,28 +106,30 @@ final class VanillaContent {
                 marks.put(toggle, content);
             }
         });
-        List<String> enabled = new ArrayList<>();
+        // The toggles the consumer enabled that gate something in this version
+        Set<String> requested = new TreeSet<>();
+        marks.keySet().stream().filter(toggle -> requests(data.version(), toggle)).forEach(requested::add);
+        List<String> enabled = new ArrayList<>(requested);
         Map<String, String> enabledItems = new TreeMap<>();
         Map<String, String> enabledBlocks = new TreeMap<>();
-        marks.forEach((toggle, content) -> {
-            if (requests(data.version(), toggle)) {
-                enabled.add(toggle);
-                content.items().forEach(item -> enabledItems.putIfAbsent(item, toggle));
-                content.blocks().forEach(block -> enabledBlocks.putIfAbsent(block, toggle));
-            }
+        requested.forEach(toggle -> {
+            marks.get(toggle).items().forEach(item -> enabledItems.putIfAbsent(item, toggle));
+            marks.get(toggle).blocks().forEach(block -> enabledBlocks.putIfAbsent(block, toggle));
         });
 
-        // A toggle that gates a component in this version (spec-gating), or changes what the components write (an experiment
-        // overlay of mappings.json), is enabled too, though no vanilla content needs it
-        Set<String> componentToggles = new TreeSet<>();
-        dev.opencollab.paletter.internal.component.ComponentIndex.GATED.values()
-            .forEach(windows -> { String toggle = windows.get(data.version().protocolVersion()); if (toggle != null) { componentToggles.add(toggle); } });
-        componentToggles.addAll(dev.opencollab.paletter.internal.component.ComponentIndex.EXPERIMENT_OVERLAYS
-            .getOrDefault(data.version().protocolVersion(), Set.of()));
-        // The hand transform of collision_box writes its 1.26.70 form with the voxel shape experiment (Transforms#collisionBox)
-        if (data.version().protocolVersion() >= dev.opencollab.paletter.internal.component.ComponentIndex.V26_70) {
-            componentToggles.add(dev.opencollab.paletter.internal.component.Transforms.VOXEL_SHAPES);
-        }
+        // A toggle that gates a component in this version (spec-gating), changes what the components write (an experiment
+        // overlay of mappings.json) or a hand transform's output, is enabled too, though no vanilla content needs it. The
+        // version's capture window is the one the encoders use for its protocol
+        int protocol = data.version().protocolVersion();
+        int window = ComponentIndex.window(protocol);
+        Set<String> componentToggles = new TreeSet<>(ComponentIndex.EXPERIMENT_OVERLAYS.getOrDefault(window, Set.of()));
+        ComponentIndex.GATED.values().forEach(windows -> {
+            String toggle = windows.get(window);
+            if (toggle != null) {
+                componentToggles.add(toggle);
+            }
+        });
+        componentToggles.addAll(Transforms.toggles(protocol));
         componentToggles.forEach(toggle -> {
             if (!enabled.contains(toggle) && requests(data.version(), toggle)) {
                 enabled.add(toggle);
@@ -134,20 +138,18 @@ final class VanillaContent {
         enabled.sort(null);
 
         // The values of the items an enabled toggle changes, as BDS sends them with it. Two enabled toggles that change one
-        // item differently were never captured together: the item keeps the values of the data
+        // item differently were never captured together: no values BDS sends are known for it
         Map<String, ExperimentContent.ItemValues> changed = new TreeMap<>();
-        Set<String> conflicting = new TreeSet<>();
-        marks.forEach((toggle, content) -> {
-            if (requests(data.version(), toggle)) {
-                content.changedItems().forEach((item, values) -> {
-                    ExperimentContent.ItemValues other = changed.putIfAbsent(item, values);
-                    if (other != null && !other.equals(values)) {
-                        conflicting.add(item);
-                    }
-                });
+        Map<String, String> changedBy = new TreeMap<>();
+        requested.forEach(toggle -> marks.get(toggle).changedItems().forEach((item, values) -> {
+            ExperimentContent.ItemValues other = changed.putIfAbsent(item, values);
+            if (other == null) {
+                changedBy.put(item, toggle);
+            } else if (!other.equals(values)) {
+                throw new IllegalStateException(data.version().name() + ": the experiments `" + changedBy.get(item) + "` and `" + toggle
+                    + "` change " + item + " differently, and no capture has both; enable one of them");
             }
-        });
-        conflicting.forEach(changed::remove);
+        }));
 
         // A block whose item only exists behind a toggle is gated with it (poplar planks and the poplar boat)
         data.blockItems().forEach((block, item) -> {
@@ -166,7 +168,7 @@ final class VanillaContent {
         Map<String, String> disabledBlocks = new TreeMap<>();
         List<String> notes = new ArrayList<>();
         marks.forEach((toggle, content) -> {
-            if (requests(data.version(), toggle)) {
+            if (requested.contains(toggle)) {
                 return;
             }
             List<String> items = content.items().stream().filter(item -> !enabledItems.containsKey(item) && itemsInData.contains(item)).toList();
@@ -187,9 +189,6 @@ final class VanillaContent {
                     + "` use fallbacks; enable with experiments(\"" + toggle + "\")");
             }
         });
-        if (!conflicting.isEmpty()) {
-            notes.add(data.version().name() + ": enabled experiments change " + conflicting + " differently; those items keep the values without experiments");
-        }
         // A toggle enabled for this version alone that gates nothing in it is most likely a mistake
         new TreeSet<>(versionExperiments.getOrDefault(data.version(), Set.of())).forEach(toggle -> {
             if (!marks.containsKey(toggle) && !componentToggles.contains(toggle) && !toggle.equals(VoxelShapeStore.EXPERIMENT)) {

@@ -164,4 +164,17 @@ class ExperimentStatusesTest {
         assertThrows(IllegalStateException.class, () -> ExperimentStatusFile.read(new ByteArrayInputStream("1.0 current\n".getBytes(StandardCharsets.UTF_8))));
         assertThrows(IllegalArgumentException.class, () -> ExperimentStatuses.of(List.of(), List.of("a"), List.of("a")));
     }
+
+    @Test
+    void aVersionWithoutTogglesReadsBackAsEmptyStatusesAndARepeatedLineFails() throws IOException {
+        ExperimentStatuses empty = ExperimentStatuses.of(List.of(), List.of(), List.of());
+        Map<String, ExperimentStatuses> statuses = Map.of("1.0", empty, "2.0", ExperimentStatuses.of(List.of(), List.of("a"), List.of()));
+        String file = ExperimentStatusFile.write(statuses, List.of("1.0", "2.0"));
+        assertTrue(file.endsWith("1.0 none\n2.0 current a\n"), file);
+        assertEquals(statuses, ExperimentStatusFile.read(new ByteArrayInputStream(file.getBytes(StandardCharsets.UTF_8))));
+        for (String bad : List.of("1.0 current a\n1.0 current a\n", "1.0 current a\n1.0 retired a\n", "1.0 none\n1.0 none\n",
+            "1.0 none\n1.0 current a\n", "1.0 current a\n1.0 none\n")) {
+            assertThrows(IllegalStateException.class, () -> ExperimentStatusFile.read(new ByteArrayInputStream(bad.getBytes(StandardCharsets.UTF_8))), bad);
+        }
+    }
 }
