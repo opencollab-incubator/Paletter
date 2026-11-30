@@ -194,7 +194,7 @@ public final class SpecStage {
                 ctx.report.action("capture again: the add-on generator links them from bds-feedback.json", "Fields", linked.stream().map(field -> "- " + field).toList());
             }
             buildGaps(ctx.report, BuildTable.gaps(ctx.root));
-            ctx.report.check(Report.Status.INFO, "Component model", "mappings inferred; run :tools:generateComponentApi and the conformance suite (:tools:test) for the new protocol");
+            ctx.report.check(Report.Status.INFO, "Component model", "mappings inferred; regenerate the component API and run :tools:test");
         } else {
             ctx.report.check(Report.Status.INFO, "Component model", "mappings not inferred (" + (ctx.captureOnly != null ? "capture only" : ctx.against != null ? "history check" : "verify only") + ")");
         }
@@ -256,8 +256,7 @@ public final class SpecStage {
                 .filter(toggle -> toggle.endsWith("=true")).map(toggle -> toggle.substring(0, toggle.length() - 5)).toList());
             echoed.removeAll(runs.experiments.alwaysOn);
             boolean clean = echoed.isEmpty();
-            ctx.report.check(clean ? Report.Status.INFO : Report.Status.DIFF, "Experiment gating", gated.size() + " components BDS does not take without experiments, "
-                + open.size() + " it takes without them, " + never.size() + " it rejects even with them"
+            ctx.report.check(clean ? Report.Status.INFO : Report.Status.DIFF, "Experiment gating", gated.size() + " need experiments, " + open.size() + " do not, " + never.size() + " are rejected even with them"
                 + (clean ? "" : "; the world was not experiment-free (start game reports " + echoed + "): discard the capture"));
             ctx.report.evidence("Experiment gating", Stream.of(gated, open, never).flatMap(List::stream).toList());
             if (!never.isEmpty()) {

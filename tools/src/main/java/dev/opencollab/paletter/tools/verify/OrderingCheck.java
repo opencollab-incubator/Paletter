@@ -95,7 +95,7 @@ public final class OrderingCheck {
         if (checked == 0) {
             failures.add(label + ": no creative block ids to check");
         } else if (wrong.isEmpty()) {
-            passes.add(label + ": " + checked + " sequential creative block ids match the FNV-1 64 name sort of " + sorted.size() + " states"
+            passes.add(label + ": " + checked + " sequential block ids match the name sort of " + sorted.size() + " states"
                 + (unresolved > 0 ? " (" + unresolved + " not checked: unknown hash)" : ""));
         } else {
             failures.add(label + ": " + wrong.size() + " of " + checked + " sequential block ids do not follow the FNV-1 64 name sort, e.g. "

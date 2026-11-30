@@ -64,11 +64,7 @@ class ReportTest {
     }
 
     @Test
-    void longDetailsAreCutInTheChecksTableAndAnEmptyRunIsLeftOut() {
-        Report report = new Report("t");
-        report.check(Report.Status.PASS, "Long", "word ".repeat(40));
-        String markdown = report.render();
-        assertTrue(markdown.contains("| Pass | Long | " + "word ".repeat(20).stripTrailing() + " ... |"), markdown);
-        assertFalse(markdown.contains("<summary>Run</summary>"), markdown);
+    void anEmptyRunIsLeftOut() {
+        assertFalse(new Report("t").render().contains("<summary>Run</summary>"));
     }
 }

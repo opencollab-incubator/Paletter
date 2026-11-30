@@ -98,7 +98,6 @@ public final class Update {
         Path work = distribution.runDirectory(cache, "");
         BdsDistribution.deleteRecursively(work);
         Files.createDirectories(work);
-        ctx.report.header.put("Work directory", "`" + work + "` (logs, captures)");
 
         try {
             if (samePlatform()) {
@@ -224,7 +223,6 @@ public final class Update {
 
     private void pipeline(Path cache, BdsDistribution distribution, Path work) throws Exception {
         Path server = distribution.extract(cache, ctx.root, !ctx.keepServer);
-        ctx.report.header.put("Server", "`" + server + "`" + (ctx.keepServer ? " (kept)" : " (removed after the run)"));
         ScriptApiStage scriptApi = new ScriptApiStage(ctx);
         AddonChecksStage addonChecks = new AddonChecksStage(ctx);
         CaptureStage captures = new CaptureStage(ctx);

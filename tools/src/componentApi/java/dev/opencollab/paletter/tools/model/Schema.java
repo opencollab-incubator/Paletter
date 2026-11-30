@@ -583,14 +583,18 @@ public final class Schema {
         return lines;
     }
 
-    /** The number of components and fields of the newest stable formats, and the formats, for a report row. */
+    /** The formats of the newest stable schema per kind, e.g. {@code item ["1.26.30","beta"]}, for a report. */
+    public List<String> formats() {
+        return List.of("item", "block", "trait").stream().filter(json::has)
+            .map(kind -> kind + " " + json.getAsJsonObject("formats").get(kind)).toList();
+    }
+
+    /** The number of components and fields of the newest stable formats, for a report row. */
     public String summary() {
         int components = 0;
         int fields = 0;
-        List<String> formats = new ArrayList<>();
         for (String kind : List.of("item", "block", "trait")) {
             if (json.has(kind)) {
-                formats.add(kind + " " + json.getAsJsonObject("formats").get(kind));
                 for (String name : json.getAsJsonObject(kind).keySet()) {
                     JsonObject definition = definition(kind.equals("trait") ? "block:trait:" + name : kind + ":" + name);
                     if (definition != null) {
@@ -600,6 +604,6 @@ public final class Schema {
                 }
             }
         }
-        return components + " components, " + fields + " fields; formats " + String.join(", ", formats);
+        return components + " components, " + fields + " fields";
     }
 }

@@ -27,8 +27,7 @@ public final class InventoryStage {
             JsonObject inventory = BdsInventory.read(ctx.root, distribution.version(), distribution.preview(), cache);
             if (inventory.getAsJsonObject("blockComponents").isEmpty()) {
                 // The inventory reads RTTI type names; the Linux binaries of the 1.26.70 previews have none
-                ctx.report.check(Report.Status.SKIP, "BDS inventory", "the Linux bedrock_server of this build has no RTTI type names "
-                    + "(no Block*Description, no Scripting::Reflection bindings): nothing to inventory");
+                ctx.report.check(Report.Status.SKIP, "BDS inventory", "the Linux server of this build has no type names to read: nothing to inventory");
                 return;
             }
             // A history check compares with the inventory of the build it is checked against

@@ -109,9 +109,19 @@ public final class BehaviourStage {
         return OPTIONAL.contains(name) || (ctx.preview && name.equals("Behaviour dump"));
     }
 
+    /** The start of an error message: what went wrong, without the progress line and the log path that follow it. */
+    private static String reason(Exception error) {
+        String message = String.valueOf(error.getMessage());
+        for (String cut : List.of(", after ", "; see ")) {
+            int at = message.indexOf(cut);
+            message = at < 0 ? message : message.substring(0, at);
+        }
+        return message;
+    }
+
     private void skipped(String name, Exception error) {
         if (optional(name)) {
-            ctx.report.check(Report.Status.SKIP, name, "failed (optional), the committed data stays: " + error);
+            ctx.report.check(Report.Status.SKIP, name, "failed (optional), the committed data stays: " + reason(error));
         } else {
             ctx.report.fail(name, error);
         }

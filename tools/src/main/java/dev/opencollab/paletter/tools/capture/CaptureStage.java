@@ -92,8 +92,8 @@ public final class CaptureStage {
                 // data_driven_vanilla_blocks_and_items), not toggles to attribute
                 runs.experiments.alwaysOn = summary.enabledExperiments();
                 if (!runs.experiments.alwaysOn.isEmpty()) {
-                    ctx.report.check(Report.Status.INFO, "Experiments: always on", "start game of a world without experiments reports "
-                        + runs.experiments.alwaysOn + ": treated as vanilla");
+                    ctx.report.check(Report.Status.INFO, "Experiments: always on", runs.experiments.alwaysOn.size() + " toggles on in a world without experiments: treated as vanilla");
+                    ctx.report.evidence("Toggles", runs.experiments.alwaysOn.stream().map(toggle -> "- `" + toggle + "`").toList());
                 }
                 hashCheck("vanilla", summary);
             }
@@ -160,10 +160,12 @@ public final class CaptureStage {
             PaletteIds.Comparison comparison = PaletteIds.compare(runs.reference.blockStates(), PaletteIds.read(runs.paletteIds));
             String palette = "the reference palette " + runs.reference.version().name();
             ctx.report.check(Report.Status.INFO, "Sequential ids (palette probe)", (comparison.wrong().isEmpty()
-                ? "the observed states of every block are in the order of " + palette
+                ? "every block in the order of " + palette
                 : comparison.wrong().size() + " blocks differ from " + palette)
-                + "; " + comparison.offset().size() + " blocks shifted by blocks it lacks, " + comparison.otherBlocks().size()
-                + " blocks it lacks" + (comparison.otherBlocks().isEmpty() ? "" : " " + comparison.otherBlocks()));
+                + "; " + comparison.offset().size() + " shifted, " + comparison.otherBlocks().size() + " not in it");
+            if (!comparison.otherBlocks().isEmpty()) {
+                ctx.report.evidence("Blocks the palette lacks", comparison.otherBlocks().stream().map(block -> "- `" + block + "`").toList());
+            }
             if (!comparison.wrong().isEmpty()) {
                 ctx.report.evidence("Blocks whose sequential ids differ from " + palette,
                     comparison.wrong().stream().limit(200).map(line -> "- " + line).toList());
@@ -229,7 +231,8 @@ public final class CaptureStage {
                 PaletteIds.write(file, PaletteIds.render(runs.bdsVersion, runs.protocol, toggles, result));
                 runs.paletteIds = file;
                 ctx.report.check(Report.Status.INFO, "Sequential ids (palette probe)", result.ids().size() + " states observed, "
-                    + result.notObserved().size() + " not (their cell changed, or no block update), toggles " + toggles);
+                    + result.notObserved().size() + " not (their cell changed, or no block update)");
+                ctx.report.evidence("Toggles", toggles.stream().map(toggle -> "- `" + toggle + "`").toList());
             }
         } catch (Exception e) {
             ctx.report.check(Report.Status.INFO, "Sequential ids (palette probe)", "not captured: " + e);
@@ -388,7 +391,7 @@ public final class CaptureStage {
         List<String> expected = requested.stream().filter(t -> !retired.contains(t)).sorted().toList();
         boolean ok = echoed.equals(expected);
         ctx.report.check(ok ? Report.Status.PASS : Report.Status.FAIL, "Experiments applied (" + what + ")",
-            ok ? "start game reports " + echoed : "requested " + expected + ", start game reports " + echoed
+            ok ? (echoed.size() > 2 ? "start game reports all " + echoed.size() + " toggles" : "start game reports " + echoed) : "requested " + expected + ", start game reports " + echoed
                 + (requested.stream().anyMatch(t -> !echoed.contains(t)) ? " (BDS dropped or retired toggles)" : ""));
     }
 }

@@ -120,6 +120,7 @@ public final class ScriptApiStage {
                     ctx.report.evidence("Schema changes", diff.stream().map(line -> "- `" + line + "`").toList());
                 }
             }
+            ctx.report.evidence("Formats", schema.formats().stream().map(format -> "- " + format).toList());
             if (!schema.skipped().isEmpty()) {
                 ctx.report.check(Report.Status.DIFF, "BDS schema components skipped", schema.skipped().size() + " components could not be read and are not in schema.json");
                 ctx.report.evidence("Schema components skipped", schema.skipped().stream().map(line -> "- " + line).toList());

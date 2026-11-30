@@ -79,8 +79,7 @@ final class ExperimentStage {
             long withCode = result.accepted.stream().filter(t -> !result.alwaysOn.contains(t)).count();
             boolean codesMatch = result.activeCodes != null && result.activeCodes.size() == withCode;
             ctx.compared(codesMatch, "Experiments: discovery",
-                result.candidates + " candidates (binary " + BdsServer.executable(server).getFileName() + ", experimental "
-                    + "packs, committed records); BDS kept " + result.accepted.size() + " toggles in level.dat"
+                result.candidates + " candidates, BDS kept " + result.accepted.size() + " in level.dat"
                     + (codesMatch ? " and logged as many active" : "; it logged " + (result.activeCodes == null ? "no" : result.activeCodes.size())
                     + " active (Experiment(s) active line)"));
             toggles = result.accepted;
@@ -104,10 +103,12 @@ final class ExperimentStage {
             List<String> notAccepted = streamed.stream().filter(t -> !toggles.contains(t)).toList();
             boolean uiMatch = streamed.size() == result.uiKeys.size();
             ctx.compared(notAccepted.isEmpty() && uiMatch, "Experiments: current toggles",
-                streamed.size() + " streamed in start game " + streamed + ", " + result.retired.size() + " retired (kept, not streamed); "
-                    + result.uiKeys.size() + " `" + ExperimentDiscovery.UI_PREFIX + "*` UI keys in the binary"
+                streamed.size() + " streamed in start game, " + result.retired.size() + " retired; "
+                    + result.uiKeys.size() + " UI keys in the binary"
                     + (uiMatch ? "" : ": a current toggle may be missing from the candidates; pass it with --experiments")
                     + (notAccepted.isEmpty() ? "" : "; streamed but not kept in level.dat: " + notAccepted));
+            ctx.report.evidence("Toggles", java.util.stream.Stream.concat(streamed.stream().map(t -> "- `" + t + "` (streamed)"),
+                result.retired.stream().map(t -> "- `" + t + "` (retired)")).toList());
         }
         List<String> packStack = all.packStackExperiments().stream().filter(e -> e.endsWith("=true"))
             .map(e -> e.substring(0, e.length() - 5)).filter(t -> !result.alwaysOn.contains(t)).sorted().toList();
