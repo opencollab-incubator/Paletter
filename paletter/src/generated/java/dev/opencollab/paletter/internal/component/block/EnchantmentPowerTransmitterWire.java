@@ -26,8 +26,10 @@ public final class EnchantmentPowerTransmitterWire {
         int protocol = ctx.protocol();
         if (protocol < ComponentIndex.V26_60) {
             until26_60(c, ctx, out);
+        } else if (protocol < ComponentIndex.V26_70) {
+            from26_60Until26_70(c, ctx, out);
         } else {
-            from26_60(c, ctx, out);
+            from26_70(c, ctx, out);
         }
     }
 
@@ -35,7 +37,12 @@ public final class EnchantmentPowerTransmitterWire {
         ctx.drop(EnchantmentPowerTransmitter.NAME, "does not exist in this Bedrock version");
     }
 
-    private static void from26_60(EnchantmentPowerTransmitter c, WireContext ctx, WireNode out) {
+    private static void from26_60Until26_70(EnchantmentPowerTransmitter c, WireContext ctx,
+            WireNode out) {
+        ctx.drop(EnchantmentPowerTransmitter.NAME, "is not sent to clients (BDS: rejected)");
+    }
+
+    private static void from26_70(EnchantmentPowerTransmitter c, WireContext ctx, WireNode out) {
         ctx.drop(EnchantmentPowerTransmitter.NAME, "is not sent to clients (BDS: server-only)");
     }
 }

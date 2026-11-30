@@ -170,7 +170,7 @@ public final class ItemWire {
     public static void envelope(@NonNull WireContext ctx, @NonNull WireNode out) {
         int protocol = ctx.protocol();
         if (protocol >= 2259) {
-            out.put("item_properties.allow_off_hand", (byte) 1);
+            out.put("item_properties.allow_off_hand", (byte) 0);
             out.put("item_properties.can_destroy_in_creative", (byte) 1);
             out.put("item_properties.damage", 0);
             out.put("item_properties.enchantable_slot", "none");
@@ -186,6 +186,9 @@ public final class ItemWire {
             out.put("item_properties.use_animation", 0);
             out.put("item_properties.use_duration", 0);
             out.put("item_tags", Wire.EMPTY_LIST);
+            if (ctx.experiment("offhand_parity")) {
+                out.put("item_properties.allow_off_hand", (byte) 1);
+            }
         } else {
             out.put("item_properties.allow_off_hand", (byte) 0);
             out.put("item_properties.can_destroy_in_creative", (byte) 1);

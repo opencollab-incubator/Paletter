@@ -58,19 +58,45 @@ public final class WearableWire {
     }
 
     private static void from26_70(Wearable c, WireContext ctx, WireNode out) {
-        out.put("minecraft:wearable.hides_player_location", Wire.bool(c.hidesPlayerLocation()));
-        out.put("minecraft:wearable.protection", Wire.toInt(c.protection()));
-        Wearable.Slot v0 = c.slot();
-        switch (v0.value()) {
-            case "slot.armor.body" -> out.putUnowned("item_properties.max_stack_size", 1);
-            case "slot.armor.chest" -> out.putUnowned("item_properties.max_stack_size", 1);
-            case "slot.armor.feet" -> out.putUnowned("item_properties.max_stack_size", 1);
-            case "slot.armor.head" -> out.putUnowned("item_properties.max_stack_size", 1);
-            case "slot.armor.legs" -> out.putUnowned("item_properties.max_stack_size", 1);
-            case "slot.weapon.mainhand" -> out.putUnowned("item_properties.max_stack_size", 64);
-            case "slot.weapon.offhand" -> out.putUnowned("item_properties.max_stack_size", 64);
-            default -> ctx.changed(Wearable.NAME, "slot = " + v0.value() + " is sent as minecraft:wearable.slot, but item_properties.max_stack_size has no known wire value for it and keeps its default");
+        if (ctx.experiment("offhand_parity")) {
+            out.put("minecraft:wearable.hides_player_location", Wire.bool(c.hidesPlayerLocation()));
+            out.put("minecraft:wearable.protection", Wire.toInt(c.protection()));
+            Wearable.Slot v0 = c.slot();
+            switch (v0.value()) {
+                case "slot.armor.body" -> out.putUnowned("item_properties.max_stack_size", 1);
+                case "slot.armor.chest" -> out.putUnowned("item_properties.max_stack_size", 1);
+                case "slot.armor.feet" -> out.putUnowned("item_properties.max_stack_size", 1);
+                case "slot.armor.head" -> out.putUnowned("item_properties.max_stack_size", 1);
+                case "slot.armor.legs" -> out.putUnowned("item_properties.max_stack_size", 1);
+                case "slot.weapon.mainhand" -> out.putUnowned("item_properties.max_stack_size", 64);
+                case "slot.weapon.offhand" -> out.putUnowned("item_properties.max_stack_size", 64);
+                default -> ctx.changed(Wearable.NAME, "slot = " + v0.value() + " is sent as minecraft:wearable.slot, but item_properties.max_stack_size has no known wire value for it and keeps its default");
+            }
+            out.put("minecraft:wearable.slot", v0.value());
+        } else {
+            out.put("minecraft:wearable.hides_player_location", Wire.bool(c.hidesPlayerLocation()));
+            out.put("minecraft:wearable.protection", Wire.toInt(c.protection()));
+            Wearable.Slot v0 = c.slot();
+            switch (v0.value()) {
+                case "slot.armor.body" -> out.putUnowned("item_properties.allow_off_hand", (byte) 0);
+                case "slot.armor.chest" -> out.putUnowned("item_properties.allow_off_hand", (byte) 0);
+                case "slot.armor.feet" -> out.putUnowned("item_properties.allow_off_hand", (byte) 0);
+                case "slot.armor.head" -> out.putUnowned("item_properties.allow_off_hand", (byte) 0);
+                case "slot.armor.legs" -> out.putUnowned("item_properties.allow_off_hand", (byte) 0);
+                case "slot.weapon.mainhand" -> out.putUnowned("item_properties.allow_off_hand", (byte) 0);
+                case "slot.weapon.offhand" -> out.putUnowned("item_properties.allow_off_hand", (byte) 1);
+                default -> ctx.changed(Wearable.NAME, "slot = " + v0.value() + " is sent as minecraft:wearable.slot, but item_properties.allow_off_hand, item_properties.max_stack_size have no known wire value for it and keep their default");
+            }
+            switch (v0.value()) {
+                case "slot.armor.body" -> out.putUnowned("item_properties.max_stack_size", 1);
+                case "slot.armor.chest" -> out.putUnowned("item_properties.max_stack_size", 1);
+                case "slot.armor.feet" -> out.putUnowned("item_properties.max_stack_size", 1);
+                case "slot.armor.head" -> out.putUnowned("item_properties.max_stack_size", 1);
+                case "slot.armor.legs" -> out.putUnowned("item_properties.max_stack_size", 1);
+                case "slot.weapon.mainhand" -> out.putUnowned("item_properties.max_stack_size", 64);
+                case "slot.weapon.offhand" -> out.putUnowned("item_properties.max_stack_size", 64);
+            }
+            out.put("minecraft:wearable.slot", v0.value());
         }
-        out.put("minecraft:wearable.slot", v0.value());
     }
 }

@@ -422,6 +422,13 @@ BDS takes only with it (the window's own status is then not `sent`). The envelop
 (`omitted`), per window. An overlay is part of the window's shape, so two builds whose toggles differ are two windows. What two
 toggles do together is not captured: each run has one on.
 
+The generated encoders write an overlay only when the palette enables its toggle (`WireContext#experiment`, set from
+`Palette#experiments` for every layer); with several enabled, the first in toggle order. `ComponentIndex.EXPERIMENT_OVERLAYS` lists
+the toggles of the overlays per window protocol: a palette that requests one enables it though no vanilla content needs it (like a
+gating toggle), and `GATED` adds the components BDS takes only with a toggle. The API follows a window's overlay where BDS takes the
+component only with the toggle, sent, else as server only (`ApiModel.Window#effective`). `ComponentConformanceTest` compiles what each run changed with the run's toggle
+enabled and compares it with what BDS sent.
+
 ### Experiment gating of components
 
 `@BedrockExperiment` and the experiment notes of the generated component Javadoc come from the creator docs (`experiments` in

@@ -137,7 +137,8 @@ class TraitStateTableTest {
 
     /**
      * BDS 1.26.36.1 lists minecraft:sixteen_way_rotation as {@code [down, up, north, south, west, east, down, ...]}: in its window
-     * (26.30) the value is unsupported, with its dump values and the hashes it sent as evidence; from 1.26.45.1 on it adds 0 to 15.
+     * (26.30) the value is unsupported, with its dump values as evidence (its spec capture, without experiments, has no block with
+     * the value: BDS takes it only with upcoming_creator_features there); from 1.26.45.1 on it adds 0 to 15.
      */
     @Test
     void sixteenWayRotationIsUnsupportedIn26_30AndAddsZeroToFifteenFrom26_40() throws IOException {
@@ -151,8 +152,7 @@ class TraitStateTableTest {
             + "south, west, east, down, down"), unsupported.toString());
         List<String> evidence = unsupported.getAsJsonArray("evidence").asList().stream().map(e -> e.getAsString()).toList();
         assertTrue(evidence.getFirst().startsWith("BDS 1.26.36.1's Script API dump"), evidence.toString());
-        // one hash per placement_direction variant with sixteen_way_rotation, each with "down"
-        assertEquals(8, evidence.stream().filter(e -> e.contains("sent hash") && e.contains("= down")).count(), evidence.toString());
+        assertEquals(0, evidence.stream().filter(e -> e.contains("sent hash")).count(), evidence.toString());
         JsonObject newer = windows.get(1).getAsJsonObject();
         assertEquals(1001, old.getAsJsonArray("protocols").get(0).getAsInt());
         assertFalse(newer.getAsJsonArray("protocols").asList().contains(new JsonPrimitive(1001)));

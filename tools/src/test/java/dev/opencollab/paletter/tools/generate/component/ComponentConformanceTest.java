@@ -22,6 +22,7 @@ import dev.opencollab.paletter.internal.data.VanillaData;
 import dev.opencollab.paletter.item.CustomItem;
 import dev.opencollab.paletter.tools.model.Fixtures;
 import dev.opencollab.paletter.tools.model.Model;
+import dev.opencollab.paletter.tools.capture.ExperimentOverlay;
 import dev.opencollab.paletter.tools.capture.addon.AddonGenerator;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.TestFactory;
@@ -170,6 +171,10 @@ class ComponentConformanceTest {
         int rejected = 0;
         int oldForm = 0;
         int newer = 0;
+        Map<String, JsonObject> byIdentifier = new HashMap<>();
+        for (JsonObject entry : recorded) {
+            byIdentifier.put(entry.get("identifier").getAsString(), entry);
+        }
         for (JsonObject entry : recorded) {
             String identifier = entry.get("identifier").getAsString();
             boolean block = entry.get("kind").getAsString().equals("block");
@@ -186,8 +191,8 @@ class ComponentConformanceTest {
                 rejected++; // rejected by BDS: nothing to conform to
                 continue;
             }
-            if (component.endsWith(":minecraft:custom_components") && entry.has("json") && entry.get("json").isJsonArray()) {
-                oldForm++; // accepted, in the old list-of-names form: the API deliberately offers only the new form
+            if (notInApi(entry)) {
+                oldForm++;
                 continue;
             }
             NbtMap expected = block ? blocks.get(identifier) : items.get(identifier);
@@ -195,11 +200,52 @@ class ComponentConformanceTest {
                 outcomes.add(new Outcome(identifier, component, "missing", "BDS neither sent it nor logged an error for it"));
                 continue;
             }
-            outcomes.add(check(identifier, component, block, generator.definitionOf(component, identifier, entry.has("role") ? entry.get("role").getAsString() : "", entry.get("json")), expected, data, protocol));
+            outcomes.add(check(identifier, component, block, definition(generator, entry), expected, data, protocol, Set.of()));
             // The control variant is accepted whatever the component is, so it says nothing of it; the base one sets the component
             String role = entry.has("role") ? entry.get("role").getAsString() : "";
-            if (!role.equals("control")) {
+            if (!role.endsWith("control")) {
                 compared.add(component);
+            }
+        }
+        // Each experiment run: what it changed, compiled with its toggle enabled, against what BDS sent with it on
+        int experimentVariants = 0;
+        for (Map.Entry<String, Path> run : ExperimentOverlay.runs(capture).entrySet()) {
+            Map<String, NbtMap> runItems = new HashMap<>();
+            for (NbtMap item : read(run.getValue().resolve(ExperimentOverlay.ITEMS)).getList("items", NbtType.COMPOUND)) {
+                if (item.getBoolean("componentBased")) {
+                    runItems.put(item.getString("name"), item.getCompound("data").getCompound("components"));
+                }
+            }
+            Map<String, NbtMap> runBlocks = new HashMap<>();
+            for (NbtMap block : read(run.getValue().resolve(ExperimentOverlay.BLOCKS)).getList("blocks", NbtType.COMPOUND)) {
+                runBlocks.put(block.getString("name"), withoutBlockId(block.getCompound("properties")));
+            }
+            for (Map.Entry<String, List<String>> changed : ExperimentOverlay.changes(run.getValue()).entrySet()) {
+                JsonObject entry = byIdentifier.get(changed.getKey());
+                if (entry == null || changed.getValue().stream().anyMatch(line -> line.startsWith("ERROR"))) {
+                    continue; // no variant of the add-on (an item a link added), or rejected with the toggle too
+                }
+                if (entry.get("role").getAsString().startsWith(AddonGenerator.NEWER)) {
+                    newer++;
+                    continue;
+                }
+                if (notInApi(entry)) {
+                    oldForm++;
+                    continue;
+                }
+                boolean block = entry.get("kind").getAsString().equals("block");
+                NbtMap expected = block ? runBlocks.get(changed.getKey()) : runItems.get(changed.getKey());
+                String component = entry.get("component").getAsString();
+                if (expected == null) {
+                    outcomes.add(new Outcome(changed.getKey(), component, "missing", "BDS with " + run.getKey() + " neither sent it nor logged an error for it"));
+                    continue;
+                }
+                Outcome outcome = check(changed.getKey(), component, block, definition(generator, entry), expected, data, protocol, Set.of(run.getKey()));
+                outcomes.add(new Outcome(outcome.identifier() + " (" + run.getKey() + ")", outcome.component(), outcome.status(), outcome.detail()));
+                experimentVariants++;
+                if (!entry.get("role").getAsString().endsWith("control")) {
+                    compared.add(component);
+                }
             }
         }
         Set<String> uncompared = new TreeSet<>(components);
@@ -232,7 +278,8 @@ class ComponentConformanceTest {
         }
         StringBuilder report = new StringBuilder("# Component conformance against " + capture.getParent().getFileName() + " (protocol " + protocol + ")\n\n");
         report.append("Accepted variants: ").append(outcomes.size()).append(". ").append(totals).append(". Rejected by BDS (content log ERROR, not compared): ")
-            .append(rejected).append(". Accepted old-form custom_components (not in the API, not compared): ").append(oldForm)
+            .append(rejected).append(". Accepted forms the API deliberately does not offer (not compared): ").append(oldForm)
+            .append(". Compared with an experiment toggle on (what its run changed): ").append(experimentVariants)
             .append(". Variants written in a newer format than the API's (not compared): ").append(newer).append("\n\n");
         report.append("| component | pass | fail | unbindable | not generated | missing | unsupported trait state |\n|---|---|---|---|---|---|---|\n");
         perComponent.forEach((c, n) -> report.append("| `").append(c).append("` | ").append(n[0]).append(" | ").append(n[1]).append(" | ")
@@ -306,10 +353,24 @@ private static void checkRetirements(JsonObject mappings, Set<String> compared) 
         return s;
     }
 
+    /**
+     * Accepted JSON the API deliberately does not offer, so there is nothing to bind: the old list-of-names form of
+     * custom_components (Paletter always writes the new form).
+     */
+    private static boolean notInApi(JsonObject entry) {
+        JsonElement json = entry.has("json") ? entry.get("json") : null;
+        return entry.get("component").getAsString().endsWith(":minecraft:custom_components") && json != null && json.isJsonArray();
+    }
+
+    private static JsonObject definition(AddonGenerator generator, JsonObject entry) {
+        return generator.definitionOf(entry.get("component").getAsString(), entry.get("identifier").getAsString(),
+            entry.has("role") ? entry.get("role").getAsString() : "", entry.get("json"));
+    }
+
     private static Outcome check(String identifier, String componentId, boolean block, JsonObject definition, NbtMap expected, VanillaData data,
-                                 int protocol) {
+                                 int protocol, Set<String> experiments) {
         PaletteReportBuilder report = new PaletteReportBuilder();
-        WireContext ctx = WireContext.of(data, report, "conformance");
+        WireContext ctx = WireContext.of(data, report, "conformance").experiments(experiments);
         NbtMap actual;
         try {
             if (block) {

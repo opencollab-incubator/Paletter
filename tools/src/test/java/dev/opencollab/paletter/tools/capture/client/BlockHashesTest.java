@@ -66,18 +66,15 @@ class BlockHashesTest {
 
     /**
      * BDS 1.26.36.1 (protocol 1001) lists minecraft:sixteen_way_rotation with duplicate values: the trait state table marks it
-     * unsupported there, so its blocks (the 8 placement_direction variants with it) are set apart, and every other block's
-     * default is the one BDS sent. From 26.40 (1.26.45.1, protocol 2169) on the value adds its states.
+     * unsupported there. Without experiments it rejects the value (its experiment run takes it with upcoming_creator_features),
+     * so no block of the capture has it, and every block's default is the one BDS sent. From 26.40 (1.26.45.1, protocol 2169)
+     * on the value adds its states.
      */
     @Test
     void sixteenWayRotationBlocksOf26_30AreSetApart() throws IOException {
         Path spec = SPEC.getParent().resolveSibling("1.26.36.1").resolve("spec");
         Map<String, Set<String>> unsupported = customDefaultStatesAreTheOnesBdsSent(spec, 1001);
-        assertEquals(8, unsupported.size(), unsupported.toString());
-        unsupported.forEach((block, values) -> {
-            assertTrue(block.startsWith("paletter:b_trait_placement_direction_"), block);
-            assertEquals(Set.of("minecraft:placement_direction minecraft:sixteen_way_rotation"), values, block);
-        });
+        assertEquals(Map.of(), unsupported, "BDS 1.26.36.1 rejects sixteen_way_rotation without experiments");
         assertTrue(dev.opencollab.paletter.internal.component.TraitStateTable.unsupported("minecraft:placement_direction",
             "minecraft:sixteen_way_rotation", 1001).startsWith("BDS 1.26.36.1 lists minecraft:sixteen_way_rotation as [down, up,"));
         assertEquals(null, dev.opencollab.paletter.internal.component.TraitStateTable.unsupported("minecraft:placement_direction",

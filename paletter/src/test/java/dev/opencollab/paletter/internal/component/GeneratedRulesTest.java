@@ -111,11 +111,14 @@ class GeneratedRulesTest {
     @Test
     void theBlockEntityContainerHasATitleOnlyFrom26_60() {
         BlockEntity titled = BlockEntity.builder().container(BlockEntity.Container.builder().slotCount(9).title("Box").build()).build();
-        NbtMap now = block(titled, ctx).getCompound("minecraft:container");
+        // BDS 1.26.52.3 and 1.26.63.1 take the container only with upcoming_creator_features (their experiment runs)
+        java.util.Set<String> toggle = java.util.Set.of("upcoming_creator_features");
+        assertFalse(block(titled, ctx).containsKey("minecraft:container"), "BDS 1.26.63.1 rejects it without the toggle");
+        NbtMap now = block(titled, ctx.experiments(toggle)).getCompound("minecraft:container");
         assertEquals((byte) 9, now.getByte("slot_count"));
         assertEquals("Box", now.getString("title"));
 
-        NbtMap before = block(titled, at(ComponentIndex.V26_50)).getCompound("minecraft:container");
+        NbtMap before = block(titled, at(ComponentIndex.V26_50).experiments(toggle)).getCompound("minecraft:container");
         assertEquals((byte) 9, before.getByte("slot_count"));
         assertFalse(before.containsKey("title"), "BDS 1.26.52.3 rejects the title");
     }

@@ -1,14 +1,41 @@
 ERROR [Blocks] The bits to store state paletter:s are out of range. This state may not be applied properly.
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_10.json |  -> components -> minecraft:block_entity -> container -> slot_count: the input is outside of the accepted range [1, 54]
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_11.json | To use 'container' in 'minecraft:block_entity', experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_11.json | To use 'entity_storage' in 'minecraft:block_entity', experimental creator features are required
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_12.json |  -> components -> minecraft:block_entity -> container -> slot_count: the input is outside of the accepted range [1, 54]
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_13.json | To use 'container' in 'minecraft:block_entity', experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_13.json | To use 'entity_storage' in 'minecraft:block_entity', experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_14.json | To use 'container' in 'minecraft:block_entity', experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_14.json | To use 'entity_storage' in 'minecraft:block_entity', experimental creator features are required
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_15.json |  -> components -> minecraft:block_entity -> container -> slot_count: the input is outside of the accepted range [1, 54]
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_16.json |  -> components -> minecraft:block_entity -> container -> slot_count: invalid numeric value
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_17.json |  -> components -> minecraft:block_entity -> container -> slot_count: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_18.json | To use 'container' in 'minecraft:block_entity', experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_18.json | To use 'entity_storage' in 'minecraft:block_entity', experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_19.json | To use 'container' in 'minecraft:block_entity', experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_19.json | To use 'entity_storage' in 'minecraft:block_entity', experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_2.json | To use 'container' in 'minecraft:block_entity', experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_2.json | To use 'entity_storage' in 'minecraft:block_entity', experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_20.json | To use 'container' in 'minecraft:block_entity', experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_20.json | To use 'entity_storage' in 'minecraft:block_entity', experimental creator features are required
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_21.json |  -> components -> minecraft:block_entity -> container -> title: expected string with at least 1 characters
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_22.json | To use 'container' in 'minecraft:block_entity', experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_22.json | To use 'entity_storage' in 'minecraft:block_entity', experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_23.json | To use 'container' in 'minecraft:block_entity', experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_23.json | To use 'entity_storage' in 'minecraft:block_entity', experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_24.json | To use 'container' in 'minecraft:block_entity', experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_25.json | To use 'container' in 'minecraft:block_entity', experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_25.json | To use 'entity_storage' in 'minecraft:block_entity', experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_26.json | To use 'container' in 'minecraft:block_entity', experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_3.json | To use 'entity_storage' in 'minecraft:block_entity', experimental creator features are required
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_4.json |  -> components -> minecraft:block_entity -> container -> slot_count: missing required field
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_5.json | To use 'container' in 'minecraft:block_entity', experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_5.json | To use 'entity_storage' in 'minecraft:block_entity', experimental creator features are required
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_6.json |  -> components -> minecraft:block_entity -> container -> show_ui_on_interaction: this member was found in the input, but is not present in the Schema
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_7.json |  -> components -> minecraft:block_entity -> container -> show_ui_on_interaction: this member was found in the input, but is not present in the Schema
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_8.json |  -> components -> minecraft:block_entity -> container -> slot_count: missing required field
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_9.json | To use 'container' in 'minecraft:block_entity', experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_9.json | To use 'entity_storage' in 'minecraft:block_entity', experimental creator features are required
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_light_absorption_2.json |  -> components -> minecraft:block_light_absorption: this component was found in the input, but is not present in the Schema
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_light_absorption_3.json |  -> components -> minecraft:block_light_absorption: this component was found in the input, but is not present in the Schema
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_light_absorption_4.json |  -> components -> minecraft:block_light_absorption: this component was found in the input, but is not present in the Schema
@@ -687,6 +714,9 @@ ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_embed
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_embedded_visual_96.json |  -> components -> minecraft:embedded_visual -> geometry: invalid string
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_embedded_visual_98.json |  -> components -> minecraft:embedded_visual -> geometry: Invalid bones: Cannot use bone visibility feature with: minecraft:geometry.full_block
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_embedded_visual_98.json |  -> components -> minecraft:embedded_visual -> geometry: invalid string
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_enchantment_power_transmitter_2.json | To use 'minecraft:enchantment_power_transmitter', experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_enchantment_power_transmitter_3.json | To use 'minecraft:enchantment_power_transmitter', experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_enchantment_power_transmitter_4.json | To use 'minecraft:enchantment_power_transmitter', experimental creator features are required
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_entity_fall_on_10.json |  -> components -> minecraft:entity_fall_on -> minimum_fall_distance: this member was found in the input, but is not present in the Schema
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_entity_fall_on_11.json |  -> components -> minecraft:entity_fall_on -> minimum_fall_distance: this member was found in the input, but is not present in the Schema
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_entity_fall_on_12.json |  -> components -> minecraft:entity_fall_on -> minimum_fall_distance: this member was found in the input, but is not present in the Schema
@@ -1241,11 +1271,22 @@ ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_mater
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_movable_3.json |  -> components -> minecraft:movable -> movement_type: missing required field
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_movable_4.json |  -> components -> minecraft:movable -> movement_type: This value is bound to 'Movement Type' and expects one of the following strings: 'push_pull', 'push', 'popped', ... (1 others). Found: 'paletter_invalid'
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_movable_9.json |  -> components -> minecraft:movable -> sticky: This value is bound to 'Sticky Type' and expects one of the following strings: 'none', 'same'. Found: 'paletter_invalid'
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_neighbor_change_10.json | To use 'minecraft:neighbor_change', experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_neighbor_change_11.json | To use 'minecraft:neighbor_change', experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_neighbor_change_12.json | To use 'minecraft:neighbor_change', experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_neighbor_change_13.json | To use 'minecraft:neighbor_change', experimental creator features are required
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_neighbor_change_14.json | The 'all' neighbor direction must be used alone
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_neighbor_change_14.json | To use 'minecraft:neighbor_change', experimental creator features are required
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_neighbor_change_15.json |  -> components -> minecraft:neighbor_change -> neighbor_directions: too many input elements, expected no more than 6
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_neighbor_change_16.json | To use 'minecraft:neighbor_change', experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_neighbor_change_2.json | To use 'minecraft:neighbor_change', experimental creator features are required
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_neighbor_change_3.json |  -> components -> minecraft:neighbor_change -> neighbor_directions: expected object with at least 1 elements
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_neighbor_change_4.json | To use 'minecraft:neighbor_change', experimental creator features are required
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_neighbor_change_5.json |  -> components -> minecraft:neighbor_change -> neighbor_directions: too many input elements, expected no more than 6
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_neighbor_change_6.json |  -> components -> minecraft:neighbor_change -> neighbor_directions[0]: This value is bound to 'Neighbor Change Direction' and expects one of the following strings: 'down', 'up', 'north', ... (4 others)
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_neighbor_change_7.json | To use 'minecraft:neighbor_change', experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_neighbor_change_8.json | To use 'minecraft:neighbor_change', experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_neighbor_change_9.json | To use 'minecraft:neighbor_change', experimental creator features are required
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_permutations_12.json |  -> permutations[0] -> component: this member was found in the input, but is not present in the Schema
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_permutations_13.json |  -> permutations[0] -> component: this member was found in the input, but is not present in the Schema
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_permutations_14.json |  -> permutations[0] -> components: missing required field
@@ -1659,6 +1700,11 @@ ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_trans
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_transformation_93.json |  -> components -> minecraft:transformation -> scale: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_transformation_94.json |  -> components -> minecraft:transformation -> scale: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_unit_cube_2.json |  -> components -> minecraft:unit_cube: member "minecraft:unit_cube" is deprecated
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_vibration_properties_2.json | To use 'minecraft:vibration_properties', experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_vibration_properties_3.json | To use 'minecraft:vibration_properties', experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_vibration_properties_4.json | To use 'minecraft:vibration_properties', experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_vibration_properties_5.json | To use 'minecraft:vibration_properties', experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_vibration_properties_6.json | To use 'minecraft:vibration_properties', experimental creator features are required
 ERROR [Components] MaterialInstances can't mix and match opaque and transparent materials.
 ERROR [Components] block_definitions | behavior_packs/paletter_spec | blocks/b_embedded_visual_115.json | Bad expression: +1, for bone visibilities of bone bone_a of geometry geometry.paletter_cube
 ERROR [Components] block_definitions | behavior_packs/paletter_spec | blocks/b_embedded_visual_155.json | Bad expression: +1, for bone visibilities of bone bone_a of geometry geometry.paletter_cube

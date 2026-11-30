@@ -10,6 +10,7 @@ import com.palantir.javapoet.MethodSpec;
 import com.palantir.javapoet.TypeSpec;
 import dev.opencollab.paletter.tools.generate.component.ApiModel.Comp;
 import dev.opencollab.paletter.tools.generate.component.ApiModel.Kind;
+import dev.opencollab.paletter.tools.model.MappingWindows;
 
 import javax.lang.model.element.Modifier;
 import java.util.List;
@@ -105,6 +106,20 @@ final class WireSource {
         return type.build();
     }
 
+    /** The statements that write envelope leaves ({@code omitted}: a leaf an experiment overlay removes). */
+    private static void leaves(CodeBlock.Builder body, JsonObject leaves, ApiModel model) {
+        for (Map.Entry<String, JsonElement> leaf : leaves.entrySet()) {
+            if (leaf.getKey().equals("molangVersion") && !model.molangVersions.isEmpty()) {
+                // what the controls send is the main pack's: the pack's engine version decides (molangVersions)
+                body.addStatement("out.put($S, $T.molangVersion(ctx.minEngineVersion()))", leaf.getKey(), ClassName.get(PKG, "ComponentIndex"));
+            } else if (leaf.getValue().getAsString().equals("omitted")) {
+                body.addStatement("out.remove($S)", leaf.getKey());
+            } else {
+                body.addStatement("out.put($S, $L)", leaf.getKey(), WireValues.literal(leaf.getValue().getAsString()));
+            }
+        }
+    }
+
     /**
      * {@code envelope(ctx, out)}: the leaves of the kind's {@code envelope} in {@code mappings.json}, per protocol window
      * (the oldest window also holds for older protocols, like the windows of a component).
@@ -128,13 +143,14 @@ final class WireSource {
                     body.nextControlFlow("else");
                 }
             }
-            for (Map.Entry<String, JsonElement> leaf : window.getAsJsonObject("leaves").entrySet()) {
-                if (leaf.getKey().equals("molangVersion") && !model.molangVersions.isEmpty()) {
-                    // what the controls send is the main pack's: the pack's engine version decides (molangVersions)
-                    body.addStatement("out.put($S, $T.molangVersion(ctx.minEngineVersion()))", leaf.getKey(), ClassName.get(PKG, "ComponentIndex"));
-                    continue;
+            leaves(body, window.getAsJsonObject("leaves"), model);
+            // What a toggle the palette enables changes: the captures have one toggle on at a time, each is applied over the window
+            if (window.has(MappingWindows.EXPERIMENTS)) {
+                for (Map.Entry<String, JsonElement> overlay : new java.util.TreeMap<>(window.getAsJsonObject(MappingWindows.EXPERIMENTS).asMap()).entrySet()) {
+                    body.beginControlFlow("if (ctx.experiment($S))", overlay.getKey());
+                    leaves(body, overlay.getValue().getAsJsonObject().getAsJsonObject("leaves"), model);
+                    body.endControlFlow();
                 }
-                body.addStatement("out.put($S, $L)", leaf.getKey(), WireValues.literal(leaf.getValue().getAsString()));
             }
         }
         if (windows.size() > 1) {

@@ -114,8 +114,78 @@
               ]
             },
             "dynamic_properties": {
-              "accepted": 2,
-              "rejected": 0
+              "accepted": 0,
+              "rejected": 2,
+              "rejectedValues": [
+                "boolean:true",
+                "boolean:false"
+              ],
+              "bdsErrors": [
+                "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_19.json | Error while loading block <id>: To use minecraft:block_entity, experimental creator features are required",
+                "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_20.json | Error while loading block <id>: To use minecraft:block_entity, experimental creator features are required"
+              ]
+            }
+          },
+          "experiments": {
+            "upcoming_creator_features": {
+              "fields": {
+                "container": {
+                  "accepted": 0,
+                  "rejected": 2,
+                  "rejectedValues": [
+                    "object:{}",
+                    "object:minimal"
+                  ],
+                  "bdsErrors": [
+                    "container: this member was found in the input, but is not present in the Schema"
+                  ]
+                },
+                "container.show_ui_on_interaction": {
+                  "accepted": 0,
+                  "rejected": 2,
+                  "rejectedValues": [
+                    "boolean:true",
+                    "boolean:false"
+                  ],
+                  "bdsErrors": [
+                    "container: this member was found in the input, but is not present in the Schema"
+                  ]
+                },
+                "container.slot_count": {
+                  "accepted": 0,
+                  "rejected": 9,
+                  "rejectedValues": [
+                    "integer:1",
+                    "integer:0",
+                    "integer:54",
+                    "integer:55",
+                    "integer:2",
+                    "integer:7",
+                    "integer:100",
+                    "integer:-1",
+                    "integer:1.5"
+                  ],
+                  "bdsErrors": [
+                    "container: this member was found in the input, but is not present in the Schema"
+                  ]
+                },
+                "container.title": {
+                  "accepted": 0,
+                  "rejected": 3,
+                  "rejectedValues": [
+                    "string:Paletter Container",
+                    "string:paletter_b",
+                    "string:"
+                  ],
+                  "bdsErrors": [
+                    "container: this member was found in the input, but is not present in the Schema"
+                  ]
+                },
+                "dynamic_properties": {
+                  "accepted": 2,
+                  "rejected": 0
+                }
+              }
             }
           }
         },
@@ -125,7 +195,7 @@
           ],
           "fields": {
             "container": {
-              "accepted": 1,
+              "accepted": 0,
               "rejected": 2,
               "rejectedValues": [
                 "object:{}",
@@ -140,28 +210,32 @@
               "accepted": 0,
               "rejected": 2,
               "rejectedValues": [
-                "boolean:true",
-                "boolean:false"
+                "boolean:true without container.title",
+                "boolean:false without container.title"
               ],
               "bdsErrors": [
                 "show_ui_on_interaction: this member was found in the input, but is not present in the Schema"
               ]
             },
             "container.slot_count": {
-              "accepted": 4,
-              "rejected": 6,
+              "accepted": 0,
+              "rejected": 9,
               "rejectedValues": [
-                "omitted",
+                "integer:1 without container.title",
                 "integer:0",
+                "integer:54 without container.title",
                 "integer:55",
+                "integer:2 without container.title",
+                "integer:7 without container.title",
                 "integer:100",
                 "integer:-1",
                 "integer:1.5"
               ],
               "bdsErrors": [
-                "slot_count: missing required field",
+                "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_7.json | To use container in minecraft:block_entity, experimental creator features are required",
                 "slot_count: the input is outside of the accepted range [1, 54]",
-                "slot_count: invalid numeric value"
+                "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_9.json | To use container in minecraft:block_entity, experimental creator features are required",
+                "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_11.json | To use container in minecraft:block_entity, experimental creator features are required"
               ],
               "bdsRange": [
                 1,
@@ -184,6 +258,70 @@
               "accepted": 2,
               "rejected": 0
             }
+          },
+          "experiments": {
+            "upcoming_creator_features": {
+              "fields": {
+                "container": {
+                  "accepted": 0,
+                  "rejected": 2,
+                  "rejectedValues": [
+                    "object:{}",
+                    "object:minimal"
+                  ],
+                  "bdsErrors": [
+                    "slot_count: missing required field",
+                    "title: this member was found in the input, but is not present in the Schema"
+                  ]
+                },
+                "container.show_ui_on_interaction": {
+                  "accepted": 0,
+                  "rejected": 2,
+                  "rejectedValues": [
+                    "boolean:true without container.title",
+                    "boolean:false without container.title"
+                  ],
+                  "bdsErrors": [
+                    "show_ui_on_interaction: this member was found in the input, but is not present in the Schema"
+                  ]
+                },
+                "container.slot_count": {
+                  "accepted": 4,
+                  "rejected": 5,
+                  "rejectedValues": [
+                    "integer:0",
+                    "integer:55",
+                    "integer:100",
+                    "integer:-1",
+                    "integer:1.5"
+                  ],
+                  "bdsErrors": [
+                    "slot_count: the input is outside of the accepted range [1, 54]",
+                    "slot_count: invalid numeric value"
+                  ],
+                  "bdsRange": [
+                    1,
+                    54
+                  ]
+                },
+                "container.title": {
+                  "accepted": 0,
+                  "rejected": 3,
+                  "rejectedValues": [
+                    "string:Paletter Container",
+                    "string:paletter_b",
+                    "string:"
+                  ],
+                  "bdsErrors": [
+                    "title: this member was found in the input, but is not present in the Schema"
+                  ]
+                },
+                "dynamic_properties": {
+                  "accepted": 2,
+                  "rejected": 0
+                }
+              }
+            }
           }
         },
         {
@@ -192,13 +330,18 @@
           ],
           "fields": {
             "container": {
-              "accepted": 2,
-              "rejected": 1,
+              "accepted": 0,
+              "rejected": 3,
               "rejectedValues": [
-                "object:{}"
+                "omitted",
+                "object:{}",
+                "object:minimal"
               ],
               "bdsErrors": [
-                "slot_count: missing required field"
+                "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_3.json | To use entity_storage in minecraft:block_entity, experimental creator features are required",
+                "slot_count: missing required field",
+                "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_5.json | To use container in minecraft:block_entity, experimental creator features are required",
+                "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_5.json | To use entity_storage in minecraft:block_entity, experimental creator features are required"
               ]
             },
             "container.show_ui_on_interaction": {
@@ -213,20 +356,25 @@
               ]
             },
             "container.slot_count": {
-              "accepted": 4,
-              "rejected": 6,
+              "accepted": 0,
+              "rejected": 10,
               "rejectedValues": [
                 "omitted",
+                "integer:1",
                 "integer:0",
+                "integer:54",
                 "integer:55",
+                "integer:2",
+                "integer:7",
                 "integer:100",
                 "integer:-1",
                 "integer:1.5"
               ],
               "bdsErrors": [
                 "slot_count: missing required field",
-                "slot_count: the input is outside of the accepted range [1, 54]",
-                "slot_count: invalid numeric value"
+                "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_9.json | To use container in minecraft:block_entity, experimental creator features are required",
+                "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_9.json | To use entity_storage in minecraft:block_entity, experimental creator features are required",
+                "slot_count: the input is outside of the accepted range [1, 54]"
               ],
               "bdsRange": [
                 1,
@@ -234,22 +382,115 @@
               ]
             },
             "container.title": {
-              "accepted": 3,
-              "rejected": 1,
+              "accepted": 0,
+              "rejected": 4,
               "rejectedValues": [
+                "omitted",
+                "string:Paletter Container",
+                "string:paletter_b",
                 "string:"
               ],
               "bdsErrors": [
-                "title: expected string with at least 1 characters"
+                "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_18.json | To use container in minecraft:block_entity, experimental creator features are required",
+                "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_18.json | To use entity_storage in minecraft:block_entity, experimental creator features are required",
+                "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_19.json | To use container in minecraft:block_entity, experimental creator features are required",
+                "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_19.json | To use entity_storage in minecraft:block_entity, experimental creator features are required"
               ]
             },
             "dynamic_properties": {
-              "accepted": 2,
-              "rejected": 0
+              "accepted": 0,
+              "rejected": 2,
+              "rejectedValues": [
+                "boolean:true",
+                "boolean:false"
+              ],
+              "bdsErrors": [
+                "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_22.json | To use container in minecraft:block_entity, experimental creator features are required",
+                "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_22.json | To use entity_storage in minecraft:block_entity, experimental creator features are required",
+                "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_23.json | To use container in minecraft:block_entity, experimental creator features are required",
+                "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_23.json | To use entity_storage in minecraft:block_entity, experimental creator features are required"
+              ]
             },
             "entity_storage": {
-              "accepted": 3,
-              "rejected": 0
+              "accepted": 0,
+              "rejected": 3,
+              "rejectedValues": [
+                "omitted",
+                "boolean:true",
+                "boolean:false"
+              ],
+              "bdsErrors": [
+                "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_24.json | To use container in minecraft:block_entity, experimental creator features are required",
+                "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_25.json | To use container in minecraft:block_entity, experimental creator features are required",
+                "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_25.json | To use entity_storage in minecraft:block_entity, experimental creator features are required",
+                "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_26.json | To use container in minecraft:block_entity, experimental creator features are required"
+              ]
+            }
+          },
+          "experiments": {
+            "upcoming_creator_features": {
+              "fields": {
+                "container": {
+                  "accepted": 2,
+                  "rejected": 1,
+                  "rejectedValues": [
+                    "object:{}"
+                  ],
+                  "bdsErrors": [
+                    "slot_count: missing required field"
+                  ]
+                },
+                "container.show_ui_on_interaction": {
+                  "accepted": 0,
+                  "rejected": 2,
+                  "rejectedValues": [
+                    "boolean:true",
+                    "boolean:false"
+                  ],
+                  "bdsErrors": [
+                    "show_ui_on_interaction: this member was found in the input, but is not present in the Schema"
+                  ]
+                },
+                "container.slot_count": {
+                  "accepted": 4,
+                  "rejected": 6,
+                  "rejectedValues": [
+                    "omitted",
+                    "integer:0",
+                    "integer:55",
+                    "integer:100",
+                    "integer:-1",
+                    "integer:1.5"
+                  ],
+                  "bdsErrors": [
+                    "slot_count: missing required field",
+                    "slot_count: the input is outside of the accepted range [1, 54]",
+                    "slot_count: invalid numeric value"
+                  ],
+                  "bdsRange": [
+                    1,
+                    54
+                  ]
+                },
+                "container.title": {
+                  "accepted": 3,
+                  "rejected": 1,
+                  "rejectedValues": [
+                    "string:"
+                  ],
+                  "bdsErrors": [
+                    "title: expected string with at least 1 characters"
+                  ]
+                },
+                "dynamic_properties": {
+                  "accepted": 2,
+                  "rejected": 0
+                },
+                "entity_storage": {
+                  "accepted": 3,
+                  "rejected": 0
+                }
+              }
             }
           }
         },
@@ -308,8 +549,14 @@
               "rejected": 0
             },
             "entity_storage": {
-              "accepted": 2,
-              "rejected": 0
+              "accepted": 1,
+              "rejected": 1,
+              "rejectedValues": [
+                "boolean:true"
+              ],
+              "bdsErrors": [
+                "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_24.json | To use entity_storage in minecraft:block_entity, experimental creator features are required"
+              ]
             }
           }
         }
@@ -3318,7 +3565,119 @@
       "windows": [
         {
           "protocols": [
-            1001,
+            1001
+          ],
+          "fields": {
+            "down": {
+              "accepted": 0,
+              "rejected": 28,
+              "rejectedValues": [
+                "string:paletter_invalid",
+                "string:note.harp",
+                "string:note.bd",
+                "string:note.snare",
+                "string:note.hat",
+                "string:note.bassattack",
+                "string:note.flute",
+                "string:note.bell",
+                "string:note.guitar",
+                "string:note.chime",
+                "string:note.xylophone",
+                "string:note.iron_xylophone",
+                "string:note.cow_bell",
+                "string:note.didgeridoo",
+                "string:note.bit",
+                "string:note.banjo",
+                "string:note.pling",
+                "string:note.trumpet",
+                "string:note.trumpet_exposed",
+                "string:note.trumpet_weathered",
+                "string:note.trumpet_oxidized",
+                "string:note.zombie",
+                "string:note.skeleton",
+                "string:note.creeper",
+                "string:note.enderdragon",
+                "string:note.witherskeleton",
+                "string:note.piglin",
+                "string:note.none"
+              ],
+              "bdsErrors": [
+                "down: This value is bound to Instrument and expects one of the following strings: note.harp, note.bd, note.snare, ... (24 others). Found: paletter_invalid",
+                "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_instrument_sound_4.json | Error while loading block <id>: To use minecraft:instrument experimental creator features are required",
+                "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_instrument_sound_5.json | Error while loading block <id>: To use minecraft:instrument experimental creator features are required",
+                "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_instrument_sound_6.json | Error while loading block <id>: To use minecraft:instrument experimental creator features are required"
+              ]
+            },
+            "up": {
+              "accepted": 0,
+              "rejected": 28,
+              "rejectedValues": [
+                "string:paletter_invalid",
+                "string:note.harp",
+                "string:note.bd",
+                "string:note.snare",
+                "string:note.hat",
+                "string:note.bassattack",
+                "string:note.flute",
+                "string:note.bell",
+                "string:note.guitar",
+                "string:note.chime",
+                "string:note.xylophone",
+                "string:note.iron_xylophone",
+                "string:note.cow_bell",
+                "string:note.didgeridoo",
+                "string:note.bit",
+                "string:note.banjo",
+                "string:note.pling",
+                "string:note.trumpet",
+                "string:note.trumpet_exposed",
+                "string:note.trumpet_weathered",
+                "string:note.trumpet_oxidized",
+                "string:note.zombie",
+                "string:note.skeleton",
+                "string:note.creeper",
+                "string:note.enderdragon",
+                "string:note.witherskeleton",
+                "string:note.piglin",
+                "string:note.none"
+              ],
+              "bdsErrors": [
+                "up: This value is bound to Instrument and expects one of the following strings: note.harp, note.bd, note.snare, ... (24 others). Found: paletter_invalid",
+                "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_instrument_sound_32.json | Error while loading block <id>: To use minecraft:instrument experimental creator features are required",
+                "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_instrument_sound_33.json | Error while loading block <id>: To use minecraft:instrument experimental creator features are required",
+                "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_instrument_sound_34.json | Error while loading block <id>: To use minecraft:instrument experimental creator features are required"
+              ]
+            }
+          },
+          "experiments": {
+            "upcoming_creator_features": {
+              "fields": {
+                "down": {
+                  "accepted": 27,
+                  "rejected": 1,
+                  "rejectedValues": [
+                    "string:paletter_invalid"
+                  ],
+                  "bdsErrors": [
+                    "down: This value is bound to Instrument and expects one of the following strings: note.harp, note.bd, note.snare, ... (24 others). Found: paletter_invalid"
+                  ]
+                },
+                "up": {
+                  "accepted": 27,
+                  "rejected": 1,
+                  "rejectedValues": [
+                    "string:paletter_invalid"
+                  ],
+                  "bdsErrors": [
+                    "up: This value is bound to Instrument and expects one of the following strings: note.harp, note.bd, note.snare, ... (24 others). Found: paletter_invalid"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "protocols": [
             2168,
             2193,
             2225,
@@ -7272,6 +7631,120 @@
           ],
           "fields": {
             "enabled_states": {
+              "accepted": 0,
+              "rejected": 5,
+              "rejectedValues": [
+                "omitted",
+                "array<string>:[]",
+                "array<string>:[wrong type]",
+                "array<string>:[minecraft:multi_block_part]",
+                "array<string>:[2x]"
+              ],
+              "bdsErrors": [
+                "enabled_states: missing required field",
+                "enabled_states: expected array with at least 1 elements",
+                "enabled_states[0]: This value is bound to Multi Block Enabled State and expects one of the following strings: minecraft:multi_block_part",
+                "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_trait_multi_block_6.json | Error while loading block <id>: Upcoming Creator Features experiment is required for trait minecraft:multi_block"
+              ]
+            },
+            "parts": {
+              "accepted": 0,
+              "rejected": 6,
+              "rejectedValues": [
+                "integer:2",
+                "integer:1",
+                "integer:4",
+                "integer:5",
+                "integer:3",
+                "integer:2.5"
+              ],
+              "bdsErrors": [
+                "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_trait_multi_block_8.json | Error while loading block <id>: Upcoming Creator Features experiment is required for trait minecraft:multi_block",
+                "parts: the input is outside of the accepted range [2, 4]",
+                "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_trait_multi_block_10.json | Error while loading block <id>: Upcoming Creator Features experiment is required for trait minecraft:multi_block",
+                "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_trait_multi_block_12.json | Error while loading block <id>: Upcoming Creator Features experiment is required for trait minecraft:multi_block"
+              ],
+              "bdsRange": [
+                2,
+                4
+              ]
+            },
+            "direction": {
+              "accepted": 0,
+              "rejected": 5,
+              "rejectedValues": [
+                "omitted",
+                "string:paletter_invalid",
+                "string:down",
+                "string:up",
+                "string:north"
+              ],
+              "bdsErrors": [
+                "direction: missing required field",
+                "direction: This value is bound to Facing and expects one of the following strings: down, up, north, ... (3 others). Found: paletter_invalid",
+                "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_trait_multi_block_16.json | Error while loading block <id>: Upcoming Creator Features experiment is required for trait minecraft:multi_block",
+                "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_trait_multi_block_17.json | Error while loading block <id>: Upcoming Creator Features experiment is required for trait minecraft:multi_block"
+              ]
+            }
+          },
+          "experiments": {
+            "upcoming_creator_features": {
+              "fields": {
+                "enabled_states": {
+                  "accepted": 2,
+                  "rejected": 3,
+                  "rejectedValues": [
+                    "omitted",
+                    "array<string>:[]",
+                    "array<string>:[wrong type]"
+                  ],
+                  "bdsErrors": [
+                    "enabled_states: missing required field",
+                    "enabled_states: expected array with at least 1 elements",
+                    "enabled_states[0]: This value is bound to Multi Block Enabled State and expects one of the following strings: minecraft:multi_block_part"
+                  ]
+                },
+                "parts": {
+                  "accepted": 3,
+                  "rejected": 3,
+                  "rejectedValues": [
+                    "integer:1",
+                    "integer:5",
+                    "integer:2.5"
+                  ],
+                  "bdsErrors": [
+                    "parts: the input is outside of the accepted range [2, 4]",
+                    "parts: invalid numeric value"
+                  ],
+                  "bdsRange": [
+                    2,
+                    4
+                  ]
+                },
+                "direction": {
+                  "accepted": 2,
+                  "rejected": 3,
+                  "rejectedValues": [
+                    "omitted",
+                    "string:paletter_invalid",
+                    "string:north"
+                  ],
+                  "bdsErrors": [
+                    "direction: missing required field",
+                    "direction: This value is bound to Facing and expects one of the following strings: down, up, north, ... (3 others). Found: paletter_invalid",
+                    "direction: Invalid enum value"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "protocols": [
+            2168
+          ],
+          "fields": {
+            "enabled_states": {
               "accepted": 2,
               "rejected": 3,
               "rejectedValues": [
@@ -7304,23 +7777,75 @@
             },
             "direction": {
               "accepted": 2,
-              "rejected": 3,
+              "rejected": 6,
               "rejectedValues": [
                 "omitted",
                 "string:paletter_invalid",
-                "string:north"
+                "string:north",
+                "string:south",
+                "string:west",
+                "string:east"
               ],
               "bdsErrors": [
                 "direction: missing required field",
                 "direction: This value is bound to Facing and expects one of the following strings: down, up, north, ... (3 others). Found: paletter_invalid",
-                "direction: Invalid enum value"
+                "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_trait_multi_block_18.json | Upcoming Creator Features experiment is required for trait minecraft:multi_block for horizontal directions",
+                "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_trait_multi_block_19.json | Upcoming Creator Features experiment is required for trait minecraft:multi_block for horizontal directions"
               ]
+            }
+          },
+          "experiments": {
+            "upcoming_creator_features": {
+              "fields": {
+                "enabled_states": {
+                  "accepted": 2,
+                  "rejected": 3,
+                  "rejectedValues": [
+                    "omitted",
+                    "array<string>:[]",
+                    "array<string>:[wrong type]"
+                  ],
+                  "bdsErrors": [
+                    "enabled_states: missing required field",
+                    "enabled_states: expected array with at least 1 elements",
+                    "enabled_states[0]: This value is bound to Multi Block Enabled State and expects one of the following strings: minecraft:multi_block_part"
+                  ]
+                },
+                "parts": {
+                  "accepted": 3,
+                  "rejected": 3,
+                  "rejectedValues": [
+                    "integer:1",
+                    "integer:5",
+                    "integer:2.5"
+                  ],
+                  "bdsErrors": [
+                    "parts: the input is outside of the accepted range [2, 4]",
+                    "parts: invalid numeric value"
+                  ],
+                  "bdsRange": [
+                    2,
+                    4
+                  ]
+                },
+                "direction": {
+                  "accepted": 6,
+                  "rejected": 2,
+                  "rejectedValues": [
+                    "omitted",
+                    "string:paletter_invalid"
+                  ],
+                  "bdsErrors": [
+                    "direction: missing required field",
+                    "direction: This value is bound to Facing and expects one of the following strings: down, up, north, ... (3 others). Found: paletter_invalid"
+                  ]
+                }
+              }
             }
           }
         },
         {
           "protocols": [
-            2168,
             2193,
             2225,
             2259
@@ -7377,7 +7902,196 @@
       "windows": [
         {
           "protocols": [
-            1001,
+            1001
+          ],
+          "fields": {
+            "enabled_states": {
+              "accepted": 8,
+              "rejected": 11,
+              "rejectedValues": [
+                "omitted",
+                "array<string>:[]",
+                "array<string>:[wrong type]",
+                "array<string>:[minecraft:sixteen_way_rotation] without y_rotation_offset",
+                "array<string>:[minecraft:cardinal_direction,minecraft:sixteen_way_rotation]",
+                "array<string>:[minecraft:corner_and_cardinal_direction,minecraft:sixteen_way_rotation] without y_rotation_offset",
+                "array<string>:[minecraft:facing_direction,minecraft:sixteen_way_rotation]",
+                "array<string>:[minecraft:cardinal_direction,minecraft:corner_and_cardinal_direction,minecraft:sixteen_way_rotation]",
+                "array<string>:[minecraft:cardinal_direction,minecraft:facing_direction,minecraft:sixteen_way_rotation]",
+                "array<string>:[minecraft:corner_and_cardinal_direction,minecraft:facing_direction,minecraft:sixteen_way_rotation]",
+                "array<string>:[all]"
+              ],
+              "bdsErrors": [
+                "enabled_states: missing required field",
+                "enabled_states: expected array with at least 1 elements",
+                "enabled_states[0]: This value is bound to Placement Position Enabled State and expects one of the following strings: minecraft:cardinal_direction, minecraft:corner_and_cardinal_direction, minecraft:facing_direction, ... (1 others)",
+                "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_trait_placement_direction_9.json | Error while loading block <id>: the minecraft:sixteen_way_rotation state in minecraft:placement_direction requires experimental creator features to be enabled"
+              ]
+            },
+            "y_rotation_offset": {
+              "accepted": 6,
+              "rejected": 5,
+              "rejectedValues": [
+                "number:-1",
+                "number:361",
+                "number:271",
+                "number:45",
+                "number:135"
+              ],
+              "bdsErrors": [
+                "y_rotation_offset: the input is outside of the accepted range [0, 360]",
+                "y_rotation_offset: 271 is not multiple of 90",
+                "y_rotation_offset: 45 is not multiple of 90",
+                "y_rotation_offset: 135 is not multiple of 90"
+              ],
+              "bdsRange": [
+                0,
+                360
+              ]
+            },
+            "blocks_to_corner_with": {
+              "accepted": 2,
+              "rejected": 0
+            },
+            "blocks_to_corner_with[].tags": {
+              "accepted": 0,
+              "rejected": 3,
+              "rejectedValues": [
+                "string:query.any_tag('stone') without blocks_to_corner_with[].enabled_states",
+                "string:query.any_tag('wood') without blocks_to_corner_with[].enabled_states",
+                "string: without blocks_to_corner_with[].enabled_states"
+              ],
+              "bdsErrors": [
+                "minecraft:placement_direction: \"blocks_to_corner_with\" can only be used when \"minecraft:corner_and_cardinal_direction\" is enabled in \"enabled_states\".",
+                "blocks_to_corner_with[0]: Block name is missing in block descriptor",
+                "blocks_to_corner_with[0]: invalid string"
+              ]
+            },
+            "blocks_to_corner_with[].name": {
+              "accepted": 0,
+              "rejected": 5,
+              "rejectedValues": [
+                "string:minecraft:stone",
+                "string:minecraft:dirt",
+                "string:",
+                "string:stone",
+                "string:minecraft:paletter_unknown"
+              ],
+              "bdsErrors": [
+                "minecraft:placement_direction: \"blocks_to_corner_with\" can only be used when \"minecraft:corner_and_cardinal_direction\" is enabled in \"enabled_states\".",
+                "blocks_to_corner_with[0]: Block name is missing in block descriptor",
+                "blocks_to_corner_with[0]: invalid string"
+              ]
+            },
+            "blocks_to_corner_with[].states": {
+              "accepted": 0,
+              "rejected": 4,
+              "rejectedValues": [
+                "map<integer>:{}",
+                "map<integer>:{1}",
+                "map<integer>:{2}",
+                "map<integer>:{unknown key}"
+              ],
+              "bdsErrors": [
+                "minecraft:placement_direction: \"blocks_to_corner_with\" can only be used when \"minecraft:corner_and_cardinal_direction\" is enabled in \"enabled_states\".",
+                "blocks_to_corner_with[0]: Cannot have both a tag expression and block states in a block descriptor for block:",
+                "blocks_to_corner_with[0]: invalid string"
+              ]
+            }
+          },
+          "experiments": {
+            "upcoming_creator_features": {
+              "fields": {
+                "enabled_states": {
+                  "accepted": 16,
+                  "rejected": 3,
+                  "rejectedValues": [
+                    "omitted",
+                    "array<string>:[]",
+                    "array<string>:[wrong type]"
+                  ],
+                  "bdsErrors": [
+                    "enabled_states: missing required field",
+                    "enabled_states: expected array with at least 1 elements",
+                    "enabled_states[0]: This value is bound to Placement Position Enabled State and expects one of the following strings: minecraft:cardinal_direction, minecraft:corner_and_cardinal_direction, minecraft:facing_direction, ... (1 others)"
+                  ]
+                },
+                "y_rotation_offset": {
+                  "accepted": 6,
+                  "rejected": 5,
+                  "rejectedValues": [
+                    "number:-1",
+                    "number:361",
+                    "number:271",
+                    "number:45",
+                    "number:135"
+                  ],
+                  "bdsErrors": [
+                    "y_rotation_offset: the input is outside of the accepted range [0, 360]",
+                    "y_rotation_offset: 271 is not multiple of 90",
+                    "y_rotation_offset: 45 is not multiple of 90",
+                    "y_rotation_offset: 135 is not multiple of 90"
+                  ],
+                  "bdsRange": [
+                    0,
+                    360
+                  ]
+                },
+                "blocks_to_corner_with": {
+                  "accepted": 2,
+                  "rejected": 0
+                },
+                "blocks_to_corner_with[].tags": {
+                  "accepted": 0,
+                  "rejected": 3,
+                  "rejectedValues": [
+                    "string:query.any_tag('stone') without blocks_to_corner_with[].enabled_states",
+                    "string:query.any_tag('wood') without blocks_to_corner_with[].enabled_states",
+                    "string: without blocks_to_corner_with[].enabled_states"
+                  ],
+                  "bdsErrors": [
+                    "minecraft:placement_direction: \"blocks_to_corner_with\" can only be used when \"minecraft:corner_and_cardinal_direction\" is enabled in \"enabled_states\".",
+                    "blocks_to_corner_with[0]: Block name is missing in block descriptor",
+                    "blocks_to_corner_with[0]: invalid string"
+                  ]
+                },
+                "blocks_to_corner_with[].name": {
+                  "accepted": 0,
+                  "rejected": 5,
+                  "rejectedValues": [
+                    "string:minecraft:stone",
+                    "string:minecraft:dirt",
+                    "string:",
+                    "string:stone",
+                    "string:minecraft:paletter_unknown"
+                  ],
+                  "bdsErrors": [
+                    "minecraft:placement_direction: \"blocks_to_corner_with\" can only be used when \"minecraft:corner_and_cardinal_direction\" is enabled in \"enabled_states\".",
+                    "blocks_to_corner_with[0]: Block name is missing in block descriptor",
+                    "blocks_to_corner_with[0]: invalid string"
+                  ]
+                },
+                "blocks_to_corner_with[].states": {
+                  "accepted": 0,
+                  "rejected": 4,
+                  "rejectedValues": [
+                    "map<integer>:{}",
+                    "map<integer>:{1}",
+                    "map<integer>:{2}",
+                    "map<integer>:{unknown key}"
+                  ],
+                  "bdsErrors": [
+                    "minecraft:placement_direction: \"blocks_to_corner_with\" can only be used when \"minecraft:corner_and_cardinal_direction\" is enabled in \"enabled_states\".",
+                    "blocks_to_corner_with[0]: Cannot have both a tag expression and block states in a block descriptor for block:",
+                    "blocks_to_corner_with[0]: invalid string"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "protocols": [
             2168,
             2193,
             2225,
@@ -7395,7 +8109,7 @@
               "bdsErrors": [
                 "enabled_states: missing required field",
                 "enabled_states: expected array with at least 1 elements",
-                "enabled_states[0]: This value is bound to Placement Position Enabled State and expects one of the following strings: minecraft:cardinal_direction, minecraft:corner_and_cardinal_direction, minecraft:facing_direction, ... (1 others)"
+                "enabled_states[0]: This value is bound to Placement Direction Enabled State and expects one of the following strings: minecraft:cardinal_direction, minecraft:corner_and_cardinal_direction, minecraft:facing_direction, ... (1 others)"
               ]
             },
             "y_rotation_offset": {
@@ -10351,6 +11065,54 @@
                 "[Item]  Error Parsing Item <id>:"
               ]
             }
+          },
+          "experiments": {
+            "offhand_parity": {
+              "fields": {
+                "hides_player_location": {
+                  "accepted": 2,
+                  "rejected": 0
+                },
+                "protection": {
+                  "accepted": 5,
+                  "rejected": 2,
+                  "rejectedValues": [
+                    "integer:-1",
+                    "integer:0.5"
+                  ],
+                  "bdsErrors": [
+                    "protection: the input must be a number >= 0",
+                    "[Item]  Error Parsing Item <id>:",
+                    "protection: invalid numeric value"
+                  ]
+                },
+                "slot": {
+                  "accepted": 7,
+                  "rejected": 2,
+                  "rejectedValues": [
+                    "omitted",
+                    "string:paletter_invalid"
+                  ],
+                  "bdsErrors": [
+                    "slot: missing required field",
+                    "[Item]  Error Parsing Item <id>:",
+                    "slot: This value is bound to EquipmentSlot and expects one of the following strings: slot.weapon.mainhand, slot.weapon.offhand, slot.armor.head, ... (4 others). Found: paletter_invalid"
+                  ]
+                },
+                "dispensable": {
+                  "accepted": 0,
+                  "rejected": 2,
+                  "rejectedValues": [
+                    "boolean:true",
+                    "boolean:false"
+                  ],
+                  "bdsErrors": [
+                    "dispensable: this member was found in the input, but is not present in the Schema",
+                    "[Item]  Error Parsing Item <id>:"
+                  ]
+                }
+              }
+            }
           }
         }
       ]
@@ -10369,20 +11131,52 @@
           "protocols": [
             2259
           ],
-          "fields": {
-            "can_climb": {
-              "accepted": 2,
-              "rejected": 1,
-              "rejectedValues": [
-                "omitted"
-              ],
-              "bdsErrors": [
-                "can_climb: missing required field"
-              ]
+          "experiments": {
+            "gametest": {
+              "fields": {
+                "can_climb": {
+                  "accepted": 0,
+                  "rejected": 3,
+                  "rejectedValues": [
+                    "omitted",
+                    "boolean:true",
+                    "boolean:false"
+                  ],
+                  "bdsErrors": [
+                    "can_climb: missing required field",
+                    "minecraft:climbable: This field requires the upcoming_creator_features experimental toggle to be active."
+                  ]
+                },
+                "can_hold_position_while_sneaking": {
+                  "accepted": 0,
+                  "rejected": 2,
+                  "rejectedValues": [
+                    "boolean:true",
+                    "boolean:false"
+                  ],
+                  "bdsErrors": [
+                    "minecraft:climbable: This field requires the upcoming_creator_features experimental toggle to be active."
+                  ]
+                }
+              }
             },
-            "can_hold_position_while_sneaking": {
-              "accepted": 2,
-              "rejected": 0
+            "upcoming_creator_features": {
+              "fields": {
+                "can_climb": {
+                  "accepted": 2,
+                  "rejected": 1,
+                  "rejectedValues": [
+                    "omitted"
+                  ],
+                  "bdsErrors": [
+                    "can_climb: missing required field"
+                  ]
+                },
+                "can_hold_position_while_sneaking": {
+                  "accepted": 2,
+                  "rejected": 0
+                }
+              }
             }
           }
         }
@@ -10399,7 +11193,49 @@
         },
         {
           "protocols": [
-            2225,
+            2225
+          ],
+          "forms": {
+            "base": {
+              "accepted": 0,
+              "rejected": 1,
+              "rejectedValues": [
+                "base"
+              ],
+              "bdsErrors": [
+                "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_enchantment_power_transmitter_2.json | To use minecraft:enchantment_power_transmitter, experimental creator features are required"
+              ]
+            },
+            "boolean": {
+              "accepted": 0,
+              "rejected": 2,
+              "rejectedValues": [
+                "boolean:true",
+                "boolean:false"
+              ],
+              "bdsErrors": [
+                "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_enchantment_power_transmitter_3.json | To use minecraft:enchantment_power_transmitter, experimental creator features are required",
+                "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_enchantment_power_transmitter_4.json | To use minecraft:enchantment_power_transmitter, experimental creator features are required"
+              ]
+            }
+          },
+          "experiments": {
+            "upcoming_creator_features": {
+              "forms": {
+                "base": {
+                  "accepted": 1,
+                  "rejected": 0
+                },
+                "boolean": {
+                  "accepted": 2,
+                  "rejected": 0
+                }
+              }
+            }
+          }
+        },
+        {
+          "protocols": [
             2259
           ],
           "forms": {
@@ -10481,7 +11317,62 @@
         },
         {
           "protocols": [
-            2225,
+            2225
+          ],
+          "fields": {
+            "neighbor_directions": {
+              "accepted": 0,
+              "rejected": 14,
+              "rejectedValues": [
+                "array<string>:[]",
+                "array<string>:[6x]",
+                "array<string>:[7x]",
+                "array<string>:[wrong type]",
+                "array<string>:[all]",
+                "array<string>:[up]",
+                "array<string>:[down]",
+                "array<string>:[north]",
+                "array<string>:[south]",
+                "array<string>:[west]",
+                "array<string>:[east]",
+                "array<string>:[all,up]",
+                "array<string>:[all reversed]",
+                "array<string>:[2x]"
+              ],
+              "bdsErrors": [
+                "neighbor_directions: expected object with at least 1 elements",
+                "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_neighbor_change_4.json | To use minecraft:neighbor_change, experimental creator features are required",
+                "neighbor_directions: too many input elements, expected no more than 6",
+                "neighbor_directions[0]: This value is bound to Neighbor Change Direction and expects one of the following strings: down, up, north, ... (4 others)"
+              ]
+            }
+          },
+          "experiments": {
+            "upcoming_creator_features": {
+              "fields": {
+                "neighbor_directions": {
+                  "accepted": 9,
+                  "rejected": 5,
+                  "rejectedValues": [
+                    "array<string>:[]",
+                    "array<string>:[7x]",
+                    "array<string>:[wrong type]",
+                    "array<string>:[all,up]",
+                    "array<string>:[all reversed]"
+                  ],
+                  "bdsErrors": [
+                    "neighbor_directions: expected object with at least 1 elements",
+                    "neighbor_directions: too many input elements, expected no more than 6",
+                    "neighbor_directions[0]: This value is bound to Neighbor Change Direction and expects one of the following strings: down, up, north, ... (4 others)",
+                    "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_neighbor_change_14.json | The all neighbor direction must be used alone"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "protocols": [
             2259
           ],
           "fields": {
@@ -10515,7 +11406,40 @@
         },
         {
           "protocols": [
-            2168,
+            2168
+          ],
+          "fields": {
+            "sound": {
+              "accepted": 0,
+              "rejected": 5,
+              "rejectedValues": [
+                "string:paletter_a",
+                "string:paletter_b",
+                "string:",
+                "string:minecraft:paletter_a",
+                "string:minecraft:paletter_unknown"
+              ],
+              "bdsErrors": [
+                "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_sound_3.json | To use minecraft:sound, experimental creator features are required",
+                "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_sound_4.json | To use minecraft:sound, experimental creator features are required",
+                "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_sound_5.json | To use minecraft:sound, experimental creator features are required",
+                "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_sound_6.json | To use minecraft:sound, experimental creator features are required"
+              ]
+            }
+          },
+          "experiments": {
+            "upcoming_creator_features": {
+              "fields": {
+                "sound": {
+                  "accepted": 5,
+                  "rejected": 0
+                }
+              }
+            }
+          }
+        },
+        {
+          "protocols": [
             2193,
             2225,
             2259
@@ -10569,7 +11493,51 @@
         },
         {
           "protocols": [
-            2225,
+            2225
+          ],
+          "fields": {
+            "dampen_vibrations": {
+              "accepted": 0,
+              "rejected": 2,
+              "rejectedValues": [
+                "boolean:true",
+                "boolean:false"
+              ],
+              "bdsErrors": [
+                "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_vibration_properties_3.json | To use minecraft:vibration_properties, experimental creator features are required",
+                "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_vibration_properties_4.json | To use minecraft:vibration_properties, experimental creator features are required"
+              ]
+            },
+            "occlude_vibrations": {
+              "accepted": 0,
+              "rejected": 2,
+              "rejectedValues": [
+                "boolean:true",
+                "boolean:false"
+              ],
+              "bdsErrors": [
+                "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_vibration_properties_5.json | To use minecraft:vibration_properties, experimental creator features are required",
+                "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_vibration_properties_6.json | To use minecraft:vibration_properties, experimental creator features are required"
+              ]
+            }
+          },
+          "experiments": {
+            "upcoming_creator_features": {
+              "fields": {
+                "dampen_vibrations": {
+                  "accepted": 2,
+                  "rejected": 0
+                },
+                "occlude_vibrations": {
+                  "accepted": 2,
+                  "rejected": 0
+                }
+              }
+            }
+          }
+        },
+        {
+          "protocols": [
             2259
           ],
           "fields": {

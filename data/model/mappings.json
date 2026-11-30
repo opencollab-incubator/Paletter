@@ -8,7 +8,7 @@
       "windowProtocol": 1001,
       "dataVersion": "26.30",
       "variants": 6918,
-      "accepted": 5924,
+      "accepted": 5851,
       "firstCustomBlockId": 10000,
       "blockItemIdPlusBlockId": 255
     },
@@ -19,7 +19,7 @@
       "windowProtocol": 2168,
       "dataVersion": "26.40",
       "variants": 6946,
-      "accepted": 5978,
+      "accepted": 5965,
       "firstCustomBlockId": 10000,
       "blockItemIdPlusBlockId": 255
     },
@@ -29,8 +29,8 @@
       "protocol": 2193,
       "windowProtocol": 2193,
       "dataVersion": "26.50",
-      "variants": 6948,
-      "accepted": 5983,
+      "variants": 6946,
+      "accepted": 5978,
       "firstCustomBlockId": 10000,
       "blockItemIdPlusBlockId": 255
     },
@@ -41,7 +41,7 @@
       "windowProtocol": 2225,
       "dataVersion": "26.60",
       "variants": 4224,
-      "accepted": 3245,
+      "accepted": 3212,
       "firstCustomBlockId": 10000,
       "blockItemIdPlusBlockId": 255
     },
@@ -53,7 +53,7 @@
       "dataVersion": "26.70",
       "preview": "26.70",
       "variants": 4221,
-      "accepted": 3247,
+      "accepted": 3235,
       "firstCustomBlockId": 10000,
       "blockItemIdPlusBlockId": 255
     }
@@ -139,7 +139,7 @@
                   3
                 ],
                 "valuesFrom": "the docs (no vanilla block has the state)",
-                "default": "verified (name and default): BDS 1.26.36.1 sent hash 655612139 for the default state of paletter:b_trait_multi_block_7 (enabled_states [\"minecraft:multi_block_part\",\"minecraft:multi_block_part\"])"
+                "default": "verified (name and default): BDS 1.26.45.1 sent hash 655612139 for the default state of paletter:b_trait_multi_block_7 (enabled_states [\"minecraft:multi_block_part\",\"minecraft:multi_block_part\"])"
               }
             ]
           }
@@ -253,15 +253,7 @@
               "state": "minecraft:sixteen_way_rotation",
               "reason": "BDS 1.26.36.1 lists minecraft:sixteen_way_rotation as [down, up, north, south, west, east, down, down, down, down, down, down, down, down, down, down] (its Script API dump, BlockStates.getAll()): duplicate values, a BDS bug, so the states the client adds for it are not well defined",
               "evidence": [
-                "BDS 1.26.36.1's Script API dump (BlockStates.getAll()) lists minecraft:sixteen_way_rotation as [down, up, north, south, west, east, down, down, down, down, down, down, down, down, down, down]",
-                "BDS 1.26.36.1 sent hash 3334546540 for the default state of paletter:b_trait_placement_direction_9 (enabled_states [\"minecraft:sixteen_way_rotation\"]) with minecraft:sixteen_way_rotation = down, the first value of its dump",
-                "BDS 1.26.36.1 sent hash 292243736 for the default state of paletter:b_trait_placement_direction_20 (enabled_states [\"minecraft:cardinal_direction\",\"minecraft:corner_and_cardinal_direction\",\"minecraft:facing_direction\",\"minecraft:sixteen_way_rotation\"]) with minecraft:sixteen_way_rotation = down, the first value of its dump",
-                "BDS 1.26.36.1 sent hash 3908027720 for the default state of paletter:b_trait_placement_direction_19 (enabled_states [\"minecraft:corner_and_cardinal_direction\",\"minecraft:facing_direction\",\"minecraft:sixteen_way_rotation\"]) with minecraft:sixteen_way_rotation = down, the first value of its dump",
-                "BDS 1.26.36.1 sent hash 4058860031 for the default state of paletter:b_trait_placement_direction_18 (enabled_states [\"minecraft:cardinal_direction\",\"minecraft:facing_direction\",\"minecraft:sixteen_way_rotation\"]) with minecraft:sixteen_way_rotation = down, the first value of its dump",
-                "BDS 1.26.36.1 sent hash 569768907 for the default state of paletter:b_trait_placement_direction_17 (enabled_states [\"minecraft:cardinal_direction\",\"minecraft:corner_and_cardinal_direction\",\"minecraft:sixteen_way_rotation\"]) with minecraft:sixteen_way_rotation = down, the first value of its dump",
-                "BDS 1.26.36.1 sent hash 537129971 for the default state of paletter:b_trait_placement_direction_15 (enabled_states [\"minecraft:facing_direction\",\"minecraft:sixteen_way_rotation\"]) with minecraft:sixteen_way_rotation = down, the first value of its dump",
-                "BDS 1.26.36.1 sent hash 4045600192 for the default state of paletter:b_trait_placement_direction_14 (enabled_states [\"minecraft:corner_and_cardinal_direction\",\"minecraft:sixteen_way_rotation\"]) with minecraft:sixteen_way_rotation = down, the first value of its dump",
-                "BDS 1.26.36.1 sent hash 1501745685 for the default state of paletter:b_trait_placement_direction_13 (enabled_states [\"minecraft:cardinal_direction\",\"minecraft:sixteen_way_rotation\"]) with minecraft:sixteen_way_rotation = down, the first value of its dump"
+                "BDS 1.26.36.1's Script API dump (BlockStates.getAll()) lists minecraft:sixteen_way_rotation as [down, up, north, south, west, east, down, down, down, down, down, down, down, down, down, down]"
               ]
             }
           },
@@ -392,7 +384,7 @@
           2259
         ],
         "leaves": {
-          "item_properties.allow_off_hand": "1 (byte)",
+          "item_properties.allow_off_hand": "0 (byte)",
           "item_properties.can_destroy_in_creative": "1 (byte)",
           "item_properties.damage": "0 (int)",
           "item_properties.enchantable_slot": "none (string)",
@@ -408,6 +400,13 @@
           "item_properties.use_animation": "0 (int)",
           "item_properties.use_duration": "0 (int)",
           "item_tags": "[] (list<void>)"
+        },
+        "experiments": {
+          "offhand_parity": {
+            "leaves": {
+              "item_properties.allow_off_hand": "1 (byte)"
+            }
+          }
         }
       }
     ],
@@ -540,6 +539,82 @@
             2168
           ],
           "variants": {
+            "accepted": 0,
+            "rejected": 19
+          },
+          "wire": [],
+          "note": "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_2.json | Error while loading block <id>: To use minecraft:block_entity, experimental creator features are required; container: this member was found in the input, but is not present in the Schema; [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_19.json | Error while loading block <id>: To use minecraft:block_entity, experimental creator features are required",
+          "status": "rejected",
+          "baseRejected": "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_2.json | Error while loading block <id>: To use minecraft:block_entity, experimental creator features are required",
+          "fields": {
+            "container": {
+              "unknownToBds": true,
+              "status": "rejected",
+              "reference": "control (the base was rejected)"
+            },
+            "container.show_ui_on_interaction": {
+              "unknownToBds": true,
+              "status": "rejected",
+              "reference": "control (the base was rejected)"
+            },
+            "container.slot_count": {
+              "unknownToBds": true,
+              "status": "rejected",
+              "reference": "control (the base was rejected)"
+            },
+            "container.title": {
+              "unknownToBds": true,
+              "status": "rejected",
+              "reference": "control (the base was rejected)"
+            },
+            "dynamic_properties": {
+              "status": "rejected",
+              "reference": "control (the base was rejected)"
+            },
+            "entity_storage": {
+              "status": "not-generated"
+            }
+          },
+          "experiments": {
+            "upcoming_creator_features": {
+              "variants": {
+                "accepted": 3,
+                "rejected": 16
+              },
+              "wire": [],
+              "status": "server-only",
+              "fields": {
+                "container": {
+                  "unknownToBds": true,
+                  "status": "rejected"
+                },
+                "container.show_ui_on_interaction": {
+                  "unknownToBds": true,
+                  "status": "rejected"
+                },
+                "container.slot_count": {
+                  "unknownToBds": true,
+                  "status": "rejected"
+                },
+                "container.title": {
+                  "unknownToBds": true,
+                  "status": "rejected"
+                },
+                "dynamic_properties": {
+                  "status": "dropped"
+                },
+                "entity_storage": {
+                  "status": "not-generated"
+                }
+              }
+            }
+          }
+        },
+        {
+          "protocols": [
+            2193
+          ],
+          "variants": {
             "accepted": 3,
             "rejected": 16
           },
@@ -555,7 +630,6 @@
               "status": "rejected"
             },
             "container.slot_count": {
-              "unknownToBds": true,
               "status": "rejected"
             },
             "container.title": {
@@ -568,67 +642,55 @@
             "entity_storage": {
               "status": "not-generated"
             }
-          }
-        },
-        {
-          "protocols": [
-            2193
-          ],
-          "variants": {
-            "accepted": 8,
-            "rejected": 13
           },
-          "wire": [
-            "minecraft:container"
-          ],
-          "status": "sent",
-          "fields": {
-            "container": {
-              "unknownToBds": true,
-              "status": "inferred",
-              "rules": [
-                {
-                  "kind": "constant",
-                  "value": "1",
-                  "nbt": "byte",
-                  "tags": [
-                    "injected-default"
-                  ],
-                  "wire": "minecraft:container.slot_count"
-                }
+          "experiments": {
+            "upcoming_creator_features": {
+              "variants": {
+                "accepted": 7,
+                "rejected": 12
+              },
+              "wire": [
+                "minecraft:container"
               ],
-              "whenAbsent": {
-                "minecraft:container.slot_count": "omitted"
-              }
-            },
-            "container.show_ui_on_interaction": {
-              "unknownToBds": true,
-              "status": "rejected"
-            },
-            "container.slot_count": {
-              "status": "inferred",
-              "rules": [
-                {
-                  "kind": "identity",
-                  "nbt": "byte",
-                  "tags": [
-                    "outside-component:minecraft:container",
-                    "flattened",
-                    "type:integer->byte"
+              "status": "sent",
+              "fields": {
+                "container": {
+                  "unknownToBds": true,
+                  "status": "rejected"
+                },
+                "container.show_ui_on_interaction": {
+                  "unknownToBds": true,
+                  "status": "rejected"
+                },
+                "container.slot_count": {
+                  "status": "inferred",
+                  "rules": [
+                    {
+                      "kind": "identity",
+                      "nbt": "byte",
+                      "tags": [
+                        "outside-component:minecraft:container",
+                        "flattened",
+                        "type:integer->byte"
+                      ],
+                      "wire": "minecraft:container.slot_count"
+                    }
                   ],
-                  "wire": "minecraft:container.slot_count"
+                  "whenAbsent": {
+                    "minecraft:container.slot_count": "omitted"
+                  }
+                },
+                "container.title": {
+                  "unknownToBds": true,
+                  "status": "rejected"
+                },
+                "dynamic_properties": {
+                  "status": "dropped"
+                },
+                "entity_storage": {
+                  "status": "not-generated"
                 }
-              ]
-            },
-            "container.title": {
-              "unknownToBds": true,
-              "status": "rejected"
-            },
-            "dynamic_properties": {
-              "status": "dropped"
-            },
-            "entity_storage": {
-              "status": "not-generated"
+              }
             }
           }
         },
@@ -637,82 +699,121 @@
             2225
           ],
           "variants": {
-            "accepted": 15,
-            "rejected": 10
+            "accepted": 0,
+            "rejected": 25
           },
-          "wire": [
-            "minecraft:container"
-          ],
-          "status": "sent",
+          "wire": [],
+          "note": "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_2.json | To use container in minecraft:block_entity, experimental creator features are required; [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_2.json | To use entity_storage in minecraft:block_entity, experimental creator features are required; [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_3.json | To use entity_storage in minecraft:block_entity, experimental creator features are required",
+          "status": "rejected",
+          "baseRejected": "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_2.json | To use container in minecraft:block_entity, experimental creator features are required; [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_2.json | To use entity_storage in minecraft:block_entity, experimental creator features are required",
           "fields": {
             "container": {
-              "status": "inferred",
-              "rules": [
-                {
-                  "kind": "constant",
-                  "value": "1",
-                  "nbt": "byte",
-                  "tags": [
-                    "injected-default"
-                  ],
-                  "wire": "minecraft:container.slot_count"
-                },
-                {
-                  "kind": "constant",
-                  "value": "Paletter Container",
-                  "nbt": "string",
-                  "tags": [
-                    "injected-default"
-                  ],
-                  "wire": "minecraft:container.title"
-                }
-              ],
-              "whenAbsent": {
-                "minecraft:container.slot_count": "omitted",
-                "minecraft:container.title": "omitted"
-              }
+              "status": "rejected",
+              "reference": "control (the base was rejected)"
             },
             "container.show_ui_on_interaction": {
               "unknownToBds": true,
-              "status": "rejected"
+              "status": "rejected",
+              "reference": "control (the base was rejected)"
             },
             "container.slot_count": {
-              "status": "inferred",
-              "rules": [
-                {
-                  "kind": "identity",
-                  "nbt": "byte",
-                  "tags": [
-                    "outside-component:minecraft:container",
-                    "flattened",
-                    "type:integer->byte"
-                  ],
-                  "wire": "minecraft:container.slot_count"
-                }
-              ]
+              "status": "rejected",
+              "reference": "control (the base was rejected)"
             },
             "container.title": {
-              "status": "inferred",
-              "rules": [
-                {
-                  "kind": "identity",
-                  "nbt": "string",
-                  "tags": [
-                    "outside-component:minecraft:container",
-                    "flattened"
-                  ],
-                  "wire": "minecraft:container.title"
-                }
-              ],
-              "whenAbsent": {
-                "minecraft:container.title": "omitted"
-              }
+              "status": "rejected",
+              "reference": "control (the base was rejected)"
             },
             "dynamic_properties": {
-              "status": "dropped"
+              "status": "rejected",
+              "reference": "control (the base was rejected)"
             },
             "entity_storage": {
-              "status": "dropped"
+              "status": "rejected",
+              "reference": "control (the base was rejected)"
+            }
+          },
+          "experiments": {
+            "upcoming_creator_features": {
+              "variants": {
+                "accepted": 15,
+                "rejected": 10
+              },
+              "wire": [
+                "minecraft:container"
+              ],
+              "status": "sent",
+              "fields": {
+                "container": {
+                  "status": "inferred",
+                  "rules": [
+                    {
+                      "kind": "constant",
+                      "value": "1",
+                      "nbt": "byte",
+                      "tags": [
+                        "injected-default"
+                      ],
+                      "wire": "minecraft:container.slot_count"
+                    },
+                    {
+                      "kind": "constant",
+                      "value": "Paletter Container",
+                      "nbt": "string",
+                      "tags": [
+                        "injected-default"
+                      ],
+                      "wire": "minecraft:container.title"
+                    }
+                  ],
+                  "whenAbsent": {
+                    "minecraft:container.slot_count": "omitted",
+                    "minecraft:container.title": "omitted"
+                  }
+                },
+                "container.show_ui_on_interaction": {
+                  "unknownToBds": true,
+                  "status": "rejected"
+                },
+                "container.slot_count": {
+                  "status": "inferred",
+                  "rules": [
+                    {
+                      "kind": "identity",
+                      "nbt": "byte",
+                      "tags": [
+                        "outside-component:minecraft:container",
+                        "flattened",
+                        "type:integer->byte"
+                      ],
+                      "wire": "minecraft:container.slot_count"
+                    }
+                  ]
+                },
+                "container.title": {
+                  "status": "inferred",
+                  "rules": [
+                    {
+                      "kind": "identity",
+                      "nbt": "string",
+                      "tags": [
+                        "outside-component:minecraft:container",
+                        "flattened"
+                      ],
+                      "wire": "minecraft:container.title"
+                    }
+                  ],
+                  "whenAbsent": {
+                    "minecraft:container.title": "omitted"
+                  }
+                },
+                "dynamic_properties": {
+                  "status": "dropped"
+                },
+                "entity_storage": {
+                  "status": "dropped"
+                }
+              }
             }
           }
         },
@@ -721,8 +822,8 @@
             2259
           ],
           "variants": {
-            "accepted": 16,
-            "rejected": 8
+            "accepted": 15,
+            "rejected": 9
           },
           "wire": [
             "minecraft:container"
@@ -6496,7 +6597,50 @@
       "windows": [
         {
           "protocols": [
-            1001,
+            1001
+          ],
+          "variants": {
+            "accepted": 0,
+            "rejected": 57
+          },
+          "wire": [],
+          "note": "minecraft:instrument_sound: expected object with at least 1 elements; down: This value is bound to Instrument and expects one of the following strings: note.harp, note.bd, note.snare, ... (24 others). Found: paletter_invalid; [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_instrument_sound_4.json | Error while loading block <id>: To use minecraft:instrument experimental creator features are required",
+          "status": "rejected",
+          "baseRejected": "minecraft:instrument_sound: expected object with at least 1 elements",
+          "fields": {
+            "down": {
+              "status": "rejected",
+              "reference": "control (the base was rejected)"
+            },
+            "up": {
+              "status": "rejected",
+              "reference": "control (the base was rejected)"
+            }
+          },
+          "experiments": {
+            "upcoming_creator_features": {
+              "variants": {
+                "accepted": 54,
+                "rejected": 3
+              },
+              "wire": [],
+              "status": "server-only",
+              "baseRejected": "minecraft:instrument_sound: expected object with at least 1 elements",
+              "fields": {
+                "down": {
+                  "status": "dropped",
+                  "reference": "control (the base was rejected)"
+                },
+                "up": {
+                  "status": "dropped",
+                  "reference": "control (the base was rejected)"
+                }
+              }
+            }
+          }
+        },
+        {
+          "protocols": [
             2168,
             2193,
             2225,
@@ -14947,8 +15091,93 @@
             1001
           ],
           "variants": {
+            "accepted": 0,
+            "rejected": 17
+          },
+          "wire": [],
+          "note": "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_trait_multi_block_2.json | Error while loading block <id>: Upcoming Creator Features experiment is required for trait minecraft:multi_block; enabled_states: missing required field; enabled_states: expected array with at least 1 elements",
+          "status": "rejected",
+          "baseRejected": "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_trait_multi_block_2.json | Error while loading block <id>: Upcoming Creator Features experiment is required for trait minecraft:multi_block",
+          "fields": {
+            "enabled_states": {
+              "status": "rejected",
+              "reference": "control (the base was rejected)"
+            },
+            "parts": {
+              "status": "rejected",
+              "reference": "control (the base was rejected)"
+            },
+            "direction": {
+              "status": "rejected",
+              "reference": "control (the base was rejected)"
+            }
+          },
+          "experiments": {
+            "upcoming_creator_features": {
+              "variants": {
+                "accepted": 8,
+                "rejected": 9
+              },
+              "wire": [
+                "traits"
+              ],
+              "status": "sent",
+              "fields": {
+                "enabled_states": {
+                  "status": "dropped"
+                },
+                "parts": {
+                  "status": "inferred",
+                  "rules": [
+                    {
+                      "kind": "identity",
+                      "nbt": "byte",
+                      "tags": [
+                        "renamed",
+                        "nested",
+                        "type:integer->byte"
+                      ],
+                      "wire": "traits[].part_count"
+                    }
+                  ],
+                  "whenAbsent": {
+                    "traits[].part_count": "2 (byte)"
+                  }
+                },
+                "direction": {
+                  "status": "inferred",
+                  "rules": [
+                    {
+                      "kind": "table",
+                      "table": {
+                        "down": "0",
+                        "up": "1"
+                      },
+                      "nbt": "byte",
+                      "tags": [
+                        "nested",
+                        "type:string->byte",
+                        "enum->int"
+                      ],
+                      "wire": "traits[].direction"
+                    }
+                  ]
+                }
+              },
+              "constants": {
+                "traits[].enabled_states.multi_block": "1 (byte)",
+                "traits[].name": "minecraft:multi_block (string)"
+              }
+            }
+          }
+        },
+        {
+          "protocols": [
+            2168
+          ],
+          "variants": {
             "accepted": 8,
-            "rejected": 9
+            "rejected": 12
           },
           "wire": [
             "traits"
@@ -14998,12 +15227,75 @@
           },
           "constants": {
             "traits[].enabled_states.multi_block": "1 (byte)",
-            "traits[].name": "minecraft:multi_block (string)"
+            "traits[].name": "minecraft:multi_block (string)",
+            "traits[].place_behavior": "0 (byte)"
+          },
+          "experiments": {
+            "upcoming_creator_features": {
+              "variants": {
+                "accepted": 12,
+                "rejected": 8
+              },
+              "wire": [
+                "traits"
+              ],
+              "status": "sent",
+              "fields": {
+                "enabled_states": {
+                  "status": "dropped"
+                },
+                "parts": {
+                  "status": "inferred",
+                  "rules": [
+                    {
+                      "kind": "identity",
+                      "nbt": "byte",
+                      "tags": [
+                        "renamed",
+                        "nested",
+                        "type:integer->byte"
+                      ],
+                      "wire": "traits[].part_count"
+                    }
+                  ],
+                  "whenAbsent": {
+                    "traits[].part_count": "2 (byte)"
+                  }
+                },
+                "direction": {
+                  "status": "inferred",
+                  "rules": [
+                    {
+                      "kind": "enum-table",
+                      "table": {
+                        "down": "0",
+                        "east": "5",
+                        "north": "2",
+                        "south": "3",
+                        "up": "1",
+                        "west": "4"
+                      },
+                      "nbt": "byte",
+                      "tags": [
+                        "nested",
+                        "type:string->byte",
+                        "enum->int"
+                      ],
+                      "wire": "traits[].direction"
+                    }
+                  ]
+                }
+              },
+              "constants": {
+                "traits[].enabled_states.multi_block": "1 (byte)",
+                "traits[].name": "minecraft:multi_block (string)",
+                "traits[].place_behavior": "0 (byte)"
+              }
+            }
           }
         },
         {
           "protocols": [
-            2168,
             2193,
             2225,
             2259
@@ -15074,7 +15366,252 @@
       "windows": [
         {
           "protocols": [
-            1001,
+            1001
+          ],
+          "variants": {
+            "accepted": 17,
+            "rejected": 28
+          },
+          "wire": [
+            "traits"
+          ],
+          "status": "sent",
+          "fields": {
+            "enabled_states": {
+              "status": "inferred",
+              "rules": [
+                {
+                  "kind": "bitset",
+                  "bits": {
+                    "minecraft:cardinal_direction": 1,
+                    "minecraft:corner_and_cardinal_direction": 0,
+                    "minecraft:facing_direction": 0
+                  },
+                  "nbt": "byte",
+                  "tags": [
+                    "renamed",
+                    "nested"
+                  ],
+                  "wire": "traits[].enabled_states.cardinal_direction"
+                },
+                {
+                  "kind": "bitset",
+                  "bits": {
+                    "minecraft:cardinal_direction": 0,
+                    "minecraft:corner_and_cardinal_direction": 1,
+                    "minecraft:facing_direction": 0
+                  },
+                  "nbt": "byte",
+                  "tags": [
+                    "renamed",
+                    "nested"
+                  ],
+                  "wire": "traits[].enabled_states.corner_and_cardinal_direction"
+                },
+                {
+                  "kind": "bitset",
+                  "bits": {
+                    "minecraft:cardinal_direction": 0,
+                    "minecraft:corner_and_cardinal_direction": 0,
+                    "minecraft:facing_direction": 1
+                  },
+                  "nbt": "byte",
+                  "tags": [
+                    "renamed",
+                    "nested"
+                  ],
+                  "wire": "traits[].enabled_states.facing_direction"
+                }
+              ]
+            },
+            "y_rotation_offset": {
+              "status": "inferred",
+              "rules": [
+                {
+                  "kind": "identity",
+                  "nbt": "float",
+                  "tags": [
+                    "nested"
+                  ],
+                  "wire": "traits[].y_rotation_offset"
+                }
+              ],
+              "whenAbsent": {
+                "traits[].y_rotation_offset": "0.0 (float)"
+              }
+            },
+            "blocks_to_corner_with": {
+              "status": "inferred",
+              "rules": [
+                {
+                  "kind": "structure",
+                  "tags": [
+                    "explained-by-child-fields"
+                  ],
+                  "wire": "traits[].enabled_states.cardinal_direction"
+                },
+                {
+                  "kind": "structure",
+                  "tags": [
+                    "explained-by-child-fields"
+                  ],
+                  "wire": "traits[].enabled_states.corner_and_cardinal_direction"
+                }
+              ],
+              "whenAbsent": {
+                "traits[].enabled_states.cardinal_direction": "1 (byte)",
+                "traits[].enabled_states.corner_and_cardinal_direction": "0 (byte)"
+              }
+            },
+            "blocks_to_corner_with[].tags": {
+              "status": "rejected"
+            },
+            "blocks_to_corner_with[].name": {
+              "status": "rejected"
+            },
+            "blocks_to_corner_with[].states": {
+              "status": "rejected"
+            }
+          },
+          "constants": {
+            "traits[].blocks_to_corner_with": "[] (list<void>)",
+            "traits[].enabled_states.sixteen_way_rotation": "0 (byte)",
+            "traits[].name": "minecraft:placement_direction (string)"
+          },
+          "experiments": {
+            "upcoming_creator_features": {
+              "variants": {
+                "accepted": 25,
+                "rejected": 20
+              },
+              "wire": [
+                "traits"
+              ],
+              "status": "sent",
+              "fields": {
+                "enabled_states": {
+                  "status": "inferred",
+                  "rules": [
+                    {
+                      "kind": "bitset",
+                      "bits": {
+                        "minecraft:cardinal_direction": 1,
+                        "minecraft:corner_and_cardinal_direction": 0,
+                        "minecraft:facing_direction": 0,
+                        "minecraft:sixteen_way_rotation": 0
+                      },
+                      "nbt": "byte",
+                      "tags": [
+                        "renamed",
+                        "nested"
+                      ],
+                      "wire": "traits[].enabled_states.cardinal_direction"
+                    },
+                    {
+                      "kind": "bitset",
+                      "bits": {
+                        "minecraft:cardinal_direction": 0,
+                        "minecraft:corner_and_cardinal_direction": 1,
+                        "minecraft:facing_direction": 0,
+                        "minecraft:sixteen_way_rotation": 0
+                      },
+                      "nbt": "byte",
+                      "tags": [
+                        "renamed",
+                        "nested"
+                      ],
+                      "wire": "traits[].enabled_states.corner_and_cardinal_direction"
+                    },
+                    {
+                      "kind": "bitset",
+                      "bits": {
+                        "minecraft:cardinal_direction": 0,
+                        "minecraft:corner_and_cardinal_direction": 0,
+                        "minecraft:facing_direction": 1,
+                        "minecraft:sixteen_way_rotation": 0
+                      },
+                      "nbt": "byte",
+                      "tags": [
+                        "renamed",
+                        "nested"
+                      ],
+                      "wire": "traits[].enabled_states.facing_direction"
+                    },
+                    {
+                      "kind": "bitset",
+                      "bits": {
+                        "minecraft:cardinal_direction": 0,
+                        "minecraft:corner_and_cardinal_direction": 0,
+                        "minecraft:facing_direction": 0,
+                        "minecraft:sixteen_way_rotation": 1
+                      },
+                      "nbt": "byte",
+                      "tags": [
+                        "renamed",
+                        "nested"
+                      ],
+                      "wire": "traits[].enabled_states.sixteen_way_rotation"
+                    }
+                  ]
+                },
+                "y_rotation_offset": {
+                  "status": "inferred",
+                  "rules": [
+                    {
+                      "kind": "identity",
+                      "nbt": "float",
+                      "tags": [
+                        "nested"
+                      ],
+                      "wire": "traits[].y_rotation_offset"
+                    }
+                  ],
+                  "whenAbsent": {
+                    "traits[].y_rotation_offset": "0.0 (float)"
+                  }
+                },
+                "blocks_to_corner_with": {
+                  "status": "inferred",
+                  "rules": [
+                    {
+                      "kind": "structure",
+                      "tags": [
+                        "explained-by-child-fields"
+                      ],
+                      "wire": "traits[].enabled_states.cardinal_direction"
+                    },
+                    {
+                      "kind": "structure",
+                      "tags": [
+                        "explained-by-child-fields"
+                      ],
+                      "wire": "traits[].enabled_states.corner_and_cardinal_direction"
+                    }
+                  ],
+                  "whenAbsent": {
+                    "traits[].enabled_states.cardinal_direction": "1 (byte)",
+                    "traits[].enabled_states.corner_and_cardinal_direction": "0 (byte)"
+                  }
+                },
+                "blocks_to_corner_with[].tags": {
+                  "status": "rejected"
+                },
+                "blocks_to_corner_with[].name": {
+                  "status": "rejected"
+                },
+                "blocks_to_corner_with[].states": {
+                  "status": "rejected"
+                }
+              },
+              "constants": {
+                "traits[].blocks_to_corner_with": "[] (list<void>)",
+                "traits[].name": "minecraft:placement_direction (string)"
+              }
+            }
+          }
+        },
+        {
+          "protocols": [
             2168,
             2193,
             2225,
@@ -21606,6 +22143,7 @@
             "rejected": 6
           },
           "wire": [
+            "item_properties.allow_off_hand",
             "item_properties.max_stack_size",
             "minecraft:wearable"
           ],
@@ -21647,6 +22185,26 @@
                 {
                   "kind": "enum-table",
                   "table": {
+                    "slot.armor.body": "0",
+                    "slot.armor.chest": "0",
+                    "slot.armor.feet": "0",
+                    "slot.armor.head": "0",
+                    "slot.armor.legs": "0",
+                    "slot.weapon.mainhand": "0",
+                    "slot.weapon.offhand": "1"
+                  },
+                  "nbt": "byte",
+                  "tags": [
+                    "renamed",
+                    "item_properties",
+                    "type:string->byte",
+                    "enum->int"
+                  ],
+                  "wire": "item_properties.allow_off_hand"
+                },
+                {
+                  "kind": "enum-table",
+                  "table": {
                     "slot.armor.body": "1",
                     "slot.armor.chest": "1",
                     "slot.armor.feet": "1",
@@ -21676,6 +22234,86 @@
               "unknownToBds": true,
               "status": "rejected"
             }
+          },
+          "experiments": {
+            "offhand_parity": {
+              "variants": {
+                "accepted": 20,
+                "rejected": 6
+              },
+              "wire": [
+                "item_properties.max_stack_size",
+                "minecraft:wearable"
+              ],
+              "status": "sent",
+              "fields": {
+                "hides_player_location": {
+                  "status": "inferred",
+                  "rules": [
+                    {
+                      "kind": "identity",
+                      "nbt": "byte",
+                      "tags": [
+                        "type:boolean->byte"
+                      ],
+                      "wire": "minecraft:wearable.hides_player_location"
+                    }
+                  ],
+                  "whenAbsent": {
+                    "minecraft:wearable.hides_player_location": "0 (byte)"
+                  }
+                },
+                "protection": {
+                  "status": "inferred",
+                  "rules": [
+                    {
+                      "kind": "identity",
+                      "nbt": "int",
+                      "tags": [],
+                      "wire": "minecraft:wearable.protection"
+                    }
+                  ],
+                  "whenAbsent": {
+                    "minecraft:wearable.protection": "0 (int)"
+                  }
+                },
+                "slot": {
+                  "status": "inferred",
+                  "rules": [
+                    {
+                      "kind": "enum-table",
+                      "table": {
+                        "slot.armor.body": "1",
+                        "slot.armor.chest": "1",
+                        "slot.armor.feet": "1",
+                        "slot.armor.head": "1",
+                        "slot.armor.legs": "1",
+                        "slot.weapon.mainhand": "64",
+                        "slot.weapon.offhand": "64"
+                      },
+                      "nbt": "int",
+                      "tags": [
+                        "renamed",
+                        "item_properties",
+                        "type:string->int",
+                        "enum->int"
+                      ],
+                      "wire": "item_properties.max_stack_size"
+                    },
+                    {
+                      "kind": "identity",
+                      "nbt": "string",
+                      "tags": [],
+                      "wire": "minecraft:wearable.slot"
+                    }
+                  ]
+                },
+                "dispensable": {
+                  "unknownToBds": true,
+                  "status": "rejected"
+                }
+              }
+            }
           }
         }
       ]
@@ -21697,41 +22335,71 @@
             2259
           ],
           "variants": {
-            "accepted": 5,
-            "rejected": 1
+            "accepted": 0,
+            "rejected": 6
           },
-          "wire": [
-            "minecraft:climbable"
-          ],
-          "status": "sent",
-          "fields": {
-            "can_climb": {
-              "status": "inferred",
-              "rules": [
-                {
-                  "kind": "identity",
-                  "nbt": "byte",
-                  "tags": [
-                    "type:boolean->byte"
-                  ],
-                  "wire": "minecraft:climbable.can_climb"
+          "status": "untestable",
+          "note": "the control (companions only) and the base were rejected: [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_climbable_1.json | Using a beta format_version is only allowed for base packs, when the BetaApis toggle is enabled, or when one of the following experiments declared by the beta schema is enabled: upcoming_creator_features.",
+          "experiments": {
+            "gametest": {
+              "variants": {
+                "accepted": 0,
+                "rejected": 6
+              },
+              "wire": [],
+              "note": "minecraft:climbable: This field requires the upcoming_creator_features experimental toggle to be active.; can_climb: missing required field",
+              "status": "rejected",
+              "baseRejected": "minecraft:climbable: This field requires the upcoming_creator_features experimental toggle to be active.",
+              "fields": {
+                "can_climb": {
+                  "status": "rejected",
+                  "reference": "control (the base was rejected)"
+                },
+                "can_hold_position_while_sneaking": {
+                  "status": "rejected",
+                  "reference": "control (the base was rejected)"
                 }
-              ]
+              }
             },
-            "can_hold_position_while_sneaking": {
-              "status": "inferred",
-              "rules": [
-                {
-                  "kind": "identity",
-                  "nbt": "byte",
-                  "tags": [
-                    "type:boolean->byte"
-                  ],
-                  "wire": "minecraft:climbable.can_hold_position_while_sneaking"
-                }
+            "upcoming_creator_features": {
+              "variants": {
+                "accepted": 5,
+                "rejected": 1
+              },
+              "wire": [
+                "minecraft:climbable"
               ],
-              "whenAbsent": {
-                "minecraft:climbable.can_hold_position_while_sneaking": "0 (byte)"
+              "status": "sent",
+              "fields": {
+                "can_climb": {
+                  "status": "inferred",
+                  "rules": [
+                    {
+                      "kind": "identity",
+                      "nbt": "byte",
+                      "tags": [
+                        "type:boolean->byte"
+                      ],
+                      "wire": "minecraft:climbable.can_climb"
+                    }
+                  ]
+                },
+                "can_hold_position_while_sneaking": {
+                  "status": "inferred",
+                  "rules": [
+                    {
+                      "kind": "identity",
+                      "nbt": "byte",
+                      "tags": [
+                        "type:boolean->byte"
+                      ],
+                      "wire": "minecraft:climbable.can_hold_position_while_sneaking"
+                    }
+                  ],
+                  "whenAbsent": {
+                    "minecraft:climbable.can_hold_position_while_sneaking": "0 (byte)"
+                  }
+                }
               }
             }
           }
@@ -21751,7 +22419,47 @@
         },
         {
           "protocols": [
-            2225,
+            2225
+          ],
+          "variants": {
+            "accepted": 0,
+            "rejected": 3
+          },
+          "wire": [],
+          "note": "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_enchantment_power_transmitter_2.json | To use minecraft:enchantment_power_transmitter, experimental creator features are required; [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_enchantment_power_transmitter_3.json | To use minecraft:enchantment_power_transmitter, experimental creator features are required; [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_enchantment_power_transmitter_4.json | To use minecraft:enchantment_power_transmitter, experimental creator features are required",
+          "status": "rejected",
+          "baseRejected": "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_enchantment_power_transmitter_2.json | To use minecraft:enchantment_power_transmitter, experimental creator features are required",
+          "forms": {
+            "base": {
+              "status": "rejected"
+            },
+            "boolean": {
+              "status": "rejected"
+            }
+          },
+          "fields": {},
+          "experiments": {
+            "upcoming_creator_features": {
+              "variants": {
+                "accepted": 3,
+                "rejected": 0
+              },
+              "wire": [],
+              "status": "server-only",
+              "forms": {
+                "base": {
+                  "status": "dropped"
+                },
+                "boolean": {
+                  "status": "dropped"
+                }
+              },
+              "fields": {}
+            }
+          }
+        },
+        {
+          "protocols": [
             2259
           ],
           "variants": {
@@ -21789,16 +22497,29 @@
             2259
           ],
           "variants": {
-            "accepted": 1,
-            "rejected": 0
+            "accepted": 0,
+            "rejected": 1
           },
-          "wire": [
-            "minecraft:jukebox_playlist_source"
-          ],
-          "status": "sent",
+          "wire": [],
+          "note": "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_jukebox_playlist_source_2.json | To use minecraft:jukebox_playlist_source, experimental creator features are required",
+          "status": "rejected",
+          "baseRejected": "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_jukebox_playlist_source_2.json | To use minecraft:jukebox_playlist_source, experimental creator features are required",
           "fields": {},
-          "constants": {
-            "minecraft:jukebox_playlist_source": "{} (compound)"
+          "experiments": {
+            "upcoming_creator_features": {
+              "variants": {
+                "accepted": 1,
+                "rejected": 0
+              },
+              "wire": [
+                "minecraft:jukebox_playlist_source"
+              ],
+              "status": "sent",
+              "fields": {},
+              "constants": {
+                "minecraft:jukebox_playlist_source": "{} (compound)"
+              }
+            }
           }
         }
       ]
@@ -21910,7 +22631,40 @@
         },
         {
           "protocols": [
-            2225,
+            2225
+          ],
+          "variants": {
+            "accepted": 0,
+            "rejected": 15
+          },
+          "wire": [],
+          "note": "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_neighbor_change_2.json | To use minecraft:neighbor_change, experimental creator features are required; neighbor_directions: expected object with at least 1 elements; [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_neighbor_change_4.json | To use minecraft:neighbor_change, experimental creator features are required",
+          "status": "rejected",
+          "baseRejected": "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_neighbor_change_2.json | To use minecraft:neighbor_change, experimental creator features are required",
+          "fields": {
+            "neighbor_directions": {
+              "status": "rejected",
+              "reference": "control (the base was rejected)"
+            }
+          },
+          "experiments": {
+            "upcoming_creator_features": {
+              "variants": {
+                "accepted": 10,
+                "rejected": 5
+              },
+              "wire": [],
+              "status": "server-only",
+              "fields": {
+                "neighbor_directions": {
+                  "status": "dropped"
+                }
+              }
+            }
+          }
+        },
+        {
+          "protocols": [
             2259
           ],
           "variants": {
@@ -21938,7 +22692,53 @@
         },
         {
           "protocols": [
-            2168,
+            2168
+          ],
+          "variants": {
+            "accepted": 0,
+            "rejected": 6
+          },
+          "wire": [],
+          "note": "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_sound_2.json | To use minecraft:sound, experimental creator features are required; [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_sound_3.json | To use minecraft:sound, experimental creator features are required; [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_sound_4.json | To use minecraft:sound, experimental creator features are required",
+          "status": "rejected",
+          "baseRejected": "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_sound_2.json | To use minecraft:sound, experimental creator features are required",
+          "fields": {
+            "sound": {
+              "status": "rejected",
+              "reference": "control (the base was rejected)"
+            }
+          },
+          "experiments": {
+            "upcoming_creator_features": {
+              "variants": {
+                "accepted": 6,
+                "rejected": 0
+              },
+              "wire": [
+                "minecraft:sound"
+              ],
+              "status": "sent",
+              "fields": {
+                "sound": {
+                  "status": "inferred",
+                  "rules": [
+                    {
+                      "kind": "identity",
+                      "nbt": "string",
+                      "tags": [],
+                      "wire": "minecraft:sound.sound"
+                    }
+                  ],
+                  "whenAbsent": {
+                    "minecraft:sound.sound": " (string)"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "protocols": [
             2193,
             2225,
             2259
@@ -22036,7 +22836,47 @@
         },
         {
           "protocols": [
-            2225,
+            2225
+          ],
+          "variants": {
+            "accepted": 0,
+            "rejected": 5
+          },
+          "wire": [],
+          "note": "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_vibration_properties_2.json | To use minecraft:vibration_properties, experimental creator features are required; [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_vibration_properties_3.json | To use minecraft:vibration_properties, experimental creator features are required; [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_vibration_properties_4.json | To use minecraft:vibration_properties, experimental creator features are required",
+          "status": "rejected",
+          "baseRejected": "[Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_vibration_properties_2.json | To use minecraft:vibration_properties, experimental creator features are required",
+          "fields": {
+            "dampen_vibrations": {
+              "status": "rejected",
+              "reference": "control (the base was rejected)"
+            },
+            "occlude_vibrations": {
+              "status": "rejected",
+              "reference": "control (the base was rejected)"
+            }
+          },
+          "experiments": {
+            "upcoming_creator_features": {
+              "variants": {
+                "accepted": 5,
+                "rejected": 0
+              },
+              "wire": [],
+              "status": "server-only",
+              "fields": {
+                "dampen_vibrations": {
+                  "status": "dropped"
+                },
+                "occlude_vibrations": {
+                  "status": "dropped"
+                }
+              }
+            }
+          }
+        },
+        {
+          "protocols": [
             2259
           ],
           "variants": {

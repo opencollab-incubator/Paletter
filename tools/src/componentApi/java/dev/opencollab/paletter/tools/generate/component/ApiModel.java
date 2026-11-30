@@ -114,7 +114,10 @@ final class ApiModel {
         final Map<String, String> elementForms = new LinkedHashMap<>();
         /** Component level transform (the {@code Transforms} method of {@link HandTransforms} path ""), or null. */
         String transform;
+        /** The windows as the API follows them ({@link Window#effective}). */
         final List<Window> windows = new ArrayList<>();
+        /** The windows as mappings.json has them, with their experiment overlays: what the encoder writes. */
+        final List<Window> wireWindows = new ArrayList<>();
         /** The window in which BDS accepts the component but sends nothing to clients, or null. */
         Window serverOnly;
         /** What replaces this component, or null. */
@@ -218,6 +221,45 @@ final class ApiModel {
         JsonObject form(String type) {
             JsonObject forms = mapping.has("forms") ? mapping.getAsJsonObject("forms") : new JsonObject();
             return forms.has(type) ? forms.getAsJsonObject(type) : null;
+        }
+
+        /** @return the window's experiment overlays ({@code experiments} of mappings.json): toggle -> the window with it on, by toggle */
+        Map<String, Window> experiments() {
+            Map<String, Window> out = new java.util.TreeMap<>();
+            if (mapping.has(dev.opencollab.paletter.tools.model.MappingWindows.EXPERIMENTS)) {
+                mapping.getAsJsonObject(dev.opencollab.paletter.tools.model.MappingWindows.EXPERIMENTS).entrySet()
+                    .forEach(e -> {
+                        // an overlay is a result of its own: it stands for the window's protocols
+                        JsonObject overlay = e.getValue().getAsJsonObject().deepCopy();
+                        overlay.add("protocols", mapping.get("protocols"));
+                        out.put(e.getKey(), new Window(since, until, overlay));
+                    });
+            }
+            return out;
+        }
+
+        /**
+         * The window as the API follows it: itself when BDS sends the component without experiments, else the first overlay that
+         * does (a component only a toggle makes BDS take; without it BDS rejects it, sends nothing, or rejects even the control),
+         * else, where BDS rejects it without experiments, the first overlay in which it takes it as server only, else itself.
+         */
+        Window effective() {
+            String toggle = gatedBy();
+            if (toggle != null) {
+                return experiments().get(toggle);
+            }
+            if (status().equals("rejected") || status().equals("untestable")) {
+                return experiments().values().stream().filter(w -> w.status().equals("server-only")).findFirst().orElse(this);
+            }
+            return this;
+        }
+
+        /** @return the toggle of the first overlay that sends the component when the window itself does not, else null */
+        String gatedBy() {
+            if (status().equals("sent")) {
+                return null;
+            }
+            return experiments().entrySet().stream().filter(e -> e.getValue().status().equals("sent")).map(Map.Entry::getKey).findFirst().orElse(null);
         }
     }
 

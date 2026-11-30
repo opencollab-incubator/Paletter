@@ -287,27 +287,13 @@
     "component": "block:minecraft:block_entity",
     "role": "base",
     "path": "",
-    "label": "base without container.title",
-    "json": {
-      "container": {
-        "slot_count": 1
-      }
-    }
+    "label": "base without container.title, container",
+    "json": {}
   },
   {
     "identifier": "paletter:b_block_entity_3",
     "kind": "block",
     "file": "blocks/b_block_entity_3.json",
-    "component": "block:minecraft:block_entity",
-    "role": "omit",
-    "path": "container",
-    "label": "omitted",
-    "json": {}
-  },
-  {
-    "identifier": "paletter:b_block_entity_4",
-    "kind": "block",
-    "file": "blocks/b_block_entity_4.json",
     "component": "block:minecraft:block_entity",
     "role": "field",
     "path": "container",
@@ -318,9 +304,9 @@
     }
   },
   {
-    "identifier": "paletter:b_block_entity_5",
+    "identifier": "paletter:b_block_entity_4",
     "kind": "block",
-    "file": "blocks/b_block_entity_5.json",
+    "file": "blocks/b_block_entity_4.json",
     "component": "block:minecraft:block_entity",
     "role": "field",
     "path": "container",
@@ -337,13 +323,13 @@
     }
   },
   {
-    "identifier": "paletter:b_block_entity_6",
+    "identifier": "paletter:b_block_entity_5",
     "kind": "block",
-    "file": "blocks/b_block_entity_6.json",
+    "file": "blocks/b_block_entity_5.json",
     "component": "block:minecraft:block_entity",
     "role": "field",
     "path": "container.show_ui_on_interaction",
-    "label": "boolean:true",
+    "label": "boolean:true without container.title",
     "value": true,
     "json": {
       "container": {
@@ -353,13 +339,13 @@
     }
   },
   {
-    "identifier": "paletter:b_block_entity_7",
+    "identifier": "paletter:b_block_entity_6",
     "kind": "block",
-    "file": "blocks/b_block_entity_7.json",
+    "file": "blocks/b_block_entity_6.json",
     "component": "block:minecraft:block_entity",
     "role": "field",
     "path": "container.show_ui_on_interaction",
-    "label": "boolean:false",
+    "label": "boolean:false without container.title",
     "value": false,
     "json": {
       "container": {
@@ -369,15 +355,34 @@
     }
   },
   {
+    "identifier": "paletter:b_block_entity_7",
+    "kind": "block",
+    "file": "blocks/b_block_entity_7.json",
+    "component": "block:minecraft:block_entity",
+    "role": "field",
+    "path": "container.slot_count",
+    "label": "integer:1 without container.title",
+    "value": 1,
+    "json": {
+      "container": {
+        "slot_count": 1
+      }
+    }
+  },
+  {
     "identifier": "paletter:b_block_entity_8",
     "kind": "block",
     "file": "blocks/b_block_entity_8.json",
     "component": "block:minecraft:block_entity",
-    "role": "omit",
+    "role": "field",
     "path": "container.slot_count",
-    "label": "omitted",
+    "label": "integer:0",
+    "value": 0,
     "json": {
-      "container": {}
+      "container": {
+        "slot_count": 0,
+        "title": "Paletter Container"
+      }
     }
   },
   {
@@ -387,11 +392,11 @@
     "component": "block:minecraft:block_entity",
     "role": "field",
     "path": "container.slot_count",
-    "label": "integer:1",
-    "value": 1,
+    "label": "integer:54 without container.title",
+    "value": 54,
     "json": {
       "container": {
-        "slot_count": 1
+        "slot_count": 54
       }
     }
   },
@@ -402,11 +407,12 @@
     "component": "block:minecraft:block_entity",
     "role": "field",
     "path": "container.slot_count",
-    "label": "integer:0",
-    "value": 0,
+    "label": "integer:55",
+    "value": 55,
     "json": {
       "container": {
-        "slot_count": 0
+        "slot_count": 55,
+        "title": "Paletter Container"
       }
     }
   },
@@ -417,11 +423,11 @@
     "component": "block:minecraft:block_entity",
     "role": "field",
     "path": "container.slot_count",
-    "label": "integer:54",
-    "value": 54,
+    "label": "integer:2 without container.title",
+    "value": 2,
     "json": {
       "container": {
-        "slot_count": 54
+        "slot_count": 2
       }
     }
   },
@@ -432,11 +438,11 @@
     "component": "block:minecraft:block_entity",
     "role": "field",
     "path": "container.slot_count",
-    "label": "integer:55",
-    "value": 55,
+    "label": "integer:7 without container.title",
+    "value": 7,
     "json": {
       "container": {
-        "slot_count": 55
+        "slot_count": 7
       }
     }
   },
@@ -447,11 +453,12 @@
     "component": "block:minecraft:block_entity",
     "role": "field",
     "path": "container.slot_count",
-    "label": "integer:2",
-    "value": 2,
+    "label": "integer:100",
+    "value": 100,
     "json": {
       "container": {
-        "slot_count": 2
+        "slot_count": 100,
+        "title": "Paletter Container"
       }
     }
   },
@@ -462,11 +469,12 @@
     "component": "block:minecraft:block_entity",
     "role": "field",
     "path": "container.slot_count",
-    "label": "integer:7",
-    "value": 7,
+    "label": "integer:-1",
+    "value": -1,
     "json": {
       "container": {
-        "slot_count": 7
+        "slot_count": -1,
+        "title": "Paletter Container"
       }
     }
   },
@@ -477,11 +485,12 @@
     "component": "block:minecraft:block_entity",
     "role": "field",
     "path": "container.slot_count",
-    "label": "integer:100",
-    "value": 100,
+    "label": "integer:1.5",
+    "value": 1.5,
     "json": {
       "container": {
-        "slot_count": 100
+        "slot_count": 1.5,
+        "title": "Paletter Container"
       }
     }
   },
@@ -489,36 +498,6 @@
     "identifier": "paletter:b_block_entity_16",
     "kind": "block",
     "file": "blocks/b_block_entity_16.json",
-    "component": "block:minecraft:block_entity",
-    "role": "field",
-    "path": "container.slot_count",
-    "label": "integer:-1",
-    "value": -1,
-    "json": {
-      "container": {
-        "slot_count": -1
-      }
-    }
-  },
-  {
-    "identifier": "paletter:b_block_entity_17",
-    "kind": "block",
-    "file": "blocks/b_block_entity_17.json",
-    "component": "block:minecraft:block_entity",
-    "role": "field",
-    "path": "container.slot_count",
-    "label": "integer:1.5",
-    "value": 1.5,
-    "json": {
-      "container": {
-        "slot_count": 1.5
-      }
-    }
-  },
-  {
-    "identifier": "paletter:b_block_entity_18",
-    "kind": "block",
-    "file": "blocks/b_block_entity_18.json",
     "component": "block:minecraft:block_entity",
     "role": "field",
     "path": "container.title",
@@ -532,9 +511,9 @@
     }
   },
   {
-    "identifier": "paletter:b_block_entity_19",
+    "identifier": "paletter:b_block_entity_17",
     "kind": "block",
-    "file": "blocks/b_block_entity_19.json",
+    "file": "blocks/b_block_entity_17.json",
     "component": "block:minecraft:block_entity",
     "role": "field",
     "path": "container.title",
@@ -548,9 +527,9 @@
     }
   },
   {
-    "identifier": "paletter:b_block_entity_20",
+    "identifier": "paletter:b_block_entity_18",
     "kind": "block",
-    "file": "blocks/b_block_entity_20.json",
+    "file": "blocks/b_block_entity_18.json",
     "component": "block:minecraft:block_entity",
     "role": "field",
     "path": "container.title",
@@ -564,34 +543,28 @@
     }
   },
   {
-    "identifier": "paletter:b_block_entity_21",
+    "identifier": "paletter:b_block_entity_19",
     "kind": "block",
-    "file": "blocks/b_block_entity_21.json",
+    "file": "blocks/b_block_entity_19.json",
     "component": "block:minecraft:block_entity",
     "role": "field",
     "path": "dynamic_properties",
     "label": "boolean:true",
     "value": true,
     "json": {
-      "container": {
-        "slot_count": 1
-      },
       "dynamic_properties": true
     }
   },
   {
-    "identifier": "paletter:b_block_entity_22",
+    "identifier": "paletter:b_block_entity_20",
     "kind": "block",
-    "file": "blocks/b_block_entity_22.json",
+    "file": "blocks/b_block_entity_20.json",
     "component": "block:minecraft:block_entity",
     "role": "field",
     "path": "dynamic_properties",
     "label": "boolean:false",
     "value": false,
     "json": {
-      "container": {
-        "slot_count": 1
-      },
       "dynamic_properties": false
     }
   },

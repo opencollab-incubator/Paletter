@@ -678,6 +678,7 @@ ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_light
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_light_dampening_7.json |  -> components -> minecraft:light_dampening: the input must be a number <= 15
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_leashable_4.json |  -> components -> minecraft:leashable -> offset: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_leashable_3.json |  -> components -> minecraft:leashable -> offset: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_jukebox_playlist_source_2.json | To use 'minecraft:jukebox_playlist_source', experimental creator features are required
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_item_visual_99.json |  -> components -> minecraft:item_visual -> geometry: invalid string
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_item_visual_99.json |  -> components -> minecraft:item_visual -> geometry: Invalid bones: Cannot use bone visibility feature with: minecraft:geometry.full_block
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_item_visual_97.json |  -> components -> minecraft:item_visual -> geometry: invalid string
@@ -1495,6 +1496,7 @@ ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_colli
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_80.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_80.json |  -> components -> minecraft:collision_box: invalid string
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_80.json |  -> components -> minecraft:collision_box: expected an object
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_8.json | Voxel Shapes experiment is required to use voxel shape identifiers in "minecraft:collision_box" from version 1.26.70 and after
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_79.json |  -> components -> minecraft:collision_box: invalid numeric value
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_79.json |  -> components -> minecraft:collision_box[0] -> min: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_79.json |  -> components -> minecraft:collision_box: invalid string
@@ -1547,6 +1549,7 @@ ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_colli
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_60.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_60.json |  -> components -> minecraft:collision_box: invalid string
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_60.json |  -> components -> minecraft:collision_box: expected an object
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_6.json | Voxel Shapes experiment is required to use voxel shape identifiers in "minecraft:collision_box" from version 1.26.70 and after
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_59.json |  -> components -> minecraft:collision_box: invalid numeric value
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_59.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_59.json |  -> components -> minecraft:collision_box: invalid string
@@ -1571,6 +1574,7 @@ ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_colli
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_50.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_50.json |  -> components -> minecraft:collision_box: invalid string
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_50.json |  -> components -> minecraft:collision_box: expected an object
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_5.json | Voxel Shapes experiment is required to use voxel shape identifiers in "minecraft:collision_box" from version 1.26.70 and after
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_49.json |  -> components -> minecraft:collision_box: invalid numeric value
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_49.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_49.json |  -> components -> minecraft:collision_box: invalid string
@@ -1631,6 +1635,7 @@ ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_colli
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_22.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_22.json |  -> components -> minecraft:collision_box: invalid string
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_22.json |  -> components -> minecraft:collision_box: expected an object
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_2.json | Voxel Shapes experiment is required to use voxel shape identifiers in "minecraft:collision_box" from version 1.26.70 and after
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_19.json |  -> components -> minecraft:collision_box: invalid numeric value
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_19.json |  -> components -> minecraft:collision_box[0] -> max: Expected [x, y, z].
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_v1_26_70_19.json |  -> components -> minecraft:collision_box: invalid string
@@ -1847,7 +1852,13 @@ ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_colli
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_105.json |  -> components -> minecraft:collision_box: Invalid box sizeThe total of each "origin" + "size" pair, must be inside the following limit: Vec3(-8,0,-8) and Vec3(8,24,8)
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_104.json |  -> components -> minecraft:collision_box: invalid numeric value
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_104.json |  -> components -> minecraft:collision_box[0] -> size: Expected [x, y, z].
-ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_climbable_3.json |  -> components -> minecraft:climbable -> can_climb: missing required field
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_climbable_7.json | Using a beta format_version is only allowed for base packs, when the BetaApis toggle is enabled, or when one of the following experiments declared by the beta schema is enabled: 'upcoming_creator_features'.
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_climbable_6.json | Using a beta format_version is only allowed for base packs, when the BetaApis toggle is enabled, or when one of the following experiments declared by the beta schema is enabled: 'upcoming_creator_features'.
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_climbable_5.json | Using a beta format_version is only allowed for base packs, when the BetaApis toggle is enabled, or when one of the following experiments declared by the beta schema is enabled: 'upcoming_creator_features'.
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_climbable_4.json | Using a beta format_version is only allowed for base packs, when the BetaApis toggle is enabled, or when one of the following experiments declared by the beta schema is enabled: 'upcoming_creator_features'.
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_climbable_3.json | Using a beta format_version is only allowed for base packs, when the BetaApis toggle is enabled, or when one of the following experiments declared by the beta schema is enabled: 'upcoming_creator_features'.
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_climbable_2.json | Using a beta format_version is only allowed for base packs, when the BetaApis toggle is enabled, or when one of the following experiments declared by the beta schema is enabled: 'upcoming_creator_features'.
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_climbable_1.json | Using a beta format_version is only allowed for base packs, when the BetaApis toggle is enabled, or when one of the following experiments declared by the beta schema is enabled: 'upcoming_creator_features'.
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_chest_obstruction_3.json |  -> components -> minecraft:chest_obstruction -> obstruction_rule: This value is bound to 'Chest Obstruction rule' and expects one of the following strings: 'always', 'never', 'shape'. Found: 'paletter_invalid'
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_breathability_7.json |  -> components -> minecraft:breathability: member "minecraft:breathability" is deprecated
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_breathability_6.json |  -> components -> minecraft:breathability: member "minecraft:breathability" is deprecated
@@ -1874,6 +1885,7 @@ ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_light_absorption_2.json |  -> components -> minecraft:block_light_absorption: this component was found in the input, but is not present in the Schema
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_8.json |  -> components -> minecraft:block_entity -> container -> slot_count: missing required field
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_4.json |  -> components -> minecraft:block_entity -> container -> slot_count: missing required field
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_24.json | To use 'entity_storage' in 'minecraft:block_entity', experimental creator features are required
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_21.json |  -> components -> minecraft:block_entity -> container -> title: expected string with at least 1 characters
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_17.json |  -> components -> minecraft:block_entity -> container -> slot_count: invalid numeric value
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_16.json |  -> components -> minecraft:block_entity -> container -> slot_count: invalid numeric value
@@ -1895,7 +1907,6 @@ WARN [Components] All MaterialInstances must use the same render_method for a gi
 WARN [Components] All MaterialInstances must use the same render_method for a given block. This may create rendering issues otherwise.
 WARN [Components] All MaterialInstances must use the same render_method for a given block. This may create rendering issues otherwise.
 ERROR [Components] MaterialInstances can't mix and match opaque and transparent materials.
-ERROR [VoxelShape] Voxel shape with name "unit_cube" doesn't exist in the registry. Defaulting to minecraft:unit_cube for identifier.
 WARN [Components] All MaterialInstances must use the same render_method for a given block. This may create rendering issues otherwise.
 ERROR [Components] MaterialInstances can't mix and match opaque and transparent materials.
 WARN [Components] All MaterialInstances must use the same render_method for a given block. This may create rendering issues otherwise.
@@ -1914,7 +1925,6 @@ WARN [Components] All MaterialInstances must use the same render_method for a gi
 WARN [Components] All MaterialInstances must use the same render_method for a given block. This may create rendering issues otherwise.
 WARN [Components] All MaterialInstances must use the same render_method for a given block. This may create rendering issues otherwise.
 ERROR [Components] MaterialInstances can't mix and match opaque and transparent materials.
-ERROR [VoxelShape] Voxel shape with name "paletter_b" doesn't exist in the registry. Defaulting to minecraft:unit_cube for identifier.
 WARN [Components] All MaterialInstances must use the same render_method for a given block. This may create rendering issues otherwise.
 WARN [Components] All MaterialInstances must use the same render_method for a given block. This may create rendering issues otherwise.
 ERROR [Components] MaterialInstances can't mix and match opaque and transparent materials.
@@ -1974,7 +1984,6 @@ WARN [Components] All MaterialInstances must use the same render_method for a gi
 WARN [Components] All MaterialInstances must use the same render_method for a given block. This may create rendering issues otherwise.
 WARN [Components] All MaterialInstances must use the same render_method for a given block. This may create rendering issues otherwise.
 ERROR [VoxelShape] Voxel shape with name "paletter_a" doesn't exist in the registry. Defaulting to minecraft:empty for identifier.
-WARN [VoxelShape] Collision voxel shape for block "paletter:b_collision_box_v1_26_70_29" is entirely outside the supported bounds and will be treated as empty.
 WARN [Json] upgrade items/seed_10.json | "minecraft:seed has been deprecated in format versions 1.16.100 and 1.17.0 and above. Use minecraft:block_placer instead"
 WARN [Json] upgrade items/seed_10.json | Final json version '1.26.60' raised warnings upgrading from document version '1.26.60'
 WARN [Json] upgrade items/seed_11.json | "minecraft:seed has been deprecated in format versions 1.16.100 and 1.17.0 and above. Use minecraft:block_placer instead"

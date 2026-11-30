@@ -111,10 +111,13 @@ final class VanillaContent {
             }
         });
 
-        // A toggle that gates a component in this version (spec-gating) is enabled too, though no vanilla content needs it
+        // A toggle that gates a component in this version (spec-gating), or changes what the components write (an experiment
+        // overlay of mappings.json), is enabled too, though no vanilla content needs it
         Set<String> componentToggles = new TreeSet<>();
         dev.opencollab.paletter.internal.component.ComponentIndex.GATED.values()
             .forEach(windows -> { String toggle = windows.get(data.version().protocolVersion()); if (toggle != null) { componentToggles.add(toggle); } });
+        componentToggles.addAll(dev.opencollab.paletter.internal.component.ComponentIndex.EXPERIMENT_OVERLAYS
+            .getOrDefault(data.version().protocolVersion(), Set.of()));
         componentToggles.forEach(toggle -> {
             if (!enabled.contains(toggle) && requests(data.version(), toggle)) {
                 enabled.add(toggle);

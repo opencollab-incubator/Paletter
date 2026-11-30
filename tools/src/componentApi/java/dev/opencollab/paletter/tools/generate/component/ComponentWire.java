@@ -60,8 +60,8 @@ final class ComponentWire {
         // or the component is a hand transform that dispatches itself) are one window
         List<Window> windows = new ArrayList<>();
         List<CodeBlock> bodies = new ArrayList<>();
-        for (Window w : c.windows.isEmpty() ? Collections.<Window>singletonList(null) : c.windows) {
-            CodeBlock body = new WindowWire(c, w, exposed, transformed, owners).body();
+        for (Window w : c.wireWindows.isEmpty() ? Collections.<Window>singletonList(null) : c.wireWindows) {
+            CodeBlock body = body(w, transformed);
             if (!bodies.isEmpty() && bodies.getLast().toString().equals(body.toString())) {
                 Window last = windows.removeLast();
                 windows.add(new Window(last.since(), w.until(), last.mapping()));
@@ -105,6 +105,43 @@ final class ComponentWire {
             type.addMethod(window(windows.get(i)).addCode(bodies.get(i)).build());
         }
         return type.build();
+    }
+
+    /**
+     * The body of a window: with experiment overlays that encode otherwise, a branch per toggle the palette enables (the first
+     * enabled in toggle order; the captures have one toggle on at a time, so what two do together is not known) and the window
+     * itself without them. A component BDS takes only with a toggle is left out without it, with a report entry naming it.
+     */
+    private CodeBlock body(Window w, Set<String> transformed) {
+        WindowWire without = new WindowWire(c, w, exposed, transformed, owners);
+        CodeBlock base = w != null && w.gatedBy() != null
+            // BDS takes it only with a toggle: say which
+            ? CodeBlock.builder().addStatement("ctx.drop($L, $S)", without.name(), "is not sent to clients without the experiment toggle "
+                + w.gatedBy() + " (BDS: " + w.status() + ")").build()
+            : without.body();
+        if (w == null || w.experiments().isEmpty()) {
+            return base;
+        }
+        CodeBlock.Builder b = CodeBlock.builder();
+        boolean branched = false;
+        for (Map.Entry<String, Window> overlay : w.experiments().entrySet()) {
+            CodeBlock body = new WindowWire(c, overlay.getValue(), exposed, transformed, owners).body();
+            // Left out with the toggle as without it (BDS says why in other words): nothing to branch on
+            if (body.toString().equals(base.toString()) || !overlay.getValue().status().equals("sent") && !w.status().equals("sent")) {
+                continue;
+            }
+            if (branched) {
+                b.nextControlFlow("else if (ctx.experiment($S))", overlay.getKey());
+            } else {
+                b.beginControlFlow("if (ctx.experiment($S))", overlay.getKey());
+                branched = true;
+            }
+            b.add(body);
+        }
+        if (!branched) {
+            return base;
+        }
+        return b.nextControlFlow("else").add(base).endControlFlow().build();
     }
 
     private MethodSpec.Builder write() {
@@ -151,9 +188,13 @@ final class ComponentWire {
      */
     private Set<String> transformedLeaves() {
         Set<String> leaves = new TreeSet<>();
-        for (Window w : c.windows) {
-            if (w.sent()) {
-                transformedLeaves(c.root, w, false, leaves);
+        for (Window w : c.wireWindows) {
+            List<Window> all = new ArrayList<>(List.of(w));
+            all.addAll(w.experiments().values());
+            for (Window each : all) {
+                if (each.sent()) {
+                    transformedLeaves(c.root, each, false, leaves);
+                }
             }
         }
         return leaves;

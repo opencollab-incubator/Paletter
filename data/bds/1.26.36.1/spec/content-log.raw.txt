@@ -50,6 +50,7 @@ ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_trans
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_trait_placement_position_5.json |  -> description -> traits -> minecraft:placement_position -> enabled_states[0]: This value is bound to 'Placement Position Enabled State' and expects one of the following strings: 'minecraft:block_face', 'minecraft:vertical_half'
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_trait_placement_position_4.json |  -> description -> traits -> minecraft:placement_position -> enabled_states: expected array with at least 1 elements
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_trait_placement_position_3.json |  -> description -> traits -> minecraft:placement_position -> enabled_states: missing required field
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_trait_placement_direction_9.json | Error while loading block 'paletter:b_trait_placement_direction_9': the 'minecraft:sixteen_way_rotation' state in 'minecraft:placement_direction' requires experimental creator features to be enabled
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_trait_placement_direction_5.json |  -> description -> traits -> minecraft:placement_direction -> enabled_states[0]: This value is bound to 'Placement Position Enabled State' and expects one of the following strings: 'minecraft:cardinal_direction', 'minecraft:corner_and_cardinal_direction', 'minecraft:facing_direction', ... (1 others)
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_trait_placement_direction_46.json |  -> description -> traits -> minecraft:placement_direction -> blocks_to_corner_with[0]: Cannot have both a tag expression and block states in a block descriptor for block: 
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_trait_placement_direction_46.json |  -> description -> traits -> minecraft:placement_direction -> blocks_to_corner_with[0]: invalid string
@@ -80,15 +81,30 @@ ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_trait
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_trait_placement_direction_3.json |  -> description -> traits -> minecraft:placement_direction -> enabled_states: missing required field
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_trait_placement_direction_26.json |  -> description -> traits -> minecraft:placement_direction -> y_rotation_offset: the input is outside of the accepted range [0, 360]
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_trait_placement_direction_24.json |  -> description -> traits -> minecraft:placement_direction -> y_rotation_offset: the input is outside of the accepted range [0, 360]
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_trait_placement_direction_20.json | Error while loading block 'paletter:b_trait_placement_direction_20': the 'minecraft:sixteen_way_rotation' state in 'minecraft:placement_direction' requires experimental creator features to be enabled
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_trait_placement_direction_19.json | Error while loading block 'paletter:b_trait_placement_direction_19': the 'minecraft:sixteen_way_rotation' state in 'minecraft:placement_direction' requires experimental creator features to be enabled
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_trait_placement_direction_18.json | Error while loading block 'paletter:b_trait_placement_direction_18': the 'minecraft:sixteen_way_rotation' state in 'minecraft:placement_direction' requires experimental creator features to be enabled
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_trait_placement_direction_17.json | Error while loading block 'paletter:b_trait_placement_direction_17': the 'minecraft:sixteen_way_rotation' state in 'minecraft:placement_direction' requires experimental creator features to be enabled
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_trait_placement_direction_15.json | Error while loading block 'paletter:b_trait_placement_direction_15': the 'minecraft:sixteen_way_rotation' state in 'minecraft:placement_direction' requires experimental creator features to be enabled
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_trait_placement_direction_14.json | Error while loading block 'paletter:b_trait_placement_direction_14': the 'minecraft:sixteen_way_rotation' state in 'minecraft:placement_direction' requires experimental creator features to be enabled
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_trait_placement_direction_13.json | Error while loading block 'paletter:b_trait_placement_direction_13': the 'minecraft:sixteen_way_rotation' state in 'minecraft:placement_direction' requires experimental creator features to be enabled
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_trait_multi_block_9.json |  -> description -> traits -> minecraft:multi_block -> parts: the input is outside of the accepted range [2, 4]
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_trait_multi_block_8.json | Error while loading block 'paletter:b_trait_multi_block_8': Upcoming Creator Features experiment is required for trait 'minecraft:multi_block'
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_trait_multi_block_7.json | Error while loading block 'paletter:b_trait_multi_block_7': Upcoming Creator Features experiment is required for trait 'minecraft:multi_block'
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_trait_multi_block_6.json | Error while loading block 'paletter:b_trait_multi_block_6': Upcoming Creator Features experiment is required for trait 'minecraft:multi_block'
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_trait_multi_block_5.json |  -> description -> traits -> minecraft:multi_block -> enabled_states[0]: This value is bound to 'Multi Block Enabled State' and expects one of the following strings: 'minecraft:multi_block_part'
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_trait_multi_block_4.json |  -> description -> traits -> minecraft:multi_block -> enabled_states: expected array with at least 1 elements
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_trait_multi_block_3.json |  -> description -> traits -> minecraft:multi_block -> enabled_states: missing required field
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_trait_multi_block_2.json | Error while loading block 'paletter:b_trait_multi_block_2': Upcoming Creator Features experiment is required for trait 'minecraft:multi_block'
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_trait_multi_block_18.json |  -> description -> traits -> minecraft:multi_block -> direction: Invalid enum value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_trait_multi_block_17.json | Error while loading block 'paletter:b_trait_multi_block_17': Upcoming Creator Features experiment is required for trait 'minecraft:multi_block'
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_trait_multi_block_16.json | Error while loading block 'paletter:b_trait_multi_block_16': Upcoming Creator Features experiment is required for trait 'minecraft:multi_block'
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_trait_multi_block_15.json |  -> description -> traits -> minecraft:multi_block -> direction: This value is bound to 'Facing' and expects one of the following strings: 'down', 'up', 'north', ... (3 others). Found: 'paletter_invalid'
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_trait_multi_block_14.json |  -> description -> traits -> minecraft:multi_block -> direction: missing required field
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_trait_multi_block_13.json |  -> description -> traits -> minecraft:multi_block -> parts: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_trait_multi_block_12.json | Error while loading block 'paletter:b_trait_multi_block_12': Upcoming Creator Features experiment is required for trait 'minecraft:multi_block'
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_trait_multi_block_11.json |  -> description -> traits -> minecraft:multi_block -> parts: the input is outside of the accepted range [2, 4]
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_trait_multi_block_10.json | Error while loading block 'paletter:b_trait_multi_block_10': Upcoming Creator Features experiment is required for trait 'minecraft:multi_block'
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_trait_connection_5.json |  -> description -> traits -> minecraft:connection -> enabled_states[0]: This value is bound to 'Connection Enabled State' and expects one of the following strings: 'minecraft:cardinal_connections'
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_trait_connection_4.json |  -> description -> traits -> minecraft:connection -> enabled_states: expected array with at least 1 elements
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_trait_connection_3.json |  -> description -> traits -> minecraft:connection -> enabled_states: missing required field
@@ -966,9 +982,63 @@ ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_item_
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_item_visual_103.json |  -> components -> minecraft:item_visual -> geometry: Invalid bones: Cannot use bone visibility feature with: minecraft:geometry.full_block
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_item_visual_101.json |  -> components -> minecraft:item_visual -> geometry: invalid string
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_item_visual_101.json |  -> components -> minecraft:item_visual -> geometry: Invalid bones: Cannot use bone visibility feature with: minecraft:geometry.full_block
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_instrument_sound_9.json | Error while loading block 'paletter:b_instrument_sound_9': To use 'minecraft:instrument' experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_instrument_sound_8.json | Error while loading block 'paletter:b_instrument_sound_8': To use 'minecraft:instrument' experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_instrument_sound_7.json | Error while loading block 'paletter:b_instrument_sound_7': To use 'minecraft:instrument' experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_instrument_sound_6.json | Error while loading block 'paletter:b_instrument_sound_6': To use 'minecraft:instrument' experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_instrument_sound_58.json | Error while loading block 'paletter:b_instrument_sound_58': To use 'minecraft:instrument' experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_instrument_sound_57.json | Error while loading block 'paletter:b_instrument_sound_57': To use 'minecraft:instrument' experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_instrument_sound_56.json | Error while loading block 'paletter:b_instrument_sound_56': To use 'minecraft:instrument' experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_instrument_sound_55.json | Error while loading block 'paletter:b_instrument_sound_55': To use 'minecraft:instrument' experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_instrument_sound_54.json | Error while loading block 'paletter:b_instrument_sound_54': To use 'minecraft:instrument' experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_instrument_sound_53.json | Error while loading block 'paletter:b_instrument_sound_53': To use 'minecraft:instrument' experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_instrument_sound_52.json | Error while loading block 'paletter:b_instrument_sound_52': To use 'minecraft:instrument' experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_instrument_sound_51.json | Error while loading block 'paletter:b_instrument_sound_51': To use 'minecraft:instrument' experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_instrument_sound_50.json | Error while loading block 'paletter:b_instrument_sound_50': To use 'minecraft:instrument' experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_instrument_sound_5.json | Error while loading block 'paletter:b_instrument_sound_5': To use 'minecraft:instrument' experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_instrument_sound_49.json | Error while loading block 'paletter:b_instrument_sound_49': To use 'minecraft:instrument' experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_instrument_sound_48.json | Error while loading block 'paletter:b_instrument_sound_48': To use 'minecraft:instrument' experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_instrument_sound_47.json | Error while loading block 'paletter:b_instrument_sound_47': To use 'minecraft:instrument' experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_instrument_sound_46.json | Error while loading block 'paletter:b_instrument_sound_46': To use 'minecraft:instrument' experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_instrument_sound_45.json | Error while loading block 'paletter:b_instrument_sound_45': To use 'minecraft:instrument' experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_instrument_sound_44.json | Error while loading block 'paletter:b_instrument_sound_44': To use 'minecraft:instrument' experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_instrument_sound_43.json | Error while loading block 'paletter:b_instrument_sound_43': To use 'minecraft:instrument' experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_instrument_sound_42.json | Error while loading block 'paletter:b_instrument_sound_42': To use 'minecraft:instrument' experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_instrument_sound_41.json | Error while loading block 'paletter:b_instrument_sound_41': To use 'minecraft:instrument' experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_instrument_sound_40.json | Error while loading block 'paletter:b_instrument_sound_40': To use 'minecraft:instrument' experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_instrument_sound_4.json | Error while loading block 'paletter:b_instrument_sound_4': To use 'minecraft:instrument' experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_instrument_sound_39.json | Error while loading block 'paletter:b_instrument_sound_39': To use 'minecraft:instrument' experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_instrument_sound_38.json | Error while loading block 'paletter:b_instrument_sound_38': To use 'minecraft:instrument' experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_instrument_sound_37.json | Error while loading block 'paletter:b_instrument_sound_37': To use 'minecraft:instrument' experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_instrument_sound_36.json | Error while loading block 'paletter:b_instrument_sound_36': To use 'minecraft:instrument' experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_instrument_sound_35.json | Error while loading block 'paletter:b_instrument_sound_35': To use 'minecraft:instrument' experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_instrument_sound_34.json | Error while loading block 'paletter:b_instrument_sound_34': To use 'minecraft:instrument' experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_instrument_sound_33.json | Error while loading block 'paletter:b_instrument_sound_33': To use 'minecraft:instrument' experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_instrument_sound_32.json | Error while loading block 'paletter:b_instrument_sound_32': To use 'minecraft:instrument' experimental creator features are required
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_instrument_sound_31.json |  -> components -> minecraft:instrument_sound -> up: This value is bound to 'Instrument' and expects one of the following strings: 'note.harp', 'note.bd', 'note.snare', ... (24 others). Found: 'paletter_invalid'
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_instrument_sound_30.json | Error while loading block 'paletter:b_instrument_sound_30': To use 'minecraft:instrument' experimental creator features are required
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_instrument_sound_3.json |  -> components -> minecraft:instrument_sound -> down: This value is bound to 'Instrument' and expects one of the following strings: 'note.harp', 'note.bd', 'note.snare', ... (24 others). Found: 'paletter_invalid'
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_instrument_sound_29.json | Error while loading block 'paletter:b_instrument_sound_29': To use 'minecraft:instrument' experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_instrument_sound_28.json | Error while loading block 'paletter:b_instrument_sound_28': To use 'minecraft:instrument' experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_instrument_sound_27.json | Error while loading block 'paletter:b_instrument_sound_27': To use 'minecraft:instrument' experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_instrument_sound_26.json | Error while loading block 'paletter:b_instrument_sound_26': To use 'minecraft:instrument' experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_instrument_sound_25.json | Error while loading block 'paletter:b_instrument_sound_25': To use 'minecraft:instrument' experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_instrument_sound_24.json | Error while loading block 'paletter:b_instrument_sound_24': To use 'minecraft:instrument' experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_instrument_sound_23.json | Error while loading block 'paletter:b_instrument_sound_23': To use 'minecraft:instrument' experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_instrument_sound_22.json | Error while loading block 'paletter:b_instrument_sound_22': To use 'minecraft:instrument' experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_instrument_sound_21.json | Error while loading block 'paletter:b_instrument_sound_21': To use 'minecraft:instrument' experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_instrument_sound_20.json | Error while loading block 'paletter:b_instrument_sound_20': To use 'minecraft:instrument' experimental creator features are required
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_instrument_sound_2.json |  -> components -> minecraft:instrument_sound: expected object with at least 1 elements
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_instrument_sound_19.json | Error while loading block 'paletter:b_instrument_sound_19': To use 'minecraft:instrument' experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_instrument_sound_18.json | Error while loading block 'paletter:b_instrument_sound_18': To use 'minecraft:instrument' experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_instrument_sound_17.json | Error while loading block 'paletter:b_instrument_sound_17': To use 'minecraft:instrument' experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_instrument_sound_16.json | Error while loading block 'paletter:b_instrument_sound_16': To use 'minecraft:instrument' experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_instrument_sound_15.json | Error while loading block 'paletter:b_instrument_sound_15': To use 'minecraft:instrument' experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_instrument_sound_14.json | Error while loading block 'paletter:b_instrument_sound_14': To use 'minecraft:instrument' experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_instrument_sound_13.json | Error while loading block 'paletter:b_instrument_sound_13': To use 'minecraft:instrument' experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_instrument_sound_12.json | Error while loading block 'paletter:b_instrument_sound_12': To use 'minecraft:instrument' experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_instrument_sound_11.json | Error while loading block 'paletter:b_instrument_sound_11': To use 'minecraft:instrument' experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_instrument_sound_10.json | Error while loading block 'paletter:b_instrument_sound_10': To use 'minecraft:instrument' experimental creator features are required
 ERROR [Molang] block_definitions | behavior_packs/paletter_spec | blocks/b_geometry_79.json | +1 | Error: binary Add '+' operator at end of expression
 ERROR [Components] block_definitions | behavior_packs/paletter_spec | blocks/b_geometry_79.json | Bad expression: +1, for bone visibilities of bone bone_a of geometry geometry.paletter_cube
 ERROR [Molang] block_definitions | behavior_packs/paletter_spec | blocks/b_geometry_59.json | +1 | Error: binary Add '+' operator at end of expression
@@ -1913,6 +1983,9 @@ ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_5.json |  -> components -> minecraft:block_entity -> container: this member was found in the input, but is not present in the Schema
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_4.json |  -> components -> minecraft:block_entity -> container: this member was found in the input, but is not present in the Schema
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_3.json |  -> components -> minecraft:block_entity -> container: this member was found in the input, but is not present in the Schema
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_20.json | Error while loading block 'paletter:b_block_entity_20': To use 'minecraft:block_entity', experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_2.json | Error while loading block 'paletter:b_block_entity_2': To use 'minecraft:block_entity', experimental creator features are required
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_19.json | Error while loading block 'paletter:b_block_entity_19': To use 'minecraft:block_entity', experimental creator features are required
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_18.json |  -> components -> minecraft:block_entity -> container: this member was found in the input, but is not present in the Schema
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_17.json |  -> components -> minecraft:block_entity -> container: this member was found in the input, but is not present in the Schema
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_16.json |  -> components -> minecraft:block_entity -> container: this member was found in the input, but is not present in the Schema
@@ -1924,7 +1997,6 @@ ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_block_entity_10.json |  -> components -> minecraft:block_entity -> container: this member was found in the input, but is not present in the Schema
 WARN [Components] All MaterialInstances must use the same render_method for a given block. This may create rendering issues otherwise.
 WARN [Components] All MaterialInstances must use the same render_method for a given block. This may create rendering issues otherwise.
-WARN [Components] All MaterialInstances must use the same render_method for a given block. This may create rendering issues otherwise.
 ERROR [Components] MaterialInstances can't mix and match opaque and transparent materials.
 WARN [Components] All MaterialInstances must use the same render_method for a given block. This may create rendering issues otherwise.
 WARN [Components] All MaterialInstances must use the same render_method for a given block. This may create rendering issues otherwise.
@@ -1948,16 +2020,12 @@ ERROR [Components] MaterialInstances can't mix and match opaque and transparent 
 WARN [Components] All MaterialInstances must use the same render_method for a given block. This may create rendering issues otherwise.
 ERROR [Components] MaterialInstances can't mix and match opaque and transparent materials.
 WARN [Components] All MaterialInstances must use the same render_method for a given block. This may create rendering issues otherwise.
-WARN [Components] All MaterialInstances must use the same render_method for a given block. This may create rendering issues otherwise.
-WARN [Components] All MaterialInstances must use the same render_method for a given block. This may create rendering issues otherwise.
-ERROR [Components] MaterialInstances can't mix and match opaque and transparent materials.
-WARN [Components] All MaterialInstances must use the same render_method for a given block. This may create rendering issues otherwise.
 ERROR [Components] MaterialInstances can't mix and match opaque and transparent materials.
 WARN [Components] All MaterialInstances must use the same render_method for a given block. This may create rendering issues otherwise.
 WARN [Components] All MaterialInstances must use the same render_method for a given block. This may create rendering issues otherwise.
 WARN [Components] All MaterialInstances must use the same render_method for a given block. This may create rendering issues otherwise.
-WARN [Components] All MaterialInstances must use the same render_method for a given block. This may create rendering issues otherwise.
 ERROR [Components] MaterialInstances can't mix and match opaque and transparent materials.
+WARN [Components] All MaterialInstances must use the same render_method for a given block. This may create rendering issues otherwise.
 WARN [Components] All MaterialInstances must use the same render_method for a given block. This may create rendering issues otherwise.
 WARN [Components] All MaterialInstances must use the same render_method for a given block. This may create rendering issues otherwise.
 WARN [Components] All MaterialInstances must use the same render_method for a given block. This may create rendering issues otherwise.
@@ -1968,14 +2036,6 @@ WARN [Components] All MaterialInstances must use the same render_method for a gi
 ERROR [Components] MaterialInstances can't mix and match opaque and transparent materials.
 WARN [Components] All MaterialInstances must use the same render_method for a given block. This may create rendering issues otherwise.
 WARN [Components] All MaterialInstances must use the same render_method for a given block. This may create rendering issues otherwise.
-WARN [Components] All MaterialInstances must use the same render_method for a given block. This may create rendering issues otherwise.
-WARN [Components] All MaterialInstances must use the same render_method for a given block. This may create rendering issues otherwise.
-WARN [Components] All MaterialInstances must use the same render_method for a given block. This may create rendering issues otherwise.
-ERROR [Components] MaterialInstances can't mix and match opaque and transparent materials.
-WARN [Components] All MaterialInstances must use the same render_method for a given block. This may create rendering issues otherwise.
-WARN [Components] All MaterialInstances must use the same render_method for a given block. This may create rendering issues otherwise.
-WARN [Components] All MaterialInstances must use the same render_method for a given block. This may create rendering issues otherwise.
-ERROR [Components] MaterialInstances can't mix and match opaque and transparent materials.
 WARN [Components] All MaterialInstances must use the same render_method for a given block. This may create rendering issues otherwise.
 ERROR [Components] MaterialInstances can't mix and match opaque and transparent materials.
 WARN [Components] All MaterialInstances must use the same render_method for a given block. This may create rendering issues otherwise.
@@ -1989,6 +2049,18 @@ WARN [Components] All MaterialInstances must use the same render_method for a gi
 WARN [Components] All MaterialInstances must use the same render_method for a given block. This may create rendering issues otherwise.
 ERROR [Components] MaterialInstances can't mix and match opaque and transparent materials.
 WARN [Components] All MaterialInstances must use the same render_method for a given block. This may create rendering issues otherwise.
+ERROR [Components] MaterialInstances can't mix and match opaque and transparent materials.
+WARN [Components] All MaterialInstances must use the same render_method for a given block. This may create rendering issues otherwise.
+WARN [Components] All MaterialInstances must use the same render_method for a given block. This may create rendering issues otherwise.
+WARN [Components] All MaterialInstances must use the same render_method for a given block. This may create rendering issues otherwise.
+WARN [Components] All MaterialInstances must use the same render_method for a given block. This may create rendering issues otherwise.
+WARN [Components] All MaterialInstances must use the same render_method for a given block. This may create rendering issues otherwise.
+ERROR [Components] MaterialInstances can't mix and match opaque and transparent materials.
+WARN [Components] All MaterialInstances must use the same render_method for a given block. This may create rendering issues otherwise.
+WARN [Components] All MaterialInstances must use the same render_method for a given block. This may create rendering issues otherwise.
+WARN [Components] All MaterialInstances must use the same render_method for a given block. This may create rendering issues otherwise.
+ERROR [Components] MaterialInstances can't mix and match opaque and transparent materials.
+WARN [Components] All MaterialInstances must use the same render_method for a given block. This may create rendering issues otherwise.
 WARN [Components] All MaterialInstances must use the same render_method for a given block. This may create rendering issues otherwise.
 ERROR [Components] MaterialInstances can't mix and match opaque and transparent materials.
 WARN [Components] All MaterialInstances must use the same render_method for a given block. This may create rendering issues otherwise.
@@ -2002,6 +2074,7 @@ WARN [Components] All MaterialInstances must use the same render_method for a gi
 ERROR [Components] MaterialInstances can't mix and match opaque and transparent materials.
 WARN [Components] All MaterialInstances must use the same render_method for a given block. This may create rendering issues otherwise.
 ERROR [Components] MaterialInstances can't mix and match opaque and transparent materials.
+WARN [Components] All MaterialInstances must use the same render_method for a given block. This may create rendering issues otherwise.
 WARN [Components] All MaterialInstances must use the same render_method for a given block. This may create rendering issues otherwise.
 WARN [Components] All MaterialInstances must use the same render_method for a given block. This may create rendering issues otherwise.
 WARN [Components] All MaterialInstances must use the same render_method for a given block. This may create rendering issues otherwise.

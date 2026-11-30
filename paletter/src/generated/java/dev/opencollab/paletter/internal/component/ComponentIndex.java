@@ -103,6 +103,7 @@ import dev.opencollab.paletter.item.component.Wearable;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.Set;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /**
@@ -133,10 +134,18 @@ public final class ComponentIndex {
     public static final Map<Class<?>, Map<String, String>> DESCRIPTORS = new LinkedHashMap<>();
 
     /**
-     * The components a captured BDS took only with an experiment toggle ({@code spec-gating}): class -> first protocol of
-     * the capture window -> toggle id. A palette of such a window reports the component when it does not enable the toggle.
+     * The components a captured BDS took only with an experiment toggle ({@code spec-gating}, or an experiment run of the
+     * spec capture): class -> first protocol of the capture window -> toggle id. A palette of such a window reports the
+     * component when it does not enable the toggle.
      */
     public static final Map<Class<?>, Map<Integer, String>> GATED = new LinkedHashMap<>();
+
+    /**
+     * The experiment toggles whose overlays ({@code experiments} of {@code data/model/mappings.json}) change what the
+     * encoders write: first protocol of a capture window -> toggle ids. A palette that requests such a toggle enables it, though
+     * no vanilla content needs it.
+     */
+    public static final Map<Integer, Set<String>> EXPERIMENT_OVERLAYS = Map.of(1001, Set.of("upcoming_creator_features"), 2168, Set.of("upcoming_creator_features"), 2193, Set.of("upcoming_creator_features"), 2225, Set.of("upcoming_creator_features"), 2259, Set.of("gametest", "offhand_parity", "upcoming_creator_features"));
 
     /**
      * The oldest protocol a spec capture of BDS exists for: the shapes in {@code data/model/mappings.json} were observed from here.
@@ -196,6 +205,7 @@ public final class ComponentIndex {
         BLOCK.put("minecraft:block_entity", BlockEntity.class);
         keys(BlockEntity.class, "container", "container", "dynamic_properties", "dynamicProperties", "entity_storage", "entityStorage");
         keys(BlockEntity.Container.class, "show_ui_on_interaction", "showUiOnInteraction", "slot_count", "slotCount", "title", "title");
+        GATED.put(BlockEntity.class, Map.of(2193, "upcoming_creator_features", 2225, "upcoming_creator_features"));
         BLOCK.put("minecraft:block_light_absorption", BlockLightAbsorption.class);
         keys(BlockLightAbsorption.class);
         FORMS.put(BlockLightAbsorption.class, Map.of("integer", "value"));
@@ -259,6 +269,7 @@ public final class ComponentIndex {
         keys(ItemVisual.VisualGeometry.class, "bone_visibility", "boneVisibility", "culling", "culling", "culling_layer", "cullingLayer", "culling_shape", "cullingShape", "identifier", "identifier", "n_way_visual_rotation", "nWayVisualRotation", "uv_lock", "uvLock");
         BLOCK.put("minecraft:jukebox_playlist_source", JukeboxPlaylistSource.class);
         keys(JukeboxPlaylistSource.class);
+        GATED.put(JukeboxPlaylistSource.class, Map.of(2259, "upcoming_creator_features"));
         BLOCK.put("minecraft:leashable", Leashable.class);
         keys(Leashable.class, "offset", "offset");
         BLOCK.put("minecraft:light_dampening", LightDampening.class);
@@ -307,6 +318,7 @@ public final class ComponentIndex {
         FORMS.put(SelectionBox.class, Map.of("boolean", "enabled"));
         BLOCK.put("minecraft:sound", Sound.class);
         keys(Sound.class, "sound", "sound");
+        GATED.put(Sound.class, Map.of(2168, "upcoming_creator_features"));
         BLOCK.put("minecraft:support", Support.class);
         keys(Support.class, "shape", "shape");
         BLOCK.put("minecraft:tags", BlockTags.class);

@@ -120,7 +120,7 @@ final class PaletteCompiler {
         // Blocks first: items need to know which blocks exist, and custom blocks re-number all states.
         // Without custom blocks or block fallbacks the parent's block palette (and its canonical table) is shared
         BlockRegistry blocks = parent.blocks()
-            .withCustomBlocks(data, layer, layer.blocks(), report, source, layer.minEngineVersion());
+            .withCustomBlocks(data, layer, layer.blocks(), report, source, layer.minEngineVersion(), parent.experiments());
 
         dev.opencollab.paletter.internal.component.ExperimentChecks.report(layer.blocks(), items(layer), data.version().protocolVersion(),
             parent.experiments(), report, source);
@@ -134,7 +134,7 @@ final class PaletteCompiler {
         }
 
         NewItems newItems = newItems(parent, layer, blocks, replacements);
-        ItemRegistry.Builder items = parent.items().extend(blocks, newItems.canonical());
+        ItemRegistry.Builder items = parent.items().extend(blocks, newItems.canonical()).experiments(parent.experiments());
         // Components refer to items of this layer registered later: declare them all first
         newItems.registered().forEach(items::declare);
         for (PaletteLayer.Override override : layer.overrides()) {

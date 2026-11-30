@@ -37,7 +37,11 @@ public final class ClimbableWire {
     }
 
     private static void from26_70(Climbable c, WireContext ctx, WireNode out) {
-        out.put("minecraft:climbable.can_climb", Wire.bool(c.canClimb()));
-        out.put("minecraft:climbable.can_hold_position_while_sneaking", Wire.bool(c.canHoldPositionWhileSneaking()));
+        if (ctx.experiment("upcoming_creator_features")) {
+            out.put("minecraft:climbable.can_climb", Wire.bool(c.canClimb()));
+            out.put("minecraft:climbable.can_hold_position_while_sneaking", Wire.bool(c.canHoldPositionWhileSneaking()));
+        } else {
+            ctx.drop(Climbable.NAME, "is not sent to clients without the experiment toggle upcoming_creator_features (BDS: untestable)");
+        }
     }
 }

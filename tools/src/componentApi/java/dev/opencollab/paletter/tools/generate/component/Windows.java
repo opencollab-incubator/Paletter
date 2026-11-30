@@ -55,10 +55,14 @@ final class Windows {
     /** @return the window in which BDS only accepts the component, or null; one is all the annotation can state */
     static Window serverOnly(Comp c) {
         List<Window> serverOnly = c.windows.stream().filter(w -> w.status().equals("server-only")).toList();
-        if (serverOnly.size() > 1) {
-            throw new GenerationException(c.id + " is server only in " + serverOnly.size() + " protocol windows; @ServerOnly states one range");
+        for (int i = 1; i < serverOnly.size(); i++) {
+            // neighbouring windows that differ only in what BDS does without the experiment are one range
+            if (serverOnly.get(i - 1).until() != serverOnly.get(i).since()) {
+                throw new GenerationException(c.id + " is server only in " + serverOnly.size() + " protocol windows; @ServerOnly states one range");
+            }
         }
-        return serverOnly.isEmpty() ? null : serverOnly.getFirst();
+        return serverOnly.isEmpty() ? null
+            : new Window(serverOnly.getFirst().since(), serverOnly.getLast().until(), serverOnly.getLast().mapping());
     }
 
     /** @return the newest window when BDS rejects the component there (the trailing run of rejecting windows), or null */

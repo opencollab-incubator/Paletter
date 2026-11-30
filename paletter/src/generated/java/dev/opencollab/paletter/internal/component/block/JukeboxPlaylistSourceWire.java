@@ -37,6 +37,10 @@ public final class JukeboxPlaylistSourceWire {
     }
 
     private static void from26_70(JukeboxPlaylistSource c, WireContext ctx, WireNode out) {
-        out.put("minecraft:jukebox_playlist_source", NbtMap.EMPTY);
+        if (ctx.experiment("upcoming_creator_features")) {
+            out.put("minecraft:jukebox_playlist_source", NbtMap.EMPTY);
+        } else {
+            ctx.drop(JukeboxPlaylistSource.NAME, "is not sent to clients without the experiment toggle upcoming_creator_features (BDS: rejected)");
+        }
     }
 }

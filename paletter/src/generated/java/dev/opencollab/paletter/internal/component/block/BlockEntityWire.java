@@ -37,43 +37,51 @@ public final class BlockEntityWire {
     }
 
     private static void until26_50(BlockEntity c, WireContext ctx, WireNode out) {
-        ctx.drop(BlockEntity.NAME, "is not sent to clients (BDS: server-only)");
+        ctx.drop(BlockEntity.NAME, "is not sent to clients (BDS: rejected)");
     }
 
     private static void from26_50Until26_60(BlockEntity c, WireContext ctx, WireNode out) {
-        BlockEntity.Container v0 = c.container();
-        if (v0 != null) {
-            if (v0.showUiOnInteraction() != true) {
-                ctx.drop(BlockEntity.NAME, "container.show_ui_on_interaction does not exist in this Bedrock version");
+        if (ctx.experiment("upcoming_creator_features")) {
+            BlockEntity.Container v0 = c.container();
+            if (v0 != null) {
+                if (v0.showUiOnInteraction() != true) {
+                    ctx.drop(BlockEntity.NAME, "container.show_ui_on_interaction does not exist in this Bedrock version");
+                }
+                out.put("minecraft:container.slot_count", Wire.toByte(v0.slotCount()));
+                if (v0.title() != null) {
+                    ctx.drop(BlockEntity.NAME, "container.title does not exist in this Bedrock version");
+                }
+            } else {
+                out.remove("minecraft:container.slot_count");
             }
-            out.put("minecraft:container.slot_count", Wire.toByte(v0.slotCount()));
-            if (v0.title() != null) {
-                ctx.drop(BlockEntity.NAME, "container.title does not exist in this Bedrock version");
+            if (c.entityStorage() != null) {
+                ctx.drop(BlockEntity.NAME, "entity_storage has no known wire mapping");
             }
         } else {
-            out.remove("minecraft:container.slot_count");
-        }
-        if (c.entityStorage() != null) {
-            ctx.drop(BlockEntity.NAME, "entity_storage has no known wire mapping");
+            ctx.drop(BlockEntity.NAME, "is not sent to clients without the experiment toggle upcoming_creator_features (BDS: server-only)");
         }
     }
 
     private static void from26_60Until26_70(BlockEntity c, WireContext ctx, WireNode out) {
-        BlockEntity.Container v0 = c.container();
-        if (v0 != null) {
-            if (v0.showUiOnInteraction() != true) {
-                ctx.drop(BlockEntity.NAME, "container.show_ui_on_interaction does not exist in this Bedrock version");
-            }
-            out.put("minecraft:container.slot_count", Wire.toByte(v0.slotCount()));
-            String v1 = v0.title();
-            if (v1 != null) {
-                out.put("minecraft:container.title", v1);
+        if (ctx.experiment("upcoming_creator_features")) {
+            BlockEntity.Container v0 = c.container();
+            if (v0 != null) {
+                if (v0.showUiOnInteraction() != true) {
+                    ctx.drop(BlockEntity.NAME, "container.show_ui_on_interaction does not exist in this Bedrock version");
+                }
+                out.put("minecraft:container.slot_count", Wire.toByte(v0.slotCount()));
+                String v1 = v0.title();
+                if (v1 != null) {
+                    out.put("minecraft:container.title", v1);
+                } else {
+                    out.remove("minecraft:container.title");
+                }
             } else {
+                out.remove("minecraft:container.slot_count");
                 out.remove("minecraft:container.title");
             }
         } else {
-            out.remove("minecraft:container.slot_count");
-            out.remove("minecraft:container.title");
+            ctx.drop(BlockEntity.NAME, "is not sent to clients without the experiment toggle upcoming_creator_features (BDS: rejected)");
         }
     }
 

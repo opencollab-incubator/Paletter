@@ -1024,6 +1024,8 @@ public final class ItemRegistry implements DefinitionRegistry<ItemDefinition> {
         private final Set<String> renumberedBlockItems = new HashSet<>();
         /** Identifiers the layer is about to register: they exist for components compiled before their registration. */
         private final Set<String> declared = new HashSet<>();
+        /** The experiment toggles the palette enables: the encoders of the components use their overlays. */
+        private Collection<String> experiments = List.of();
         /**
          * Identifiers this builder registered, overrode, or named a block after (even a block without an item). Only these items,
          * plus those with a block override and the custom block items, can get a default block that differs from the parent's.
@@ -1197,7 +1199,18 @@ public final class ItemRegistry implements DefinitionRegistry<ItemDefinition> {
         }
 
         /**
-         * @return the context components of this palette compile in: its version, and its items and blocks for descriptors
+         * Sets the experiment toggles the palette enables ({@code Palette#experiments}), which the components compile with.
+         *
+         * @return this builder
+         */
+        public @NonNull Builder experiments(@NonNull Collection<String> toggles) {
+            this.experiments = List.copyOf(toggles);
+            return this;
+        }
+
+        /**
+         * @return the context components of this palette compile in: its version and experiments, and its items and blocks
+         *         for descriptors
          */
         private WireContext context(PaletteReportBuilder report, String source) {
             return WireContext.of(version, report, source, new WireContext.Registry() {
@@ -1212,7 +1225,7 @@ public final class ItemRegistry implements DefinitionRegistry<ItemDefinition> {
                     RegisteredBlockState block = blocks.defaultState(identifier.indexOf(':') < 0 ? "minecraft:" + identifier : identifier);
                     return block == null ? null : block.states();
                 }
-            });
+            }).experiments(experiments);
         }
 
         /**

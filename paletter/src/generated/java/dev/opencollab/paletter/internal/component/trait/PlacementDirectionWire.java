@@ -4,6 +4,7 @@
 package dev.opencollab.paletter.internal.component.trait;
 
 import dev.opencollab.paletter.block.component.PlacementDirection;
+import dev.opencollab.paletter.internal.component.ComponentIndex;
 import dev.opencollab.paletter.internal.component.Wire;
 import dev.opencollab.paletter.internal.component.WireContext;
 import dev.opencollab.paletter.internal.component.WireNode;
@@ -24,6 +25,122 @@ public final class PlacementDirectionWire {
      */
     public static void write(@NonNull PlacementDirection c, @NonNull WireContext ctx,
             @NonNull WireNode out) {
+        int protocol = ctx.protocol();
+        if (protocol < ComponentIndex.V26_40) {
+            until26_40(c, ctx, out);
+        } else {
+            from26_40(c, ctx, out);
+        }
+    }
+
+    private static void until26_40(PlacementDirection c, WireContext ctx, WireNode out) {
+        if (ctx.experiment("upcoming_creator_features")) {
+            out.put("blocks_to_corner_with", Wire.EMPTY_LIST);
+            out.put("name", "minecraft:placement_direction");
+            List<PlacementDirection.EnabledStates> v0 = c.enabledStates();
+            int bits1 = 0;
+            for (PlacementDirection.EnabledStates x2 : v0) {
+                bits1 |= switch (x2.value()) {
+                            case "minecraft:cardinal_direction" -> 1;
+                            case "minecraft:corner_and_cardinal_direction" -> 0;
+                            case "minecraft:facing_direction" -> 0;
+                            case "minecraft:sixteen_way_rotation" -> 0;
+                            default -> {
+                                ctx.drop(PlacementDirection.NAME, "enabled_states = " + x2.value() + " has no known wire value");
+                                yield 0;
+                            }
+                        };
+            }
+            out.put("enabled_states.cardinal_direction", Wire.toByte(bits1));
+            int bits3 = 0;
+            for (PlacementDirection.EnabledStates x4 : v0) {
+                bits3 |= switch (x4.value()) {
+                            case "minecraft:cardinal_direction" -> 0;
+                            case "minecraft:corner_and_cardinal_direction" -> 1;
+                            case "minecraft:facing_direction" -> 0;
+                            case "minecraft:sixteen_way_rotation" -> 0;
+                            default -> 0;
+                        };
+            }
+            out.put("enabled_states.corner_and_cardinal_direction", Wire.toByte(bits3));
+            int bits5 = 0;
+            for (PlacementDirection.EnabledStates x6 : v0) {
+                bits5 |= switch (x6.value()) {
+                            case "minecraft:cardinal_direction" -> 0;
+                            case "minecraft:corner_and_cardinal_direction" -> 0;
+                            case "minecraft:facing_direction" -> 1;
+                            case "minecraft:sixteen_way_rotation" -> 0;
+                            default -> 0;
+                        };
+            }
+            out.put("enabled_states.facing_direction", Wire.toByte(bits5));
+            int bits7 = 0;
+            for (PlacementDirection.EnabledStates x8 : v0) {
+                bits7 |= switch (x8.value()) {
+                            case "minecraft:cardinal_direction" -> 0;
+                            case "minecraft:corner_and_cardinal_direction" -> 0;
+                            case "minecraft:facing_direction" -> 0;
+                            case "minecraft:sixteen_way_rotation" -> 1;
+                            default -> 0;
+                        };
+            }
+            out.put("enabled_states.sixteen_way_rotation", Wire.toByte(bits7));
+            out.put("y_rotation_offset", Wire.toFloat(c.yRotationOffset()));
+            List<PlacementDirection.BlocksToCornerWith> v9 = c.blocksToCornerWith();
+            if (v9 != null) {
+                if (!v9.isEmpty()) {
+                    ctx.drop(PlacementDirection.NAME, "blocks_to_corner_with has no known wire mapping");
+                }
+            }
+        } else {
+            out.put("blocks_to_corner_with", Wire.EMPTY_LIST);
+            out.put("enabled_states.sixteen_way_rotation", (byte) 0);
+            out.put("name", "minecraft:placement_direction");
+            List<PlacementDirection.EnabledStates> v0 = c.enabledStates();
+            int bits1 = 0;
+            for (PlacementDirection.EnabledStates x2 : v0) {
+                bits1 |= switch (x2.value()) {
+                            case "minecraft:cardinal_direction" -> 1;
+                            case "minecraft:corner_and_cardinal_direction" -> 0;
+                            case "minecraft:facing_direction" -> 0;
+                            default -> {
+                                ctx.drop(PlacementDirection.NAME, "enabled_states = " + x2.value() + " has no known wire value");
+                                yield 0;
+                            }
+                        };
+            }
+            out.put("enabled_states.cardinal_direction", Wire.toByte(bits1));
+            int bits3 = 0;
+            for (PlacementDirection.EnabledStates x4 : v0) {
+                bits3 |= switch (x4.value()) {
+                            case "minecraft:cardinal_direction" -> 0;
+                            case "minecraft:corner_and_cardinal_direction" -> 1;
+                            case "minecraft:facing_direction" -> 0;
+                            default -> 0;
+                        };
+            }
+            out.put("enabled_states.corner_and_cardinal_direction", Wire.toByte(bits3));
+            int bits5 = 0;
+            for (PlacementDirection.EnabledStates x6 : v0) {
+                bits5 |= switch (x6.value()) {
+                            case "minecraft:cardinal_direction" -> 0;
+                            case "minecraft:corner_and_cardinal_direction" -> 0;
+                            case "minecraft:facing_direction" -> 1;
+                            default -> 0;
+                        };
+            }
+            out.put("enabled_states.facing_direction", Wire.toByte(bits5));
+            out.put("y_rotation_offset", Wire.toFloat(c.yRotationOffset()));
+            List<PlacementDirection.BlocksToCornerWith> v7 = c.blocksToCornerWith();
+            if (v7 != null) {
+                if (!v7.isEmpty()) {
+                    ctx.drop(PlacementDirection.NAME, "blocks_to_corner_with has no known wire mapping");
+                }
+            }
+        }
+    }
+
+    private static void from26_40(PlacementDirection c, WireContext ctx, WireNode out) {
         out.put("blocks_to_corner_with", Wire.EMPTY_LIST);
         out.put("name", "minecraft:placement_direction");
         List<PlacementDirection.EnabledStates> v0 = c.enabledStates();

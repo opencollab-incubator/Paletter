@@ -11,6 +11,7 @@ import dev.opencollab.paletter.internal.data.VanillaItem;
 
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -18,9 +19,9 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * What one compilation of components targets: the palette's version (its protocol picks the mapping window), where to
- * report what cannot be expressed, and the registry data transforms resolve descriptors against (whether an item exists,
- * the types of a block's states).
+ * What one compilation of components targets: the palette's version (its protocol picks the mapping window), the experiment
+ * toggles it enables (they pick the experiment overlays of a window), where to report what cannot be expressed, and the
+ * registry data transforms resolve descriptors against (whether an item exists, the types of a block's states).
  * <p>
  * Encoders never fail on a value a version cannot express: they leave it out and add a warning to the report.
  */
@@ -31,6 +32,7 @@ public final class WireContext {
     private final String subject;
     private final Registry registry;
     private final @Nullable String minEngineVersion;
+    private final Set<String> experiments;
 
     /**
      * Item and block lookups for descriptors.
@@ -45,24 +47,25 @@ public final class WireContext {
     }
 
     private WireContext(DataVersion version, PaletteReportBuilder report, String source, String subject, Registry registry,
-                        @Nullable String minEngineVersion) {
+                        @Nullable String minEngineVersion, Set<String> experiments) {
         this.version = version;
         this.report = report;
         this.source = source;
         this.subject = subject;
         this.registry = registry;
         this.minEngineVersion = minEngineVersion;
+        this.experiments = experiments;
     }
 
     public static @NonNull WireContext of(@NonNull VanillaData data, @NonNull PaletteReportBuilder report, @NonNull String source) {
         extrapolated(data.version(), report, source);
-        return new WireContext(data.version(), report, source, "", registry(data), null);
+        return new WireContext(data.version(), report, source, "", registry(data), null, Set.of());
     }
 
     public static @NonNull WireContext of(@NonNull DataVersion version, @NonNull PaletteReportBuilder report, @NonNull String source,
                                           @NonNull Registry registry) {
         extrapolated(version, report, source);
-        return new WireContext(version, report, source, "", registry, null);
+        return new WireContext(version, report, source, "", registry, null, Set.of());
     }
 
     /** A version newer than every capture gets the newest observed shape: said once per context, not silently. */
@@ -144,7 +147,23 @@ public final class WireContext {
      * @return a context for one item or block
      */
     public @NonNull WireContext subject(@NonNull String subject) {
-        return new WireContext(version, report, source, subject, registry, minEngineVersion);
+        return new WireContext(version, report, source, subject, registry, minEngineVersion, experiments);
+    }
+
+    /**
+     * @param toggles the experiment toggles the palette enables ({@code Palette#experiments})
+     * @return a context that encodes with the experiment overlays of those toggles
+     */
+    public @NonNull WireContext experiments(@NonNull Collection<String> toggles) {
+        return new WireContext(version, report, source, subject, registry, minEngineVersion, Set.copyOf(toggles));
+    }
+
+    /**
+     * @return whether the palette enables the toggle: the generated encoders then write what BDS sends with it on (the
+     *         {@code experiments} of a window of {@code data/model/mappings.json}) instead of what it sends without experiments
+     */
+    public boolean experiment(@NonNull String toggle) {
+        return experiments.contains(toggle);
     }
 
     /**
@@ -152,7 +171,7 @@ public final class WireContext {
      * @return a context for the content of such a pack
      */
     public @NonNull WireContext minEngineVersion(@Nullable String minEngineVersion) {
-        return new WireContext(version, report, source, subject, registry, minEngineVersion);
+        return new WireContext(version, report, source, subject, registry, minEngineVersion, experiments);
     }
 
     /** @return the {@code min_engine_version} of the content's pack, null for the newest */

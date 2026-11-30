@@ -308,6 +308,7 @@ ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_breat
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_breathability_96.json | Block definition parsing failed
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_breathability_97.json | Block definition parsing failed
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_breathability_99.json | Block definition parsing failed
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_chest_obstruction_1.json | Block definition parsing failed
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_1.json | Block definition parsing failed
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_1.json | behavior_packs/paletter_spec | blocks/b_collision_box_1.json | paletter:b_collision_box_1 | components |  -> components -> minecraft:collision_box:  expected an array
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_1.json | behavior_packs/paletter_spec | blocks/b_collision_box_1.json | paletter:b_collision_box_1 | components |  -> components -> minecraft:collision_box:  expected an object
@@ -316,6 +317,7 @@ ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_colli
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_2.json |  -> components -> minecraft:collision_box: expected an array
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_2.json |  -> components -> minecraft:collision_box: expected an object
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_2.json |  -> components -> minecraft:collision_box: invalid numeric value
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_connection_rule_1.json | Block definition parsing failed
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_custom_components_1.json | Block definition parsing failed
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_custom_components_1.json | behavior_packs/paletter_spec | blocks/b_custom_components_1.json | paletter:b_custom_components_1 | components |  -> components -> minecraft:custom_components:  expected an array
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_custom_components_1.json | behavior_packs/paletter_spec | blocks/b_custom_components_1.json | paletter:b_custom_components_1 | components | Failed to parse block 'paletter:b_custom_components_1' 
@@ -475,6 +477,7 @@ ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_geome
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_geometry_2.json | behavior_packs/paletter_spec | blocks/b_geometry_2.json | paletter:b_geometry_2 | To use custom block properties, use format version 1.19.70 or higher
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_geometry_21.json |  -> components -> minecraft:geometry: 'n_way_visual_rotation' must define at least one axis (x, y, or z)
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_geometry_21.json |  -> components -> minecraft:geometry: invalid string
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_leashable_1.json | Block definition parsing failed
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_liquid_detection_10.json |  -> components -> minecraft:liquid_detection -> use_liquid_clipping: this member was found in the input, but is not present in the Schema
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_material_instances_100.json | Block definition parsing failed
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_material_instances_100.json | behavior_packs/paletter_spec | blocks/b_material_instances_100.json | paletter:b_material_instances_100 | components |  -> components -> minecraft:material_instances:  Invalid material name
@@ -696,12 +699,19 @@ ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_rando
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_random_ticking_96.json | Block definition parsing failed
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_random_ticking_97.json | Block definition parsing failed
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_random_ticking_99.json | Block definition parsing failed
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_redstone_consumer_1.json | Block definition parsing failed
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_support_1.json | Block definition parsing failed
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_tags_1.json | Block definition parsing failed
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_tags_1.json | behavior_packs/paletter_spec | blocks/b_tags_1.json | paletter:b_tags_1 | components | minecraft:tags | child 'minecraft:tags' not valid here.
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_tags_2.json | Block definition parsing failed
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_tags_2.json | behavior_packs/paletter_spec | blocks/b_tags_2.json | paletter:b_tags_2 | components | minecraft:tags | child 'minecraft:tags' not valid here.
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_tags_3.json | Block definition parsing failed
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_tags_3.json | behavior_packs/paletter_spec | blocks/b_tags_3.json | paletter:b_tags_3 | components | minecraft:tags | child 'minecraft:tags' not valid here.
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_trait_connection_1.json | Block definition parsing failed
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_trait_connection_1.json | To use block trait 'minecraft:connection' in json formats earlier than 1.26.0, turn on the 'Upcoming Creator Features' toggle in settings
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_trait_multi_block_1.json | Block definition parsing failed
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_trait_multi_block_1.json | To use block trait 'minecraft:multi_block', turn on the 'Upcoming Creator Features' toggle in settings
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_trait_multi_block_2.json | Error while loading block 'paletter:b_trait_multi_block_2': Upcoming Creator Features experiment is required for trait 'minecraft:multi_block'
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_unit_cube_1.json | Block definition parsing failed
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_unit_cube_11.json | Block definition parsing failed
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_unit_cube_13.json | Block definition parsing failed
@@ -721,7 +731,10 @@ ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_unit_
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_unit_cube_71.json |  -> components -> minecraft:unit_cube: member "minecraft:unit_cube" is deprecated
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_unit_cube_73.json |  -> components -> minecraft:unit_cube: member "minecraft:unit_cube" is deprecated
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_unit_cube_9.json | Block definition parsing failed
+ERROR [Components] block_definitions | behavior_packs/paletter_spec | blocks/b_chest_obstruction_1.json | behavior_packs/paletter_spec | blocks/b_chest_obstruction_1.json | paletter:b_chest_obstruction_1 | components | To use component 'minecraft:chest_obstruction' in json formats earlier than 1.26.20, turn on the 'Upcoming Creator Features' toggle in settings
+ERROR [Components] block_definitions | behavior_packs/paletter_spec | blocks/b_connection_rule_1.json | behavior_packs/paletter_spec | blocks/b_connection_rule_1.json | paletter:b_connection_rule_1 | components | To use component 'minecraft:connection_rule' in json formats earlier than 1.26.0, turn on the 'Upcoming Creator Features' toggle in settings
 ERROR [Components] block_definitions | behavior_packs/paletter_spec | blocks/b_geometry_3.json | upgrade blocks/b_geometry_3.json | minecraft:block | components | minecraft:geometry | bone_visibility | bone_a: Only boolean values are supported for bone visibilities in format versions before 1.20.10.
+ERROR [Components] block_definitions | behavior_packs/paletter_spec | blocks/b_leashable_1.json | behavior_packs/paletter_spec | blocks/b_leashable_1.json | paletter:b_leashable_1 | components | To use component 'minecraft:leashable' in json formats earlier than 1.26.0, turn on the 'Upcoming Creator Features' toggle in settings
 ERROR [Components] block_definitions | behavior_packs/paletter_spec | blocks/b_material_instances_107.json | behavior_packs/paletter_spec | blocks/b_material_instances_107.json | paletter:b_material_instances_107 | components | 'minecraft:material_instances' cannot use 'isotropic' member with 'format_version' < 1.21.70
 ERROR [Components] block_definitions | behavior_packs/paletter_spec | blocks/b_material_instances_129.json | behavior_packs/paletter_spec | blocks/b_material_instances_129.json | paletter:b_material_instances_129 | components | 'minecraft:material_instances' cannot use 'isotropic' member with 'format_version' < 1.21.70
 ERROR [Components] block_definitions | behavior_packs/paletter_spec | blocks/b_material_instances_151.json | behavior_packs/paletter_spec | blocks/b_material_instances_151.json | paletter:b_material_instances_151 | components | 'minecraft:material_instances' cannot use 'isotropic' member with 'format_version' < 1.21.70
@@ -729,9 +742,10 @@ ERROR [Components] block_definitions | behavior_packs/paletter_spec | blocks/b_m
 ERROR [Components] block_definitions | behavior_packs/paletter_spec | blocks/b_material_instances_41.json | behavior_packs/paletter_spec | blocks/b_material_instances_41.json | paletter:b_material_instances_41 | components | 'minecraft:material_instances' cannot use 'isotropic' member with 'format_version' < 1.21.70
 ERROR [Components] block_definitions | behavior_packs/paletter_spec | blocks/b_material_instances_63.json | behavior_packs/paletter_spec | blocks/b_material_instances_63.json | paletter:b_material_instances_63 | components | 'minecraft:material_instances' cannot use 'isotropic' member with 'format_version' < 1.21.70
 ERROR [Components] block_definitions | behavior_packs/paletter_spec | blocks/b_material_instances_85.json | behavior_packs/paletter_spec | blocks/b_material_instances_85.json | paletter:b_material_instances_85 | components | 'minecraft:material_instances' cannot use 'isotropic' member with 'format_version' < 1.21.70
+ERROR [Components] block_definitions | behavior_packs/paletter_spec | blocks/b_redstone_consumer_1.json | behavior_packs/paletter_spec | blocks/b_redstone_consumer_1.json | paletter:b_redstone_consumer_1 | components | To use component 'minecraft:redstone_consumer' in json formats earlier than 1.26.0, turn on the 'Upcoming Creator Features' toggle in settings
+ERROR [Components] block_definitions | behavior_packs/paletter_spec | blocks/b_support_1.json | behavior_packs/paletter_spec | blocks/b_support_1.json | paletter:b_support_1 | components | To use component 'minecraft:support' in json formats earlier than 1.26.0, turn on the 'Upcoming Creator Features' toggle in settings
 ERROR [Item]  'paletter:chargeable_45': Failed to parse field ' -> components -> minecraft:chargeable: this component was found in the input, but is not present in the Schema'
 ERROR [Item]  'paletter:chargeable_47': Failed to parse field ' -> components -> minecraft:chargeable: this component was found in the input, but is not present in the Schema'
-ERROR [Item]  'paletter:custom_components_1': Failed to parse field ' -> components -> minecraft:custom_components: expected an array'
 ERROR [Item]  'paletter:custom_components_2': Failed to parse field ' -> components -> minecraft:custom_components: expected an array'
 ERROR [Item]  'paletter:custom_components_3': Failed to parse field ' -> components -> minecraft:custom_components: expected an array'
 ERROR [Item]  'paletter:custom_components_4': Failed to parse field ' -> components -> minecraft:custom_components: expected an array'
@@ -759,7 +773,6 @@ ERROR [Item]  -> components -> minecraft:record -> sound_event: failed to copy/m
 ERROR [Item]  Error Parsing Item 'paletter:bundle_interaction_1':
 ERROR [Item]  Error Parsing Item 'paletter:chargeable_45':
 ERROR [Item]  Error Parsing Item 'paletter:chargeable_47':
-ERROR [Item]  Error Parsing Item 'paletter:custom_components_1':
 ERROR [Item]  Error Parsing Item 'paletter:custom_components_2':
 ERROR [Item]  Error Parsing Item 'paletter:custom_components_3':
 ERROR [Item]  Error Parsing Item 'paletter:custom_components_4':
@@ -860,6 +873,7 @@ ERROR [Item] To use item 'paletter:weapon_6', use json format version 1.20.0 or 
 ERROR [Item] To use item 'paletter:weapon_7', use json format version 1.20.0 or higher
 ERROR [Item] To use item 'paletter:weapon_8', use json format version 1.20.0 or higher
 ERROR [Item] To use item 'paletter:weapon_9', use json format version 1.20.0 or higher
+ERROR [Item] To use item component 'minecraft:custom_components' in json formats earlier than 1.21.10, turn on the 'Beta APIs' toggle in settings
 ERROR [Item] minecraft:chargeable has been deprecated and is not available in json format 1.20.50
 ERROR [Item] minecraft:chargeable has been deprecated and is not available in json format 1.20.60
 ERROR [Item] minecraft:chargeable has been deprecated and is not available in json format 1.20.80

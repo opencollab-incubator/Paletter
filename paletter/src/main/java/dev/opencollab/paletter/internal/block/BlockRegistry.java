@@ -175,7 +175,7 @@ public final class BlockRegistry implements DefinitionRegistry<BlockDefinition> 
      */
     public @NonNull BlockRegistry withCustomBlocks(@NonNull VanillaData data, @NonNull Object key, @NonNull List<CustomBlock> additional,
                                                   @NonNull PaletteReportBuilder report, @NonNull String source,
-                                                  @Nullable String minEngineVersion) {
+                                                  @Nullable String minEngineVersion, java.util.@NonNull Collection<String> experiments) {
         if (additional.isEmpty()) {
             return this;
         }
@@ -196,9 +196,9 @@ public final class BlockRegistry implements DefinitionRegistry<BlockDefinition> 
         if (minEngineVersion != null) {
             additional.forEach(block -> engineVersions.put(block.identifier(), minEngineVersion));
         }
-        WireContext context = WireContext.of(data, report, source);
+        WireContext context = WireContext.of(data, report, source).experiments(experiments);
         // The blocks already here were reported by their own layers: encode them again into a report nobody reads
-        WireContext earlier = WireContext.of(data, new PaletteReportBuilder(), source);
+        WireContext earlier = WireContext.of(data, new PaletteReportBuilder(), source).experiments(experiments);
         // The blocks already here keep their encoding (the same instance) while their block id is the same: nothing else
         // that a layer changes goes into it
         Map<String, BlockPropertyData> earlierEncoded = new HashMap<>();

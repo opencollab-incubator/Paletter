@@ -25,8 +25,10 @@ public final class SoundWire {
         int protocol = ctx.protocol();
         if (protocol < ComponentIndex.V26_40) {
             until26_40(c, ctx, out);
+        } else if (protocol < ComponentIndex.V26_50) {
+            from26_40Until26_50(c, ctx, out);
         } else {
-            from26_40(c, ctx, out);
+            from26_50(c, ctx, out);
         }
     }
 
@@ -34,7 +36,15 @@ public final class SoundWire {
         ctx.drop(Sound.NAME, "does not exist in this Bedrock version");
     }
 
-    private static void from26_40(Sound c, WireContext ctx, WireNode out) {
+    private static void from26_40Until26_50(Sound c, WireContext ctx, WireNode out) {
+        if (ctx.experiment("upcoming_creator_features")) {
+            out.put("minecraft:sound.sound", c.sound());
+        } else {
+            ctx.drop(Sound.NAME, "is not sent to clients without the experiment toggle upcoming_creator_features (BDS: rejected)");
+        }
+    }
+
+    private static void from26_50(Sound c, WireContext ctx, WireNode out) {
         out.put("minecraft:sound.sound", c.sound());
     }
 }

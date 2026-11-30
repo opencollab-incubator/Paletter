@@ -220,7 +220,7 @@ public final class ComponentGenerator {
             }
             // The status of the newest capture decides, unless an older one sent the component: then it is generated, and
             // the windows that do not send it leave it out of their palettes with a report entry
-            List<Window> observed = mapping == null ? List.of() : Windows.windows(id, mapping);
+            List<Window> observed = mapping == null ? List.of() : Windows.windows(id, mapping).stream().map(Window::effective).toList();
             if (mapping != null) {
                 // A capture without the component would be absorbed by its neighbour window: no BDS data for that protocol.
                 // A build that does not have the component has a window of its own (absent): not missing
@@ -294,7 +294,8 @@ public final class ComponentGenerator {
         // The name before NameCollisions; a recorded name (api-history.json) replaces it there
         c.className = className != null ? className : standalone != null ? standalone : JavaNames.pascal(c.name.replaceFirst("^[a-z_]+:", ""));
         JavaNames.javaName(c.className, c.id);
-        c.windows.addAll(Windows.windows(c.id, mapping));
+        c.wireWindows.addAll(Windows.windows(c.id, mapping));
+        c.wireWindows.forEach(w -> c.windows.add(w.effective()));
         if (c.windows.isEmpty()) {
             throw new GenerationException(c.id + " has no window that sends it");
         }

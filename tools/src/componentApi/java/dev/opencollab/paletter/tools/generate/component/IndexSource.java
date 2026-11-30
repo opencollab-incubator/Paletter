@@ -77,9 +77,17 @@ final class IndexSource {
                 ParameterizedTypeName.get(ClassName.get(Class.class), com.palantir.javapoet.WildcardTypeName.subtypeOf(Object.class)),
                 ParameterizedTypeName.get(ApiSource.MAP, ClassName.get(Integer.class), ApiSource.STRING)), "GATED",
                 Modifier.PUBLIC, Modifier.STATIC, Modifier.FINAL)
-            .addJavadoc("The components a captured BDS took only with an experiment toggle ({@code spec-gating}): class -> first protocol of\n"
-                + "the capture window -> toggle id. A palette of such a window reports the component when it does not enable the toggle.\n")
+            .addJavadoc("The components a captured BDS took only with an experiment toggle ({@code spec-gating}, or an experiment run of the\n"
+                + "spec capture): class -> first protocol of the capture window -> toggle id. A palette of such a window reports the\n"
+                + "component when it does not enable the toggle.\n")
             .initializer("new $T<>()", linked).build());
+        type.addField(FieldSpec.builder(ParameterizedTypeName.get(ApiSource.MAP, ClassName.get(Integer.class),
+                ParameterizedTypeName.get(ClassName.get(java.util.Set.class), ApiSource.STRING)), "EXPERIMENT_OVERLAYS",
+                Modifier.PUBLIC, Modifier.STATIC, Modifier.FINAL)
+            .addJavadoc("The experiment toggles whose overlays ({@code experiments} of {@code data/model/mappings.json}) change what the\n"
+                + "encoders write: first protocol of a capture window -> toggle ids. A palette that requests such a toggle enables it, though\n"
+                + "no vanilla content needs it.\n")
+            .initializer("$L", overlays(model)).build());
         CodeBlock.Builder init = CodeBlock.builder();
         for (Comp c : model.components) {
             String map = c.standalone ? "STANDALONE" : c.kind.name();
@@ -99,15 +107,23 @@ final class IndexSource {
             if (!forms.isEmpty()) {
                 init.addStatement("FORMS.put($T.class, $L)", cls, mapOf(forms));
             }
-            List<CodeBlock> gated = new ArrayList<>();
+            Map<Integer, String> gatedBy = new java.util.TreeMap<>();
             if (c.experiment != null) {
                 for (Gating.Result r : c.gating) {
                     Integer window = model.windowProtocols.get(r.build());
                     if (window != null && r.gated(c.serverOnly != null)) {
-                        gated.add(CodeBlock.of("$L, $S", window, c.experiment));
+                        gatedBy.put(window, c.experiment);
                     }
                 }
             }
+            // A window BDS sends the component in only with a toggle on (its experiment run)
+            for (ApiModel.Window w : c.wireWindows) {
+                if (w.gatedBy() != null) {
+                    w.mapping().getAsJsonArray("protocols").forEach(p -> gatedBy.putIfAbsent(p.getAsInt(), w.gatedBy()));
+                }
+            }
+            List<CodeBlock> gated = new ArrayList<>();
+            gatedBy.forEach((window, toggle) -> gated.add(CodeBlock.of("$L, $S", window, toggle)));
             if (!gated.isEmpty()) {
                 init.addStatement("GATED.put($T.class, $L)", cls, mapOf(gated));
             }
@@ -173,6 +189,25 @@ final class IndexSource {
     }
 
     /** {@code Map.of(k, v, ...)}, which takes at most ten pairs; {@code Map.ofEntries(Map.entry(k, v), ...)} past that. */
+    /** {@code EXPERIMENT_OVERLAYS}: the toggles of the overlays of every component window and envelope window, per protocol. */
+    private static CodeBlock overlays(ApiModel model) {
+        Map<Integer, java.util.TreeSet<String>> toggles = new java.util.TreeMap<>();
+        java.util.function.Consumer<com.google.gson.JsonObject> add = window -> {
+            if (window.has(dev.opencollab.paletter.tools.model.MappingWindows.EXPERIMENTS)) {
+                java.util.Set<String> names = window.getAsJsonObject(dev.opencollab.paletter.tools.model.MappingWindows.EXPERIMENTS).keySet();
+                window.getAsJsonArray("protocols").forEach(p -> toggles.computeIfAbsent(p.getAsInt(), k -> new java.util.TreeSet<>()).addAll(names));
+            }
+        };
+        for (Comp c : model.components) {
+            c.wireWindows.forEach(w -> add.accept(w.mapping()));
+        }
+        model.envelope.values().forEach(windows -> windows.forEach(w -> add.accept(w.getAsJsonObject())));
+        List<CodeBlock> pairs = new ArrayList<>();
+        toggles.forEach((protocol, names) -> pairs.add(CodeBlock.of("$L, $T.of($L)", protocol, java.util.Set.class,
+            CodeBlock.join(names.stream().map(name -> CodeBlock.of("$S", name)).toList(), ", "))));
+        return pairs.isEmpty() ? CodeBlock.of("$T.of()", ApiSource.MAP) : mapOf(pairs);
+    }
+
     static CodeBlock mapOf(List<CodeBlock> pairs) {
         if (pairs.size() <= 10) {
             return CodeBlock.of("$T.of($L)", ApiSource.MAP, CodeBlock.join(pairs, ", "));

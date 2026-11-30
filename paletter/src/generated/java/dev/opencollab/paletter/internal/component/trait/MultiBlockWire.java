@@ -27,24 +27,60 @@ public final class MultiBlockWire {
         int protocol = ctx.protocol();
         if (protocol < ComponentIndex.V26_40) {
             until26_40(c, ctx, out);
+        } else if (protocol < ComponentIndex.V26_50) {
+            from26_40Until26_50(c, ctx, out);
         } else {
-            from26_40(c, ctx, out);
+            from26_50(c, ctx, out);
         }
     }
 
     private static void until26_40(MultiBlock c, WireContext ctx, WireNode out) {
-        out.put("enabled_states.multi_block", (byte) 1);
-        out.put("name", "minecraft:multi_block");
-        out.put("part_count", Wire.toByte(c.parts()));
-        MultiBlock.MultiBlockDirection v0 = c.direction();
-        switch (v0.value()) {
-            case "down" -> out.put("direction", (byte) 0);
-            case "up" -> out.put("direction", (byte) 1);
-            default -> ctx.drop(MultiBlock.NAME, "direction = " + v0.value() + " has no known wire value");
+        if (ctx.experiment("upcoming_creator_features")) {
+            out.put("enabled_states.multi_block", (byte) 1);
+            out.put("name", "minecraft:multi_block");
+            out.put("part_count", Wire.toByte(c.parts()));
+            MultiBlock.MultiBlockDirection v0 = c.direction();
+            switch (v0.value()) {
+                case "down" -> out.put("direction", (byte) 0);
+                case "up" -> out.put("direction", (byte) 1);
+                default -> ctx.drop(MultiBlock.NAME, "direction = " + v0.value() + " has no known wire value");
+            }
+        } else {
+            ctx.drop(MultiBlock.NAME, "is not sent to clients without the experiment toggle upcoming_creator_features (BDS: rejected)");
         }
     }
 
-    private static void from26_40(MultiBlock c, WireContext ctx, WireNode out) {
+    private static void from26_40Until26_50(MultiBlock c, WireContext ctx, WireNode out) {
+        if (ctx.experiment("upcoming_creator_features")) {
+            out.put("enabled_states.multi_block", (byte) 1);
+            out.put("name", "minecraft:multi_block");
+            out.put("place_behavior", (byte) 0);
+            out.put("part_count", Wire.toByte(c.parts()));
+            MultiBlock.MultiBlockDirection v0 = c.direction();
+            switch (v0.value()) {
+                case "down" -> out.put("direction", (byte) 0);
+                case "east" -> out.put("direction", (byte) 5);
+                case "north" -> out.put("direction", (byte) 2);
+                case "south" -> out.put("direction", (byte) 3);
+                case "up" -> out.put("direction", (byte) 1);
+                case "west" -> out.put("direction", (byte) 4);
+                default -> ctx.drop(MultiBlock.NAME, "direction = " + v0.value() + " has no known wire value");
+            }
+        } else {
+            out.put("enabled_states.multi_block", (byte) 1);
+            out.put("name", "minecraft:multi_block");
+            out.put("place_behavior", (byte) 0);
+            out.put("part_count", Wire.toByte(c.parts()));
+            MultiBlock.MultiBlockDirection v0 = c.direction();
+            switch (v0.value()) {
+                case "down" -> out.put("direction", (byte) 0);
+                case "up" -> out.put("direction", (byte) 1);
+                default -> ctx.drop(MultiBlock.NAME, "direction = " + v0.value() + " has no known wire value");
+            }
+        }
+    }
+
+    private static void from26_50(MultiBlock c, WireContext ctx, WireNode out) {
         out.put("enabled_states.multi_block", (byte) 1);
         out.put("name", "minecraft:multi_block");
         out.put("place_behavior", (byte) 0);
