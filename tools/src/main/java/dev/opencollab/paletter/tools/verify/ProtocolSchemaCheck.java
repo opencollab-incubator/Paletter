@@ -172,7 +172,7 @@ public final class ProtocolSchemaCheck {
      * @param docgen the directory of the docgen trees ({@code <cache>/docgen}), one per build
      */
     public static void report(Report report, Path docgen, int codecProtocol, int protocol) {
-        String name = "Protocol codec safety";
+        String name = "Protocol changes";
         try {
             Path codecTree = find(docgen, codecProtocol);
             Path buildTree = find(docgen, protocol);
@@ -190,12 +190,11 @@ public final class ProtocolSchemaCheck {
                 return;
             }
             if (result.safe()) {
-                report.check(Report.Status.PASS, name, "safe: none of the " + (DECODED.size() - result.notInSchema().size())
-                    + " decoded packets changed between the " + codecProtocol + " codec and protocol " + protocol);
+                report.check(Report.Status.PASS, name, "none of the " + (DECODED.size() - result.notInSchema().size()) + " decoded packets changed");
             } else {
-                report.check(Report.Status.DIFF, name, result.changed().size() + " decoded packets changed between the " + codecProtocol
-                    + " codec and protocol " + protocol);
-                report.action("the captures of the changed packets may be decoded wrong: update the protocol library's codec and rerun the captures");
+                report.check(Report.Status.DIFF, name, result.changed().size() + (result.changed().size() == 1 ? " packet" : " packets") + " changed since " + codecProtocol
+                    + "; captures using them may be wrong");
+                report.action("update the protocol library's codec and rerun the captures");
                 List<String> lines = new ArrayList<>();
                 result.changed().forEach((packet, files) ->
                     lines.add("- `" + packet + "`: " + String.join(", ", files.stream().map(file -> "`" + file + "`").toList())));

@@ -115,7 +115,7 @@ public final class SpecStage {
             ctx.report.action("classify these lines in `SpecCapture.UNATTRIBUTED` or the variant matcher");
         }
         cutValues(out);
-        gating(out.resolveSibling("spec-gating"), runs);
+        gating(out.resolveSibling("spec-gating"), previous == null ? null : previous.resolveSibling("spec-gating"), runs);
         specChecks(out, spec.summary(), runs);
         SpecDiff.Pairing pairing = previous == null ? null : SpecDiff.pairing(previous, out);
         if (pairing != null && !pairing.same() && !variantsAlike(pairing, previousBuild)) {
@@ -131,8 +131,9 @@ public final class SpecStage {
             if (!changes.isEmpty()) {
                 ctx.report.evidence("Fields", fieldTable(changes, newToggles(previous, out)));
                 List<String> components = new ArrayList<>();
+                JsonObject mappings = mappingComponents();
                 byComponent.forEach((component, list) -> {
-                    String transform = transformOf(component);
+                    String transform = transformChanged(mappings, component, list);
                     // Only what the Fields table does not say: a plain new version is a row there already
                     String what = own ? "`" + component + "`: sent differently than in the committed capture of this build"
                         : transform != null ? "`" + component + "`: check the protocol of its hand transform `" + transform + "`" : null;
@@ -225,7 +226,7 @@ public final class SpecStage {
      * What BDS does with the experiment-gated components in a world without experiments. Not essential: no file only leaves
      * {@code @BedrockExperiment} unverified. Components BDS rejects with the experiments on too are listed, not removed.
      */
-    private void gating(Path dir, Runs runs) {
+    private void gating(Path dir, Path earlier, Runs runs) {
         Path file = dir.resolve("gating.json");
         if (!Files.exists(file)) {
             ctx.report.check(Report.Status.INFO, "Experiment gating", "not captured: @BedrockExperiment stays unverified against this build");
@@ -250,12 +251,30 @@ public final class SpecStage {
             ctx.report.check(clean ? Report.Status.INFO : Report.Status.DIFF, "Experiment gating", gated.size() + " need experiments, " + open.size() + " do not, " + never.size() + " are rejected even with them"
                 + (clean ? "" : "; the world was not experiment-free (start game reports " + echoed + "): discard the capture"));
             ctx.report.evidence("Experiment gating", Stream.of(gated, open, never).flatMap(List::stream).toList());
-            if (!never.isEmpty()) {
-                ctx.report.action("components BDS rejects even with the experiments on (kept, only reported)", "Components", never);
+            List<String> rejectedBefore = earlier == null || !Files.exists(earlier.resolve("gating.json")) ? null : rejected(earlier.resolve("gating.json"));
+            List<String> changed = rejectedBefore == null ? List.of() : rejectedChanges(rejectedBefore, rejected(file));
+            if (!changed.isEmpty()) {
+                // Components BDS rejects with the experiments on are kept and only reported: what changed since the earlier build
+                ctx.report.action("components BDS rejects even with the experiments on (kept, only reported)", "Components", changed);
             }
         } catch (IOException | RuntimeException e) {
             ctx.report.check(Report.Status.INFO, "Experiment gating", "gating.json not readable: " + e);
         }
+    }
+
+    /** @return the components a {@code gating.json} says BDS rejects even with the experiments on, sorted */
+    private static List<String> rejected(Path file) throws IOException {
+        JsonObject components = JsonParser.parseString(Files.readString(file, StandardCharsets.UTF_8)).getAsJsonObject().getAsJsonObject("components");
+        return components.entrySet().stream().filter(e -> e.getValue().getAsJsonObject().has("with")
+            && Gating.REJECTED.equals(e.getValue().getAsJsonObject().get("with").getAsString())).map(Map.Entry::getKey).sorted().toList();
+    }
+
+    /** @return the lines for what changed in the rejected components since the earlier build; none if the set is the same */
+    static List<String> rejectedChanges(List<String> before, List<String> after) {
+        List<String> lines = new ArrayList<>();
+        after.stream().filter(component -> !before.contains(component)).forEach(component -> lines.add("- BDS now rejects `" + component + "`"));
+        before.stream().filter(component -> !after.contains(component)).forEach(component -> lines.add("- BDS accepts `" + component + "` again"));
+        return lines;
     }
 
     /** Says which values of the add-on the generator cut at {@code MAX_VALUES} (the capture's {@code valuesCut}): no variant has them. */
@@ -272,10 +291,47 @@ public final class SpecStage {
         }
     }
 
-    /** The hand transform of a component, if {@link HandTransforms} names one (component level or for a field). */
-    private static String transformOf(String component) {
-        return HandTransforms.BY_PATH.entrySet().stream().filter(e -> e.getKey().startsWith(component + ":")).map(Map.Entry::getValue)
-            .findFirst().orElse(null);
+    /** The {@code components} of the committed {@code mappings.json}, empty if there is none. */
+    private JsonObject mappingComponents() {
+        Path file = ctx.root.resolve(Layout.MODEL).resolve("mappings.json");
+        try {
+            return Files.exists(file) ? Json.object(file).getAsJsonObject("components") : new JsonObject();
+        } catch (IOException | RuntimeException e) {
+            return new JsonObject();
+        }
+    }
+
+    /**
+     * The hand transform of a component that the changes touch, or null: one of {@link HandTransforms} names it (for the
+     * component or one field), and a change is in the wire data the component sends (the {@code wire} of its mapping windows)
+     * and, for a field, in that field. A leaf the component only shares with others (an experiment flip of
+     * {@code item_properties.allow_off_hand}) is no change of what the transform compiles.
+     *
+     * @param mappings the {@code components} of {@code mappings.json}
+     */
+    static String transformChanged(JsonObject mappings, String component, List<SpecDiff.Change> changes) {
+        List<String> roots = new ArrayList<>();
+        if (mappings.has(component)) {
+            for (JsonElement window : mappings.getAsJsonObject(component).getAsJsonArray("windows")) {
+                if (window.getAsJsonObject().has("wire")) {
+                    window.getAsJsonObject().getAsJsonArray("wire").forEach(root -> roots.add(root.getAsString()));
+                }
+            }
+        }
+        for (Map.Entry<String, String> entry : HandTransforms.BY_PATH.entrySet()) {
+            if (!entry.getKey().startsWith(component + ":")) {
+                continue;
+            }
+            String field = entry.getKey().substring(component.length() + 1).replace("[]", "");
+            for (SpecDiff.Change change : changes) {
+                boolean inWire = roots.stream().anyMatch(root -> change.path().equals(root) || change.path().startsWith(root + ".")
+                    || change.path().startsWith(root + "["));
+                if (inWire && (field.isEmpty() || change.path().contains(field))) {
+                    return entry.getValue();
+                }
+            }
+        }
+        return null;
     }
 
     private static void copyRecursively(Path source, Path target) throws IOException {

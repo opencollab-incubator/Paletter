@@ -61,7 +61,9 @@ class ProtocolSchemaCheckTest {
         Report report = new Report("t");
         ProtocolSchemaCheck.report(report, fixture("1.26.63.1").getParent(), 2225, 2259);
         String markdown = report.render();
-        assertTrue(markdown.contains("Protocol codec safety"), markdown);
+        String row = markdown.lines().filter(line -> line.contains("Protocol changes")).findFirst().orElseThrow();
+        assertTrue(row.contains("1 packet changed since 2225; captures using them may be wrong"), row);
+        assertFalse(row.contains("NetworkSettingsPacket") || row.contains("docgen") || row.contains("2259"), "the packets and versions are in the details only: " + row);
         assertTrue(markdown.contains("NetworkSettingsPacket"), markdown);
         assertTrue(markdown.contains("SctpRecoveryProfile.json (new)"), markdown);
     }
