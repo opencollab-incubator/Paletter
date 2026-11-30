@@ -1,7 +1,7 @@
 [versions]
 # Keep in sync with Geyser's gradle/libs.versions.toml. One timestamped build for codec, connection and common: the
 # codec's own metadata asks for the floating common:3.0.0.Beta15-SNAPSHOT, so common is pinned to the codec's build
-protocol = "3.0.0.Beta15-20261116.161745-6"
+protocol = "3.0.0.Beta15-20261129.211426-8"
 # common asks for the floating immutable:2.0-SNAPSHOT; the 2.0 release (as in Geyser) wins over it
 math = "2.0"
 # CloudburstMC/Network, "nethernet" branch (tools client only); keep in sync with Geyser
