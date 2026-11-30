@@ -170,7 +170,8 @@ class ComponentConformanceTest {
         Set<String> compared = new TreeSet<>();
         int rejected = 0;
         int oldForm = 0;
-        int newer = 0;
+        JsonObject newerKeys = JsonParser.parseString(Files.readString(MODEL.resolve("api.json"), StandardCharsets.UTF_8)).getAsJsonObject()
+            .getAsJsonObject("newerFormatKeys");
         Map<String, JsonObject> byIdentifier = new HashMap<>();
         for (JsonObject entry : recorded) {
             byIdentifier.put(entry.get("identifier").getAsString(), entry);
@@ -179,13 +180,6 @@ class ComponentConformanceTest {
             String identifier = entry.get("identifier").getAsString();
             boolean block = entry.get("kind").getAsString().equals("block");
             String component = entry.get("component").getAsString();
-            if (entry.has("role") && entry.get("role").getAsString().startsWith(AddonGenerator.NEWER)) {
-                // Written in a newer format than the API's (collision_box's min and max, its string form, the base_time_to_destroy
-                // of destructible_by_mining): evidence of what BDS sends, which the API does not offer yet (TODO: decide how it
-                // chooses a format). Counted in the report so it is not forgotten.
-                newer++;
-                continue;
-            }
             components.add(component);
             if (errors.contains(identifier)) {
                 rejected++; // rejected by BDS: nothing to conform to
@@ -200,7 +194,7 @@ class ComponentConformanceTest {
                 outcomes.add(new Outcome(identifier, component, "missing", "BDS neither sent it nor logged an error for it"));
                 continue;
             }
-            outcomes.add(check(identifier, component, block, definition(generator, entry), expected, data, protocol, Set.of()));
+            outcomes.add(check(identifier, component, block, definition(generator, entry, newerKeys), expected, data, protocol, Set.of()));
             // The control variant is accepted whatever the component is, so it says nothing of it; the base one sets the component
             String role = entry.has("role") ? entry.get("role").getAsString() : "";
             if (!role.endsWith("control")) {
@@ -225,10 +219,6 @@ class ComponentConformanceTest {
                 if (entry == null || changed.getValue().stream().anyMatch(line -> line.startsWith("ERROR"))) {
                     continue; // no variant of the add-on (an item a link added), or rejected with the toggle too
                 }
-                if (entry.get("role").getAsString().startsWith(AddonGenerator.NEWER)) {
-                    newer++;
-                    continue;
-                }
                 if (notInApi(entry)) {
                     oldForm++;
                     continue;
@@ -240,7 +230,7 @@ class ComponentConformanceTest {
                     outcomes.add(new Outcome(changed.getKey(), component, "missing", "BDS with " + run.getKey() + " neither sent it nor logged an error for it"));
                     continue;
                 }
-                Outcome outcome = check(changed.getKey(), component, block, definition(generator, entry), expected, data, protocol, Set.of(run.getKey()));
+                Outcome outcome = check(changed.getKey(), component, block, definition(generator, entry, newerKeys), expected, data, protocol, Set.of(run.getKey()));
                 outcomes.add(new Outcome(outcome.identifier() + " (" + run.getKey() + ")", outcome.component(), outcome.status(), outcome.detail()));
                 experimentVariants++;
                 if (!entry.get("role").getAsString().endsWith("control")) {
@@ -279,8 +269,7 @@ class ComponentConformanceTest {
         StringBuilder report = new StringBuilder("# Component conformance against " + capture.getParent().getFileName() + " (protocol " + protocol + ")\n\n");
         report.append("Accepted variants: ").append(outcomes.size()).append(". ").append(totals).append(". Rejected by BDS (content log ERROR, not compared): ")
             .append(rejected).append(". Accepted forms the API deliberately does not offer (not compared): ").append(oldForm)
-            .append(". Compared with an experiment toggle on (what its run changed): ").append(experimentVariants)
-            .append(". Variants written in a newer format than the API's (not compared): ").append(newer).append("\n\n");
+            .append(". Compared with an experiment toggle on (what its run changed): ").append(experimentVariants).append("\n\n");
         report.append("| component | pass | fail | unbindable | not generated | missing | unsupported trait state |\n|---|---|---|---|---|---|---|\n");
         perComponent.forEach((c, n) -> report.append("| `").append(c).append("` | ").append(n[0]).append(" | ").append(n[1]).append(" | ")
             .append(n[2]).append(" | ").append(n[3]).append(" | ").append(n[4]).append(" | ").append(n[5]).append(" |\n"));
@@ -355,16 +344,46 @@ private static void checkRetirements(JsonObject mappings, Set<String> compared) 
 
     /**
      * Accepted JSON the API deliberately does not offer, so there is nothing to bind: the old list-of-names form of
-     * custom_components (Paletter always writes the new form).
+     * custom_components (Paletter always writes the new form), and the empty box object of collision_box's 1.26.70 form, which
+     * BDS 1.26.70.26 takes as no collision ({@code CollisionBox.of(false)} sends the same) while the API's empty box is the
+     * default box of the older form.
      */
     private static boolean notInApi(JsonObject entry) {
+        String component = entry.get("component").getAsString();
         JsonElement json = entry.has("json") ? entry.get("json") : null;
-        return entry.get("component").getAsString().endsWith(":minecraft:custom_components") && json != null && json.isJsonArray();
+        return component.endsWith(":minecraft:custom_components") && json != null && json.isJsonArray()
+            || component.equals("block:minecraft:collision_box@1.26.70") && json != null && json.isJsonObject() && json.getAsJsonObject().isEmpty();
     }
 
-    private static JsonObject definition(AddonGenerator generator, JsonObject entry) {
-        return generator.definitionOf(entry.get("component").getAsString(), entry.get("identifier").getAsString(),
+    /**
+     * The definition of a variant as its capture's add-on had it. A variant written in a newer format than the API's (role
+     * {@code newer-*}: collision_box's min and max and its voxel shape name, destructible_by_mining's base_time_to_destroy) names
+     * its keys as that format does: api.json {@code newerFormatKeys} names the API field a renamed one stands for, and this
+     * comparison is what shows BDS sends the two alike.
+     */
+    private static JsonObject definition(AddonGenerator generator, JsonObject entry, JsonObject newerKeys) {
+        String component = entry.get("component").getAsString();
+        JsonObject definition = generator.definitionOf(component, entry.get("identifier").getAsString(),
             entry.has("role") ? entry.get("role").getAsString() : "", entry.get("json"));
+        int at = component.indexOf('@');
+        if (at < 0) {
+            return definition;
+        }
+        String id = component.substring(0, at);
+        String name = id.substring(id.indexOf(':') + 1);
+        for (JsonElement root : definition.entrySet().stream().filter(e -> e.getKey().startsWith("minecraft:")).map(Map.Entry::getValue).toList()) {
+            JsonObject components = root.getAsJsonObject().getAsJsonObject("components");
+            if (components == null || !components.has(name) || !components.get(name).isJsonObject()) {
+                continue;
+            }
+            JsonObject value = components.getAsJsonObject(name);
+            for (String key : List.copyOf(value.keySet())) {
+                if (newerKeys.has(id + ":" + key)) {
+                    value.add(newerKeys.get(id + ":" + key).getAsString(), value.remove(key));
+                }
+            }
+        }
+        return definition;
     }
 
     private static Outcome check(String identifier, String componentId, boolean block, JsonObject definition, NbtMap expected, VanillaData data,

@@ -118,6 +118,10 @@ final class VanillaContent {
             .forEach(windows -> { String toggle = windows.get(data.version().protocolVersion()); if (toggle != null) { componentToggles.add(toggle); } });
         componentToggles.addAll(dev.opencollab.paletter.internal.component.ComponentIndex.EXPERIMENT_OVERLAYS
             .getOrDefault(data.version().protocolVersion(), Set.of()));
+        // The hand transform of collision_box writes its 1.26.70 form with the voxel shape experiment (Transforms#collisionBox)
+        if (data.version().protocolVersion() >= dev.opencollab.paletter.internal.component.ComponentIndex.V26_70) {
+            componentToggles.add(dev.opencollab.paletter.internal.component.Transforms.VOXEL_SHAPES);
+        }
         componentToggles.forEach(toggle -> {
             if (!enabled.contains(toggle) && requests(data.version(), toggle)) {
                 enabled.add(toggle);

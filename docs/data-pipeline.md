@@ -855,7 +855,10 @@ Inputs, all in `data/model` except the last:
   generation (a `warning:` line): its API facts (required, limits, defaults, the history's wire) come from that older
   window, and protocols from the newest window on leave it out with a report entry until a capture with the current
   add-on. Reported, not failed: the gap is the capture's, and failing would stop every generation until the recapture.
-- `api.json` (hand): Java shape only (names, unions, value forms, open enums).
+- `api.json` (hand): Java shape only (names, unions, value forms, open enums). A value form BDS rejects in every window is offered
+  only when `api.json` names its field and a hand transform encodes the component: BDS takes it in a newer format
+  (`collision_box`'s voxel shape name). `newerFormatKeys` names the API field a key of a newer format stands for
+  (`destructible_by_mining`'s `base_time_to_destroy`); the conformance test binds the add-on's variants of that format with it.
 - `HandTransforms` (hand, in the tools): which fields are compiled by a method of `internal.component.Transforms`.
   Each method's Javadoc says why no inferred rule fits and what evidence backs it.
 - `api-history.json` (generated, read and rewritten by every run): every Java name the generator has emitted, by a stable

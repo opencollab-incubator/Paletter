@@ -75,42 +75,97 @@ public final class Transforms {
     private Transforms() {
     }
 
-    // ---- collision_boxes -------------------------------------------------------------------------------------------
+    // ---- collision_box ---------------------------------------------------------------------------------------------
+
+    /** The experiment toggle under which BDS takes {@code collision_box} in its 1.26.70 form ({@link #collisionBox}). */
+    public static final String VOXEL_SHAPES = "voxel_shapes";
+    /** The {@code min} of a box of the 1.26.70 form when it is not set: BDS 1.26.70.26 sends (0, 0, 0) then. */
+    public static final Vector3f BOX_MIN = Vector3f.ZERO;
+    /** The {@code max} of a box of the 1.26.70 form when it is not set: BDS 1.26.70.26 sends (16, 16, 16) then. */
+    public static final Vector3f BOX_MAX = Vector3f.from(16, 16, 16);
+    /**
+     * The voxel shape names BDS 1.26.70.26 takes, as its content log states it for a name it rejects
+     * ({@code data/bds/1.26.70.26/spec}: "expected string to match the ... regex").
+     */
+    private static final Pattern VOXEL_SHAPE_NAME = Pattern.compile("^(?:minecraft:empty|minecraft:unit_cube|(?!minecraft:)[a-z0-9].*[a-z0-9])$");
 
     /**
-     * {@code minecraft:collision_box} as a list of boxes: {@code enabled} and per box min/max in 0..16 block space; the
-     * boolean form is written by the generated rules. Each min/max leaf depends on both {@code origin} and {@code size}
-     * (and BDS orders min and max per axis), so fitting one field at a time gives conflicting linear rules on every leaf.
-     * <p>
-     * y is {@code origin.y} to {@code origin.y + size.y}, z {@code 8 + origin.z} to that plus {@code size.z}. x runs like z
-     * in the captures of BDS 1.26.36.1 to 1.26.52.3; from 1.26.63.1 BDS mirrors it: {@code minX = 8 - origin.x - size.x},
-     * {@code maxX = 8 - origin.x}. From 1.26.70.24 BDS also sends {@code shape} "" and {@code useVoxelShapes} 0, as it does
-     * for the boolean form.
+     * {@code minecraft:collision_box}, every form: no inferred rule fits, as each box leaf depends on two fields of a box (and
+     * BDS orders min and max per axis), and the 1.26.70 form follows the experiment {@code voxel_shapes} rather than a value.
+     * <ul>
+     *   <li>Boolean: {@code enabled}, no boxes.</li>
+     *   <li>Boxes of {@code origin} and {@code size}: y is {@code origin.y} to {@code origin.y + size.y}, z {@code 8 + origin.z}
+     *   to that plus {@code size.z}. x runs like z in the captures of BDS 1.26.36.1 to 1.26.52.3; from 1.26.63.1 BDS mirrors
+     *   it: {@code minX = 8 - origin.x - size.x}, {@code maxX = 8 - origin.x}. The defaults are origin (-8, 0, -8) and size
+     *   (16, 16, 16).</li>
+     *   <li>Boxes of {@code min} and {@code max} (format 1.26.70): BDS 1.26.70.26 sends them on the same leaves as they are, with
+     *   the defaults (0, 0, 0) and (16, 16, 16). A box with either is written so; its origin and size are not used (BDS rejects
+     *   a box of both: "origin"/"size" cannot be combined with "min"/"max"). BDS before 1.26.70 has no such keys at any
+     *   format, so older versions leave the component out.</li>
+     *   <li>A voxel shape name (format 1.26.70): {@code shape} is the name, no boxes, {@code enabled} 1. BDS 1.26.70.26 rejects it
+     *   without the experiment ("Voxel Shapes experiment is required to use voxel shape identifiers"), and a name its regex
+     *   does not match ({@link #VOXEL_SHAPE_NAME}); the component is left out then.</li>
+     * </ul>
+     * From 1.26.70 BDS also sends {@code shape} ("" without a name) and {@code useVoxelShapes}: 0 without the experiment; with
+     * it, 1 for every value written in the 1.26.70 form ({@code data/bds/1.26.70.26/spec-experiments/voxel_shapes}), and 0 for
+     * the older form of the add-on's own format. A palette that enables {@code voxel_shapes} gets the 1.26.70 form for every
+     * value: a box of origin and size is the same leaves there, as the capture of both forms shows.
      */
-    public static void collisionBoxes(@NonNull WireContext ctx, @NonNull WireNode out, @NonNull CollisionBox c) {
-        if (c.enabled() != null) {
+    public static void collisionBox(@NonNull WireContext ctx, @NonNull WireNode out, @NonNull CollisionBox c) {
+        boolean newer = ctx.protocol() >= ComponentIndex.V26_70;
+        boolean voxelShapes = newer && ctx.experiment(VOXEL_SHAPES);
+        if (c.shape() != null) {
+            if (!voxelShapes) {
+                ctx.drop(CollisionBox.NAME, "shape " + c.shape() + " needs the experiment " + VOXEL_SHAPES + " and Bedrock 26.70 (BDS rejects a voxel shape name without them)");
+                return;
+            }
+            if (!VOXEL_SHAPE_NAME.matcher(c.shape()).matches()) {
+                ctx.drop(CollisionBox.NAME, "shape " + c.shape() + " is no voxel shape name BDS takes (" + VOXEL_SHAPE_NAME.pattern() + ")");
+                return;
+            }
+            out.put("minecraft:collision_box.boxes", Wire.EMPTY_LIST);
+            out.put("minecraft:collision_box.enabled", (byte) 1);
+            out.put("minecraft:collision_box.shape", c.shape());
+            out.put("minecraft:collision_box.useVoxelShapes", (byte) 1);
             return;
         }
-        boolean mirrorX = ctx.protocol() >= ComponentIndex.V26_60;
-        out.put("minecraft:collision_box.enabled", (byte) 1);
-        out.list("minecraft:collision_box.boxes");
-        for (CollisionBox.Entry box : c.boxes()) {
-            Vector3f origin = box.origin() == null ? Vector3f.from(-8, 0, -8) : box.origin();
-            Vector3f size = box.size() == null ? Vector3f.from(16, 16, 16) : box.size();
-            WireNode b = out.element("minecraft:collision_box.boxes");
-            float x1 = mirrorX ? 8f - origin.getX() - size.getX() : 8f + origin.getX();
-            float x2 = x1 + size.getX();
-            float y1 = origin.getY();
-            float y2 = origin.getY() + size.getY();
-            float z1 = 8f + origin.getZ();
-            float z2 = z1 + size.getZ();
-            b.put("minX", Math.min(x1, x2)).put("maxX", Math.max(x1, x2));
-            b.put("minY", Math.min(y1, y2)).put("maxY", Math.max(y1, y2));
-            b.put("minZ", Math.min(z1, z2)).put("maxZ", Math.max(z1, z2));
+        if (!newer && c.boxes().stream().anyMatch(box -> box.min() != null || box.max() != null)) {
+            ctx.drop(CollisionBox.NAME, "boxes of min and max need Bedrock 26.70 (give origin and size)");
+            return;
         }
-        if (ctx.protocol() >= ComponentIndex.V26_70) {
+        if (c.enabled() != null) {
+            out.put("minecraft:collision_box.boxes", Wire.EMPTY_LIST);
+            out.put("minecraft:collision_box.enabled", Wire.bool(c.enabled()));
+        } else {
+            boolean mirrorX = ctx.protocol() >= ComponentIndex.V26_60;
+            out.put("minecraft:collision_box.enabled", (byte) 1);
+            out.list("minecraft:collision_box.boxes");
+            for (CollisionBox.Entry box : c.boxes()) {
+                WireNode b = out.element("minecraft:collision_box.boxes");
+                if (box.min() != null || box.max() != null) {
+                    Vector3f min = box.min() == null ? BOX_MIN : box.min();
+                    Vector3f max = box.max() == null ? BOX_MAX : box.max();
+                    b.put("minX", min.getX()).put("maxX", max.getX());
+                    b.put("minY", min.getY()).put("maxY", max.getY());
+                    b.put("minZ", min.getZ()).put("maxZ", max.getZ());
+                    continue;
+                }
+                Vector3f origin = box.origin() == null ? Vector3f.from(-8, 0, -8) : box.origin();
+                Vector3f size = box.size() == null ? Vector3f.from(16, 16, 16) : box.size();
+                float x1 = mirrorX ? 8f - origin.getX() - size.getX() : 8f + origin.getX();
+                float x2 = x1 + size.getX();
+                float y1 = origin.getY();
+                float y2 = origin.getY() + size.getY();
+                float z1 = 8f + origin.getZ();
+                float z2 = z1 + size.getZ();
+                b.put("minX", Math.min(x1, x2)).put("maxX", Math.max(x1, x2));
+                b.put("minY", Math.min(y1, y2)).put("maxY", Math.max(y1, y2));
+                b.put("minZ", Math.min(z1, z2)).put("maxZ", Math.max(z1, z2));
+            }
+        }
+        if (newer) {
             out.put("minecraft:collision_box.shape", "");
-            out.put("minecraft:collision_box.useVoxelShapes", (byte) 0);
+            out.put("minecraft:collision_box.useVoxelShapes", (byte) (voxelShapes ? 1 : 0));
         }
     }
 

@@ -544,6 +544,18 @@
       "type": "boolean",
       "default": false
     },
+    "block:minecraft:collision_box:[].max": {
+      "name": "max",
+      "wire": [],
+      "type": "vec3",
+      "nullable": true
+    },
+    "block:minecraft:collision_box:[].min": {
+      "name": "min",
+      "wire": [],
+      "type": "vec3",
+      "nullable": true
+    },
     "block:minecraft:collision_box:[].origin": {
       "name": "origin",
       "wire": [

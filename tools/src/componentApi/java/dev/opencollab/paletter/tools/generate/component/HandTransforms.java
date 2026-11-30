@@ -25,10 +25,9 @@ public final class HandTransforms {
     /** {@code <component>:<path>} -> {@code Transforms} method, sorted by key (the outputs list them in this order). */
     public static final SortedMap<String, String> BY_PATH = Collections.unmodifiableSortedMap(new TreeMap<>(Map.ofEntries(
         // blocks
-        entry("block:minecraft:collision_box:[]", "collisionBoxes"),
-        // the single {origin, size} object of older formats (accepted by 1.26.36.1 to 1.26.52.3): one entry of boxes
-        entry("block:minecraft:collision_box:origin", "collisionBoxes"),
-        entry("block:minecraft:collision_box:size", "collisionBoxes"),
+        // every form: the boxes of two formats (origin and size, min and max) and the voxel shape name of 1.26.70, which take
+        // the form of the experiment voxel_shapes when the palette enables it
+        entry("block:minecraft:collision_box:", "collisionBox"),
         entry("block:minecraft:destructible_by_mining:", "destructibleByMining"),
         entry("block:minecraft:embedded_visual:geometry", "embeddedGeometry"),
         entry("block:minecraft:embedded_visual:material_instances", "materialInstancesInline"),

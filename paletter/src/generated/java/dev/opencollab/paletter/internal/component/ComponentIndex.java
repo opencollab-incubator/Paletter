@@ -219,8 +219,8 @@ public final class ComponentIndex {
         GATED.put(Climbable.class, Map.of(2259, "upcoming_creator_features"));
         BLOCK.put("minecraft:collision_box", CollisionBox.class);
         keys(CollisionBox.class);
-        keys(CollisionBox.Entry.class, "origin", "origin", "size", "size");
-        FORMS.put(CollisionBox.class, Map.of("array<object>", "boxes", "boolean", "enabled", "object", "boxes[]"));
+        keys(CollisionBox.Entry.class, "max", "max", "min", "min", "origin", "origin", "size", "size");
+        FORMS.put(CollisionBox.class, Map.of("array<object>", "boxes", "boolean", "enabled", "string", "shape", "object", "boxes[]"));
         BLOCK.put("minecraft:connection_rule", ConnectionRule.class);
         keys(ConnectionRule.class, "accepts_connections_from", "acceptsConnectionsFrom", "enabled_directions", "enabledDirections");
         BLOCK.put("minecraft:crafting_table", CraftingTable.class);

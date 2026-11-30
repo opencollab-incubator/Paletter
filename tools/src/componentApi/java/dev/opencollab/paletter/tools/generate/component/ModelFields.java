@@ -108,7 +108,7 @@ final class ModelFields {
         return out;
     }
 
-    static List<String> forms(Comp c, JsonObject doc) {
+    static List<String> forms(Comp c, JsonObject doc, java.util.Set<String> declared) {
         List<String> forms = new ArrayList<>();
         for (JsonElement e : doc.getAsJsonArray("forms")) {
             forms.add(typeString(e.getAsJsonObject()));
@@ -116,13 +116,14 @@ final class ModelFields {
         if (c.standalone) {
             return List.of("object");
         }
-        // Forms BDS rejected entirely are not offered
+        // Forms BDS rejected entirely are not offered, unless api.json names a field for one of a component a hand transform
+        // encodes: BDS takes it in a newer format (collision_box's voxel shape name), which the transform's Javadoc backs
         Window w = c.latest();
         List<String> usable = new ArrayList<>();
         for (String form : forms) {
             String key = form.startsWith("array<object") ? "array<object>" : form;
             JsonObject m = w == null ? null : w.form(key);
-            if (!form.equals("object") && m != null && m.get("status").getAsString().equals("rejected")) {
+            if (!form.equals("object") && m != null && m.get("status").getAsString().equals("rejected") && !(c.transform != null && declared.contains(form))) {
                 continue;
             }
             usable.add(form.startsWith("array<object") ? "array<object>" : form);

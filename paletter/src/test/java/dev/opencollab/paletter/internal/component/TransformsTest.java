@@ -64,10 +64,10 @@ class TransformsTest {
     }
 
     @Test
-    void collisionBoxes() {
+    void collisionBox() {
         WireNode out = new WireNode();
         CollisionBox box = CollisionBox.builder().boxes(CollisionBox.Entry.builder().origin(1, 2, 3).size(1, 2, 3).build()).build();
-        Transforms.collisionBoxes(ctx, out, box);
+        Transforms.collisionBox(ctx, out, box);
         NbtMap wire = compound(out, "minecraft:collision_box");
         assertEquals((byte) 1, wire.getByte("enabled"));
         NbtMap b = wire.getList("boxes", NbtType.COMPOUND).getFirst();
@@ -78,17 +78,18 @@ class TransformsTest {
         assertEquals(4f, b.getFloat("maxY"));
         assertEquals(11f, b.getFloat("minZ"));
         assertEquals(14f, b.getFloat("maxZ"));
-        // The boolean form is the generated rules' business
-        WireNode untouched = new WireNode();
-        Transforms.collisionBoxes(ctx, untouched, CollisionBox.builder().enabled(false).build());
-        assertTrue(untouched.isEmpty());
+        // The boolean form: enabled, no boxes
+        WireNode bool = new WireNode();
+        Transforms.collisionBox(ctx, bool, CollisionBox.builder().enabled(false).build());
+        assertEquals((byte) 0, compound(bool, "minecraft:collision_box").getByte("enabled"));
+        assertTrue(compound(bool, "minecraft:collision_box").getList("boxes", NbtType.COMPOUND).isEmpty());
     }
 
     @Test
-    void collisionBoxesBefore26_60AreNotMirrored() {
+    void collisionBoxBefore26_60IsNotMirrored() {
         WireNode out = new WireNode();
         CollisionBox box = CollisionBox.builder().boxes(CollisionBox.Entry.builder().origin(1, 2, 3).size(1, 2, 3).build()).build();
-        Transforms.collisionBoxes(ctx26_50, out, box);
+        Transforms.collisionBox(ctx26_50, out, box);
         NbtMap wire = compound(out, "minecraft:collision_box");
         assertEquals((byte) 1, wire.getByte("enabled"));
         NbtMap b = wire.getList("boxes", NbtType.COMPOUND).getFirst();
@@ -99,9 +100,10 @@ class TransformsTest {
         assertEquals(4f, b.getFloat("maxY"));
         assertEquals(11f, b.getFloat("minZ"));
         assertEquals(14f, b.getFloat("maxZ"));
-        WireNode untouched = new WireNode();
-        Transforms.collisionBoxes(ctx26_50, untouched, CollisionBox.builder().enabled(false).build());
-        assertTrue(untouched.isEmpty());
+        WireNode bool = new WireNode();
+        Transforms.collisionBox(ctx26_50, bool, CollisionBox.builder().enabled(false).build());
+        assertEquals((byte) 0, compound(bool, "minecraft:collision_box").getByte("enabled"));
+        assertTrue(compound(bool, "minecraft:collision_box").getList("boxes", NbtType.COMPOUND).isEmpty());
     }
 
     @Test

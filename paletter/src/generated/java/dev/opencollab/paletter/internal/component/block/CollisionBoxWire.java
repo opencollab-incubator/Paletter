@@ -4,9 +4,7 @@
 package dev.opencollab.paletter.internal.component.block;
 
 import dev.opencollab.paletter.block.component.CollisionBox;
-import dev.opencollab.paletter.internal.component.ComponentIndex;
 import dev.opencollab.paletter.internal.component.Transforms;
-import dev.opencollab.paletter.internal.component.Wire;
 import dev.opencollab.paletter.internal.component.WireContext;
 import dev.opencollab.paletter.internal.component.WireNode;
 import org.checkerframework.checker.nullness.qual.NonNull;
@@ -25,31 +23,6 @@ public final class CollisionBoxWire {
      */
     public static void write(@NonNull CollisionBox c, @NonNull WireContext ctx,
             @NonNull WireNode out) {
-        int protocol = ctx.protocol();
-        if (protocol < ComponentIndex.V26_70) {
-            until26_70(c, ctx, out);
-        } else {
-            from26_70(c, ctx, out);
-        }
-    }
-
-    private static void until26_70(CollisionBox c, WireContext ctx, WireNode out) {
-        Boolean v0 = c.enabled();
-        if (v0 != null) {
-            out.put("minecraft:collision_box.boxes", Wire.EMPTY_LIST);
-            out.put("minecraft:collision_box.enabled", Wire.bool(v0));
-        }
-        Transforms.collisionBoxes(ctx, out, c);
-    }
-
-    private static void from26_70(CollisionBox c, WireContext ctx, WireNode out) {
-        Boolean v0 = c.enabled();
-        if (v0 != null) {
-            out.put("minecraft:collision_box.boxes", Wire.EMPTY_LIST);
-            out.put("minecraft:collision_box.enabled", Wire.bool(v0));
-            out.put("minecraft:collision_box.shape", "");
-            out.put("minecraft:collision_box.useVoxelShapes", (byte) 0);
-        }
-        Transforms.collisionBoxes(ctx, out, c);
+        Transforms.collisionBox(ctx, out, c);
     }
 }

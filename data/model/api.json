@@ -10,6 +10,10 @@
       "boolean": {
         "field": "enabled"
       },
+      "string": {
+        "field": "shape",
+        "doc": "The name of a voxel shape, e.g. {@code minecraft:unit_cube} (add-on JSON {@code \"minecraft:collision_box\": \"<name>\"}, format 1.26.70). BDS 1.26.70.26 takes it only with the experiment {@code voxel_shapes}: a palette without the toggle, or of an older version, leaves the component out and reports it."
+      },
       "object": {
         "listElementOf": "boxes"
       }
@@ -271,10 +275,7 @@
     "item:minecraft:record:sound_event",
     "item:description:group"
   ],
-  "exclude": [
-    "block:minecraft:collision_box:[].min",
-    "block:minecraft:collision_box:[].max"
-  ],
+  "exclude": [],
   "retired": {
     "_comment": "Deprecated components that never reach the wire: BDS either accepts them and sends nothing (server only) or its server does not send them at all. No record is generated; the interface docs list them with their replacement. A deprecated component BDS does send (at any format) keeps its record, @Deprecated and @ReplacedBy.",
     "item:minecraft:chargeable": "BDS 1.26.63.1 accepts it at formats 1.20.30 and 1.20.40 and sends the same as without it (data/bds/1.26.63.1/spec-format); rejected from 1.20.50",
@@ -315,7 +316,13 @@
     "item:minecraft:kinetic_weapon:knockback_conditions.min_speed",
     "item:minecraft:kinetic_weapon:knockback_conditions.min_relative_speed"
   ],
+  "newerFormatKeys": {
+    "_comment": "A key a newer format of BDS's schema has for a field of the API, by <component>:<key> -> the API field's key. Read by the conformance test, which binds the add-on's variants of that format to the API and compares what BDS sent: the two keys reach the wire alike.",
+    "block:minecraft:destructible_by_mining:base_time_to_destroy": "seconds_to_destroy"
+  },
   "noDefaults": [
+    "block:minecraft:collision_box:[].min",
+    "block:minecraft:collision_box:[].max",
     "item:description:category"
   ],
   "since": "1.0.0"

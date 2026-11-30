@@ -210,12 +210,14 @@ together and capture again); `rejected`: every variant setting it was rejected;
 
 ## Fields that need a hand rule
 
-- `block:minecraft:collision_box` `[].origin`: hand-rule -> `collisionBoxes`
-- `block:minecraft:collision_box` `[].origin.y`: hand-rule -> `collisionBoxes`
-- `block:minecraft:collision_box` `[].size`: hand-rule -> `collisionBoxes`
-- `block:minecraft:collision_box` `[].size.x`: hand-rule -> `collisionBoxes`
-- `block:minecraft:collision_box` `[].size.y`: hand-rule -> `collisionBoxes`
-- `block:minecraft:collision_box` `[].size.z`: hand-rule -> `collisionBoxes`
+- `block:minecraft:collision_box` `[].origin`: hand-rule -> `collisionBox`
+- `block:minecraft:collision_box` `[].origin.y`: hand-rule -> `collisionBox`
+- `block:minecraft:collision_box` `[].size`: hand-rule -> `collisionBox`
+- `block:minecraft:collision_box` `[].size.x`: hand-rule -> `collisionBox`
+- `block:minecraft:collision_box` `[].size.y`: hand-rule -> `collisionBox`
+- `block:minecraft:collision_box` `[].size.z`: hand-rule -> `collisionBox`
+- `block:minecraft:collision_box` form `boolean`: hand-rule -> `collisionBox`
+- `block:minecraft:collision_box` form `array<object>`: hand-rule -> `collisionBox`
 - `block:minecraft:destructible_by_mining` `item_specific_speeds`: hand-rule -> `destructibleByMining`
 - `block:minecraft:destructible_by_mining` `item_specific_speeds[].destroy_speed`: hand-rule -> `destructibleByMining`
 - `block:minecraft:destructible_by_mining` `item_specific_speeds[].item`: hand-rule -> `destructibleByMining`
@@ -324,10 +326,9 @@ Wire values of `Transforms` that no accepted variant sends, so the conformance s
 
 ## Hand transforms not verified by BDS
 
-22 of 24 transforms have accepted variants that set what they compile (`verified: {build, variants}` in `mappings.json`; the conformance suite reproduces those variants). Not verified:
+22 of 22 transforms have accepted variants that set what they compile (`verified: {build, variants}` in `mappings.json`; the conformance suite reproduces those variants). Not verified:
 
-- `block:minecraft:collision_box:origin` (`collisionBoxes`): BDS rejected all 7 variants that set it: minecraft:collision_box: expected an array; minecraft:collision_box: invalid numeric value
-- `block:minecraft:collision_box:size` (`collisionBoxes`): BDS rejected all 7 variants that set it: minecraft:collision_box: expected an array; minecraft:collision_box: invalid numeric value
+- `block:minecraft:collision_box:` (`collisionBox`): verified for the other fields, but BDS rejected every variant of `[].max`, `[].min`, `origin`, `size`, `[].origin.x`, `[].origin.z`
 - `block:minecraft:destructible_by_mining:` (`destructibleByMining`): verified for the other fields, but BDS rejected every variant of `base_time_to_destroy`, `item_specific_speeds[].item[].tags`
 - `block:minecraft:geometry:` (`geometry`): verified for the other fields, but BDS rejected every variant of `n_way_visual_rotation`, `n_way_visual_rotation.x`, `n_way_visual_rotation.y`, `n_way_visual_rotation.z`
 - `block:minecraft:selection_box:` (`selectionBox`): verified for the other fields, but BDS rejected every variant of `origin.x`, `origin.z`

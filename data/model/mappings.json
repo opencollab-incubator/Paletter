@@ -1155,7 +1155,8 @@
           "baseRejected": "minecraft:collision_box: expected an array; minecraft:collision_box: expected an object; minecraft:collision_box: invalid numeric value",
           "forms": {
             "boolean": {
-              "status": "inferred",
+              "transform": "collisionBox",
+              "status": "hand-rule",
               "rules": [
                 {
                   "kind": "constant",
@@ -1180,7 +1181,8 @@
               "status": "rejected"
             },
             "array<object>": {
-              "status": "inferred",
+              "transform": "collisionBox",
+              "status": "hand-rule",
               "rules": [
                 {
                   "kind": "empty-list",
@@ -1244,7 +1246,8 @@
               ]
             },
             "object": {
-              "status": "inferred",
+              "transform": "collisionBox",
+              "status": "hand-rule",
               "rules": [
                 {
                   "kind": "constant",
@@ -1324,7 +1327,7 @@
               "reference": "control (the base was rejected)"
             },
             "origin": {
-              "transform": "collisionBoxes",
+              "transform": "collisionBox",
               "status": "hand-rule",
               "rules": [
                 {
@@ -1403,7 +1406,7 @@
               "reference": "control (the base was rejected)"
             },
             "size": {
-              "transform": "collisionBoxes",
+              "transform": "collisionBox",
               "status": "hand-rule",
               "rules": [
                 {
@@ -1488,7 +1491,7 @@
               "reference": "control (the base was rejected)"
             },
             "[].origin": {
-              "transform": "collisionBoxes",
+              "transform": "collisionBox",
               "status": "hand-rule",
               "rules": [
                 {
@@ -1571,7 +1574,7 @@
               "reference": "control (the base was rejected)"
             },
             "[].origin.y": {
-              "transform": "collisionBoxes",
+              "transform": "collisionBox",
               "status": "hand-rule",
               "rules": [
                 {
@@ -1657,7 +1660,7 @@
               "reference": "control (the base was rejected)"
             },
             "[].size": {
-              "transform": "collisionBoxes",
+              "transform": "collisionBox",
               "status": "hand-rule",
               "rules": [
                 {
@@ -1742,7 +1745,7 @@
               "reference": "control (the base was rejected)"
             },
             "[].size.x": {
-              "transform": "collisionBoxes",
+              "transform": "collisionBox",
               "status": "hand-rule",
               "rules": [
                 {
@@ -1821,7 +1824,7 @@
               "reference": "control (the base was rejected)"
             },
             "[].size.y": {
-              "transform": "collisionBoxes",
+              "transform": "collisionBox",
               "status": "hand-rule",
               "rules": [
                 {
@@ -1900,7 +1903,7 @@
               "reference": "control (the base was rejected)"
             },
             "[].size.z": {
-              "transform": "collisionBoxes",
+              "transform": "collisionBox",
               "status": "hand-rule",
               "rules": [
                 {
@@ -1980,23 +1983,17 @@
             }
           },
           "transforms": {
-            "[]": {
+            "": {
               "verified": {
                 "build": "1.26.36.1",
-                "variants": 30
-              }
-            },
-            "origin": {
-              "verified": {
-                "build": "1.26.36.1",
-                "variants": 5
-              }
-            },
-            "size": {
-              "verified": {
-                "build": "1.26.36.1",
-                "variants": 16
-              }
+                "variants": 58
+              },
+              "rejectedFields": [
+                "[].max",
+                "[].min",
+                "[].origin.x",
+                "[].origin.z"
+              ]
             }
           }
         },
@@ -2015,7 +2012,8 @@
           "baseRejected": "minecraft:collision_box: expected an array; minecraft:collision_box: invalid numeric value",
           "forms": {
             "boolean": {
-              "status": "inferred",
+              "transform": "collisionBox",
+              "status": "hand-rule",
               "rules": [
                 {
                   "kind": "constant",
@@ -2040,7 +2038,8 @@
               "status": "rejected"
             },
             "array<object>": {
-              "status": "inferred",
+              "transform": "collisionBox",
+              "status": "hand-rule",
               "rules": [
                 {
                   "kind": "empty-list",
@@ -2141,7 +2140,7 @@
               "reference": "control (the base was rejected)"
             },
             "[].size": {
-              "transform": "collisionBoxes",
+              "transform": "collisionBox",
               "status": "hand-rule",
               "rules": [
                 {
@@ -2229,7 +2228,7 @@
               "reference": "control (the base was rejected)"
             },
             "[].size.x": {
-              "transform": "collisionBoxes",
+              "transform": "collisionBox",
               "status": "hand-rule",
               "rules": [
                 {
@@ -2311,7 +2310,7 @@
               "reference": "control (the base was rejected)"
             },
             "[].size.y": {
-              "transform": "collisionBoxes",
+              "transform": "collisionBox",
               "status": "hand-rule",
               "rules": [
                 {
@@ -2390,7 +2389,7 @@
               "reference": "control (the base was rejected)"
             },
             "[].size.z": {
-              "transform": "collisionBoxes",
+              "transform": "collisionBox",
               "status": "hand-rule",
               "rules": [
                 {
@@ -2470,17 +2469,21 @@
             }
           },
           "transforms": {
-            "[]": {
+            "": {
               "verified": {
                 "build": "1.26.63.1",
-                "variants": 25
-              }
-            },
-            "origin": {
-              "unverified": "BDS rejected all 7 variants that set it: minecraft:collision_box: expected an array; minecraft:collision_box: invalid numeric value"
-            },
-            "size": {
-              "unverified": "BDS rejected all 7 variants that set it: minecraft:collision_box: expected an array; minecraft:collision_box: invalid numeric value"
+                "variants": 31
+              },
+              "rejectedFields": [
+                "[].max",
+                "[].min",
+                "origin",
+                "size",
+                "[].origin",
+                "[].origin.x",
+                "[].origin.y",
+                "[].origin.z"
+              ]
             }
           }
         },
@@ -2499,7 +2502,8 @@
           "baseRejected": "minecraft:collision_box: expected an array; minecraft:collision_box: invalid numeric value",
           "forms": {
             "boolean": {
-              "status": "inferred",
+              "transform": "collisionBox",
+              "status": "hand-rule",
               "rules": [
                 {
                   "kind": "constant",
@@ -2542,7 +2546,8 @@
               "status": "rejected"
             },
             "array<object>": {
-              "status": "inferred",
+              "transform": "collisionBox",
+              "status": "hand-rule",
               "rules": [
                 {
                   "kind": "empty-list",
@@ -2647,7 +2652,7 @@
               "reference": "control (the base was rejected)"
             },
             "[].origin": {
-              "transform": "collisionBoxes",
+              "transform": "collisionBox",
               "status": "hand-rule",
               "rules": [
                 {
@@ -2750,7 +2755,7 @@
               "reference": "control (the base was rejected)"
             },
             "[].origin.y": {
-              "transform": "collisionBoxes",
+              "transform": "collisionBox",
               "status": "hand-rule",
               "rules": [
                 {
@@ -2856,7 +2861,7 @@
               "reference": "control (the base was rejected)"
             },
             "[].size": {
-              "transform": "collisionBoxes",
+              "transform": "collisionBox",
               "status": "hand-rule",
               "rules": [
                 {
@@ -2964,7 +2969,7 @@
               "reference": "control (the base was rejected)"
             },
             "[].size.x": {
-              "transform": "collisionBoxes",
+              "transform": "collisionBox",
               "status": "hand-rule",
               "rules": [
                 {
@@ -3066,7 +3071,7 @@
               "reference": "control (the base was rejected)"
             },
             "[].size.y": {
-              "transform": "collisionBoxes",
+              "transform": "collisionBox",
               "status": "hand-rule",
               "rules": [
                 {
@@ -3165,7 +3170,7 @@
               "reference": "control (the base was rejected)"
             },
             "[].size.z": {
-              "transform": "collisionBoxes",
+              "transform": "collisionBox",
               "status": "hand-rule",
               "rules": [
                 {
@@ -3265,17 +3270,19 @@
             }
           },
           "transforms": {
-            "[]": {
+            "": {
               "verified": {
                 "build": "1.26.70.26",
-                "variants": 30
-              }
-            },
-            "origin": {
-              "unverified": "BDS rejected all 7 variants that set it: minecraft:collision_box: expected an array; minecraft:collision_box: invalid numeric value"
-            },
-            "size": {
-              "unverified": "BDS rejected all 7 variants that set it: minecraft:collision_box: expected an array; minecraft:collision_box: invalid numeric value"
+                "variants": 36
+              },
+              "rejectedFields": [
+                "[].max",
+                "[].min",
+                "origin",
+                "size",
+                "[].origin.x",
+                "[].origin.z"
+              ]
             }
           }
         }

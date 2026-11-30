@@ -360,6 +360,10 @@ public final class ApiBinder {
                 float[] xyz = new float[3];
                 if (base instanceof Vector3f vector && !(missingAxesZero && builder.getClass().getName().contains("CollisionBox"))) {
                     xyz = vector.toArray();
+                } else if (base == null && builder instanceof dev.opencollab.paletter.block.component.CollisionBox.Entry.Builder) {
+                    // min and max have no default in the API: an unset one is the hand transform's, BDS's default
+                    xyz = (java.equals("max") ? dev.opencollab.paletter.internal.component.Transforms.BOX_MAX
+                        : dev.opencollab.paletter.internal.component.Transforms.BOX_MIN).toArray();
                 }
                 JsonObject o = value.getAsJsonObject();
                 String[] axes = {"x", "y", "z"};

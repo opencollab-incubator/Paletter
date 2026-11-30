@@ -312,7 +312,7 @@ public final class ComponentGenerator {
 
         // Fields after errata, BDS feedback and exclusions
         List<ModelFields.DocField> fields = modelFields.read(c, doc, standalone);
-        List<String> forms = ModelFields.forms(c, doc);
+        List<String> forms = ModelFields.forms(c, doc, hand.api("forms").has(c.id) ? hand.api("forms").getAsJsonObject(c.id).keySet() : java.util.Set.of());
         c.root = new ObjType();
         c.root.name = c.className;
         c.root.path = "";

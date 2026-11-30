@@ -22,6 +22,7 @@ import org.cloudburstmc.math.vector.Vector3f;
  * BDS rejects it even with the experiments on in 26.30, 26.40, 26.50, 26.60, 1.26.70.26.
  * Not {@code @BedrockExperiment}: every bundled version takes it without the experiment.
  * Unverified: the creator docs name experiment "Holiday Creator Features", which is in no capture.
+ * Compiled by the hand transform {@code Transforms.collisionBox}.
  *
  * @see <a href="https://learn.microsoft.com/en-us/minecraft/creator/reference/content/blockreference/examples/blockcomponents/minecraftblock_collision_box?view=minecraft-bedrock-stable">Microsoft Learn: minecraft:collision_box</a>
  * @since 1.0.0
@@ -37,16 +38,20 @@ public final class CollisionBox implements BlockComponent {
 
     private final @Nullable Boolean enabled;
 
-    private CollisionBox(@NonNull List<Entry> boxes, @Nullable Boolean enabled) {
+    private final @Nullable String shape;
+
+    private CollisionBox(@NonNull List<Entry> boxes, @Nullable Boolean enabled,
+            @Nullable String shape) {
         boxes = List.copyOf(Objects.requireNonNull(boxes, "CollisionBox.boxes"));
-        Check.oneForm("CollisionBox", "enabled", enabled != null, !boxes.isEmpty());
+        Check.oneForm("CollisionBox", "enabled", enabled != null, (!boxes.isEmpty()) || (shape != null));
+        Check.oneForm("CollisionBox", "shape", shape != null, (!boxes.isEmpty()) || (enabled != null));
         this.boxes = boxes;
         this.enabled = enabled;
+        this.shape = shape;
     }
 
     /**
      * The entries of the component (add-on JSON: the component's value is this list). Default: <code>[]</code>.
-     * Compiled by the hand transform {@code Transforms.collisionBoxes}.
      *
      * @return the value
      */
@@ -64,23 +69,36 @@ public final class CollisionBox implements BlockComponent {
         return enabled;
     }
 
+    /**
+     * The name of a voxel shape, e.g. {@code minecraft:unit_cube} (add-on JSON {@code "minecraft:collision_box":
+     * "<name>"}, format 1.26.70). Bedrock 26.70 takes it only with the experiment {@code voxel_shapes}: a palette
+     * without the toggle, or of an older version, leaves the component out and reports it. Optional (null: not set).
+     *
+     * @return the value
+     */
+    public @Nullable String shape() {
+        return shape;
+    }
+
     @Override
     public boolean equals(Object o) {
         return this == o || o instanceof CollisionBox other
                 && Objects.equals(boxes, other.boxes)
-                && Objects.equals(enabled, other.enabled);
+                && Objects.equals(enabled, other.enabled)
+                && Objects.equals(shape, other.shape);
     }
 
     @Override
     public int hashCode() {
         int h = Objects.hashCode(boxes);
         h = 31 * h + Objects.hashCode(enabled);
+        h = 31 * h + Objects.hashCode(shape);
         return h;
     }
 
     @Override
     public String toString() {
-        return "CollisionBox[boxes=" + boxes + ", enabled=" + enabled + "]";
+        return "CollisionBox[boxes=" + boxes + ", enabled=" + enabled + ", shape=" + shape + "]";
     }
 
     @Override
@@ -96,6 +114,16 @@ public final class CollisionBox implements BlockComponent {
      */
     public static @NonNull CollisionBox of(boolean value) {
         return builder().enabled(value).build();
+    }
+
+    /**
+     * The string shorthand: sets {@code shape}.
+     *
+     * @param value the value of that field
+     * @return the value with everything else at its default
+     */
+    public static @NonNull CollisionBox of(@NonNull String value) {
+        return builder().shape(value).build();
     }
 
     /**
@@ -126,6 +154,7 @@ public final class CollisionBox implements BlockComponent {
         Builder builder = new Builder();
         builder.boxes = boxes;
         builder.enabled = enabled;
+        builder.shape = shape;
         return builder;
     }
 
@@ -136,6 +165,8 @@ public final class CollisionBox implements BlockComponent {
         private @Nullable List<Entry> boxes = List.of();
 
         private @Nullable Boolean enabled;
+
+        private @Nullable String shape;
 
         private Builder() {
         }
@@ -180,6 +211,17 @@ public final class CollisionBox implements BlockComponent {
         }
 
         /**
+         * Sets {@code shape}.
+         *
+         * @param shape the value
+         * @return this builder
+         */
+        public @NonNull Builder shape(@Nullable String shape) {
+            this.shape = shape;
+            return this;
+        }
+
+        /**
          * Builds the value from the fields set and the defaults.
          *
          * @return the value
@@ -187,7 +229,7 @@ public final class CollisionBox implements BlockComponent {
          * @throws IllegalArgumentException if a value is out of range
          */
         public @NonNull CollisionBox build() {
-            return new CollisionBox(boxes, enabled);
+            return new CollisionBox(boxes, enabled, shape);
         }
     }
 
@@ -196,15 +238,44 @@ public final class CollisionBox implements BlockComponent {
      *
      */
     public static final class Entry {
+        private final @Nullable Vector3f max;
+
+        private final @Nullable Vector3f min;
+
         private final @NonNull Vector3f origin;
 
         private final @NonNull Vector3f size;
 
-        private Entry(@NonNull Vector3f origin, @NonNull Vector3f size) {
+        private Entry(@Nullable Vector3f max, @Nullable Vector3f min, @NonNull Vector3f origin,
+                @NonNull Vector3f size) {
             Objects.requireNonNull(origin, "CollisionBox.Entry.origin");
             Objects.requireNonNull(size, "CollisionBox.Entry.size");
+            this.max = max;
+            this.min = min;
             this.origin = origin;
             this.size = size;
+        }
+
+        /**
+         * Maximum position of the bounds of the collision box. "max" is specified as [x, y, z] and must be in the range
+         * (0, 0, 0) to (16, 24, 16), inclusive. Add-on JSON {@code max}. Optional (null: not set). The docs give the
+         * default <code>[16,24,16]</code>; unset, BDS behaves differently (see api.json noDefaults).
+         *
+         * @return the value
+         */
+        public @Nullable Vector3f max() {
+            return max;
+        }
+
+        /**
+         * Minimal position of the bounds of the collision box. "min" is specified as [x, y, z] and must be in the range
+         * (0, 0, 0) to (16, 24, 16), inclusive. Add-on JSON {@code min}. Optional (null: not set). The docs give the
+         * default <code>[0,0,0]</code>; unset, BDS behaves differently (see api.json noDefaults).
+         *
+         * @return the value
+         */
+        public @Nullable Vector3f min() {
+            return min;
         }
 
         /**
@@ -230,20 +301,24 @@ public final class CollisionBox implements BlockComponent {
         @Override
         public boolean equals(Object o) {
             return this == o || o instanceof Entry other
+                    && Objects.equals(max, other.max)
+                    && Objects.equals(min, other.min)
                     && Objects.equals(origin, other.origin)
                     && Objects.equals(size, other.size);
         }
 
         @Override
         public int hashCode() {
-            int h = Objects.hashCode(origin);
+            int h = Objects.hashCode(max);
+            h = 31 * h + Objects.hashCode(min);
+            h = 31 * h + Objects.hashCode(origin);
             h = 31 * h + Objects.hashCode(size);
             return h;
         }
 
         @Override
         public String toString() {
-            return "Entry[origin=" + origin + ", size=" + size + "]";
+            return "Entry[max=" + max + ", min=" + min + ", origin=" + origin + ", size=" + size + "]";
         }
 
         /**
@@ -262,6 +337,8 @@ public final class CollisionBox implements BlockComponent {
          */
         public @NonNull Builder toBuilder() {
             Builder builder = new Builder();
+            builder.max = max;
+            builder.min = min;
             builder.origin = origin;
             builder.size = size;
             return builder;
@@ -271,11 +348,61 @@ public final class CollisionBox implements BlockComponent {
          * Builds {@link Entry}: defaults applied, required fields and ranges checked by {@link #build()}.
          */
         public static final class Builder {
+            private @Nullable Vector3f max;
+
+            private @Nullable Vector3f min;
+
             private @Nullable Vector3f origin = Vector3f.from(-8.0f, 0.0f, -8.0f);
 
             private @Nullable Vector3f size = Vector3f.from(16.0f, 16.0f, 16.0f);
 
             private Builder() {
+            }
+
+            /**
+             * Sets {@code max}.
+             *
+             * @param max the value
+             * @return this builder
+             */
+            public @NonNull Builder max(@Nullable Vector3f max) {
+                this.max = max;
+                return this;
+            }
+
+            /**
+             * Sets {@code max}.
+             *
+             * @param x the x component
+             * @param y the y component
+             * @param z the z component
+             * @return this builder
+             */
+            public @NonNull Builder max(float x, float y, float z) {
+                return max(Vector3f.from(x, y, z));
+            }
+
+            /**
+             * Sets {@code min}.
+             *
+             * @param min the value
+             * @return this builder
+             */
+            public @NonNull Builder min(@Nullable Vector3f min) {
+                this.min = min;
+                return this;
+            }
+
+            /**
+             * Sets {@code min}.
+             *
+             * @param x the x component
+             * @param y the y component
+             * @param z the z component
+             * @return this builder
+             */
+            public @NonNull Builder min(float x, float y, float z) {
+                return min(Vector3f.from(x, y, z));
             }
 
             /**
@@ -334,7 +461,7 @@ public final class CollisionBox implements BlockComponent {
              * @throws IllegalArgumentException if a value is out of range
              */
             public @NonNull Entry build() {
-                return new Entry(origin, size);
+                return new Entry(max, min, origin, size);
             }
         }
     }
