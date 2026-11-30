@@ -3,7 +3,7 @@
 The Script API dump and the behaviour probe cover what BDS exposes or what can be measured from outside. Some behaviour
 only exists in BDS's own classes: `BlockType` flags such as `Climbable`, material, friction, destroy speed, explosion
 resistance, flame and burn odds, translucency, thickness, "requires correct tool", and the per-class virtuals of `Item`
-(attack damage, armour, toughness, enchant value, fuel). Until a native capture exists, these keys come from
+(use duration and animation). Until a native capture exists, these keys come from
 third-party dumps. They are the `NATIVE:` sources in `BehaviourKeys` and in
 [data/behaviour/REPORT.md](../data/behaviour/REPORT.md).
 
@@ -22,7 +22,7 @@ diffed. The reader is `NativeCapture` in `tools` (`import behaviour` merges it);
   "status": "captured",
   "blockTypes":  {"minecraft:stone": {"BlockType.mTranslucency": 0.0, "BlockType.mProperties": ["CubeShaped"]}},
   "blockStates": {"<state hash>": {"BlockComponentDirectData.mFriction": 0.6}},
-  "items":       {"minecraft:diamond_sword": {"Item.getAttackDamage": 8}}
+  "items":       {"minecraft:diamond_sword": {"Item.mMaxUseDuration": 8}}
 }
 ```
 

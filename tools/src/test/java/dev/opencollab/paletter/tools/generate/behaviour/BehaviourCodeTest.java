@@ -65,15 +65,15 @@ class BehaviourCodeTest {
         assertTrue(changes.contains("// friction 0.6 -> 0.4: BDS Script API dump 1.2.0; CloudburstMC/Data bbbbbbb says otherwise\n"), changes);
         assertTrue(changes.contains("// collision_shape EMPTY -> BOX_0_0_0_16_8_16: CloudburstMC/Data bbbbbbb; SOURCE ONLY (no BDS capture); "
             + "undone in 1.3 by the same source: suspected dump artefact\n"), changes);
-        assertTrue(changes.contains("// first coverage, attack_damage = 8 for every item (1 changed): CloudburstMC/Data bbbbbbb; only a third-party "
-            + "dump has it\n        v.everyItem().attackDamage(8);"), changes);
+        assertTrue(changes.contains("// first coverage, use_duration = 8 for every item (1 changed): CloudburstMC/Data bbbbbbb; only a third-party "
+            + "dump has it\n        v.everyItem().useDuration(8);"), changes);
         assertFalse(changes.contains("test:new"), "a block without values has no entry");
         String undo = file(result, "BehaviourChanges1_3");
         assertTrue(undo.contains("undoes the change of 1.2 by the same source: suspected dump artefact"), undo);
         assertTrue(undo.contains("// not in the palette of 1.3\n        v.remove(\"test:stone\");"), undo);
         assertTrue(undo.contains("// other states than in 1.2 (facing=0|1,open_bit=false|true): values from CloudburstMC/Data ddddddd\n"
             + "        v.block(\"test:door\", \"facing=0|1,hinge=false|true,open_bit=false|true\")"), undo);
-        assertEquals(List.of("FIRST_COVERAGE 1.2 every item attack_damage", "SOURCE_ONLY 1.2 test:crop collision_shape",
+        assertEquals(List.of("FIRST_COVERAGE 1.2 every item use_duration", "SOURCE_ONLY 1.2 test:crop collision_shape",
                 "SOURCE_ONLY 1.2 test:stone tint_method", "SOURCE_ONLY 1.3 test:crop collision_shape",
                 "SUSPECTED_ARTEFACT 1.2 test:crop collision_shape", "SUSPECTED_ARTEFACT 1.3 test:crop collision_shape"),
             result.flags().stream().map(f -> f.kind() + " " + f.version() + " " + f.id() + " " + f.key().name()).sorted().toList());
@@ -153,8 +153,8 @@ class BehaviourCodeTest {
                     }
                 }
             }
-            BehaviourStore.Resolved sword = store.item(ItemBehaviour.ATTACK_DAMAGE, "test:sword", palette.version());
-            assertEquals(sword == null ? null : sword.value(), values.item("test:sword", ItemBehaviour.ATTACK_DAMAGE));
+            BehaviourStore.Resolved sword = store.item(ItemBehaviour.USE_DURATION, "test:sword", palette.version());
+            assertEquals(sword == null ? null : sword.value(), values.item("test:sword", ItemBehaviour.USE_DURATION));
         }
     }
 }

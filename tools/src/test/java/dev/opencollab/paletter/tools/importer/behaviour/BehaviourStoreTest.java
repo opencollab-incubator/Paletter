@@ -32,7 +32,7 @@ class BehaviourStoreTest {
         BehaviourStore.Builder builder = new BehaviourStore.Builder(List.of(V3, V1, V2));
         int weak = builder.capture(V1, Source.CLOUDBURST_DATA, "allay", List.of(3), List.of("a:x"));
         builder.blocks(BlockBehaviour.FRICTION, weak, Map.of(3, 0.5f));
-        builder.items(ItemBehaviour.ATTACK_DAMAGE, weak, Map.of("a:x", 4));
+        builder.items(ItemBehaviour.USE_DURATION, weak, Map.of("a:x", 4));
         int strong = builder.capture(V1, Source.CLOUDBURST_DATA, "cb1", List.of(2, 1), List.of());
         builder.blocks(BlockBehaviour.FRICTION, strong, Map.of(1, 0.6f, 2, 0.98f));
         builder.blocks(BlockBehaviour.COLLISION_SHAPE, strong, Map.of(1, BlockShape.FULL_CUBE, 2, SLAB));
@@ -67,7 +67,7 @@ class BehaviourStoreTest {
         BehaviourStore store = store();
         assertEquals(Source.CLOUDBURST_DATA, store.block(BlockBehaviour.FRICTION, 1, V1).capture().source());
         assertEquals(Source.CLOUDBURST_DATA, store.block(BlockBehaviour.FRICTION, 3, V3).capture().source(), "only the weak source has it");
-        assertEquals(4, store.item(ItemBehaviour.ATTACK_DAMAGE, "a:x", V3).value());
+        assertEquals(4, store.item(ItemBehaviour.USE_DURATION, "a:x", V3).value());
         assertNull(store.item(ItemBehaviour.MAX_STACK_SIZE, "a:x", V3), "no source has the key");
     }
 
@@ -115,9 +115,9 @@ class BehaviourStoreTest {
         builder.blocks(BlockBehaviour.COLLISION_SHAPE, strong, Map.of(1, BlockShape.FULL_CUBE, 2, BlockShape.FULL_CUBE));
         builder.dispute(BlockBehaviour.COLLISION_SHAPE, strong, weak, Map.of(1, SLAB));
         builder.postProcessed(BlockBehaviour.COLLISION_SHAPE, strong, List.of(1), "shapeSource: corrected");
-        builder.items(ItemBehaviour.ATTACK_DAMAGE, weak, Map.of("a:x", 4, "a:y", 5));
-        builder.dispute(ItemBehaviour.ATTACK_DAMAGE, weak, strong, Map.of("a:y", 6));
-        builder.postProcessed(ItemBehaviour.ATTACK_DAMAGE, weak, List.of("a:x"), "rounded");
+        builder.items(ItemBehaviour.USE_DURATION, weak, Map.of("a:x", 4, "a:y", 5));
+        builder.dispute(ItemBehaviour.USE_DURATION, weak, strong, Map.of("a:y", 6));
+        builder.postProcessed(ItemBehaviour.USE_DURATION, weak, List.of("a:x"), "rounded");
         builder.defaultOf(BlockBehaviour.FRICTION, 0.6f, Source.NATIVE, "capture of 2026-11");
         builder.metadata(NbtMap.builder().putString("command", "make it").build());
         return builder.build();
@@ -135,10 +135,10 @@ class BehaviourStoreTest {
             BehaviourStore.Resolved plain = store.block(BlockBehaviour.COLLISION_SHAPE, 2, V1);
             assertNull(plain.postProcessing());
             assertEquals(List.of(), plain.disputes());
-            BehaviourStore.Resolved item = store.item(ItemBehaviour.ATTACK_DAMAGE, "a:y", V1);
+            BehaviourStore.Resolved item = store.item(ItemBehaviour.USE_DURATION, "a:y", V1);
             assertEquals(5, item.value());
             assertEquals(6, item.disputes().getFirst().value());
-            assertEquals("rounded", store.item(ItemBehaviour.ATTACK_DAMAGE, "a:x", V1).postProcessing());
+            assertEquals("rounded", store.item(ItemBehaviour.USE_DURATION, "a:x", V1).postProcessing());
             assertEquals(0.6f, store.defaultOf(BlockBehaviour.FRICTION).value());
             assertEquals(Source.NATIVE, store.defaultOf(BlockBehaviour.FRICTION).source());
             assertNull(store.defaultOf(BlockBehaviour.DESTROY_TIME), "an unknown default stays unknown");

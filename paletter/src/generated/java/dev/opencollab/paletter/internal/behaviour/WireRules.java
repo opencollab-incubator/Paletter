@@ -52,9 +52,6 @@ public final class WireRules {
         if (key == ItemBehaviour.MAX_DAMAGE) {
             return List.of("minecraft:durability");
         }
-        if (key == ItemBehaviour.ATTACK_DAMAGE) {
-            return List.of("minecraft:damage");
-        }
         if (key == ItemBehaviour.USE_DURATION) {
             return List.of("minecraft:use_modifiers");
         }
@@ -105,10 +102,6 @@ public final class WireRules {
         if (key == ItemBehaviour.MAX_DAMAGE) {
             // minecraft:durability max_durability -> minecraft:durability.max_durability (identity): read back
             return intOf(properties.component("minecraft:durability"), "max_durability");
-        }
-        if (key == ItemBehaviour.ATTACK_DAMAGE) {
-            // minecraft:damage value -> item_properties.damage (identity): the engine's item property, read as sent
-            return intOf(properties.component("item_properties"), "damage");
         }
         if (key == ItemBehaviour.USE_DURATION) {
             // minecraft:use_modifiers use_duration -> item_properties.use_duration (linear, scale 20.0, offset 0.0): the engine's item property, read as sent

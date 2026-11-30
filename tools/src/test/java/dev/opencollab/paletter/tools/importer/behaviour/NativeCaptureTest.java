@@ -117,9 +117,8 @@ class NativeCaptureTest {
     @Test
     void readsItemMembersAndLeavesTheRestUnknown(@TempDir Path dir) throws IOException {
         Map<Object, Object> values = merged(read(dir, fixtureText(CAPTURED)).items(bundled().items(), new ArrayList<>()));
-        assertEquals(Map.of("minecraft:sword", 8), values.get(ItemBehaviour.ATTACK_DAMAGE));
-        assertEquals(Map.of("minecraft:sword", 10), values.get(ItemBehaviour.ENCHANT_VALUE));
-        assertNull(values.get(ItemBehaviour.ARMOR_VALUE), "no member in the file: no value, nothing guessed");
+        assertEquals(Map.of("minecraft:sword", 8), values.get(ItemBehaviour.USE_DURATION));
+        assertNull(values.get(ItemBehaviour.USE_ANIMATION), "no member in the file: no value, nothing guessed");
     }
 
     @Test
@@ -178,7 +177,7 @@ class NativeCaptureTest {
 
     @Test
     void aMemberOfTheWrongTypeFails(@TempDir Path dir) throws IOException {
-        NativeCapture capture = read(dir, fixtureText(CAPTURED).replace("\"Item.getAttackDamage\": 8", "\"Item.getAttackDamage\": 8.5"));
+        NativeCapture capture = read(dir, fixtureText(CAPTURED).replace("\"Item.mMaxUseDuration\": 8", "\"Item.mMaxUseDuration\": 8.5"));
         assertThrows(IllegalStateException.class, () -> capture.items(bundled().items(), new ArrayList<>()));
     }
 

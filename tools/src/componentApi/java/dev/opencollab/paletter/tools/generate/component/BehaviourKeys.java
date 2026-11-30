@@ -171,13 +171,6 @@ public final class BehaviourKeys {
         item("max_damage", "Integer", "Durability; 0 for items that take no damage.",
             List.of("SAPI:ItemDurabilityComponent.maxDurability"), Conversion.ABSENT_ZERO,
             new Leaf("minecraft:durability", "max_durability")),
-        item("attack_damage", "Integer", "", List.of("NATIVE:Item.getAttackDamage"), new Leaf("minecraft:damage", "value", "item_properties.damage")),
-        item("armor_value", "Integer", "", List.of("NATIVE:Item.getArmorValue"), null),
-        item("toughness", "Integer", "", List.of("NATIVE:Item.getToughnessValue"), null),
-        item("enchant_value", "Integer", "", List.of("NATIVE:Item.getEnchantValue"), null),
-        item("furnace_burn_duration", "Integer", "Ticks the item burns in a furnace; 0 if it is no fuel.",
-            List.of("NATIVE:FurnaceBlockActor.getBurnDuration"), null),
-        item("furnace_xp_multiplier", "Float", "", List.of("NATIVE:Item.mFurnaceXPmultiplier"), null),
         item("use_duration", "Integer", "Ticks of using the item (eating, drinking, ...). Known for component based items (from what BDS sends); null for\n"
             + "items whose use is native code (bow, trident, potion) until the native capture exists.",
             List.of("NATIVE:Item.mMaxUseDuration"), new Leaf("minecraft:use_modifiers", "use_duration", "item_properties.use_duration")),

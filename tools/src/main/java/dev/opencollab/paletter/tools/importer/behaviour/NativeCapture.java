@@ -35,7 +35,7 @@ import java.util.Set;
  *   "status": "captured",                         // or "not captured": then "reason" says why, and there are no sections
  *   "blockTypes":  {"minecraft:stone": {"BlockType.mTranslucency": 0.0, "BlockType.mProperties": ["Climbable"]}},
  *   "blockStates": {"<state hash, unsigned decimal (the signed block state hash as an unsigned 32 bit number)>": {"BlockComponentDirectData.mFriction": 0.6}},
- *   "items":       {"minecraft:diamond_sword": {"Item.getAttackDamage": 8}}
+ *   "items":       {"minecraft:diamond_sword": {"Item.mMaxUseDuration": 8}}
  * }
  * </pre>
  * A member is named as the {@code NATIVE:<Type>.<member>} source of a key in {@link BehaviourKeys} (the part after

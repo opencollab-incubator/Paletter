@@ -96,10 +96,8 @@ public final class AnticheatExample {
         System.out.println("custom destroy time: " + custom.getOrElse(BlockBehaviour.DESTROY_TIME, -2f) + ", "
             + custom.explain(BlockBehaviour.DESTROY_TIME));
 
-        // Items: how long eating takes, the stack size, the damage of a weapon
+        // Items: how long eating takes, the stack size
         System.out.println("apple use duration: " + palette.resolve(BedrockItems.APPLE.base()).behaviour().get(ItemBehaviour.USE_DURATION) + " ticks");
         System.out.println("ender pearl stack: " + palette.resolve(BedrockItems.ENDER_PEARL.base()).behaviour().get(ItemBehaviour.MAX_STACK_SIZE));
-        System.out.println("diamond sword attack damage: "
-            + palette.resolve(BedrockItems.DIAMOND_SWORD.base()).behaviour().explain(ItemBehaviour.ATTACK_DAMAGE));
     }
 }

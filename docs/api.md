@@ -497,8 +497,8 @@ goes away when the release has it. A block or item constant a newer preview drop
 Behaviour belongs to a palette, not to a definition: `RegisteredBlockState` and `RegisteredItem` are the same in every
 version, so they have no `behaviour()`. It is reached through what a palette resolved: `Palette#resolve(BedrockBlockState)`
 gives a `ResolvedBlock` and `Palette#resolve(BedrockItemVariant)` a `ResolvedItem`, each with `behaviour()`. It returns
-values BDS uses but never sends to clients: friction, destroy time, collision and outline shapes, light, max stack size,
-attack damage and more.
+values BDS uses but never sends to clients: friction, destroy time, collision and outline shapes, light, max stack size
+and more.
 
 ```java
 float ice = palette.resolve(BedrockBlocks.BLUE_ICE.defaultState()).behaviour().get(BlockBehaviour.FRICTION);

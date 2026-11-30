@@ -48,12 +48,6 @@ Each key is a BDS property (`BehaviourKeys` in tools, checked against the newest
 | `block:occludes_vibrations` | `SAPI:BlockVibrationPropertiesComponent.getCanOccludeVibrations` |  |
 | `item:max_stack_size` | `SAPI:ItemStack.maxAmount` |  |
 | `item:max_damage` | `SAPI:ItemDurabilityComponent.maxDurability` | ABSENT_ZERO |
-| `item:attack_damage` | `NATIVE:Item.getAttackDamage` |  |
-| `item:armor_value` | `NATIVE:Item.getArmorValue` |  |
-| `item:toughness` | `NATIVE:Item.getToughnessValue` |  |
-| `item:enchant_value` | `NATIVE:Item.getEnchantValue` |  |
-| `item:furnace_burn_duration` | `NATIVE:FurnaceBlockActor.getBurnDuration` |  |
-| `item:furnace_xp_multiplier` | `NATIVE:Item.mFurnaceXPmultiplier` |  |
 | `item:use_duration` | `NATIVE:Item.mMaxUseDuration` |  |
 | `item:use_animation` | `NATIVE:Item.mUseAnim` |  |
 | `item:weight` | `SAPI:ItemStack.weight` |  |
@@ -182,12 +176,6 @@ Per key and version: who decides the values of the version's block states / item
 | `block:occludes_vibrations` | none 16913<br> | none 17499<br> | none 22091<br> | SCRIPT_API 17745<br>none 6215<br> |
 | `item:max_stack_size` | SCRIPT_API 1518<br>none 415<br> | SCRIPT_API 1518<br>none 458<br> | SCRIPT_API 1623<br>none 453<br> | SCRIPT_API 1623<br>none 457<br> |
 | `item:max_damage` | SCRIPT_API 1518<br>none 415<br> | SCRIPT_API 1518<br>none 458<br> | SCRIPT_API 1623<br>none 453<br> | SCRIPT_API 1623<br>none 457<br> |
-| `item:attack_damage` | none 1933<br> | none 1976<br> | none 2076<br> | none 2080<br> |
-| `item:armor_value` | none 1933<br> | none 1976<br> | none 2076<br> | none 2080<br> |
-| `item:toughness` | none 1933<br> | none 1976<br> | none 2076<br> | none 2080<br> |
-| `item:enchant_value` | none 1933<br> | none 1976<br> | none 2076<br> | none 2080<br> |
-| `item:furnace_burn_duration` | none 1933<br> | none 1976<br> | none 2076<br> | none 2080<br> |
-| `item:furnace_xp_multiplier` | none 1933<br> | none 1976<br> | none 2076<br> | none 2080<br> |
 | `item:use_duration` | none 1933<br> | none 1976<br> | none 2076<br> | none 2080<br> |
 | `item:use_animation` | none 1933<br> | none 1976<br> | none 2076<br> | none 2080<br> |
 | `item:weight` | SCRIPT_API 1518<br>none 415<br> | SCRIPT_API 1518<br>none 458<br> | SCRIPT_API 1623<br>none 453<br> | SCRIPT_API 1623<br>none 457<br> |
@@ -200,12 +188,6 @@ Per key and version: who decides the values of the version's block states / item
 
 Keys no dump has:
 
-- `item:armor_value`: no source: needs a native capture of BDS (LeviLamina), run by hand
-- `item:attack_damage`: read at runtime from the component data (WIRE) of component based items; native items need the native capture
-- `item:enchant_value`: no source: needs a native capture of BDS (LeviLamina), run by hand
-- `item:furnace_burn_duration`: no source: needs a native capture of BDS (LeviLamina), run by hand
-- `item:furnace_xp_multiplier`: no source: needs a native capture of BDS (LeviLamina), run by hand
-- `item:toughness`: no source: needs a native capture of BDS (LeviLamina), run by hand
 - `item:use_animation`: read at runtime from the component data (WIRE) of component based items; native items need the native capture
 - `item:use_duration`: read at runtime from the component data (WIRE) of component based items; native items need the native capture
 

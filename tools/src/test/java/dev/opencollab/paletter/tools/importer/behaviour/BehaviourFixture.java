@@ -108,7 +108,7 @@ public final class BehaviourFixture {
         Map<Integer, String> tint = all("None", ids);
         tint.put(21, HOSTILE);
         builder.blocks(BlockBehaviour.TINT_METHOD, cb2, tint);
-        builder.items(ItemBehaviour.ATTACK_DAMAGE, cb2, Map.of("test:sword", 8));
+        builder.items(ItemBehaviour.USE_DURATION, cb2, Map.of("test:sword", 8));
         int sapi2 = builder.capture(V2, Source.SCRIPT_API, "Paletter data/bds/1.2.0/behaviour-dump.json.gz (friction)", states, List.of());
         Map<Integer, Float> measured = all(0.6f, ids);
         measured.put(21, 0.4f);
