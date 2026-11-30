@@ -10,6 +10,10 @@
       "without": "ignored",
       "with": "ignored"
     },
+    "block:minecraft:climbable": {
+      "without": "rejected",
+      "with": "accepted"
+    },
     "block:minecraft:collision_box": {
       "without": "rejected",
       "with": "rejected"

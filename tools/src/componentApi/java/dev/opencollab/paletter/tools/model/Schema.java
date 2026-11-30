@@ -186,6 +186,54 @@ public final class Schema {
     }
 
     /**
+     * The stable formats newer than the add-on's in which the component has other fields than in the format before (the add-on's
+     * own for the first), oldest first: {@code collision_box} has {@code min} and {@code max} for {@code origin} and {@code size}
+     * from 1.26.70 on. Empty for a component written in a format of its own ({@link #formatOf}), and without a format of the add-on.
+     */
+    public List<String> newerFormats(String id) {
+        String kind = kind(id);
+        String name = name(id);
+        JsonObject base = format == null || formatOf(id) != null ? null : definition(id);
+        if (base == null) {
+            return List.of();
+        }
+        List<String> newer = new ArrayList<>();
+        for (JsonElement f : json.getAsJsonObject("formats").getAsJsonArray(kind)) {
+            newer.add(f.getAsString());
+        }
+        newer.removeIf(f -> f.equals("beta") || compareVersions(f, format) <= 0);
+        newer.sort(Schema::compareVersions);
+        List<String> differing = new ArrayList<>();
+        JsonObject before = base;
+        for (String f : newer) {
+            JsonObject at = in(kind, name, f);
+            if (at != null && !at.getAsJsonObject("fields").keySet().equals(before.getAsJsonObject("fields").keySet())) {
+                differing.add(f);
+            }
+            if (at != null) {
+                before = at;
+            }
+        }
+        return differing;
+    }
+
+    /**
+     * The component as this schema's format has it ({@link #forFormat}): the component given with the facts of that format's
+     * definition, and only the fields that definition has ({@code collision_box} with {@code min} and {@code max} but without
+     * {@code origin} and {@code size}). Null if the schema has no definition of it.
+     */
+    public Component componentAt(Component c) {
+        JsonObject definition = definition(c.id());
+        if (definition == null) {
+            return null;
+        }
+        Component merged = merge(c, definition);
+        return new Component(merged.id(), merged.kind(), merged.category(), merged.name(), merged.status(), merged.doc(), merged.page(),
+            merged.minFormatVersion(), merged.experiments(), merged.forms(),
+            merged.fields().stream().filter(f -> key(definition, f.path()) != null).toList(), merged.notes());
+    }
+
+    /**
      * The format a component's file must be written in when it is not the add-on's: the oldest format of the schema that has the
      * component, for a component that none of the formats up to the add-on's has (a 1.26.70 or a beta one next to a 1.26.60 add-on).
      * Null for every other component, and without a format of the add-on: they use the add-on's own.

@@ -169,10 +169,18 @@ class ComponentConformanceTest {
         Set<String> compared = new TreeSet<>();
         int rejected = 0;
         int oldForm = 0;
+        int newer = 0;
         for (JsonObject entry : recorded) {
             String identifier = entry.get("identifier").getAsString();
             boolean block = entry.get("kind").getAsString().equals("block");
             String component = entry.get("component").getAsString();
+            if (entry.has("role") && entry.get("role").getAsString().startsWith(AddonGenerator.NEWER)) {
+                // Written in a newer format than the API's (collision_box's min and max, its string form, the base_time_to_destroy
+                // of destructible_by_mining): evidence of what BDS sends, which the API does not offer yet (TODO: decide how it
+                // chooses a format). Counted in the report so it is not forgotten.
+                newer++;
+                continue;
+            }
             components.add(component);
             if (errors.contains(identifier)) {
                 rejected++; // rejected by BDS: nothing to conform to
@@ -224,7 +232,8 @@ class ComponentConformanceTest {
         }
         StringBuilder report = new StringBuilder("# Component conformance against " + capture.getParent().getFileName() + " (protocol " + protocol + ")\n\n");
         report.append("Accepted variants: ").append(outcomes.size()).append(". ").append(totals).append(". Rejected by BDS (content log ERROR, not compared): ")
-            .append(rejected).append(". Accepted old-form custom_components (not in the API, not compared): ").append(oldForm).append("\n\n");
+            .append(rejected).append(". Accepted old-form custom_components (not in the API, not compared): ").append(oldForm)
+            .append(". Variants written in a newer format than the API's (not compared): ").append(newer).append("\n\n");
         report.append("| component | pass | fail | unbindable | not generated | missing | unsupported trait state |\n|---|---|---|---|---|---|---|\n");
         perComponent.forEach((c, n) -> report.append("| `").append(c).append("` | ").append(n[0]).append(" | ").append(n[1]).append(" | ")
             .append(n[2]).append(" | ").append(n[3]).append(" | ").append(n[4]).append(" | ").append(n[5]).append(" |\n"));

@@ -451,7 +451,7 @@ public final class SpecCapture {
         // The add-on references names that do not exist on purpose (a voxel shape, a Molang token, a damage source)
         "WARN \\[Components\\] All MaterialInstances must use the same render_method for a given block\\. This may create rendering issues otherwise\\.",
         "ERROR \\[Components\\] MaterialInstances can't mix and match opaque and transparent materials\\.",
-        "ERROR \\[VoxelShape\\] Voxel shape with name \"paletter_[a-z0-9_]+\" doesn't exist in the registry\\. Defaulting to minecraft:empty for identifier\\.",
+        "ERROR \\[VoxelShape\\] Voxel shape with name \"(?:paletter_[a-z0-9_]+|unit_cube)\" doesn't exist in the registry\\. Defaulting to minecraft:(?:empty|unit_cube) for identifier\\.",
         "ERROR \\[Molang\\] (?:minecraft:)?paletter_[a-z0-9_]+ \\| (?:unrecognized token|Error: unknown token): (?:minecraft:)?paletter_[a-z0-9_]+",
         "ERROR \\[Json\\] Damage Source not found: paletter_[a-z0-9_]+",
         "ERROR \\[Item\\] ItemDescriptor missing key to reconstruct from \\(expression tags, item name or item tag\\)",

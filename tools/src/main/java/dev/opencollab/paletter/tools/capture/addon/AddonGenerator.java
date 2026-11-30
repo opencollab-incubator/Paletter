@@ -35,9 +35,9 @@ public final class AddonGenerator {
     private static final String CUSTOM_COMPONENTS = "minecraft:custom_components";
 
     private final Model model;
-    final Fixtures fixtures;
+    Fixtures fixtures;
     final String formatVersion;
-    private final VariantValues values;
+    private VariantValues values;
     private final List<Variant> variants = new ArrayList<>();
     private final Map<String, Integer> counters = new LinkedHashMap<>();
     private final Map<String, Shrunk> shrunk;
@@ -217,68 +217,102 @@ public final class AddonGenerator {
     // ---------------------------------------------------------------------------------------------------------------
     // Variants
 
+    /** Separates a component's id from the format of the variants written at a newer one ({@code block:minecraft:collision_box@1.26.70}). */
+    public static final String AT = "@";
+
+    /** The prefix of the role of those variants ({@code newer-field}): the mapping inference does not read them, they are evidence of the newer form. */
+    public static final String NEWER = "newer-";
+
+    /** The format the variants being generated are written in when it is not the component's own, else null. */
+    private String newer;
+
     private void generate() {
         for (Component c : model.components()) {
             if (fixtures.skip(c.id(), null) != null) {
                 continue;
             }
-            variant(c, "control", "", "control", null, control(c));
-            if (c.name().equals(CUSTOM_COMPONENTS)) {
-                scriptVariants(c); // no fields: the docs model's form is not one of the two BDS takes
-                continue;
-            }
-            Shrunk shrunkBase = shrunk.get(Shrunk.key("base", c.id(), "", "base"));
-            JsonElement base = shrunkBase != null ? shrunkBase.json().deepCopy() : values.base(c);
-            variant(c, "base", "", "base", null, base);
-            // Whole value forms (shorthands, alternative representations)
-            for (JType form : c.forms()) {
-                if (form == c.forms().get(0) && VariantValues.objectBase(c)) {
-                    continue;
-                }
-                for (VariantValues.Labeled value : values.values(c, "", form, null)) {
-                    variant(c, "form", "", form + ":" + value.label(), value.value(), value.value());
-                }
-            }
-            // Fields
-            for (Field field : c.fields()) {
-                if (fixtures.skip(c.id(), field.path()) != null || skippedParent(c, field.path())) {
-                    continue;
-                }
-                if (JsonPath.get(base, field.path()) != null && !field.path().endsWith("[]") && !field.path().endsWith("{}")) {
-                    JsonElement omitted = base.deepCopy();
-                    if (JsonPath.remove(omitted, field.path())) {
-                        variant(c, "omit", field.path(), "omitted", null, omitted);
+            generate(c);
+            // The same component where a newer stable format of BDS's schema has other fields (collision_box's min and max for
+            // origin and size): its variants again, written in that format, so BDS says what each form sends
+            for (String format : fixtures.newerFormats(c.id())) {
+                Component at = fixtures.componentAt(c, format);
+                if (at != null) {
+                    Fixtures own = fixtures;
+                    VariantValues ownValues = values;
+                    newer = format;
+                    fixtures = own.forNewerFormat(format);
+                    values = new VariantValues(fixtures, model);
+                    try {
+                        generate(at);
+                    } finally {
+                        newer = null;
+                        fixtures = own;
+                        values = ownValues;
                     }
                 }
-                for (JType type : field.types()) {
-                    for (VariantValues.Labeled value : values.values(c, field.path(), type, field)) {
-                        JsonElement json = values.with(c, base, field.path(), value.value());
-                        if (json != null) {
-                            String label = type + ":" + value.label();
-                            variant(c, "field", field.path(), label, value.value(), json);
-                            Links links = link(c, json, field.path());
-                            if (links != null) {
-                                variant(c, "field", field.path(), label + LINKED + String.join(", ", links.paths()), value.value(),
-                                    links.json(), null, links);
-                            }
+            }
+        }
+        tagVariants();
+    }
+
+    private void generate(Component c) {
+        variant(c, "control", "", "control", null, control(c));
+        if (c.name().equals(CUSTOM_COMPONENTS)) {
+            scriptVariants(c); // no fields: the docs model's form is not one of the two BDS takes
+            return;
+        }
+        Shrunk shrunkBase = shrunk.get(Shrunk.key("base", c.id(), "", "base"));
+        JsonElement base = shrunkBase != null ? shrunkBase.json().deepCopy() : values.base(c);
+        variant(c, "base", "", "base", null, base);
+        // Whole value forms (shorthands, alternative representations)
+        for (JType form : c.forms()) {
+            if (form == c.forms().get(0) && VariantValues.objectBase(c)) {
+                continue;
+            }
+            for (VariantValues.Labeled value : values.values(c, "", form, null)) {
+                variant(c, "form", "", form + ":" + value.label(), value.value(), value.value());
+            }
+        }
+        // Fields
+        for (Field field : c.fields()) {
+            if (fixtures.skip(c.id(), field.path()) != null || skippedParent(c, field.path())) {
+                continue;
+            }
+            if (JsonPath.get(base, field.path()) != null && !field.path().endsWith("[]") && !field.path().endsWith("{}")) {
+                JsonElement omitted = base.deepCopy();
+                if (JsonPath.remove(omitted, field.path())) {
+                    variant(c, "omit", field.path(), "omitted", null, omitted);
+                }
+            }
+            for (JType type : field.types()) {
+                for (VariantValues.Labeled value : values.values(c, field.path(), type, field)) {
+                    JsonElement json = values.with(c, base, field.path(), value.value());
+                    if (json != null) {
+                        String label = type + ":" + value.label();
+                        variant(c, "field", field.path(), label, value.value(), json);
+                        Links links = link(c, json, field.path());
+                        if (links != null) {
+                            variant(c, "field", field.path(), label + LINKED + String.join(", ", links.paths()), value.value(),
+                                links.json(), null, links);
                         }
                     }
                 }
             }
-            // Boxes with the origin and the size varied together
-            for (VariantValues.Joint joint : values.joints(c)) {
-                JsonElement json = values.with(c, base, joint.path(), joint.value().value());
-                if (json != null) {
-                    variant(c, joint.path().isEmpty() ? "form" : "field", joint.path(), "object:" + joint.value().label(), joint.value().value(), json);
-                }
+        }
+        // Boxes with the origin and the size varied together
+        for (VariantValues.Joint joint : values.joints(c)) {
+            JsonElement json = values.with(c, base, joint.path(), joint.value().value());
+            if (json != null) {
+                variant(c, joint.path().isEmpty() ? "form" : "field", joint.path(), "object:" + joint.value().label(), joint.value().value(), json);
             }
+        }
+        if (newer == null) {
             scriptVariants(c); // the placers: with a script component that has onUseOn
             // With another component that writes the same wire leaf: which value BDS keeps
             for (JsonObject components : fixtures.combinations(c.id())) {
                 variant(c, "combination", "", components.toString(), null, components.deepCopy());
             }
         }
-        tagVariants();
     }
 
     /** The block tags of {@link #BLOCK_TAGS}, which BDS sends as the block's {@code blockTags}. */
@@ -336,13 +370,19 @@ public final class AddonGenerator {
 
     private Variant variant(Component c, String role, String path, String label, JsonElement value, JsonElement json, String format,
                             Links links) {
-        Shrunk shrunk = this.shrunk.get(Shrunk.key(role, c.id(), path, label));
+        String id = newer == null ? c.id() : c.id() + AT + newer;
+        if (newer != null) {
+            role = NEWER + role;
+            format = newer;
+        }
+        Shrunk shrunk = this.shrunk.get(Shrunk.key(role, id, path, label));
         if (shrunk != null) {
             label = shrunk.shrunkLabel();
             json = shrunk.json().deepCopy();
         }
-        String shortName = c.id().replaceFirst("^(item|block):", "").replace("minecraft:", "").replace("trait:", "trait_").replace(':', '_');
-        int n = counters.merge(c.id(), 1, Integer::sum);
+        String shortName = id.replaceFirst("^(item|block):", "").replace("minecraft:", "").replace("trait:", "trait_").replace(':', '_')
+            .replace(AT, "_v").replace('.', '_');
+        int n = counters.merge(id, 1, Integer::sum);
         String identifier = NAMESPACE + ":" + (c.kind().equals("block") ? "b_" : "") + shortName + "_" + n;
         JsonObject companion = null;
         if (links != null) {
@@ -355,7 +395,7 @@ public final class AddonGenerator {
         }
         JsonObject definition = definition(c, identifier, json, format == null ? formatOf(c) : format, namesComponents(role));
         String file = (c.kind().equals("block") ? "blocks/" : "items/") + identifier.substring(NAMESPACE.length() + 1) + ".json";
-        Variant variant = new Variant(identifier, c.kind(), file, c.id(), role, path, label, value, json, definition, format,
+        Variant variant = new Variant(identifier, c.kind(), file, id, role, path, label, value, json, definition, newer != null ? null : format,
             links == null ? List.of() : links.paths(), companion);
         variants.add(variant);
         return variant;
@@ -475,6 +515,12 @@ public final class AddonGenerator {
      * @param json the component's JSON of the variant ({@code null} for a control without the component)
      */
     public JsonObject definitionOf(String componentId, String identifier, String role, JsonElement json) {
+        int at = componentId.indexOf(AT);
+        if (at >= 0) {
+            // a variant of the newer form: the component the schema describes at that format, in a file of it
+            String format = componentId.substring(at + 1);
+            return definition(fixtures.componentAt(component(componentId.substring(0, at)), format), identifier, json, format, namesComponents(role));
+        }
         Component c = component(componentId);
         return definition(c, identifier, json, formatOf(c), namesComponents(role));
     }

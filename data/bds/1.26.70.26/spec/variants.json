@@ -3596,6 +3596,1684 @@
     ]
   },
   {
+    "identifier": "paletter:b_collision_box_v1_26_70_1",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_1.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-control",
+    "path": "",
+    "label": "control"
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_2",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_2.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-base",
+    "path": "",
+    "label": "base",
+    "json": "minecraft:unit_cube"
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_3",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_3.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-form",
+    "path": "",
+    "label": "boolean:true",
+    "value": true,
+    "json": true
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_4",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_4.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-form",
+    "path": "",
+    "label": "boolean:false",
+    "value": false,
+    "json": false
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_5",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_5.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-form",
+    "path": "",
+    "label": "string:minecraft:unit_cube",
+    "value": "minecraft:unit_cube",
+    "json": "minecraft:unit_cube"
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_6",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_6.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-form",
+    "path": "",
+    "label": "string:paletter_b",
+    "value": "paletter_b",
+    "json": "paletter_b"
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_7",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_7.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-form",
+    "path": "",
+    "label": "string:",
+    "value": "",
+    "json": ""
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_8",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_8.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-form",
+    "path": "",
+    "label": "string:unit_cube",
+    "value": "unit_cube",
+    "json": "unit_cube"
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_9",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_9.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-form",
+    "path": "",
+    "label": "string:minecraft:paletter_unknown",
+    "value": "minecraft:paletter_unknown",
+    "json": "minecraft:paletter_unknown"
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_10",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_10.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-form",
+    "path": "",
+    "label": "array<object>:[]",
+    "value": [],
+    "json": []
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_11",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_11.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-form",
+    "path": "",
+    "label": "array<object>:[32x]",
+    "value": [
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {}
+    ],
+    "json": [
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {}
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_12",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_12.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-form",
+    "path": "",
+    "label": "array<object>:[33x]",
+    "value": [
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {}
+    ],
+    "json": [
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {}
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_13",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_13.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-form",
+    "path": "",
+    "label": "array<object>:[1]",
+    "value": [
+      {}
+    ],
+    "json": [
+      {}
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_14",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_14.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-form",
+    "path": "",
+    "label": "array<object>:[2]",
+    "value": [
+      {},
+      {}
+    ],
+    "json": [
+      {},
+      {}
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_15",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_15.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-form",
+    "path": "",
+    "label": "object:{}",
+    "value": {},
+    "json": {}
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_16",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_16.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].max",
+    "label": "vec3:1,2",
+    "value": [
+      1,
+      2
+    ],
+    "json": [
+      {
+        "max": [
+          1,
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_17",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_17.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].max",
+    "label": "vec3:1,2,3,4",
+    "value": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "json": [
+      {
+        "max": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_18",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_18.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].max",
+    "label": "vec3:1,2,3",
+    "value": [
+      1,
+      2,
+      3
+    ],
+    "json": [
+      {
+        "max": [
+          1,
+          2,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_19",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_19.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].max",
+    "label": "vec3:-4,5.5,0",
+    "value": [
+      -4,
+      5.5,
+      0
+    ],
+    "json": [
+      {
+        "max": [
+          -4,
+          5.5,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_20",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_20.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].max",
+    "label": "vec3:0,0,0",
+    "value": [
+      0,
+      0,
+      0
+    ],
+    "json": [
+      {
+        "max": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_21",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_21.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].max",
+    "label": "vec3:16,16,16",
+    "value": [
+      16,
+      16,
+      16
+    ],
+    "json": [
+      {
+        "max": [
+          16,
+          16,
+          16
+        ]
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_22",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_22.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].max",
+    "label": "vec3:-2,1,1",
+    "value": [
+      -2,
+      1,
+      1
+    ],
+    "json": [
+      {
+        "max": [
+          -2,
+          1,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_23",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_23.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].max",
+    "label": "object:{}",
+    "value": {},
+    "json": [
+      {
+        "max": {}
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_24",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_24.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].min",
+    "label": "vec3:1,2",
+    "value": [
+      1,
+      2
+    ],
+    "json": [
+      {
+        "min": [
+          1,
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_25",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_25.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].min",
+    "label": "vec3:1,2,3,4",
+    "value": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "json": [
+      {
+        "min": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_26",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_26.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].min",
+    "label": "vec3:1,2,3",
+    "value": [
+      1,
+      2,
+      3
+    ],
+    "json": [
+      {
+        "min": [
+          1,
+          2,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_27",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_27.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].min",
+    "label": "vec3:-4,5.5,0",
+    "value": [
+      -4,
+      5.5,
+      0
+    ],
+    "json": [
+      {
+        "min": [
+          -4,
+          5.5,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_28",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_28.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].min",
+    "label": "vec3:0,0,0",
+    "value": [
+      0,
+      0,
+      0
+    ],
+    "json": [
+      {
+        "min": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_29",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_29.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].min",
+    "label": "vec3:16,16,16",
+    "value": [
+      16,
+      16,
+      16
+    ],
+    "json": [
+      {
+        "min": [
+          16,
+          16,
+          16
+        ]
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_30",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_30.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].min",
+    "label": "vec3:-2,1,1",
+    "value": [
+      -2,
+      1,
+      1
+    ],
+    "json": [
+      {
+        "min": [
+          -2,
+          1,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_31",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_31.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].min",
+    "label": "object:{}",
+    "value": {},
+    "json": [
+      {
+        "min": {}
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_32",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_32.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].max.x",
+    "label": "number:0",
+    "value": 0,
+    "json": [
+      {
+        "max": {
+          "x": 0
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_33",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_33.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].max.x",
+    "label": "number:0.5",
+    "value": 0.5,
+    "json": [
+      {
+        "max": {
+          "x": 0.5
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_34",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_34.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].max.x",
+    "label": "number:1",
+    "value": 1,
+    "json": [
+      {
+        "max": {
+          "x": 1
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_35",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_35.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].max.x",
+    "label": "number:2.25",
+    "value": 2.25,
+    "json": [
+      {
+        "max": {
+          "x": 2.25
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_36",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_36.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].max.x",
+    "label": "number:30",
+    "value": 30,
+    "json": [
+      {
+        "max": {
+          "x": 30
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_37",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_37.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].max.x",
+    "label": "number:-1",
+    "value": -1,
+    "json": [
+      {
+        "max": {
+          "x": -1
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_38",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_38.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].max.x",
+    "label": "number:90",
+    "value": 90,
+    "json": [
+      {
+        "max": {
+          "x": 90
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_39",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_39.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].max.x",
+    "label": "number:-90",
+    "value": -90,
+    "json": [
+      {
+        "max": {
+          "x": -90
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_40",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_40.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].max.x",
+    "label": "number:450",
+    "value": 450,
+    "json": [
+      {
+        "max": {
+          "x": 450
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_41",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_41.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].max.x",
+    "label": "number:45",
+    "value": 45,
+    "json": [
+      {
+        "max": {
+          "x": 45
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_42",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_42.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].max.y",
+    "label": "number:0",
+    "value": 0,
+    "json": [
+      {
+        "max": {
+          "y": 0
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_43",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_43.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].max.y",
+    "label": "number:0.5",
+    "value": 0.5,
+    "json": [
+      {
+        "max": {
+          "y": 0.5
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_44",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_44.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].max.y",
+    "label": "number:1",
+    "value": 1,
+    "json": [
+      {
+        "max": {
+          "y": 1
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_45",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_45.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].max.y",
+    "label": "number:2.25",
+    "value": 2.25,
+    "json": [
+      {
+        "max": {
+          "y": 2.25
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_46",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_46.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].max.y",
+    "label": "number:30",
+    "value": 30,
+    "json": [
+      {
+        "max": {
+          "y": 30
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_47",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_47.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].max.y",
+    "label": "number:-1",
+    "value": -1,
+    "json": [
+      {
+        "max": {
+          "y": -1
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_48",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_48.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].max.y",
+    "label": "number:90",
+    "value": 90,
+    "json": [
+      {
+        "max": {
+          "y": 90
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_49",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_49.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].max.y",
+    "label": "number:-90",
+    "value": -90,
+    "json": [
+      {
+        "max": {
+          "y": -90
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_50",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_50.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].max.y",
+    "label": "number:450",
+    "value": 450,
+    "json": [
+      {
+        "max": {
+          "y": 450
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_51",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_51.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].max.y",
+    "label": "number:45",
+    "value": 45,
+    "json": [
+      {
+        "max": {
+          "y": 45
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_52",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_52.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].max.z",
+    "label": "number:0",
+    "value": 0,
+    "json": [
+      {
+        "max": {
+          "z": 0
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_53",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_53.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].max.z",
+    "label": "number:0.5",
+    "value": 0.5,
+    "json": [
+      {
+        "max": {
+          "z": 0.5
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_54",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_54.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].max.z",
+    "label": "number:1",
+    "value": 1,
+    "json": [
+      {
+        "max": {
+          "z": 1
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_55",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_55.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].max.z",
+    "label": "number:2.25",
+    "value": 2.25,
+    "json": [
+      {
+        "max": {
+          "z": 2.25
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_56",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_56.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].max.z",
+    "label": "number:30",
+    "value": 30,
+    "json": [
+      {
+        "max": {
+          "z": 30
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_57",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_57.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].max.z",
+    "label": "number:-1",
+    "value": -1,
+    "json": [
+      {
+        "max": {
+          "z": -1
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_58",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_58.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].max.z",
+    "label": "number:90",
+    "value": 90,
+    "json": [
+      {
+        "max": {
+          "z": 90
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_59",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_59.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].max.z",
+    "label": "number:-90",
+    "value": -90,
+    "json": [
+      {
+        "max": {
+          "z": -90
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_60",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_60.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].max.z",
+    "label": "number:450",
+    "value": 450,
+    "json": [
+      {
+        "max": {
+          "z": 450
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_61",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_61.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].max.z",
+    "label": "number:45",
+    "value": 45,
+    "json": [
+      {
+        "max": {
+          "z": 45
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_62",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_62.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].min.x",
+    "label": "number:0",
+    "value": 0,
+    "json": [
+      {
+        "min": {
+          "x": 0
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_63",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_63.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].min.x",
+    "label": "number:0.5",
+    "value": 0.5,
+    "json": [
+      {
+        "min": {
+          "x": 0.5
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_64",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_64.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].min.x",
+    "label": "number:1",
+    "value": 1,
+    "json": [
+      {
+        "min": {
+          "x": 1
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_65",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_65.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].min.x",
+    "label": "number:2.25",
+    "value": 2.25,
+    "json": [
+      {
+        "min": {
+          "x": 2.25
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_66",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_66.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].min.x",
+    "label": "number:30",
+    "value": 30,
+    "json": [
+      {
+        "min": {
+          "x": 30
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_67",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_67.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].min.x",
+    "label": "number:-1",
+    "value": -1,
+    "json": [
+      {
+        "min": {
+          "x": -1
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_68",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_68.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].min.x",
+    "label": "number:90",
+    "value": 90,
+    "json": [
+      {
+        "min": {
+          "x": 90
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_69",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_69.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].min.x",
+    "label": "number:-90",
+    "value": -90,
+    "json": [
+      {
+        "min": {
+          "x": -90
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_70",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_70.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].min.x",
+    "label": "number:450",
+    "value": 450,
+    "json": [
+      {
+        "min": {
+          "x": 450
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_71",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_71.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].min.x",
+    "label": "number:45",
+    "value": 45,
+    "json": [
+      {
+        "min": {
+          "x": 45
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_72",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_72.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].min.y",
+    "label": "number:0",
+    "value": 0,
+    "json": [
+      {
+        "min": {
+          "y": 0
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_73",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_73.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].min.y",
+    "label": "number:0.5",
+    "value": 0.5,
+    "json": [
+      {
+        "min": {
+          "y": 0.5
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_74",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_74.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].min.y",
+    "label": "number:1",
+    "value": 1,
+    "json": [
+      {
+        "min": {
+          "y": 1
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_75",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_75.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].min.y",
+    "label": "number:2.25",
+    "value": 2.25,
+    "json": [
+      {
+        "min": {
+          "y": 2.25
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_76",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_76.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].min.y",
+    "label": "number:30",
+    "value": 30,
+    "json": [
+      {
+        "min": {
+          "y": 30
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_77",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_77.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].min.y",
+    "label": "number:-1",
+    "value": -1,
+    "json": [
+      {
+        "min": {
+          "y": -1
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_78",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_78.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].min.y",
+    "label": "number:90",
+    "value": 90,
+    "json": [
+      {
+        "min": {
+          "y": 90
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_79",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_79.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].min.y",
+    "label": "number:-90",
+    "value": -90,
+    "json": [
+      {
+        "min": {
+          "y": -90
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_80",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_80.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].min.y",
+    "label": "number:450",
+    "value": 450,
+    "json": [
+      {
+        "min": {
+          "y": 450
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_81",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_81.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].min.y",
+    "label": "number:45",
+    "value": 45,
+    "json": [
+      {
+        "min": {
+          "y": 45
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_82",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_82.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].min.z",
+    "label": "number:0",
+    "value": 0,
+    "json": [
+      {
+        "min": {
+          "z": 0
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_83",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_83.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].min.z",
+    "label": "number:0.5",
+    "value": 0.5,
+    "json": [
+      {
+        "min": {
+          "z": 0.5
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_84",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_84.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].min.z",
+    "label": "number:1",
+    "value": 1,
+    "json": [
+      {
+        "min": {
+          "z": 1
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_85",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_85.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].min.z",
+    "label": "number:2.25",
+    "value": 2.25,
+    "json": [
+      {
+        "min": {
+          "z": 2.25
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_86",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_86.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].min.z",
+    "label": "number:30",
+    "value": 30,
+    "json": [
+      {
+        "min": {
+          "z": 30
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_87",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_87.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].min.z",
+    "label": "number:-1",
+    "value": -1,
+    "json": [
+      {
+        "min": {
+          "z": -1
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_88",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_88.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].min.z",
+    "label": "number:90",
+    "value": 90,
+    "json": [
+      {
+        "min": {
+          "z": 90
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_89",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_89.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].min.z",
+    "label": "number:-90",
+    "value": -90,
+    "json": [
+      {
+        "min": {
+          "z": -90
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_90",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_90.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].min.z",
+    "label": "number:450",
+    "value": 450,
+    "json": [
+      {
+        "min": {
+          "z": 450
+        }
+      }
+    ]
+  },
+  {
+    "identifier": "paletter:b_collision_box_v1_26_70_91",
+    "kind": "block",
+    "file": "blocks/b_collision_box_v1_26_70_91.json",
+    "component": "block:minecraft:collision_box@1.26.70",
+    "role": "newer-field",
+    "path": "[].min.z",
+    "label": "number:45",
+    "value": 45,
+    "json": [
+      {
+        "min": {
+          "z": 45
+        }
+      }
+    ]
+  },
+  {
     "identifier": "paletter:b_connection_rule_1",
     "kind": "block",
     "file": "blocks/b_connection_rule_1.json",
@@ -5974,6 +7652,668 @@
         }
       ],
       "seconds_to_destroy": 30
+    }
+  },
+  {
+    "identifier": "paletter:b_destructible_by_mining_v1_26_70_1",
+    "kind": "block",
+    "file": "blocks/b_destructible_by_mining_v1_26_70_1.json",
+    "component": "block:minecraft:destructible_by_mining@1.26.70",
+    "role": "newer-control",
+    "path": "",
+    "label": "control"
+  },
+  {
+    "identifier": "paletter:b_destructible_by_mining_v1_26_70_2",
+    "kind": "block",
+    "file": "blocks/b_destructible_by_mining_v1_26_70_2.json",
+    "component": "block:minecraft:destructible_by_mining@1.26.70",
+    "role": "newer-base",
+    "path": "",
+    "label": "base",
+    "json": {
+      "base_time_to_destroy": 0,
+      "item_specific_speeds": [
+        {
+          "destroy_speed": 1.5,
+          "item": "minecraft:iron_pickaxe"
+        }
+      ]
+    }
+  },
+  {
+    "identifier": "paletter:b_destructible_by_mining_v1_26_70_3",
+    "kind": "block",
+    "file": "blocks/b_destructible_by_mining_v1_26_70_3.json",
+    "component": "block:minecraft:destructible_by_mining@1.26.70",
+    "role": "newer-form",
+    "path": "",
+    "label": "boolean:true",
+    "value": true,
+    "json": true
+  },
+  {
+    "identifier": "paletter:b_destructible_by_mining_v1_26_70_4",
+    "kind": "block",
+    "file": "blocks/b_destructible_by_mining_v1_26_70_4.json",
+    "component": "block:minecraft:destructible_by_mining@1.26.70",
+    "role": "newer-form",
+    "path": "",
+    "label": "boolean:false",
+    "value": false,
+    "json": false
+  },
+  {
+    "identifier": "paletter:b_destructible_by_mining_v1_26_70_5",
+    "kind": "block",
+    "file": "blocks/b_destructible_by_mining_v1_26_70_5.json",
+    "component": "block:minecraft:destructible_by_mining@1.26.70",
+    "role": "newer-omit",
+    "path": "base_time_to_destroy",
+    "label": "omitted",
+    "json": {
+      "item_specific_speeds": [
+        {
+          "destroy_speed": 1.5,
+          "item": "minecraft:iron_pickaxe"
+        }
+      ]
+    }
+  },
+  {
+    "identifier": "paletter:b_destructible_by_mining_v1_26_70_6",
+    "kind": "block",
+    "file": "blocks/b_destructible_by_mining_v1_26_70_6.json",
+    "component": "block:minecraft:destructible_by_mining@1.26.70",
+    "role": "newer-field",
+    "path": "base_time_to_destroy",
+    "label": "number:0",
+    "value": 0,
+    "json": {
+      "base_time_to_destroy": 0,
+      "item_specific_speeds": [
+        {
+          "destroy_speed": 1.5,
+          "item": "minecraft:iron_pickaxe"
+        }
+      ]
+    }
+  },
+  {
+    "identifier": "paletter:b_destructible_by_mining_v1_26_70_7",
+    "kind": "block",
+    "file": "blocks/b_destructible_by_mining_v1_26_70_7.json",
+    "component": "block:minecraft:destructible_by_mining@1.26.70",
+    "role": "newer-field",
+    "path": "base_time_to_destroy",
+    "label": "number:-1",
+    "value": -1,
+    "json": {
+      "base_time_to_destroy": -1,
+      "item_specific_speeds": [
+        {
+          "destroy_speed": 1.5,
+          "item": "minecraft:iron_pickaxe"
+        }
+      ]
+    }
+  },
+  {
+    "identifier": "paletter:b_destructible_by_mining_v1_26_70_8",
+    "kind": "block",
+    "file": "blocks/b_destructible_by_mining_v1_26_70_8.json",
+    "component": "block:minecraft:destructible_by_mining@1.26.70",
+    "role": "newer-field",
+    "path": "base_time_to_destroy",
+    "label": "number:0.5",
+    "value": 0.5,
+    "json": {
+      "base_time_to_destroy": 0.5,
+      "item_specific_speeds": [
+        {
+          "destroy_speed": 1.5,
+          "item": "minecraft:iron_pickaxe"
+        }
+      ]
+    }
+  },
+  {
+    "identifier": "paletter:b_destructible_by_mining_v1_26_70_9",
+    "kind": "block",
+    "file": "blocks/b_destructible_by_mining_v1_26_70_9.json",
+    "component": "block:minecraft:destructible_by_mining@1.26.70",
+    "role": "newer-field",
+    "path": "base_time_to_destroy",
+    "label": "number:1",
+    "value": 1,
+    "json": {
+      "base_time_to_destroy": 1,
+      "item_specific_speeds": [
+        {
+          "destroy_speed": 1.5,
+          "item": "minecraft:iron_pickaxe"
+        }
+      ]
+    }
+  },
+  {
+    "identifier": "paletter:b_destructible_by_mining_v1_26_70_10",
+    "kind": "block",
+    "file": "blocks/b_destructible_by_mining_v1_26_70_10.json",
+    "component": "block:minecraft:destructible_by_mining@1.26.70",
+    "role": "newer-field",
+    "path": "base_time_to_destroy",
+    "label": "number:2.25",
+    "value": 2.25,
+    "json": {
+      "base_time_to_destroy": 2.25,
+      "item_specific_speeds": [
+        {
+          "destroy_speed": 1.5,
+          "item": "minecraft:iron_pickaxe"
+        }
+      ]
+    }
+  },
+  {
+    "identifier": "paletter:b_destructible_by_mining_v1_26_70_11",
+    "kind": "block",
+    "file": "blocks/b_destructible_by_mining_v1_26_70_11.json",
+    "component": "block:minecraft:destructible_by_mining@1.26.70",
+    "role": "newer-field",
+    "path": "base_time_to_destroy",
+    "label": "number:30",
+    "value": 30,
+    "json": {
+      "base_time_to_destroy": 30,
+      "item_specific_speeds": [
+        {
+          "destroy_speed": 1.5,
+          "item": "minecraft:iron_pickaxe"
+        }
+      ]
+    }
+  },
+  {
+    "identifier": "paletter:b_destructible_by_mining_v1_26_70_12",
+    "kind": "block",
+    "file": "blocks/b_destructible_by_mining_v1_26_70_12.json",
+    "component": "block:minecraft:destructible_by_mining@1.26.70",
+    "role": "newer-omit",
+    "path": "item_specific_speeds",
+    "label": "omitted",
+    "json": {
+      "base_time_to_destroy": 0
+    }
+  },
+  {
+    "identifier": "paletter:b_destructible_by_mining_v1_26_70_13",
+    "kind": "block",
+    "file": "blocks/b_destructible_by_mining_v1_26_70_13.json",
+    "component": "block:minecraft:destructible_by_mining@1.26.70",
+    "role": "newer-field",
+    "path": "item_specific_speeds",
+    "label": "array<object>:[]",
+    "value": [],
+    "json": {
+      "base_time_to_destroy": 0,
+      "item_specific_speeds": []
+    }
+  },
+  {
+    "identifier": "paletter:b_destructible_by_mining_v1_26_70_14",
+    "kind": "block",
+    "file": "blocks/b_destructible_by_mining_v1_26_70_14.json",
+    "component": "block:minecraft:destructible_by_mining@1.26.70",
+    "role": "newer-field",
+    "path": "item_specific_speeds",
+    "label": "array<object>:[1]",
+    "value": [
+      {
+        "destroy_speed": 1.5,
+        "item": "minecraft:iron_pickaxe"
+      }
+    ],
+    "json": {
+      "base_time_to_destroy": 0,
+      "item_specific_speeds": [
+        {
+          "destroy_speed": 1.5,
+          "item": "minecraft:iron_pickaxe"
+        }
+      ]
+    }
+  },
+  {
+    "identifier": "paletter:b_destructible_by_mining_v1_26_70_15",
+    "kind": "block",
+    "file": "blocks/b_destructible_by_mining_v1_26_70_15.json",
+    "component": "block:minecraft:destructible_by_mining@1.26.70",
+    "role": "newer-field",
+    "path": "item_specific_speeds",
+    "label": "array<object>:[2]",
+    "value": [
+      {
+        "destroy_speed": 1.5,
+        "item": "minecraft:iron_pickaxe"
+      },
+      {
+        "destroy_speed": 1.5,
+        "item": "minecraft:iron_pickaxe"
+      }
+    ],
+    "json": {
+      "base_time_to_destroy": 0,
+      "item_specific_speeds": [
+        {
+          "destroy_speed": 1.5,
+          "item": "minecraft:iron_pickaxe"
+        },
+        {
+          "destroy_speed": 1.5,
+          "item": "minecraft:iron_pickaxe"
+        }
+      ]
+    }
+  },
+  {
+    "identifier": "paletter:b_destructible_by_mining_v1_26_70_16",
+    "kind": "block",
+    "file": "blocks/b_destructible_by_mining_v1_26_70_16.json",
+    "component": "block:minecraft:destructible_by_mining@1.26.70",
+    "role": "newer-omit",
+    "path": "item_specific_speeds[].destroy_speed",
+    "label": "omitted",
+    "json": {
+      "base_time_to_destroy": 0,
+      "item_specific_speeds": [
+        {
+          "item": "minecraft:iron_pickaxe"
+        }
+      ]
+    }
+  },
+  {
+    "identifier": "paletter:b_destructible_by_mining_v1_26_70_17",
+    "kind": "block",
+    "file": "blocks/b_destructible_by_mining_v1_26_70_17.json",
+    "component": "block:minecraft:destructible_by_mining@1.26.70",
+    "role": "newer-field",
+    "path": "item_specific_speeds[].destroy_speed",
+    "label": "number:0",
+    "value": 0,
+    "json": {
+      "base_time_to_destroy": 0,
+      "item_specific_speeds": [
+        {
+          "destroy_speed": 0,
+          "item": "minecraft:iron_pickaxe"
+        }
+      ]
+    }
+  },
+  {
+    "identifier": "paletter:b_destructible_by_mining_v1_26_70_18",
+    "kind": "block",
+    "file": "blocks/b_destructible_by_mining_v1_26_70_18.json",
+    "component": "block:minecraft:destructible_by_mining@1.26.70",
+    "role": "newer-field",
+    "path": "item_specific_speeds[].destroy_speed",
+    "label": "number:0.5",
+    "value": 0.5,
+    "json": {
+      "base_time_to_destroy": 0,
+      "item_specific_speeds": [
+        {
+          "destroy_speed": 0.5,
+          "item": "minecraft:iron_pickaxe"
+        }
+      ]
+    }
+  },
+  {
+    "identifier": "paletter:b_destructible_by_mining_v1_26_70_19",
+    "kind": "block",
+    "file": "blocks/b_destructible_by_mining_v1_26_70_19.json",
+    "component": "block:minecraft:destructible_by_mining@1.26.70",
+    "role": "newer-field",
+    "path": "item_specific_speeds[].destroy_speed",
+    "label": "number:1",
+    "value": 1,
+    "json": {
+      "base_time_to_destroy": 0,
+      "item_specific_speeds": [
+        {
+          "destroy_speed": 1,
+          "item": "minecraft:iron_pickaxe"
+        }
+      ]
+    }
+  },
+  {
+    "identifier": "paletter:b_destructible_by_mining_v1_26_70_20",
+    "kind": "block",
+    "file": "blocks/b_destructible_by_mining_v1_26_70_20.json",
+    "component": "block:minecraft:destructible_by_mining@1.26.70",
+    "role": "newer-field",
+    "path": "item_specific_speeds[].destroy_speed",
+    "label": "number:2.25",
+    "value": 2.25,
+    "json": {
+      "base_time_to_destroy": 0,
+      "item_specific_speeds": [
+        {
+          "destroy_speed": 2.25,
+          "item": "minecraft:iron_pickaxe"
+        }
+      ]
+    }
+  },
+  {
+    "identifier": "paletter:b_destructible_by_mining_v1_26_70_21",
+    "kind": "block",
+    "file": "blocks/b_destructible_by_mining_v1_26_70_21.json",
+    "component": "block:minecraft:destructible_by_mining@1.26.70",
+    "role": "newer-field",
+    "path": "item_specific_speeds[].destroy_speed",
+    "label": "number:30",
+    "value": 30,
+    "json": {
+      "base_time_to_destroy": 0,
+      "item_specific_speeds": [
+        {
+          "destroy_speed": 30,
+          "item": "minecraft:iron_pickaxe"
+        }
+      ]
+    }
+  },
+  {
+    "identifier": "paletter:b_destructible_by_mining_v1_26_70_22",
+    "kind": "block",
+    "file": "blocks/b_destructible_by_mining_v1_26_70_22.json",
+    "component": "block:minecraft:destructible_by_mining@1.26.70",
+    "role": "newer-field",
+    "path": "item_specific_speeds[].destroy_speed",
+    "label": "number:-1",
+    "value": -1,
+    "json": {
+      "base_time_to_destroy": 0,
+      "item_specific_speeds": [
+        {
+          "destroy_speed": -1,
+          "item": "minecraft:iron_pickaxe"
+        }
+      ]
+    }
+  },
+  {
+    "identifier": "paletter:b_destructible_by_mining_v1_26_70_23",
+    "kind": "block",
+    "file": "blocks/b_destructible_by_mining_v1_26_70_23.json",
+    "component": "block:minecraft:destructible_by_mining@1.26.70",
+    "role": "newer-omit",
+    "path": "item_specific_speeds[].item",
+    "label": "omitted",
+    "json": {
+      "base_time_to_destroy": 0,
+      "item_specific_speeds": [
+        {
+          "destroy_speed": 1.5
+        }
+      ]
+    }
+  },
+  {
+    "identifier": "paletter:b_destructible_by_mining_v1_26_70_24",
+    "kind": "block",
+    "file": "blocks/b_destructible_by_mining_v1_26_70_24.json",
+    "component": "block:minecraft:destructible_by_mining@1.26.70",
+    "role": "newer-field",
+    "path": "item_specific_speeds[].item",
+    "label": "map<string>:{}",
+    "value": {},
+    "json": {
+      "base_time_to_destroy": 0,
+      "item_specific_speeds": [
+        {
+          "destroy_speed": 1.5,
+          "item": {}
+        }
+      ]
+    }
+  },
+  {
+    "identifier": "paletter:b_destructible_by_mining_v1_26_70_25",
+    "kind": "block",
+    "file": "blocks/b_destructible_by_mining_v1_26_70_25.json",
+    "component": "block:minecraft:destructible_by_mining@1.26.70",
+    "role": "newer-field",
+    "path": "item_specific_speeds[].item",
+    "label": "map<string>:{1}",
+    "value": {
+      "paletter:k": "minecraft:stick"
+    },
+    "json": {
+      "base_time_to_destroy": 0,
+      "item_specific_speeds": [
+        {
+          "destroy_speed": 1.5,
+          "item": {
+            "paletter:k": "minecraft:stick"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "identifier": "paletter:b_destructible_by_mining_v1_26_70_26",
+    "kind": "block",
+    "file": "blocks/b_destructible_by_mining_v1_26_70_26.json",
+    "component": "block:minecraft:destructible_by_mining@1.26.70",
+    "role": "newer-field",
+    "path": "item_specific_speeds[].item",
+    "label": "map<string>:{2}",
+    "value": {
+      "paletter:k": "minecraft:stick",
+      "paletter:k_2": "minecraft:stick"
+    },
+    "json": {
+      "base_time_to_destroy": 0,
+      "item_specific_speeds": [
+        {
+          "destroy_speed": 1.5,
+          "item": {
+            "paletter:k": "minecraft:stick",
+            "paletter:k_2": "minecraft:stick"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "identifier": "paletter:b_destructible_by_mining_v1_26_70_27",
+    "kind": "block",
+    "file": "blocks/b_destructible_by_mining_v1_26_70_27.json",
+    "component": "block:minecraft:destructible_by_mining@1.26.70",
+    "role": "newer-field",
+    "path": "item_specific_speeds[].item",
+    "label": "map<string>:{unknown key}",
+    "value": {
+      "paletter_unknown": "minecraft:stick"
+    },
+    "json": {
+      "base_time_to_destroy": 0,
+      "item_specific_speeds": [
+        {
+          "destroy_speed": 1.5,
+          "item": {
+            "paletter_unknown": "minecraft:stick"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "identifier": "paletter:b_destructible_by_mining_v1_26_70_28",
+    "kind": "block",
+    "file": "blocks/b_destructible_by_mining_v1_26_70_28.json",
+    "component": "block:minecraft:destructible_by_mining@1.26.70",
+    "role": "newer-field",
+    "path": "item_specific_speeds[].item",
+    "label": "array<object>:[]",
+    "value": [],
+    "json": {
+      "base_time_to_destroy": 0,
+      "item_specific_speeds": [
+        {
+          "destroy_speed": 1.5,
+          "item": []
+        }
+      ]
+    }
+  },
+  {
+    "identifier": "paletter:b_destructible_by_mining_v1_26_70_29",
+    "kind": "block",
+    "file": "blocks/b_destructible_by_mining_v1_26_70_29.json",
+    "component": "block:minecraft:destructible_by_mining@1.26.70",
+    "role": "newer-field",
+    "path": "item_specific_speeds[].item",
+    "label": "array<object>:[1]",
+    "value": [
+      {}
+    ],
+    "json": {
+      "base_time_to_destroy": 0,
+      "item_specific_speeds": [
+        {
+          "destroy_speed": 1.5,
+          "item": [
+            {}
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "identifier": "paletter:b_destructible_by_mining_v1_26_70_30",
+    "kind": "block",
+    "file": "blocks/b_destructible_by_mining_v1_26_70_30.json",
+    "component": "block:minecraft:destructible_by_mining@1.26.70",
+    "role": "newer-field",
+    "path": "item_specific_speeds[].item",
+    "label": "array<object>:[2]",
+    "value": [
+      {},
+      {}
+    ],
+    "json": {
+      "base_time_to_destroy": 0,
+      "item_specific_speeds": [
+        {
+          "destroy_speed": 1.5,
+          "item": [
+            {},
+            {}
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "identifier": "paletter:b_destructible_by_mining_v1_26_70_31",
+    "kind": "block",
+    "file": "blocks/b_destructible_by_mining_v1_26_70_31.json",
+    "component": "block:minecraft:destructible_by_mining@1.26.70",
+    "role": "newer-field",
+    "path": "item_specific_speeds[].item",
+    "label": "string:minecraft:iron_pickaxe",
+    "value": "minecraft:iron_pickaxe",
+    "json": {
+      "base_time_to_destroy": 0,
+      "item_specific_speeds": [
+        {
+          "destroy_speed": 1.5,
+          "item": "minecraft:iron_pickaxe"
+        }
+      ]
+    }
+  },
+  {
+    "identifier": "paletter:b_destructible_by_mining_v1_26_70_32",
+    "kind": "block",
+    "file": "blocks/b_destructible_by_mining_v1_26_70_32.json",
+    "component": "block:minecraft:destructible_by_mining@1.26.70",
+    "role": "newer-field",
+    "path": "item_specific_speeds[].item",
+    "label": "string:minecraft:diamond",
+    "value": "minecraft:diamond",
+    "json": {
+      "base_time_to_destroy": 0,
+      "item_specific_speeds": [
+        {
+          "destroy_speed": 1.5,
+          "item": "minecraft:diamond"
+        }
+      ]
+    }
+  },
+  {
+    "identifier": "paletter:b_destructible_by_mining_v1_26_70_33",
+    "kind": "block",
+    "file": "blocks/b_destructible_by_mining_v1_26_70_33.json",
+    "component": "block:minecraft:destructible_by_mining@1.26.70",
+    "role": "newer-field",
+    "path": "item_specific_speeds[].item",
+    "label": "string:",
+    "value": "",
+    "json": {
+      "base_time_to_destroy": 0,
+      "item_specific_speeds": [
+        {
+          "destroy_speed": 1.5,
+          "item": ""
+        }
+      ]
+    }
+  },
+  {
+    "identifier": "paletter:b_destructible_by_mining_v1_26_70_34",
+    "kind": "block",
+    "file": "blocks/b_destructible_by_mining_v1_26_70_34.json",
+    "component": "block:minecraft:destructible_by_mining@1.26.70",
+    "role": "newer-field",
+    "path": "item_specific_speeds[].item",
+    "label": "string:iron_pickaxe",
+    "value": "iron_pickaxe",
+    "json": {
+      "base_time_to_destroy": 0,
+      "item_specific_speeds": [
+        {
+          "destroy_speed": 1.5,
+          "item": "iron_pickaxe"
+        }
+      ]
+    }
+  },
+  {
+    "identifier": "paletter:b_destructible_by_mining_v1_26_70_35",
+    "kind": "block",
+    "file": "blocks/b_destructible_by_mining_v1_26_70_35.json",
+    "component": "block:minecraft:destructible_by_mining@1.26.70",
+    "role": "newer-field",
+    "path": "item_specific_speeds[].item",
+    "label": "string:minecraft:paletter_unknown",
+    "value": "minecraft:paletter_unknown",
+    "json": {
+      "base_time_to_destroy": 0,
+      "item_specific_speeds": [
+        {
+          "destroy_speed": 1.5,
+          "item": "minecraft:paletter_unknown"
+        }
+      ]
     }
   },
   {

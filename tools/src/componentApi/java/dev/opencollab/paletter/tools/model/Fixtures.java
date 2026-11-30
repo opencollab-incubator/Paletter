@@ -113,6 +113,24 @@ public final class Fixtures {
         return schema.formatOf(id);
     }
 
+    /**
+     * The same fixtures for variants written in a newer format: without what BDS said in the content log, which is about the
+     * add-on's own format ({@code base_time_to_destroy} is "unknown" there and is the one required field in 1.26.70).
+     */
+    public Fixtures forNewerFormat(String formatVersion) {
+        return new Fixtures(json, new JsonObject(), keys, schema.forFormat(formatVersion), bdsData);
+    }
+
+    /** The stable formats newer than the add-on's in which the component has other fields ({@link Schema#newerFormats}). */
+    public List<String> newerFormats(String id) {
+        return schema.newerFormats(id);
+    }
+
+    /** The component as the schema has it in a format, for the variants written in it ({@link Schema#componentAt}). */
+    public Component componentAt(Component c, String format) {
+        return schema.forFormat(format).componentAt(c);
+    }
+
     /** The build of the schema these fixtures merge, or null. */
     public String schemaBuild() {
         return schema == Schema.NONE ? null : schema.build();

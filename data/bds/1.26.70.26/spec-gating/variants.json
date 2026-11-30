@@ -236,5 +236,27 @@
     "path": "",
     "label": "control 1.26.60",
     "format": "1.26.60"
+  },
+  {
+    "identifier": "paletter:b_climbable_1",
+    "kind": "block",
+    "file": "blocks/b_climbable_1.json",
+    "component": "block:minecraft:climbable",
+    "role": "base",
+    "path": "",
+    "label": "base",
+    "json": {
+      "can_climb": true
+    }
+  },
+  {
+    "identifier": "paletter:b_climbable_2",
+    "kind": "block",
+    "file": "blocks/b_climbable_2.json",
+    "component": "block:minecraft:climbable",
+    "role": "control",
+    "path": "",
+    "label": "control 1.26.60",
+    "format": "1.26.60"
   }
 ]

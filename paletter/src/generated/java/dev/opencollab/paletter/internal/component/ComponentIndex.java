@@ -206,6 +206,7 @@ public final class ComponentIndex {
         keys(ChestObstruction.class, "obstruction_rule", "obstructionRule");
         BLOCK.put("minecraft:climbable", Climbable.class);
         keys(Climbable.class, "can_climb", "canClimb", "can_hold_position_while_sneaking", "canHoldPositionWhileSneaking");
+        GATED.put(Climbable.class, Map.of(2259, "upcoming_creator_features"));
         BLOCK.put("minecraft:collision_box", CollisionBox.class);
         keys(CollisionBox.class);
         keys(CollisionBox.Entry.class, "origin", "origin", "size", "size");

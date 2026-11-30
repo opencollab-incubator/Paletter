@@ -4,7 +4,7 @@
   "protocol": 2259,
   "preview": true,
   "formatVersion": "1.26.60",
-  "resolvedHashes": 2212,
+  "resolvedHashes": 2214,
   "unresolvedHashes": 0,
   "experiments": [
     "data_driven_vanilla_blocks_and_items=true"
