@@ -465,4 +465,15 @@ class SchemaTest {
         JsonObject log = JsonParser.parseString(Files.readString(root.resolve("data/model/bds-feedback.json"))).getAsJsonObject();
         assertEquals(List.of(), schema.disputes(log));
     }
+
+    /** A field whose schema facts include a box bound ({@code within}) can still be disputed, next to that bound. */
+    @Test
+    void aDisputeNextToABoxBound() throws IOException {
+        Path root = Path.of(System.getProperty("paletter.root", ".."));
+        Schema schema = Schema.newest(root.resolve("data/bds"), null).forFormat("1.26.70");
+        JsonObject log = JsonParser.parseString("{\"block:minecraft:collision_box\": {\"\": [\"maxItems 16\"]}}").getAsJsonObject();
+        List<String> disputes = schema.disputes(log);
+        assertEquals(1, disputes.size(), disputes.toString());
+        assertTrue(disputes.get(0).contains("`maxItems 16`") && !disputes.get(0).contains("within"), disputes.get(0));
+    }
 }

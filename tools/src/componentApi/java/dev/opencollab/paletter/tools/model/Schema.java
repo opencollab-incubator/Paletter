@@ -340,6 +340,7 @@ public final class Schema {
             case "step" -> "step";
             case "minItems", "maxItems" -> "items";
             case "values" -> "values";
+            case "within" -> "within";
             default -> null;
         };
     }
@@ -447,7 +448,7 @@ public final class Schema {
                 List<String> facts = feedback.getAsJsonObject(component).getAsJsonArray(path).asList().stream().map(JsonElement::getAsString).toList();
                 for (String fact : disputed(component, path, facts)) {
                     List<String> schema = schemaFacts(node(definition(component), path)).stream()
-                        .filter(f -> family(f).equals(family(fact))).toList();
+                        .filter(f -> family(fact).equals(family(f))).toList();
                     lines.add("| `" + component + "` | " + (path.isEmpty() ? "(whole component)" : "`" + path + "`") + " | `" + String.join("`, `", schema)
                         + "` | `" + fact + "` |");
                 }

@@ -1,6 +1,7 @@
 package dev.opencollab.paletter.tools.importer;
 
 import dev.opencollab.paletter.tools.capture.Runs;
+import dev.opencollab.paletter.tools.capture.addon.FixedAddons;
 import dev.opencollab.paletter.tools.pipeline.UpdateContext;
 import dev.opencollab.paletter.tools.verify.Report;
 import dev.opencollab.paletter.tools.acquire.BdsDistribution;
@@ -131,10 +132,11 @@ public final class ScriptApiStage {
                 ctx.report.action("check whether the BDS schema keywords " + schema.unhandledKeywords()
                     + " carry constraints; if so teach SchemaExtract what they mean, else list them as known and ignored");
             }
-            // What the content log said that the schema contradicts: the add-on tests both until a capture settles it
+            // What the content log said that the schema contradicts, at the format the add-on writes (the log is of that add-on):
+            // the add-on tests both until a capture settles it
             Path feedback = ctx.root.resolve(Layout.MODEL).resolve("bds-feedback.json");
             List<String> disputes = Files.exists(feedback)
-                ? schema.disputes(JsonParser.parseString(Files.readString(feedback, StandardCharsets.UTF_8)).getAsJsonObject()) : List.of();
+                ? schema.forFormat(FixedAddons.FORMAT_VERSION).disputes(JsonParser.parseString(Files.readString(feedback, StandardCharsets.UTF_8)).getAsJsonObject()) : List.of();
             ctx.report.check(disputes.isEmpty() ? Report.Status.PASS : Report.Status.DIFF, "BDS schema vs content log",
                 disputes.isEmpty() ? "agree" : disputes.size() + (disputes.size() == 1 ? " field" : " fields"));
             if (!disputes.isEmpty()) {
