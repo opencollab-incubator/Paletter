@@ -426,7 +426,8 @@ The generated encoders write an overlay only when the palette enables its toggle
 `Palette#experiments` for every layer); with several enabled, the first in toggle order. `ComponentIndex.EXPERIMENT_OVERLAYS` lists
 the toggles of the overlays per window protocol: a palette that requests one enables it though no vanilla content needs it (like a
 gating toggle), and `GATED` adds the components BDS takes only with a toggle. The API follows a window's overlay where BDS takes the
-component only with the toggle, sent, else as server only (`ApiModel.Window#effective`). `ComponentConformanceTest` compiles what each run changed with the run's toggle
+component only with the toggle, sent, else as server only (`ApiModel.Window#effective`). The update report has a table per toggle ("Experiment runs"): the
+components it gates and the wire values it changes. `ComponentConformanceTest` compiles what each run changed with the run's toggle
 enabled and compares it with what BDS sent.
 
 ### Experiment gating of components

@@ -115,6 +115,7 @@ public final class SpecStage {
             ctx.report.action("classify these lines in `SpecCapture.UNATTRIBUTED` or the variant matcher");
         }
         cutValues(out);
+        experimentRuns(out);
         gating(out.resolveSibling("spec-gating"), previous == null ? null : previous.resolveSibling("spec-gating"), runs);
         specChecks(out, spec.summary(), runs);
         SpecDiff.Pairing pairing = previous == null ? null : SpecDiff.pairing(previous, out);
@@ -219,6 +220,22 @@ public final class SpecStage {
                     ctx.report.action("update BlockIdOrder and CreativeOrdering.BDS (BDS changed how it numbers or orders custom blocks; docs/wire-notes.md)");
                 }
             }
+        }
+    }
+
+    /**
+     * What each toggle's experiment run changed: per toggle a short table of the components it gates and the wire values it
+     * changes ({@link ExperimentReport}).
+     */
+    private void experimentRuns(Path spec) {
+        try {
+            Map<String, List<String>> tables = ExperimentReport.tables(spec);
+            long changing = tables.values().stream().filter(table -> table.size() > 1).count();
+            ctx.report.check(Report.Status.INFO, "Experiment runs", tables.isEmpty() ? "none (no current toggle)"
+                : tables.size() + " toggles captured one by one, " + changing + " change the spec add-on: " + String.join(", ", tables.keySet()));
+            tables.forEach((toggle, table) -> ctx.report.evidence("Experiment " + toggle, table));
+        } catch (IOException | RuntimeException e) {
+            ctx.report.check(Report.Status.FAIL, "Experiment runs", "not readable: " + e);
         }
     }
 
