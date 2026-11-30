@@ -100156,6 +100156,91 @@
     }
   },
   {
+    "identifier": "paletter:b_climbable_1",
+    "kind": "block",
+    "file": "blocks/b_climbable_1.json",
+    "component": "block:minecraft:climbable",
+    "role": "control",
+    "path": "",
+    "label": "control"
+  },
+  {
+    "identifier": "paletter:b_climbable_2",
+    "kind": "block",
+    "file": "blocks/b_climbable_2.json",
+    "component": "block:minecraft:climbable",
+    "role": "base",
+    "path": "",
+    "label": "base",
+    "json": {
+      "can_climb": true
+    }
+  },
+  {
+    "identifier": "paletter:b_climbable_3",
+    "kind": "block",
+    "file": "blocks/b_climbable_3.json",
+    "component": "block:minecraft:climbable",
+    "role": "omit",
+    "path": "can_climb",
+    "label": "omitted",
+    "json": {}
+  },
+  {
+    "identifier": "paletter:b_climbable_4",
+    "kind": "block",
+    "file": "blocks/b_climbable_4.json",
+    "component": "block:minecraft:climbable",
+    "role": "field",
+    "path": "can_climb",
+    "label": "boolean:true",
+    "value": true,
+    "json": {
+      "can_climb": true
+    }
+  },
+  {
+    "identifier": "paletter:b_climbable_5",
+    "kind": "block",
+    "file": "blocks/b_climbable_5.json",
+    "component": "block:minecraft:climbable",
+    "role": "field",
+    "path": "can_climb",
+    "label": "boolean:false",
+    "value": false,
+    "json": {
+      "can_climb": false
+    }
+  },
+  {
+    "identifier": "paletter:b_climbable_6",
+    "kind": "block",
+    "file": "blocks/b_climbable_6.json",
+    "component": "block:minecraft:climbable",
+    "role": "field",
+    "path": "can_hold_position_while_sneaking",
+    "label": "boolean:true",
+    "value": true,
+    "json": {
+      "can_climb": true,
+      "can_hold_position_while_sneaking": true
+    }
+  },
+  {
+    "identifier": "paletter:b_climbable_7",
+    "kind": "block",
+    "file": "blocks/b_climbable_7.json",
+    "component": "block:minecraft:climbable",
+    "role": "field",
+    "path": "can_hold_position_while_sneaking",
+    "label": "boolean:false",
+    "value": false,
+    "json": {
+      "can_climb": true,
+      "can_hold_position_while_sneaking": false
+    }
+  },
+  {
     "identifier": "paletter:b_enchantment_power_transmitter_1",
     "kind": "block",
     "file": "blocks/b_enchantment_power_transmitter_1.json",
@@ -100195,6 +100280,25 @@
     "label": "boolean:false",
     "value": false,
     "json": false
+  },
+  {
+    "identifier": "paletter:b_jukebox_playlist_source_1",
+    "kind": "block",
+    "file": "blocks/b_jukebox_playlist_source_1.json",
+    "component": "block:minecraft:jukebox_playlist_source",
+    "role": "control",
+    "path": "",
+    "label": "control"
+  },
+  {
+    "identifier": "paletter:b_jukebox_playlist_source_2",
+    "kind": "block",
+    "file": "blocks/b_jukebox_playlist_source_2.json",
+    "component": "block:minecraft:jukebox_playlist_source",
+    "role": "base",
+    "path": "",
+    "label": "base",
+    "json": {}
   },
   {
     "identifier": "paletter:b_leashable_1",

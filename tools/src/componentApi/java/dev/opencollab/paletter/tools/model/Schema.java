@@ -167,15 +167,48 @@ public final class Schema {
                 chosen = f.getAsString();
             }
         }
-        if (chosen == null) {
-            return null;
+        JsonObject standard = chosen == null ? null : in(kind, name, chosen);
+        if (standard != null) {
+            return standard;
         }
+        // A component that exists only in formats newer than the add-on's is written in the oldest one that has it
+        String own = formatOf(id);
+        return own == null ? null : in(kind, name, own);
+    }
+
+    private JsonObject in(String kind, String name, String format) {
         for (JsonElement definition : json.getAsJsonObject(kind).getAsJsonArray(name)) {
-            if (definition.getAsJsonObject().getAsJsonArray("formats").contains(new com.google.gson.JsonPrimitive(chosen))) {
+            if (definition.getAsJsonObject().getAsJsonArray("formats").contains(new com.google.gson.JsonPrimitive(format))) {
                 return definition.getAsJsonObject();
             }
         }
         return null;
+    }
+
+    /**
+     * The format a component's file must be written in when it is not the add-on's: the oldest format of the schema that has the
+     * component, for a component that none of the formats up to the add-on's has (a 1.26.70 or a beta one next to a 1.26.60 add-on).
+     * Null for every other component, and without a format of the add-on: they use the add-on's own.
+     */
+    public String formatOf(String id) {
+        String kind = kind(id);
+        String name = name(id);
+        if (format == null || !json.has(kind) || !json.getAsJsonObject(kind).has(name)) {
+            return null;
+        }
+        String oldest = null;
+        for (JsonElement definition : json.getAsJsonObject(kind).getAsJsonArray(name)) {
+            for (JsonElement f : definition.getAsJsonObject().getAsJsonArray("formats")) {
+                String candidate = f.getAsString();
+                if (compareVersions(candidate, format) <= 0 && !candidate.equals("beta")) {
+                    return null;
+                }
+                if (oldest == null || compareVersions(candidate, oldest) < 0) {
+                    oldest = candidate;
+                }
+            }
+        }
+        return oldest;
     }
 
     /**
@@ -411,8 +444,26 @@ public final class Schema {
         List<Field> fields = new ArrayList<>();
         addMissing(fields, definition);
         return new Component(id, kind.equals("trait") ? "block" : kind, kind.equals("trait") ? "trait" : "component", name, "active",
-            source() + "BDS has this component in its schema; the creator docs do not list it.", null, null, List.of(),
+            source() + "BDS has this component in its schema; the creator docs do not list it.", null, null, experiments(root),
             types(root, "", definition.getAsJsonObject("fields")), fields, List.of());
+    }
+
+    private static final java.util.regex.Pattern TOGGLE = java.util.regex.Pattern.compile("'([a-z0-9_]+)' experimental toggle");
+
+    /** The experiments a component's runtime constraint names ({@code upcoming_creator_features}), as the docs write them ("Upcoming Creator Features"). */
+    private static List<String> experiments(JsonObject root) {
+        if (!root.has("runtimeConstraint")) {
+            return List.of();
+        }
+        java.util.regex.Matcher m = TOGGLE.matcher(root.get("runtimeConstraint").getAsString());
+        if (!m.find()) {
+            return List.of();
+        }
+        List<String> words = new ArrayList<>();
+        for (String word : m.group(1).split("_")) {
+            words.add(Character.toUpperCase(word.charAt(0)) + word.substring(1));
+        }
+        return List.of(String.join(" ", words));
     }
 
     private Component merge(Component c, JsonObject definition) {

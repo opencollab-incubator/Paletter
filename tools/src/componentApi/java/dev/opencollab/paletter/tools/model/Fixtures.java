@@ -105,6 +105,14 @@ public final class Fixtures {
         return new Fixtures(json, feedback, keys, schema.forFormat(formatVersion), bdsData);
     }
 
+    /**
+     * The format of the file a component is written in when it is not the add-on's ({@link Schema#formatOf}), else null: a
+     * component only newer formats have is written in the oldest one, so the rest of the add-on stays as it is.
+     */
+    public String componentFormat(String id) {
+        return schema.formatOf(id);
+    }
+
     /** The build of the schema these fixtures merge, or null. */
     public String schemaBuild() {
         return schema == Schema.NONE ? null : schema.build();

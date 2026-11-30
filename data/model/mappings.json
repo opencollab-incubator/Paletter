@@ -52,8 +52,8 @@
       "windowProtocol": 2259,
       "dataVersion": "26.70",
       "preview": "26.70",
-      "variants": 4086,
-      "accepted": 3170,
+      "variants": 4095,
+      "accepted": 3178,
       "firstCustomBlockId": 10000,
       "blockItemIdPlusBlockId": 255
     }
@@ -21680,6 +21680,64 @@
         }
       ]
     },
+    "block:minecraft:climbable": {
+      "windows": [
+        {
+          "protocols": [
+            1001,
+            2168,
+            2193,
+            2225
+          ],
+          "status": "absent",
+          "note": "not in the schema of BDS 1.26.36.1, no variant in its add-on"
+        },
+        {
+          "protocols": [
+            2259
+          ],
+          "variants": {
+            "accepted": 5,
+            "rejected": 1
+          },
+          "wire": [
+            "minecraft:climbable"
+          ],
+          "status": "sent",
+          "fields": {
+            "can_climb": {
+              "status": "inferred",
+              "rules": [
+                {
+                  "kind": "identity",
+                  "nbt": "byte",
+                  "tags": [
+                    "type:boolean->byte"
+                  ],
+                  "wire": "minecraft:climbable.can_climb"
+                }
+              ]
+            },
+            "can_hold_position_while_sneaking": {
+              "status": "inferred",
+              "rules": [
+                {
+                  "kind": "identity",
+                  "nbt": "byte",
+                  "tags": [
+                    "type:boolean->byte"
+                  ],
+                  "wire": "minecraft:climbable.can_hold_position_while_sneaking"
+                }
+              ],
+              "whenAbsent": {
+                "minecraft:climbable.can_hold_position_while_sneaking": "0 (byte)"
+              }
+            }
+          }
+        }
+      ]
+    },
     "block:minecraft:enchantment_power_transmitter": {
       "windows": [
         {
@@ -21711,6 +21769,37 @@
             }
           },
           "fields": {}
+        }
+      ]
+    },
+    "block:minecraft:jukebox_playlist_source": {
+      "windows": [
+        {
+          "protocols": [
+            1001,
+            2168,
+            2193,
+            2225
+          ],
+          "status": "absent",
+          "note": "not in the schema of BDS 1.26.36.1, no variant in its add-on"
+        },
+        {
+          "protocols": [
+            2259
+          ],
+          "variants": {
+            "accepted": 1,
+            "rejected": 0
+          },
+          "wire": [
+            "minecraft:jukebox_playlist_source"
+          ],
+          "status": "sent",
+          "fields": {},
+          "constants": {
+            "minecraft:jukebox_playlist_source": "{} (compound)"
+          }
         }
       ]
     },

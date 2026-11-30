@@ -10355,6 +10355,39 @@
         }
       ]
     },
+    "block:minecraft:climbable": {
+      "windows": [
+        {
+          "protocols": [
+            1001,
+            2168,
+            2193,
+            2225
+          ]
+        },
+        {
+          "protocols": [
+            2259
+          ],
+          "fields": {
+            "can_climb": {
+              "accepted": 2,
+              "rejected": 1,
+              "rejectedValues": [
+                "omitted"
+              ],
+              "bdsErrors": [
+                "can_climb: missing required field"
+              ]
+            },
+            "can_hold_position_while_sneaking": {
+              "accepted": 2,
+              "rejected": 0
+            }
+          }
+        }
+      ]
+    },
     "block:minecraft:enchantment_power_transmitter": {
       "windows": [
         {
@@ -10379,6 +10412,23 @@
               "rejected": 0
             }
           }
+        }
+      ]
+    },
+    "block:minecraft:jukebox_playlist_source": {
+      "windows": [
+        {
+          "protocols": [
+            1001,
+            2168,
+            2193,
+            2225
+          ]
+        },
+        {
+          "protocols": [
+            2259
+          ]
         }
       ]
     },

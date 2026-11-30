@@ -349,11 +349,11 @@ public final class AddonGenerator {
             for (Map.Entry<String, String> sameIdentifier : links.identifiers().entrySet()) {
                 JsonPath.set(json, sameIdentifier.getKey(), new JsonPrimitive(identifier));
                 if (!sameIdentifier.getValue().equals(c.kind())) {
-                    companion = companion(sameIdentifier.getValue(), identifier, format == null ? formatVersion : format);
+                    companion = companion(sameIdentifier.getValue(), identifier, format == null ? formatOf(c) : format);
                 }
             }
         }
-        JsonObject definition = definition(c, identifier, json, format == null ? formatVersion : format, namesComponents(role));
+        JsonObject definition = definition(c, identifier, json, format == null ? formatOf(c) : format, namesComponents(role));
         String file = (c.kind().equals("block") ? "blocks/" : "items/") + identifier.substring(NAMESPACE.length() + 1) + ".json";
         Variant variant = new Variant(identifier, c.kind(), file, c.id(), role, path, label, value, json, definition, format,
             links == null ? List.of() : links.paths(), companion);
@@ -475,7 +475,17 @@ public final class AddonGenerator {
      * @param json the component's JSON of the variant ({@code null} for a control without the component)
      */
     public JsonObject definitionOf(String componentId, String identifier, String role, JsonElement json) {
-        return definition(component(componentId), identifier, json, formatVersion, namesComponents(role));
+        Component c = component(componentId);
+        return definition(c, identifier, json, formatOf(c), namesComponents(role));
+    }
+
+    /**
+     * The {@code format_version} of the file of a component: the add-on's, except for a component only a newer format has (BDS
+     * 1.26.70's {@code jukebox_playlist_source}, the beta-only {@code climbable}), which is written in the oldest format that has it.
+     */
+    String formatOf(Component c) {
+        String own = fixtures.componentFormat(c.id());
+        return own != null ? own : formatVersion;
     }
 
     /** Adds the base of a component, which the probes of its keys are compared with. */

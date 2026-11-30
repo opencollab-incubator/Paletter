@@ -1626,6 +1626,7 @@ ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_colli
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_105.json |  -> components -> minecraft:collision_box: Invalid box sizeThe total of each "origin" + "size" pair, must be inside the following limit: Vec3(-8,0,-8) and Vec3(8,24,8)
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_104.json |  -> components -> minecraft:collision_box: invalid numeric value
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_collision_box_104.json |  -> components -> minecraft:collision_box[0] -> size: Expected [x, y, z].
+ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_climbable_3.json |  -> components -> minecraft:climbable -> can_climb: missing required field
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_chest_obstruction_3.json |  -> components -> minecraft:chest_obstruction -> obstruction_rule: This value is bound to 'Chest Obstruction rule' and expects one of the following strings: 'always', 'never', 'shape'. Found: 'paletter_invalid'
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_breathability_7.json |  -> components -> minecraft:breathability: member "minecraft:breathability" is deprecated
 ERROR [Blocks] block_definitions | behavior_packs/paletter_spec | blocks/b_breathability_6.json |  -> components -> minecraft:breathability: member "minecraft:breathability" is deprecated

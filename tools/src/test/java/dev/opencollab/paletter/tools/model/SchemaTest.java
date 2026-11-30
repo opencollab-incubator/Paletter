@@ -229,8 +229,11 @@ class SchemaTest {
         assertEquals(List.of("max 9"), schema.facts("item:minecraft:v", "n", List.of()));
         assertEquals(List.of("max 9"), schema.forFormat("1.26.60").facts("item:minecraft:v", "n", List.of()));
         assertEquals(List.of("max 5"), schema.forFormat("1.26.40").facts("item:minecraft:v", "n", List.of()));
-        // Older than any format it describes: nothing of the schema
-        assertEquals(List.of("max 1"), schema.forFormat("1.20.0").facts("item:minecraft:v", "n", List.of("max 1")));
+        // Older than any format it describes: the component is written in the oldest format that has it
+        assertEquals("1.26.30", schema.forFormat("1.20.0").formatOf("item:minecraft:v"));
+        assertEquals(List.of("max 5"), schema.forFormat("1.20.0").facts("item:minecraft:v", "n", List.of("max 1")));
+        assertNull(schema.forFormat("1.26.60").formatOf("item:minecraft:v"));
+        assertNull(schema.formatOf("item:minecraft:v"));
     }
 
     @Test

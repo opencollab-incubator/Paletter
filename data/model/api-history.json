@@ -6,6 +6,7 @@
     "block:minecraft:block_light_absorption": "BlockLightAbsorption",
     "block:minecraft:block_light_emission": "BlockLightEmission",
     "block:minecraft:chest_obstruction": "ChestObstruction",
+    "block:minecraft:climbable": "Climbable",
     "block:minecraft:collision_box": "CollisionBox",
     "block:minecraft:connection_rule": "ConnectionRule",
     "block:minecraft:crafting_table": "CraftingTable",
@@ -23,6 +24,7 @@
     "block:minecraft:geometry": "Geometry",
     "block:minecraft:instrument_sound": "InstrumentSound",
     "block:minecraft:item_visual": "ItemVisual",
+    "block:minecraft:jukebox_playlist_source": "JukeboxPlaylistSource",
     "block:minecraft:leashable": "Leashable",
     "block:minecraft:light_dampening": "LightDampening",
     "block:minecraft:light_emission": "LightEmission",
@@ -526,6 +528,21 @@
       "wire": [],
       "type": "enum:ObstructionRule",
       "default": "shape"
+    },
+    "block:minecraft:climbable:can_climb": {
+      "name": "canClimb",
+      "wire": [
+        "minecraft:climbable.can_climb"
+      ],
+      "type": "boolean"
+    },
+    "block:minecraft:climbable:can_hold_position_while_sneaking": {
+      "name": "canHoldPositionWhileSneaking",
+      "wire": [
+        "minecraft:climbable.can_hold_position_while_sneaking"
+      ],
+      "type": "boolean",
+      "default": false
     },
     "block:minecraft:collision_box:[].origin": {
       "name": "origin",
