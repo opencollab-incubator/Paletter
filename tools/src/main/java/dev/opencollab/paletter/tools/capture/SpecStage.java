@@ -129,16 +129,7 @@ public final class SpecStage {
             ctx.compared(changes.isEmpty(), "Spec capture values", changes.isEmpty() ? "same as " + earlier + " (" + pairing.variants() + " variants)"
                 : fieldChanges(changes).size() + " field changes in " + byComponent.size() + " components since " + earlier);
             if (!changes.isEmpty()) {
-                List<String> table = new ArrayList<>(List.of("| Component | Field | Before | After | Scope | Experiment |", "|---|---|---|---|---|---|"));
-                List<String> toggles = newToggles(previous, out);
-                fieldChanges(changes).forEach((key, list) -> {
-                    Set<String> components = new java.util.TreeSet<>(list.stream().map(SpecDiff.Change::component).toList());
-                    String component = components.size() == 1 ? "`" + components.iterator().next() + "`" : "";
-                    String scope = components.size() == 1 ? list.size() + " variants" : components.size() + " components, " + list.size() + " variants";
-                    String experiment = components.size() > 1 ? String.join(", ", toggles) : "";
-                    table.add("| " + component + " | `" + key.get(0) + "` | " + cell(key.get(1)) + " | " + cell(key.get(2)) + " | " + scope + " | " + experiment + " |");
-                });
-                ctx.report.evidence("Fields", table);
+                ctx.report.evidence("Fields", fieldTable(changes, newToggles(previous, out)));
                 List<String> components = new ArrayList<>();
                 byComponent.forEach((component, list) -> {
                     String transform = transformOf(component);
@@ -315,6 +306,21 @@ public final class SpecStage {
         changes.forEach(change -> fields.computeIfAbsent(java.util.Arrays.asList(change.path(), change.before(), change.after()),
             k -> new ArrayList<>()).add(change));
         return fields;
+    }
+
+    /**
+     * The Fields table: a row per changed field. A field that changed in several components names their number in the
+     * Component cell (and the experiments that came with it); the Scope cell counts variants.
+     */
+    static List<String> fieldTable(List<SpecDiff.Change> changes, List<String> toggles) {
+        List<String> table = new ArrayList<>(List.of("| Component | Field | Before | After | Scope | Experiment |", "|---|---|---|---|---|---|"));
+        fieldChanges(changes).forEach((key, list) -> {
+            Set<String> components = new java.util.TreeSet<>(list.stream().map(SpecDiff.Change::component).toList());
+            String component = components.size() == 1 ? "`" + components.iterator().next() + "`" : components.size() + " components";
+            String experiment = components.size() > 1 ? String.join(", ", toggles) : "";
+            table.add("| " + component + " | `" + key.get(0) + "` | " + cell(key.get(1)) + " | " + cell(key.get(2)) + " | " + list.size() + " variants | " + experiment + " |");
+        });
+        return table;
     }
 
     private static String cell(String value) {
