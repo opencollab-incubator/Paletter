@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+*.nbt binary
+*.gz binary
+*.jar binary
+# Unmodified copies of BDS's docgen output, kept byte for byte
+tools/src/test/resources/protocol-schema/** -text
