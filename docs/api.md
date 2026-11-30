@@ -496,6 +496,10 @@ A toggle enabled this way is sent where it is current even when it gates no cont
 `allExperiments()` sends only the toggles that gate content. A data source without `experiments.txt` records no statuses:
 `experimentStatuses` is null and `sentExperiments()` (with `applyTo`) throws.
 
+Toggles that change how custom components are encoded (`offhand_parity` turns `allow_off_hand` on) apply together when
+several are enabled. BDS was captured with one toggle on at a time, so where two would set the same value differently the
+palette does not pick one: compiling content with that component fails, naming both toggles.
+
 ## Previews
 
 Preview versions of Bedrock can be bundled next to releases. They are marked `preview` in `versions.txt` (`DataVersion#isPreview()`)

@@ -343,6 +343,72 @@ class ComponentWindowsTest {
         assertFalse(index.contains("BDS_1_150"), index);
     }
 
+    /** A window of 200 with the overlays of two toggles, each the window as BDS sent it with that toggle on. */
+    private static Inputs twoOverlays(JsonObject first, JsonObject second) {
+        return inputs(g -> {
+            JsonObject w = window("on", 200);
+            JsonObject experiments = new JsonObject();
+            experiments.add("first_toggle", first);
+            experiments.add("second_toggle", second);
+            w.add("experiments", experiments);
+            g.add(w);
+        });
+    }
+
+    private static JsonObject overlay(String leaf, String constant) {
+        JsonObject o = ComponentGeneratorTest.json(WIDGET_SIMPLE.formatted(leaf));
+        if (constant != null) {
+            o.add("constants", ComponentGeneratorTest.json("{\"test:gadget.extra\": \"" + constant + "\"}"));
+        }
+        return o;
+    }
+
+    @Test
+    void twoEnabledOverlaysAreMergedNotTheFirstTaken() {
+        // first_toggle moves the value to another leaf, second_toggle adds a constant: with both on, both apply
+        String source = itemWire(twoOverlays(overlay("moved", null), overlay("on", "1 (byte)")));
+        int both = source.indexOf("if (ctx.experiment(\"first_toggle\") && ctx.experiment(\"second_toggle\")) {");
+        int first = source.indexOf("} else if (ctx.experiment(\"first_toggle\")) {");
+        int second = source.indexOf("} else if (ctx.experiment(\"second_toggle\")) {");
+        assertTrue(both >= 0 && both < first && first < second, source);
+        String merged = source.substring(both, first);
+        assertTrue(merged.contains("out.put(\"test:gadget.extra\", (byte) 1)"), merged);
+        assertTrue(merged.contains("\"test:gadget.moved\""), merged);
+        assertFalse(merged.contains("\"test:gadget.on\""), merged);
+        assertFalse(source.contains("throw new IllegalStateException"), source);
+    }
+
+    @Test
+    void twoEnabledOverlaysThatChangeTheSameThingDifferentlyFail() {
+        String source = itemWire(twoOverlays(overlay("on", "1 (byte)"), overlay("on", "2 (byte)")));
+        int both = source.indexOf("if (ctx.experiment(\"first_toggle\") && ctx.experiment(\"second_toggle\")) {");
+        int first = source.indexOf("} else if (ctx.experiment(\"first_toggle\")) {");
+        assertTrue(both >= 0 && both < first, source);
+        assertTrue(source.substring(both, first).contains("throw new IllegalStateException(\"item:test:gadget: the experiments first_toggle and "
+            + "second_toggle change constants.test:gadget.extra differently;"), source);
+        // Each on its own still encodes as BDS sent it
+        assertTrue(source.substring(first).contains("out.put(\"test:gadget.extra\", (byte) 2)"), source);
+    }
+
+    @Test
+    void envelopeOverlaysThatSetALeafDifferentlyFailTogether() {
+        Inputs base = ComponentGeneratorTest.inputs();
+        JsonObject mappings = ComponentGeneratorTest.mappings();
+        mappings.add("envelope", ComponentGeneratorTest.json("""
+            {"item": [{"protocols": [100], "leaves": {"item_properties.size": "1 (int)"}, "experiments": {
+                "a_toggle": {"leaves": {"item_properties.size": "2 (int)", "item_properties.kept": "1 (int)"}},
+                "b_toggle": {"leaves": {"item_properties.size": "3 (int)"}},
+                "c_toggle": {"leaves": {"item_properties.kept": "1 (int)", "item_properties.other": "1 (int)"}}}}],
+             "block": []}"""));
+        String item = Encoders.item(ComponentGenerator.generate(
+            new Inputs(base.components(), base.fixtures(), base.feedback(), mappings, base.transforms(), base.api(), base.since())));
+        assertTrue(item.contains("if (ctx.experiment(\"a_toggle\") && ctx.experiment(\"b_toggle\")) {\n"
+            + "            throw new IllegalStateException(\"the experiments a_toggle and b_toggle change item_properties.size differently;"), item);
+        // The same value from two toggles is no conflict; each enabled overlay is applied
+        assertFalse(item.contains("ctx.experiment(\"a_toggle\") && ctx.experiment(\"c_toggle\")"), item);
+        assertTrue(item.contains("if (ctx.experiment(\"c_toggle\")) {"), item);
+    }
+
     @Test
     void theEnvelopeIsWrittenPerWindowNewestFirst() {
         Inputs base = ComponentGeneratorTest.inputs();

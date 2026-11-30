@@ -440,7 +440,10 @@ BDS takes only with it (the window's own status is then not `sent`). The envelop
 toggles do together is not captured: each run has one on.
 
 The generated encoders write an overlay only when the palette enables its toggle (`WireContext#experiment`, set from
-`Palette#experiments` for every layer); with several enabled, the first in toggle order. `ComponentIndex.EXPERIMENT_OVERLAYS` lists
+`Palette#experiments` for every layer). With several enabled, all of them apply: what each changes against the window (a
+field, a constant leaf or a form of a component's window, a leaf of the envelope) is merged over it (`OverlayMerge`, a branch
+per combination of a window's overlays). What two toggles do together is never captured, so two that change the same one
+differently do not pick one: the encoder throws and the palette fails to compile, naming both toggles. `ComponentIndex.EXPERIMENT_OVERLAYS` lists
 the toggles of the overlays per window protocol: a palette that requests one enables it though no vanilla content needs it (like a
 gating toggle), and `GATED` adds the components BDS takes only with a toggle. The API follows a window's overlay where BDS takes the
 component only with the toggle, sent, else as server only (`ApiModel.Window#effective`). The update report has a table per toggle ("Experiment runs"): the

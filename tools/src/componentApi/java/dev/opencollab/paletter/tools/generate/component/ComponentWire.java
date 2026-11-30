@@ -108,9 +108,11 @@ final class ComponentWire {
     }
 
     /**
-     * The body of a window: with experiment overlays that encode otherwise, a branch per toggle the palette enables (the first
-     * enabled in toggle order; the captures have one toggle on at a time, so what two do together is not known) and the window
-     * itself without them. A component BDS takes only with a toggle is left out without it, with a report entry naming it.
+     * The body of a window: with experiment overlays that encode otherwise, a branch per toggle the palette enables and the
+     * window itself without them. Several enabled together get a branch each combination: the window with what each
+     * changes ({@link OverlayMerge}); where two change the same field, constant or form differently the branch throws (the
+     * captures have one toggle on at a time, so what they do together is not known). A component BDS takes only with a
+     * toggle is left out without it, with a report entry naming it.
      */
     private CodeBlock body(Window w, Set<String> transformed) {
         WindowWire without = new WindowWire(c, w, exposed, transformed, owners);
@@ -122,26 +124,64 @@ final class ComponentWire {
         if (w == null || w.experiments().isEmpty()) {
             return base;
         }
-        CodeBlock.Builder b = CodeBlock.builder();
-        boolean branched = false;
+        Map<String, Window> branching = new java.util.TreeMap<>();
+        Map<String, CodeBlock> bodies = new java.util.TreeMap<>();
         for (Map.Entry<String, Window> overlay : w.experiments().entrySet()) {
             CodeBlock body = new WindowWire(c, overlay.getValue(), exposed, transformed, owners).body();
             // Left out with the toggle as without it (BDS says why in other words): nothing to branch on
             if (body.toString().equals(base.toString()) || !overlay.getValue().status().equals("sent") && !w.status().equals("sent")) {
                 continue;
             }
-            if (branched) {
-                b.nextControlFlow("else if (ctx.experiment($S))", overlay.getKey());
+            branching.put(overlay.getKey(), overlay.getValue());
+            bodies.put(overlay.getKey(), body);
+        }
+        if (branching.isEmpty()) {
+            return base;
+        }
+        CodeBlock.Builder b = CodeBlock.builder();
+        boolean branched = false;
+        for (List<String> toggles : combinations(List.copyOf(branching.keySet()))) {
+            CodeBlock body;
+            if (toggles.size() == 1) {
+                body = bodies.get(toggles.getFirst());
             } else {
-                b.beginControlFlow("if (ctx.experiment($S))", overlay.getKey());
+                Map<String, com.google.gson.JsonObject> overlays = new java.util.LinkedHashMap<>();
+                toggles.forEach(toggle -> overlays.put(toggle, branching.get(toggle).mapping()));
+                OverlayMerge.Result merged = OverlayMerge.merge(w.mapping(), overlays);
+                body = merged.conflict() != null
+                    ? CodeBlock.builder().addStatement("throw new $T($S)", IllegalStateException.class, c.id + ": the experiments "
+                        + merged.conflict() + "; what they do together was never captured, enable one of them").build()
+                    : new WindowWire(c, new Window(w.since(), w.until(), merged.mapping()), exposed, transformed, owners).body();
+            }
+            String condition = String.join(" && ", toggles.stream().map(toggle -> CodeBlock.of("ctx.experiment($S)", toggle).toString()).toList());
+            if (branched) {
+                b.nextControlFlow("else if (" + condition + ")");
+            } else {
+                b.beginControlFlow("if (" + condition + ")");
                 branched = true;
             }
             b.add(body);
         }
-        if (!branched) {
-            return base;
-        }
         return b.nextControlFlow("else").add(base).endControlFlow().build();
+    }
+
+    /** Every non-empty combination of the toggles, the largest first (each of one size in toggle order): the first that holds is taken. */
+    static List<List<String>> combinations(List<String> toggles) {
+        if (toggles.size() > 8) {
+            throw new GenerationException(String.join(", ", toggles) + ": more than 8 experiment overlays in one window");
+        }
+        List<List<String>> all = new ArrayList<>();
+        for (int mask = 1; mask < 1 << toggles.size(); mask++) {
+            List<String> combination = new ArrayList<>();
+            for (int i = 0; i < toggles.size(); i++) {
+                if ((mask & 1 << i) != 0) {
+                    combination.add(toggles.get(i));
+                }
+            }
+            all.add(combination);
+        }
+        all.sort(java.util.Comparator.<List<String>>comparingInt(List::size).reversed().thenComparing(Object::toString));
+        return all;
     }
 
     private MethodSpec.Builder write() {

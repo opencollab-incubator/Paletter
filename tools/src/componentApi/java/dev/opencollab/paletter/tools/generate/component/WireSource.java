@@ -144,8 +144,17 @@ final class WireSource {
                 }
             }
             leaves(body, window.getAsJsonObject("leaves"), model);
-            // What a toggle the palette enables changes: the captures have one toggle on at a time, each is applied over the window
+            // What a toggle the palette enables changes: the captures have one toggle on at a time, so every enabled one is applied
+            // over the window; two that set a leaf differently fail instead of the later one winning
             if (window.has(MappingWindows.EXPERIMENTS)) {
+                Map<String, JsonObject> overlays = new java.util.TreeMap<>();
+                window.getAsJsonObject(MappingWindows.EXPERIMENTS).asMap().forEach((toggle, overlay) -> overlays.put(toggle, overlay.getAsJsonObject().getAsJsonObject("leaves")));
+                for (String[] conflict : OverlayMerge.leafConflicts(overlays)) {
+                    body.beginControlFlow("if (ctx.experiment($S) && ctx.experiment($S))", conflict[0], conflict[1]);
+                    body.addStatement("throw new $T($S)", IllegalStateException.class, "the experiments " + conflict[0] + " and " + conflict[1]
+                        + " change " + conflict[2] + " differently; what they do together was never captured, enable one of them");
+                    body.endControlFlow();
+                }
                 for (Map.Entry<String, JsonElement> overlay : new java.util.TreeMap<>(window.getAsJsonObject(MappingWindows.EXPERIMENTS).asMap()).entrySet()) {
                     body.beginControlFlow("if (ctx.experiment($S))", overlay.getKey());
                     leaves(body, overlay.getValue().getAsJsonObject().getAsJsonObject("leaves"), model);
