@@ -168,21 +168,41 @@ public final class ItemWire {
      * the spec captures sends alike). The description and the components write over it.
      */
     public static void envelope(@NonNull WireContext ctx, @NonNull WireNode out) {
-        out.put("item_properties.allow_off_hand", (byte) 0);
-        out.put("item_properties.can_destroy_in_creative", (byte) 1);
-        out.put("item_properties.damage", 0);
-        out.put("item_properties.enchantable_slot", "none");
-        out.put("item_properties.enchantable_value", 0);
-        out.put("item_properties.foil", (byte) 0);
-        out.put("item_properties.frame_count", 1);
-        out.put("item_properties.hand_equipped", (byte) 0);
-        out.put("item_properties.liquid_clipped", (byte) 0);
-        out.put("item_properties.max_stack_size", 64);
-        out.put("item_properties.mining_speed", 1.0f);
-        out.put("item_properties.should_despawn", (byte) 1);
-        out.put("item_properties.stacked_by_data", (byte) 0);
-        out.put("item_properties.use_animation", 0);
-        out.put("item_properties.use_duration", 0);
-        out.put("item_tags", Wire.EMPTY_LIST);
+        int protocol = ctx.protocol();
+        if (protocol >= 2259) {
+            out.put("item_properties.allow_off_hand", (byte) 1);
+            out.put("item_properties.can_destroy_in_creative", (byte) 1);
+            out.put("item_properties.damage", 0);
+            out.put("item_properties.enchantable_slot", "none");
+            out.put("item_properties.enchantable_value", 0);
+            out.put("item_properties.foil", (byte) 0);
+            out.put("item_properties.frame_count", 1);
+            out.put("item_properties.hand_equipped", (byte) 0);
+            out.put("item_properties.liquid_clipped", (byte) 0);
+            out.put("item_properties.max_stack_size", 64);
+            out.put("item_properties.mining_speed", 1.0f);
+            out.put("item_properties.should_despawn", (byte) 1);
+            out.put("item_properties.stacked_by_data", (byte) 0);
+            out.put("item_properties.use_animation", 0);
+            out.put("item_properties.use_duration", 0);
+            out.put("item_tags", Wire.EMPTY_LIST);
+        } else {
+            out.put("item_properties.allow_off_hand", (byte) 0);
+            out.put("item_properties.can_destroy_in_creative", (byte) 1);
+            out.put("item_properties.damage", 0);
+            out.put("item_properties.enchantable_slot", "none");
+            out.put("item_properties.enchantable_value", 0);
+            out.put("item_properties.foil", (byte) 0);
+            out.put("item_properties.frame_count", 1);
+            out.put("item_properties.hand_equipped", (byte) 0);
+            out.put("item_properties.liquid_clipped", (byte) 0);
+            out.put("item_properties.max_stack_size", 64);
+            out.put("item_properties.mining_speed", 1.0f);
+            out.put("item_properties.should_despawn", (byte) 1);
+            out.put("item_properties.stacked_by_data", (byte) 0);
+            out.put("item_properties.use_animation", 0);
+            out.put("item_properties.use_duration", 0);
+            out.put("item_tags", Wire.EMPTY_LIST);
+        }
     }
 }

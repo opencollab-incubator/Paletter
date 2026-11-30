@@ -107,8 +107,8 @@ public final class NetworkDataStage {
                 ? "identical (items, runtime ids, components, data driven blocks, creative layout)" : network.count() + " differences");
             ctx.report.diff("Network data: BDS " + distribution.version() + " vs bundled " + name, network);
             if (!network.identical()) {
-                ctx.report.action("same protocol, different data: decide whether to re-import " + name + " with `import --data-version "
-                    + name + " --protocol " + runs.protocol + "`, from this run's vanilla capture and BDS dump");
+                ctx.report.action("same protocol, different data: decide whether to re-import " + name + " with `import network --data-version "
+                    + name + " --protocol " + runs.protocol + (ctx.preview ? " --channel preview" : "") + "`, then `import experiment-marks`, from this run's vanilla capture and BDS dump");
             }
             // Refresh what comes from the Script API (item tags, block defaults); keep the network data
             VanillaData refreshed = new VanillaData(bundled.version(), bundled.blockStates(), bundled.items(), bundled.dataDrivenBlocks(),

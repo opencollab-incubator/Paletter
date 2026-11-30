@@ -257,17 +257,17 @@ final class BehaviourCaptures {
     V26_60);
 
     /**
-     * BDS behaviour probe 1.26.70.24 (doors).
+     * BDS behaviour probe 1.26.70.26 (doors).
      */
     static final Capture BDS_PROBE_26_60_DOORS = new Capture(Provenance.Source.BDS_PROBE,
-    "Paletter data/bds/1.26.70.24/behaviour-probe/capture.json (doors)",
+    "Paletter data/bds/1.26.70.26/behaviour-probe/capture.json (doors)",
     V26_60);
 
     /**
-     * BDS behaviour probe 1.26.70.24 (climbing).
+     * BDS behaviour probe 1.26.70.26 (climbing).
      */
     static final Capture BDS_PROBE_26_60_CLIMBING = new Capture(Provenance.Source.BDS_PROBE,
-    "Paletter data/bds/1.26.70.24/behaviour-probe/capture.json (climbing)",
+    "Paletter data/bds/1.26.70.26/behaviour-probe/capture.json (climbing)",
     V26_60);
 
     /**

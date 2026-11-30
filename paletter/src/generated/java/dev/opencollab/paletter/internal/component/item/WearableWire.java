@@ -3,6 +3,7 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component.item;
 
+import dev.opencollab.paletter.internal.component.ComponentIndex;
 import dev.opencollab.paletter.internal.component.Wire;
 import dev.opencollab.paletter.internal.component.WireContext;
 import dev.opencollab.paletter.internal.component.WireNode;
@@ -22,6 +23,15 @@ public final class WearableWire {
      * Writes the component into {@code out}.
      */
     public static void write(@NonNull Wearable c, @NonNull WireContext ctx, @NonNull WireNode out) {
+        int protocol = ctx.protocol();
+        if (protocol < ComponentIndex.V26_70) {
+            until26_70(c, ctx, out);
+        } else {
+            from26_70(c, ctx, out);
+        }
+    }
+
+    private static void until26_70(Wearable c, WireContext ctx, WireNode out) {
         out.put("minecraft:wearable.hides_player_location", Wire.bool(c.hidesPlayerLocation()));
         out.put("minecraft:wearable.protection", Wire.toInt(c.protection()));
         Wearable.Slot v0 = c.slot();
@@ -43,6 +53,23 @@ public final class WearableWire {
             case "slot.armor.legs" -> out.putUnowned("item_properties.max_stack_size", 1);
             case "slot.weapon.mainhand" -> out.putUnowned("item_properties.max_stack_size", 64);
             case "slot.weapon.offhand" -> out.putUnowned("item_properties.max_stack_size", 64);
+        }
+        out.put("minecraft:wearable.slot", v0.value());
+    }
+
+    private static void from26_70(Wearable c, WireContext ctx, WireNode out) {
+        out.put("minecraft:wearable.hides_player_location", Wire.bool(c.hidesPlayerLocation()));
+        out.put("minecraft:wearable.protection", Wire.toInt(c.protection()));
+        Wearable.Slot v0 = c.slot();
+        switch (v0.value()) {
+            case "slot.armor.body" -> out.putUnowned("item_properties.max_stack_size", 1);
+            case "slot.armor.chest" -> out.putUnowned("item_properties.max_stack_size", 1);
+            case "slot.armor.feet" -> out.putUnowned("item_properties.max_stack_size", 1);
+            case "slot.armor.head" -> out.putUnowned("item_properties.max_stack_size", 1);
+            case "slot.armor.legs" -> out.putUnowned("item_properties.max_stack_size", 1);
+            case "slot.weapon.mainhand" -> out.putUnowned("item_properties.max_stack_size", 64);
+            case "slot.weapon.offhand" -> out.putUnowned("item_properties.max_stack_size", 64);
+            default -> ctx.changed(Wearable.NAME, "slot = " + v0.value() + " is sent as minecraft:wearable.slot, but item_properties.max_stack_size has no known wire value for it and keeps its default");
         }
         out.put("minecraft:wearable.slot", v0.value());
     }

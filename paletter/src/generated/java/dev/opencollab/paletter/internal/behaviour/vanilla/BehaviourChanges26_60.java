@@ -259,7 +259,7 @@ final class BehaviourChanges26_60 {
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // other states than in 26.50 (none): values from BDS Script API dump 1.26.63.1, BDS behaviour probe 1.26.70.24 (climbing), CloudburstMC/Data 0021592
+        // other states than in 26.50 (none): values from BDS Script API dump 1.26.63.1, BDS behaviour probe 1.26.70.26 (climbing), CloudburstMC/Data 0021592
         v.block("minecraft:chorus_plant", "minecraft:connection_down=false|true,minecraft:connection_east=false|true,minecraft:connection_north=false|true,minecraft:connection_south=false|true,minecraft:connection_up=false|true,minecraft:connection_west=false|true")
                 .destroyTime(0.4f)
                 .explosionResistance(0.4f)
@@ -474,7 +474,7 @@ final class BehaviourChanges26_60 {
         v.change("minecraft:fence_gate")
                 .dampensVibrations("in_wall_bit", false, false, true, null)
                 .occludesVibrations("in_wall_bit", false, false, true, null);
-        // other states than in 26.50 (age=0..15): values from BDS Script API dump 1.26.63.1, BDS behaviour probe 1.26.70.24 (climbing), CloudburstMC/Data 0021592
+        // other states than in 26.50 (age=0..15): values from BDS Script API dump 1.26.63.1, BDS behaviour probe 1.26.70.26 (climbing), CloudburstMC/Data 0021592
         v.block("minecraft:fire", "age=0..15,minecraft:connection_east=false|true,minecraft:connection_north=false|true,minecraft:connection_south=false|true,minecraft:connection_up=false|true,minecraft:connection_west=false|true")
                 .explosionResistance(0.0f)
                 .collisionShape(BlockShape.EMPTY)
@@ -657,7 +657,7 @@ final class BehaviourChanges26_60 {
         v.change("minecraft:hard_yellow_stained_glass_pane")
                 .dampensVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
                 .occludesVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959);
-        // new in 26.60: values from BDS Script API dump 1.26.63.1, BDS behaviour probe 1.26.70.24 (climbing), CloudburstMC/Data 0021592
+        // new in 26.60: values from BDS Script API dump 1.26.63.1, BDS behaviour probe 1.26.70.26 (climbing), CloudburstMC/Data 0021592
         v.block("minecraft:ice_crystal", "minecraft:block_face='down'|'east'|'north'|'south'|'up'|'west'")
                 .destroyTime(1.5f)
                 .explosionResistance(1.5f)
@@ -673,7 +673,7 @@ final class BehaviourChanges26_60 {
                 .canContainLiquid(true)
                 .mapColor(0xA0A0FFFF)
                 .movementType("Popped");
-        // new in 26.60: values from BDS Script API dump 1.26.63.1, BDS behaviour probe 1.26.70.24 (climbing), CloudburstMC/Data 0021592
+        // new in 26.60: values from BDS Script API dump 1.26.63.1, BDS behaviour probe 1.26.70.26 (climbing), CloudburstMC/Data 0021592
         v.block("minecraft:icicle", "attached_bit=false|true,dripstone_thickness='base'|'frustum'|'merge'|'middle'|'tip',hanging=false|true")
                 .destroyTime(0.5f)
                 .explosionResistance(0.5f)
@@ -1189,7 +1189,7 @@ final class BehaviourChanges26_60 {
                         "none", true, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", true, "outer_left", null, "outer_right", null);
-        // other states than in 26.50 (redstone_signal=0..15): values from BDS Script API dump 1.26.63.1, BDS behaviour probe 1.26.70.24 (climbing), CloudburstMC/Data 0021592
+        // other states than in 26.50 (redstone_signal=0..15): values from BDS Script API dump 1.26.63.1, BDS behaviour probe 1.26.70.26 (climbing), CloudburstMC/Data 0021592
         v.block("minecraft:redstone_wire", "redstone_east='none'|'side'|'up',redstone_north='none'|'side'|'up',redstone_signal=0..15,redstone_south='none'|'side'|'up',redstone_west='none'|'side'|'up'")
                 .explosionResistance(0.0f)
                 .collisionShape(BlockShape.EMPTY)

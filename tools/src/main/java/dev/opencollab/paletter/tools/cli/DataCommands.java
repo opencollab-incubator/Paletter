@@ -35,10 +35,12 @@ final class DataCommands {
         @Option(names = "--protocol", required = true, description = "The first protocol version of the data version") int protocol;
         @Option(names = "--item-tags", description = "The item tags file (Geyser's item_tags.json)") Path itemTags;
         @Option(names = "--bds-dump", description = "The BDS dump (dump.json.gz) for the block to item relation, item tags and block defaults") Path bdsDump;
+        @Option(names = "--channel", defaultValue = "RELEASE", description = "The channel of the capture: ${COMPLETION-CANDIDATES} (default: "
+            + "${DEFAULT-VALUE}); a preview is marked as one in versions.txt") BuildOptions.Channel channel;
 
         @Override
         public Integer call() throws Exception {
-            new Importer(resources()).run(source, dataVersion, protocol, itemTags, bdsDump);
+            new Importer(resources()).run(source, dataVersion, protocol, itemTags, bdsDump, channel == BuildOptions.Channel.PREVIEW);
             // The imported palette becomes generated block definitions; the version file keeps the rest
             return dev.opencollab.paletter.tools.generate.blocks.BlockGenerator.run(root(), false);
         }

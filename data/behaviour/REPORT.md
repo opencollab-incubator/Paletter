@@ -129,8 +129,8 @@ In application order (per version the weakest source first; the strongest decide
 | 26.50 | SCRIPT_API | `Paletter data/bds/1.26.52.3/behaviour-dump.json.gz (cooldown_category, cooldown_ticks)` |  | BDS 1.26.52.3 |
 | 26.50 | SCRIPT_API | `Paletter data/bds/1.26.52.3/behaviour-dump.json.gz (compost_chance)` |  | BDS 1.26.52.3 |
 | 26.60 | CLOUDBURST_DATA | `CloudburstMC/Data@0021592b1a4253528bad1e1d8b537e306e097557` | 2026-10-28 | blocks.json, same block states |
-| 26.60 | BDS_PROBE | `Paletter data/bds/1.26.70.24/behaviour-probe/capture.json (doors)` |  | BDS 1.26.70.24, Build ID 53380423 |
-| 26.60 | BDS_PROBE | `Paletter data/bds/1.26.70.24/behaviour-probe/capture.json (climbing)` |  | BDS 1.26.70.24, Build ID 53380423 |
+| 26.60 | BDS_PROBE | `Paletter data/bds/1.26.70.26/behaviour-probe/capture.json (doors)` |  | BDS 1.26.70.26, Build ID 53625368 |
+| 26.60 | BDS_PROBE | `Paletter data/bds/1.26.70.26/behaviour-probe/capture.json (climbing)` |  | BDS 1.26.70.26, Build ID 53625368 |
 | 26.60 | SCRIPT_API | `Paletter data/bds/1.26.63.1/behaviour-dump.json.gz (solid, liquid_flow_directions, movement_type, sticky_type, accumulates_snow, snow_loggable, obstructs_rain, dampens_vibrations, occludes_vibrations)` |  | BDS 1.26.63.1 |
 | 26.60 | SCRIPT_API | `Paletter data/bds/1.26.63.1/behaviour-dump.json.gz (can_contain_liquid, liquid_blocking, destroyed_by_liquid, liquid_spread_causes_spawn)` |  | BDS 1.26.63.1 |
 | 26.60 | SCRIPT_API | `Paletter data/bds/1.26.63.1/behaviour-dump.json.gz (map_color)` |  | BDS 1.26.63.1 |
@@ -262,14 +262,14 @@ Values the source itself says it post-processed after reading BDS (`explain` say
 
 Behaviour of custom blocks and items matches BDS: `explain` tells a component the user set (`USER`) from a BDS default. The default of a key (what BDS uses when the component is absent) is what the newest behaviour probe capture measured, with that capture as reference; a key it did not measure has no value (`UNKNOWN_DEFAULT`: `get` throws, `getOrElse` gives the fallback).
 
-- `block:friction` = 0.6 (BDS_PROBE: data/bds/1.26.70.24/behaviour-probe/capture.json (BDS 1.26.70-beta24, Build ID 53380423))
-- `block:light_dampening` = 15 (BDS_PROBE: data/bds/1.26.70.24/behaviour-probe/capture.json (BDS 1.26.70-beta24, Build ID 53380423))
-- `block:light_emission` = 0 (BDS_PROBE: data/bds/1.26.70.24/behaviour-probe/capture.json (BDS 1.26.70-beta24, Build ID 53380423))
-- `block:explosion_resistance` = 0.0 (BDS_PROBE: data/bds/1.26.70.24/behaviour-probe/capture.json (BDS 1.26.70-beta24, Build ID 53380423))
-- `block:collision_shape` = [0.0, 0.0, 0.0, 1.0, 1.0, 1.0] (BDS_PROBE: data/bds/1.26.70.24/behaviour-probe/capture.json (BDS 1.26.70-beta24, Build ID 53380423))
-- `block:burn_odds` = 0 (BDS_PROBE: data/bds/1.26.70.24/behaviour-probe/capture.json (BDS 1.26.70-beta24, Build ID 53380423))
-- `block:flame_odds` = 0 (BDS_PROBE: data/bds/1.26.70.24/behaviour-probe/capture.json (BDS 1.26.70-beta24, Build ID 53380423))
-- `block:climbable` = false (BDS_PROBE: data/bds/1.26.70.24/behaviour-probe/capture.json (BDS 1.26.70-beta24, Build ID 53380423))
+- `block:friction` = 0.6 (BDS_PROBE: data/bds/1.26.70.26/behaviour-probe/capture.json (BDS 1.26.70-beta26, Build ID 53625368))
+- `block:light_dampening` = 15 (BDS_PROBE: data/bds/1.26.70.26/behaviour-probe/capture.json (BDS 1.26.70-beta26, Build ID 53625368))
+- `block:light_emission` = 0 (BDS_PROBE: data/bds/1.26.70.26/behaviour-probe/capture.json (BDS 1.26.70-beta26, Build ID 53625368))
+- `block:explosion_resistance` = 0.0 (BDS_PROBE: data/bds/1.26.70.26/behaviour-probe/capture.json (BDS 1.26.70-beta26, Build ID 53625368))
+- `block:collision_shape` = [0.0, 0.0, 0.0, 1.0, 1.0, 1.0] (BDS_PROBE: data/bds/1.26.70.26/behaviour-probe/capture.json (BDS 1.26.70-beta26, Build ID 53625368))
+- `block:burn_odds` = 0 (BDS_PROBE: data/bds/1.26.70.26/behaviour-probe/capture.json (BDS 1.26.70-beta26, Build ID 53625368))
+- `block:flame_odds` = 0 (BDS_PROBE: data/bds/1.26.70.26/behaviour-probe/capture.json (BDS 1.26.70-beta26, Build ID 53625368))
+- `block:climbable` = false (BDS_PROBE: data/bds/1.26.70.26/behaviour-probe/capture.json (BDS 1.26.70-beta26, Build ID 53625368))
 
 The friction of a custom block is 1 minus the `minecraft:friction` value, confirmed on BDS by the probe (`friction.components` of its capture).
 
