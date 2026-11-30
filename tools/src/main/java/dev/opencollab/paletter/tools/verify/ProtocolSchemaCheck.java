@@ -191,10 +191,10 @@ public final class ProtocolSchemaCheck {
             }
             if (result.safe()) {
                 report.check(Report.Status.PASS, name, "safe: none of the " + (DECODED.size() - result.notInSchema().size())
-                    + " decoded packets changed between the " + codecProtocol + " codec and protocol " + protocol + " (" + versions + ")");
+                    + " decoded packets changed between the " + codecProtocol + " codec and protocol " + protocol);
             } else {
                 report.check(Report.Status.DIFF, name, result.changed().size() + " decoded packets changed between the " + codecProtocol
-                    + " codec and protocol " + protocol + ": " + String.join(", ", result.changed().keySet()) + " (" + versions + ")");
+                    + " codec and protocol " + protocol);
                 report.action("the captures of the changed packets may be decoded wrong: update the protocol library's codec and rerun the captures");
                 List<String> lines = new ArrayList<>();
                 result.changed().forEach((packet, files) ->
