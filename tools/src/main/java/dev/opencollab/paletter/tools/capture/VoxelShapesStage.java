@@ -49,7 +49,9 @@ public final class VoxelShapesStage {
                 BuildHistory.files(committed).stream().map(f -> f.getFileName().toString())
                     .filter(name -> !Files.exists(captured.resolve(name))).forEach(name -> differing.add(name + " (not captured now)"));
             }
-            ctx.compared(differing.isEmpty(), "Voxel shapes", differing.isEmpty() ? "same" : change(captured, committed, distribution.version()));
+            // Only a changed vanilla shape is a change; the add-on's own captures differing is no news
+            ctx.compared(differing.isEmpty() || vanillaUnchanged(captured, committed), "Voxel shapes",
+                differing.isEmpty() ? "same" : change(captured, committed, distribution.version()));
             if (ctx.against != null) {
                 for (Path file : files) {
                     ctx.stageCopy(target.resolve(file.getFileName()), file, "voxel shape capture " + file.getFileName());
@@ -63,6 +65,18 @@ public final class VoxelShapesStage {
         } catch (Exception e) {
             ctx.report.fail("Voxel shapes", e);
         }
+    }
+
+    /** Whether both builds have the vanilla shapes and they are the same: the names and the distinct shapes. */
+    static boolean vanillaUnchanged(Path captured, Path committed) throws IOException {
+        Path before = committed.resolve("vanilla.json");
+        Path now = captured.resolve("vanilla.json");
+        if (!Files.exists(before) || !Files.exists(now)) {
+            return false;
+        }
+        JsonObject a = Json.object(before);
+        JsonObject b = Json.object(now);
+        return a.getAsJsonObject("names").equals(b.getAsJsonObject("names")) && a.getAsJsonArray("shapes").equals(b.getAsJsonArray("shapes"));
     }
 
     /** What differs, in plain words: named vanilla shapes added, removed and changed, or that the build had no capture yet. */
