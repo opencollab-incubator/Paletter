@@ -47,6 +47,14 @@ class EnvelopeTest {
     }
 
     @Test
+    void anExperimentOverlayHasTheLeavesTheToggleChangesAddsOrRemoves() {
+        com.google.gson.JsonObject changed = Envelope.changed(Map.of("p.off_hand", i(0), "p.size", i(64), "p.gone", i(1)),
+            Map.of("p.off_hand", i(1), "p.size", i(64), "p.new", i(2)));
+        assertEquals("{\"p.gone\":\"omitted\",\"p.new\":\"2 (int)\",\"p.off_hand\":\"1 (int)\"}", changed.toString());
+        assertEquals(0, Envelope.changed(Map.of("p.size", i(64)), Map.of("p.size", i(64))).size());
+    }
+
+    @Test
     void blockComponentsAreMatchedWithoutTheirComponentsPrefix() {
         Map<String, Leaf> envelope = Envelope.shared(
             List.of(Map.of("components.minecraft:geometry.bones[0]", i(1), "molangVersion", i(13)), Map.of("molangVersion", i(13))),

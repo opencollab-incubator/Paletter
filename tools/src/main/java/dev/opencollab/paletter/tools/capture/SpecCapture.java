@@ -41,14 +41,15 @@ import java.util.stream.Stream;
 
 /**
  * {@code spec-capture}: generates the spec add-on from {@code data/model}, installs it on a fresh world of a BDS of
- * the channel (experiments on), and records what BDS does with every variant: the content log of the load (what it
+ * the channel without experiments, and records what BDS does with every variant: the content log of the load (what it
  * rejects) and the custom item registry and block properties it sends. Writes
- * {@code data/bds/<version>/spec/} (the input of {@code spec infer}). Reuses the {@code update} tooling
- * (download cache, server control, capture client).
+ * {@code data/bds/<version>/spec/} (the input of {@code spec infer}). Then the same add-on once per current toggle of the
+ * build, in a world with only that toggle on, kept as what differs ({@link ExperimentOverlay}, {@code spec-experiments/}).
+ * Reuses the {@code update} tooling (download cache, server control, capture client).
  *
 <p>Further modes run the same capture on other add-ons and write beside the spec: {@code --probe-keys} ({@link KeyDiscovery}, {@code spec-keys/}, writes {@code data/model/bds-keys.json}, not read by {@code infer}) and
- * {@code --format-sweep} ({@link FormatSweep}, {@code spec-format/}) and {@code --gating} ({@link GatingCapture}, {@code spec-gating/}: a world
- * without experiments). {@code --with-gating} runs the latter on the same server after the spec capture. {@code --with-format-sweep} runs the sweep on the same
+ * {@code --format-sweep} ({@link FormatSweep}, {@code spec-format/}) and {@code --gating} ({@link GatingCapture}, {@code spec-gating/}). Only the key probe's world has
+ * the toggles on. {@code --with-gating} runs the latter on the same server after the spec capture. {@code --with-format-sweep} runs the sweep on the same
  * server after the spec capture; its capture is an input of {@code infer}. {@code --vanilla-pack <dir>} adds a pack of vanilla block and
  * item files as a source of candidate keys.
  */
@@ -150,6 +151,10 @@ public final class SpecCapture {
             } else {
                 generator = new AddonGenerator(docs, fixtures, formatVersion);
             }
+            // The world of every mode but the key probe has no experiments: the spec capture's toggles are captured one by one
+            // after it, on the same add-on (ExperimentOverlay)
+            List<String> toggles = options.mode() == SpecCaptureOptions.Mode.SPEC || probeKeys ? toggles(distribution.version()) : List.of();
+            List<String> world = probeKeys ? toggles : List.of();
             Path addon = work.resolve("addon");
             // A variant the build rejects for a member it does not vary says nothing (a rejected base: no variant of its
             // component does): shrink it and capture again
@@ -159,7 +164,7 @@ public final class SpecCapture {
                 generator.write(addon);
                 String marker = generator.scriptMarker();
                 // BDS now and then hangs while it starts: once more, on the same add-on
-                run = BdsServer.retryOnHang(() -> captureRun(server, addon, work, port, timeout, distribution.version(), marker));
+                run = BdsServer.retryOnHang(() -> captureRun(server, addon, work, port, timeout, distribution.version(), marker, world));
                 if (evidence != null || gating || round == SHRINK_ROUNDS) {
                     break;
                 }
@@ -229,6 +234,9 @@ public final class SpecCapture {
             }
             System.out.println("Spec capture of BDS " + distribution.version() + " (protocol " + protocol + "): " + generator.variants().size()
                 + " variants, " + contentLog.size() + " content log lines -> " + out);
+            if (options.mode() == SpecCaptureOptions.Mode.SPEC) {
+                experimentRuns(server, addon, work, port, timeout, distribution.version(), generator, out, toggles);
+            }
             if (options.withGating()) {
                 // The same server once more, in a world without experiments: not essential, so a failure only loses this file
                 try {
@@ -262,8 +270,55 @@ public final class SpecCapture {
     private record Run(List<String> contentLog, List<String> rawLog, Capture.Summary summary, int protocol) {
     }
 
-    /** Installs the add-on on a fresh world, starts BDS with the experiments on and captures what it sends a client. */
-    private Run captureRun(Path server, Path addon, Path work, int port, int timeout, String version, String marker) throws Exception {
+    /**
+     * The toggles of the spec capture's experiment runs (and of the key probe's world): the ones passed, else the current ones
+     * of the newest committed record not after the build. An explicit empty list runs none.
+     *
+     * @throws IOException when none were passed and no record has any
+     */
+    private List<String> toggles(String version) throws IOException {
+        if (options.experiments() != null) {
+            return options.experiments();
+        }
+        List<String> recorded = ExperimentDiscovery.recordedCurrent(root.resolve(Layout.BDS), version,
+            ExperimentDiscovery.previewProtocols(root.resolve("paletter/src/main/resources/paletter"), options.bds().preview()));
+        if (recorded.isEmpty()) {
+            throw new IOException("No experiments for the capture: no committed experiments.json at or below " + version + "; pass --experiments");
+        }
+        return recorded;
+    }
+
+    /**
+     * The experiment runs of a spec capture: the add-on of the capture once more per toggle, in a world with only that toggle on,
+     * each written as what differs from the capture without experiments ({@link ExperimentOverlay}).
+     */
+    private void experimentRuns(Path server, Path addon, Path work, int port, int timeout, String version, AddonGenerator generator,
+                                Path out, List<String> toggles) throws Exception {
+        Path directory = out.resolveSibling(ExperimentOverlay.DIRECTORY);
+        BdsDistribution.deleteRecursively(directory);
+        List<String> identifiers = generator.variants().stream().map(AddonGenerator.Variant::identifier).toList();
+        Map<String, List<String>> baselineLog = logByVariant(Files.readAllLines(out.resolve("content-log.txt"), StandardCharsets.UTF_8)
+            .stream().filter(line -> !line.isBlank()).toList(), identifiers, new ArrayList<>());
+        Map<String, Map<String, Leaf>> baseline = leaves(out);
+        for (String toggle : toggles) {
+            long start = System.nanoTime();
+            Run run = BdsServer.retryOnHang(() -> captureRun(server, addon, work, port, timeout, version, generator.scriptMarker(), List.of(toggle)));
+            if (!run.summary().enabledExperiments().contains(toggle)) {
+                throw new IOException("BDS " + version + " did not enable " + toggle + " (start game reports " + run.summary().enabledExperiments() + ")");
+            }
+            List<String> lines = new ArrayList<>();
+            Map<String, List<String>> log = logByVariant(run.contentLog(), identifiers, lines);
+            lines.forEach(line -> unattributed.add(toggle + ": " + line));
+            int changed = ExperimentOverlay.write(directory.resolve(toggle), toggle, version, run.protocol(), run.summary().experiments(),
+                baseline, baselineLog, work.resolve("custom"), log);
+            System.out.println("Experiment run " + toggle + " of BDS " + version + ": " + changed + " variants differ from the capture without experiments ("
+                + (System.nanoTime() - start) / 1_000_000_000L + " s)");
+        }
+    }
+
+    /** Installs the add-on on a fresh world, starts BDS with the given experiments on and captures what it sends a client. */
+    private Run captureRun(Path server, Path addon, Path work, int port, int timeout, String version, String marker,
+                           List<String> experiments) throws Exception {
         Map<String, String> properties = new LinkedHashMap<>();
         properties.put("level-type", "FLAT");
         properties.put("level-seed", "0");
@@ -285,14 +340,7 @@ public final class SpecCapture {
             bds.start(work.resolve("bds-create.log"));
             bds.awaitStarted(timeout);
         }
-        boolean gating = options.mode() == SpecCaptureOptions.Mode.GATING;
-        List<String> experiments = options.experiments() != null ? options.experiments()
-            : ExperimentDiscovery.recordedCurrent(root.resolve(Layout.BDS), version,
-                ExperimentDiscovery.previewProtocols(root.resolve("paletter/src/main/resources/paletter"), options.bds().preview()));
-        if (experiments.isEmpty() && !gating) {
-            throw new IOException("No experiments for the capture: no committed experiments.json at or below " + version + "; pass --experiments");
-        }
-        if (!gating) {
+        if (!experiments.isEmpty()) {
             Capture.enableExperiments(server.resolve("worlds").resolve(WORLD).resolve("level.dat"), experiments);
         }
 
@@ -444,7 +492,7 @@ public final class SpecCapture {
 
     /**
      * The content log lines BDS writes about no single variant, each in the phrasing a committed capture recorded (the spec
-     * captures of 1.26.36.1 to 1.26.70.24, and the format sweep of 1.26.63.1). Every other line must name a variant of the
+     * captures of 1.26.36.1 to 1.26.70.26, and their format sweeps). Every other line must name a variant of the
      * add-on ({@link #logByVariant}): a reworded error that named none would be lost, and its variant counted as accepted.
      */
     static final List<java.util.regex.Pattern> UNATTRIBUTED = Stream.of(
@@ -461,7 +509,10 @@ public final class SpecCapture {
         "WARN \\[Item\\] The \"minecraft:[a-z_]+\" component requires \"minecraft:use_duration > use_duration\" to be set with a non-zero value\\.",
         "ERROR \\[Item\\] minecraft:[a-z_]+ has been deprecated and is not available in json format [0-9.]+",
         "ERROR \\[Item\\] The \"minecraft:[a-z_]+\" component requires a \"minecraft:[a-z_]+\" component( set to [0-9]+)?\\.",
-        "ERROR \\[Item\\]  -> components -> [a-z_:>\\- ]+: failed to copy/move from source type '[^']+' to destination type '[^']+'")
+        "ERROR \\[Item\\]  -> components -> [a-z_:>\\- ]+: failed to copy/move from source type '[^']+' to destination type '[^']+'",
+        // Format sweep in a world without experiments (1.26.36.1 to 1.26.70.26): about its custom_components item of format 1.21.0,
+        // which BDS sends without the component
+        "ERROR \\[Item\\] To use item component 'minecraft:[a-z_]+' in json formats earlier than [0-9.]+, turn on the 'Beta APIs' toggle in settings")
         .map(java.util.regex.Pattern::compile).toList();
 
     /** Content log lines that name no variant of the add-on, or are in a phrasing {@link #UNATTRIBUTED} does not know. */

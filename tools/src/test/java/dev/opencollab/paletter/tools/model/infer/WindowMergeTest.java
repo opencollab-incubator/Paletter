@@ -47,6 +47,19 @@ class WindowMergeTest {
     }
 
     @Test
+    void anExperimentOverlayIsPartOfTheWireShape() {
+        JsonObject plain = result("sent", "test:a.x", 5, "e");
+        JsonObject overlaid = result("sent", "test:a.x", 5, "e");
+        JsonObject overlays = new JsonObject();
+        overlays.add("some_toggle", result("sent", "test:a.y", 5, "e"));
+        overlaid.add(MappingWindows.EXPERIMENTS, overlays);
+        List<JsonObject> windows = MappingWindows.of(MappingWindows.merge(List.of(plain, overlaid), List.of(100, 200)));
+        assertEquals(2, windows.size(), "the same rules, but a toggle changes the second capture: a window of its own");
+        assertEquals("test:a.y", windows.get(1).getAsJsonObject(MappingWindows.EXPERIMENTS).getAsJsonObject("some_toggle")
+            .getAsJsonObject("fields").getAsJsonObject("x").getAsJsonArray("rules").get(0).getAsJsonObject().get("wire").getAsString());
+    }
+
+    @Test
     void theProtocolsComeFirstInEachWindow() {
         JsonObject merged = MappingWindows.merge(List.of(result("sent", "test:a.x", 5, "e"), result("sent", "test:a.y", 5, "e")), List.of(100, 200));
         for (JsonObject window : MappingWindows.of(merged)) {

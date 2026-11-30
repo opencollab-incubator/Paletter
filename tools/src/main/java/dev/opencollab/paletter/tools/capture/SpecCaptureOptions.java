@@ -12,7 +12,7 @@ import java.util.List;
  * @param mode which add-on is loaded
  * @param out where the capture goes, or null for {@code data/bds/<build>/<mode directory>}
  * @param vanillaPack a pack with vanilla block and item files, a source of keys for {@link Mode#KEYS}, or null
- * @param experiments the toggles of the world, or null for the ones recorded for the build
+ * @param experiments the toggles the spec capture runs one by one (the key probe: of its world), or null for the current ones recorded for the build
  * @param protocol the protocol to capture with when the server status carries none, or 0
  * @param reuseServer whether the server is the one the run before extracted (it is removed after this run all the same)
  * @param withGating whether a capture of {@link Mode#GATING} follows on the same server
@@ -47,8 +47,8 @@ public record SpecCaptureOptions(BdsRun bds, Mode mode, Path out, Path vanillaPa
         return new SpecCaptureOptions(bds, mode, null, null, null, 0, false, false, false);
     }
 
-    /** The follow-up capture of {@code mode} on the same server: no follow-ups of its own, no experiments (the gating world has none). */
+    /** The follow-up capture of {@code mode} on the same server: no follow-ups of its own; its world has no experiments. */
     SpecCaptureOptions followUp(Mode next, Path directory) {
-        return new SpecCaptureOptions(bds, next, directory, vanillaPack, next == Mode.GATING ? null : experiments, protocol, true, false, false);
+        return new SpecCaptureOptions(bds, next, directory, vanillaPack, experiments, protocol, true, false, false);
     }
 }

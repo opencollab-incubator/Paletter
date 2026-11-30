@@ -253,6 +253,19 @@ public final class UpdateContext {
                 }
             }
         }
+        // The experiment runs of the spec capture: a directory per toggle
+        Path runs = work.resolve(dev.opencollab.paletter.tools.capture.ExperimentOverlay.DIRECTORY);
+        if (Files.isDirectory(runs)) {
+            try (java.util.stream.Stream<Path> toggles = Files.list(runs)) {
+                for (Path toggle : toggles.filter(Files::isDirectory).toList()) {
+                    Path target = base.resolve(dev.opencollab.paletter.tools.capture.ExperimentOverlay.DIRECTORY).resolve(toggle.getFileName().toString());
+                    Files.createDirectories(target);
+                    for (Path file : BuildHistory.files(toggle)) {
+                        Files.copy(file, target.resolve(file.getFileName()), StandardCopyOption.REPLACE_EXISTING);
+                    }
+                }
+            }
+        }
         if (captureOnly == null) {
             report.repoChanges.add("add `" + root.relativize(buildDirectory).toString().replace('\\', '/') + "` (captures of this build)");
         }

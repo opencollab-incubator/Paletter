@@ -224,9 +224,21 @@ public final class MappingInference {
         unexplainedBits.clear();
         linkedFields = new LinkedFields();
         FieldAnalysis analysis = new FieldAnalysis(fixtures, transforms, feedback, linkedFields);
-        // Per capture: component id -> its result there
+        // The experiment runs say only how a toggle changes a capture: their findings are the capture's own
+        FieldAnalysis experimentAnalysis = new FieldAnalysis(fixtures, transforms, feedback, new LinkedFields());
+        // Per capture: component id -> its result there; and per toggle of its experiment runs, the capture with that toggle on
+        // and component id -> its result with the toggle on
         List<Map<String, JsonObject>> resultsByCapture = new ArrayList<>();
-        captures.forEach(capture -> resultsByCapture.add(new TreeMap<>()));
+        List<Map<String, Capture>> experimentCaptures = new ArrayList<>();
+        List<Map<String, Map<String, JsonObject>>> experimentResults = new ArrayList<>();
+        for (Capture capture : captures) {
+            resultsByCapture.add(new TreeMap<>());
+            Map<String, Capture> views = SpecCaptures.experiments(directories.get(capture.bdsVersion()), capture);
+            experimentCaptures.add(views);
+            Map<String, Map<String, JsonObject>> byToggle = new TreeMap<>();
+            views.keySet().forEach(toggle -> byToggle.put(toggle, new TreeMap<>()));
+            experimentResults.add(byToggle);
+        }
         Map<String, dev.opencollab.paletter.tools.model.Schema> schemas = schemas();
         for (Component component : model.components()) {
             List<JsonObject> results = new ArrayList<>();
@@ -236,6 +248,7 @@ public final class MappingInference {
                 Capture capture = captures.get(i);
                 JsonObject result = analysis.analyze(capture, component);
                 if (result != null) {
+                    experiments(result, component, experimentCaptures.get(i), experimentResults.get(i), experimentAnalysis);
                     resultsByCapture.get(i).put(component.id(), result);
                     Findings.collectFindings(findings, component.id(), result, formatBits);
                     results.add(result);
@@ -263,7 +276,7 @@ public final class MappingInference {
             feedback.steps(component.id(), MappingWindows.newest(merged));
         }
         formats(components);
-        mappings.add("envelope", Envelope.windows(captures, resultsByCapture, fixtures, this::dataProtocol));
+        mappings.add("envelope", Envelope.windows(captures, resultsByCapture, experimentCaptures, experimentResults, fixtures, this::dataProtocol));
         JsonObject molangVersions = MolangVersions.infer(root, captures);
         if (!molangVersions.isEmpty()) {
             mappings.add("molangVersions", molangVersions);
@@ -281,6 +294,32 @@ public final class MappingInference {
         String feedbackText = Model.GSON.toJson(feedback.json()) + "\n";
         JsonObject evidence = MappingEvidence.split(mappings);
         return new Output(Model.GSON.toJson(mappings) + "\n", Model.GSON.toJson(evidence) + "\n", coverageText, feedbackText, coverage);
+    }
+
+    /**
+     * Adds to a component's result in a capture what each toggle of the capture's experiment runs changes
+     * ({@code experiments}: toggle -> the result with it on), where its wire shape ({@link MappingWindows#wireShape}) is not the
+     * one without it: a default the toggle changes, a component BDS rejects without it. A toggle that changes nothing of the
+     * component is not listed.
+     *
+     * @param views   the capture with each toggle on
+     * @param results per toggle: component id -> its result with the toggle on, which this adds to
+     */
+    private static void experiments(JsonObject result, Component component, Map<String, Capture> views,
+                                    Map<String, Map<String, JsonObject>> results, FieldAnalysis analysis) {
+        JsonObject overlays = new JsonObject();
+        views.forEach((toggle, view) -> {
+            JsonObject with = analysis.analyze(view, component);
+            if (with == null || MappingWindows.wireShape(with).equals(MappingWindows.wireShape(result))) {
+                results.get(toggle).put(component.id(), result);
+                return;
+            }
+            overlays.add(toggle, with);
+            results.get(toggle).put(component.id(), with);
+        });
+        if (!overlays.isEmpty()) {
+            result.add(MappingWindows.EXPERIMENTS, overlays);
+        }
     }
 
     /**

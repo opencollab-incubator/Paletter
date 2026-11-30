@@ -48,7 +48,7 @@ final class UpdateCommands {
         @Option(names = "--report", description = "Where the report goes (default: data/bds/VERSION/update-report.md when data changed, else the work directory)")
         Path report;
         @Option(names = "--data-version", description = "The name a new protocol is imported as (default: the build's line, e.g. 26.60)") String dataVersion;
-        @Option(names = "--experiments", split = ",", description = "The toggles of the spec add-on's world, a,b (default: the ones recorded for the build)")
+        @Option(names = "--experiments", split = ",", description = "The toggles the spec capture runs one by one, a,b (default: the current ones recorded for the build)")
         List<String> experiments;
         @Option(names = "--experiment-attribution", defaultValue = "EACH", description = "Which experiment captures attribute content to toggles: "
             + "${COMPLETION-CANDIDATES} (default: ${DEFAULT-VALUE})") UpdateOptions.Attribution attribution;
@@ -71,13 +71,15 @@ final class UpdateCommands {
         }
     }
 
-    @Command(name = "spec", description = "Generates the spec add-on from data/model, loads it in BDS with experiments on and writes the "
-        + "content log, the custom item registry and block properties and variants.json to data/bds/VERSION/spec (input of infer).")
+    @Command(name = "spec", description = "Generates the spec add-on from data/model, loads it in BDS without experiments and writes the "
+        + "content log, the custom item registry and block properties and variants.json to data/bds/VERSION/spec (input of infer); then once "
+        + "per toggle with only it on, writing what differs to data/bds/VERSION/spec-experiments/TOGGLE.")
     static final class SpecCaptureCommand extends Rooted implements Callable<Integer> {
         @Mixin BdsOptions bds;
         @Option(names = "--out", description = "Where the capture goes (default: data/bds/VERSION/spec, spec-keys, spec-format or spec-gating)") Path out;
         @Option(names = "--keep-server", description = BdsOptions.KEEP_SERVER) boolean keepServer;
-        @Option(names = "--experiments", split = ",", description = "The toggles of the world, a,b (default: the ones recorded for the build)")
+        @Option(names = "--experiments", split = ",", description = "The toggles run one by one after the spec (--probe-keys: the toggles of its world), a,b "
+            + "(default: the current ones recorded for the build; empty: none)")
         List<String> experiments;
         @Option(names = "--protocol", defaultValue = "0", description = "The protocol to capture with when the server's status carries none") int protocol;
         @ArgGroup(exclusive = true) Capture capture = new Capture();

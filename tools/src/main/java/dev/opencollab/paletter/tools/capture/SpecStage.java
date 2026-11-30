@@ -73,8 +73,8 @@ public final class SpecStage {
         // The format sweep: what BDS accepts at older formats of the components it rejects now, on the same server; and a world
         // without experiments, for the gating the creator docs claim (not essential: a missing file is "unverified")
         boolean followUps = !ctx.verifyOnly && ctx.against == null;
-        // The spec add-on world has this build's current toggles on, so it also covers experimental content
-        // (the load of the spec add-on takes longer than the other captures: at least SPEC_TIMEOUT seconds)
+        // The spec add-on world has no experiments; each of this build's current toggles is then captured on its own with the same
+        // add-on (ExperimentOverlay). The load of the spec add-on takes longer than the other captures: at least SPEC_TIMEOUT seconds
         SpecCaptureOptions specOptions = new SpecCaptureOptions(
             ctx.options.bds().withVersion(distribution.version()).withPort(ctx.port + 10).withTimeout(Math.max(ctx.timeout, SPEC_TIMEOUT)),
             SpecCaptureOptions.Mode.SPEC, out, null, runs.experiments.current, runs.protocol, true, followUps, followUps);
@@ -97,7 +97,7 @@ public final class SpecStage {
         SpecCapture spec = new SpecCapture(ctx.root, specOptions, runs.schema);
         try {
             // Only the files whose bytes changed are repository changes: a capture identical to the committed one is none
-            if ((write ? UpdateContext.track(ctx.report, ctx.root, List.of(out, out.resolveSibling("spec-format"), out.resolveSibling("spec-gating")), "spec capture", spec::run)
+            if ((write ? UpdateContext.track(ctx.report, ctx.root, List.of(out, out.resolveSibling("spec-format"), out.resolveSibling("spec-gating"), out.resolveSibling(ExperimentOverlay.DIRECTORY)), "spec capture", spec::run)
                 : spec.run()) != 0) {
                 ctx.report.check(Report.Status.FAIL, "Spec capture", "failed");
                 return;
@@ -200,7 +200,7 @@ public final class SpecStage {
      */
     private void specChecks(Path capture, Capture.Summary summary, Runs runs) throws Exception {
         captures.hashCheck("spec add-on", summary);
-        captures.appliedCheck(runs.experiments, "spec add-on world", runs.experiments.current, summary);
+        captures.appliedCheck(runs.experiments, "spec add-on world", List.of(), summary);
         new WireShapesStage(ctx).coverage(capture);
         if (runs.existing != null) {
             // The engine packs follow the main pack in the world's pack list (SpecCapture#freshWorld), one block each

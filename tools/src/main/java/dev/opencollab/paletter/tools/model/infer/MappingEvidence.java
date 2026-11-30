@@ -4,6 +4,8 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 
+import dev.opencollab.paletter.tools.model.MappingWindows;
+
 import java.util.List;
 import java.util.Map;
 
@@ -26,6 +28,30 @@ public final class MappingEvidence {
     private MappingEvidence() {
     }
 
+    /** Moves the evidence keys of the fields and forms of one result into {@code evidence} ({@code fields}, {@code forms}). */
+    private static void move(JsonObject result, JsonObject evidence) {
+        for (String group : List.of("fields", "forms")) {
+            JsonObject moved = new JsonObject();
+            if (result.has(group)) {
+                for (Map.Entry<String, JsonElement> field : result.getAsJsonObject(group).entrySet()) {
+                    JsonObject kept = field.getValue().getAsJsonObject();
+                    JsonObject out = new JsonObject();
+                    for (String key : KEYS) {
+                        if (kept.has(key)) {
+                            out.add(key, kept.remove(key));
+                        }
+                    }
+                    if (!out.isEmpty()) {
+                        moved.add(field.getKey(), out);
+                    }
+                }
+            }
+            if (!moved.isEmpty()) {
+                evidence.add(group, moved);
+            }
+        }
+    }
+
     /**
      * Moves the evidence keys of every field and form of the components out of {@code mappings} (in place).
      *
@@ -39,24 +65,19 @@ public final class MappingEvidence {
                 JsonObject window = element.getAsJsonObject();
                 JsonObject evidence = new JsonObject();
                 evidence.add("protocols", window.get("protocols").deepCopy());
-                for (String group : List.of("fields", "forms")) {
-                    JsonObject moved = new JsonObject();
-                    if (window.has(group)) {
-                        for (Map.Entry<String, JsonElement> field : window.getAsJsonObject(group).entrySet()) {
-                            JsonObject kept = field.getValue().getAsJsonObject();
-                            JsonObject out = new JsonObject();
-                            for (String key : KEYS) {
-                                if (kept.has(key)) {
-                                    out.add(key, kept.remove(key));
-                                }
-                            }
-                            if (!out.isEmpty()) {
-                                moved.add(field.getKey(), out);
-                            }
+                move(window, evidence);
+                if (window.has(MappingWindows.EXPERIMENTS)) {
+                    // An experiment overlay is a result of its own: its evidence goes under the same toggle
+                    JsonObject experiments = new JsonObject();
+                    for (Map.Entry<String, JsonElement> overlay : window.getAsJsonObject(MappingWindows.EXPERIMENTS).entrySet()) {
+                        JsonObject moved = new JsonObject();
+                        move(overlay.getValue().getAsJsonObject(), moved);
+                        if (!moved.isEmpty()) {
+                            experiments.add(overlay.getKey(), moved);
                         }
                     }
-                    if (!moved.isEmpty()) {
-                        evidence.add(group, moved);
+                    if (!experiments.isEmpty()) {
+                        evidence.add(MappingWindows.EXPERIMENTS, experiments);
                     }
                 }
                 windows.add(evidence);

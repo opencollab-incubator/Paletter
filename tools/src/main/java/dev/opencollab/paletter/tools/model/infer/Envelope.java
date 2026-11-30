@@ -4,6 +4,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import dev.opencollab.paletter.tools.model.Fixtures;
+import dev.opencollab.paletter.tools.model.MappingWindows;
 import dev.opencollab.paletter.tools.model.infer.SpecCaptures.Capture;
 import dev.opencollab.paletter.tools.model.infer.SpecCaptures.Variant;
 import dev.opencollab.paletter.tools.model.rule.Leaf;
@@ -33,20 +34,40 @@ final class Envelope {
      * {@code item_properties.max_stack_size} to 1). What is left is written whatever the definition says:
      * {@code item_properties} defaults, {@code item_tags}, {@code molangVersion}, {@code vanilla_block_data.material}.
      *
-     * @param results per capture: component id -> its result in that capture
+     * A window also lists what each toggle of the experiment runs of its capture changes ({@code experiments}: toggle ->
+     * {@code {leaves}}, the leaves whose value it changes or adds, {@code omitted} for one it removes), when it changes any.
+     *
+     * @param results            per capture: component id -> its result in that capture
+     * @param experimentCaptures per capture: toggle -> the capture with it on
+     * @param experimentResults  per capture: toggle -> component id -> its result with it on
      */
-    static JsonObject windows(List<Capture> captures, List<Map<String, JsonObject>> results, Fixtures fixtures, IntUnaryOperator dataProtocol) {
+    static JsonObject windows(List<Capture> captures, List<Map<String, JsonObject>> results, List<Map<String, Capture>> experimentCaptures,
+                              List<Map<String, Map<String, JsonObject>>> experimentResults, Fixtures fixtures, IntUnaryOperator dataProtocol) {
         JsonObject out = new JsonObject();
         for (String kind : List.of("item", "block")) {
             JsonArray windows = new JsonArray();
             JsonObject current = null;
             for (int i = 0; i < captures.size(); i++) {
+                Map<String, Leaf> without = of(captures.get(i), kind, results.get(i), fixtures);
                 JsonObject leaves = new JsonObject();
-                of(captures.get(i), kind, results.get(i), fixtures).forEach((path, leaf) -> leaves.addProperty(path, leaf.toString()));
-                if (current == null || !current.get("leaves").equals(leaves)) {
+                without.forEach((path, leaf) -> leaves.addProperty(path, leaf.toString()));
+                JsonObject experiments = new JsonObject();
+                for (Map.Entry<String, Capture> view : experimentCaptures.get(i).entrySet()) {
+                    JsonObject changed = changed(without, of(view.getValue(), kind, experimentResults.get(i).get(view.getKey()), fixtures));
+                    if (!changed.isEmpty()) {
+                        JsonObject overlay = new JsonObject();
+                        overlay.add("leaves", changed);
+                        experiments.add(view.getKey(), overlay);
+                    }
+                }
+                if (current == null || !current.get("leaves").equals(leaves)
+                    || !experiments.equals(current.has(MappingWindows.EXPERIMENTS) ? current.get(MappingWindows.EXPERIMENTS) : new JsonObject())) {
                     current = new JsonObject();
                     current.add("protocols", new JsonArray());
                     current.add("leaves", leaves);
+                    if (!experiments.isEmpty()) {
+                        current.add(MappingWindows.EXPERIMENTS, experiments);
+                    }
                     windows.add(current);
                 }
                 current.getAsJsonArray("protocols").add(dataProtocol.applyAsInt(captures.get(i).protocol()));
@@ -55,6 +76,22 @@ final class Envelope {
         }
         return out;
     }
+
+    /** The leaves of {@code with} that are not those of {@code without}: changed or added, and {@code omitted} for a removed one. */
+    static JsonObject changed(Map<String, Leaf> without, Map<String, Leaf> with) {
+        JsonObject changed = new JsonObject();
+        Set<String> paths = new TreeSet<>(without.keySet());
+        paths.addAll(with.keySet());
+        for (String path : paths) {
+            if (!java.util.Objects.equals(without.get(path), with.get(path))) {
+                changed.addProperty(path, with.containsKey(path) ? with.get(path).toString() : OMITTED);
+            }
+        }
+        return changed;
+    }
+
+    /** The value of an envelope overlay leaf that the toggle removes. */
+    static final String OMITTED = "omitted";
 
     /**
      * The envelope of one capture and kind (see {@link #windows}): a leaf is in it when every control that does

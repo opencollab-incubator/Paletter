@@ -22,8 +22,8 @@ import java.util.Map;
  * {@code spec-capture --gating}: the components the creator docs mark as experiment-gated (the ones with {@code experiments} in
  * {@code components.json}, which also drive {@code @BedrockExperiment}), each as a base and as a control without it, loaded in a world
  * without experiments. BDS rejects the component (an error in the content log, or the file not sent), ignores it (sends the same as
- * the control), or accepts it. The result goes to {@code gating.json} ({@link Gating}), beside what the spec capture, whose world
- * has the experiments on, did with the same base.
+ * the control), or accepts it. The result goes to {@code gating.json} ({@link Gating}), beside what the experiment runs of the
+ * spec capture (one toggle on each) did with the same base.
  */
 final class GatingCapture {
     private GatingCapture() {
@@ -82,8 +82,9 @@ final class GatingCapture {
     }
 
     /**
-     * What the spec capture of {@code build} did with the base of each component: accepted, rejected or ignored (see {@link #without}). Empty without a spec capture of
-     * that build (a gating capture of another build must not be held against it).
+     * What the experiment runs of the spec capture of {@code build} did with the base of each component: accepted, rejected or ignored
+     * (see {@link #without}), the best of the runs. Empty without a spec capture of that build or without experiment runs (a gating
+     * capture of another build must not be held against it).
      */
     static Map<String, String> withExperiments(Path spec, String build) throws IOException {
         Map<String, String> result = new LinkedHashMap<>();
@@ -108,14 +109,24 @@ final class GatingCapture {
                 controls.putIfAbsent(v.get("component").getAsString(), v);
             }
         }
-        // The same three answers as without experiments: a server-only component is ignored there, which proves nothing for its gating
-        bases.forEach((id, base) -> {
-            String kind = base.get("kind").getAsString();
-            String identifier = base.get("identifier").getAsString();
-            JsonObject control = controls.get(id);
-            result.put(id, without(accepted(kind, identifier, leaves, log), leaves.get(key(kind, identifier)),
-                control == null ? null : leaves.get(key(control.get("kind").getAsString(), control.get("identifier").getAsString()))));
-        });
+        // The same three answers as without experiments, in each experiment run: the best of them (a server-only component is
+        // ignored there, which proves nothing for its gating)
+        for (Path run : ExperimentOverlay.runs(spec).values()) {
+            Map<String, Map<String, Leaf>> runLeaves = new LinkedHashMap<>(leaves);
+            Map<String, List<String>> runLog = new LinkedHashMap<>(log);
+            ExperimentOverlay.apply(run, runLeaves, runLog);
+            bases.forEach((id, base) -> {
+                String kind = base.get("kind").getAsString();
+                String identifier = base.get("identifier").getAsString();
+                JsonObject control = controls.get(id);
+                String answer = without(accepted(kind, identifier, runLeaves, runLog), runLeaves.get(key(kind, identifier)),
+                    control == null ? null : runLeaves.get(key(control.get("kind").getAsString(), control.get("identifier").getAsString())));
+                result.merge(id, answer, (a, b) -> ORDER.indexOf(a) <= ORDER.indexOf(b) ? a : b);
+            });
+        }
         return result;
     }
+
+    /** The answers of the experiment runs, the best first. */
+    private static final List<String> ORDER = List.of(Gating.ACCEPTED, Gating.IGNORED, Gating.REJECTED);
 }

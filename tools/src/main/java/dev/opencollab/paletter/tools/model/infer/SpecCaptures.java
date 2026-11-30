@@ -163,30 +163,9 @@ final class SpecCaptures {
         Map<String, Map<String, Leaf>> wire = new LinkedHashMap<>();
         Map<String, Map<String, Leaf>> definitions = new LinkedHashMap<>();
         NbtMap items = Nbt.read(dir.resolve("custom_item_registry.nbt"));
-        for (NbtMap item : items.getList("items", org.cloudburstmc.nbt.NbtType.COMPOUND)) {
-            NbtMap data = item.getCompound("data");
-            if (item.getBoolean("componentBased") || !data.isEmpty()) {
-                wire.put("item " + item.getString("name"), Wire.flatten(data.getCompound("components")));
-                definitions.put("item " + item.getString("name"), wire.get("item " + item.getString("name")));
-            }
-        }
         NbtMap blocks = Nbt.read(dir.resolve("custom_block_properties.nbt"));
-        for (NbtMap block : blocks.getList("blocks", org.cloudburstmc.nbt.NbtType.COMPOUND)) {
-            Map<String, Leaf> flat = Wire.flatten(block.getCompound("properties"));
-            flat.remove("vanilla_block_data.block_id");
-            definitions.put("block " + block.getString("name"), flat);
-            // Block components sit under "components"; lifted to the top level like item components
-            Map<String, Leaf> leaves = new TreeMap<>();
-            flat.forEach((key, leaf) -> leaves.put(key.startsWith("components.") ? key.substring("components.".length()) : key, leaf));
-            wire.put("block " + block.getString("name"), leaves);
-        }
-        Map<String, Map<String, Leaf>> byVariant = new LinkedHashMap<>();
-        for (Variant v : variants) {
-            Map<String, Leaf> leaves = wire.get(v.kind() + " " + v.identifier());
-            if (leaves != null) {
-                byVariant.put(v.identifier(), leaves);
-            }
-        }
+        sent(items, blocks, wire, definitions);
+        Map<String, Map<String, Leaf>> byVariant = byVariant(variants, wire);
         Map<String, List<String>> log = new TreeMap<>();
         List<String> unattributed = new ArrayList<>();
         Feedback feedback = new Feedback();
@@ -220,6 +199,81 @@ final class SpecCaptures {
             items.getList("items", org.cloudburstmc.nbt.NbtType.COMPOUND), ownItems);
         return new Capture(dir.getFileName().toString(), meta.get("bdsVersion").getAsString(), meta.get("protocol").getAsInt(),
             variants, byVariant, log, unattributed, feedback, definitions, customBlockIds);
+    }
+
+    /**
+     * What a capture's NBT files say BDS sent: per {@code <kind> <identifier>} the leaves the inference reads ({@code wire}: the
+     * item's {@code components}, the block's property data with its components lifted) and the definition as sent.
+     */
+    private static void sent(NbtMap items, NbtMap blocks, Map<String, Map<String, Leaf>> wire, Map<String, Map<String, Leaf>> definitions) {
+        for (NbtMap item : items.getList("items", org.cloudburstmc.nbt.NbtType.COMPOUND)) {
+            NbtMap data = item.getCompound("data");
+            if (item.getBoolean("componentBased") || !data.isEmpty()) {
+                wire.put("item " + item.getString("name"), Wire.flatten(data.getCompound("components")));
+                definitions.put("item " + item.getString("name"), wire.get("item " + item.getString("name")));
+            }
+        }
+        for (NbtMap block : blocks.getList("blocks", org.cloudburstmc.nbt.NbtType.COMPOUND)) {
+            Map<String, Leaf> flat = Wire.flatten(block.getCompound("properties"));
+            flat.remove("vanilla_block_data.block_id");
+            definitions.put("block " + block.getString("name"), flat);
+            // Block components sit under "components"; lifted to the top level like item components
+            Map<String, Leaf> leaves = new TreeMap<>();
+            flat.forEach((key, leaf) -> leaves.put(key.startsWith("components.") ? key.substring("components.".length()) : key, leaf));
+            wire.put("block " + block.getString("name"), leaves);
+        }
+    }
+
+    /** The leaves of each variant BDS sent, by identifier. */
+    private static Map<String, Map<String, Leaf>> byVariant(List<Variant> variants, Map<String, Map<String, Leaf>> wire) {
+        Map<String, Map<String, Leaf>> byVariant = new LinkedHashMap<>();
+        for (Variant v : variants) {
+            Map<String, Leaf> leaves = wire.get(v.kind() + " " + v.identifier());
+            if (leaves != null) {
+                byVariant.put(v.identifier(), leaves);
+            }
+        }
+        return byVariant;
+    }
+
+    /**
+     * The capture with each of the toggles of its experiment runs on ({@code spec-experiments/<toggle>}, see
+     * {@link dev.opencollab.paletter.tools.capture.ExperimentOverlay}): the capture without experiments, with what the run sent
+     * and logged for the identifiers it changed. The feedback and the custom block numbering stay the capture's.
+     *
+     * @param dir  the spec capture directory
+     * @param base the capture loaded from it
+     * @return the captures by toggle, sorted; none without experiment runs
+     */
+    static Map<String, Capture> experiments(Path dir, Capture base) throws IOException {
+        Map<String, Capture> captures = new TreeMap<>();
+        for (Map.Entry<String, Path> run : dev.opencollab.paletter.tools.capture.ExperimentOverlay.runs(dir).entrySet()) {
+            Path runDir = run.getValue();
+            Map<String, List<String>> changes = dev.opencollab.paletter.tools.capture.ExperimentOverlay.changes(runDir);
+            Map<String, Map<String, Leaf>> wire = new LinkedHashMap<>();
+            Map<String, Map<String, Leaf>> definitions = new LinkedHashMap<>(base.definitions());
+            sent(Nbt.read(runDir.resolve(dev.opencollab.paletter.tools.capture.ExperimentOverlay.ITEMS)),
+                Nbt.read(runDir.resolve(dev.opencollab.paletter.tools.capture.ExperimentOverlay.BLOCKS)), wire, definitions);
+            Map<String, Map<String, Leaf>> byVariant = new LinkedHashMap<>(base.wire());
+            Map<String, List<String>> log = new TreeMap<>(base.log());
+            changes.forEach((name, lines) -> {
+                for (String kind : List.of("item", "block")) {
+                    if (!wire.containsKey(kind + " " + name)) {
+                        definitions.remove(kind + " " + name);
+                    }
+                }
+                byVariant.remove(name);
+                if (lines.isEmpty()) {
+                    log.remove(name);
+                } else {
+                    log.put(name, lines);
+                }
+            });
+            byVariant(base.variants().stream().filter(v -> changes.containsKey(v.identifier())).toList(), wire).forEach(byVariant::put);
+            captures.put(run.getKey(), new Capture(base.name(), base.bdsVersion(), base.protocol(), base.variants(), byVariant, log,
+                base.unattributed(), base.feedback(), definitions, base.customBlockIds()));
+        }
+        return captures;
     }
 
     static JsonElement jsonAt(JsonElement root, String path) {

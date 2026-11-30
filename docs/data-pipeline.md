@@ -381,7 +381,7 @@ the builds of the probed build's line; the api-history field-shape breaks of the
 ### Experiments
 
 Bedrock has no list of its experiment toggles, so `update` discovers them (`ExperimentDiscovery`). Candidates are
-identifier-like strings from the server binary plus the ids of the committed `experiments.json` records (no hand-written list; `capture spec` without `--experiments` enables the current toggles of the newest record not after its build). All candidates are written into a fresh world's
+identifier-like strings from the server binary plus the ids of the committed `experiments.json` records (no hand-written list; `capture spec` without `--experiments` runs the current toggles of the newest record not after its build). All candidates are written into a fresh world's
 `level.dat`; BDS keeps only the keys it knows and logs one code per toggle. Toggles that start game still streams are
 current, the others retired. Each current toggle is then captured on its own to attribute content to it.
 
@@ -405,6 +405,23 @@ bundles them. A history check does not count a toggle's recipes as a difference 
 committed records has them yet: [Recapture to-do](#recapture-to-do)). `capture recipes` refuses a build without captures in
 `data/bds` and a machine of another BDS platform than the committed captures.
 
+### Experiment runs of the spec capture
+
+The spec capture loads the spec add-on in a world **without** experiments: what it shows is what every palette gets. Then, on the
+same server and with the same add-on (its shrunk variants included), it loads it once per current toggle of the build, in a world
+with only that toggle on (`ExperimentOverlay`; about a minute each). A run is kept as what differs from the capture without
+experiments, in `data/bds/<build>/spec-experiments/<toggle>/` (generated, marked): `changes.json` lists each identifier BDS sent or
+logged differently, with the run's content log lines and, for a reader, both values of each leaf that differs; the NBT files beside
+hold the run's entries of those identifiers. No run is skipped: a record's content lists say nothing of custom components
+(`upcoming_creator_features` adds no vanilla content and gates `climbable`).
+
+`infer` reads each run over its capture (`SpecCaptures.experiments`) and analyses every component once more with it. Where the
+wire shape differs from the window's (`MappingWindows.wireShape`), the window gets the result as an overlay, `experiments: {toggle:
+result}` in `mappings.json` (its evidence under the same key in `mappings-evidence.json`): a default the toggle changes, a component
+BDS takes only with it (the window's own status is then not `sent`). The envelope gets the leaves a toggle changes, adds or removes
+(`omitted`), per window. An overlay is part of the window's shape, so two builds whose toggles differ are two windows. What two
+toggles do together is not captured: each run has one on.
+
 ### Experiment gating of components
 
 `@BedrockExperiment` and the experiment notes of the generated component Javadoc come from the creator docs (`experiments` in
@@ -412,7 +429,7 @@ committed records has them yet: [Recapture to-do](#recapture-to-do)). `capture r
 it loads an add-on with only those components (`GatingCapture`: a base and a control without the component each, derived from the same
 model data) in a world **without** experiments, and writes `data/bds/<build>/spec-gating/gating.json` (generated, marked). Per
 component, `without` is `rejected` (an error in the content log, or the file not sent), `ignored` (BDS sent the same as the control) or
-`accepted`; `with` is what the spec capture of the build, whose world has the experiments on, did with the same base. The codegen
+`accepted`; `with` is the best of what the experiment runs of the build's spec capture (one toggle on each) did with the same base. The codegen
 reads the files (`Gating`): the Javadoc says "BDS-verified" for the builds where a component is gated, names the builds where BDS takes it
 without any experiment, and the builds where BDS rejects it even with them on; `generateComponentApi` prints the components rejected with
 experiments on in every captured build (they are kept, only reported; the update report lists them too). The capture is not essential: a build

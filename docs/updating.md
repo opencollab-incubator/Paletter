@@ -160,7 +160,7 @@ See [releasing.md](releasing.md): snapshots publish from `main` through `publish
 | `--against checks release builds only`, `--capture-only ... not data/bds, not with --verify-only` | Option misuse; give a directory of its own. |
 | `No kept build in data/bds to compare` | `--against` names a build with no captures. |
 | `BDS answers neither a RakNet ping nor NetherNet LAN discovery with a protocol` | BDS did not start or does not speak either (every command that starts a BDS says this); read `<cache>/runs/<platform>-<version>/` logs. |
-| `No experiments for the capture: no committed experiments.json at or below ...` | No earlier record; pass `--experiments a,b` (to `update` or `capture spec`). |
+| `No experiments for the capture: no committed experiments.json at or below ...` | No earlier record of the toggles to run one by one; pass `--experiments a,b` (to `update` or `capture spec`), or `--experiments=` for none. |
 | `BDS's documentation generator wrote no docs (see bds-docgen.log)` | The schema and potion step failed. |
 | "The add-on's script did not register all its components" | The spec add-on's script failed in BDS; see the content log. |
 | "linked", "residual bits", "unclassified wire paths" | `verify mappings --strict`; see section d, step 4. |

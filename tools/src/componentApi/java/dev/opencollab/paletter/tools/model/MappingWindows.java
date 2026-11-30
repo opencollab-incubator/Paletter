@@ -25,6 +25,13 @@ public final class MappingWindows {
      */
     public static final String ABSENT = "absent";
 
+    /**
+     * The key of a window's experiment overlays: toggle -> the window's result with that toggle on (a result of its own, without
+     * {@code protocols}), for the toggles whose experiment run of a capture of the window changes the wire shape. A palette with
+     * the toggle enabled encodes the overlay instead of the window.
+     */
+    public static final String EXPERIMENTS = "experiments";
+
     private MappingWindows() {
     }
 
@@ -105,11 +112,17 @@ public final class MappingWindows {
 
     /**
      * What of a result decides the bytes on the wire: the status, the wire keys, the constants and per form and field
-     * its status, rules, transform and absent values. What BDS said about the JSON (errors, ranges, accepted and
-     * rejected counts) is not part of it: another build with other messages or a different variant count is no new window.
+     * its status, rules, transform and absent values, and the same of each experiment overlay. What BDS said about the JSON
+     * (errors, ranges, accepted and rejected counts) is not part of it: another build with other messages or a different
+     * variant count is no new window.
      */
     public static JsonElement wireShape(JsonObject result) {
         JsonObject shape = new JsonObject();
+        if (result.has(EXPERIMENTS)) {
+            JsonObject experiments = new JsonObject();
+            result.getAsJsonObject(EXPERIMENTS).entrySet().forEach(e -> experiments.add(e.getKey(), wireShape(e.getValue().getAsJsonObject())));
+            shape.add(EXPERIMENTS, experiments);
+        }
         for (String key : List.of("status", "wire", "constants")) {
             if (result.has(key)) {
                 shape.add(key, result.get(key));
