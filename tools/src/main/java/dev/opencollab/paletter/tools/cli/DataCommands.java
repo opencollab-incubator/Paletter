@@ -46,14 +46,15 @@ final class DataCommands {
         }
     }
 
-    @Command(name = "data-diff", description = "Diffs two bundled data files (network data, creative, tags, defaults, block to item relation). Exits with 1 on any difference.")
+    @Command(name = "data-diff", description = "Diffs two bundled data files (network data, creative, tags, defaults, block to item relation); "
+        + "each needs the properties.nbt it was written with next to it. Exits with 1 on any difference.")
     static final class DataDiffCommand extends Rooted implements Callable<Integer> {
         @Option(names = "--before", required = true, description = "The bundled data file to compare from") Path before;
         @Option(names = "--after", required = true, description = "The bundled data file to compare to") Path after;
 
         @Override
         public Integer call() throws Exception {
-            Diff diff = Diff.vanilla(BundledFiles.read(before), BundledFiles.read(after), true, true);
+            Diff diff = Diff.vanilla(BundledFiles.readWithProperties(before), BundledFiles.readWithProperties(after), true, true);
             System.out.print(diff.markdown(Diff.DEFAULT_MAX_LINES));
             return diff.identical() ? 0 : 1;
         }

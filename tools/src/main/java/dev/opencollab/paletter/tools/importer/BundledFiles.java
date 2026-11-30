@@ -57,9 +57,23 @@ public final class BundledFiles {
         }
     }
 
-    /** A version file with its properties from {@code properties.nbt} next to it. */
+    /** A version file with its properties from {@code properties.nbt} next to it (none if there is none yet). */
     public static VanillaData read(Path file) throws IOException {
         return read(file, readStore(file.toAbsolutePath().getParent()));
+    }
+
+    /**
+     * A finished version file with its properties, for a comparison: without {@code properties.nbt} next to it the version
+     * would read without its item components and data driven blocks, and compare as if it had none.
+     *
+     * @throws IOException when there is no {@code properties.nbt} next to it
+     */
+    public static VanillaData readWithProperties(Path file) throws IOException {
+        if (!Files.isRegularFile(file.toAbsolutePath().getParent().resolve(STORE))) {
+            throw new IOException(file + ": no " + STORE + " next to it, which holds the item components and data driven blocks"
+                + " of the version; copy it from the directory the file was written to");
+        }
+        return read(file);
     }
 
     static VanillaData read(Path file, PropertyStore store) throws IOException {
