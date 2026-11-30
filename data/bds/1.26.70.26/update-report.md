@@ -4,61 +4,22 @@
 
 Version 1.26.70.26 · protocol 2259 · Cloudburst codec used: 2259
 
-Changed: 2 changes, 3 decisions needed
+Changed: 1 decision needed
 
 ## Needs attention
 
-- Changed: **BDS schema vs content log**: 1 field
-  <details><summary>Fields</summary>
-
-  | Component | Field | Schema | BDS log |
-  |---|---|---|---|
-  | `block:minecraft:collision_box` | (whole component) | `minItems 1`, `maxItems 32` | `maxItems 16` |
-
-  </details>
-
-- Changed: **Network data vs bundled 26.70**: 4 differences; to do: same protocol, different data: decide whether to re-import 26.70 with `import --data-version 26.70 --protocol 2259`, from this run's vanilla capture and BDS dump
 - To do: run `capture behaviour-dump` by hand for this build
-- To do: capture the components that changed again
-  <details><summary>Changes</summary>
-
-  ! new block component minecraft:climbable: {"network":true,"kind":"hand-written","writes":["can_climb","can_hold_position_while_sneaking"],"types":{"can_climb":"byte","can_hold_position_while_sneaking":"byte"},"reads":["can_climb","can_hold_position_while_sneaking"],"code":"b7622768"}
-  ! block component minecraft:collision_box: writes + shape
-  ! block component minecraft:collision_box: writes + useVoxelShapes
-  ! block component minecraft:collision_box: reads + shape
-  ! block component minecraft:collision_box: reads + useVoxelShapes
-  ! block component minecraft:container: writes + show_ui_on_interaction
-  ! block component minecraft:container: reads + show_ui_on_interaction
-  ! block component minecraft:custom_components: hooks null -> [19,23,28,33,34,42,44,45,46,47,48,52,54,55,56,57,58]
-  ! new block component minecraft:jukebox_playlist_source: {"network":true,"kind":"hand-written","writes":[],"code":"ba39770c"}
-  ! item envelope: writes - minecraft:icon
-  ! block envelope: writes - can_dampen_vibrations
-  ! block envelope: writes - can_occlude_vibrations
-
-  </details>
-
-## What changed
-
-- **Network data: BDS 1.26.70.26 vs bundled 26.70**: 4 data driven block property changes
-  <details><summary>data driven block property changes (4)</summary>
-
-  - `minecraft:calcite_pillar: -vanilla_block_data.requires_correct_tool_for_drops`
-  - `minecraft:calcite_wall: -vanilla_block_data.requires_correct_tool_for_drops`
-  - `minecraft:polished_calcite_brick_wall: -vanilla_block_data.requires_correct_tool_for_drops`
-  - `minecraft:polished_calcite_wall: -vanilla_block_data.requires_correct_tool_for_drops`
-
-  </details>
 
 ## Details
 
-<details><summary>All checks (62 passed)</summary>
+<details><summary>All checks (64 passed)</summary>
 
 | Status | Check | Detail |
 |---|---|---|
 | Pass | Capture platform | windows, like the committed captures |
 | Pass | Script API modules | 36 @minecraft/server versions |
 | Pass | BDS schema vs 1.26.70.26 | 101 components, 382 fields, no changes |
-| Changed | BDS schema vs content log | 1 field |
+| Pass | BDS schema vs content log | agree |
 | Pass | Script API dump | BDS reports 1.26.70-beta26; 1838 items, 1507 blocks, 79 item tags |
 | Pass | vanilla capture | hashed block ids; protocol 2259 |
 | Info | Experiments: always on | 1 toggles on in a world without experiments: treated as vanilla |
@@ -88,14 +49,14 @@ Changed: 2 changes, 3 decisions needed
 | Pass | creative order probe capture | hashed block ids; protocol 2259 |
 | Pass | Block hashes (creative order probe) | all 2196 creative block ids are FNV-1a 32 hashes of palette states |
 | Pass | creative order probe capture (sequential ids) | sequential block ids; protocol 2259 |
-| Info | Sequential ids (palette probe) | 12000 states observed, 13035 not (their cell changed, or no block update) |
+| Info | Sequential ids (palette probe) | 12003 states observed, 13032 not (their cell changed, or no block update) |
 | Info | Sequential ids (palette probe) | every block in the order of the reference palette 26.70; 0 shifted, 0 not in it |
 | Pass | Block numbering | reference palette 26.70: 25047 states in FNV-1 64 name order |
 | Pass | Block numbering | vanilla: 1041 sequential block ids match the name sort of 25047 states |
 | Pass | Block numbering | creative order probe: 1052 sequential block ids match the name sort of 25063 states |
 | Pass | Block numbering | creative order probe: 16 custom block ids are 10000+ in descending identifier order |
 | Pass | Block numbering | creative order probe: 14 custom block items have runtime id 255 - block_id |
-| Pass | Voxel shapes | no vanilla shape changed; only the add-on's own captures differ |
+| Pass | Voxel shapes | same |
 | Skipped | Behaviour dump | failed (optional), the committed data stays: BDS exited without BEHAVIOUR-DONE |
 | Pass | Behaviour probe | measured; same as 1.26.70.26 |
 | Pass | Education capture | 172 items, 164 blocks; same as 1.26.70.26 |
@@ -108,7 +69,7 @@ Changed: 2 changes, 3 decisions needed
 | Pass | Recipe results have their block state | holds |
 | Pass | Recipe net ids are 1..n | holds |
 | Info | Block items (/give) | 192 of 388 gives right, 0 another item, 2 own item, 194 rejected, 0 unanswered |
-| Changed | Network data vs bundled 26.70 | 4 differences |
+| Pass | Network data vs bundled 26.70 | identical (items, runtime ids, components, data driven blocks, creative layout) |
 | Pass | Item tags and block defaults vs bundled 26.70 | identical |
 | Info | Experiments: creator docs | the docs name experiments this BDS does not have: [Holiday Creator Features] |
 | Pass | Experiment marks vs bundled 26.70 | identical |
@@ -119,12 +80,13 @@ Changed: 2 changes, 3 decisions needed
 | Pass | Block definitions | the generated block definitions are unchanged |
 | Info | Spec capture | `data\bds\1.26.70.26\spec` |
 | Info | Add-on values cut | 2 fields have more values than the add-on varies (AddonGenerator.MAX_VALUES) |
-| Info | Experiment gating | 2 need experiments, 6 do not, 3 are rejected even with them |
-| Pass | Block hashes (spec add-on) | all 5658 creative block ids are FNV-1a 32 hashes of palette states |
-| Pass | Experiments applied (spec add-on world) | start game reports all 8 toggles |
+| Info | Experiment runs | 8 toggles captured one by one, 4 change the spec add-on: deferred_technical_preview, experimental_creator_cameras, gametest, nether_spawning_balance, offhand_parity, upcoming_creator_features, villager_trades_rebalance, voxel_shapes |
+| Info | Experiment gating | 3 need experiments, 6 do not, 3 are rejected even with them |
+| Pass | Block hashes (spec add-on) | all 5792 creative block ids are FNV-1a 32 hashes of palette states |
+| Pass | Experiments applied (spec add-on world) | start game reports [] |
 | Pass | Spec coverage | every captured wire path is in data/model/mappings.json or has a known reason (listed below) |
-| Pass | Block map order (spec add-on) | block ids and CreativeOrdering.BDS's block order are BDS's for 1748 custom blocks |
-| Pass | Spec capture values | same as the committed capture of 1.26.70.26 (4086 variants) |
+| Pass | Block map order (spec add-on) | block ids and CreativeOrdering.BDS's block order are BDS's for 1815 custom blocks |
+| Pass | Spec capture values | same as the committed capture of 1.26.70.26 (4235 variants) |
 | Pass | Spec capture acceptance | every variant accepted or rejected, with the same content log, as in the committed capture of 1.26.70.26 |
 | Pass | Residual bits | every bit the captures set is explained by a field or the format sweep |
 | Pass | Linked fields | no field's evidence was decided by another field |
@@ -149,13 +111,9 @@ Changed: 2 changes, 3 decisions needed
 
 </details>
 
-<details><summary>Repository files (5)</summary>
+<details><summary>Repository files (1)</summary>
 
-- update `data/bds/1.26.70.26/voxel-shapes/capture.json` (voxel shape capture capture.json)
 - update `data/bds/1.26.70.26/vanilla/sequential-ids.json.gz` (sequential ids sequential-ids.json.gz)
-- update `data/bds/1.26.70.26/spec-format/capture.json` (spec capture)
-- update `data/bds/1.26.70.26/spec-gating/capture.json` (spec capture)
-- update `data/bds/1.26.70.26/spec/capture.json` (spec capture)
 
 </details>
 
@@ -238,9 +196,69 @@ From 26.60 and preview 26.70: {BedrockStates=126, state enums=24, BedrockBlocks=
 
 </details>
 
+<details><summary>Experiment runs: Experiment deferred_technical_preview</summary>
+
+Changes nothing of the spec add-on (0 variants logged differently).
+
+</details>
+
+<details><summary>Experiment runs: Experiment experimental_creator_cameras</summary>
+
+Changes nothing of the spec add-on (0 variants logged differently).
+
+</details>
+
+<details><summary>Experiment runs: Experiment gametest</summary>
+
+| Change | Component | Wire leaf | Without | With | Variants |
+|---|---|---|---|---|---|
+| gates | `block:minecraft:climbable` | | rejected | taken | 1 |
+
+</details>
+
+<details><summary>Experiment runs: Experiment nether_spawning_balance</summary>
+
+Changes nothing of the spec add-on (0 variants logged differently).
+
+</details>
+
+<details><summary>Experiment runs: Experiment offhand_parity</summary>
+
+| Change | Component | Wire leaf | Without | With | Variants |
+|---|---|---|---|---|---|
+| value | 51 components | `item item_properties.allow_off_hand` | `0 (byte)` | `1 (byte)` | 1419 |
+
+</details>
+
+<details><summary>Experiment runs: Experiment upcoming_creator_features</summary>
+
+| Change | Component | Wire leaf | Without | With | Variants |
+|---|---|---|---|---|---|
+| gates | `block:minecraft:block_entity` | | rejected | taken | 1 |
+| gates | `block:minecraft:climbable` | | rejected | taken | 6 |
+| gates | `block:minecraft:jukebox_playlist_source` | | rejected | taken | 1 |
+
+</details>
+
+<details><summary>Experiment runs: Experiment villager_trades_rebalance</summary>
+
+Changes nothing of the spec add-on (0 variants logged differently).
+
+</details>
+
+<details><summary>Experiment runs: Experiment voxel_shapes</summary>
+
+| Change | Component | Wire leaf | Without | With | Variants |
+|---|---|---|---|---|---|
+| gates | `block:minecraft:collision_box@1.26.70` | | rejected | taken | 4 |
+| value | `block:minecraft:collision_box@1.26.70` | `block components.minecraft:collision_box.useVoxelShapes` | `0 (byte)` | `1 (byte)` | 37 |
+
+</details>
+
 <details><summary>Experiment gating: Experiment gating</summary>
 
 - `block:minecraft:chest_obstruction`: ignored without experiments, ignored with them
+- `block:minecraft:climbable`: rejected without experiments, accepted with them
 - `block:minecraft:redstone_consumer`: ignored without experiments, ignored with them
 - `block:minecraft:connection_rule`: accepted without experiments, accepted with them
 - `block:minecraft:crafting_table`: accepted without experiments, accepted with them
@@ -271,7 +289,7 @@ From 26.60 and preview 26.70: {BedrockStates=126, state enums=24, BedrockBlocks=
 
 <details><summary>Experiments</summary>
 
-Source: **discovered** (52145 candidates), attribution: each, 102 s for this step.
+Source: **discovered** (52145 candidates), attribution: each, 112 s for this step.
 
 | Toggle | Status | Log code | UI key | Name | Items | Blocks | Creative stacks |
 |---|---|---|---|---|---|---|---|
@@ -279,7 +297,7 @@ Source: **discovered** (52145 candidates), attribution: each, 102 s for this ste
 | `experimental_creator_cameras` | current | exca | `createWorldScreen.experimentalCreatorCameraFeatures` | Experimental Creator Camera Features | 0 | 0 | 0 |
 | `gametest` | current | gtst | `createWorldScreen.experimentalGameTest` | Beta APIs | 0 | 0 | 0 |
 | `nether_spawning_balance` | current | ntsp | `createWorldScreen.experimentalNetherSpawningBalance` | Nether Spawning Rebalancing | 0 | 0 | 0 |
-| `offhand_parity` | current | offp | `createWorldScreen.experimentalOffhandParityTitle` | Off-hand Parity | 34 | 0 | 0 |
+| `offhand_parity` | current | offp | `createWorldScreen.experimentalOffhandParityTitle` | Off-hand Parity | 0 | 0 | 0 |
 | `upcoming_creator_features` | current | ucft | `createWorldScreen.experimentalCreatorFeatures` | Upcoming Creator Features | 0 | 0 | 0 |
 | `villager_trades_rebalance` | current | vtra | `createWorldScreen.experimentalVillagerTradesRebalance` | Villager Trade Rebalancing | 0 | 0 | 0 |
 | `voxel_shapes` | current | vavs | `createWorldScreen.experimentalVoxelShapeFeatures` | Experimental Voxel Shape Features | 0 | 0 | 0 |

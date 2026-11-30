@@ -3,6 +3,7 @@ package dev.opencollab.paletter.tools.verify;
 import dev.opencollab.paletter.tools.pipeline.UpdateContext;
 import dev.opencollab.paletter.tools.acquire.BdsDistribution;
 import dev.opencollab.paletter.tools.verify.whitebox.Whitebox;
+import dev.opencollab.paletter.tools.verify.whitebox.WhiteboxAttention;
 import dev.opencollab.paletter.tools.verify.whitebox.WhiteboxCoverage;
 import dev.opencollab.paletter.tools.verify.whitebox.WhiteboxRun;
 import java.nio.charset.StandardCharsets;
@@ -35,8 +36,8 @@ public final class WhiteboxStage {
             List<String> changes = run.changes().stream().filter(line -> line.startsWith("!")).toList();
             ctx.report.check(Report.Status.INFO, "White-box", run.changes().isEmpty() ? "no changes against the build before"
                 : changes.size() + " changes of what the code sends, " + (run.changes().size() - changes.size()) + " of how it writes it");
-            if (!changes.isEmpty()) {
-                ctx.report.action("capture the components that changed again", "Changes", changes);
+            if (!run.open().isEmpty()) {
+                ctx.report.action("capture what changed in the code and no capture of this build shows", "Changes", WhiteboxAttention.table(run.open()));
             }
             List<String> rewritten = run.changes().stream().filter(line -> line.startsWith("~")).toList();
             if (!rewritten.isEmpty()) {
