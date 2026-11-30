@@ -1,10 +1,12 @@
 package dev.opencollab.paletter.internal.data;
 
 import dev.opencollab.paletter.data.DataVersion;
+import dev.opencollab.paletter.data.ExperimentStatuses;
 import dev.opencollab.paletter.data.PaletteDataSource;
 import dev.opencollab.paletter.data.VerifiedBuild;
 import dev.opencollab.paletter.internal.shape.VoxelShapeStore;
 import org.checkerframework.checker.nullness.qual.NonNull;
+import org.checkerframework.checker.nullness.qual.Nullable;
 
 import java.io.IOException;
 import java.util.List;
@@ -25,6 +27,15 @@ public interface DataLoader {
      */
     default @NonNull List<VerifiedBuild> verifiedBuilds(@NonNull DataVersion version) {
         return List.of();
+    }
+
+    /**
+     * @param version a version of this source
+     * @return the experiment statuses of the version's capture, as {@code Paletter#experimentStatuses}; by default none
+     *         (null): the source does not record them
+     */
+    default @Nullable ExperimentStatuses experimentStatuses(@NonNull DataVersion version) {
+        return null;
     }
 
     /**

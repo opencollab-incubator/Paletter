@@ -59,7 +59,8 @@ public sealed interface PaletteDataSource permits FileDataSource, LoaderDataSour
      *                  its block states, or without them for a version the library has generated block definitions of),
      *                  and optionally {@code voxel_shapes.nbt} with the shapes of every version (without it, the
      *                  library's own; a palette of a version without shapes fails to build), {@code properties.nbt},
-     *                  {@code renames.txt} and {@code builds.txt}. Read when first needed
+     *                  {@code renames.txt}, {@code builds.txt} and {@code experiments.txt} (without the experiment statuses of a
+     *                  version, its palettes cannot tell which experiments to send). Read when first needed
      * @return a source reading that directory
      * @since 1.0.0
      */

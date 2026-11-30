@@ -479,6 +479,23 @@ the version gates content with, except the voxel shape experiment, which only co
 (by the `spec-gating` captures: `minecraft:multi_block` in 26.30) counts as content of that
 toggle: custom content using it in a palette without the toggle is still sent, with a report warning.
 
+Which toggles a version has comes with the data: `paletter.experimentStatuses(version)` (or `palette.experimentStatuses()`)
+gives the ones always on (`data_driven_vanilla_blocks_and_items` in the 26.70 preview), the current ones a world can enable,
+and the retired ones that do nothing, as the version's BDS capture reports them; `exists(toggle)` tells whether a toggle is
+always on or current. `palette.sentExperiments()` is what a server sends that palette's clients, and what `applyTo` adds to
+the start game and resource pack stack packets: the toggles always on in its version and the enabled ones current in it.
+An enabled toggle the version does not have current is dropped there, not rejected, with a report line, so one list serves
+every version and a server needs no version logic of its own:
+
+```java
+Paletter paletter = Paletter.builder().experiments(BedrockExperiments.UPCOMING_CREATOR_FEATURES).build();
+List<String> toSend = paletter.palette(protocol).sentExperiments(); // also what applyTo(startGame) adds
+```
+
+A toggle enabled this way is sent where it is current even when it gates no content there (`gametest`);
+`allExperiments()` sends only the toggles that gate content. A data source without `experiments.txt` records no statuses:
+`experimentStatuses` is null and `sentExperiments()` (with `applyTo`) throws.
+
 ## Previews
 
 Preview versions of Bedrock can be bundled next to releases. They are marked `preview` in `versions.txt` (`DataVersion#isPreview()`)

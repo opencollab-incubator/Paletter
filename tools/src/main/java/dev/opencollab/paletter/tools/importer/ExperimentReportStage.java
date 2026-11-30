@@ -97,6 +97,10 @@ public final class ExperimentReportStage {
             ctx.stage(ctx.bdsData.resolve(distribution.version()).resolve(ExperimentMarks.CHANGED_ITEMS), Nbt.gzipBytes(changedItems),
                 "values of the items the experiments change");
         }
+        if (runs.bundledName != null) {
+            ExperimentMarks.writeStatuses(staging.resources.resolve(dev.opencollab.paletter.internal.data.ExperimentStatusFile.FILE),
+                staging.resources, runs.bundledName, ExperimentMarks.statuses(JsonParser.parseString(new String(record, StandardCharsets.UTF_8)).getAsJsonObject()));
+        }
         if (runs.bundledName != null && result.attribution.equals("each")) {
             Path file = staging.resources.resolve(runs.bundledName + ".nbt");
             VanillaData data = BundledFiles.read(file);

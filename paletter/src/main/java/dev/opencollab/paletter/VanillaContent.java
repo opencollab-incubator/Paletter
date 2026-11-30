@@ -4,6 +4,7 @@ import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.cloudburstmc.protocol.bedrock.data.BlockPropertyData;
 import dev.opencollab.paletter.data.DataVersion;
+import dev.opencollab.paletter.data.ExperimentStatuses;
 import dev.opencollab.paletter.internal.data.ExperimentContent;
 import dev.opencollab.paletter.internal.data.VanillaData;
 import dev.opencollab.paletter.internal.data.VanillaItem;
@@ -90,9 +91,12 @@ final class VanillaContent {
 
     /**
      * @param data the data of a version
+     * @param statuses the experiment statuses of the version, null if the data source records none
      * @return the data without the removed items and the content of disabled experiments, and what that did
+     * @throws IllegalStateException if a toggle that gates content of the version is not current in it (the data
+     *                               contradicts its statuses)
      */
-    Applied apply(VanillaData data) {
+    Applied apply(VanillaData data, @Nullable ExperimentStatuses statuses) {
         // Toggles that gate something in this version
         Map<String, ExperimentContent> marks = new TreeMap<>();
         data.experiments().forEach((toggle, content) -> {
@@ -192,8 +196,13 @@ final class VanillaContent {
                 notes.add(data.version().name() + ": the experiment `" + toggle + "` is enabled for this version, but gates no content in it");
             }
         });
+        List<String> sent = null;
+        if (statuses != null) {
+            sent = sent(data.version(), statuses, enabled, notes);
+        }
         ExperimentGating gating = new ExperimentGating(List.copyOf(enabled), Map.copyOf(enabledItems), Map.copyOf(enabledBlocks),
-            Set.copyOf(missingBlocks), Map.copyOf(disabledItems), Map.copyOf(disabledBlocks), Set.copyOf(removed), List.copyOf(notes));
+            Set.copyOf(missingBlocks), Map.copyOf(disabledItems), Map.copyOf(disabledBlocks), Set.copyOf(removed), List.copyOf(notes),
+            statuses, sent);
         if (remove.isEmpty() && missingBlocks.isEmpty() && changed.isEmpty()) {
             return new Applied(data, List.of(), gating);
         }
@@ -219,6 +228,32 @@ final class VanillaContent {
     }
 
     /**
+     * The toggles a palette of the version sends: those always on, and the enabled ones that are current in the version.
+     * A named toggle that is not current there (retired, or not of this version) is left out, with a note.
+     */
+    private List<String> sent(DataVersion version, ExperimentStatuses statuses, List<String> enabled, List<String> notes) {
+        Set<String> sent = new TreeSet<>(statuses.alwaysOn());
+        for (String toggle : enabled) {
+            if (!statuses.current().contains(toggle) && !statuses.alwaysOn().contains(toggle)) {
+                throw new IllegalStateException(version + ": the experiment `" + toggle + "` gates content of the version, but its capture"
+                    + " has it " + (statuses.retired().contains(toggle) ? "retired" : "not at all"));
+            }
+            sent.add(toggle);
+        }
+        Set<String> named = new TreeSet<>(experiments);
+        named.addAll(versionExperiments.getOrDefault(version, Set.of()));
+        for (String toggle : named) {
+            if (statuses.exists(toggle)) {
+                sent.add(toggle);
+            } else {
+                notes.add(version.name() + ": the experiment `" + toggle + "` is " + (statuses.retired().contains(toggle) ? "retired" : "not an experiment")
+                    + " in this version: not sent");
+            }
+        }
+        return List.copyOf(sent);
+    }
+
+    /**
      * @param data the data with the content of disabled experiments and removed items taken out
      * @param gatedItems the items of the data behind a disabled toggle: BDS registers them in a world without the
      *                   toggle too, so the item registry has them, but they count as missing everywhere else
@@ -238,11 +273,14 @@ final class VanillaContent {
      * @param disabledBlocks block identifier to the disabled toggle that gates it
      * @param removed the identifiers of items taken out with {@link VanillaContent#remove}
      * @param notes one report line per disabled toggle that gates content of the version
+     * @param statuses the experiment statuses of the version, null if the data source records none
+     * @param sent the toggles the palette sends ({@code Palette#sentExperiments}), sorted; null without statuses
      */
     record ExperimentGating(List<String> enabled, Map<String, String> items, Map<String, String> blocks, Set<String> missingBlocks,
                             Map<String, String> disabledItems, Map<String, String> disabledBlocks, Set<String> removed,
-                            List<String> notes) {
-        static final ExperimentGating NONE = new ExperimentGating(List.of(), Map.of(), Map.of(), Set.of(), Map.of(), Map.of(), Set.of(), List.of());
+                            List<String> notes, @Nullable ExperimentStatuses statuses, @Nullable List<String> sent) {
+        static final ExperimentGating NONE = new ExperimentGating(List.of(), Map.of(), Map.of(), Set.of(), Map.of(), Map.of(), Set.of(), List.of(),
+            null, null);
 
         @Nullable String ofItem(String identifier) {
             return items.get(identifier);
@@ -256,7 +294,8 @@ final class VanillaContent {
         ExperimentGating withEnabled(String toggle) {
             List<String> all = new ArrayList<>(enabled);
             all.add(toggle);
-            return new ExperimentGating(all.stream().sorted().distinct().toList(), items, blocks, missingBlocks, disabledItems, disabledBlocks, removed, notes);
+            return new ExperimentGating(all.stream().sorted().distinct().toList(), items, blocks, missingBlocks, disabledItems, disabledBlocks, removed, notes,
+                statuses, sent);
         }
     }
 }

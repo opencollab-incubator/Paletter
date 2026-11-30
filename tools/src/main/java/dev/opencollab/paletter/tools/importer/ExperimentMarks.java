@@ -3,7 +3,9 @@ package dev.opencollab.paletter.tools.importer;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import dev.opencollab.paletter.data.ExperimentStatuses;
 import dev.opencollab.paletter.internal.data.ExperimentContent;
+import dev.opencollab.paletter.internal.data.ExperimentStatusFile;
 import dev.opencollab.paletter.internal.data.PaletteDataCodec;
 import dev.opencollab.paletter.internal.data.VanillaData;
 import dev.opencollab.paletter.tools.Json;
@@ -16,6 +18,7 @@ import org.cloudburstmc.protocol.bedrock.data.BlockPropertyData;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -31,8 +34,9 @@ import java.util.stream.Stream;
  * {@code experiment-marks}: the experiment marks of the bundled versions ({@code VanillaData#experiments()}, what content
  * is only there behind a toggle) from the experiment records of the BDS captures,
  * {@code data/bds/<bds version>/experiments.json}, and the values of the items a toggle changes, captured next to it
- * ({@value #CHANGED_ITEMS}). A record belongs to the bundled version of its protocol; of several records of one version the
- * last (by directory name) counts. The {@code update} pipeline writes the same marks for a version it captured itself.
+ * ({@value #CHANGED_ITEMS}); and the experiment statuses of every bundled version, {@code experiments.txt}
+ * ({@link ExperimentStatusFile}). A record belongs to the bundled version of its protocol; of several records of one version the
+ * last (by directory name) counts. The {@code update} pipeline writes the same for a version it captured itself.
  */
 public final class ExperimentMarks {
     /**
@@ -96,6 +100,51 @@ public final class ExperimentMarks {
         return marks;
     }
 
+    /**
+     * The statuses of a record's toggles, as the record states them.
+     *
+     * @throws IllegalStateException for a toggle without a status or with another one than always-on, current and retired
+     */
+    public static ExperimentStatuses statuses(JsonObject record) {
+        String build = record.has("bdsVersion") ? record.get("bdsVersion").getAsString() : "?";
+        List<String> alwaysOn = new ArrayList<>();
+        List<String> current = new ArrayList<>();
+        List<String> retired = new ArrayList<>();
+        for (Map.Entry<String, JsonElement> toggle : record.getAsJsonObject("toggles").entrySet()) {
+            JsonObject value = toggle.getValue().getAsJsonObject();
+            String status = value.has("status") ? value.get("status").getAsString() : null;
+            if (ExperimentStatusFile.ALWAYS_ON.equals(status)) {
+                alwaysOn.add(toggle.getKey());
+            } else if (ExperimentStatusFile.CURRENT.equals(status)) {
+                current.add(toggle.getKey());
+            } else if (ExperimentStatusFile.RETIRED.equals(status)) {
+                retired.add(toggle.getKey());
+            } else {
+                throw new IllegalStateException(build + ": the record gives `" + toggle.getKey() + "` " + (status == null ? "no status"
+                    : "the status " + status) + "; capture the build's experiments again (update)");
+            }
+        }
+        return ExperimentStatuses.of(alwaysOn, current, retired);
+    }
+
+    /**
+     * Sets the statuses of one version in an {@code experiments.txt}, keeping those of the others.
+     *
+     * @param file the file; created if missing
+     * @param data the directory with {@code versions.txt}, which orders the versions
+     */
+    public static void writeStatuses(Path file, Path data, String version, ExperimentStatuses statuses) throws IOException {
+        Map<String, ExperimentStatuses> all = new TreeMap<>();
+        if (Files.exists(file)) {
+            try (InputStream stream = Files.newInputStream(file)) {
+                all.putAll(ExperimentStatusFile.read(stream));
+            }
+        }
+        all.put(version, statuses);
+        Files.writeString(file, ExperimentStatusFile.write(all, ConstantsGenerator.readIndex(data).stream().map(ConstantsGenerator.Bundle::name).toList()),
+            StandardCharsets.UTF_8);
+    }
+
     /** The captured values of the items a toggle changes; they must be exactly the ones of the record. */
     private static Map<String, ExperimentContent.ItemValues> changed(String build, String toggle, List<String> names, NbtMap captured) {
         if (!new TreeSet<>(names).equals(new TreeSet<>(captured.keySet()))) {
@@ -150,16 +199,17 @@ public final class ExperimentMarks {
     }
 
     /**
-     * Writes the marks of the records into the bundled version files that differ.
+     * Writes the marks of the records into the bundled version files that differ, and the statuses into {@code experiments.txt}.
      *
-     * @return the names of the versions that changed
+     * @return the names of the versions that changed, and {@code experiments.txt} if it did
      */
     public static List<String> apply(Path root) throws IOException {
         return collect(root, true);
     }
 
     /**
-     * @return the names of the versions whose marks differ from what the records give, without writing anything
+     * @return the names of the versions whose marks differ from what the records give, and {@code experiments.txt} if
+     *         the statuses do, without writing anything
      */
     public static List<String> differing(Path root) throws IOException {
         return collect(root, false);
@@ -183,6 +233,24 @@ public final class ExperimentMarks {
             }
         }
         List<String> changed = new ArrayList<>();
+        List<String> missing = bundles.stream().map(ConstantsGenerator.Bundle::name).filter(name -> !records.containsKey(name)).toList();
+        if (!missing.isEmpty()) {
+            throw new IllegalStateException("No experiment record (data/bds/<build>/experiments.json) for the bundled versions " + missing
+                + ": capture their builds (update)");
+        }
+        Map<String, ExperimentStatuses> statuses = new TreeMap<>();
+        for (Map.Entry<String, Path> entry : records.entrySet()) {
+            statuses.put(entry.getKey(), statuses(Json.objectOrEmpty(entry.getValue().resolve("experiments.json"))));
+        }
+        String table = ExperimentStatusFile.write(statuses, bundles.stream().map(ConstantsGenerator.Bundle::name).toList());
+        Path tableFile = data.resolve(ExperimentStatusFile.FILE);
+        if (!Files.exists(tableFile) || !Files.readString(tableFile, StandardCharsets.UTF_8).equals(table)) {
+            if (write) {
+                Files.writeString(tableFile, table, StandardCharsets.UTF_8);
+                System.out.println("Experiment statuses: " + ExperimentStatusFile.FILE);
+            }
+            changed.add(ExperimentStatusFile.FILE);
+        }
         for (Map.Entry<String, Path> entry : records.entrySet()) {
             Path file = data.resolve(entry.getKey() + ".nbt");
             byte[] before = Files.readAllBytes(file);

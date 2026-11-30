@@ -12,6 +12,7 @@ import it.unimi.dsi.fastutil.objects.Object2ObjectOpenCustomHashMap;
 import dev.opencollab.paletter.creative.CreativeOrdering;
 import dev.opencollab.paletter.internal.CanonicalBlocks;
 import dev.opencollab.paletter.data.DataVersion;
+import dev.opencollab.paletter.data.ExperimentStatuses;
 import dev.opencollab.paletter.data.PaletteDataSource;
 import dev.opencollab.paletter.data.VerifiedBuild;
 import dev.opencollab.paletter.internal.creative.RawLayout;
@@ -222,6 +223,20 @@ public final class Paletter {
      */
     public @NonNull List<VerifiedBuild> verifiedBuilds(@NonNull DataVersion version) {
         return source.verifiedBuilds(version);
+    }
+
+    /**
+     * The experiment toggles of a data version, as the BDS build its data was captured from reports them: the ones always
+     * on, the current ones a world can enable, and the retired ones that do nothing. {@link Palette#sentExperiments()} is
+     * what a palette of the version sends; this tells a server which toggles it may ask for
+     * ({@link Builder#experiments(String...)}) without any version logic of its own.
+     *
+     * @param version a data version of this instance's data source
+     * @return the statuses, or null when the data source records none for the version (every bundled version has them)
+     * @since 1.0.0
+     */
+    public @Nullable ExperimentStatuses experimentStatuses(@NonNull DataVersion version) {
+        return sourceData.experimentStatuses(Objects.requireNonNull(version, "version"));
     }
 
     /** Whether the data of a version is there for this instance: a preview's only with previews. */
@@ -491,9 +506,8 @@ public final class Paletter {
 
     private Palette vanillaPalette(DataVersion version) {
         return vanilla.computeIfAbsent(version,
-            key -> PaletteCompiler.vanilla(vanillaData(key), canonicalBlocks(), canonicalItems(), blockInterner,
-                fallbacks, vanillaContent, creativeOrdering, behaviourData,
-                sourceData.voxelShapes()));
+            key -> PaletteCompiler.vanilla(vanillaData(key), sourceData.experimentStatuses(key), canonicalBlocks(), canonicalItems(),
+                blockInterner, fallbacks, vanillaContent, creativeOrdering, behaviourData, sourceData.voxelShapes()));
     }
 
     /**
@@ -869,8 +883,11 @@ public final class Paletter {
          * The items stay in the item registry ({@link Palette#itemDefinitions()}) all the same: BDS registers them in a
          * world without the toggle too, it only leaves them out of everything else (the creative inventory, for one).
          * An enabled toggle makes its content present in the versions that gate it; those palettes list the toggle in
-         * {@link Palette#experiments()} and send it with
-         * {@link Palette#applyTo(org.cloudburstmc.protocol.bedrock.packet.StartGamePacket)}. A palette tells the toggle of a
+         * {@link Palette#experiments()}. Every palette whose version has the toggle current sends it
+         * ({@link Palette#sentExperiments()}, {@link Palette#applyTo(org.cloudburstmc.protocol.bedrock.packet.StartGamePacket)}),
+         * whether or not it gates content there; a palette whose version does not (a retired toggle, one the version does
+         * not have) leaves it out, with a report line. So one list serves every version: see
+         * {@link Paletter#experimentStatuses(DataVersion)} for the toggles of each. A palette tells the toggle of a
          * piece of content with {@code Palette#experimentOf}, and its report has a line for every toggle left disabled.
          * Every call adds to the toggles of the earlier ones.
          *
@@ -886,8 +903,9 @@ public final class Paletter {
         /**
          * Enables experiment toggles in one version only, in addition to those of {@link #experiments(String...)}.
          * The version must be one this instance serves, or {@link #build()} throws an {@link IllegalArgumentException}.
-         * Every call adds to the toggles of the earlier ones. Toggles that gate nothing in a version are ignored there; for
-         * a toggle enabled for one version the palette's report says so.
+         * Every call adds to the toggles of the earlier ones. A toggle that gates nothing in the version is still sent there
+         * if it is current, and the palette's report says that it gates nothing; one that is not current is left out, as
+         * for {@link #experiments(String...)}.
          *
          * @param version the data version
          * @param toggles the toggle ids, as BDS names them

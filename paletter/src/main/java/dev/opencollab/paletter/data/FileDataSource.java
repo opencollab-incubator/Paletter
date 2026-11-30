@@ -2,6 +2,7 @@ package dev.opencollab.paletter.data;
 
 import dev.opencollab.paletter.internal.Lazy;
 import dev.opencollab.paletter.internal.data.DataLoader;
+import dev.opencollab.paletter.internal.data.ExperimentStatusFile;
 import dev.opencollab.paletter.internal.data.Renames;
 
 import dev.opencollab.paletter.internal.data.VanillaData;
@@ -36,7 +37,8 @@ import java.util.Map;
  * their version ranges in {@code properties.nbt} (see {@link PropertyStore}); the vanilla voxel shapes are the generated
  * ones ({@link VoxelShapeStore#bundled()}) unless the set has a {@code voxel_shapes.nbt} (see
  * {@link VoxelShapeStore}); {@code renames.txt} is optional, as is {@code builds.txt}: one {@code <name> <BDS build> <protocol>}
- * line per release build verified to send a version's data ({@link #verifiedBuilds}).
+ * line per release build verified to send a version's data ({@link #verifiedBuilds}). {@code experiments.txt} holds the
+ * experiment statuses of each version ({@link ExperimentStatusFile}); a version without lines there has none recorded.
  * The files are either {@code /paletter/} on the classpath of the library ({@link PaletteDataSource#bundled()}) or a
  * directory ({@link PaletteDataSource#directory(Path)}).
  */
@@ -51,6 +53,8 @@ final class FileDataSource implements PaletteDataSource, DataLoader {
 
     private final Lazy<List<DataVersion>> versions = new Lazy<>(this::readIndex);
     private final Lazy<Map<String, List<VerifiedBuild>>> verifiedBuilds = new Lazy<>(this::readBuilds);
+    private final Lazy<Map<String, ExperimentStatuses>> experimentStatuses = new Lazy<>(
+        () -> readOrEmpty(ExperimentStatusFile.FILE, "experiment statuses", ExperimentStatusFile::read, Map.of()));
     // Read once: versions may load on several threads at the same time
     private final Lazy<PropertyStore> properties = new Lazy<>(
         () -> readOrEmpty("properties.nbt", "properties", PropertyStore::read, PropertyStore.empty()));
@@ -179,6 +183,11 @@ final class FileDataSource implements PaletteDataSource, DataLoader {
         }
         builds.replaceAll((name, list) -> List.copyOf(list));
         return Map.copyOf(builds);
+    }
+
+    @Override
+    public @Nullable ExperimentStatuses experimentStatuses(@NonNull DataVersion version) {
+        return experimentStatuses.get().get(version.name());
     }
 
     @Override

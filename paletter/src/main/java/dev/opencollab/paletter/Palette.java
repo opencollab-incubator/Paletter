@@ -39,6 +39,7 @@ import dev.opencollab.paletter.creative.CreativeNode;
 import dev.opencollab.paletter.creative.CreativeOrdering;
 import dev.opencollab.paletter.creative.ItemMatcher;
 import dev.opencollab.paletter.data.DataVersion;
+import dev.opencollab.paletter.data.ExperimentStatuses;
 import dev.opencollab.paletter.internal.data.VanillaData;
 import dev.opencollab.paletter.internal.CanonicalItems;
 import dev.opencollab.paletter.internal.item.ItemRegistry;
@@ -1358,12 +1359,14 @@ public final class Palette {
     }
 
     /**
-     * Adds the block properties (vanilla data driven and custom blocks) to a start game packet, and sets
-     * {@code blockNetworkIdsHashed}: block runtime ids are always hashed. The packet keeps one entry per block name: an
+     * Adds the block properties (vanilla data driven and custom blocks) to a start game packet, sets
+     * {@code blockNetworkIdsHashed} (block runtime ids are always hashed) and adds the experiments of
+     * {@link #sentExperiments()}. The packet keeps one entry per block name: an
      * entry it already has for a block of this palette (from another palette, say) is replaced by this palette's, in
      * place. Applying a palette again to the same packet changes nothing.
      *
      * @param packet the start game packet to send; it is modified
+     * @throws IllegalStateException if the data source records no experiment statuses for this version
      * @since 1.0.0
      */
     public void applyTo(@NonNull StartGamePacket packet) {
@@ -1386,10 +1389,11 @@ public final class Palette {
     }
 
     /**
-     * Adds the experiments of {@link #experiments()} to a resource pack stack packet (the client reads the enabled
+     * Adds the experiments of {@link #sentExperiments()} to a resource pack stack packet (the client reads the enabled
      * experiments from there as well).
      *
      * @param packet the packet to send; it is modified
+     * @throws IllegalStateException if the data source records no experiment statuses for this version
      * @since 1.0.0
      */
     public void applyTo(@NonNull ResourcePackStackPacket packet) {
@@ -1397,7 +1401,7 @@ public final class Palette {
     }
 
     private void addExperiments(List<ExperimentData> experiments) {
-        for (String toggle : gating.enabled()) {
+        for (String toggle : sentExperiments()) {
             if (experiments.stream().noneMatch(existing -> existing.getName().equals(toggle))) {
                 experiments.add(new ExperimentData(toggle, true));
             }
@@ -1405,16 +1409,47 @@ public final class Palette {
     }
 
     /**
-     * The experiment toggles this palette needs, because the Paletter enabled them ({@code experiments(...)})
-     * and this version has content behind them: {@link #applyTo(StartGamePacket)} sends them. Empty by default, the
+     * The experiment toggles that change this palette, because the Paletter enabled them ({@code experiments(...)})
+     * and this version has content behind them or encodes custom components otherwise with them. Empty by default, the
      * content behind a toggle is missing then (see {@link Paletter.Builder#experiments(String...)}); {@link Paletter.Builder#allExperiments()}
-     * enables all of them.
+     * enables all of them. What a server sends is {@link #sentExperiments()}.
      *
      * @return the toggle ids, sorted
      * @since 1.0.0
      */
     public @NonNull List<String> experiments() {
         return gating.enabled();
+    }
+
+    /**
+     * The experiment toggles a server sends a client of this palette, in start game and in the resource pack stack
+     * ({@link #applyTo(StartGamePacket)} adds them): the toggles always on in this version, and those the Paletter enabled
+     * ({@link Paletter.Builder#experiments(String...)}, {@link Paletter.Builder#allExperiments()}) that are current in it.
+     * An enabled toggle that is not (retired, or unknown to this version) is dropped, not rejected: one list of toggles can
+     * serve every version, each palette sends the ones its version has. The palette's report has a line for each one dropped.
+     *
+     * @return the toggle ids, sorted
+     * @throws IllegalStateException if the data source records no experiment statuses for this version
+     *                               ({@link #experimentStatuses()} is null)
+     * @since 1.0.0
+     */
+    public @NonNull List<String> sentExperiments() {
+        List<String> sent = gating.sent();
+        if (sent == null) {
+            throw new IllegalStateException("The data source records no experiment statuses for " + data.version()
+                + ": the experiments to send are unknown");
+        }
+        return sent;
+    }
+
+    /**
+     * The experiment toggles of this palette's version, as {@link Paletter#experimentStatuses(DataVersion)}.
+     *
+     * @return the statuses, or null when the data source records none for the version (every bundled version has them)
+     * @since 1.0.0
+     */
+    public @Nullable ExperimentStatuses experimentStatuses() {
+        return gating.statuses();
     }
 
     /**

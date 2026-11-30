@@ -76,6 +76,18 @@ class ExperimentMarksTest {
         assertThrows(IllegalStateException.class, () -> ExperimentMarks.marks(record, Set.of(), Set.of("test:driven"), NbtMap.EMPTY));
     }
 
+    /** The statuses are the record's; a toggle without one fails instead of being guessed. */
+    @Test
+    void statusesAreTheRecordsAndNeverGuessed() {
+        JsonObject record = JsonParser.parseString("""
+            {"bdsVersion": "1.0.0", "protocol": 100, "toggles": {"on": {"status": "always-on"}, "drop": {"status": "current"},
+              "gone": {"status": "retired"}}}
+            """).getAsJsonObject();
+        assertEquals(dev.opencollab.paletter.data.ExperimentStatuses.of(List.of("on"), List.of("drop"), List.of("gone")), ExperimentMarks.statuses(record));
+        assertThrows(IllegalStateException.class, () -> ExperimentMarks.statuses(JsonParser.parseString(
+            "{\"bdsVersion\": \"1.0.0\", \"protocol\": 100, \"toggles\": {\"drop\": {}}}").getAsJsonObject()));
+    }
+
     /** The committed marks of every bundled version are what its captures give (run {@code experiment-marks} to refresh). */
     @Test
     void committedMarksAreWhatTheCapturesGive() throws IOException {

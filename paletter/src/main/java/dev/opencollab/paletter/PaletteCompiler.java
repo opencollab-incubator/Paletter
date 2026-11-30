@@ -27,6 +27,7 @@ import dev.opencollab.paletter.item.BedrockItemStack;
 import dev.opencollab.paletter.vanilla.BedrockBlockState;
 import dev.opencollab.paletter.vanilla.BedrockItemType;
 import dev.opencollab.paletter.data.DataVersion;
+import dev.opencollab.paletter.data.ExperimentStatuses;
 import dev.opencollab.paletter.internal.data.VanillaData;
 import dev.opencollab.paletter.internal.CanonicalItems;
 import dev.opencollab.paletter.item.CustomItem;
@@ -56,10 +57,10 @@ final class PaletteCompiler {
     private PaletteCompiler() {
     }
 
-    static Palette vanilla(VanillaData loaded, CanonicalBlocks canonicalBlocks, CanonicalItems canonicalItems,
-                           BlockInterner interner, Fallbacks fallbacks, VanillaContent content, CreativeOrdering ordering,
-                           Supplier<VanillaBehaviour> behaviour, VoxelShapeStore shapeStore) {
-        VanillaContent.Applied applied = content.apply(loaded);
+    static Palette vanilla(VanillaData loaded, @Nullable ExperimentStatuses statuses, CanonicalBlocks canonicalBlocks,
+                           CanonicalItems canonicalItems, BlockInterner interner, Fallbacks fallbacks, VanillaContent content,
+                           CreativeOrdering ordering, Supplier<VanillaBehaviour> behaviour, VoxelShapeStore shapeStore) {
+        VanillaContent.Applied applied = content.apply(loaded, statuses);
         VanillaData data = applied.data();
         PaletteReportBuilder report = new PaletteReportBuilder();
         applied.gating().notes().forEach(note -> report.info("vanilla", PaletteReport.EXPERIMENT, null, note));

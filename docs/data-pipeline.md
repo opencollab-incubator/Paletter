@@ -383,7 +383,9 @@ the builds of the probed build's line; the api-history field-shape breaks of the
 Bedrock has no list of its experiment toggles, so `update` discovers them (`ExperimentDiscovery`). Candidates are
 identifier-like strings from the server binary plus the ids of the committed `experiments.json` records (no hand-written list; `capture spec` without `--experiments` runs the current toggles of the newest record not after its build). All candidates are written into a fresh world's
 `level.dat`; BDS keeps only the keys it knows and logs one code per toggle. Toggles that start game still streams are
-current, the others retired. Each current toggle is then captured on its own to attribute content to it.
+current, the others retired. Toggles start game lists for the world without any experiment (the vanilla capture) are
+always on (`data_driven_vanilla_blocks_and_items` in 1.26.70 previews): their content is vanilla, and they are neither
+current nor retired. Each current toggle is then captured on its own to attribute content to it.
 
 The result is committed as `data/bds/<build>/experiments.json`, and the bundled version gets experiment marks: per
 toggle, the items, blocks and creative stacks it adds, and the items of those stacks none of which carries a block in the
@@ -398,6 +400,21 @@ inventory, blocks new to the Script API or the data driven blocks. Items of the 
 (`changed_items`); a palette that enables the toggle uses them instead of the values of the data. `import experiment-marks`
 fails when a record lists a changed item without captured values, or a toggle changes a data driven block the version has
 without it (no values with the toggle are kept for blocks).
+
+The statuses of the record (`always-on`, `current`, `retired`) are bundled as `experiments.txt`, one `<data version>
+<status> <toggle>` line per toggle the record names (`ExperimentStatusFile`; written by `import experiment-marks` and by
+`update` for the version it captures). A toggle without a status in its record fails the import: no status is guessed, the
+build is captured again. Every bundled version has a record (`ExperimentMarksTest` holds the committed file to the records).
+At runtime they are `Paletter#experimentStatuses(DataVersion)`, and decide what each palette sends
+(`Palette#sentExperiments`): the toggles always on in its version and the enabled ones current in it.
+
+| Data version (build) | Always on | Current | Retired |
+|---|---|---|---|
+| 26.30 (1.26.36.1) | | 5 | 22 |
+| 26.40 (1.26.45.1) | | 6 (`y_2026_drop_3` new) | 22 |
+| 26.50 (1.26.52.3) | | 7 (`creator_world_clocks`, `poi` new) | 23 |
+| 26.60 (1.26.63.1) | | 7 (`y_2026_drop_4` new) | 24 |
+| 26.70 preview (1.26.70.26) | `data_driven_vanilla_blocks_and_items` | 8 | 26 |
 
 The record also lists, per toggle, the recipes it adds, removes or changes (`content.recipes`, the recipe diff of the
 toggle's capture against the one without experiments). They are not part of the bundle's marks: the recipes module
