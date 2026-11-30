@@ -70,7 +70,7 @@ public final class WireNode {
      * value, so the owner's value wins whatever the order of the components.
      * <p>
      * The owner is the component the leaf carries the value of; BDS keeps its value too (max_stack_size and allow_off_hand over
-     * wearable's slot table, in both orders of the file: the combination variants of the spec captures, 1.26.36.1 to 1.26.70.24).
+     * wearable's slot table, in both orders of the file: the combination variants of the spec captures, 1.26.36.1 to 1.26.70.26).
      */
     public @NonNull WireNode own(@NonNull String path, @NonNull Object value) {
         if (owned == null) {

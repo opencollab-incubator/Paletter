@@ -23,7 +23,7 @@ import java.util.TreeSet;
  * {@code putUnowned}, which keeps the owner's value whatever the order.
  * <p>
  * BDS keeps the owner's value as well: max_stack_size and allow_off_hand over wearable's slot table, in both orders of the file
- * (item_properties of the combination variants of the spec captures, 1.26.36.1 to 1.26.70.24).
+ * (item_properties of the combination variants of the spec captures, 1.26.36.1 to 1.26.70.26).
  */
 final class SharedLeaves {
     private SharedLeaves() {

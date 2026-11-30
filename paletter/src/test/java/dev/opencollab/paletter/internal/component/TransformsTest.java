@@ -127,7 +127,7 @@ class TransformsTest {
         return compound(out, "minecraft:repairable").getList("repair_items", NbtType.COMPOUND).getFirst().get("repair_amount");
     }
 
-    /** The version of a repair amount, as BDS 1.26.36.1 to 1.26.70.24 send {"expression": "paletter_a", "version": n}. */
+    /** The version of a repair amount, as BDS 1.26.36.1 to 1.26.70.26 send {"expression": "paletter_a", "version": n}. */
     @Test
     void theVersionOfARepairAmount() {
         // -1 to 13 as written in 1.26.36.1's compound; later builds send the expression alone
@@ -156,7 +156,7 @@ class TransformsTest {
         org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException.class, () -> Molang.of("a", 101));
     }
 
-    /** bone_visibility {"expression": ..., "version": n} as BDS 1.26.36.1 to 1.26.70.24 send it. */
+    /** bone_visibility {"expression": ..., "version": n} as BDS 1.26.36.1 to 1.26.70.26 send it. */
     @Test
     void theVersionOfABoneVisibility() {
         Map<String, Molang> bones = new java.util.LinkedHashMap<>();
@@ -270,7 +270,7 @@ class TransformsTest {
 
     @Test
     void aMolangNumberIsTheFloatInSixDecimals() {
-        // every shape of the captures of BDS 1.26.36.1 to 1.26.70.24, as BDS sent it
+        // every shape of the captures of BDS 1.26.36.1 to 1.26.70.26, as BDS sent it
         Map<String, String> captured = new java.util.LinkedHashMap<>();
         captured.put("0", "0.000000");
         captured.put("0.0", "0.000000");
@@ -407,7 +407,7 @@ class TransformsTest {
 
     @Test
     void descriptorStatesAreIntsAndAStringIsReportedAsZero() {
-        // BDS 1.26.36.1 to 1.26.70.24: names the block lacks and blocks the registry lacks are sent as given
+        // BDS 1.26.36.1 to 1.26.70.26: names the block lacks and blocks the registry lacks are sent as given
         WireNode unknown = new WireNode();
         Wire.blockDescriptor(ctx, unknown, "", "minecraft:oak_log", Map.of("paletter_state", 1), null);
         Wire.blockDescriptor(ctx, new WireNode(), "", "minecraft:paletter_unknown", Map.of("a", 1), null);
@@ -467,7 +467,7 @@ class TransformsTest {
         assertEquals("x", entry.getString("state"));
         assertEquals(2, entry.getInt("type"));
         assertEquals(1, entry.getInt("value"));
-        // BDS 1.26.36.1 to 1.26.70.24: a boolean is an int (type 2), a string type 1 with the string
+        // BDS 1.26.36.1 to 1.26.70.26: a boolean is an int (type 2), a string type 1 with the string
         WireNode typed = new WireNode();
         Transforms.blockDescriptorStates(ctx, typed, PlacementFilter.BlockFilter.builder().name("minecraft:lever")
             .states(new java.util.LinkedHashMap<>(Map.of("open_bit", true))).build());

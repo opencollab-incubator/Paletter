@@ -58,7 +58,7 @@ class LinearPointsTest {
     }
 
     /**
-     * use_modifiers.use_duration seconds -> item_properties.use_duration ticks, as BDS 1.26.36.1 to 1.26.70.24 send them: the
+     * use_modifiers.use_duration seconds -> item_properties.use_duration ticks, as BDS 1.26.36.1 to 1.26.70.26 send them: the
      * float product truncated. 0.35 is 7 (the double product 6.99999988 would truncate to 6), 0.33 is 6 and 0.38 is 7 (not
      * rounded to 7 and 8), the ties 0.025, 0.075 and 0.125 are 0, 1 and 2 (neither half up nor half even), 0.31 is 6 (no ceiling).
      */

@@ -278,8 +278,8 @@ class PreviewHandlesTest {
     }
 
     /**
-     * The creative inventory sends what the preview's data lists, also the items only the preview has. BDS 1.26.70.24
-     * sends {@code minecraft:polished_calcite_wall} in its creative inventory, an item 26.60 does not have.
+     * The creative inventory sends what the preview's data lists, also the items only the preview has. BDS 1.26.70.26
+     * sends {@code minecraft:polished_calcite_wall} in its creative inventory (the bundled 26.70 is its capture), an item 26.60 does not have.
      */
     @Test
     void creativeInventorySendsThePreviewItems() {

@@ -286,7 +286,7 @@ class BehaviourTest {
         assertTrue(Provenance.Source.BDS_PROBE.ordinal() < Provenance.Source.CLOUDBURST_DATA.ordinal(), "the probe is direct BDS evidence");
     }
 
-    /** Where a door's panel is, by what the probe measured on BDS 1.26.36.1 to 1.26.70.24: the 0.1825 thick panel in every state. */
+    /** Where a door's panel is, by what the probe measured on BDS 1.26.36.1 to 1.26.70.26: the 0.1825 thick panel in every state. */
     private static BlockShape probedPanel(String direction, boolean open, boolean hinge) {
         float high = 1 - 0.1825f;
         float low = 0.1825f;
@@ -353,7 +353,7 @@ class BehaviourTest {
     }
 
     /**
-     * Orders {@code 1.26.63.1} before {@code 1.26.70.24}: number by number, as {@code Versions.ORDER} of the tools, which
+     * Orders {@code 1.26.63.1} before {@code 1.26.70.26}: number by number, as {@code Versions.ORDER} of the tools, which
      * this module's tests cannot see (the tools depend on this module).
      */
     private static int compareBuilds(String a, String b) {

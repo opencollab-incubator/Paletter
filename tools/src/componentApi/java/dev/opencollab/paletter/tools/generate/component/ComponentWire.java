@@ -1,5 +1,6 @@
 package dev.opencollab.paletter.tools.generate.component;
 
+import com.google.gson.JsonObject;
 import com.palantir.javapoet.AnnotationSpec;
 import com.palantir.javapoet.ClassName;
 import com.palantir.javapoet.CodeBlock;
@@ -17,9 +18,12 @@ import dev.opencollab.paletter.tools.model.rule.Rule;
 import javax.lang.model.element.Modifier;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.TreeMap;
 import java.util.TreeSet;
 
 import static dev.opencollab.paletter.tools.generate.component.WireSource.WIRE_CONTEXT;
@@ -124,8 +128,8 @@ final class ComponentWire {
         if (w == null || w.experiments().isEmpty()) {
             return base;
         }
-        Map<String, Window> branching = new java.util.TreeMap<>();
-        Map<String, CodeBlock> bodies = new java.util.TreeMap<>();
+        Map<String, Window> branching = new TreeMap<>();
+        Map<String, CodeBlock> bodies = new TreeMap<>();
         for (Map.Entry<String, Window> overlay : w.experiments().entrySet()) {
             CodeBlock body = new WindowWire(c, overlay.getValue(), exposed, transformed, owners).body();
             // Left out with the toggle as without it (BDS says why in other words): nothing to branch on
@@ -145,7 +149,7 @@ final class ComponentWire {
             if (toggles.size() == 1) {
                 body = bodies.get(toggles.getFirst());
             } else {
-                Map<String, com.google.gson.JsonObject> overlays = new java.util.LinkedHashMap<>();
+                Map<String, JsonObject> overlays = new LinkedHashMap<>();
                 toggles.forEach(toggle -> overlays.put(toggle, branching.get(toggle).mapping()));
                 OverlayMerge.Result merged = OverlayMerge.merge(w.mapping(), overlays);
                 body = merged.conflict() != null
@@ -180,7 +184,7 @@ final class ComponentWire {
             }
             all.add(combination);
         }
-        all.sort(java.util.Comparator.<List<String>>comparingInt(List::size).reversed().thenComparing(Object::toString));
+        all.sort(Comparator.<List<String>>comparingInt(List::size).reversed().thenComparing(Object::toString));
         return all;
     }
 

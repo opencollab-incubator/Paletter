@@ -4,6 +4,7 @@ import dev.opencollab.paletter.PaletteReport;
 import dev.opencollab.paletter.Origin;
 import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
 
+import dev.opencollab.paletter.internal.BlockIdOrder;
 import dev.opencollab.paletter.internal.CanonicalBlocks;
 import dev.opencollab.paletter.internal.Lazy;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenCustomHashMap;
@@ -32,8 +33,10 @@ import java.util.Arrays;
 import java.util.BitSet;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
+import java.util.Objects;
 import dev.opencollab.paletter.vanilla.BedrockBlockState;
 
 import java.util.LinkedHashSet;
@@ -145,7 +148,7 @@ public final class BlockRegistry implements DefinitionRegistry<BlockDefinition> 
      * @return a palette sharing all states with this one, with this default fallback, or this palette if it has it
      */
     public @NonNull BlockRegistry withDefaultFallback(@Nullable BlockFallback fallback) {
-        if (java.util.Objects.equals(fallback, defaultFallback)) {
+        if (Objects.equals(fallback, defaultFallback)) {
             return this;
         }
         return new BlockRegistry(table, canonical, fallbacks, fallback, missing, interner, parent);
@@ -175,7 +178,7 @@ public final class BlockRegistry implements DefinitionRegistry<BlockDefinition> 
      */
     public @NonNull BlockRegistry withCustomBlocks(@NonNull VanillaData data, @NonNull Object key, @NonNull List<CustomBlock> additional,
                                                   @NonNull PaletteReportBuilder report, @NonNull String source,
-                                                  @Nullable String minEngineVersion, java.util.@NonNull Collection<String> experiments) {
+                                                  @Nullable String minEngineVersion, @NonNull Collection<String> experiments) {
         if (additional.isEmpty()) {
             return this;
         }
@@ -185,7 +188,7 @@ public final class BlockRegistry implements DefinitionRegistry<BlockDefinition> 
         // on 1.26.63.1), so ids of the blocks already here can change: encode all of them again
         List<String> byIdentifier = new ArrayList<>(all.size());
         all.forEach(block -> byIdentifier.add(block.identifier()));
-        byIdentifier.sort(dev.opencollab.paletter.internal.BlockIdOrder.DESCENDING);
+        byIdentifier.sort(BlockIdOrder.DESCENDING);
         Map<String, Integer> blockIds = new HashMap<>();
         for (int i = 0; i < byIdentifier.size(); i++) {
             blockIds.put(byIdentifier.get(i), CUSTOM_BLOCK_ID_START + i);
@@ -216,7 +219,7 @@ public final class BlockRegistry implements DefinitionRegistry<BlockDefinition> 
                 (isEarlier ? earlier : context).minEngineVersion(engineVersions.get(block.identifier())))));
         }
         // The property list follows the block ids, in the same order (BlockIdOrder, not plain String order)
-        encoded.sort(java.util.Comparator.comparing(BlockPropertyData::getName, dev.opencollab.paletter.internal.BlockIdOrder.DESCENDING));
+        encoded.sort(Comparator.comparing(BlockPropertyData::getName, BlockIdOrder.DESCENDING));
         Map<String, Origin> origins = new HashMap<>(table.origins);
         additional.forEach(block -> origins.put(block.identifier(), Origin.custom(source)));
         // Hashed ids of the states here do not change (a collision that would change them throws): only the added states get a
@@ -234,7 +237,7 @@ public final class BlockRegistry implements DefinitionRegistry<BlockDefinition> 
      */
     public boolean extendsWithBlocks(@NonNull BlockRegistry other) {
         return this == other || parent == other && fallbacks.equals(other.fallbacks)
-            && java.util.Objects.equals(defaultFallback, other.defaultFallback) && missing.equals(other.missing);
+            && Objects.equals(defaultFallback, other.defaultFallback) && missing.equals(other.missing);
     }
 
     /**
@@ -461,7 +464,7 @@ public final class BlockRegistry implements DefinitionRegistry<BlockDefinition> 
         int firstIndex = 0;
         CanonicalTable parentTable = null;
         BlockRegistry base = parent;
-        if (base != null && base.fallbacks.equals(fallbacks) && java.util.Objects.equals(base.defaultFallback, defaultFallback)
+        if (base != null && base.fallbacks.equals(fallbacks) && Objects.equals(base.defaultFallback, defaultFallback)
             && base.canonical.size() <= size) {
             parentTable = base.canonicalTable();
             firstId = base.canonical.size();
@@ -987,7 +990,7 @@ public final class BlockRegistry implements DefinitionRegistry<BlockDefinition> 
             // Custom states in the order BDS gives them ids: by block id (BlockIdOrder), each block's states in order. A state
             // whose hash a block of another type has gets the next free id (HashedIds, observed in the public BDS binary)
             List<CustomBlock> byBlockId = new ArrayList<>(ownCustom);
-            byBlockId.sort(java.util.Comparator.comparingInt(block -> customBlockIds.get(block.identifier())));
+            byBlockId.sort(Comparator.comparingInt(block -> customBlockIds.get(block.identifier())));
             for (CustomBlock custom : byBlockId) {
                 int blockId = customBlockIds.get(custom.identifier());
                 for (NbtMap state : versionStates.get(custom.identifier())) {

@@ -29,7 +29,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * The encoder against BDS: the bundled recipes of each data version, encoded for that version's palette, are the committed
- * capture of its newest build (1.26.36.1, 1.26.45.1, 1.26.52.3 or 1.26.63.1, 1.26.70.24), apart from net ids and random UUIDs (the way {@link RecipeData#normalize} ignores them).
+ * capture of its newest build (1.26.36.1, 1.26.45.1, 1.26.52.3 or 1.26.63.1, 1.26.70.26), apart from net ids and random UUIDs (the way {@link RecipeData#normalize} ignores them).
  * Every difference fails: recipes, mixes, and what each carries. The order too, except for protocols below 2168: BDS
  * interleaves the recipe kinds in their single list, and the encoder sends the order of the bundle.
  */

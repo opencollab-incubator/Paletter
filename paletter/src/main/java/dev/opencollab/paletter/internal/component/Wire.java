@@ -33,7 +33,7 @@ public final class Wire {
     /*
      * The integral conversions truncate toward zero and refuse a value whose whole part does not fit the leaf's bits. A
      * rule that rounds otherwise, or computes in float as BDS does (use_duration: the float product truncated, BDS
-     * 1.26.36.1 to 1.26.70.24), rounds before it calls them (the linear rule's rounding); a value past a limit the
+     * 1.26.36.1 to 1.26.70.26), rounds before it calls them (the linear rule's rounding); a value past a limit the
      * builder does not check would otherwise wrap silently (300 as a byte is 44). An unsigned bit pattern (255 as a byte)
      * fits.
      */
@@ -137,7 +137,7 @@ public final class Wire {
     }
 
     /**
-     * The states of an item component's block descriptor, as BDS 1.26.36.1 to 1.26.70.24 send them (the placers' {@code use_on}
+     * The states of an item component's block descriptor, as BDS 1.26.36.1 to 1.26.70.26 send them (the placers' {@code use_on}
      * and {@code dispense_on}, digger's {@code block}): every value an int, whatever the named block's states are. An int is
      * sent as given, a boolean as 1 or 0, and a string as 0 ({@code pillar_axis} {@code "x"}, {@code "y"}, {@code "z"} and
      * {@code "w"}, {@code candles} {@code "2"}: all 0), which loses the value, so a string is reported. Names the block does
@@ -164,7 +164,7 @@ public final class Wire {
     private static final Pattern MOLANG_NUMBER = Pattern.compile("\\s*-?(\\d+\\.?\\d*|\\.\\d+)([eE]-?\\d+)?\\s*");
 
     /**
-     * A Molang number as BDS sends it where it computes an expression (bone visibility, BDS 1.26.36.1 to 1.26.70.24): the
+     * A Molang number as BDS sends it where it computes an expression (bone visibility, BDS 1.26.36.1 to 1.26.70.26): the
      * float in six decimals of its exact value, a tie to the even digit ({@code 0.0078125} is {@code "0.007812"}), the
      * sign kept ({@code "-0.000000"}).
      *

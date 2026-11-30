@@ -65,7 +65,7 @@ class BehaviourProbeCaptureTest {
             assertTrue(object.get("method").getAsString().length() > 40, "every value says how it was measured");
         }
         // The explosion test is statistical: a run that falls short of its threshold leaves the value unverified (the
-        // newest capture, 1.26.70.24 of 2026-11-24; behaviour import then takes an older build's measurement)
+        // run of 1.26.70.24 of 2026-11-24, a capture not kept; behaviour import then takes an older build's measurement)
         boolean explosionDecided = !committed().has("unverified_defaults")
             || !committed().getAsJsonObject("unverified_defaults").has("block:explosion_resistance");
         java.util.Map<String, Double> expected = new java.util.TreeMap<>(java.util.Map.of("block:friction", 0.6, "block:light_dampening", 15.0,

@@ -56,7 +56,7 @@ public final class Fixtures {
     /**
      * The fixtures with the newest committed schema (BDS's full enums, limits, fields and components), none if there is none, read
      * for the add-on's format version ({@code formatVersion}): the model of the inference and the component API is the one the
-     * add-on varies, not a newer format of a newer build (1.26.70.24's format 1.26.70 replaces collision_box's origin and size
+     * add-on varies, not a newer format of a newer build (1.26.70.26's format 1.26.70 replaces collision_box's origin and size
      * by min and max).
      */
     public static Fixtures read(Path model) throws IOException {

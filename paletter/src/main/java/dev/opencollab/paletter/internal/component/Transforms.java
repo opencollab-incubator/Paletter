@@ -259,7 +259,7 @@ public final class Transforms {
     /**
      * The geometry of {@code minecraft:embedded_visual}: the shape of {@link #geometry} without its four flags, inline,
      * with {@code n_way_visual_rotation} from BDS 1.26.63.1 on, the {@code uv_lock} of {@link #uvLock(UvLock)} and the
-     * bone visibility of {@link #boneVisibility}. The captures of BDS 1.26.36.1 to 1.26.70.24 bear it out.
+     * bone visibility of {@link #boneVisibility}. The captures of BDS 1.26.36.1 to 1.26.70.26 bear it out.
      */
     public static void embeddedGeometry(@NonNull WireContext ctx, @NonNull WireNode out, @NonNull EmbeddedVisual c) {
         EmbeddedVisual.VisualGeometry g = c.geometry();
@@ -287,7 +287,7 @@ public final class Transforms {
      * {@code bone_visibility} as BDS sends it for the geometry of {@code minecraft:geometry}, {@code embedded_visual} and
      * {@code item_visual} alike: per bone a Molang expression, which BDS parses. The map of the API holds text: the
      * expression as the add-on JSON has it, {@code "true"} or {@code "false"} for a JSON boolean. The captures of BDS
-     * 1.26.36.1 to 1.26.70.24, with a geometry other than {@code minecraft:geometry.full_block} (BDS refuses an entry
+     * 1.26.36.1 to 1.26.70.26, with a geometry other than {@code minecraft:geometry.full_block} (BDS refuses an entry
      * for that one, and so does the API; a bone the geometry does not have is taken), show the same in every build:
      * <ul>
      *     <li>A number is sent as the float it is, in six decimals: {@code "1"}, {@code "1.0"}, {@code " 1 "} and
@@ -381,7 +381,7 @@ public final class Transforms {
     /**
      * {@code geometry.uv_lock} of {@code minecraft:item_visual}: the value {@code minecraft:geometry} sends for its
      * {@code uv_lock}. The bones are sent in the order of {@link Wire#byNameHash}, which depends on the hash of each name: a
-     * rule fitted to the captured names would only order those. The captures of BDS 1.26.36.1 to 1.26.70.24 send
+     * rule fitted to the captured names would only order those. The captures of BDS 1.26.36.1 to 1.26.70.26 send
      * {@code true} as 1, a list as its bones, and take both for the full block geometry too.
      */
     public static void itemVisualUvLock(@NonNull WireContext ctx, @NonNull WireNode out, ItemVisual.@NonNull VisualGeometry g) {
@@ -390,7 +390,7 @@ public final class Transforms {
 
     /**
      * {@code uv_lock} as BDS sends it for every geometry ({@code minecraft:geometry} and the geometry of {@code item_visual}
-     * and {@code embedded_visual}, BDS 1.26.36.1 to 1.26.70.24): a byte for the boolean form, 0 when it is not set; for the
+     * and {@code embedded_visual}, BDS 1.26.36.1 to 1.26.70.26): a byte for the boolean form, 0 when it is not set; for the
      * list form the bones as strings in {@link Wire#byNameHash BDS's order}, an empty list without element type.
      */
     /**
@@ -443,7 +443,7 @@ public final class Transforms {
     /**
      * {@code minecraft:embedded_visual}'s material instances: a whole {@code minecraft:material_instances} object, inline
      * per face with its flags as bytes. Setting it also fills in the sibling geometry's defaults, so correlating one field
-     * at a time cannot separate the two. The captures of BDS 1.26.36.1 to 1.26.70.24 bear out three accepted variants,
+     * at a time cannot separate the two. The captures of BDS 1.26.36.1 to 1.26.70.26 bear out three accepted variants,
      * none of which sets {@code alpha_masked_tint}: it is sent as 0, and a caller who sets it is told (unverified until a
      * capture shows what BDS sends).
      */
@@ -529,7 +529,7 @@ public final class Transforms {
 
     /**
      * Placement filter descriptors send their states as a list of {@code {state, type, value}}, only when there are any, in
-     * the order given. BDS 1.26.36.1 to 1.26.70.24 send a string as type 1 with the string ({@code pillar_axis "x"},
+     * the order given. BDS 1.26.36.1 to 1.26.70.26 send a string as type 1 with the string ({@code pillar_axis "x"},
      * {@code open_bit "true"}), and an int as type 2 with the int; a boolean is an int too (type 2, 1 or 0), whatever the
      * named block's states are.
      */
@@ -579,7 +579,7 @@ public final class Transforms {
      * {@code block_placer.replace_block_item}: BDS takes it only for the block that has the item's own identifier. For
      * any other block it logs "Item identifier ... does not match the block identifier ... Cannot replace the block item"
      * and sends {@code replaceBlockItem} 0, so the leaf follows two fields and the item's identifier, which no rule over
-     * the field's value fits. The captures of BDS 1.26.36.1 to 1.26.70.24 send 1 for {@code true} with a block of the
+     * the field's value fits. The captures of BDS 1.26.36.1 to 1.26.70.26 send 1 for {@code true} with a block of the
      * item's identifier and 0 for {@code true} with {@code minecraft:dirt}.
      */
     public static void replaceBlockItem(@NonNull WireContext ctx, @NonNull WireNode out, @NonNull BlockPlacer c) {
@@ -594,7 +594,7 @@ public final class Transforms {
     // ---- item descriptors --------------------------------------------------------------------------------------------
 
     /**
-     * {@code food.using_converts_to}: {@code {name}} with the name as written (BDS 1.26.36.1 to 1.26.70.24 neither namespace it
+     * {@code food.using_converts_to}: {@code {name}} with the name as written (BDS 1.26.36.1 to 1.26.70.26 neither namespace it
      * nor check it against the registry: {@code "bowl"} and {@code "minecraft:paletter_unknown"} are sent as given), {@code {}}
      * for an empty name or none. The add-on JSON's object form {@code {"name": X}} is the same value X.
      */
@@ -624,7 +624,7 @@ public final class Transforms {
      * version is 0 for an expression without one (the JSON string), the expression's own ({@link Molang#of(String, int)},
      * the JSON object) otherwise, and {@code -1} for an empty expression whatever its version. An expression whose version
      * is past the newest Molang version ({@link ComponentIndex#molangVersion} of the newest engine: 13; tried with 14 to 100)
-     * is sent as the fixed amount 0.0 in every captured build (1.26.36.1 to 1.26.70.24), without a log line; so does
+     * is sent as the fixed amount 0.0 in every captured build (1.26.36.1 to 1.26.70.26), without a log line; so does
      * Paletter, with a warning.
      */
     public static void itemDescriptorList(@NonNull WireContext ctx, @NonNull WireNode out, @NonNull Repairable c) {
@@ -789,7 +789,7 @@ public final class Transforms {
 
     /**
      * A permutation's Molang condition as BDS sends it ({@link Wire#molang}): {@code true} and a number constant as a Molang
-     * number, anything else as written. BDS 1.26.36.1 to 1.26.70.24 send {@code "true"} and {@code "1"} as {@code "1.000000"},
+     * number, anything else as written. BDS 1.26.36.1 to 1.26.70.26 send {@code "true"} and {@code "1"} as {@code "1.000000"},
      * {@code "0"} as {@code "0.000000"}; {@code "false"} and the other number shapes are unverified as conditions.
      */
     static String condition(String condition) {
@@ -822,7 +822,7 @@ public final class Transforms {
 
     /**
      * {@code minecraft:use_animation}: the component keeps the name, {@code item_properties.use_animation} numbers it
-     * ({@link #USE_ANIMATIONS}: every name of BDS's schema enum is captured, from 1.26.36.1 to 1.26.70.24); unknown names are 0.
+     * ({@link #USE_ANIMATIONS}: every name of BDS's schema enum is captured, from 1.26.36.1 to 1.26.70.26); unknown names are 0.
      */
     public static void useAnimationId(@NonNull WireContext ctx, @NonNull WireNode out, @NonNull UseAnimation c) {
         // The value's add-on string (an enum of the schema's names, whose toString is that string)

@@ -1,5 +1,6 @@
 package dev.opencollab.paletter.tools.generate.component;
 
+import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 
@@ -7,6 +8,9 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.TreeMap;
+import java.util.TreeSet;
 
 /**
  * The resolved model the sources are written from: components with their Java types, defaults, validation and wire rules.
@@ -41,11 +45,11 @@ final class ApiModel {
      * What BDS sends around the components of every custom item and block ({@code envelope} of {@code mappings.json}), by
      * kind ({@code item}, {@code block}): protocol windows, oldest first, each {@code {protocols, leaves}}.
      */
-    final Map<String, com.google.gson.JsonArray> envelope = new LinkedHashMap<>();
+    final Map<String, JsonArray> envelope = new LinkedHashMap<>();
     /** {@code molangVersions} of {@code mappings.json}: engine version -> molangVersion where it changes, oldest first; empty without. */
-    com.google.gson.JsonObject molangVersions = new com.google.gson.JsonObject();
+    JsonObject molangVersions = new JsonObject();
     /** Protocol and BDS version of every capture, oldest first (the bounds of the windows are protocols). */
-    final java.util.TreeMap<Integer, String> captureVersions = new java.util.TreeMap<>();
+    final TreeMap<Integer, String> captureVersions = new TreeMap<>();
     /** The sealed union types by name (api.json {@code unions}), shared by every field of the same shape. */
     final Map<String, UnionType> unions = new LinkedHashMap<>();
     /** Fields whose JSON key Bedrock renamed ({@link ApiHistory#renames}): their old accessor and setter delegate. */
@@ -65,10 +69,10 @@ final class ApiModel {
     /** The first protocol of the window of every capture, by BDS version, oldest first (the bounds hand transforms check). */
     final Map<String, Integer> windowProtocols = new LinkedHashMap<>();
     /** The window protocol of every release capture, and of every preview capture with the preview's version name. */
-    final java.util.Set<Integer> releaseProtocols = new java.util.TreeSet<>();
-    final java.util.TreeMap<Integer, String> previewProtocols = new java.util.TreeMap<>();
+    final Set<Integer> releaseProtocols = new TreeSet<>();
+    final TreeMap<Integer, String> previewProtocols = new TreeMap<>();
     /** The bundled data version name of every capture's window protocol ({@code dataVersion} of the captures). */
-    final java.util.TreeMap<Integer, String> dataVersions = new java.util.TreeMap<>();
+    final TreeMap<Integer, String> dataVersions = new TreeMap<>();
     /** The oldest and the newest protocol a spec capture exists for (the window shapes are observed in between). */
     int oldestCaptured = Integer.MIN_VALUE;
     int newestCaptured = Integer.MAX_VALUE;
@@ -206,7 +210,7 @@ final class ApiModel {
         }
 
         Map<String, String> constants() {
-            Map<String, String> out = new java.util.TreeMap<>();
+            Map<String, String> out = new TreeMap<>();
             if (mapping.has("constants")) {
                 mapping.getAsJsonObject("constants").entrySet().forEach(e -> out.put(e.getKey(), e.getValue().getAsString()));
             }
@@ -225,7 +229,7 @@ final class ApiModel {
 
         /** @return the window's experiment overlays ({@code experiments} of mappings.json): toggle -> the window with it on, by toggle */
         Map<String, Window> experiments() {
-            Map<String, Window> out = new java.util.TreeMap<>();
+            Map<String, Window> out = new TreeMap<>();
             if (mapping.has(dev.opencollab.paletter.tools.model.MappingWindows.EXPERIMENTS)) {
                 mapping.getAsJsonObject(dev.opencollab.paletter.tools.model.MappingWindows.EXPERIMENTS).entrySet()
                     .forEach(e -> {
@@ -381,7 +385,7 @@ final class ApiModel {
         Comp owner;
         final List<Variant> variants = new ArrayList<>();
         /** Forms that get no builder overload of their own (api.json {@code noOverload}): a string that is no obvious value. */
-        final java.util.Set<String> noOverload = new java.util.TreeSet<>();
+        final Set<String> noOverload = new TreeSet<>();
         /** "item" or "block" when the list form is of identifiers: its factory takes the vanilla constants too. */
         String descriptor;
         /** Where it is used, for its documentation: component id and JSON path. */

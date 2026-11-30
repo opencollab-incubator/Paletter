@@ -81,7 +81,7 @@ class GiveCaptureTest {
         assertTrue(check.mismatches().getFirst().contains("minecraft:spruce_sign (slot 5)"), check.mismatches().toString());
     }
 
-    /** BDS 1.26.36.1 to 1.26.70.24: the wheat block's identifier is also an item's, and /give takes the item. */
+    /** BDS 1.26.36.1 to 1.26.70.26: the wheat block's identifier is also an item's, and /give takes the item. */
     @Test
     void aBlockIdentifierThatIsAnItemOfItsOwnIsNoMismatch() {
         List<GiveCapture.Entry> entries = List.of(new GiveCapture.Entry("minecraft:wheat", "minecraft:wheat_seeds",
