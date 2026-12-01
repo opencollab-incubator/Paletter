@@ -9,7 +9,6 @@ import static dev.opencollab.paletter.internal.component.Condition.*;
 import dev.opencollab.paletter.internal.component.Codec;
 import dev.opencollab.paletter.internal.component.Ops;
 import dev.opencollab.paletter.internal.component.Wire;
-import dev.opencollab.paletter.internal.component.WireNode;
 import dev.opencollab.paletter.item.component.Digger;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -28,20 +27,24 @@ public final class DiggerCodec {
      */
     public static @Nullable Digger describe(@NonNull Ops ops, @Nullable Digger c) {
         Digger.Builder b = Digger.builder();
-        ops.encodeOnly("destroy_speeds", (ctx, out) -> {
-            out.list("minecraft:digger.destroy_speeds");
-            for (Digger.DestroySpeeds e0 : c.destroySpeeds()) {
-                WireNode n1 = out.element("minecraft:digger.destroy_speeds");
-                Digger.Block v2 = e0.block();
-                n1.remove("block.states.candles");
-                n1.remove("block.states.lever_direction");
-                n1.remove("block.states.lit");
-                n1.remove("block.states.minecraft:cardinal_direction");
-                n1.remove("block.states.open_bit");
-                n1.remove("block.states.pillar_axis");
-                Wire.blockDescriptor(ctx, n1, "block", v2.name(), v2.states(), v2.tags());
-                n1.put("speed", Wire.toInt(e0.speed()));
-            }
+        ops.list("minecraft:digger.destroy_speeds", c, Digger::destroySpeeds, b::destroySpeeds, (e0, x1) -> {
+            Digger.DestroySpeeds.Builder b2 = Digger.DestroySpeeds.builder();
+            Digger.Block c3 = x1 == null ? null : x1.block();
+            Digger.Block.Builder b4 = Digger.Block.builder();
+            int m5 = e0.mark();
+            e0.object(m5, b4::build, b2::block);
+            e0.encodeOnly("destroy_speeds[].block", (ctx, out) -> {
+                Digger.Block v6 = x1.block();
+                out.remove("block.states.candles");
+                out.remove("block.states.lever_direction");
+                out.remove("block.states.lit");
+                out.remove("block.states.minecraft:cardinal_direction");
+                out.remove("block.states.open_bit");
+                out.remove("block.states.pillar_axis");
+                Wire.blockDescriptor(ctx, out, "block", v6.name(), v6.states(), v6.tags());
+            });
+            e0.field("speed", Codec.INT, x1, Digger.DestroySpeeds::speed, b2::speed);
+            return e0.build(x1, b2::build);
         });
         ops.field("minecraft:digger.use_efficiency", Codec.BOOL, c, Digger::useEfficiency, b::useEfficiency);
         return ops.build(c, b::build);

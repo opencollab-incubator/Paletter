@@ -9,8 +9,6 @@ import static dev.opencollab.paletter.internal.component.Condition.*;
 import dev.opencollab.paletter.internal.component.Codec;
 import dev.opencollab.paletter.internal.component.Ops;
 import dev.opencollab.paletter.internal.component.Transforms;
-import dev.opencollab.paletter.internal.component.Wire;
-import dev.opencollab.paletter.internal.component.WireNode;
 import dev.opencollab.paletter.item.component.Shooter;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -29,15 +27,13 @@ public final class ShooterCodec {
      */
     public static @Nullable Shooter describe(@NonNull Ops ops, @Nullable Shooter c) {
         Shooter.Builder b = Shooter.builder();
-        ops.encodeOnly("ammunition", (ctx, out) -> {
-            out.list("minecraft:shooter.ammunition");
-            for (Shooter.Ammunition e0 : c.ammunition()) {
-                WireNode n1 = out.element("minecraft:shooter.ammunition");
-                n1.put("search_inventory", Wire.bool(e0.searchInventory()));
-                n1.put("use_in_creative", Wire.bool(e0.useInCreative()));
-                n1.put("use_offhand", Wire.bool(e0.useOffhand()));
-                Transforms.ammunitionItemDescriptor(ctx, n1, e0);
-            }
+        ops.list("minecraft:shooter.ammunition", c, Shooter::ammunition, b::ammunition, (e0, x1) -> {
+            Shooter.Ammunition.Builder b2 = Shooter.Ammunition.builder();
+            e0.field("search_inventory", Codec.BOOL, x1, Shooter.Ammunition::searchInventory, b2::searchInventory);
+            e0.field("use_in_creative", Codec.BOOL, x1, Shooter.Ammunition::useInCreative, b2::useInCreative);
+            e0.field("use_offhand", Codec.BOOL, x1, Shooter.Ammunition::useOffhand, b2::useOffhand);
+            e0.encodeOnly("ammunition[].item", (ctx, out) -> Transforms.ammunitionItemDescriptor(ctx, out, x1));
+            return e0.build(x1, b2::build);
         });
         ops.field("minecraft:shooter.charge_on_draw", Codec.BOOL, c, Shooter::chargeOnDraw, b::chargeOnDraw);
         ops.field("minecraft:shooter.max_draw_duration", Codec.FLOAT, c, Shooter::maxDrawDuration, b::maxDrawDuration);

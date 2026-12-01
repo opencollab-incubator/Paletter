@@ -10,7 +10,6 @@ import dev.opencollab.paletter.internal.component.Codec;
 import dev.opencollab.paletter.internal.component.Ops;
 import dev.opencollab.paletter.internal.component.Transforms;
 import dev.opencollab.paletter.internal.component.Wire;
-import dev.opencollab.paletter.internal.component.WireNode;
 import dev.opencollab.paletter.item.component.BlockPlacer;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -32,12 +31,12 @@ public final class BlockPlacerCodec {
         ops.constant("minecraft:block_placer.canUseBlockAsIcon", (byte) 1);
         ops.constant("minecraft:publisher_on_use_on.autoSucceedOnClient", (byte) 0);
         ops.field("minecraft:block_placer.alignedPlacement", Codec.BOOL, c, BlockPlacer::alignedPlacement, b::alignedPlacement);
-        ops.encodeOnly("use_on", (ctx, out) -> {
-            out.list("minecraft:block_placer.use_on");
-            for (BlockPlacer.UseOn e0 : c.useOn()) {
-                WireNode n1 = out.element("minecraft:block_placer.use_on");
-                Wire.blockDescriptor(ctx, n1, "", e0.name(), e0.states(), e0.tags());
-            }
+        ops.list("minecraft:block_placer.use_on", c, BlockPlacer::useOn, b::useOn, (e0, x1) -> {
+            BlockPlacer.UseOn.Builder b2 = BlockPlacer.UseOn.builder();
+            e0.encodeOnly("use_on[].states", (ctx, out) -> {
+                Wire.blockDescriptor(ctx, out, "", x1.name(), x1.states(), x1.tags());
+            });
+            return e0.build(x1, b2::build);
         });
         ops.encodeOnly("block", (ctx, out) -> Transforms.blockName(ctx, out, c));
         ops.encodeOnly("replace_block_item", (ctx, out) -> Transforms.replaceBlockItem(ctx, out, c));

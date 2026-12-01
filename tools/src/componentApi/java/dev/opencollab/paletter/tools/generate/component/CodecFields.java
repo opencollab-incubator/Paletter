@@ -69,71 +69,142 @@ final class CodecFields {
             WireSource.TRANSFORMS, transform);
     }
 
+    /**
+     * Where a field is described: the ops variable, the record holding the field and its builder, the holder's class, and
+     * the wire prefix of the node ({@code ""} for the component, {@code a.list[]} in an element of a list).
+     */
+    private record Scope(String ops, String value, String builder, ClassName holder, String prefix) {
+    }
+
     private static void field(WindowWire w, Field f) {
-        boolean recoverable = describe(w, f, "c", "b", ApiSource.className(w.component()));
-        CodeBlock rest = w.fieldCode(f);
+        Scope top = new Scope("ops", "c", "b", ApiSource.className(w.component()), "");
+        boolean recoverable = describe(w, f, top);
+        rest(w, f, top, recoverable);
+    }
+
+    /** The field's write-only code that its {@code ops} calls leave: {@code derived} if they decode it, else {@code encodeOnly}. */
+    private static void rest(WindowWire w, Field f, Scope s, boolean recoverable) {
+        CodeBlock rest = w.fieldCode(f, s.value(), s.prefix());
         w.suppressed.clear();
         if (!rest.isEmpty()) {
-            wrap(w, recoverable ? CodeBlock.of("ops.derived(") : CodeBlock.of("ops.encodeOnly($S, ", f.path), rest);
+            wrap(w, recoverable ? CodeBlock.of("$N.derived(", s.ops()) : CodeBlock.of("$N.encodeOnly($S, ", s.ops(), f.path), rest);
         }
     }
 
     /**
-     * The {@code ops} calls of a field of the record {@code value} (its builder {@code builder}): a scalar through the rule
-     * that reads back, an object field by field with a builder of its own ({@code ops.mark} and {@code ops.object}).
+     * The {@code ops} calls of a field: a scalar through the rule that decodes, an object field by field with a builder of
+     * its own ({@code ops.mark} and {@code ops.object}), a list of objects element by element ({@code ops.list}).
      *
-     * @return whether reading gives the field back: a reading rule, or no rule that writes the value
+     * @return whether decoding gives the field back: a decoding rule, or no rule that writes the value
      */
-    private static boolean describe(WindowWire w, Field f, String value, String builder, ClassName holder) {
+    private static boolean describe(WindowWire w, Field f, Scope s) {
         if (f.type instanceof ApiModel.ObjRef r) {
             ClassName type = ApiSource.className(w.component()).nestedClass(r.type().name);
             String c = w.local("c");
             String b = w.local("b");
             String m = w.local("m");
-            w.code().addStatement("$T $N = $N == null ? null : $N.$N()", type, c, value, value, f.java);
+            w.code().addStatement("$T $N = $N == null ? null : $N.$N()", type, c, s.value(), s.value(), f.java);
             w.code().addStatement("$T $N = $T.builder()", type.nestedClass("Builder"), b, type);
-            w.code().addStatement("int $N = ops.mark()", m);
+            w.code().addStatement("int $N = $N.mark()", m, s.ops());
             boolean all = true;
             for (Field child : r.wire().fields) {
                 if (w.skipped(r.wire(), child) || child.type instanceof ApiModel.UnionRef) {
                     all = false;
                     continue;
                 }
-                all &= describe(w, child, c, b, type);
+                all &= describe(w, child, new Scope(s.ops(), c, b, type, s.prefix()));
             }
-            w.code().addStatement("ops.object($N, $N::build, $N::$N)", m, b, builder, f.java);
+            w.code().addStatement("$N.object($N, $N::build, $N::$N)", s.ops(), m, b, s.builder(), f.java);
             return all;
+        }
+        if (f.type instanceof ApiModel.ListOf l && l.element() instanceof ApiModel.ObjRef r) {
+            return list(w, f, r, s);
         }
         List<Rule> rules = w.rules(f);
         for (Rule rule : rules) {
-            Reader reader = rule.writesValue() ? reader(w, f, rule) : null;
+            Reader reader = rule.writesValue() ? reader(w, f, rule, s.prefix()) : null;
             if (reader != null) {
-                String owner = w.sharedOwner(reader.path());
-                w.code().addStatement("ops.$N($S, $L, $N, $T::$N, $N::$N)", owner == null ? "field" : "own", reader.path(), reader.leaf(),
-                    value, holder, f.java, builder, f.java);
+                String owner = s.prefix().isEmpty() ? w.sharedOwner(reader.path()) : null;
+                w.code().addStatement("$N.$N($S, $L, $N, $T::$N, $N::$N)", s.ops(), owner == null ? "field" : "own", reader.path(),
+                    reader.leaf(), s.value(), s.holder(), f.java, s.builder(), f.java);
                 w.suppressed.add(rule.toString());
                 return true;
             }
         }
-        // Nothing reads it back: a value rule no Codec inverts, or a list, map or vector whose elements the write-only code writes
+        // Nothing reads it back: a value rule no Codec inverts, or a map or vector whose leaves the write-only code writes
         return rules.stream().noneMatch(Rule::writesValue) && (f.type instanceof Scalar || f.type instanceof EnumRef);
     }
 
-    /** The leaf a rule reads back from, and its path. */
+    /**
+     * A list of objects: {@code ops.list(path, c, C::list, b::list, (e, x) -> { ...; return e.build(x, bx::build); })}, each
+     * element's fields described against the element's compound; what an element's field cannot decode is that field's
+     * {@code encodeOnly} inside the element.
+     */
+    private static boolean list(WindowWire w, Field f, ApiModel.ObjRef r, Scope s) {
+        String list = w.listPath(r.wire(), s.prefix());
+        if (list == null || !s.prefix().isEmpty() && !list.startsWith(s.prefix() + ".")) {
+            return false;
+        }
+        ClassName type = ApiSource.className(w.component()).nestedClass(r.type().name);
+        String e = w.local("e");
+        String x = w.local("x");
+        String b = w.local("b");
+        String elementPrefix = list + "[]";
+        w.code().add("$N.list($S, $N, $T::$N, $N::$N, ($N, $N) -> {\n$>", s.ops(), WindowWire.relative(list, s.prefix()), s.value(), s.holder(),
+            f.java, s.builder(), f.java, e, x);
+        w.code().addStatement("$T $N = $T.builder()", type.nestedClass("Builder"), b, type);
+        for (java.util.Map.Entry<String, String> constant : w.window().constants().entrySet()) {
+            String path = w.strip(constant.getKey());
+            if (path.startsWith(elementPrefix + ".") && !path.substring(elementPrefix.length() + 1).contains("[]")) {
+                w.code().addStatement("$N.constant($S, $L)", e, path.substring(elementPrefix.length() + 1), literal(constant.getValue()));
+            }
+        }
+        Scope element = new Scope(e, x, b, type, elementPrefix);
+        for (Field child : r.wire().fields) {
+            if (w.skipped(r.wire(), child) || child.type instanceof ApiModel.UnionRef) {
+                continue;
+            }
+            rest(w, child, element, describe(w, child, element));
+        }
+        // Transforms and holder descriptors of the element, after its fields as the write-only encoder does
+        Set<String> called = new LinkedHashSet<>();
+        for (Field child : r.wire().fields) {
+            if (child.transform != null && called.add(child.transform)) {
+                w.code().addStatement("$N.encodeOnly($S, (ctx, out) -> $T.$N(ctx, out, $N))", e, child.path, WireSource.TRANSFORMS, child.transform, x);
+            }
+            CodeBlock holder = w.code(code -> w.holderRules(child, x, elementPrefix));
+            if (!holder.isEmpty()) {
+                wrap(w, CodeBlock.of("$N.encodeOnly($S, ", e, child.path), holder);
+            }
+        }
+        w.code().addStatement("return $N.build($N, $N::build)", e, x, b);
+        w.code().add("$<});\n");
+        w.listed.add(f.path);
+        // The list's own leaf is the ops.list's: an empty-list rule of the write-only code would replace its elements
+        for (Rule rule : w.rules(f)) {
+            if (rule.wire != null && w.strip(rule.wire).equals(list)) {
+                w.suppressed.add(rule.toString());
+            }
+        }
+        return true;
+    }
+
+    /** The leaf a rule reads back from, and its path relative to the node. */
     private record Reader(String path, CodeBlock leaf) {
     }
 
-    private static Reader reader(WindowWire w, Field f, Rule r) {
+    private static Reader reader(WindowWire w, Field f, Rule r, String prefix) {
         String wire = r.wire == null ? null : w.strip(r.wire);
-        if (wire == null || r.element != null || r.mapEntry || wire.contains("{}")) {
+        if (wire == null || r.element != null || r.mapEntry || wire.contains("{}") || !prefix.isEmpty() && !wire.startsWith(prefix + ".")) {
             return null;
         }
+        wire = WindowWire.relative(wire, prefix);
         // A rule of every element of a list onto a list leaf: the list itself
         if (wire.endsWith("[]") && r instanceof Identity && !wire.substring(0, wire.length() - 2).contains("[]")) {
             CodeBlock list = list(f.type);
             return list == null ? null : new Reader(wire.substring(0, wire.length() - 2), list);
         }
-        CodeBlock leaf = r.nbt == null || wire.contains("[]") ? null : leaf(w, f, r, wire);
+        CodeBlock leaf = r.nbt == null || wire.contains("[]") || wire.isEmpty() ? null : leaf(w, f, r, wire);
         return leaf == null ? null : new Reader(wire, leaf);
     }
 

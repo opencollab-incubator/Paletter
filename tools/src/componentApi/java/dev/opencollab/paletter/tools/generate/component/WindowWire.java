@@ -67,6 +67,8 @@ final class WindowWire {
     final boolean codec;
     /** The rules (as JSON) a codec writes through {@code ops.field}: the write-only code leaves them out. */
     final Set<String> suppressed = new java.util.HashSet<>();
+    /** The list fields a codec describes through {@code ops.list}: the write-only code leaves their elements out. */
+    final Set<String> listed = new java.util.HashSet<>();
 
     private CodeBlock.Builder b = CodeBlock.builder();
     private int vars;
@@ -183,9 +185,14 @@ final class WindowWire {
 
     /** The code of one field as the write-only encoder has it, without {@link #suppressed}. */
     CodeBlock fieldCode(Field f) {
+        return fieldCode(f, "c", "");
+    }
+
+    /** {@link #fieldCode(Field)} of a field of the record {@code value}, at the wire prefix of its node ({@code a.list[]}). */
+    CodeBlock fieldCode(Field f, String value, String prefix) {
         CodeBlock.Builder all = b;
         b = CodeBlock.builder();
-        field(f, "c", "out", "");
+        field(f, value, "out", prefix);
         CodeBlock code = b.build();
         b = all;
         return code;
@@ -216,9 +223,13 @@ final class WindowWire {
 
     /** The holder descriptor rules of a field, written from the record that holds it. */
     void holderRules(Field f) {
+        holderRules(f, "c", "");
+    }
+
+    void holderRules(Field f, String value, String prefix) {
         for (Rule r : rules(f)) {
             if (r instanceof Descriptor d && d.writesHolder()) {
-                r.emit(new LeafEmitter(this, f, f.type, CodeBlock.of("$N", "c"), "out", relative(strip(r.wire), ""), false));
+                r.emit(new LeafEmitter(this, f, f.type, CodeBlock.of("$N", value), "out", relative(strip(r.wire), prefix), false));
             }
         }
     }
@@ -459,6 +470,9 @@ final class WindowWire {
             return;
         }
         if (f.type instanceof ListOf l && l.element() instanceof ObjRef r) {
+            if (listed.contains(f.path)) {
+                return; // the codec's ops.list writes the elements
+            }
             String list = listPath(r.wire(), prefix);
             if (list == null) {
                 if (!mapped) {
@@ -522,7 +536,7 @@ final class WindowWire {
     }
 
     /** The wire list a list field's elements go to: the list part of any rule of a field inside the element. */
-    private String listPath(ObjType element, String prefix) {
+    String listPath(ObjType element, String prefix) {
         int depth = prefix.isEmpty() ? 0 : prefix.split("\\[]", -1).length - 1;
         for (String wire : allWires(element)) {
             if (!prefix.isEmpty() && !wire.startsWith(prefix + ".")) {
@@ -566,7 +580,7 @@ final class WindowWire {
         return !rel.contains("[]");
     }
 
-    private static String relative(String wire, String prefix) {
+    static String relative(String wire, String prefix) {
         return prefix.isEmpty() ? wire : wire.equals(prefix) ? "" : wire.substring(prefix.length() + 1);
     }
 

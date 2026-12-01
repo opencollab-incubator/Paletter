@@ -7,9 +7,9 @@ import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
 import static dev.opencollab.paletter.internal.component.Condition.*;
 
 import dev.opencollab.paletter.block.component.LiquidDetection;
+import dev.opencollab.paletter.internal.component.Codec;
 import dev.opencollab.paletter.internal.component.Ops;
 import dev.opencollab.paletter.internal.component.Wire;
-import dev.opencollab.paletter.internal.component.WireNode;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
@@ -28,16 +28,15 @@ public final class LiquidDetectionCodec {
     public static @Nullable LiquidDetection describe(@NonNull Ops ops,
             @Nullable LiquidDetection c) {
         LiquidDetection.Builder b = LiquidDetection.builder();
-        ops.encodeOnly("detection_rules", (ctx, out) -> {
-            out.list("minecraft:liquid_detection.detectionRules");
-            for (LiquidDetection.DetectionRules e0 : c.detectionRules()) {
-                WireNode n1 = out.element("minecraft:liquid_detection.detectionRules");
-                n1.put("liquidType", "water");
-                n1.put("canContainLiquid", Wire.bool(e0.canContainLiquid()));
-                n1.put("onLiquidTouches", e0.onLiquidTouches().value());
-                int bits2 = 0;
-                for (LiquidDetection.StopsLiquidFlowingFromDirection x3 : e0.stopsLiquidFlowingFromDirection()) {
-                    bits2 |= switch (x3.value()) {
+        ops.list("minecraft:liquid_detection.detectionRules", c, LiquidDetection::detectionRules, b::detectionRules, (e0, x1) -> {
+            LiquidDetection.DetectionRules.Builder b2 = LiquidDetection.DetectionRules.builder();
+            e0.constant("liquidType", "water");
+            e0.field("canContainLiquid", Codec.BOOL, x1, LiquidDetection.DetectionRules::canContainLiquid, b2::canContainLiquid);
+            e0.field("onLiquidTouches", Codec.STRING.xmap(LiquidDetection.OnLiquidTouches::of, LiquidDetection.OnLiquidTouches::value), x1, LiquidDetection.DetectionRules::onLiquidTouches, b2::onLiquidTouches);
+            e0.encodeOnly("detection_rules[].stops_liquid_flowing_from_direction", (ctx, out) -> {
+                int bits3 = 0;
+                for (LiquidDetection.StopsLiquidFlowingFromDirection x4 : x1.stopsLiquidFlowingFromDirection()) {
+                    bits3 |= switch (x4.value()) {
                                 case "down" -> 1;
                                 case "east" -> 32;
                                 case "north" -> 4;
@@ -45,14 +44,15 @@ public final class LiquidDetectionCodec {
                                 case "up" -> 2;
                                 case "west" -> 16;
                                 default -> {
-                                    ctx.drop(LiquidDetection.NAME, "detection_rules[].stops_liquid_flowing_from_direction = " + x3.value() + " has no known wire value");
+                                    ctx.drop(LiquidDetection.NAME, "detection_rules[].stops_liquid_flowing_from_direction = " + x4.value() + " has no known wire value");
                                     yield 0;
                                 }
                             };
                 }
-                n1.put("stopsLiquidFromDirection", Wire.toByte(bits2));
-                n1.put("use_liquid_clipping", Wire.bool(e0.useLiquidClipping()));
-            }
+                out.put("stopsLiquidFromDirection", Wire.toByte(bits3));
+            });
+            e0.field("use_liquid_clipping", Codec.BOOL, x1, LiquidDetection.DetectionRules::useLiquidClipping, b2::useLiquidClipping);
+            return e0.build(x1, b2::build);
         });
         return ops.build(c, b::build);
     }

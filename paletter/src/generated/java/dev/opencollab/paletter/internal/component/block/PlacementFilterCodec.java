@@ -7,10 +7,10 @@ import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
 import static dev.opencollab.paletter.internal.component.Condition.*;
 
 import dev.opencollab.paletter.block.component.PlacementFilter;
+import dev.opencollab.paletter.internal.component.Codec;
 import dev.opencollab.paletter.internal.component.Ops;
 import dev.opencollab.paletter.internal.component.Transforms;
 import dev.opencollab.paletter.internal.component.Wire;
-import dev.opencollab.paletter.internal.component.WireNode;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
@@ -29,13 +29,12 @@ public final class PlacementFilterCodec {
     public static @Nullable PlacementFilter describe(@NonNull Ops ops,
             @Nullable PlacementFilter c) {
         PlacementFilter.Builder b = PlacementFilter.builder();
-        ops.encodeOnly("conditions", (ctx, out) -> {
-            out.list("minecraft:placement_filter.conditions");
-            for (PlacementFilter.Conditions e0 : c.conditions()) {
-                WireNode n1 = out.element("minecraft:placement_filter.conditions");
-                int bits2 = 0;
-                for (PlacementFilter.AllowedFaces x3 : e0.allowedFaces()) {
-                    bits2 |= switch (x3.value()) {
+        ops.list("minecraft:placement_filter.conditions", c, PlacementFilter::conditions, b::conditions, (e0, x1) -> {
+            PlacementFilter.Conditions.Builder b2 = PlacementFilter.Conditions.builder();
+            e0.encodeOnly("conditions[].allowed_faces", (ctx, out) -> {
+                int bits3 = 0;
+                for (PlacementFilter.AllowedFaces x4 : x1.allowedFaces()) {
+                    bits3 |= switch (x4.value()) {
                                 case "down" -> 1;
                                 case "east" -> 32;
                                 case "north" -> 4;
@@ -43,33 +42,35 @@ public final class PlacementFilterCodec {
                                 case "up" -> 2;
                                 case "west" -> 16;
                                 default -> {
-                                    ctx.drop(PlacementFilter.NAME, "conditions[].allowed_faces = " + x3.value() + " has no known wire value");
+                                    ctx.drop(PlacementFilter.NAME, "conditions[].allowed_faces = " + x4.value() + " has no known wire value");
                                     yield 0;
                                 }
                             };
                 }
-                n1.put("allowed_faces", Wire.toByte(bits2));
-                n1.put("block_filter", Wire.EMPTY_LIST);
-                n1.list("block_filter");
-                for (PlacementFilter.BlockFilter e4 : e0.blockFilter()) {
-                    WireNode n5 = n1.element("block_filter");
-                    String v6 = e4.name();
-                    if (v6 != null) {
-                        n5.put("name", v6);
-                    } else {
-                        n5.remove("name");
+                out.put("allowed_faces", Wire.toByte(bits3));
+                out.put("block_filter", Wire.EMPTY_LIST);
+            });
+            e0.list("block_filter", x1, PlacementFilter.Conditions::blockFilter, b2::blockFilter, (e5, x6) -> {
+                PlacementFilter.BlockFilter.Builder b7 = PlacementFilter.BlockFilter.builder();
+                e5.field("name", Codec.STRING, x6, PlacementFilter.BlockFilter::name, b7::name);
+                e5.derived((ctx, out) -> {
+                    if (x6.name() == null) {
+                        out.remove("name");
                     }
-                    String v7 = e4.tags();
-                    if (v7 != null) {
-                        n5.put("tags", v7);
-                        n5.put("tags_version", 13);
+                });
+                e5.field("tags", Codec.STRING, x6, PlacementFilter.BlockFilter::tags, b7::tags);
+                e5.derived((ctx, out) -> {
+                    if (x6.tags() != null) {
+                        out.put("tags_version", 13);
                     } else {
-                        n5.remove("tags");
-                        n5.remove("tags_version");
+                        out.remove("tags");
+                        out.remove("tags_version");
                     }
-                    Transforms.blockDescriptorStates(ctx, n5, e4);
-                }
-            }
+                });
+                e5.encodeOnly("conditions[].block_filter[].states", (ctx, out) -> Transforms.blockDescriptorStates(ctx, out, x6));
+                return e5.build(x6, b7::build);
+            });
+            return e0.build(x1, b2::build);
         });
         return ops.build(c, b::build);
     }
