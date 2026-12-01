@@ -35,8 +35,8 @@ final class WireSource {
     static final ClassName WIRE_NODE = ClassName.get(PKG, "WireNode");
     static final ClassName WIRE_CONTEXT = ClassName.get(PKG, "WireContext");
     static final ClassName TRANSFORMS = ClassName.get(PKG, "Transforms");
-    static final ClassName WIRE_WRITER = ClassName.get(PKG, "WireWriter");
-    static final ClassName WIRE_READER = ClassName.get(PKG, "WireReader");
+    static final ClassName WIRE_WRITER = ClassName.get(PKG, "EncoderOps");
+    static final ClassName WIRE_READER = ClassName.get(PKG, "DecoderOps");
     static final ClassName NBT_MAP = ClassName.get("org.cloudburstmc.nbt", "NbtMap");
 
     private WireSource() {
@@ -49,7 +49,11 @@ final class WireSource {
             for (Comp c : model.components.stream().filter(c -> c.kind == kind).toList()) {
                 String pkg = pkg(kind);
                 TypeSpec type = new ComponentWire(c, c.standalone, owners, model.dataVersions).type();
-                files.put(pkg.replace('.', '/') + "/" + type.name() + ".java", ApiSource.file(pkg, type));
+                // A codec says its versions and experiments as Conditions over the ComponentIndex versions: until(V26_40)
+                String source = c.standalone ? ApiSource.file(pkg, type) : com.palantir.javapoet.JavaFile.builder(pkg, type)
+                    .addFileComment("$L", ApiSource.HEADER).indent("    ").skipJavaLangImports(true)
+                    .addStaticImport(ComponentWire.CONDITION, "*").addStaticImport(ClassName.get(PKG, "ComponentIndex"), "*").build().toString();
+                files.put(pkg.replace('.', '/') + "/" + type.name() + ".java", source);
             }
         }
         files.put(PKG.replace('.', '/') + "/ComponentIndex.java", ApiSource.file(PKG, IndexSource.index(model)));
@@ -105,7 +109,7 @@ final class WireSource {
             .addParameter(ApiSource.nonNull(WIRE_NODE), "out").addCode(dispatch.build()).build());
         CodeBlock.Builder read = CodeBlock.builder().beginControlFlow("return switch (name)");
         for (Comp c : members) {
-            read.addStatement("case $T.NAME -> $T.describe(io, null)", ApiSource.className(c), ComponentWire.className(c));
+            read.addStatement("case $T.NAME -> $T.describe(ops, null)", ApiSource.className(c), ComponentWire.className(c));
         }
         read.addStatement("default -> null");
         read.endControlFlow("");
@@ -113,7 +117,7 @@ final class WireSource {
             .addJavadoc("Reads a component back from what BDS sent ({@link $T}); null for a name without a codec or a value\n"
                 + "that does not build (the reader says why).\n", WIRE_READER)
             .returns(ApiSource.nullable(iface))
-            .addParameter(ApiSource.nonNull(ClassName.get(String.class)), "name").addParameter(ApiSource.nonNull(WIRE_READER), "io")
+            .addParameter(ApiSource.nonNull(ClassName.get(String.class)), "name").addParameter(ApiSource.nonNull(WIRE_READER), "ops")
             .addCode(read.build()).build());
         if (kind == Kind.ITEM || kind == Kind.BLOCK) {
             type.addMethod(envelope(kind, model));

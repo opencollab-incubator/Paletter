@@ -78,8 +78,8 @@ class ComponentNamingTest {
         Map<String, String> files = ComponentGenerator.generate(withBlockWidget(Context.NONE));
         String block = Encoders.block(files);
         assertTrue(block.contains("BlockWidget"), block);
-        assertTrue(block.contains("case BlockWidget c -> BlockWidgetWire.write(c, ctx, out);"), "the dispatch case carries the prefixed type name");
-        assertTrue(Encoders.component(files, "block/BlockWidgetWire.java").contains("out.put(\"test:block_widget.size\""), block);
+        assertTrue(block.contains("case BlockWidget c -> BlockWidgetCodec.describe(new EncoderOps(ctx, out, BlockWidget.NAME), c);"), "the dispatch case carries the prefixed type name");
+        assertTrue(Encoders.component(files, "block/BlockWidgetCodec.java").contains("ops.field(\"test:block_widget.size\""), block);
         String item = Encoders.item(files);
         assertTrue(item.contains("ItemWidget"), item);
         assertTrue(files.get(ITEM_PKG + "ItemWidget.java").contains("public final class ItemWidget implements ItemComponent"));

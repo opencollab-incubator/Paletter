@@ -36,7 +36,8 @@ import static dev.opencollab.paletter.tools.generate.component.WireSource.WIRE_N
  */
 final class ComponentWire {
     private static final ClassName COMPONENT_INDEX = ClassName.get(WireSource.PKG, "ComponentIndex");
-    static final ClassName IO = ClassName.get(WireSource.PKG, "Io");
+    static final ClassName IO = ClassName.get(WireSource.PKG, "Ops");
+    static final ClassName CONDITION = ClassName.get(WireSource.PKG, "Condition");
 
     private final Comp c;
     /** Whether the encoder is called from outside (a standalone type of the definition core, e.g. the menu category). */
@@ -58,13 +59,13 @@ final class ComponentWire {
         return ClassName.get(WireSource.pkg(c.kind), c.className + (c.standalone ? "Wire" : "Codec"));
     }
 
-    /** Whether the class is a codec ({@code describe(Io io, C c)}) rather than a write-only encoder (a standalone type). */
+    /** Whether the class is a codec ({@code describe(Ops ops, C c)}) rather than a write-only encoder (a standalone type). */
     private boolean codec() {
         return !exposed;
     }
 
     private String ctx() {
-        return codec() ? "io" : "ctx";
+        return codec() ? "ops" : "ctx";
     }
 
     /** @return the encoder class of the component */
@@ -106,10 +107,26 @@ final class ComponentWire {
                 throw new GenerationException(c.id + ": the protocol windows are not contiguous: " + windows);
             }
         }
-        CodeBlock.Builder dispatch = CodeBlock.builder();
         if (codec()) {
-            dispatch.add(builder());
+            // ops.when(until(V26_40), () -> until26_40(ops, c, b)).orWhen(...).otherwise(() -> from26_60(ops, c, b));
+            CodeBlock.Builder dispatch = CodeBlock.builder().add(builder());
+            for (int i = 0; i < windows.size(); i++) {
+                Window w = windows.get(i);
+                if (i == 0) {
+                    dispatch.add("ops.when($T.until($L), () -> $N(ops, c, b))\n$>$>", CONDITION, bound(w.until()), name(w));
+                } else if (i < windows.size() - 1) {
+                    dispatch.add(".orWhen($T.until($L), () -> $N(ops, c, b))\n", CONDITION, bound(w.until()), name(w));
+                } else {
+                    dispatch.add(".otherwise(() -> $N(ops, c, b));\n$<$<", name(w));
+                }
+            }
+            type.addMethod(write().addCode(dispatch.build()).addCode(result()).build());
+            for (int i = 0; i < windows.size(); i++) {
+                type.addMethod(window(windows.get(i)).addCode(bodies.get(i)).build());
+            }
+            return type.build();
         }
+        CodeBlock.Builder dispatch = CodeBlock.builder();
         dispatch.addStatement("int protocol = $N.protocol()", ctx());
         for (int i = 0; i < windows.size(); i++) {
             Window w = windows.get(i);
@@ -121,7 +138,7 @@ final class ComponentWire {
                 dispatch.nextControlFlow("else");
             }
             if (codec()) {
-                dispatch.addStatement("$N(io, c, b)", name(w));
+                dispatch.addStatement("$N(ops, c, b)", name(w));
             } else {
                 dispatch.addStatement("$N(c, ctx, out)", name(w));
             }
@@ -183,6 +200,16 @@ final class ComponentWire {
                         + merged.conflict() + "; what they do together was never captured, enable one of them").build()
                     : new WindowWire(c, new Window(w.since(), w.until(), merged.mapping()), exposed, transformed, owners).body();
             }
+            if (codec()) {
+                // ops.when(experiment("a").and(experiment("b")), () -> { ... }).orWhen(...).otherwise(() -> { ... });
+                CodeBlock.Builder condition = CodeBlock.builder();
+                for (int i = 0; i < toggles.size(); i++) {
+                    condition.add(i == 0 ? "$T.experiment($S)" : ".and($T.experiment($S))", CONDITION, toggles.get(i));
+                }
+                b.add(branched ? ".orWhen($L, () -> {\n$>" : "ops.when($L, () -> {\n$>", condition.build()).add(body).add("$<})");
+                branched = true;
+                continue;
+            }
             String condition = String.join(" && ", toggles.stream().map(toggle -> CodeBlock.of("$N.experiment($S)", ctx(), toggle).toString()).toList());
             if (branched) {
                 b.nextControlFlow("else if (" + condition + ")");
@@ -191,6 +218,9 @@ final class ComponentWire {
                 branched = true;
             }
             b.add(body);
+        }
+        if (codec()) {
+            return b.add(".otherwise(() -> {\n$>").add(base).add("$<});\n").build();
         }
         return b.nextControlFlow("else").add(base).endControlFlow().build();
     }
@@ -221,15 +251,15 @@ final class ComponentWire {
     }
 
     private CodeBlock result() {
-        return CodeBlock.builder().addStatement("return io.result(c, b::build)").build();
+        return CodeBlock.builder().addStatement("return ops.build(c, b::build)").build();
     }
 
     private MethodSpec.Builder write() {
         TypeName component = ApiSource.className(c);
         if (codec()) {
             return MethodSpec.methodBuilder("describe").addModifiers(Modifier.PUBLIC, Modifier.STATIC).returns(ApiSource.nullable(component))
-                .addJavadoc("Writes the component ({@code c}) or reads it ({@code c} null): {@link $T}.\n", IO)
-                .addParameter(ApiSource.nonNull(IO), "io").addParameter(ApiSource.nullable(component), "c");
+                .addJavadoc("Encodes the component ({@code c}) or decodes it ({@code c} null): {@link $T}.\n", IO)
+                .addParameter(ApiSource.nonNull(IO), "ops").addParameter(ApiSource.nullable(component), "c");
         }
         MethodSpec.Builder write = MethodSpec.methodBuilder("write").addModifiers(Modifier.PUBLIC, Modifier.STATIC);
         if (exposed) {
@@ -245,7 +275,7 @@ final class ComponentWire {
         ClassName component = ApiSource.className(c);
         if (codec()) {
             return MethodSpec.methodBuilder(name(w)).addModifiers(Modifier.PRIVATE, Modifier.STATIC)
-                .addParameter(IO, "io").addParameter(component, "c").addParameter(component.nestedClass("Builder"), "b");
+                .addParameter(IO, "ops").addParameter(component, "c").addParameter(component.nestedClass("Builder"), "b");
         }
         return MethodSpec.methodBuilder(name(w)).addModifiers(Modifier.PRIVATE, Modifier.STATIC)
             .addParameter(exposed ? ApiSource.nullable(component) : component, "c").addParameter(WIRE_CONTEXT, "ctx")

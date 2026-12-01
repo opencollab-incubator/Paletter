@@ -3,8 +3,11 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component.item;
 
-import dev.opencollab.paletter.internal.component.Io;
-import dev.opencollab.paletter.internal.component.Leaf;
+import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
+import static dev.opencollab.paletter.internal.component.Condition.*;
+
+import dev.opencollab.paletter.internal.component.Codec;
+import dev.opencollab.paletter.internal.component.Ops;
 import dev.opencollab.paletter.internal.component.Wire;
 import dev.opencollab.paletter.item.component.ShouldDespawn;
 import org.checkerframework.checker.nullness.qual.NonNull;
@@ -20,14 +23,14 @@ public final class ShouldDespawnCodec {
     }
 
     /**
-     * Writes the component ({@code c}) or reads it ({@code c} null): {@link Io}.
+     * Encodes the component ({@code c}) or decodes it ({@code c} null): {@link Ops}.
      */
-    public static @Nullable ShouldDespawn describe(@NonNull Io io, @Nullable ShouldDespawn c) {
+    public static @Nullable ShouldDespawn describe(@NonNull Ops ops, @Nullable ShouldDespawn c) {
         ShouldDespawn.Builder b = ShouldDespawn.builder();
-        io.field("item_properties.should_despawn", Leaf.BOOL, c, ShouldDespawn::value, b::value);
-        io.derive((ctx, out) -> {
+        ops.field("item_properties.should_despawn", Codec.BOOL, c, ShouldDespawn::value, b::value);
+        ops.derived((ctx, out) -> {
             out.put("minecraft:should_despawn.value", Wire.bool(c.value()));
         });
-        return io.result(c, b::build);
+        return ops.build(c, b::build);
     }
 }

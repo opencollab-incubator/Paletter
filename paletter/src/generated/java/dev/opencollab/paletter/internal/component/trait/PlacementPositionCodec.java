@@ -3,8 +3,11 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component.trait;
 
+import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
+import static dev.opencollab.paletter.internal.component.Condition.*;
+
 import dev.opencollab.paletter.block.component.PlacementPosition;
-import dev.opencollab.paletter.internal.component.Io;
+import dev.opencollab.paletter.internal.component.Ops;
 import dev.opencollab.paletter.internal.component.Wire;
 import java.util.List;
 import org.checkerframework.checker.nullness.qual.NonNull;
@@ -20,13 +23,13 @@ public final class PlacementPositionCodec {
     }
 
     /**
-     * Writes the component ({@code c}) or reads it ({@code c} null): {@link Io}.
+     * Encodes the component ({@code c}) or decodes it ({@code c} null): {@link Ops}.
      */
-    public static @Nullable PlacementPosition describe(@NonNull Io io,
+    public static @Nullable PlacementPosition describe(@NonNull Ops ops,
             @Nullable PlacementPosition c) {
         PlacementPosition.Builder b = PlacementPosition.builder();
-        io.constant("name", "minecraft:placement_position");
-        io.oneWay("enabled_states", (ctx, out) -> {
+        ops.constant("name", "minecraft:placement_position");
+        ops.encodeOnly("enabled_states", (ctx, out) -> {
             List<PlacementPosition.EnabledStates> v0 = c.enabledStates();
             int bits1 = 0;
             for (PlacementPosition.EnabledStates x2 : v0) {
@@ -50,6 +53,6 @@ public final class PlacementPositionCodec {
             }
             out.put("enabled_states.vertical_half", Wire.toByte(bits3));
         });
-        return io.result(c, b::build);
+        return ops.build(c, b::build);
     }
 }

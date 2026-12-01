@@ -3,7 +3,10 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component.item;
 
-import dev.opencollab.paletter.internal.component.Io;
+import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
+import static dev.opencollab.paletter.internal.component.Condition.*;
+
+import dev.opencollab.paletter.internal.component.Ops;
 import dev.opencollab.paletter.internal.component.Transforms;
 import dev.opencollab.paletter.item.component.Dyeable;
 import org.checkerframework.checker.nullness.qual.NonNull;
@@ -19,11 +22,11 @@ public final class DyeableCodec {
     }
 
     /**
-     * Writes the component ({@code c}) or reads it ({@code c} null): {@link Io}.
+     * Encodes the component ({@code c}) or decodes it ({@code c} null): {@link Ops}.
      */
-    public static @Nullable Dyeable describe(@NonNull Io io, @Nullable Dyeable c) {
+    public static @Nullable Dyeable describe(@NonNull Ops ops, @Nullable Dyeable c) {
         Dyeable.Builder b = Dyeable.builder();
-        io.oneWay("default_color", (ctx, out) -> Transforms.rgbColor(ctx, out, c));
-        return io.result(c, b::build);
+        ops.encodeOnly("default_color", (ctx, out) -> Transforms.rgbColor(ctx, out, c));
+        return ops.build(c, b::build);
     }
 }

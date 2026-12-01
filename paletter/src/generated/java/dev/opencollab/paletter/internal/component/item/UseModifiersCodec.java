@@ -3,8 +3,11 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component.item;
 
-import dev.opencollab.paletter.internal.component.Io;
-import dev.opencollab.paletter.internal.component.Leaf;
+import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
+import static dev.opencollab.paletter.internal.component.Condition.*;
+
+import dev.opencollab.paletter.internal.component.Codec;
+import dev.opencollab.paletter.internal.component.Ops;
 import dev.opencollab.paletter.internal.component.Wire;
 import dev.opencollab.paletter.item.component.UseModifiers;
 import org.checkerframework.checker.nullness.qual.NonNull;
@@ -20,33 +23,33 @@ public final class UseModifiersCodec {
     }
 
     /**
-     * Writes the component ({@code c}) or reads it ({@code c} null): {@link Io}.
+     * Encodes the component ({@code c}) or decodes it ({@code c} null): {@link Ops}.
      */
-    public static @Nullable UseModifiers describe(@NonNull Io io, @Nullable UseModifiers c) {
+    public static @Nullable UseModifiers describe(@NonNull Ops ops, @Nullable UseModifiers c) {
         UseModifiers.Builder b = UseModifiers.builder();
-        io.field("minecraft:use_modifiers.emit_vibrations", Leaf.BOOL, c, UseModifiers::emitVibrations, b::emitVibrations);
-        io.field("minecraft:use_modifiers.movement_modifier", Leaf.decimal("float"), c, UseModifiers::movementModifier, b::movementModifier);
-        io.derive((ctx, out) -> {
+        ops.field("minecraft:use_modifiers.emit_vibrations", Codec.BOOL, c, UseModifiers::emitVibrations, b::emitVibrations);
+        ops.field("minecraft:use_modifiers.movement_modifier", Codec.FLOAT, c, UseModifiers::movementModifier, b::movementModifier);
+        ops.derived((ctx, out) -> {
             if (c.movementModifier() == null) {
                 out.remove("minecraft:use_modifiers.movement_modifier");
             }
         });
-        io.field("minecraft:use_modifiers.start_sound", Leaf.STRING, c, UseModifiers::startSound, b::startSound);
-        io.derive((ctx, out) -> {
+        ops.field("minecraft:use_modifiers.start_sound", Codec.STRING, c, UseModifiers::startSound, b::startSound);
+        ops.derived((ctx, out) -> {
             if (c.startSound() == null) {
                 out.remove("minecraft:use_modifiers.start_sound");
             }
         });
-        io.field("minecraft:use_modifiers.start_using", Leaf.STRING.map(UseModifiers.StartUsing::value, UseModifiers.StartUsing::of), c, UseModifiers::startUsing, b::startUsing);
-        io.derive((ctx, out) -> {
+        ops.field("minecraft:use_modifiers.start_using", Codec.STRING.xmap(UseModifiers.StartUsing::of, UseModifiers.StartUsing::value), c, UseModifiers::startUsing, b::startUsing);
+        ops.derived((ctx, out) -> {
             if (c.startUsing() == null) {
                 out.put("minecraft:use_modifiers.start_using", "if_first");
             }
         });
-        io.field("minecraft:use_modifiers.use_duration", Leaf.decimal("float"), c, UseModifiers::useDuration, b::useDuration);
-        io.derive((ctx, out) -> {
+        ops.field("minecraft:use_modifiers.use_duration", Codec.FLOAT, c, UseModifiers::useDuration, b::useDuration);
+        ops.derived((ctx, out) -> {
             out.put("item_properties.use_duration", Wire.toInt((double) ((float) (double) c.useDuration() * 20.0f + 0.0f)));
         });
-        return io.result(c, b::build);
+        return ops.build(c, b::build);
     }
 }

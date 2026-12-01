@@ -3,10 +3,12 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component.block;
 
+import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
+import static dev.opencollab.paletter.internal.component.Condition.*;
+
 import dev.opencollab.paletter.block.component.Climbable;
-import dev.opencollab.paletter.internal.component.ComponentIndex;
-import dev.opencollab.paletter.internal.component.Io;
-import dev.opencollab.paletter.internal.component.Leaf;
+import dev.opencollab.paletter.internal.component.Codec;
+import dev.opencollab.paletter.internal.component.Ops;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
@@ -20,29 +22,25 @@ public final class ClimbableCodec {
     }
 
     /**
-     * Writes the component ({@code c}) or reads it ({@code c} null): {@link Io}.
+     * Encodes the component ({@code c}) or decodes it ({@code c} null): {@link Ops}.
      */
-    public static @Nullable Climbable describe(@NonNull Io io, @Nullable Climbable c) {
+    public static @Nullable Climbable describe(@NonNull Ops ops, @Nullable Climbable c) {
         Climbable.Builder b = Climbable.builder();
-        int protocol = io.protocol();
-        if (protocol < ComponentIndex.V26_70) {
-            until26_70(io, c, b);
-        } else {
-            from26_70(io, c, b);
-        }
-        return io.result(c, b::build);
+        ops.when(until(V26_70), () -> until26_70(ops, c, b))
+                .otherwise(() -> from26_70(ops, c, b));
+        return ops.build(c, b::build);
     }
 
-    private static void until26_70(Io io, Climbable c, Climbable.Builder b) {
-        io.drop(Climbable.NAME, "does not exist in this Bedrock version");
+    private static void until26_70(Ops ops, Climbable c, Climbable.Builder b) {
+        ops.drop(Climbable.NAME, "does not exist in this Bedrock version");
     }
 
-    private static void from26_70(Io io, Climbable c, Climbable.Builder b) {
-        if (io.experiment("upcoming_creator_features")) {
-            io.field("minecraft:climbable.can_climb", Leaf.BOOL, c, Climbable::canClimb, b::canClimb);
-            io.field("minecraft:climbable.can_hold_position_while_sneaking", Leaf.BOOL, c, Climbable::canHoldPositionWhileSneaking, b::canHoldPositionWhileSneaking);
-        } else {
-            io.drop(Climbable.NAME, "is not sent to clients without the experiment toggle upcoming_creator_features (BDS: untestable)");
-        }
+    private static void from26_70(Ops ops, Climbable c, Climbable.Builder b) {
+        ops.when(experiment("upcoming_creator_features"), () -> {
+            ops.field("minecraft:climbable.can_climb", Codec.BOOL, c, Climbable::canClimb, b::canClimb);
+            ops.field("minecraft:climbable.can_hold_position_while_sneaking", Codec.BOOL, c, Climbable::canHoldPositionWhileSneaking, b::canHoldPositionWhileSneaking);
+        }).otherwise(() -> {
+            ops.drop(Climbable.NAME, "is not sent to clients without the experiment toggle upcoming_creator_features (BDS: untestable)");
+        });
     }
 }

@@ -3,10 +3,12 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component.trait;
 
+import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
+import static dev.opencollab.paletter.internal.component.Condition.*;
+
 import dev.opencollab.paletter.block.component.MultiBlock;
-import dev.opencollab.paletter.internal.component.ComponentIndex;
-import dev.opencollab.paletter.internal.component.Io;
-import dev.opencollab.paletter.internal.component.Leaf;
+import dev.opencollab.paletter.internal.component.Codec;
+import dev.opencollab.paletter.internal.component.Ops;
 import java.util.Map;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -21,27 +23,22 @@ public final class MultiBlockCodec {
     }
 
     /**
-     * Writes the component ({@code c}) or reads it ({@code c} null): {@link Io}.
+     * Encodes the component ({@code c}) or decodes it ({@code c} null): {@link Ops}.
      */
-    public static @Nullable MultiBlock describe(@NonNull Io io, @Nullable MultiBlock c) {
+    public static @Nullable MultiBlock describe(@NonNull Ops ops, @Nullable MultiBlock c) {
         MultiBlock.Builder b = MultiBlock.builder();
-        int protocol = io.protocol();
-        if (protocol < ComponentIndex.V26_40) {
-            until26_40(io, c, b);
-        } else if (protocol < ComponentIndex.V26_50) {
-            from26_40Until26_50(io, c, b);
-        } else {
-            from26_50(io, c, b);
-        }
-        return io.result(c, b::build);
+        ops.when(until(V26_40), () -> until26_40(ops, c, b))
+                .orWhen(until(V26_50), () -> from26_40Until26_50(ops, c, b))
+                .otherwise(() -> from26_50(ops, c, b));
+        return ops.build(c, b::build);
     }
 
-    private static void until26_40(Io io, MultiBlock c, MultiBlock.Builder b) {
-        if (io.experiment("upcoming_creator_features")) {
-            io.constant("enabled_states.multi_block", (byte) 1);
-            io.constant("name", "minecraft:multi_block");
-            io.field("part_count", Leaf.integer("byte"), c, MultiBlock::parts, b::parts);
-            io.oneWay("direction", (ctx, out) -> {
+    private static void until26_40(Ops ops, MultiBlock c, MultiBlock.Builder b) {
+        ops.when(experiment("upcoming_creator_features"), () -> {
+            ops.constant("enabled_states.multi_block", (byte) 1);
+            ops.constant("name", "minecraft:multi_block");
+            ops.field("part_count", Codec.BYTE, c, MultiBlock::parts, b::parts);
+            ops.encodeOnly("direction", (ctx, out) -> {
                 MultiBlock.MultiBlockDirection v0 = c.direction();
                 switch (v0.value()) {
                     case "down" -> out.put("direction", (byte) 0);
@@ -49,24 +46,24 @@ public final class MultiBlockCodec {
                     default -> ctx.drop(MultiBlock.NAME, "direction = " + v0.value() + " has no known wire value");
                 }
             });
-        } else {
-            io.drop(MultiBlock.NAME, "is not sent to clients without the experiment toggle upcoming_creator_features (BDS: rejected)");
-        }
+        }).otherwise(() -> {
+            ops.drop(MultiBlock.NAME, "is not sent to clients without the experiment toggle upcoming_creator_features (BDS: rejected)");
+        });
     }
 
-    private static void from26_40Until26_50(Io io, MultiBlock c, MultiBlock.Builder b) {
-        if (io.experiment("upcoming_creator_features")) {
-            io.constant("enabled_states.multi_block", (byte) 1);
-            io.constant("name", "minecraft:multi_block");
-            io.constant("place_behavior", (byte) 0);
-            io.field("part_count", Leaf.integer("byte"), c, MultiBlock::parts, b::parts);
-            io.field("direction", Leaf.<MultiBlock.MultiBlockDirection>table(MultiBlock.MultiBlockDirection::value, MultiBlock.MultiBlockDirection::of, Map.ofEntries(Map.entry("down", (byte) 0), Map.entry("east", (byte) 5), Map.entry("north", (byte) 2), Map.entry("south", (byte) 3), Map.entry("up", (byte) 1), Map.entry("west", (byte) 4))), c, MultiBlock::direction, b::direction);
-        } else {
-            io.constant("enabled_states.multi_block", (byte) 1);
-            io.constant("name", "minecraft:multi_block");
-            io.constant("place_behavior", (byte) 0);
-            io.field("part_count", Leaf.integer("byte"), c, MultiBlock::parts, b::parts);
-            io.oneWay("direction", (ctx, out) -> {
+    private static void from26_40Until26_50(Ops ops, MultiBlock c, MultiBlock.Builder b) {
+        ops.when(experiment("upcoming_creator_features"), () -> {
+            ops.constant("enabled_states.multi_block", (byte) 1);
+            ops.constant("name", "minecraft:multi_block");
+            ops.constant("place_behavior", (byte) 0);
+            ops.field("part_count", Codec.BYTE, c, MultiBlock::parts, b::parts);
+            ops.field("direction", Codec.<MultiBlock.MultiBlockDirection>table(MultiBlock.MultiBlockDirection::value, MultiBlock.MultiBlockDirection::of, Map.ofEntries(Map.entry("down", (byte) 0), Map.entry("east", (byte) 5), Map.entry("north", (byte) 2), Map.entry("south", (byte) 3), Map.entry("up", (byte) 1), Map.entry("west", (byte) 4))), c, MultiBlock::direction, b::direction);
+        }).otherwise(() -> {
+            ops.constant("enabled_states.multi_block", (byte) 1);
+            ops.constant("name", "minecraft:multi_block");
+            ops.constant("place_behavior", (byte) 0);
+            ops.field("part_count", Codec.BYTE, c, MultiBlock::parts, b::parts);
+            ops.encodeOnly("direction", (ctx, out) -> {
                 MultiBlock.MultiBlockDirection v0 = c.direction();
                 switch (v0.value()) {
                     case "down" -> out.put("direction", (byte) 0);
@@ -74,14 +71,14 @@ public final class MultiBlockCodec {
                     default -> ctx.drop(MultiBlock.NAME, "direction = " + v0.value() + " has no known wire value");
                 }
             });
-        }
+        });
     }
 
-    private static void from26_50(Io io, MultiBlock c, MultiBlock.Builder b) {
-        io.constant("enabled_states.multi_block", (byte) 1);
-        io.constant("name", "minecraft:multi_block");
-        io.constant("place_behavior", (byte) 0);
-        io.field("part_count", Leaf.integer("byte"), c, MultiBlock::parts, b::parts);
-        io.field("direction", Leaf.<MultiBlock.MultiBlockDirection>table(MultiBlock.MultiBlockDirection::value, MultiBlock.MultiBlockDirection::of, Map.ofEntries(Map.entry("down", (byte) 0), Map.entry("east", (byte) 5), Map.entry("north", (byte) 2), Map.entry("south", (byte) 3), Map.entry("up", (byte) 1), Map.entry("west", (byte) 4))), c, MultiBlock::direction, b::direction);
+    private static void from26_50(Ops ops, MultiBlock c, MultiBlock.Builder b) {
+        ops.constant("enabled_states.multi_block", (byte) 1);
+        ops.constant("name", "minecraft:multi_block");
+        ops.constant("place_behavior", (byte) 0);
+        ops.field("part_count", Codec.BYTE, c, MultiBlock::parts, b::parts);
+        ops.field("direction", Codec.<MultiBlock.MultiBlockDirection>table(MultiBlock.MultiBlockDirection::value, MultiBlock.MultiBlockDirection::of, Map.ofEntries(Map.entry("down", (byte) 0), Map.entry("east", (byte) 5), Map.entry("north", (byte) 2), Map.entry("south", (byte) 3), Map.entry("up", (byte) 1), Map.entry("west", (byte) 4))), c, MultiBlock::direction, b::direction);
     }
 }

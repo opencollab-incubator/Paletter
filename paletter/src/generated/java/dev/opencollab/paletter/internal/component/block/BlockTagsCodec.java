@@ -3,8 +3,11 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component.block;
 
+import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
+import static dev.opencollab.paletter.internal.component.Condition.*;
+
 import dev.opencollab.paletter.block.component.BlockTags;
-import dev.opencollab.paletter.internal.component.Io;
+import dev.opencollab.paletter.internal.component.Ops;
 import dev.opencollab.paletter.internal.component.Wire;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -19,13 +22,13 @@ public final class BlockTagsCodec {
     }
 
     /**
-     * Writes the component ({@code c}) or reads it ({@code c} null): {@link Io}.
+     * Encodes the component ({@code c}) or decodes it ({@code c} null): {@link Ops}.
      */
-    public static @Nullable BlockTags describe(@NonNull Io io, @Nullable BlockTags c) {
+    public static @Nullable BlockTags describe(@NonNull Ops ops, @Nullable BlockTags c) {
         BlockTags.Builder b = BlockTags.builder();
-        io.oneWay("", (ctx, out) -> {
+        ops.encodeOnly("", (ctx, out) -> {
             out.put("blockTags", Wire.strings(c.tags()));
         });
-        return io.result(c, b::build);
+        return ops.build(c, b::build);
     }
 }

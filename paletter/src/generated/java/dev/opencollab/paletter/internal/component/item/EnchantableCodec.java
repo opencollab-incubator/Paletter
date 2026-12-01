@@ -3,8 +3,11 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component.item;
 
-import dev.opencollab.paletter.internal.component.Io;
-import dev.opencollab.paletter.internal.component.Leaf;
+import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
+import static dev.opencollab.paletter.internal.component.Condition.*;
+
+import dev.opencollab.paletter.internal.component.Codec;
+import dev.opencollab.paletter.internal.component.Ops;
 import dev.opencollab.paletter.internal.component.Wire;
 import dev.opencollab.paletter.item.component.Enchantable;
 import org.checkerframework.checker.nullness.qual.NonNull;
@@ -20,12 +23,12 @@ public final class EnchantableCodec {
     }
 
     /**
-     * Writes the component ({@code c}) or reads it ({@code c} null): {@link Io}.
+     * Encodes the component ({@code c}) or decodes it ({@code c} null): {@link Ops}.
      */
-    public static @Nullable Enchantable describe(@NonNull Io io, @Nullable Enchantable c) {
+    public static @Nullable Enchantable describe(@NonNull Ops ops, @Nullable Enchantable c) {
         Enchantable.Builder b = Enchantable.builder();
-        io.field("minecraft:enchantable.slot", Leaf.STRING, c, Enchantable::slot, b::slot);
-        io.derive((ctx, out) -> {
+        ops.field("minecraft:enchantable.slot", Codec.STRING, c, Enchantable::slot, b::slot);
+        ops.derived((ctx, out) -> {
             String v0 = c.slot();
             switch (v0) {
                 case "all" -> out.put("item_properties.enchantable_slot", "all");
@@ -56,10 +59,10 @@ public final class EnchantableCodec {
                 default -> ctx.changed(Enchantable.NAME, "slot = " + v0 + " is sent as minecraft:enchantable.slot, but item_properties.enchantable_slot has no known wire value for it and keeps its default");
             }
         });
-        io.field("item_properties.enchantable_value", Leaf.integer("int"), c, Enchantable::value, b::value);
-        io.derive((ctx, out) -> {
+        ops.field("item_properties.enchantable_value", Codec.INT, c, Enchantable::value, b::value);
+        ops.derived((ctx, out) -> {
             out.put("minecraft:enchantable.value", Wire.toByte(c.value()));
         });
-        return io.result(c, b::build);
+        return ops.build(c, b::build);
     }
 }

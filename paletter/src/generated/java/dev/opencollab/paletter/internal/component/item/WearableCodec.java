@@ -3,9 +3,11 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component.item;
 
-import dev.opencollab.paletter.internal.component.ComponentIndex;
-import dev.opencollab.paletter.internal.component.Io;
-import dev.opencollab.paletter.internal.component.Leaf;
+import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
+import static dev.opencollab.paletter.internal.component.Condition.*;
+
+import dev.opencollab.paletter.internal.component.Codec;
+import dev.opencollab.paletter.internal.component.Ops;
 import dev.opencollab.paletter.item.component.Wearable;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -20,24 +22,20 @@ public final class WearableCodec {
     }
 
     /**
-     * Writes the component ({@code c}) or reads it ({@code c} null): {@link Io}.
+     * Encodes the component ({@code c}) or decodes it ({@code c} null): {@link Ops}.
      */
-    public static @Nullable Wearable describe(@NonNull Io io, @Nullable Wearable c) {
+    public static @Nullable Wearable describe(@NonNull Ops ops, @Nullable Wearable c) {
         Wearable.Builder b = Wearable.builder();
-        int protocol = io.protocol();
-        if (protocol < ComponentIndex.V26_70) {
-            until26_70(io, c, b);
-        } else {
-            from26_70(io, c, b);
-        }
-        return io.result(c, b::build);
+        ops.when(until(V26_70), () -> until26_70(ops, c, b))
+                .otherwise(() -> from26_70(ops, c, b));
+        return ops.build(c, b::build);
     }
 
-    private static void until26_70(Io io, Wearable c, Wearable.Builder b) {
-        io.field("minecraft:wearable.hides_player_location", Leaf.BOOL, c, Wearable::hidesPlayerLocation, b::hidesPlayerLocation);
-        io.field("minecraft:wearable.protection", Leaf.integer("int"), c, Wearable::protection, b::protection);
-        io.field("minecraft:wearable.slot", Leaf.STRING.map(Wearable.Slot::value, Wearable.Slot::of), c, Wearable::slot, b::slot);
-        io.derive((ctx, out) -> {
+    private static void until26_70(Ops ops, Wearable c, Wearable.Builder b) {
+        ops.field("minecraft:wearable.hides_player_location", Codec.BOOL, c, Wearable::hidesPlayerLocation, b::hidesPlayerLocation);
+        ops.field("minecraft:wearable.protection", Codec.INT, c, Wearable::protection, b::protection);
+        ops.field("minecraft:wearable.slot", Codec.STRING.xmap(Wearable.Slot::of, Wearable.Slot::value), c, Wearable::slot, b::slot);
+        ops.derived((ctx, out) -> {
             Wearable.Slot v0 = c.slot();
             switch (v0.value()) {
                 case "slot.armor.body" -> out.putUnowned("item_properties.allow_off_hand", (byte) 0);
@@ -61,12 +59,12 @@ public final class WearableCodec {
         });
     }
 
-    private static void from26_70(Io io, Wearable c, Wearable.Builder b) {
-        if (io.experiment("offhand_parity")) {
-            io.field("minecraft:wearable.hides_player_location", Leaf.BOOL, c, Wearable::hidesPlayerLocation, b::hidesPlayerLocation);
-            io.field("minecraft:wearable.protection", Leaf.integer("int"), c, Wearable::protection, b::protection);
-            io.field("minecraft:wearable.slot", Leaf.STRING.map(Wearable.Slot::value, Wearable.Slot::of), c, Wearable::slot, b::slot);
-            io.derive((ctx, out) -> {
+    private static void from26_70(Ops ops, Wearable c, Wearable.Builder b) {
+        ops.when(experiment("offhand_parity"), () -> {
+            ops.field("minecraft:wearable.hides_player_location", Codec.BOOL, c, Wearable::hidesPlayerLocation, b::hidesPlayerLocation);
+            ops.field("minecraft:wearable.protection", Codec.INT, c, Wearable::protection, b::protection);
+            ops.field("minecraft:wearable.slot", Codec.STRING.xmap(Wearable.Slot::of, Wearable.Slot::value), c, Wearable::slot, b::slot);
+            ops.derived((ctx, out) -> {
                 Wearable.Slot v0 = c.slot();
                 switch (v0.value()) {
                     case "slot.armor.body" -> out.putUnowned("item_properties.max_stack_size", 1);
@@ -79,11 +77,11 @@ public final class WearableCodec {
                     default -> ctx.changed(Wearable.NAME, "slot = " + v0.value() + " is sent as minecraft:wearable.slot, but item_properties.max_stack_size has no known wire value for it and keeps its default");
                 }
             });
-        } else {
-            io.field("minecraft:wearable.hides_player_location", Leaf.BOOL, c, Wearable::hidesPlayerLocation, b::hidesPlayerLocation);
-            io.field("minecraft:wearable.protection", Leaf.integer("int"), c, Wearable::protection, b::protection);
-            io.field("minecraft:wearable.slot", Leaf.STRING.map(Wearable.Slot::value, Wearable.Slot::of), c, Wearable::slot, b::slot);
-            io.derive((ctx, out) -> {
+        }).otherwise(() -> {
+            ops.field("minecraft:wearable.hides_player_location", Codec.BOOL, c, Wearable::hidesPlayerLocation, b::hidesPlayerLocation);
+            ops.field("minecraft:wearable.protection", Codec.INT, c, Wearable::protection, b::protection);
+            ops.field("minecraft:wearable.slot", Codec.STRING.xmap(Wearable.Slot::of, Wearable.Slot::value), c, Wearable::slot, b::slot);
+            ops.derived((ctx, out) -> {
                 Wearable.Slot v0 = c.slot();
                 switch (v0.value()) {
                     case "slot.armor.body" -> out.putUnowned("item_properties.allow_off_hand", (byte) 0);
@@ -105,6 +103,6 @@ public final class WearableCodec {
                     case "slot.weapon.offhand" -> out.putUnowned("item_properties.max_stack_size", 64);
                 }
             });
-        }
+        });
     }
 }

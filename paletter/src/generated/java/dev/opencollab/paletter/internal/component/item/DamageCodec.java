@@ -3,8 +3,11 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component.item;
 
-import dev.opencollab.paletter.internal.component.Io;
-import dev.opencollab.paletter.internal.component.Leaf;
+import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
+import static dev.opencollab.paletter.internal.component.Condition.*;
+
+import dev.opencollab.paletter.internal.component.Codec;
+import dev.opencollab.paletter.internal.component.Ops;
 import dev.opencollab.paletter.internal.component.Wire;
 import dev.opencollab.paletter.item.component.Damage;
 import org.checkerframework.checker.nullness.qual.NonNull;
@@ -20,14 +23,14 @@ public final class DamageCodec {
     }
 
     /**
-     * Writes the component ({@code c}) or reads it ({@code c} null): {@link Io}.
+     * Encodes the component ({@code c}) or decodes it ({@code c} null): {@link Ops}.
      */
-    public static @Nullable Damage describe(@NonNull Io io, @Nullable Damage c) {
+    public static @Nullable Damage describe(@NonNull Ops ops, @Nullable Damage c) {
         Damage.Builder b = Damage.builder();
-        io.field("item_properties.damage", Leaf.integer("int"), c, Damage::value, b::value);
-        io.derive((ctx, out) -> {
+        ops.field("item_properties.damage", Codec.INT, c, Damage::value, b::value);
+        ops.derived((ctx, out) -> {
             out.put("minecraft:damage.value", Wire.toShort(c.value()));
         });
-        return io.result(c, b::build);
+        return ops.build(c, b::build);
     }
 }

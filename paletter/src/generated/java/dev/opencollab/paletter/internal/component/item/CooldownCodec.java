@@ -3,8 +3,11 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component.item;
 
-import dev.opencollab.paletter.internal.component.Io;
-import dev.opencollab.paletter.internal.component.Leaf;
+import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
+import static dev.opencollab.paletter.internal.component.Condition.*;
+
+import dev.opencollab.paletter.internal.component.Codec;
+import dev.opencollab.paletter.internal.component.Ops;
 import dev.opencollab.paletter.item.component.Cooldown;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -19,13 +22,13 @@ public final class CooldownCodec {
     }
 
     /**
-     * Writes the component ({@code c}) or reads it ({@code c} null): {@link Io}.
+     * Encodes the component ({@code c}) or decodes it ({@code c} null): {@link Ops}.
      */
-    public static @Nullable Cooldown describe(@NonNull Io io, @Nullable Cooldown c) {
+    public static @Nullable Cooldown describe(@NonNull Ops ops, @Nullable Cooldown c) {
         Cooldown.Builder b = Cooldown.builder();
-        io.field("minecraft:cooldown.category", Leaf.STRING, c, Cooldown::category, b::category);
-        io.field("minecraft:cooldown.duration", Leaf.decimal("float"), c, Cooldown::duration, b::duration);
-        io.field("minecraft:cooldown.type", Leaf.STRING.map(Cooldown.Type::value, Cooldown.Type::of), c, Cooldown::type, b::type);
-        return io.result(c, b::build);
+        ops.field("minecraft:cooldown.category", Codec.STRING, c, Cooldown::category, b::category);
+        ops.field("minecraft:cooldown.duration", Codec.FLOAT, c, Cooldown::duration, b::duration);
+        ops.field("minecraft:cooldown.type", Codec.STRING.xmap(Cooldown.Type::of, Cooldown.Type::value), c, Cooldown::type, b::type);
+        return ops.build(c, b::build);
     }
 }

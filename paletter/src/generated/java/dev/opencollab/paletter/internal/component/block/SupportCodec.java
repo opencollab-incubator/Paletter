@@ -3,9 +3,12 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component.block;
 
+import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
+import static dev.opencollab.paletter.internal.component.Condition.*;
+
 import dev.opencollab.paletter.block.component.Support;
-import dev.opencollab.paletter.internal.component.Io;
-import dev.opencollab.paletter.internal.component.Leaf;
+import dev.opencollab.paletter.internal.component.Codec;
+import dev.opencollab.paletter.internal.component.Ops;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
@@ -19,11 +22,11 @@ public final class SupportCodec {
     }
 
     /**
-     * Writes the component ({@code c}) or reads it ({@code c} null): {@link Io}.
+     * Encodes the component ({@code c}) or decodes it ({@code c} null): {@link Ops}.
      */
-    public static @Nullable Support describe(@NonNull Io io, @Nullable Support c) {
+    public static @Nullable Support describe(@NonNull Ops ops, @Nullable Support c) {
         Support.Builder b = Support.builder();
-        io.field("minecraft:support.shape", Leaf.STRING.map(Support.Shape::value, Support.Shape::of), c, Support::shape, b::shape);
-        return io.result(c, b::build);
+        ops.field("minecraft:support.shape", Codec.STRING.xmap(Support.Shape::of, Support.Shape::value), c, Support::shape, b::shape);
+        return ops.build(c, b::build);
     }
 }

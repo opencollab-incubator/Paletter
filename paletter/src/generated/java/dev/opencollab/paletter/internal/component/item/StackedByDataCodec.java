@@ -3,8 +3,11 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component.item;
 
-import dev.opencollab.paletter.internal.component.Io;
-import dev.opencollab.paletter.internal.component.Leaf;
+import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
+import static dev.opencollab.paletter.internal.component.Condition.*;
+
+import dev.opencollab.paletter.internal.component.Codec;
+import dev.opencollab.paletter.internal.component.Ops;
 import dev.opencollab.paletter.internal.component.Wire;
 import dev.opencollab.paletter.item.component.StackedByData;
 import org.checkerframework.checker.nullness.qual.NonNull;
@@ -20,14 +23,14 @@ public final class StackedByDataCodec {
     }
 
     /**
-     * Writes the component ({@code c}) or reads it ({@code c} null): {@link Io}.
+     * Encodes the component ({@code c}) or decodes it ({@code c} null): {@link Ops}.
      */
-    public static @Nullable StackedByData describe(@NonNull Io io, @Nullable StackedByData c) {
+    public static @Nullable StackedByData describe(@NonNull Ops ops, @Nullable StackedByData c) {
         StackedByData.Builder b = StackedByData.builder();
-        io.field("item_properties.stacked_by_data", Leaf.BOOL, c, StackedByData::value, b::value);
-        io.derive((ctx, out) -> {
+        ops.field("item_properties.stacked_by_data", Codec.BOOL, c, StackedByData::value, b::value);
+        ops.derived((ctx, out) -> {
             out.put("minecraft:stacked_by_data.value", Wire.bool(c.value()));
         });
-        return io.result(c, b::build);
+        return ops.build(c, b::build);
     }
 }

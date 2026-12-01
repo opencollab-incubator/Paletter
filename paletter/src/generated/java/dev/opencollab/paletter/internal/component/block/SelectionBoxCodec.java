@@ -3,8 +3,11 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component.block;
 
+import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
+import static dev.opencollab.paletter.internal.component.Condition.*;
+
 import dev.opencollab.paletter.block.component.SelectionBox;
-import dev.opencollab.paletter.internal.component.Io;
+import dev.opencollab.paletter.internal.component.Ops;
 import dev.opencollab.paletter.internal.component.Transforms;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -19,11 +22,11 @@ public final class SelectionBoxCodec {
     }
 
     /**
-     * Writes the component ({@code c}) or reads it ({@code c} null): {@link Io}.
+     * Encodes the component ({@code c}) or decodes it ({@code c} null): {@link Ops}.
      */
-    public static @Nullable SelectionBox describe(@NonNull Io io, @Nullable SelectionBox c) {
+    public static @Nullable SelectionBox describe(@NonNull Ops ops, @Nullable SelectionBox c) {
         SelectionBox.Builder b = SelectionBox.builder();
-        io.oneWay("minecraft:selection_box", (ctx, out) -> Transforms.selectionBox(ctx, out, c));
-        return io.result(c, b::build);
+        ops.encodeOnly("minecraft:selection_box", (ctx, out) -> Transforms.selectionBox(ctx, out, c));
+        return ops.build(c, b::build);
     }
 }

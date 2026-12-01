@@ -3,7 +3,10 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component.item;
 
-import dev.opencollab.paletter.internal.component.Io;
+import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
+import static dev.opencollab.paletter.internal.component.Condition.*;
+
+import dev.opencollab.paletter.internal.component.Ops;
 import dev.opencollab.paletter.item.component.UseDuration;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -18,11 +21,11 @@ public final class UseDurationCodec {
     }
 
     /**
-     * Writes the component ({@code c}) or reads it ({@code c} null): {@link Io}.
+     * Encodes the component ({@code c}) or decodes it ({@code c} null): {@link Ops}.
      */
-    public static @Nullable UseDuration describe(@NonNull Io io, @Nullable UseDuration c) {
+    public static @Nullable UseDuration describe(@NonNull Ops ops, @Nullable UseDuration c) {
         UseDuration.Builder b = UseDuration.builder();
-        io.drop(UseDuration.NAME, "is not sent to clients (BDS: rejected)");
-        return io.result(c, b::build);
+        ops.drop(UseDuration.NAME, "is not sent to clients (BDS: rejected)");
+        return ops.build(c, b::build);
     }
 }

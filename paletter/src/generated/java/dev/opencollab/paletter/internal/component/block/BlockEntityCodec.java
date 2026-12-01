@@ -3,10 +3,12 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component.block;
 
+import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
+import static dev.opencollab.paletter.internal.component.Condition.*;
+
 import dev.opencollab.paletter.block.component.BlockEntity;
-import dev.opencollab.paletter.internal.component.ComponentIndex;
-import dev.opencollab.paletter.internal.component.Io;
-import dev.opencollab.paletter.internal.component.Leaf;
+import dev.opencollab.paletter.internal.component.Codec;
+import dev.opencollab.paletter.internal.component.Ops;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
@@ -20,35 +22,29 @@ public final class BlockEntityCodec {
     }
 
     /**
-     * Writes the component ({@code c}) or reads it ({@code c} null): {@link Io}.
+     * Encodes the component ({@code c}) or decodes it ({@code c} null): {@link Ops}.
      */
-    public static @Nullable BlockEntity describe(@NonNull Io io, @Nullable BlockEntity c) {
+    public static @Nullable BlockEntity describe(@NonNull Ops ops, @Nullable BlockEntity c) {
         BlockEntity.Builder b = BlockEntity.builder();
-        int protocol = io.protocol();
-        if (protocol < ComponentIndex.V26_50) {
-            until26_50(io, c, b);
-        } else if (protocol < ComponentIndex.V26_60) {
-            from26_50Until26_60(io, c, b);
-        } else if (protocol < ComponentIndex.V26_70) {
-            from26_60Until26_70(io, c, b);
-        } else {
-            from26_70(io, c, b);
-        }
-        return io.result(c, b::build);
+        ops.when(until(V26_50), () -> until26_50(ops, c, b))
+                .orWhen(until(V26_60), () -> from26_50Until26_60(ops, c, b))
+                .orWhen(until(V26_70), () -> from26_60Until26_70(ops, c, b))
+                .otherwise(() -> from26_70(ops, c, b));
+        return ops.build(c, b::build);
     }
 
-    private static void until26_50(Io io, BlockEntity c, BlockEntity.Builder b) {
-        io.drop(BlockEntity.NAME, "is not sent to clients (BDS: rejected)");
+    private static void until26_50(Ops ops, BlockEntity c, BlockEntity.Builder b) {
+        ops.drop(BlockEntity.NAME, "is not sent to clients (BDS: rejected)");
     }
 
-    private static void from26_50Until26_60(Io io, BlockEntity c, BlockEntity.Builder b) {
-        if (io.experiment("upcoming_creator_features")) {
+    private static void from26_50Until26_60(Ops ops, BlockEntity c, BlockEntity.Builder b) {
+        ops.when(experiment("upcoming_creator_features"), () -> {
             BlockEntity.Container c0 = c == null ? null : c.container();
             BlockEntity.Container.Builder b1 = BlockEntity.Container.builder();
-            int m2 = io.mark();
-            io.field("minecraft:container.slot_count", Leaf.integer("byte"), c0, BlockEntity.Container::slotCount, b1::slotCount);
-            io.object(m2, b1::build, b::container);
-            io.derive((ctx, out) -> {
+            int m2 = ops.mark();
+            ops.field("minecraft:container.slot_count", Codec.BYTE, c0, BlockEntity.Container::slotCount, b1::slotCount);
+            ops.object(m2, b1::build, b::container);
+            ops.derived((ctx, out) -> {
                 BlockEntity.Container v3 = c.container();
                 if (v3 != null) {
                     if (v3.showUiOnInteraction() != true) {
@@ -61,25 +57,25 @@ public final class BlockEntityCodec {
                     out.remove("minecraft:container.slot_count");
                 }
             });
-            io.derive((ctx, out) -> {
+            ops.derived((ctx, out) -> {
                 if (c.entityStorage() != null) {
                     ctx.drop(BlockEntity.NAME, "entity_storage has no known wire mapping");
                 }
             });
-        } else {
-            io.drop(BlockEntity.NAME, "is not sent to clients without the experiment toggle upcoming_creator_features (BDS: server-only)");
-        }
+        }).otherwise(() -> {
+            ops.drop(BlockEntity.NAME, "is not sent to clients without the experiment toggle upcoming_creator_features (BDS: server-only)");
+        });
     }
 
-    private static void from26_60Until26_70(Io io, BlockEntity c, BlockEntity.Builder b) {
-        if (io.experiment("upcoming_creator_features")) {
+    private static void from26_60Until26_70(Ops ops, BlockEntity c, BlockEntity.Builder b) {
+        ops.when(experiment("upcoming_creator_features"), () -> {
             BlockEntity.Container c0 = c == null ? null : c.container();
             BlockEntity.Container.Builder b1 = BlockEntity.Container.builder();
-            int m2 = io.mark();
-            io.field("minecraft:container.slot_count", Leaf.integer("byte"), c0, BlockEntity.Container::slotCount, b1::slotCount);
-            io.field("minecraft:container.title", Leaf.STRING, c0, BlockEntity.Container::title, b1::title);
-            io.object(m2, b1::build, b::container);
-            io.derive((ctx, out) -> {
+            int m2 = ops.mark();
+            ops.field("minecraft:container.slot_count", Codec.BYTE, c0, BlockEntity.Container::slotCount, b1::slotCount);
+            ops.field("minecraft:container.title", Codec.STRING, c0, BlockEntity.Container::title, b1::title);
+            ops.object(m2, b1::build, b::container);
+            ops.derived((ctx, out) -> {
                 BlockEntity.Container v3 = c.container();
                 if (v3 != null) {
                     if (v3.showUiOnInteraction() != true) {
@@ -93,20 +89,20 @@ public final class BlockEntityCodec {
                     out.remove("minecraft:container.title");
                 }
             });
-        } else {
-            io.drop(BlockEntity.NAME, "is not sent to clients without the experiment toggle upcoming_creator_features (BDS: rejected)");
-        }
+        }).otherwise(() -> {
+            ops.drop(BlockEntity.NAME, "is not sent to clients without the experiment toggle upcoming_creator_features (BDS: rejected)");
+        });
     }
 
-    private static void from26_70(Io io, BlockEntity c, BlockEntity.Builder b) {
+    private static void from26_70(Ops ops, BlockEntity c, BlockEntity.Builder b) {
         BlockEntity.Container c0 = c == null ? null : c.container();
         BlockEntity.Container.Builder b1 = BlockEntity.Container.builder();
-        int m2 = io.mark();
-        io.field("minecraft:container.show_ui_on_interaction", Leaf.BOOL, c0, BlockEntity.Container::showUiOnInteraction, b1::showUiOnInteraction);
-        io.field("minecraft:container.slot_count", Leaf.integer("byte"), c0, BlockEntity.Container::slotCount, b1::slotCount);
-        io.field("minecraft:container.title", Leaf.STRING, c0, BlockEntity.Container::title, b1::title);
-        io.object(m2, b1::build, b::container);
-        io.derive((ctx, out) -> {
+        int m2 = ops.mark();
+        ops.field("minecraft:container.show_ui_on_interaction", Codec.BOOL, c0, BlockEntity.Container::showUiOnInteraction, b1::showUiOnInteraction);
+        ops.field("minecraft:container.slot_count", Codec.BYTE, c0, BlockEntity.Container::slotCount, b1::slotCount);
+        ops.field("minecraft:container.title", Codec.STRING, c0, BlockEntity.Container::title, b1::title);
+        ops.object(m2, b1::build, b::container);
+        ops.derived((ctx, out) -> {
             BlockEntity.Container v3 = c.container();
             if (v3 != null) {
                 if (v3.title() == null) {

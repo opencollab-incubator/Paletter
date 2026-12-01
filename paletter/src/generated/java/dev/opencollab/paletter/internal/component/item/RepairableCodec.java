@@ -3,8 +3,11 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component.item;
 
+import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
+import static dev.opencollab.paletter.internal.component.Condition.*;
+
 import dev.opencollab.paletter.internal.component.HandCodecs;
-import dev.opencollab.paletter.internal.component.Io;
+import dev.opencollab.paletter.internal.component.Ops;
 import dev.opencollab.paletter.item.component.Repairable;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -19,11 +22,11 @@ public final class RepairableCodec {
     }
 
     /**
-     * Writes the component ({@code c}) or reads it ({@code c} null): {@link Io}.
+     * Encodes the component ({@code c}) or decodes it ({@code c} null): {@link Ops}.
      */
-    public static @Nullable Repairable describe(@NonNull Io io, @Nullable Repairable c) {
+    public static @Nullable Repairable describe(@NonNull Ops ops, @Nullable Repairable c) {
         Repairable.Builder b = Repairable.builder();
-        HandCodecs.itemDescriptorList(io, c, b);
-        return io.result(c, b::build);
+        HandCodecs.itemDescriptorList(ops, c, b);
+        return ops.build(c, b::build);
     }
 }

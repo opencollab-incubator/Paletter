@@ -3,8 +3,11 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component.item;
 
-import dev.opencollab.paletter.internal.component.Io;
-import dev.opencollab.paletter.internal.component.Leaf;
+import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
+import static dev.opencollab.paletter.internal.component.Condition.*;
+
+import dev.opencollab.paletter.internal.component.Codec;
+import dev.opencollab.paletter.internal.component.Ops;
 import dev.opencollab.paletter.item.component.MusicRecord;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -19,13 +22,13 @@ public final class MusicRecordCodec {
     }
 
     /**
-     * Writes the component ({@code c}) or reads it ({@code c} null): {@link Io}.
+     * Encodes the component ({@code c}) or decodes it ({@code c} null): {@link Ops}.
      */
-    public static @Nullable MusicRecord describe(@NonNull Io io, @Nullable MusicRecord c) {
+    public static @Nullable MusicRecord describe(@NonNull Ops ops, @Nullable MusicRecord c) {
         MusicRecord.Builder b = MusicRecord.builder();
-        io.field("minecraft:record.comparator_signal", Leaf.integer("int"), c, MusicRecord::comparatorSignal, b::comparatorSignal);
-        io.field("minecraft:record.duration", Leaf.decimal("float"), c, MusicRecord::duration, b::duration);
-        io.field("minecraft:record.sound_event", Leaf.STRING, c, MusicRecord::soundEvent, b::soundEvent);
-        return io.result(c, b::build);
+        ops.field("minecraft:record.comparator_signal", Codec.INT, c, MusicRecord::comparatorSignal, b::comparatorSignal);
+        ops.field("minecraft:record.duration", Codec.FLOAT, c, MusicRecord::duration, b::duration);
+        ops.field("minecraft:record.sound_event", Codec.STRING, c, MusicRecord::soundEvent, b::soundEvent);
+        return ops.build(c, b::build);
     }
 }

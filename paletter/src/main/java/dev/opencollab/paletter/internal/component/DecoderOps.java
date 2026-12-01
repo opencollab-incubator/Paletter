@@ -13,28 +13,28 @@ import java.util.function.Function;
 import java.util.function.Supplier;
 
 /**
- * The reading {@link Io}: gives a component back from the NBT BDS sent (the item's components compound, the block's
- * property data, a trait's element). What it cannot give back is in {@link #unrecoverable()}; it never guesses. Not API.
+ * The decoding {@link Ops}: gives a component back from the NBT BDS sent (the item's components compound, the block's
+ * components, a trait's element). What it cannot give back is in {@link #unrecoverable()}; it never guesses. Not API.
  */
-public final class WireReader implements Io {
+public final class DecoderOps implements Ops {
     private final WireContext ctx;
     private final NbtMap in;
     private final List<String> unrecoverable;
-    /** The fields read so far, by this reader and the readers of its elements ({@link #mark}). */
-    private final int[] reads;
+    /** The fields decoded so far, by this decoder and the decoders of its elements ({@link #mark}). */
+    private final int[] decoded;
 
-    public WireReader(@NonNull WireContext ctx, @NonNull NbtMap in) {
+    public DecoderOps(@NonNull WireContext ctx, @NonNull NbtMap in) {
         this(ctx, in, new ArrayList<>(), new int[1]);
     }
 
-    private WireReader(WireContext ctx, NbtMap in, List<String> unrecoverable, int[] reads) {
+    private DecoderOps(WireContext ctx, NbtMap in, List<String> unrecoverable, int[] decoded) {
         this.ctx = ctx;
         this.in = in;
         this.unrecoverable = unrecoverable;
-        this.reads = reads;
+        this.decoded = decoded;
     }
 
-    /** @return what the read could not give back, with why */
+    /** @return what decoding could not give back, with why */
     public @NonNull List<String> unrecoverable() {
         return unrecoverable;
     }
@@ -45,7 +45,7 @@ public final class WireReader implements Io {
     }
 
     @Override
-    public boolean reading() {
+    public boolean decoding() {
         return true;
     }
 
@@ -62,36 +62,36 @@ public final class WireReader implements Io {
     }
 
     @Override
-    public <T, V> void field(@NonNull String path, @NonNull Leaf<V> leaf, @Nullable T c, @NonNull Function<T, ? extends V> get,
+    public <T, V> void field(@NonNull String path, @NonNull Codec<V> codec, @Nullable T c, @NonNull Function<T, ? extends V> get,
                              @NonNull Consumer<? super V> set) {
         Object nbt = get(path);
         if (nbt == null) {
             return;
         }
-        V value = leaf.read(nbt);
+        V value = codec.resolve(this).decode(nbt);
         if (value == null) {
-            unrecoverable.add(path + " = " + nbt + " reads as no value");
+            unrecoverable.add(path + " = " + nbt + " decodes to no value");
             return;
         }
         set.accept(value);
-        reads[0]++;
+        decoded[0]++;
     }
 
     @Override
-    public <T, V> void own(@NonNull String path, @NonNull Leaf<V> leaf, @Nullable T c, @NonNull Function<T, ? extends V> get,
+    public <T, V> void own(@NonNull String path, @NonNull Codec<V> codec, @Nullable T c, @NonNull Function<T, ? extends V> get,
                            @NonNull Consumer<? super V> set) {
-        field(path, leaf, c, get, set);
+        field(path, codec, c, get, set);
     }
 
     @Override
     public int mark() {
-        return reads[0];
+        return decoded[0];
     }
 
     @Override
     public <T> void object(int mark, @NonNull Supplier<T> build, @NonNull Consumer<? super T> set) {
-        if (reads[0] > mark) {
-            T value = result(null, build);
+        if (decoded[0] > mark) {
+            T value = build(null, build);
             if (value != null) {
                 set.accept(value);
             }
@@ -104,21 +104,21 @@ public final class WireReader implements Io {
 
     @Override
     public <T, E> void list(@NonNull String path, @Nullable T c, @NonNull Function<T, List<E>> get, @NonNull Consumer<List<E>> set,
-                            @NonNull BiFunction<Io, E, E> element) {
+                            @NonNull BiFunction<Ops, E, E> element) {
         if (!(get(path) instanceof NbtList<?> list)) {
             return;
         }
         List<E> out = new ArrayList<>();
         for (Object e : list) {
-            E value = e instanceof NbtMap map ? element.apply(new WireReader(ctx, map, unrecoverable, reads), null) : null;
+            E value = e instanceof NbtMap map ? element.apply(new DecoderOps(ctx, map, unrecoverable, decoded), null) : null;
             if (value == null) {
-                unrecoverable.add(path + " has an element that reads as no value");
+                unrecoverable.add(path + " has an element that decodes to no value");
                 return;
             }
             out.add(value);
         }
         set.accept(out);
-        reads[0]++;
+        decoded[0]++;
     }
 
     @Override
@@ -126,16 +126,16 @@ public final class WireReader implements Io {
     }
 
     @Override
-    public void derive(@NonNull Writes writes) {
+    public void derived(@NonNull Encode encode) {
     }
 
     @Override
-    public void oneWay(@NonNull String what, @NonNull Writes writes) {
-        unrecoverable.add(what + " is written one way");
+    public void encodeOnly(@NonNull String what, @NonNull Encode encode) {
+        unrecoverable.add(what + " is not recoverable (encode only)");
     }
 
     @Override
-    public <T> @Nullable T result(@Nullable T c, @NonNull Supplier<T> build) {
+    public <T> @Nullable T build(@Nullable T c, @NonNull Supplier<T> build) {
         try {
             return build.get();
         } catch (RuntimeException e) {

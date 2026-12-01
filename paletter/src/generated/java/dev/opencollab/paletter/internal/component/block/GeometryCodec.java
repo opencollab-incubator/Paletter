@@ -3,8 +3,11 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component.block;
 
+import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
+import static dev.opencollab.paletter.internal.component.Condition.*;
+
 import dev.opencollab.paletter.block.component.Geometry;
-import dev.opencollab.paletter.internal.component.Io;
+import dev.opencollab.paletter.internal.component.Ops;
 import dev.opencollab.paletter.internal.component.Transforms;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -19,15 +22,15 @@ public final class GeometryCodec {
     }
 
     /**
-     * Writes the component ({@code c}) or reads it ({@code c} null): {@link Io}.
+     * Encodes the component ({@code c}) or decodes it ({@code c} null): {@link Ops}.
      */
-    public static @Nullable Geometry describe(@NonNull Io io, @Nullable Geometry c) {
+    public static @Nullable Geometry describe(@NonNull Ops ops, @Nullable Geometry c) {
         Geometry.Builder b = Geometry.builder();
-        io.constant("minecraft:geometry.ignoreGeometryForIsSolid", (byte) 0);
-        io.constant("minecraft:geometry.isV1Fullblock", (byte) 0);
-        io.constant("minecraft:geometry.needsLegacyTopRotation", (byte) 0);
-        io.constant("minecraft:geometry.useBlockTypeLightAbsorption", (byte) 0);
-        io.oneWay("minecraft:geometry", (ctx, out) -> Transforms.geometry(ctx, out, c));
-        return io.result(c, b::build);
+        ops.constant("minecraft:geometry.ignoreGeometryForIsSolid", (byte) 0);
+        ops.constant("minecraft:geometry.isV1Fullblock", (byte) 0);
+        ops.constant("minecraft:geometry.needsLegacyTopRotation", (byte) 0);
+        ops.constant("minecraft:geometry.useBlockTypeLightAbsorption", (byte) 0);
+        ops.encodeOnly("minecraft:geometry", (ctx, out) -> Transforms.geometry(ctx, out, c));
+        return ops.build(c, b::build);
     }
 }

@@ -3,8 +3,11 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component.block;
 
+import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
+import static dev.opencollab.paletter.internal.component.Condition.*;
+
 import dev.opencollab.paletter.block.component.BlockLightEmission;
-import dev.opencollab.paletter.internal.component.Io;
+import dev.opencollab.paletter.internal.component.Ops;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
@@ -18,12 +21,12 @@ public final class BlockLightEmissionCodec {
     }
 
     /**
-     * Writes the component ({@code c}) or reads it ({@code c} null): {@link Io}.
+     * Encodes the component ({@code c}) or decodes it ({@code c} null): {@link Ops}.
      */
-    public static @Nullable BlockLightEmission describe(@NonNull Io io,
+    public static @Nullable BlockLightEmission describe(@NonNull Ops ops,
             @Nullable BlockLightEmission c) {
         BlockLightEmission.Builder b = BlockLightEmission.builder();
-        io.drop(BlockLightEmission.NAME, "is not sent to clients (BDS: rejected)");
-        return io.result(c, b::build);
+        ops.drop(BlockLightEmission.NAME, "is not sent to clients (BDS: rejected)");
+        return ops.build(c, b::build);
     }
 }

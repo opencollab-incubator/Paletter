@@ -3,9 +3,12 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component.block;
 
+import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
+import static dev.opencollab.paletter.internal.component.Condition.*;
+
 import dev.opencollab.paletter.block.component.CraftingTable;
-import dev.opencollab.paletter.internal.component.Io;
-import dev.opencollab.paletter.internal.component.Leaf;
+import dev.opencollab.paletter.internal.component.Codec;
+import dev.opencollab.paletter.internal.component.Ops;
 import dev.opencollab.paletter.internal.component.Wire;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -20,20 +23,20 @@ public final class CraftingTableCodec {
     }
 
     /**
-     * Writes the component ({@code c}) or reads it ({@code c} null): {@link Io}.
+     * Encodes the component ({@code c}) or decodes it ({@code c} null): {@link Ops}.
      */
-    public static @Nullable CraftingTable describe(@NonNull Io io, @Nullable CraftingTable c) {
+    public static @Nullable CraftingTable describe(@NonNull Ops ops, @Nullable CraftingTable c) {
         CraftingTable.Builder b = CraftingTable.builder();
-        io.constant("minecraft:crafting_table.grid_size", 3);
-        io.oneWay("crafting_tags", (ctx, out) -> {
+        ops.constant("minecraft:crafting_table.grid_size", 3);
+        ops.encodeOnly("crafting_tags", (ctx, out) -> {
             out.put("minecraft:crafting_table.crafting_tags", Wire.strings(c.craftingTags()));
         });
-        io.field("minecraft:crafting_table.table_name", Leaf.STRING, c, CraftingTable::tableName, b::tableName);
-        io.derive((ctx, out) -> {
+        ops.field("minecraft:crafting_table.table_name", Codec.STRING, c, CraftingTable::tableName, b::tableName);
+        ops.derived((ctx, out) -> {
             if (c.tableName() == null) {
                 out.put("minecraft:crafting_table.table_name", "");
             }
         });
-        return io.result(c, b::build);
+        return ops.build(c, b::build);
     }
 }

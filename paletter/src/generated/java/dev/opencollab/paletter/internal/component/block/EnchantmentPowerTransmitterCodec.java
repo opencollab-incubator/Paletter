@@ -3,9 +3,11 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component.block;
 
+import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
+import static dev.opencollab.paletter.internal.component.Condition.*;
+
 import dev.opencollab.paletter.block.component.EnchantmentPowerTransmitter;
-import dev.opencollab.paletter.internal.component.ComponentIndex;
-import dev.opencollab.paletter.internal.component.Io;
+import dev.opencollab.paletter.internal.component.Ops;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
@@ -19,34 +21,29 @@ public final class EnchantmentPowerTransmitterCodec {
     }
 
     /**
-     * Writes the component ({@code c}) or reads it ({@code c} null): {@link Io}.
+     * Encodes the component ({@code c}) or decodes it ({@code c} null): {@link Ops}.
      */
-    public static @Nullable EnchantmentPowerTransmitter describe(@NonNull Io io,
+    public static @Nullable EnchantmentPowerTransmitter describe(@NonNull Ops ops,
             @Nullable EnchantmentPowerTransmitter c) {
         EnchantmentPowerTransmitter.Builder b = EnchantmentPowerTransmitter.builder();
-        int protocol = io.protocol();
-        if (protocol < ComponentIndex.V26_60) {
-            until26_60(io, c, b);
-        } else if (protocol < ComponentIndex.V26_70) {
-            from26_60Until26_70(io, c, b);
-        } else {
-            from26_70(io, c, b);
-        }
-        return io.result(c, b::build);
+        ops.when(until(V26_60), () -> until26_60(ops, c, b))
+                .orWhen(until(V26_70), () -> from26_60Until26_70(ops, c, b))
+                .otherwise(() -> from26_70(ops, c, b));
+        return ops.build(c, b::build);
     }
 
-    private static void until26_60(Io io, EnchantmentPowerTransmitter c,
+    private static void until26_60(Ops ops, EnchantmentPowerTransmitter c,
             EnchantmentPowerTransmitter.Builder b) {
-        io.drop(EnchantmentPowerTransmitter.NAME, "does not exist in this Bedrock version");
+        ops.drop(EnchantmentPowerTransmitter.NAME, "does not exist in this Bedrock version");
     }
 
-    private static void from26_60Until26_70(Io io, EnchantmentPowerTransmitter c,
+    private static void from26_60Until26_70(Ops ops, EnchantmentPowerTransmitter c,
             EnchantmentPowerTransmitter.Builder b) {
-        io.drop(EnchantmentPowerTransmitter.NAME, "is not sent to clients (BDS: rejected)");
+        ops.drop(EnchantmentPowerTransmitter.NAME, "is not sent to clients (BDS: rejected)");
     }
 
-    private static void from26_70(Io io, EnchantmentPowerTransmitter c,
+    private static void from26_70(Ops ops, EnchantmentPowerTransmitter c,
             EnchantmentPowerTransmitter.Builder b) {
-        io.drop(EnchantmentPowerTransmitter.NAME, "is not sent to clients (BDS: server-only)");
+        ops.drop(EnchantmentPowerTransmitter.NAME, "is not sent to clients (BDS: server-only)");
     }
 }

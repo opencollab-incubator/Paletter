@@ -3,9 +3,11 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component.block;
 
+import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
+import static dev.opencollab.paletter.internal.component.Condition.*;
+
 import dev.opencollab.paletter.block.component.Replaceable;
-import dev.opencollab.paletter.internal.component.ComponentIndex;
-import dev.opencollab.paletter.internal.component.Io;
+import dev.opencollab.paletter.internal.component.Ops;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.cloudburstmc.nbt.NbtMap;
@@ -20,24 +22,20 @@ public final class ReplaceableCodec {
     }
 
     /**
-     * Writes the component ({@code c}) or reads it ({@code c} null): {@link Io}.
+     * Encodes the component ({@code c}) or decodes it ({@code c} null): {@link Ops}.
      */
-    public static @Nullable Replaceable describe(@NonNull Io io, @Nullable Replaceable c) {
+    public static @Nullable Replaceable describe(@NonNull Ops ops, @Nullable Replaceable c) {
         Replaceable.Builder b = Replaceable.builder();
-        int protocol = io.protocol();
-        if (protocol < ComponentIndex.V26_50) {
-            until26_50(io, c, b);
-        } else {
-            from26_50(io, c, b);
-        }
-        return io.result(c, b::build);
+        ops.when(until(V26_50), () -> until26_50(ops, c, b))
+                .otherwise(() -> from26_50(ops, c, b));
+        return ops.build(c, b::build);
     }
 
-    private static void until26_50(Io io, Replaceable c, Replaceable.Builder b) {
-        io.drop(Replaceable.NAME, "is not sent to clients (BDS: server-only)");
+    private static void until26_50(Ops ops, Replaceable c, Replaceable.Builder b) {
+        ops.drop(Replaceable.NAME, "is not sent to clients (BDS: server-only)");
     }
 
-    private static void from26_50(Io io, Replaceable c, Replaceable.Builder b) {
-        io.constant("minecraft:replaceable", NbtMap.EMPTY);
+    private static void from26_50(Ops ops, Replaceable c, Replaceable.Builder b) {
+        ops.constant("minecraft:replaceable", NbtMap.EMPTY);
     }
 }

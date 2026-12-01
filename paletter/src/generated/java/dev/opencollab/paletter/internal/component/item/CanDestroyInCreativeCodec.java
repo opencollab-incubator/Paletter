@@ -3,8 +3,11 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component.item;
 
-import dev.opencollab.paletter.internal.component.Io;
-import dev.opencollab.paletter.internal.component.Leaf;
+import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
+import static dev.opencollab.paletter.internal.component.Condition.*;
+
+import dev.opencollab.paletter.internal.component.Codec;
+import dev.opencollab.paletter.internal.component.Ops;
 import dev.opencollab.paletter.internal.component.Wire;
 import dev.opencollab.paletter.item.component.CanDestroyInCreative;
 import org.checkerframework.checker.nullness.qual.NonNull;
@@ -20,15 +23,15 @@ public final class CanDestroyInCreativeCodec {
     }
 
     /**
-     * Writes the component ({@code c}) or reads it ({@code c} null): {@link Io}.
+     * Encodes the component ({@code c}) or decodes it ({@code c} null): {@link Ops}.
      */
-    public static @Nullable CanDestroyInCreative describe(@NonNull Io io,
+    public static @Nullable CanDestroyInCreative describe(@NonNull Ops ops,
             @Nullable CanDestroyInCreative c) {
         CanDestroyInCreative.Builder b = CanDestroyInCreative.builder();
-        io.field("item_properties.can_destroy_in_creative", Leaf.BOOL, c, CanDestroyInCreative::value, b::value);
-        io.derive((ctx, out) -> {
+        ops.field("item_properties.can_destroy_in_creative", Codec.BOOL, c, CanDestroyInCreative::value, b::value);
+        ops.derived((ctx, out) -> {
             out.put("minecraft:can_destroy_in_creative.value", Wire.bool(c.value()));
         });
-        return io.result(c, b::build);
+        return ops.build(c, b::build);
     }
 }

@@ -3,9 +3,12 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component.block;
 
+import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
+import static dev.opencollab.paletter.internal.component.Condition.*;
+
 import dev.opencollab.paletter.block.component.PrecipitationInteractions;
-import dev.opencollab.paletter.internal.component.Io;
-import dev.opencollab.paletter.internal.component.Leaf;
+import dev.opencollab.paletter.internal.component.Codec;
+import dev.opencollab.paletter.internal.component.Ops;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
@@ -19,12 +22,12 @@ public final class PrecipitationInteractionsCodec {
     }
 
     /**
-     * Writes the component ({@code c}) or reads it ({@code c} null): {@link Io}.
+     * Encodes the component ({@code c}) or decodes it ({@code c} null): {@link Ops}.
      */
-    public static @Nullable PrecipitationInteractions describe(@NonNull Io io,
+    public static @Nullable PrecipitationInteractions describe(@NonNull Ops ops,
             @Nullable PrecipitationInteractions c) {
         PrecipitationInteractions.Builder b = PrecipitationInteractions.builder();
-        io.field("minecraft:precipitation_interactions.precipitation_behavior", Leaf.STRING.map(PrecipitationInteractions.PrecipitationBehavior::value, PrecipitationInteractions.PrecipitationBehavior::of), c, PrecipitationInteractions::precipitationBehavior, b::precipitationBehavior);
-        return io.result(c, b::build);
+        ops.field("minecraft:precipitation_interactions.precipitation_behavior", Codec.STRING.xmap(PrecipitationInteractions.PrecipitationBehavior::of, PrecipitationInteractions.PrecipitationBehavior::value), c, PrecipitationInteractions::precipitationBehavior, b::precipitationBehavior);
+        return ops.build(c, b::build);
     }
 }

@@ -3,8 +3,11 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component.block;
 
+import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
+import static dev.opencollab.paletter.internal.component.Condition.*;
+
 import dev.opencollab.paletter.block.component.Transformation;
-import dev.opencollab.paletter.internal.component.Io;
+import dev.opencollab.paletter.internal.component.Ops;
 import dev.opencollab.paletter.internal.component.Wire;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -20,41 +23,41 @@ public final class TransformationCodec {
     }
 
     /**
-     * Writes the component ({@code c}) or reads it ({@code c} null): {@link Io}.
+     * Encodes the component ({@code c}) or decodes it ({@code c} null): {@link Ops}.
      */
-    public static @Nullable Transformation describe(@NonNull Io io, @Nullable Transformation c) {
+    public static @Nullable Transformation describe(@NonNull Ops ops, @Nullable Transformation c) {
         Transformation.Builder b = Transformation.builder();
-        io.constant("minecraft:transformation.hasJsonVersionBeforeValidation", (byte) 0);
-        io.oneWay("rotation", (ctx, out) -> {
+        ops.constant("minecraft:transformation.hasJsonVersionBeforeValidation", (byte) 0);
+        ops.encodeOnly("rotation", (ctx, out) -> {
             Vector3f v0 = c.rotation();
             out.put("minecraft:transformation.RX", Wire.toInt(Math.floorMod(Math.round(((double) v0.getX() / 90.0 + 0.0)), 4L)));
             out.put("minecraft:transformation.RY", Wire.toInt(Math.floorMod(Math.round(((double) v0.getY() / 90.0 + 0.0)), 4L)));
             out.put("minecraft:transformation.RZ", Wire.toInt(Math.floorMod(Math.round(((double) v0.getZ() / 90.0 + 0.0)), 4L)));
         });
-        io.oneWay("rotation_pivot", (ctx, out) -> {
+        ops.encodeOnly("rotation_pivot", (ctx, out) -> {
             Vector3f v1 = c.rotationPivot();
             out.put("minecraft:transformation.RXP", Wire.toFloat(v1.getX()));
             out.put("minecraft:transformation.RYP", Wire.toFloat(v1.getY()));
             out.put("minecraft:transformation.RZP", Wire.toFloat(v1.getZ()));
         });
-        io.oneWay("scale", (ctx, out) -> {
+        ops.encodeOnly("scale", (ctx, out) -> {
             Vector3f v2 = c.scale();
             out.put("minecraft:transformation.SX", Wire.toFloat(v2.getX()));
             out.put("minecraft:transformation.SY", Wire.toFloat(v2.getY()));
             out.put("minecraft:transformation.SZ", Wire.toFloat(v2.getZ()));
         });
-        io.oneWay("scale_pivot", (ctx, out) -> {
+        ops.encodeOnly("scale_pivot", (ctx, out) -> {
             Vector3f v3 = c.scalePivot();
             out.put("minecraft:transformation.SXP", Wire.toFloat(v3.getX()));
             out.put("minecraft:transformation.SYP", Wire.toFloat(v3.getY()));
             out.put("minecraft:transformation.SZP", Wire.toFloat(v3.getZ()));
         });
-        io.oneWay("translation", (ctx, out) -> {
+        ops.encodeOnly("translation", (ctx, out) -> {
             Vector3f v4 = c.translation();
             out.put("minecraft:transformation.TX", Wire.toFloat(v4.getX()));
             out.put("minecraft:transformation.TY", Wire.toFloat(v4.getY()));
             out.put("minecraft:transformation.TZ", Wire.toFloat(v4.getZ()));
         });
-        return io.result(c, b::build);
+        return ops.build(c, b::build);
     }
 }

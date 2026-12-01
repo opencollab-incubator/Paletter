@@ -153,7 +153,7 @@ public final class Transforms {
      */
     public static void collisionBox(@NonNull WireContext ctx, @NonNull WireNode out, @NonNull CollisionBox c) {
         // Moved to its codec (HandCodecs#collisionBox); kept as the write-only entry of the tests
-        HandCodecs.collisionBox(new WireWriter(ctx, out, CollisionBox.NAME), c, CollisionBox.builder());
+        HandCodecs.collisionBox(new EncoderOps(ctx, out, CollisionBox.NAME), c, CollisionBox.builder());
     }
 
     // ---- geometry ----------------------------------------------------------------------------------------------------
@@ -550,7 +550,7 @@ public final class Transforms {
      */
     public static void itemDescriptorList(@NonNull WireContext ctx, @NonNull WireNode out, @NonNull Repairable c) {
         // Moved to its codec (HandCodecs#itemDescriptorList)
-        HandCodecs.itemDescriptorList(new WireWriter(ctx, out, Repairable.NAME), c, Repairable.builder());
+        HandCodecs.itemDescriptorList(new EncoderOps(ctx, out, Repairable.NAME), c, Repairable.builder());
     }
 
     // ---- formatting_code ---------------------------------------------------------------------------------------------
@@ -655,7 +655,7 @@ public final class Transforms {
      */
     public static void destructibleByMining(@NonNull WireContext ctx, @NonNull WireNode out, @NonNull DestructibleByMining c) {
         // Moved to its codec (HandCodecs#destructibleByMining)
-        HandCodecs.destructibleByMining(new WireWriter(ctx, out, DestructibleByMining.NAME), c, DestructibleByMining.builder());
+        HandCodecs.destructibleByMining(new EncoderOps(ctx, out, DestructibleByMining.NAME), c, DestructibleByMining.builder());
     }
 
 

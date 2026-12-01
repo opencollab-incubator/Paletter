@@ -3,8 +3,11 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component.item;
 
-import dev.opencollab.paletter.internal.component.Io;
-import dev.opencollab.paletter.internal.component.Leaf;
+import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
+import static dev.opencollab.paletter.internal.component.Condition.*;
+
+import dev.opencollab.paletter.internal.component.Codec;
+import dev.opencollab.paletter.internal.component.Ops;
 import dev.opencollab.paletter.item.component.FireResistant;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -19,11 +22,11 @@ public final class FireResistantCodec {
     }
 
     /**
-     * Writes the component ({@code c}) or reads it ({@code c} null): {@link Io}.
+     * Encodes the component ({@code c}) or decodes it ({@code c} null): {@link Ops}.
      */
-    public static @Nullable FireResistant describe(@NonNull Io io, @Nullable FireResistant c) {
+    public static @Nullable FireResistant describe(@NonNull Ops ops, @Nullable FireResistant c) {
         FireResistant.Builder b = FireResistant.builder();
-        io.field("minecraft:fire_resistant.value", Leaf.BOOL, c, FireResistant::value, b::value);
-        return io.result(c, b::build);
+        ops.field("minecraft:fire_resistant.value", Codec.BOOL, c, FireResistant::value, b::value);
+        return ops.build(c, b::build);
     }
 }

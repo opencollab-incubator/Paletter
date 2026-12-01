@@ -58,8 +58,8 @@ public final class HandTransforms {
         entry("item:minecraft:use_animation:value", "useAnimationId"))));
 
     /**
-     * The transforms that are codecs ({@code HandCodecs}, both directions in one {@code name(Io io, C c, C.Builder b)}); the
-     * others are write-only and go through {@code io.oneWay}.
+     * The transforms that are codecs ({@code HandCodecs}, both directions in one {@code name(Ops ops, C c, C.Builder b)}); the
+     * others are write-only and go through {@code ops.encodeOnly}.
      */
     public static final java.util.Set<String> CODECS = java.util.Set.of("collisionBox", "destructibleByMining", "itemDescriptorList");
 

@@ -3,9 +3,11 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component.block;
 
+import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
+import static dev.opencollab.paletter.internal.component.Condition.*;
+
 import dev.opencollab.paletter.block.component.JukeboxPlaylistSource;
-import dev.opencollab.paletter.internal.component.ComponentIndex;
-import dev.opencollab.paletter.internal.component.Io;
+import dev.opencollab.paletter.internal.component.Ops;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.cloudburstmc.nbt.NbtMap;
@@ -20,30 +22,27 @@ public final class JukeboxPlaylistSourceCodec {
     }
 
     /**
-     * Writes the component ({@code c}) or reads it ({@code c} null): {@link Io}.
+     * Encodes the component ({@code c}) or decodes it ({@code c} null): {@link Ops}.
      */
-    public static @Nullable JukeboxPlaylistSource describe(@NonNull Io io,
+    public static @Nullable JukeboxPlaylistSource describe(@NonNull Ops ops,
             @Nullable JukeboxPlaylistSource c) {
         JukeboxPlaylistSource.Builder b = JukeboxPlaylistSource.builder();
-        int protocol = io.protocol();
-        if (protocol < ComponentIndex.V26_70) {
-            until26_70(io, c, b);
-        } else {
-            from26_70(io, c, b);
-        }
-        return io.result(c, b::build);
+        ops.when(until(V26_70), () -> until26_70(ops, c, b))
+                .otherwise(() -> from26_70(ops, c, b));
+        return ops.build(c, b::build);
     }
 
-    private static void until26_70(Io io, JukeboxPlaylistSource c,
+    private static void until26_70(Ops ops, JukeboxPlaylistSource c,
             JukeboxPlaylistSource.Builder b) {
-        io.drop(JukeboxPlaylistSource.NAME, "does not exist in this Bedrock version");
+        ops.drop(JukeboxPlaylistSource.NAME, "does not exist in this Bedrock version");
     }
 
-    private static void from26_70(Io io, JukeboxPlaylistSource c, JukeboxPlaylistSource.Builder b) {
-        if (io.experiment("upcoming_creator_features")) {
-            io.constant("minecraft:jukebox_playlist_source", NbtMap.EMPTY);
-        } else {
-            io.drop(JukeboxPlaylistSource.NAME, "is not sent to clients without the experiment toggle upcoming_creator_features (BDS: rejected)");
-        }
+    private static void from26_70(Ops ops, JukeboxPlaylistSource c,
+            JukeboxPlaylistSource.Builder b) {
+        ops.when(experiment("upcoming_creator_features"), () -> {
+            ops.constant("minecraft:jukebox_playlist_source", NbtMap.EMPTY);
+        }).otherwise(() -> {
+            ops.drop(JukeboxPlaylistSource.NAME, "is not sent to clients without the experiment toggle upcoming_creator_features (BDS: rejected)");
+        });
     }
 }

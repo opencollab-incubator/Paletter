@@ -3,8 +3,11 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component.block;
 
+import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
+import static dev.opencollab.paletter.internal.component.Condition.*;
+
 import dev.opencollab.paletter.block.component.LiquidDetection;
-import dev.opencollab.paletter.internal.component.Io;
+import dev.opencollab.paletter.internal.component.Ops;
 import dev.opencollab.paletter.internal.component.Wire;
 import dev.opencollab.paletter.internal.component.WireNode;
 import org.checkerframework.checker.nullness.qual.NonNull;
@@ -20,11 +23,12 @@ public final class LiquidDetectionCodec {
     }
 
     /**
-     * Writes the component ({@code c}) or reads it ({@code c} null): {@link Io}.
+     * Encodes the component ({@code c}) or decodes it ({@code c} null): {@link Ops}.
      */
-    public static @Nullable LiquidDetection describe(@NonNull Io io, @Nullable LiquidDetection c) {
+    public static @Nullable LiquidDetection describe(@NonNull Ops ops,
+            @Nullable LiquidDetection c) {
         LiquidDetection.Builder b = LiquidDetection.builder();
-        io.oneWay("detection_rules", (ctx, out) -> {
+        ops.encodeOnly("detection_rules", (ctx, out) -> {
             out.list("minecraft:liquid_detection.detectionRules");
             for (LiquidDetection.DetectionRules e0 : c.detectionRules()) {
                 WireNode n1 = out.element("minecraft:liquid_detection.detectionRules");
@@ -50,6 +54,6 @@ public final class LiquidDetectionCodec {
                 n1.put("use_liquid_clipping", Wire.bool(e0.useLiquidClipping()));
             }
         });
-        return io.result(c, b::build);
+        return ops.build(c, b::build);
     }
 }

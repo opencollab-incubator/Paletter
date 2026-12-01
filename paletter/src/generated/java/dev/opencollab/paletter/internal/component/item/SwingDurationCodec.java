@@ -3,8 +3,11 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component.item;
 
-import dev.opencollab.paletter.internal.component.Io;
-import dev.opencollab.paletter.internal.component.Leaf;
+import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
+import static dev.opencollab.paletter.internal.component.Condition.*;
+
+import dev.opencollab.paletter.internal.component.Codec;
+import dev.opencollab.paletter.internal.component.Ops;
 import dev.opencollab.paletter.item.component.SwingDuration;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -19,11 +22,11 @@ public final class SwingDurationCodec {
     }
 
     /**
-     * Writes the component ({@code c}) or reads it ({@code c} null): {@link Io}.
+     * Encodes the component ({@code c}) or decodes it ({@code c} null): {@link Ops}.
      */
-    public static @Nullable SwingDuration describe(@NonNull Io io, @Nullable SwingDuration c) {
+    public static @Nullable SwingDuration describe(@NonNull Ops ops, @Nullable SwingDuration c) {
         SwingDuration.Builder b = SwingDuration.builder();
-        io.field("minecraft:swing_duration.value", Leaf.decimal("float"), c, SwingDuration::value, b::value);
-        return io.result(c, b::build);
+        ops.field("minecraft:swing_duration.value", Codec.FLOAT, c, SwingDuration::value, b::value);
+        return ops.build(c, b::build);
     }
 }

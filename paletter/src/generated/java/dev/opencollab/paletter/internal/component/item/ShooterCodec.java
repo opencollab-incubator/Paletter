@@ -3,8 +3,11 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component.item;
 
-import dev.opencollab.paletter.internal.component.Io;
-import dev.opencollab.paletter.internal.component.Leaf;
+import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
+import static dev.opencollab.paletter.internal.component.Condition.*;
+
+import dev.opencollab.paletter.internal.component.Codec;
+import dev.opencollab.paletter.internal.component.Ops;
 import dev.opencollab.paletter.internal.component.Transforms;
 import dev.opencollab.paletter.internal.component.Wire;
 import dev.opencollab.paletter.internal.component.WireNode;
@@ -22,11 +25,11 @@ public final class ShooterCodec {
     }
 
     /**
-     * Writes the component ({@code c}) or reads it ({@code c} null): {@link Io}.
+     * Encodes the component ({@code c}) or decodes it ({@code c} null): {@link Ops}.
      */
-    public static @Nullable Shooter describe(@NonNull Io io, @Nullable Shooter c) {
+    public static @Nullable Shooter describe(@NonNull Ops ops, @Nullable Shooter c) {
         Shooter.Builder b = Shooter.builder();
-        io.oneWay("ammunition", (ctx, out) -> {
+        ops.encodeOnly("ammunition", (ctx, out) -> {
             out.list("minecraft:shooter.ammunition");
             for (Shooter.Ammunition e0 : c.ammunition()) {
                 WireNode n1 = out.element("minecraft:shooter.ammunition");
@@ -36,9 +39,9 @@ public final class ShooterCodec {
                 Transforms.ammunitionItemDescriptor(ctx, n1, e0);
             }
         });
-        io.field("minecraft:shooter.charge_on_draw", Leaf.BOOL, c, Shooter::chargeOnDraw, b::chargeOnDraw);
-        io.field("minecraft:shooter.max_draw_duration", Leaf.decimal("float"), c, Shooter::maxDrawDuration, b::maxDrawDuration);
-        io.field("minecraft:shooter.scale_power_by_draw_duration", Leaf.BOOL, c, Shooter::scalePowerByDrawDuration, b::scalePowerByDrawDuration);
-        return io.result(c, b::build);
+        ops.field("minecraft:shooter.charge_on_draw", Codec.BOOL, c, Shooter::chargeOnDraw, b::chargeOnDraw);
+        ops.field("minecraft:shooter.max_draw_duration", Codec.FLOAT, c, Shooter::maxDrawDuration, b::maxDrawDuration);
+        ops.field("minecraft:shooter.scale_power_by_draw_duration", Codec.BOOL, c, Shooter::scalePowerByDrawDuration, b::scalePowerByDrawDuration);
+        return ops.build(c, b::build);
     }
 }

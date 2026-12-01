@@ -3,9 +3,12 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component.block;
 
+import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
+import static dev.opencollab.paletter.internal.component.Condition.*;
+
 import dev.opencollab.paletter.block.component.BlockDisplayName;
-import dev.opencollab.paletter.internal.component.Io;
-import dev.opencollab.paletter.internal.component.Leaf;
+import dev.opencollab.paletter.internal.component.Codec;
+import dev.opencollab.paletter.internal.component.Ops;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
@@ -19,12 +22,12 @@ public final class BlockDisplayNameCodec {
     }
 
     /**
-     * Writes the component ({@code c}) or reads it ({@code c} null): {@link Io}.
+     * Encodes the component ({@code c}) or decodes it ({@code c} null): {@link Ops}.
      */
-    public static @Nullable BlockDisplayName describe(@NonNull Io io,
+    public static @Nullable BlockDisplayName describe(@NonNull Ops ops,
             @Nullable BlockDisplayName c) {
         BlockDisplayName.Builder b = BlockDisplayName.builder();
-        io.field("minecraft:display_name.value", Leaf.STRING, c, BlockDisplayName::value, b::value);
-        return io.result(c, b::build);
+        ops.field("minecraft:display_name.value", Codec.STRING, c, BlockDisplayName::value, b::value);
+        return ops.build(c, b::build);
     }
 }

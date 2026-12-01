@@ -3,9 +3,12 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component.block;
 
+import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
+import static dev.opencollab.paletter.internal.component.Condition.*;
+
 import dev.opencollab.paletter.block.component.RandomOffset;
-import dev.opencollab.paletter.internal.component.Io;
-import dev.opencollab.paletter.internal.component.Leaf;
+import dev.opencollab.paletter.internal.component.Codec;
+import dev.opencollab.paletter.internal.component.Ops;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
@@ -19,43 +22,43 @@ public final class RandomOffsetCodec {
     }
 
     /**
-     * Writes the component ({@code c}) or reads it ({@code c} null): {@link Io}.
+     * Encodes the component ({@code c}) or decodes it ({@code c} null): {@link Ops}.
      */
-    public static @Nullable RandomOffset describe(@NonNull Io io, @Nullable RandomOffset c) {
+    public static @Nullable RandomOffset describe(@NonNull Ops ops, @Nullable RandomOffset c) {
         RandomOffset.Builder b = RandomOffset.builder();
         RandomOffset.Axis c0 = c == null ? null : c.x();
         RandomOffset.Axis.Builder b1 = RandomOffset.Axis.builder();
-        int m2 = io.mark();
+        int m2 = ops.mark();
         RandomOffset.Range c3 = c0 == null ? null : c0.range();
         RandomOffset.Range.Builder b4 = RandomOffset.Range.builder();
-        int m5 = io.mark();
-        io.field("minecraft:random_offset.x.range.max", Leaf.decimal("float"), c3, RandomOffset.Range::max, b4::max);
-        io.field("minecraft:random_offset.x.range.min", Leaf.decimal("float"), c3, RandomOffset.Range::min, b4::min);
-        io.object(m5, b4::build, b1::range);
-        io.field("minecraft:random_offset.x.steps", Leaf.integer("int"), c0, RandomOffset.Axis::steps, b1::steps);
-        io.object(m2, b1::build, b::x);
+        int m5 = ops.mark();
+        ops.field("minecraft:random_offset.x.range.max", Codec.FLOAT, c3, RandomOffset.Range::max, b4::max);
+        ops.field("minecraft:random_offset.x.range.min", Codec.FLOAT, c3, RandomOffset.Range::min, b4::min);
+        ops.object(m5, b4::build, b1::range);
+        ops.field("minecraft:random_offset.x.steps", Codec.INT, c0, RandomOffset.Axis::steps, b1::steps);
+        ops.object(m2, b1::build, b::x);
         RandomOffset.Axis c6 = c == null ? null : c.y();
         RandomOffset.Axis.Builder b7 = RandomOffset.Axis.builder();
-        int m8 = io.mark();
+        int m8 = ops.mark();
         RandomOffset.Range c9 = c6 == null ? null : c6.range();
         RandomOffset.Range.Builder b10 = RandomOffset.Range.builder();
-        int m11 = io.mark();
-        io.field("minecraft:random_offset.y.range.max", Leaf.decimal("float"), c9, RandomOffset.Range::max, b10::max);
-        io.field("minecraft:random_offset.y.range.min", Leaf.decimal("float"), c9, RandomOffset.Range::min, b10::min);
-        io.object(m11, b10::build, b7::range);
-        io.field("minecraft:random_offset.y.steps", Leaf.integer("int"), c6, RandomOffset.Axis::steps, b7::steps);
-        io.object(m8, b7::build, b::y);
+        int m11 = ops.mark();
+        ops.field("minecraft:random_offset.y.range.max", Codec.FLOAT, c9, RandomOffset.Range::max, b10::max);
+        ops.field("minecraft:random_offset.y.range.min", Codec.FLOAT, c9, RandomOffset.Range::min, b10::min);
+        ops.object(m11, b10::build, b7::range);
+        ops.field("minecraft:random_offset.y.steps", Codec.INT, c6, RandomOffset.Axis::steps, b7::steps);
+        ops.object(m8, b7::build, b::y);
         RandomOffset.Axis c12 = c == null ? null : c.z();
         RandomOffset.Axis.Builder b13 = RandomOffset.Axis.builder();
-        int m14 = io.mark();
+        int m14 = ops.mark();
         RandomOffset.Range c15 = c12 == null ? null : c12.range();
         RandomOffset.Range.Builder b16 = RandomOffset.Range.builder();
-        int m17 = io.mark();
-        io.field("minecraft:random_offset.z.range.max", Leaf.decimal("float"), c15, RandomOffset.Range::max, b16::max);
-        io.field("minecraft:random_offset.z.range.min", Leaf.decimal("float"), c15, RandomOffset.Range::min, b16::min);
-        io.object(m17, b16::build, b13::range);
-        io.field("minecraft:random_offset.z.steps", Leaf.integer("int"), c12, RandomOffset.Axis::steps, b13::steps);
-        io.object(m14, b13::build, b::z);
-        return io.result(c, b::build);
+        int m17 = ops.mark();
+        ops.field("minecraft:random_offset.z.range.max", Codec.FLOAT, c15, RandomOffset.Range::max, b16::max);
+        ops.field("minecraft:random_offset.z.range.min", Codec.FLOAT, c15, RandomOffset.Range::min, b16::min);
+        ops.object(m17, b16::build, b13::range);
+        ops.field("minecraft:random_offset.z.steps", Codec.INT, c12, RandomOffset.Axis::steps, b13::steps);
+        ops.object(m14, b13::build, b::z);
+        return ops.build(c, b::build);
     }
 }

@@ -3,8 +3,11 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component.block;
 
+import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
+import static dev.opencollab.paletter.internal.component.Condition.*;
+
 import dev.opencollab.paletter.block.component.PlacementFilter;
-import dev.opencollab.paletter.internal.component.Io;
+import dev.opencollab.paletter.internal.component.Ops;
 import dev.opencollab.paletter.internal.component.Transforms;
 import dev.opencollab.paletter.internal.component.Wire;
 import dev.opencollab.paletter.internal.component.WireNode;
@@ -21,11 +24,12 @@ public final class PlacementFilterCodec {
     }
 
     /**
-     * Writes the component ({@code c}) or reads it ({@code c} null): {@link Io}.
+     * Encodes the component ({@code c}) or decodes it ({@code c} null): {@link Ops}.
      */
-    public static @Nullable PlacementFilter describe(@NonNull Io io, @Nullable PlacementFilter c) {
+    public static @Nullable PlacementFilter describe(@NonNull Ops ops,
+            @Nullable PlacementFilter c) {
         PlacementFilter.Builder b = PlacementFilter.builder();
-        io.oneWay("conditions", (ctx, out) -> {
+        ops.encodeOnly("conditions", (ctx, out) -> {
             out.list("minecraft:placement_filter.conditions");
             for (PlacementFilter.Conditions e0 : c.conditions()) {
                 WireNode n1 = out.element("minecraft:placement_filter.conditions");
@@ -67,6 +71,6 @@ public final class PlacementFilterCodec {
                 }
             }
         });
-        return io.result(c, b::build);
+        return ops.build(c, b::build);
     }
 }

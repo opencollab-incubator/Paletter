@@ -3,8 +3,11 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component.item;
 
-import dev.opencollab.paletter.internal.component.Io;
-import dev.opencollab.paletter.internal.component.Leaf;
+import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
+import static dev.opencollab.paletter.internal.component.Condition.*;
+
+import dev.opencollab.paletter.internal.component.Codec;
+import dev.opencollab.paletter.internal.component.Ops;
 import dev.opencollab.paletter.item.component.InteractButton;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -19,22 +22,22 @@ public final class InteractButtonCodec {
     }
 
     /**
-     * Writes the component ({@code c}) or reads it ({@code c} null): {@link Io}.
+     * Encodes the component ({@code c}) or decodes it ({@code c} null): {@link Ops}.
      */
-    public static @Nullable InteractButton describe(@NonNull Io io, @Nullable InteractButton c) {
+    public static @Nullable InteractButton describe(@NonNull Ops ops, @Nullable InteractButton c) {
         InteractButton.Builder b = InteractButton.builder();
-        io.field("minecraft:interact_button.requires_interact", Leaf.BOOL, c, InteractButton::enabled, b::enabled);
-        io.derive((ctx, out) -> {
+        ops.field("minecraft:interact_button.requires_interact", Codec.BOOL, c, InteractButton::enabled, b::enabled);
+        ops.derived((ctx, out) -> {
             if (c.enabled() != null) {
                 out.put("minecraft:interact_button.interact_text", "action.interact.use");
             }
         });
-        io.field("minecraft:interact_button.interact_text", Leaf.STRING, c, InteractButton::text, b::text);
-        io.derive((ctx, out) -> {
+        ops.field("minecraft:interact_button.interact_text", Codec.STRING, c, InteractButton::text, b::text);
+        ops.derived((ctx, out) -> {
             if (c.text() != null) {
                 out.put("minecraft:interact_button.requires_interact", (byte) 1);
             }
         });
-        return io.result(c, b::build);
+        return ops.build(c, b::build);
     }
 }

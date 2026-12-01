@@ -3,10 +3,12 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component.trait;
 
+import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
+import static dev.opencollab.paletter.internal.component.Condition.*;
+
 import dev.opencollab.paletter.block.component.PlacementDirection;
-import dev.opencollab.paletter.internal.component.ComponentIndex;
-import dev.opencollab.paletter.internal.component.Io;
-import dev.opencollab.paletter.internal.component.Leaf;
+import dev.opencollab.paletter.internal.component.Codec;
+import dev.opencollab.paletter.internal.component.Ops;
 import dev.opencollab.paletter.internal.component.Wire;
 import java.util.List;
 import org.checkerframework.checker.nullness.qual.NonNull;
@@ -22,25 +24,21 @@ public final class PlacementDirectionCodec {
     }
 
     /**
-     * Writes the component ({@code c}) or reads it ({@code c} null): {@link Io}.
+     * Encodes the component ({@code c}) or decodes it ({@code c} null): {@link Ops}.
      */
-    public static @Nullable PlacementDirection describe(@NonNull Io io,
+    public static @Nullable PlacementDirection describe(@NonNull Ops ops,
             @Nullable PlacementDirection c) {
         PlacementDirection.Builder b = PlacementDirection.builder();
-        int protocol = io.protocol();
-        if (protocol < ComponentIndex.V26_40) {
-            until26_40(io, c, b);
-        } else {
-            from26_40(io, c, b);
-        }
-        return io.result(c, b::build);
+        ops.when(until(V26_40), () -> until26_40(ops, c, b))
+                .otherwise(() -> from26_40(ops, c, b));
+        return ops.build(c, b::build);
     }
 
-    private static void until26_40(Io io, PlacementDirection c, PlacementDirection.Builder b) {
-        if (io.experiment("upcoming_creator_features")) {
-            io.constant("blocks_to_corner_with", Wire.EMPTY_LIST);
-            io.constant("name", "minecraft:placement_direction");
-            io.oneWay("enabled_states", (ctx, out) -> {
+    private static void until26_40(Ops ops, PlacementDirection c, PlacementDirection.Builder b) {
+        ops.when(experiment("upcoming_creator_features"), () -> {
+            ops.constant("blocks_to_corner_with", Wire.EMPTY_LIST);
+            ops.constant("name", "minecraft:placement_direction");
+            ops.encodeOnly("enabled_states", (ctx, out) -> {
                 List<PlacementDirection.EnabledStates> v0 = c.enabledStates();
                 int bits1 = 0;
                 for (PlacementDirection.EnabledStates x2 : v0) {
@@ -90,8 +88,8 @@ public final class PlacementDirectionCodec {
                 }
                 out.put("enabled_states.sixteen_way_rotation", Wire.toByte(bits7));
             });
-            io.field("y_rotation_offset", Leaf.decimal("float"), c, PlacementDirection::yRotationOffset, b::yRotationOffset);
-            io.oneWay("blocks_to_corner_with", (ctx, out) -> {
+            ops.field("y_rotation_offset", Codec.FLOAT, c, PlacementDirection::yRotationOffset, b::yRotationOffset);
+            ops.encodeOnly("blocks_to_corner_with", (ctx, out) -> {
                 List<PlacementDirection.BlocksToCornerWith> v9 = c.blocksToCornerWith();
                 if (v9 != null) {
                     if (!v9.isEmpty()) {
@@ -99,11 +97,11 @@ public final class PlacementDirectionCodec {
                     }
                 }
             });
-        } else {
-            io.constant("blocks_to_corner_with", Wire.EMPTY_LIST);
-            io.constant("enabled_states.sixteen_way_rotation", (byte) 0);
-            io.constant("name", "minecraft:placement_direction");
-            io.oneWay("enabled_states", (ctx, out) -> {
+        }).otherwise(() -> {
+            ops.constant("blocks_to_corner_with", Wire.EMPTY_LIST);
+            ops.constant("enabled_states.sixteen_way_rotation", (byte) 0);
+            ops.constant("name", "minecraft:placement_direction");
+            ops.encodeOnly("enabled_states", (ctx, out) -> {
                 List<PlacementDirection.EnabledStates> v0 = c.enabledStates();
                 int bits1 = 0;
                 for (PlacementDirection.EnabledStates x2 : v0) {
@@ -139,8 +137,8 @@ public final class PlacementDirectionCodec {
                 }
                 out.put("enabled_states.facing_direction", Wire.toByte(bits5));
             });
-            io.field("y_rotation_offset", Leaf.decimal("float"), c, PlacementDirection::yRotationOffset, b::yRotationOffset);
-            io.oneWay("blocks_to_corner_with", (ctx, out) -> {
+            ops.field("y_rotation_offset", Codec.FLOAT, c, PlacementDirection::yRotationOffset, b::yRotationOffset);
+            ops.encodeOnly("blocks_to_corner_with", (ctx, out) -> {
                 List<PlacementDirection.BlocksToCornerWith> v7 = c.blocksToCornerWith();
                 if (v7 != null) {
                     if (!v7.isEmpty()) {
@@ -148,13 +146,13 @@ public final class PlacementDirectionCodec {
                     }
                 }
             });
-        }
+        });
     }
 
-    private static void from26_40(Io io, PlacementDirection c, PlacementDirection.Builder b) {
-        io.constant("blocks_to_corner_with", Wire.EMPTY_LIST);
-        io.constant("name", "minecraft:placement_direction");
-        io.oneWay("enabled_states", (ctx, out) -> {
+    private static void from26_40(Ops ops, PlacementDirection c, PlacementDirection.Builder b) {
+        ops.constant("blocks_to_corner_with", Wire.EMPTY_LIST);
+        ops.constant("name", "minecraft:placement_direction");
+        ops.encodeOnly("enabled_states", (ctx, out) -> {
             List<PlacementDirection.EnabledStates> v0 = c.enabledStates();
             int bits1 = 0;
             for (PlacementDirection.EnabledStates x2 : v0) {
@@ -204,8 +202,8 @@ public final class PlacementDirectionCodec {
             }
             out.put("enabled_states.sixteen_way_rotation", Wire.toByte(bits7));
         });
-        io.field("y_rotation_offset", Leaf.decimal("float"), c, PlacementDirection::yRotationOffset, b::yRotationOffset);
-        io.oneWay("blocks_to_corner_with", (ctx, out) -> {
+        ops.field("y_rotation_offset", Codec.FLOAT, c, PlacementDirection::yRotationOffset, b::yRotationOffset);
+        ops.encodeOnly("blocks_to_corner_with", (ctx, out) -> {
             List<PlacementDirection.BlocksToCornerWith> v9 = c.blocksToCornerWith();
             if (v9 != null) {
                 if (!v9.isEmpty()) {

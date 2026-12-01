@@ -3,9 +3,12 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component.block;
 
+import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
+import static dev.opencollab.paletter.internal.component.Condition.*;
+
 import dev.opencollab.paletter.block.component.RedstoneProducer;
-import dev.opencollab.paletter.internal.component.Io;
-import dev.opencollab.paletter.internal.component.Leaf;
+import dev.opencollab.paletter.internal.component.Codec;
+import dev.opencollab.paletter.internal.component.Ops;
 import dev.opencollab.paletter.internal.component.Wire;
 import java.util.List;
 import org.checkerframework.checker.nullness.qual.NonNull;
@@ -21,14 +24,14 @@ public final class RedstoneProducerCodec {
     }
 
     /**
-     * Writes the component ({@code c}) or reads it ({@code c} null): {@link Io}.
+     * Encodes the component ({@code c}) or decodes it ({@code c} null): {@link Ops}.
      */
-    public static @Nullable RedstoneProducer describe(@NonNull Io io,
+    public static @Nullable RedstoneProducer describe(@NonNull Ops ops,
             @Nullable RedstoneProducer c) {
         RedstoneProducer.Builder b = RedstoneProducer.builder();
-        io.constant("minecraft:redstone_producer.allowPowerDown", (byte) 1);
-        io.constant("minecraft:redstone_producer.allowPowerUp", (byte) 0);
-        io.oneWay("connected_faces", (ctx, out) -> {
+        ops.constant("minecraft:redstone_producer.allowPowerDown", (byte) 1);
+        ops.constant("minecraft:redstone_producer.allowPowerUp", (byte) 0);
+        ops.encodeOnly("connected_faces", (ctx, out) -> {
             List<RedstoneProducer.ConnectedFaces> v0 = c.connectedFaces();
             for (String x1 : v0.stream().map(x -> x.value()).toList()) {
                 if (!List.of("down", "up", "north", "south", "west", "east").contains(x1)) {
@@ -37,14 +40,14 @@ public final class RedstoneProducerCodec {
             }
             out.put("minecraft:redstone_producer.connected_faces", Wire.strings(List.of("down", "up", "north", "south", "west", "east").stream().filter(v0.stream().map(x -> x.value()).toList()::contains).toList()));
         });
-        io.field("minecraft:redstone_producer.power", Leaf.integer("byte"), c, RedstoneProducer::power, b::power);
-        io.field("minecraft:redstone_producer.strongly_powered_face", Leaf.STRING.map(RedstoneProducer.StronglyPoweredFace::value, RedstoneProducer.StronglyPoweredFace::of), c, RedstoneProducer::stronglyPoweredFace, b::stronglyPoweredFace);
-        io.derive((ctx, out) -> {
+        ops.field("minecraft:redstone_producer.power", Codec.BYTE, c, RedstoneProducer::power, b::power);
+        ops.field("minecraft:redstone_producer.strongly_powered_face", Codec.STRING.xmap(RedstoneProducer.StronglyPoweredFace::of, RedstoneProducer.StronglyPoweredFace::value), c, RedstoneProducer::stronglyPoweredFace, b::stronglyPoweredFace);
+        ops.derived((ctx, out) -> {
             if (c.stronglyPoweredFace() == null) {
                 out.remove("minecraft:redstone_producer.strongly_powered_face");
             }
         });
-        io.field("minecraft:redstone_producer.transform_relative", Leaf.BOOL, c, RedstoneProducer::transformRelative, b::transformRelative);
-        return io.result(c, b::build);
+        ops.field("minecraft:redstone_producer.transform_relative", Codec.BOOL, c, RedstoneProducer::transformRelative, b::transformRelative);
+        return ops.build(c, b::build);
     }
 }

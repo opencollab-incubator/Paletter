@@ -3,9 +3,12 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component.block;
 
+import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
+import static dev.opencollab.paletter.internal.component.Condition.*;
+
 import dev.opencollab.paletter.block.component.LightDampening;
-import dev.opencollab.paletter.internal.component.Io;
-import dev.opencollab.paletter.internal.component.Leaf;
+import dev.opencollab.paletter.internal.component.Codec;
+import dev.opencollab.paletter.internal.component.Ops;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
@@ -19,11 +22,11 @@ public final class LightDampeningCodec {
     }
 
     /**
-     * Writes the component ({@code c}) or reads it ({@code c} null): {@link Io}.
+     * Encodes the component ({@code c}) or decodes it ({@code c} null): {@link Ops}.
      */
-    public static @Nullable LightDampening describe(@NonNull Io io, @Nullable LightDampening c) {
+    public static @Nullable LightDampening describe(@NonNull Ops ops, @Nullable LightDampening c) {
         LightDampening.Builder b = LightDampening.builder();
-        io.field("minecraft:light_dampening.lightLevel", Leaf.integer("byte"), c, LightDampening::value, b::value);
-        return io.result(c, b::build);
+        ops.field("minecraft:light_dampening.lightLevel", Codec.BYTE, c, LightDampening::value, b::value);
+        return ops.build(c, b::build);
     }
 }

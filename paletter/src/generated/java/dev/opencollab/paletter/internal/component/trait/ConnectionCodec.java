@@ -3,8 +3,11 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component.trait;
 
+import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
+import static dev.opencollab.paletter.internal.component.Condition.*;
+
 import dev.opencollab.paletter.block.component.Connection;
-import dev.opencollab.paletter.internal.component.Io;
+import dev.opencollab.paletter.internal.component.Ops;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
@@ -18,14 +21,14 @@ public final class ConnectionCodec {
     }
 
     /**
-     * Writes the component ({@code c}) or reads it ({@code c} null): {@link Io}.
+     * Encodes the component ({@code c}) or decodes it ({@code c} null): {@link Ops}.
      */
-    public static @Nullable Connection describe(@NonNull Io io, @Nullable Connection c) {
+    public static @Nullable Connection describe(@NonNull Ops ops, @Nullable Connection c) {
         Connection.Builder b = Connection.builder();
-        io.constant("enabled_states", 1);
-        io.constant("name", "minecraft:connection");
-        io.constant("type", 0);
-        io.constant("update_flags", 3);
-        return io.result(c, b::build);
+        ops.constant("enabled_states", 1);
+        ops.constant("name", "minecraft:connection");
+        ops.constant("type", 0);
+        ops.constant("update_flags", 3);
+        return ops.build(c, b::build);
     }
 }

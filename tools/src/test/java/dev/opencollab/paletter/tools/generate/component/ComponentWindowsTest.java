@@ -71,9 +71,9 @@ class ComponentWindowsTest {
         assertEquals(List.of("server-only", "sent"), gadget.windows.stream().map(ApiModel.Window::status).toList());
         assertEquals(gadget.windows.get(1), gadget.latest(), "the API follows the newest window that sends the component");
         String source = itemWire(in);
-        assertTrue(source.contains("until200(c, ctx, out)"), source);
-        assertTrue(source.contains("ctx.drop(Gadget.NAME, \"is not sent to clients (BDS: server-only)\")"), source);
-        assertTrue(source.contains("out.put(\"test:gadget.on\""), source);
+        assertTrue(source.contains("until200(ops, c, b)"), source);
+        assertTrue(source.contains("ops.drop(Gadget.NAME, \"is not sent to clients (BDS: server-only)\")"), source);
+        assertTrue(source.contains("ops.field(\"test:gadget.on\""), source);
     }
 
     @Test
@@ -114,7 +114,7 @@ class ComponentWindowsTest {
         assertTrue(gadget.serverOnly != null && gadget.serverOnly.since() == 200);
         assertTrue(model.omitted.isEmpty(), model.omitted.toString());
         // Server only from 200 only: the earlier rejection and the range keep the warning
-        assertTrue(itemWire(in).contains("ctx.drop(Gadget.NAME, \"is not sent to clients (BDS: server-only)\")"));
+        assertTrue(itemWire(in).contains("ops.drop(Gadget.NAME, \"is not sent to clients (BDS: server-only)\")"));
     }
 
     @Test
@@ -135,7 +135,7 @@ class ComponentWindowsTest {
         assertTrue(source.contains("rejected by BDS since protocol 200: test:gadget: gone"), source);
         assertTrue(source.contains("@deprecated replaced by {@link Widget}"), source);
         assertTrue(Encoders.item(files)
-            .contains("ctx.drop(Gadget.NAME, \"is not sent to clients (BDS: rejected)\")"));
+            .contains("ops.drop(Gadget.NAME, \"is not sent to clients (BDS: rejected)\")"));
         assertFalse(source.contains("@BedrockUntil"), "no data version names the window: " + source);
 
         // With the captures' windows and data versions, the first version that rejects it is @BedrockUntil
@@ -178,9 +178,9 @@ class ComponentWindowsTest {
         assertEquals(List.of(Integer.MIN_VALUE, 200, 300), gadget.windows.stream().map(ApiModel.Window::since).toList());
         assertEquals(List.of(200, 300, Integer.MAX_VALUE), gadget.windows.stream().map(ApiModel.Window::until).toList());
         String source = itemWire(in);
-        assertTrue(source.contains("private static void until200(Gadget c"), source);
-        assertTrue(source.contains("private static void from200Until300(Gadget c"), source);
-        assertTrue(source.contains("private static void from300(Gadget c"), source);
+        assertTrue(source.contains("private static void until200(Ops ops, Gadget c"), source);
+        assertTrue(source.contains("private static void from200Until300(Ops ops, Gadget c"), source);
+        assertTrue(source.contains("private static void from300(Ops ops, Gadget c"), source);
     }
 
     @Test
@@ -198,17 +198,17 @@ class ComponentWindowsTest {
         Map<String, String> files = ComponentGenerator.generate(in);
         // the kind's dispatch only delegates
         String dispatch = files.get("dev/opencollab/paletter/internal/component/ItemWire.java");
-        assertTrue(dispatch.contains("case Gadget c -> GadgetWire.write(c, ctx, out);"), dispatch);
+        assertTrue(dispatch.contains("case Gadget c -> GadgetCodec.describe(new EncoderOps(ctx, out, Gadget.NAME), c);"), dispatch);
         assertFalse(dispatch.contains("test:gadget"), dispatch);
         // the component's class has the windows, named and bounded by data version
-        String gadget = Encoders.component(files, "item/GadgetWire.java");
+        String gadget = Encoders.component(files, "item/GadgetCodec.java");
         assertTrue(gadget.contains("package dev.opencollab.paletter.internal.component.item;"), gadget);
-        assertTrue(gadget.contains("public final class GadgetWire {"), gadget);
-        assertTrue(gadget.matches("(?s).*if \\(protocol < ComponentIndex\\.V9_90\\) \\{\\s*until9_90\\(c, ctx, out\\);\\s*} else \\{\\s*from9_90\\(c, ctx, out\\);.*"), gadget);
-        assertTrue(gadget.contains("private static void until9_90(Gadget c, WireContext ctx, WireNode out) {"), gadget);
-        assertTrue(gadget.contains("private static void from9_90(Gadget c, WireContext ctx, WireNode out) {"), gadget);
-        assertTrue(gadget.contains("out.put(\"test:gadget.on\""), gadget);
-        assertTrue(gadget.contains("out.put(\"test:gadget.active\""), gadget);
+        assertTrue(gadget.contains("public final class GadgetCodec {"), gadget);
+        assertTrue(gadget.contains("ops.when(until(V9_90), () -> until9_90(ops, c, b))\n                .otherwise(() -> from9_90(ops, c, b));"), gadget);
+        assertTrue(gadget.contains("private static void until9_90(Ops ops, Gadget c, Gadget.Builder b) {"), gadget);
+        assertTrue(gadget.contains("private static void from9_90(Ops ops, Gadget c, Gadget.Builder b) {"), gadget);
+        assertTrue(gadget.contains("ops.field(\"test:gadget.on\""), gadget);
+        assertTrue(gadget.contains("ops.field(\"test:gadget.active\""), gadget);
     }
 
     @Test
@@ -219,8 +219,8 @@ class ComponentWindowsTest {
             g.add(window("on", 300));
         });
         String source = itemWire(in);
-        assertTrue(source.contains("if (protocol < 200) {") && source.contains("} else if (protocol < 300) {") && source.contains("} else {"), source);
-        assertTrue(!source.contains("protocol >="), source);
+        assertTrue(source.contains("ops.when(until(200), ") && source.contains(".orWhen(until(300), ") && source.contains(".otherwise("), source);
+        assertTrue(!source.contains("since("), source);
     }
 
     @Test
@@ -283,9 +283,9 @@ class ComponentWindowsTest {
         assertTrue(api.contains("Bedrock 9.90 is the first bundled version with it"), api);
         String wire = Encoders.item(files);
         // Not sent before the first version with it (protocol 200): the existing per-window drop, with a report entry
-        assertTrue(wire.matches("(?s).*if \\(protocol < ComponentIndex\\.V9_90\\) \\{\\s*until9_90\\(c, ctx, out\\);.*"), wire);
-        assertTrue(wire.contains("ctx.drop(Gadget.NAME, \"does not exist in this Bedrock version\")"), wire);
-        assertTrue(wire.contains("out.put(\"test:gadget.on\""), wire);
+        assertTrue(wire.contains("ops.when(until(V9_90), () -> until9_90(ops, c, b))"), wire);
+        assertTrue(wire.contains("ops.drop(Gadget.NAME, \"does not exist in this Bedrock version\")"), wire);
+        assertTrue(wire.contains("ops.field(\"test:gadget.on\""), wire);
     }
 
     @Test
@@ -308,7 +308,7 @@ class ComponentWindowsTest {
             g.add(second);
         });
         String source = itemWire(in);
-        assertTrue(source.contains("public static void write(@NonNull Gadget c, @NonNull WireContext ctx, @NonNull WireNode out) {\n        Boolean"), source);
+        assertTrue(source.contains("public static @Nullable Gadget describe(@NonNull Ops ops, @Nullable Gadget c) {\n        Gadget.Builder b = Gadget.builder();\n        ops.field("), source);
         assertTrue(!source.contains("until200") && !source.contains("from200"), source);
     }
 
@@ -367,12 +367,12 @@ class ComponentWindowsTest {
     void twoEnabledOverlaysAreMergedNotTheFirstTaken() {
         // first_toggle moves the value to another leaf, second_toggle adds a constant: with both on, both apply
         String source = itemWire(twoOverlays(overlay("moved", null), overlay("on", "1 (byte)")));
-        int both = source.indexOf("if (ctx.experiment(\"first_toggle\") && ctx.experiment(\"second_toggle\")) {");
-        int first = source.indexOf("} else if (ctx.experiment(\"first_toggle\")) {");
-        int second = source.indexOf("} else if (ctx.experiment(\"second_toggle\")) {");
+        int both = source.indexOf("ops.when(experiment(\"first_toggle\").and(experiment(\"second_toggle\")), () -> {");
+        int first = source.indexOf("}).orWhen(experiment(\"first_toggle\"), () -> {");
+        int second = source.indexOf("}).orWhen(experiment(\"second_toggle\"), () -> {");
         assertTrue(both >= 0 && both < first && first < second, source);
         String merged = source.substring(both, first);
-        assertTrue(merged.contains("out.put(\"test:gadget.extra\", (byte) 1)"), merged);
+        assertTrue(merged.contains("ops.constant(\"test:gadget.extra\", (byte) 1)"), merged);
         assertTrue(merged.contains("\"test:gadget.moved\""), merged);
         assertFalse(merged.contains("\"test:gadget.on\""), merged);
         assertFalse(source.contains("throw new IllegalStateException"), source);
@@ -381,13 +381,13 @@ class ComponentWindowsTest {
     @Test
     void twoEnabledOverlaysThatChangeTheSameThingDifferentlyFail() {
         String source = itemWire(twoOverlays(overlay("on", "1 (byte)"), overlay("on", "2 (byte)")));
-        int both = source.indexOf("if (ctx.experiment(\"first_toggle\") && ctx.experiment(\"second_toggle\")) {");
-        int first = source.indexOf("} else if (ctx.experiment(\"first_toggle\")) {");
+        int both = source.indexOf("ops.when(experiment(\"first_toggle\").and(experiment(\"second_toggle\")), () -> {");
+        int first = source.indexOf("}).orWhen(experiment(\"first_toggle\"), () -> {");
         assertTrue(both >= 0 && both < first, source);
         assertTrue(source.substring(both, first).contains("throw new IllegalStateException(\"item:test:gadget: the experiments first_toggle and "
             + "second_toggle change constants.test:gadget.extra differently;"), source);
         // Each on its own still encodes as BDS sent it
-        assertTrue(source.substring(first).contains("out.put(\"test:gadget.extra\", (byte) 2)"), source);
+        assertTrue(source.substring(first).contains("ops.constant(\"test:gadget.extra\", (byte) 2)"), source);
     }
 
     @Test

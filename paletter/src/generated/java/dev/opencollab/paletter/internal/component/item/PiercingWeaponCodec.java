@@ -3,8 +3,11 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component.item;
 
-import dev.opencollab.paletter.internal.component.Io;
-import dev.opencollab.paletter.internal.component.Leaf;
+import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
+import static dev.opencollab.paletter.internal.component.Condition.*;
+
+import dev.opencollab.paletter.internal.component.Codec;
+import dev.opencollab.paletter.internal.component.Ops;
 import dev.opencollab.paletter.item.component.PiercingWeapon;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -19,29 +22,29 @@ public final class PiercingWeaponCodec {
     }
 
     /**
-     * Writes the component ({@code c}) or reads it ({@code c} null): {@link Io}.
+     * Encodes the component ({@code c}) or decodes it ({@code c} null): {@link Ops}.
      */
-    public static @Nullable PiercingWeapon describe(@NonNull Io io, @Nullable PiercingWeapon c) {
+    public static @Nullable PiercingWeapon describe(@NonNull Ops ops, @Nullable PiercingWeapon c) {
         PiercingWeapon.Builder b = PiercingWeapon.builder();
         PiercingWeapon.CreativeReach c0 = c == null ? null : c.creativeReach();
         PiercingWeapon.CreativeReach.Builder b1 = PiercingWeapon.CreativeReach.builder();
-        int m2 = io.mark();
-        io.field("minecraft:piercing_weapon.creative_reach.max", Leaf.decimal("float"), c0, PiercingWeapon.CreativeReach::max, b1::max);
-        io.field("minecraft:piercing_weapon.creative_reach.min", Leaf.decimal("float"), c0, PiercingWeapon.CreativeReach::min, b1::min);
-        io.object(m2, b1::build, b::creativeReach);
-        io.derive((ctx, out) -> {
+        int m2 = ops.mark();
+        ops.field("minecraft:piercing_weapon.creative_reach.max", Codec.FLOAT, c0, PiercingWeapon.CreativeReach::max, b1::max);
+        ops.field("minecraft:piercing_weapon.creative_reach.min", Codec.FLOAT, c0, PiercingWeapon.CreativeReach::min, b1::min);
+        ops.object(m2, b1::build, b::creativeReach);
+        ops.derived((ctx, out) -> {
             if (c.creativeReach() == null) {
                 out.remove("minecraft:piercing_weapon.creative_reach.max");
                 out.remove("minecraft:piercing_weapon.creative_reach.min");
             }
         });
-        io.field("minecraft:piercing_weapon.hitbox_margin", Leaf.decimal("float"), c, PiercingWeapon::hitboxMargin, b::hitboxMargin);
+        ops.field("minecraft:piercing_weapon.hitbox_margin", Codec.FLOAT, c, PiercingWeapon::hitboxMargin, b::hitboxMargin);
         PiercingWeapon.Reach c3 = c == null ? null : c.reach();
         PiercingWeapon.Reach.Builder b4 = PiercingWeapon.Reach.builder();
-        int m5 = io.mark();
-        io.field("minecraft:piercing_weapon.reach.max", Leaf.decimal("float"), c3, PiercingWeapon.Reach::max, b4::max);
-        io.field("minecraft:piercing_weapon.reach.min", Leaf.decimal("float"), c3, PiercingWeapon.Reach::min, b4::min);
-        io.object(m5, b4::build, b::reach);
-        return io.result(c, b::build);
+        int m5 = ops.mark();
+        ops.field("minecraft:piercing_weapon.reach.max", Codec.FLOAT, c3, PiercingWeapon.Reach::max, b4::max);
+        ops.field("minecraft:piercing_weapon.reach.min", Codec.FLOAT, c3, PiercingWeapon.Reach::min, b4::min);
+        ops.object(m5, b4::build, b::reach);
+        return ops.build(c, b::build);
     }
 }

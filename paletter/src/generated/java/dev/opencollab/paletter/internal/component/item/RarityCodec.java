@@ -3,7 +3,10 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component.item;
 
-import dev.opencollab.paletter.internal.component.Io;
+import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
+import static dev.opencollab.paletter.internal.component.Condition.*;
+
+import dev.opencollab.paletter.internal.component.Ops;
 import dev.opencollab.paletter.item.component.Rarity;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -18,11 +21,11 @@ public final class RarityCodec {
     }
 
     /**
-     * Writes the component ({@code c}) or reads it ({@code c} null): {@link Io}.
+     * Encodes the component ({@code c}) or decodes it ({@code c} null): {@link Ops}.
      */
-    public static @Nullable Rarity describe(@NonNull Io io, @Nullable Rarity c) {
+    public static @Nullable Rarity describe(@NonNull Ops ops, @Nullable Rarity c) {
         Rarity.Builder b = Rarity.builder();
-        io.oneWay("value", (ctx, out) -> {
+        ops.encodeOnly("value", (ctx, out) -> {
             switch (c.value().value()) {
                 case "common" -> out.put("minecraft:rarity.value", "common");
                 case "epic" -> out.put("minecraft:rarity.value", "epic");
@@ -31,6 +34,6 @@ public final class RarityCodec {
                 default -> out.put("minecraft:rarity.value", "common");
             }
         });
-        return io.result(c, b::build);
+        return ops.build(c, b::build);
     }
 }

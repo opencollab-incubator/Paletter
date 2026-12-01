@@ -3,9 +3,12 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component.block;
 
+import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
+import static dev.opencollab.paletter.internal.component.Condition.*;
+
 import dev.opencollab.paletter.block.component.DestructionParticles;
-import dev.opencollab.paletter.internal.component.Io;
-import dev.opencollab.paletter.internal.component.Leaf;
+import dev.opencollab.paletter.internal.component.Codec;
+import dev.opencollab.paletter.internal.component.Ops;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
@@ -19,19 +22,19 @@ public final class DestructionParticlesCodec {
     }
 
     /**
-     * Writes the component ({@code c}) or reads it ({@code c} null): {@link Io}.
+     * Encodes the component ({@code c}) or decodes it ({@code c} null): {@link Ops}.
      */
-    public static @Nullable DestructionParticles describe(@NonNull Io io,
+    public static @Nullable DestructionParticles describe(@NonNull Ops ops,
             @Nullable DestructionParticles c) {
         DestructionParticles.Builder b = DestructionParticles.builder();
-        io.field("minecraft:destruction_particles.particle_count", Leaf.integer("int"), c, DestructionParticles::particleCount, b::particleCount);
-        io.field("minecraft:destruction_particles.texture", Leaf.STRING, c, DestructionParticles::texture, b::texture);
-        io.derive((ctx, out) -> {
+        ops.field("minecraft:destruction_particles.particle_count", Codec.INT, c, DestructionParticles::particleCount, b::particleCount);
+        ops.field("minecraft:destruction_particles.texture", Codec.STRING, c, DestructionParticles::texture, b::texture);
+        ops.derived((ctx, out) -> {
             if (c.texture() == null) {
                 out.put("minecraft:destruction_particles.texture", "");
             }
         });
-        io.field("minecraft:destruction_particles.tint_method", Leaf.STRING.map(DestructionParticles.TintMethod::value, DestructionParticles.TintMethod::of), c, DestructionParticles::tintMethod, b::tintMethod);
-        return io.result(c, b::build);
+        ops.field("minecraft:destruction_particles.tint_method", Codec.STRING.xmap(DestructionParticles.TintMethod::of, DestructionParticles.TintMethod::value), c, DestructionParticles::tintMethod, b::tintMethod);
+        return ops.build(c, b::build);
     }
 }

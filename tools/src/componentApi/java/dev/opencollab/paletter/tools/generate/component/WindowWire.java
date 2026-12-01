@@ -61,11 +61,11 @@ final class WindowWire {
     private final Map<String, String> sharedOwners;
 
     /**
-     * Whether the window is the body of a codec ({@code describe(Io io, C c)}, {@link CodecFields}): every top-level
-     * statement goes through {@code io}, the write-only code inside {@code io.derive} or {@code io.oneWay}.
+     * Whether the window is the body of a codec ({@code describe(Ops ops, C c)}, {@link CodecFields}): every top-level
+     * statement goes through {@code ops}, the write-only code inside {@code ops.derived} or {@code ops.encodeOnly}.
      */
     final boolean codec;
-    /** The rules (as JSON) a codec writes through {@code io.field}: the write-only code leaves them out. */
+    /** The rules (as JSON) a codec writes through {@code ops.field}: the write-only code leaves them out. */
     final Set<String> suppressed = new java.util.HashSet<>();
 
     private CodeBlock.Builder b = CodeBlock.builder();
@@ -107,9 +107,9 @@ final class WindowWire {
                 String path = strip(e.getKey());
                 if (!path.contains("[]") && transformed.stream().noneMatch(leaf -> path.equals(leaf) || path.startsWith(leaf + "."))) {
                     if (codec && shared("out", path) == null) {
-                        b.addStatement("io.constant($S, $L)", path, literal(e.getValue()));
+                        b.addStatement("ops.constant($S, $L)", path, literal(e.getValue()));
                     } else if (codec) {
-                        b.addStatement("io.derive((ctx, out) -> $L)", putCode("out", path, literal(e.getValue())));
+                        b.addStatement("ops.derived((ctx, out) -> $L)", putCode("out", path, literal(e.getValue())));
                     } else {
                         put("out", path, literal(e.getValue()));
                     }
@@ -172,9 +172,9 @@ final class WindowWire {
         return CodeBlock.of("$T.NAME", ApiSource.className(c));
     }
 
-    /** What a top-level report goes through: {@code io} in a codec. */
+    /** What a top-level report goes through: {@code ops} in a codec. */
     String ctxVar() {
-        return codec ? "io" : "ctx";
+        return codec ? "ops" : "ctx";
     }
 
     Window window() {

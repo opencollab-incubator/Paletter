@@ -63,8 +63,8 @@ class SharedLeavesTest {
         Path root = Path.of(System.getProperty("paletter.root", ".."));
         String wire = Encoders.item(ComponentGenerator.generate(ComponentGenerator.read(root.resolve("data/model"), Main.version(root),
             Main.context(root))));
-        assertTrue(wire.contains("out.own(\"item_properties.max_stack_size\", Wire.toInt(v0));"), wire);
-        assertTrue(wire.contains("out.own(\"item_properties.allow_off_hand\", Wire.bool(v0));"), wire);
+        assertTrue(wire.contains("ops.own(\"item_properties.max_stack_size\", Codec.INT, c, MaxStackSize::value, b::value);"), wire);
+        assertTrue(wire.contains("ops.own(\"item_properties.allow_off_hand\", Codec.BOOL, c, AllowOffHand::value, b::value);"), wire);
         assertTrue(wire.contains("case \"slot.armor.head\" -> out.putUnowned(\"item_properties.max_stack_size\", 1);"), wire);
         assertTrue(wire.contains("case \"slot.weapon.offhand\" -> out.putUnowned(\"item_properties.allow_off_hand\", (byte) 1);"), wire);
     }

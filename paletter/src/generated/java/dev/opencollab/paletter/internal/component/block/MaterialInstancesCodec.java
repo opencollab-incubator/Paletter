@@ -3,8 +3,11 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component.block;
 
+import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
+import static dev.opencollab.paletter.internal.component.Condition.*;
+
 import dev.opencollab.paletter.block.component.MaterialInstances;
-import dev.opencollab.paletter.internal.component.Io;
+import dev.opencollab.paletter.internal.component.Ops;
 import dev.opencollab.paletter.internal.component.Transforms;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -19,12 +22,12 @@ public final class MaterialInstancesCodec {
     }
 
     /**
-     * Writes the component ({@code c}) or reads it ({@code c} null): {@link Io}.
+     * Encodes the component ({@code c}) or decodes it ({@code c} null): {@link Ops}.
      */
-    public static @Nullable MaterialInstances describe(@NonNull Io io,
+    public static @Nullable MaterialInstances describe(@NonNull Ops ops,
             @Nullable MaterialInstances c) {
         MaterialInstances.Builder b = MaterialInstances.builder();
-        io.oneWay("minecraft:material_instances", (ctx, out) -> Transforms.materialInstances(ctx, out, c));
-        return io.result(c, b::build);
+        ops.encodeOnly("minecraft:material_instances", (ctx, out) -> Transforms.materialInstances(ctx, out, c));
+        return ops.build(c, b::build);
     }
 }

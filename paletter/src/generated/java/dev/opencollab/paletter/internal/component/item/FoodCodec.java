@@ -3,8 +3,11 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component.item;
 
-import dev.opencollab.paletter.internal.component.Io;
-import dev.opencollab.paletter.internal.component.Leaf;
+import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
+import static dev.opencollab.paletter.internal.component.Condition.*;
+
+import dev.opencollab.paletter.internal.component.Codec;
+import dev.opencollab.paletter.internal.component.Ops;
 import dev.opencollab.paletter.internal.component.Transforms;
 import dev.opencollab.paletter.item.component.Food;
 import org.checkerframework.checker.nullness.qual.NonNull;
@@ -20,14 +23,14 @@ public final class FoodCodec {
     }
 
     /**
-     * Writes the component ({@code c}) or reads it ({@code c} null): {@link Io}.
+     * Encodes the component ({@code c}) or decodes it ({@code c} null): {@link Ops}.
      */
-    public static @Nullable Food describe(@NonNull Io io, @Nullable Food c) {
+    public static @Nullable Food describe(@NonNull Ops ops, @Nullable Food c) {
         Food.Builder b = Food.builder();
-        io.field("minecraft:food.can_always_eat", Leaf.BOOL, c, Food::canAlwaysEat, b::canAlwaysEat);
-        io.field("minecraft:food.nutrition", Leaf.integer("int"), c, Food::nutrition, b::nutrition);
-        io.field("minecraft:food.saturation_modifier", Leaf.decimal("float"), c, Food::saturationModifier, b::saturationModifier);
-        io.oneWay("using_converts_to", (ctx, out) -> Transforms.usingConvertsTo(ctx, out, c));
-        return io.result(c, b::build);
+        ops.field("minecraft:food.can_always_eat", Codec.BOOL, c, Food::canAlwaysEat, b::canAlwaysEat);
+        ops.field("minecraft:food.nutrition", Codec.INT, c, Food::nutrition, b::nutrition);
+        ops.field("minecraft:food.saturation_modifier", Codec.FLOAT, c, Food::saturationModifier, b::saturationModifier);
+        ops.encodeOnly("using_converts_to", (ctx, out) -> Transforms.usingConvertsTo(ctx, out, c));
+        return ops.build(c, b::build);
     }
 }

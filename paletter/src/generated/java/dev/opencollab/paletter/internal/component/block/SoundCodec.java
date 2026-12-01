@@ -3,10 +3,12 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component.block;
 
+import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
+import static dev.opencollab.paletter.internal.component.Condition.*;
+
 import dev.opencollab.paletter.block.component.Sound;
-import dev.opencollab.paletter.internal.component.ComponentIndex;
-import dev.opencollab.paletter.internal.component.Io;
-import dev.opencollab.paletter.internal.component.Leaf;
+import dev.opencollab.paletter.internal.component.Codec;
+import dev.opencollab.paletter.internal.component.Ops;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
@@ -20,34 +22,29 @@ public final class SoundCodec {
     }
 
     /**
-     * Writes the component ({@code c}) or reads it ({@code c} null): {@link Io}.
+     * Encodes the component ({@code c}) or decodes it ({@code c} null): {@link Ops}.
      */
-    public static @Nullable Sound describe(@NonNull Io io, @Nullable Sound c) {
+    public static @Nullable Sound describe(@NonNull Ops ops, @Nullable Sound c) {
         Sound.Builder b = Sound.builder();
-        int protocol = io.protocol();
-        if (protocol < ComponentIndex.V26_40) {
-            until26_40(io, c, b);
-        } else if (protocol < ComponentIndex.V26_50) {
-            from26_40Until26_50(io, c, b);
-        } else {
-            from26_50(io, c, b);
-        }
-        return io.result(c, b::build);
+        ops.when(until(V26_40), () -> until26_40(ops, c, b))
+                .orWhen(until(V26_50), () -> from26_40Until26_50(ops, c, b))
+                .otherwise(() -> from26_50(ops, c, b));
+        return ops.build(c, b::build);
     }
 
-    private static void until26_40(Io io, Sound c, Sound.Builder b) {
-        io.drop(Sound.NAME, "does not exist in this Bedrock version");
+    private static void until26_40(Ops ops, Sound c, Sound.Builder b) {
+        ops.drop(Sound.NAME, "does not exist in this Bedrock version");
     }
 
-    private static void from26_40Until26_50(Io io, Sound c, Sound.Builder b) {
-        if (io.experiment("upcoming_creator_features")) {
-            io.field("minecraft:sound.sound", Leaf.STRING, c, Sound::sound, b::sound);
-        } else {
-            io.drop(Sound.NAME, "is not sent to clients without the experiment toggle upcoming_creator_features (BDS: rejected)");
-        }
+    private static void from26_40Until26_50(Ops ops, Sound c, Sound.Builder b) {
+        ops.when(experiment("upcoming_creator_features"), () -> {
+            ops.field("minecraft:sound.sound", Codec.STRING, c, Sound::sound, b::sound);
+        }).otherwise(() -> {
+            ops.drop(Sound.NAME, "is not sent to clients without the experiment toggle upcoming_creator_features (BDS: rejected)");
+        });
     }
 
-    private static void from26_50(Io io, Sound c, Sound.Builder b) {
-        io.field("minecraft:sound.sound", Leaf.STRING, c, Sound::sound, b::sound);
+    private static void from26_50(Ops ops, Sound c, Sound.Builder b) {
+        ops.field("minecraft:sound.sound", Codec.STRING, c, Sound::sound, b::sound);
     }
 }

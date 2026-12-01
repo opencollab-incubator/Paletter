@@ -3,8 +3,11 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component.item;
 
-import dev.opencollab.paletter.internal.component.Io;
-import dev.opencollab.paletter.internal.component.Leaf;
+import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
+import static dev.opencollab.paletter.internal.component.Condition.*;
+
+import dev.opencollab.paletter.internal.component.Codec;
+import dev.opencollab.paletter.internal.component.Ops;
 import dev.opencollab.paletter.item.component.StorageItem;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -19,24 +22,24 @@ public final class StorageItemCodec {
     }
 
     /**
-     * Writes the component ({@code c}) or reads it ({@code c} null): {@link Io}.
+     * Encodes the component ({@code c}) or decodes it ({@code c} null): {@link Ops}.
      */
-    public static @Nullable StorageItem describe(@NonNull Io io, @Nullable StorageItem c) {
+    public static @Nullable StorageItem describe(@NonNull Ops ops, @Nullable StorageItem c) {
         StorageItem.Builder b = StorageItem.builder();
-        io.field("minecraft:storage_item.allow_nested_storage_items", Leaf.BOOL, c, StorageItem::allowNestedStorageItems, b::allowNestedStorageItems);
-        io.oneWay("allowed_items", (ctx, out) -> {
+        ops.field("minecraft:storage_item.allow_nested_storage_items", Codec.BOOL, c, StorageItem::allowNestedStorageItems, b::allowNestedStorageItems);
+        ops.encodeOnly("allowed_items", (ctx, out) -> {
             out.list("minecraft:storage_item.allowed_items");
             for (String x0 : c.allowedItems()) {
                 out.element("minecraft:storage_item.allowed_items").put("name", x0);
             }
         });
-        io.oneWay("banned_items", (ctx, out) -> {
+        ops.encodeOnly("banned_items", (ctx, out) -> {
             out.list("minecraft:storage_item.banned_items");
             for (String x1 : c.bannedItems()) {
                 out.element("minecraft:storage_item.banned_items").put("name", x1);
             }
         });
-        io.field("minecraft:storage_item.max_slots", Leaf.integer("int"), c, StorageItem::maxSlots, b::maxSlots);
-        return io.result(c, b::build);
+        ops.field("minecraft:storage_item.max_slots", Codec.INT, c, StorageItem::maxSlots, b::maxSlots);
+        return ops.build(c, b::build);
     }
 }

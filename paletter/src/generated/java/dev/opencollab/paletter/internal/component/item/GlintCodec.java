@@ -3,8 +3,11 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component.item;
 
-import dev.opencollab.paletter.internal.component.Io;
-import dev.opencollab.paletter.internal.component.Leaf;
+import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
+import static dev.opencollab.paletter.internal.component.Condition.*;
+
+import dev.opencollab.paletter.internal.component.Codec;
+import dev.opencollab.paletter.internal.component.Ops;
 import dev.opencollab.paletter.internal.component.Wire;
 import dev.opencollab.paletter.item.component.Glint;
 import org.checkerframework.checker.nullness.qual.NonNull;
@@ -20,14 +23,14 @@ public final class GlintCodec {
     }
 
     /**
-     * Writes the component ({@code c}) or reads it ({@code c} null): {@link Io}.
+     * Encodes the component ({@code c}) or decodes it ({@code c} null): {@link Ops}.
      */
-    public static @Nullable Glint describe(@NonNull Io io, @Nullable Glint c) {
+    public static @Nullable Glint describe(@NonNull Ops ops, @Nullable Glint c) {
         Glint.Builder b = Glint.builder();
-        io.field("item_properties.foil", Leaf.BOOL, c, Glint::value, b::value);
-        io.derive((ctx, out) -> {
+        ops.field("item_properties.foil", Codec.BOOL, c, Glint::value, b::value);
+        ops.derived((ctx, out) -> {
             out.put("minecraft:glint.value", Wire.bool(c.value()));
         });
-        return io.result(c, b::build);
+        return ops.build(c, b::build);
     }
 }

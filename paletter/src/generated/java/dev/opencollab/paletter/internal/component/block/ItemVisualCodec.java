@@ -3,10 +3,12 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component.block;
 
+import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
+import static dev.opencollab.paletter.internal.component.Condition.*;
+
 import dev.opencollab.paletter.block.component.ItemVisual;
-import dev.opencollab.paletter.internal.component.ComponentIndex;
-import dev.opencollab.paletter.internal.component.Io;
-import dev.opencollab.paletter.internal.component.Leaf;
+import dev.opencollab.paletter.internal.component.Codec;
+import dev.opencollab.paletter.internal.component.Ops;
 import dev.opencollab.paletter.internal.component.Transforms;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -22,38 +24,34 @@ public final class ItemVisualCodec {
     }
 
     /**
-     * Writes the component ({@code c}) or reads it ({@code c} null): {@link Io}.
+     * Encodes the component ({@code c}) or decodes it ({@code c} null): {@link Ops}.
      */
-    public static @Nullable ItemVisual describe(@NonNull Io io, @Nullable ItemVisual c) {
+    public static @Nullable ItemVisual describe(@NonNull Ops ops, @Nullable ItemVisual c) {
         ItemVisual.Builder b = ItemVisual.builder();
-        int protocol = io.protocol();
-        if (protocol < ComponentIndex.V26_60) {
-            until26_60(io, c, b);
-        } else {
-            from26_60(io, c, b);
-        }
-        return io.result(c, b::build);
+        ops.when(until(V26_60), () -> until26_60(ops, c, b))
+                .otherwise(() -> from26_60(ops, c, b));
+        return ops.build(c, b::build);
     }
 
-    private static void until26_60(Io io, ItemVisual c, ItemVisual.Builder b) {
-        io.constant("minecraft:item_visual.geometryDescription.ignoreGeometryForIsSolid", (byte) 0);
-        io.constant("minecraft:item_visual.geometryDescription.isV1Fullblock", (byte) 0);
-        io.constant("minecraft:item_visual.geometryDescription.needsLegacyTopRotation", (byte) 0);
-        io.constant("minecraft:item_visual.geometryDescription.useBlockTypeLightAbsorption", (byte) 0);
-        io.constant("minecraft:item_visual.materialInstancesDescription.mappings", NbtMap.EMPTY);
+    private static void until26_60(Ops ops, ItemVisual c, ItemVisual.Builder b) {
+        ops.constant("minecraft:item_visual.geometryDescription.ignoreGeometryForIsSolid", (byte) 0);
+        ops.constant("minecraft:item_visual.geometryDescription.isV1Fullblock", (byte) 0);
+        ops.constant("minecraft:item_visual.geometryDescription.needsLegacyTopRotation", (byte) 0);
+        ops.constant("minecraft:item_visual.geometryDescription.useBlockTypeLightAbsorption", (byte) 0);
+        ops.constant("minecraft:item_visual.materialInstancesDescription.mappings", NbtMap.EMPTY);
         ItemVisual.VisualGeometry c0 = c == null ? null : c.geometry();
         ItemVisual.VisualGeometry.Builder b1 = ItemVisual.VisualGeometry.builder();
-        int m2 = io.mark();
-        io.field("minecraft:item_visual.geometryDescription.culling", Leaf.STRING, c0, ItemVisual.VisualGeometry::culling, b1::culling);
-        io.field("minecraft:item_visual.geometryDescription.culling_layer", Leaf.STRING, c0, ItemVisual.VisualGeometry::cullingLayer, b1::cullingLayer);
-        io.field("minecraft:item_visual.geometryDescription.culling_shape", Leaf.STRING, c0, ItemVisual.VisualGeometry::cullingShape, b1::cullingShape);
-        io.field("minecraft:item_visual.geometryDescription.identifier", Leaf.STRING, c0, ItemVisual.VisualGeometry::identifier, b1::identifier);
+        int m2 = ops.mark();
+        ops.field("minecraft:item_visual.geometryDescription.culling", Codec.STRING, c0, ItemVisual.VisualGeometry::culling, b1::culling);
+        ops.field("minecraft:item_visual.geometryDescription.culling_layer", Codec.STRING, c0, ItemVisual.VisualGeometry::cullingLayer, b1::cullingLayer);
+        ops.field("minecraft:item_visual.geometryDescription.culling_shape", Codec.STRING, c0, ItemVisual.VisualGeometry::cullingShape, b1::cullingShape);
+        ops.field("minecraft:item_visual.geometryDescription.identifier", Codec.STRING, c0, ItemVisual.VisualGeometry::identifier, b1::identifier);
         ItemVisual.NWayVisualRotation c3 = c0 == null ? null : c0.nWayVisualRotation();
         ItemVisual.NWayVisualRotation.Builder b4 = ItemVisual.NWayVisualRotation.builder();
-        int m5 = io.mark();
-        io.object(m5, b4::build, b1::nWayVisualRotation);
-        io.object(m2, b1::build, b::geometry);
-        io.oneWay("geometry", (ctx, out) -> {
+        int m5 = ops.mark();
+        ops.object(m5, b4::build, b1::nWayVisualRotation);
+        ops.object(m2, b1::build, b::geometry);
+        ops.encodeOnly("geometry", (ctx, out) -> {
             ItemVisual.VisualGeometry v6 = c.geometry();
             if (v6.culling() == null) {
                 out.put("minecraft:item_visual.geometryDescription.culling", "");
@@ -67,31 +65,31 @@ public final class ItemVisualCodec {
             Transforms.itemVisualBoneVisibility(ctx, out, v6);
             Transforms.itemVisualUvLock(ctx, out, v6);
         });
-        io.oneWay("material_instances", (ctx, out) -> Transforms.materialInstancesPacked(ctx, out, c));
+        ops.encodeOnly("material_instances", (ctx, out) -> Transforms.materialInstancesPacked(ctx, out, c));
     }
 
-    private static void from26_60(Io io, ItemVisual c, ItemVisual.Builder b) {
-        io.constant("minecraft:item_visual.geometryDescription.ignoreGeometryForIsSolid", (byte) 0);
-        io.constant("minecraft:item_visual.geometryDescription.isV1Fullblock", (byte) 0);
-        io.constant("minecraft:item_visual.geometryDescription.needsLegacyTopRotation", (byte) 0);
-        io.constant("minecraft:item_visual.geometryDescription.useBlockTypeLightAbsorption", (byte) 0);
-        io.constant("minecraft:item_visual.materialInstancesDescription.mappings", NbtMap.EMPTY);
+    private static void from26_60(Ops ops, ItemVisual c, ItemVisual.Builder b) {
+        ops.constant("minecraft:item_visual.geometryDescription.ignoreGeometryForIsSolid", (byte) 0);
+        ops.constant("minecraft:item_visual.geometryDescription.isV1Fullblock", (byte) 0);
+        ops.constant("minecraft:item_visual.geometryDescription.needsLegacyTopRotation", (byte) 0);
+        ops.constant("minecraft:item_visual.geometryDescription.useBlockTypeLightAbsorption", (byte) 0);
+        ops.constant("minecraft:item_visual.materialInstancesDescription.mappings", NbtMap.EMPTY);
         ItemVisual.VisualGeometry c0 = c == null ? null : c.geometry();
         ItemVisual.VisualGeometry.Builder b1 = ItemVisual.VisualGeometry.builder();
-        int m2 = io.mark();
-        io.field("minecraft:item_visual.geometryDescription.culling", Leaf.STRING, c0, ItemVisual.VisualGeometry::culling, b1::culling);
-        io.field("minecraft:item_visual.geometryDescription.culling_layer", Leaf.STRING, c0, ItemVisual.VisualGeometry::cullingLayer, b1::cullingLayer);
-        io.field("minecraft:item_visual.geometryDescription.culling_shape", Leaf.STRING, c0, ItemVisual.VisualGeometry::cullingShape, b1::cullingShape);
-        io.field("minecraft:item_visual.geometryDescription.identifier", Leaf.STRING, c0, ItemVisual.VisualGeometry::identifier, b1::identifier);
+        int m2 = ops.mark();
+        ops.field("minecraft:item_visual.geometryDescription.culling", Codec.STRING, c0, ItemVisual.VisualGeometry::culling, b1::culling);
+        ops.field("minecraft:item_visual.geometryDescription.culling_layer", Codec.STRING, c0, ItemVisual.VisualGeometry::cullingLayer, b1::cullingLayer);
+        ops.field("minecraft:item_visual.geometryDescription.culling_shape", Codec.STRING, c0, ItemVisual.VisualGeometry::cullingShape, b1::cullingShape);
+        ops.field("minecraft:item_visual.geometryDescription.identifier", Codec.STRING, c0, ItemVisual.VisualGeometry::identifier, b1::identifier);
         ItemVisual.NWayVisualRotation c3 = c0 == null ? null : c0.nWayVisualRotation();
         ItemVisual.NWayVisualRotation.Builder b4 = ItemVisual.NWayVisualRotation.builder();
-        int m5 = io.mark();
-        io.field("minecraft:item_visual.geometryDescription.n_way_visual_rotation.x", Leaf.STRING, c3, ItemVisual.NWayVisualRotation::x, b4::x);
-        io.field("minecraft:item_visual.geometryDescription.n_way_visual_rotation.y", Leaf.STRING, c3, ItemVisual.NWayVisualRotation::y, b4::y);
-        io.field("minecraft:item_visual.geometryDescription.n_way_visual_rotation.z", Leaf.STRING, c3, ItemVisual.NWayVisualRotation::z, b4::z);
-        io.object(m5, b4::build, b1::nWayVisualRotation);
-        io.object(m2, b1::build, b::geometry);
-        io.oneWay("geometry", (ctx, out) -> {
+        int m5 = ops.mark();
+        ops.field("minecraft:item_visual.geometryDescription.n_way_visual_rotation.x", Codec.STRING, c3, ItemVisual.NWayVisualRotation::x, b4::x);
+        ops.field("minecraft:item_visual.geometryDescription.n_way_visual_rotation.y", Codec.STRING, c3, ItemVisual.NWayVisualRotation::y, b4::y);
+        ops.field("minecraft:item_visual.geometryDescription.n_way_visual_rotation.z", Codec.STRING, c3, ItemVisual.NWayVisualRotation::z, b4::z);
+        ops.object(m5, b4::build, b1::nWayVisualRotation);
+        ops.object(m2, b1::build, b::geometry);
+        ops.encodeOnly("geometry", (ctx, out) -> {
             ItemVisual.VisualGeometry v6 = c.geometry();
             if (v6.culling() == null) {
                 out.put("minecraft:item_visual.geometryDescription.culling", "");
@@ -121,6 +119,6 @@ public final class ItemVisualCodec {
             Transforms.itemVisualBoneVisibility(ctx, out, v6);
             Transforms.itemVisualUvLock(ctx, out, v6);
         });
-        io.oneWay("material_instances", (ctx, out) -> Transforms.materialInstancesPacked(ctx, out, c));
+        ops.encodeOnly("material_instances", (ctx, out) -> Transforms.materialInstancesPacked(ctx, out, c));
     }
 }

@@ -3,8 +3,11 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component.item;
 
-import dev.opencollab.paletter.internal.component.Io;
-import dev.opencollab.paletter.internal.component.Leaf;
+import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
+import static dev.opencollab.paletter.internal.component.Condition.*;
+
+import dev.opencollab.paletter.internal.component.Codec;
+import dev.opencollab.paletter.internal.component.Ops;
 import dev.opencollab.paletter.item.component.Durability;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -19,17 +22,17 @@ public final class DurabilityCodec {
     }
 
     /**
-     * Writes the component ({@code c}) or reads it ({@code c} null): {@link Io}.
+     * Encodes the component ({@code c}) or decodes it ({@code c} null): {@link Ops}.
      */
-    public static @Nullable Durability describe(@NonNull Io io, @Nullable Durability c) {
+    public static @Nullable Durability describe(@NonNull Ops ops, @Nullable Durability c) {
         Durability.Builder b = Durability.builder();
         Durability.DamageChance c0 = c == null ? null : c.damageChance();
         Durability.DamageChance.Builder b1 = Durability.DamageChance.builder();
-        int m2 = io.mark();
-        io.field("minecraft:durability.damage_chance.max", Leaf.integer("int"), c0, Durability.DamageChance::max, b1::max);
-        io.field("minecraft:durability.damage_chance.min", Leaf.integer("int"), c0, Durability.DamageChance::min, b1::min);
-        io.object(m2, b1::build, b::damageChance);
-        io.field("minecraft:durability.max_durability", Leaf.integer("int"), c, Durability::maxDurability, b::maxDurability);
-        return io.result(c, b::build);
+        int m2 = ops.mark();
+        ops.field("minecraft:durability.damage_chance.max", Codec.INT, c0, Durability.DamageChance::max, b1::max);
+        ops.field("minecraft:durability.damage_chance.min", Codec.INT, c0, Durability.DamageChance::min, b1::min);
+        ops.object(m2, b1::build, b::damageChance);
+        ops.field("minecraft:durability.max_durability", Codec.INT, c, Durability::maxDurability, b::maxDurability);
+        return ops.build(c, b::build);
     }
 }

@@ -9,14 +9,14 @@ import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
-/** The writing {@link Io}: puts each leaf of a component into its node. Not API. */
-public final class WireWriter implements Io {
+/** The encoding {@link Ops}: puts each leaf of a component into its node. Not API. */
+public final class EncoderOps implements Ops {
     private final WireContext ctx;
     private final WireNode out;
     /** The component, for reports. */
     private final String component;
 
-    public WireWriter(@NonNull WireContext ctx, @NonNull WireNode out, @NonNull String component) {
+    public EncoderOps(@NonNull WireContext ctx, @NonNull WireNode out, @NonNull String component) {
         this.ctx = ctx;
         this.out = out;
         this.component = component;
@@ -28,34 +28,34 @@ public final class WireWriter implements Io {
     }
 
     @Override
-    public boolean reading() {
+    public boolean decoding() {
         return false;
     }
 
     @Override
-    public <T, V> void field(@NonNull String path, @NonNull Leaf<V> leaf, @Nullable T c, @NonNull Function<T, ? extends V> get,
+    public <T, V> void field(@NonNull String path, @NonNull Codec<V> codec, @Nullable T c, @NonNull Function<T, ? extends V> get,
                              @NonNull Consumer<? super V> set) {
-        Object nbt = nbt(path, leaf, c, get);
+        Object nbt = encode(path, codec, c, get);
         if (nbt != null) {
             out.put(path, nbt);
         }
     }
 
     @Override
-    public <T, V> void own(@NonNull String path, @NonNull Leaf<V> leaf, @Nullable T c, @NonNull Function<T, ? extends V> get,
+    public <T, V> void own(@NonNull String path, @NonNull Codec<V> codec, @Nullable T c, @NonNull Function<T, ? extends V> get,
                            @NonNull Consumer<? super V> set) {
-        Object nbt = nbt(path, leaf, c, get);
+        Object nbt = encode(path, codec, c, get);
         if (nbt != null) {
             out.own(path, nbt);
         }
     }
 
-    private <T, V> @Nullable Object nbt(String path, Leaf<V> leaf, @Nullable T c, Function<T, ? extends V> get) {
+    private <T, V> @Nullable Object encode(String path, Codec<V> codec, @Nullable T c, Function<T, ? extends V> get) {
         V value = c == null ? null : get.apply(c);
         if (value == null) {
             return null;
         }
-        Object nbt = leaf.write(value);
+        Object nbt = codec.resolve(this).encode(value);
         if (nbt == null) {
             ctx.drop(component, path + " has no known wire value for " + value);
         }
@@ -78,10 +78,14 @@ public final class WireWriter implements Io {
 
     @Override
     public <T, E> void list(@NonNull String path, @Nullable T c, @NonNull Function<T, List<E>> get, @NonNull Consumer<List<E>> set,
-                            @NonNull BiFunction<Io, E, E> element) {
+                            @NonNull BiFunction<Ops, E, E> element) {
+        List<E> list = c == null ? null : get.apply(c);
+        if (list == null) {
+            return;
+        }
         out.list(path);
-        for (E e : get.apply(c)) {
-            element.apply(new WireWriter(ctx, out.element(path), component), e);
+        for (E e : list) {
+            element.apply(new EncoderOps(ctx, out.element(path), component), e);
         }
     }
 
@@ -91,17 +95,17 @@ public final class WireWriter implements Io {
     }
 
     @Override
-    public void derive(@NonNull Writes writes) {
-        writes.write(ctx, out);
+    public void derived(@NonNull Encode encode) {
+        encode.encode(ctx, out);
     }
 
     @Override
-    public void oneWay(@NonNull String what, @NonNull Writes writes) {
-        writes.write(ctx, out);
+    public void encodeOnly(@NonNull String what, @NonNull Encode encode) {
+        encode.encode(ctx, out);
     }
 
     @Override
-    public <T> T result(@Nullable T c, @NonNull Supplier<T> build) {
+    public <T> T build(@Nullable T c, @NonNull Supplier<T> build) {
         return c;
     }
 }

@@ -3,8 +3,11 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component.item;
 
-import dev.opencollab.paletter.internal.component.Io;
-import dev.opencollab.paletter.internal.component.Leaf;
+import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
+import static dev.opencollab.paletter.internal.component.Condition.*;
+
+import dev.opencollab.paletter.internal.component.Codec;
+import dev.opencollab.paletter.internal.component.Ops;
 import dev.opencollab.paletter.internal.component.Wire;
 import dev.opencollab.paletter.internal.component.WireNode;
 import dev.opencollab.paletter.item.component.Digger;
@@ -21,11 +24,11 @@ public final class DiggerCodec {
     }
 
     /**
-     * Writes the component ({@code c}) or reads it ({@code c} null): {@link Io}.
+     * Encodes the component ({@code c}) or decodes it ({@code c} null): {@link Ops}.
      */
-    public static @Nullable Digger describe(@NonNull Io io, @Nullable Digger c) {
+    public static @Nullable Digger describe(@NonNull Ops ops, @Nullable Digger c) {
         Digger.Builder b = Digger.builder();
-        io.oneWay("destroy_speeds", (ctx, out) -> {
+        ops.encodeOnly("destroy_speeds", (ctx, out) -> {
             out.list("minecraft:digger.destroy_speeds");
             for (Digger.DestroySpeeds e0 : c.destroySpeeds()) {
                 WireNode n1 = out.element("minecraft:digger.destroy_speeds");
@@ -40,7 +43,7 @@ public final class DiggerCodec {
                 n1.put("speed", Wire.toInt(e0.speed()));
             }
         });
-        io.field("minecraft:digger.use_efficiency", Leaf.BOOL, c, Digger::useEfficiency, b::useEfficiency);
-        return io.result(c, b::build);
+        ops.field("minecraft:digger.use_efficiency", Codec.BOOL, c, Digger::useEfficiency, b::useEfficiency);
+        return ops.build(c, b::build);
     }
 }

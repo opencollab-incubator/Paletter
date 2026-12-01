@@ -3,8 +3,11 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component.item;
 
-import dev.opencollab.paletter.internal.component.Io;
-import dev.opencollab.paletter.internal.component.Leaf;
+import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
+import static dev.opencollab.paletter.internal.component.Condition.*;
+
+import dev.opencollab.paletter.internal.component.Codec;
+import dev.opencollab.paletter.internal.component.Ops;
 import dev.opencollab.paletter.item.component.StorageWeightLimit;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -19,12 +22,12 @@ public final class StorageWeightLimitCodec {
     }
 
     /**
-     * Writes the component ({@code c}) or reads it ({@code c} null): {@link Io}.
+     * Encodes the component ({@code c}) or decodes it ({@code c} null): {@link Ops}.
      */
-    public static @Nullable StorageWeightLimit describe(@NonNull Io io,
+    public static @Nullable StorageWeightLimit describe(@NonNull Ops ops,
             @Nullable StorageWeightLimit c) {
         StorageWeightLimit.Builder b = StorageWeightLimit.builder();
-        io.field("minecraft:storage_weight_limit.max_weight_limit", Leaf.integer("int"), c, StorageWeightLimit::maxWeightLimit, b::maxWeightLimit);
-        return io.result(c, b::build);
+        ops.field("minecraft:storage_weight_limit.max_weight_limit", Codec.INT, c, StorageWeightLimit::maxWeightLimit, b::maxWeightLimit);
+        return ops.build(c, b::build);
     }
 }

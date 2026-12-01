@@ -3,9 +3,12 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component.block;
 
+import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
+import static dev.opencollab.paletter.internal.component.Condition.*;
+
 import dev.opencollab.paletter.block.component.CollisionBox;
 import dev.opencollab.paletter.internal.component.HandCodecs;
-import dev.opencollab.paletter.internal.component.Io;
+import dev.opencollab.paletter.internal.component.Ops;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
@@ -19,11 +22,11 @@ public final class CollisionBoxCodec {
     }
 
     /**
-     * Writes the component ({@code c}) or reads it ({@code c} null): {@link Io}.
+     * Encodes the component ({@code c}) or decodes it ({@code c} null): {@link Ops}.
      */
-    public static @Nullable CollisionBox describe(@NonNull Io io, @Nullable CollisionBox c) {
+    public static @Nullable CollisionBox describe(@NonNull Ops ops, @Nullable CollisionBox c) {
         CollisionBox.Builder b = CollisionBox.builder();
-        HandCodecs.collisionBox(io, c, b);
-        return io.result(c, b::build);
+        HandCodecs.collisionBox(ops, c, b);
+        return ops.build(c, b::build);
     }
 }

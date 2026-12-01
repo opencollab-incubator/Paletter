@@ -30,24 +30,24 @@ public final class TraitWire {
     public static void write(@NonNull BlockTrait component, @NonNull WireContext ctx,
             @NonNull WireNode out) {
         switch (component) {
-            case Connection c -> ConnectionCodec.describe(new WireWriter(ctx, out, Connection.NAME), c);
-            case MultiBlock c -> MultiBlockCodec.describe(new WireWriter(ctx, out, MultiBlock.NAME), c);
-            case PlacementDirection c -> PlacementDirectionCodec.describe(new WireWriter(ctx, out, PlacementDirection.NAME), c);
-            case PlacementPosition c -> PlacementPositionCodec.describe(new WireWriter(ctx, out, PlacementPosition.NAME), c);
+            case Connection c -> ConnectionCodec.describe(new EncoderOps(ctx, out, Connection.NAME), c);
+            case MultiBlock c -> MultiBlockCodec.describe(new EncoderOps(ctx, out, MultiBlock.NAME), c);
+            case PlacementDirection c -> PlacementDirectionCodec.describe(new EncoderOps(ctx, out, PlacementDirection.NAME), c);
+            case PlacementPosition c -> PlacementPositionCodec.describe(new EncoderOps(ctx, out, PlacementPosition.NAME), c);
             default -> throw new IllegalArgumentException(component.toString());
         }
     }
 
     /**
-     * Reads a component back from what BDS sent ({@link WireReader}); null for a name without a codec or a value
+     * Reads a component back from what BDS sent ({@link DecoderOps}); null for a name without a codec or a value
      * that does not build (the reader says why).
      */
-    public static @Nullable BlockTrait read(@NonNull String name, @NonNull WireReader io) {
+    public static @Nullable BlockTrait read(@NonNull String name, @NonNull DecoderOps ops) {
         return switch (name) {
-            case Connection.NAME -> ConnectionCodec.describe(io, null);
-            case MultiBlock.NAME -> MultiBlockCodec.describe(io, null);
-            case PlacementDirection.NAME -> PlacementDirectionCodec.describe(io, null);
-            case PlacementPosition.NAME -> PlacementPositionCodec.describe(io, null);
+            case Connection.NAME -> ConnectionCodec.describe(ops, null);
+            case MultiBlock.NAME -> MultiBlockCodec.describe(ops, null);
+            case PlacementDirection.NAME -> PlacementDirectionCodec.describe(ops, null);
+            case PlacementPosition.NAME -> PlacementPositionCodec.describe(ops, null);
             default -> null;
         } ;
     }

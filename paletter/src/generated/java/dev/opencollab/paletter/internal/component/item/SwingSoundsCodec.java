@@ -3,8 +3,11 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component.item;
 
-import dev.opencollab.paletter.internal.component.Io;
-import dev.opencollab.paletter.internal.component.Leaf;
+import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
+import static dev.opencollab.paletter.internal.component.Condition.*;
+
+import dev.opencollab.paletter.internal.component.Codec;
+import dev.opencollab.paletter.internal.component.Ops;
 import dev.opencollab.paletter.item.component.SwingSounds;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -19,28 +22,28 @@ public final class SwingSoundsCodec {
     }
 
     /**
-     * Writes the component ({@code c}) or reads it ({@code c} null): {@link Io}.
+     * Encodes the component ({@code c}) or decodes it ({@code c} null): {@link Ops}.
      */
-    public static @Nullable SwingSounds describe(@NonNull Io io, @Nullable SwingSounds c) {
+    public static @Nullable SwingSounds describe(@NonNull Ops ops, @Nullable SwingSounds c) {
         SwingSounds.Builder b = SwingSounds.builder();
-        io.field("minecraft:swing_sounds.attack_critical_hit", Leaf.STRING, c, SwingSounds::attackCriticalHit, b::attackCriticalHit);
-        io.derive((ctx, out) -> {
+        ops.field("minecraft:swing_sounds.attack_critical_hit", Codec.STRING, c, SwingSounds::attackCriticalHit, b::attackCriticalHit);
+        ops.derived((ctx, out) -> {
             if (c.attackCriticalHit() == null) {
                 out.remove("minecraft:swing_sounds.attack_critical_hit");
             }
         });
-        io.field("minecraft:swing_sounds.attack_hit", Leaf.STRING, c, SwingSounds::attackHit, b::attackHit);
-        io.derive((ctx, out) -> {
+        ops.field("minecraft:swing_sounds.attack_hit", Codec.STRING, c, SwingSounds::attackHit, b::attackHit);
+        ops.derived((ctx, out) -> {
             if (c.attackHit() == null) {
                 out.remove("minecraft:swing_sounds.attack_hit");
             }
         });
-        io.field("minecraft:swing_sounds.attack_miss", Leaf.STRING, c, SwingSounds::attackMiss, b::attackMiss);
-        io.derive((ctx, out) -> {
+        ops.field("minecraft:swing_sounds.attack_miss", Codec.STRING, c, SwingSounds::attackMiss, b::attackMiss);
+        ops.derived((ctx, out) -> {
             if (c.attackMiss() == null) {
                 out.remove("minecraft:swing_sounds.attack_miss");
             }
         });
-        return io.result(c, b::build);
+        return ops.build(c, b::build);
     }
 }

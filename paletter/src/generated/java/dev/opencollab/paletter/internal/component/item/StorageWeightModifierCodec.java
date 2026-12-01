@@ -3,8 +3,11 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component.item;
 
-import dev.opencollab.paletter.internal.component.Io;
-import dev.opencollab.paletter.internal.component.Leaf;
+import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
+import static dev.opencollab.paletter.internal.component.Condition.*;
+
+import dev.opencollab.paletter.internal.component.Codec;
+import dev.opencollab.paletter.internal.component.Ops;
 import dev.opencollab.paletter.item.component.StorageWeightModifier;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -19,12 +22,12 @@ public final class StorageWeightModifierCodec {
     }
 
     /**
-     * Writes the component ({@code c}) or reads it ({@code c} null): {@link Io}.
+     * Encodes the component ({@code c}) or decodes it ({@code c} null): {@link Ops}.
      */
-    public static @Nullable StorageWeightModifier describe(@NonNull Io io,
+    public static @Nullable StorageWeightModifier describe(@NonNull Ops ops,
             @Nullable StorageWeightModifier c) {
         StorageWeightModifier.Builder b = StorageWeightModifier.builder();
-        io.field("minecraft:storage_weight_modifier.weight_in_storage_item", Leaf.integer("int"), c, StorageWeightModifier::weightInStorageItem, b::weightInStorageItem);
-        return io.result(c, b::build);
+        ops.field("minecraft:storage_weight_modifier.weight_in_storage_item", Codec.INT, c, StorageWeightModifier::weightInStorageItem, b::weightInStorageItem);
+        return ops.build(c, b::build);
     }
 }

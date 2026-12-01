@@ -14,6 +14,12 @@ import org.cloudburstmc.nbt.NbtMap;
 import java.util.ArrayList;
 import java.util.List;
 
+import static dev.opencollab.paletter.internal.component.ComponentIndex.V26_40;
+import static dev.opencollab.paletter.internal.component.ComponentIndex.V26_60;
+import static dev.opencollab.paletter.internal.component.ComponentIndex.V26_70;
+import static dev.opencollab.paletter.internal.component.Condition.experiment;
+import static dev.opencollab.paletter.internal.component.Condition.since;
+import static dev.opencollab.paletter.internal.component.Condition.until;
 import static dev.opencollab.paletter.internal.component.Transforms.BOX_LIMIT;
 import static dev.opencollab.paletter.internal.component.Transforms.BOX_MAX;
 import static dev.opencollab.paletter.internal.component.Transforms.BOX_MIN;
@@ -25,9 +31,10 @@ import static dev.opencollab.paletter.internal.component.Transforms.VOXEL_SHAPE_
 
 /**
  * The hand codecs: the hand transforms whose logic is not per field, written both ways in one method each
- * ({@code name(Io io, C c, C.Builder b)}, called by the generated codecs by name, {@code HandTransforms.CODECS}). Each
- * keeps the evidence of the transform it replaces ({@link Transforms} has the Javadoc). What only one direction has is
- * marked: {@code io.writing()} for a check that leaves the value out, {@code io.derive} for a report.
+ ({@code name(Ops ops, C c, C.Builder b)}, called by the generated codecs by name, {@code HandTransforms.CODECS}). Each
+ * keeps the evidence of the transform it replaces ({@link Transforms} has the Javadoc). Versions and experiments are
+ * {@link Condition}s; what only one direction has is marked: {@code ops.encoding()} for a check that leaves the value out,
+ * {@code ops.derived} for a report.
  */
 public final class HandCodecs {
     private HandCodecs() {
@@ -37,6 +44,11 @@ public final class HandCodecs {
 
     private static final String BOX = "minecraft:collision_box.";
     private static final String[] BOUNDS = {"minX", "maxX", "minY", "maxY", "minZ", "maxZ"};
+    /** BDS mirrors the boxes of origin and size on x from 26.60 on. */
+    private static final Condition MIRRORED_X = since(V26_60);
+    /** The 1.26.70 form: {@code shape} and {@code useVoxelShapes}. */
+    private static final Condition VOXEL_FORM = since(V26_70);
+    private static final Condition WITH_VOXEL_SHAPES = VOXEL_FORM.and(experiment(VOXEL_SHAPES));
 
     /**
      * {@code minecraft:collision_box} ({@link Transforms#collisionBox} has the forms and the evidence). The boxes are six
@@ -44,26 +56,23 @@ public final class HandCodecs {
      * origin and size back, which a box of min and max writes alike from 26.60 on. The form is the wire's: a shape, the
      * boolean (no boxes), or the boxes.
      */
-    public static void collisionBox(@NonNull Io io, @Nullable CollisionBox c, CollisionBox.@NonNull Builder b) {
-        boolean newer = io.protocol() >= ComponentIndex.V26_70;
-        boolean voxelShapes = newer && io.experiment(VOXEL_SHAPES);
-        boolean mirrorX = io.protocol() >= ComponentIndex.V26_60;
-        if (io.writing() && !sendable(io.ctx(), c, newer, voxelShapes)) {
+    public static void collisionBox(@NonNull Ops ops, @Nullable CollisionBox c, CollisionBox.@NonNull Builder b) {
+        boolean voxelShapes = ops.holds(WITH_VOXEL_SHAPES);
+        boolean mirrorX = ops.holds(MIRRORED_X);
+        if (ops.encoding() && !sendable(ops.ctx(), c, ops.holds(VOXEL_FORM), voxelShapes)) {
             return;
         }
-        // Reading collects the wire and picks the form at the end
+        // Decoding collects the wire and picks the form at the end
         Boolean[] enabled = {null};
         List<CollisionBox.Entry> boxes = new ArrayList<>();
         String[] shape = {null};
         Boolean[] useVoxelShapes = {null};
-        io.list(BOX + "boxes", c, x -> x.enabled() == null ? x.boxes() : List.of(), boxes::addAll, (e, box) -> box(e, box, mirrorX));
-        io.field(BOX + "enabled", Leaf.BOOL, c, x -> x.enabled() == null || x.enabled(), v -> enabled[0] = v);
-        if (newer) {
-            io.field(BOX + "shape", Leaf.STRING, c, x -> x.shape() == null ? "" : x.shape(), v -> shape[0] = v);
-            io.field(BOX + "useVoxelShapes", Leaf.BOOL, c, x -> x.shape() != null || voxelShapes && !(x.enabled() == null && x.boxes().isEmpty()),
-                v -> useVoxelShapes[0] = v);
-        }
-        if (io.reading()) {
+        ops.list(BOX + "boxes", c, x -> x.enabled() == null ? x.boxes() : List.of(), boxes::addAll, (e, box) -> box(e, box, mirrorX));
+        ops.field(BOX + "enabled", Codec.BOOL, c, x -> x.enabled() == null || x.enabled(), v -> enabled[0] = v);
+        ops.field(BOX + "shape", Codec.STRING, c, x -> x.shape() == null ? "" : x.shape(), v -> shape[0] = v, VOXEL_FORM);
+        ops.field(BOX + "useVoxelShapes", Codec.BOOL, c, x -> x.shape() != null || voxelShapes && !(x.enabled() == null && x.boxes().isEmpty()),
+            v -> useVoxelShapes[0] = v, VOXEL_FORM);
+        if (ops.decoding()) {
             if (shape[0] != null && !shape[0].isEmpty()) {
                 b.shape(shape[0]);
             } else if (!boxes.isEmpty()) {
@@ -76,13 +85,13 @@ public final class HandCodecs {
     }
 
     /** One box: its six bounds, both ways. */
-    private static CollisionBox.Entry box(Io io, CollisionBox.@Nullable Entry box, boolean mirrorX) {
+    private static CollisionBox.Entry box(Ops ops, CollisionBox.@Nullable Entry box, boolean mirrorX) {
         float[] bounds = box == null ? new float[6] : bounds(box, mirrorX);
         for (int i = 0; i < BOUNDS.length; i++) {
             int k = i;
-            io.field(BOUNDS[i], Leaf.decimal("float"), bounds, a -> a[k], v -> bounds[k] = v);
+            ops.field(BOUNDS[i], Codec.FLOAT, bounds, a -> a[k], v -> bounds[k] = v);
         }
-        return io.result(box, () -> fromBounds(bounds, mirrorX));
+        return ops.build(box, () -> fromBounds(bounds, mirrorX));
     }
 
     /**
@@ -168,8 +177,8 @@ public final class HandCodecs {
      * {@code base_time_to_destroy} at 1.26.70 (api.json {@code newerFormatKeys}): both are the API's field, the wire does
      * not see the rename. Writing leaves out an entry without an item BDS knows, so reading gives the kept entries.
      */
-    public static void destructibleByMining(@NonNull Io io, @Nullable DestructibleByMining c, DestructibleByMining.@NonNull Builder b) {
-        io.field("minecraft:destructible_by_mining.value", Leaf.decimal("float"), c,
+    public static void destructibleByMining(@NonNull Ops ops, @Nullable DestructibleByMining c, DestructibleByMining.@NonNull Builder b) {
+        ops.field("minecraft:destructible_by_mining.value", Codec.FLOAT, c,
             x -> Boolean.FALSE.equals(x.enabled()) ? -1f : Boolean.TRUE.equals(x.enabled()) ? 0f : x.secondsToDestroy(),
             v -> {
                 if (v == -1f) {
@@ -178,8 +187,8 @@ public final class HandCodecs {
                     b.secondsToDestroy(v);
                 }
             });
-        if (io.reading() || c.itemSpecificSpeeds() != null && !c.itemSpecificSpeeds().isEmpty()) {
-            io.list("minecraft:destructible_by_mining.item_specific_speeds", c, x -> knownItems(io.ctx(), x.itemSpecificSpeeds()),
+        if (ops.decoding() || c.itemSpecificSpeeds() != null && !c.itemSpecificSpeeds().isEmpty()) {
+            ops.list("minecraft:destructible_by_mining.item_specific_speeds", c, x -> knownItems(ops.ctx(), x.itemSpecificSpeeds()),
                 b::itemSpecificSpeeds, HandCodecs::itemSpecificSpeed);
         }
     }
@@ -189,12 +198,12 @@ public final class HandCodecs {
         return speeds.stream().filter(s -> s.item() != null && !(Wire.namespaced(s.item()).startsWith("minecraft:") && !ctx.registry().itemExists(s.item()))).toList();
     }
 
-    private static DestructibleByMining.ItemSpecificSpeeds itemSpecificSpeed(Io io, DestructibleByMining.@Nullable ItemSpecificSpeeds s) {
+    private static DestructibleByMining.ItemSpecificSpeeds itemSpecificSpeed(Ops ops, DestructibleByMining.@Nullable ItemSpecificSpeeds s) {
         DestructibleByMining.ItemSpecificSpeeds.Builder b = DestructibleByMining.ItemSpecificSpeeds.builder();
-        io.field("destroy_speed", Leaf.decimal("float"), s, DestructibleByMining.ItemSpecificSpeeds::destroySpeed, b::destroySpeed);
-        io.field("item.Name", Leaf.STRING, s, x -> Wire.namespaced(x.item()), b::item);
-        io.constant("item.Aux", (short) 32767);
-        return io.result(s, b::build);
+        ops.field("destroy_speed", Codec.FLOAT, s, DestructibleByMining.ItemSpecificSpeeds::destroySpeed, b::destroySpeed);
+        ops.field("item.Name", Codec.STRING, s, x -> Wire.namespaced(x.item()), b::item);
+        ops.constant("item.Aux", (short) 32767);
+        return ops.build(s, b::build);
     }
 
     // ---- repairable (item descriptor list) ---------------------------------------------------------------------------
@@ -208,9 +217,8 @@ public final class HandCodecs {
      * amount a float or Molang). Unknown items are reported and sent, as BDS does. The Molang of the amount is the shape
      * change of BDS 1.26.36.1 (a compound {@code {expression, version}}) to 1.26.45.1 (a string): {@link #repairAmount}.
      */
-    public static void itemDescriptorList(@NonNull Io io, @Nullable Repairable c, Repairable.@NonNull Builder b) {
-        boolean compound = io.protocol() < ComponentIndex.V26_40;
-        io.derive((ctx, out) -> {
+    public static void itemDescriptorList(@NonNull Ops ops, @Nullable Repairable c, Repairable.@NonNull Builder b) {
+        ops.derived((ctx, out) -> {
             for (Repairable.RepairItems entry : c.repairItems()) {
                 if (entry.items() instanceof ItemsOrTags.Items items) {
                     items.value().stream().filter(item -> !ctx.registry().itemExists(item)).forEach(item -> ctx.changed(Repairable.NAME,
@@ -218,21 +226,21 @@ public final class HandCodecs {
                 }
             }
         });
-        io.list("minecraft:repairable.repair_items", c, Repairable::repairItems, b::repairItems, (e, entry) -> repairItem(e, entry, compound));
+        ops.list("minecraft:repairable.repair_items", c, Repairable::repairItems, b::repairItems, HandCodecs::repairItem);
     }
 
-    private static Repairable.RepairItems repairItem(Io io, Repairable.@Nullable RepairItems entry, boolean compound) {
+    private static Repairable.RepairItems repairItem(Ops ops, Repairable.@Nullable RepairItems entry) {
         Repairable.RepairItems.Builder b = Repairable.RepairItems.builder();
-        io.list("items", entry, x -> descriptors(x.items()), list -> b.items(itemsOf(list)), HandCodecs::descriptor);
-        io.field("repair_amount", repairAmount(compound), entry, x -> tooNew(io, x.repairAmount()), b::repairAmount);
-        return io.result(entry, b::build);
+        ops.list("items", entry, x -> descriptors(x.items()), list -> b.items(itemsOf(list)), HandCodecs::descriptor);
+        ops.field("repair_amount", REPAIR_AMOUNT, entry, x -> tooNew(ops, x.repairAmount()), b::repairAmount);
+        return ops.build(entry, b::build);
     }
 
-    private static Descriptor descriptor(Io io, @Nullable Descriptor d) {
+    private static Descriptor descriptor(Ops ops, @Nullable Descriptor d) {
         String[] read = {null, null};
-        io.field("name", Leaf.STRING, d, Descriptor::name, v -> read[0] = v);
-        io.field("tags", Leaf.STRING, d, Descriptor::tags, v -> read[1] = v);
-        return io.result(d, () -> new Descriptor(read[0], read[1]));
+        ops.field("name", Codec.STRING, d, Descriptor::name, v -> read[0] = v);
+        ops.field("tags", Codec.STRING, d, Descriptor::tags, v -> read[1] = v);
+        return ops.build(d, () -> new Descriptor(read[0], read[1]));
     }
 
     private static List<Descriptor> descriptors(ItemsOrTags items) {
@@ -254,9 +262,9 @@ public final class HandCodecs {
      * An expression whose version is past the newest Molang version is sent as the fixed amount 0.0 (every captured build):
      * one way, reading gives the fixed amount.
      */
-    private static @Nullable RepairAmount tooNew(Io io, @Nullable RepairAmount amount) {
+    private static @Nullable RepairAmount tooNew(Ops ops, @Nullable RepairAmount amount) {
         if (amount instanceof RepairAmount.Expression e && e.value().version() != null && e.value().version() > ComponentIndex.molangVersion(null)) {
-            io.ctx().changed(Repairable.NAME, "repair_amount " + e.value().expression() + ": version " + e.value().version()
+            ops.ctx().changed(Repairable.NAME, "repair_amount " + e.value().expression() + ": version " + e.value().version()
                 + " is past the newest Molang version " + ComponentIndex.molangVersion(null) + ", which BDS sends as the amount 0.0");
             return new RepairAmount.Fixed(0f);
         }
@@ -267,10 +275,12 @@ public final class HandCodecs {
      * The repair amount: a float for a number; for Molang a string, or before 26.40 a compound {@code {expression, version}}
      * with version 0 for an expression without one and -1 for an empty expression.
      */
-    static Leaf<RepairAmount> repairAmount(boolean compound) {
-        return new Leaf<>() {
+    static final Codec<RepairAmount> REPAIR_AMOUNT = Codec.versioned(until(V26_40), repairAmount(true), repairAmount(false));
+
+    private static Codec<RepairAmount> repairAmount(boolean compound) {
+        return new Codec<>() {
             @Override
-            public Object write(@NonNull RepairAmount amount) {
+            public Object encode(@NonNull RepairAmount amount) {
                 return switch (amount) {
                     case RepairAmount.Fixed fixed -> fixed.value();
                     case RepairAmount.Expression e when compound -> {
@@ -284,14 +294,15 @@ public final class HandCodecs {
             }
 
             @Override
-            public RepairAmount read(@NonNull Object nbt) {
+            public RepairAmount decode(@NonNull Object nbt) {
                 return switch (nbt) {
                     case Float f -> new RepairAmount.Fixed(f);
                     case String s -> new RepairAmount.Expression(Molang.of(s));
                     case NbtMap m -> {
                         String expression = m.getString("expression");
                         short version = m.getShort("version");
-                        yield new RepairAmount.Expression(version <= 0 ? Molang.of(expression) : Molang.of(expression, version));
+                        // 0 is an expression without a version; any other version is its own (repairable_60 of BDS 1.26.36.1 keeps -1)
+                        yield new RepairAmount.Expression(version == 0 || expression.isEmpty() ? Molang.of(expression) : Molang.of(expression, version));
                     }
                     default -> null;
                 };

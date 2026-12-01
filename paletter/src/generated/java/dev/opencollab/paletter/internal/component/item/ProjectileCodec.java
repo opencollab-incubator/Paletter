@@ -3,8 +3,11 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component.item;
 
-import dev.opencollab.paletter.internal.component.Io;
-import dev.opencollab.paletter.internal.component.Leaf;
+import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
+import static dev.opencollab.paletter.internal.component.Condition.*;
+
+import dev.opencollab.paletter.internal.component.Codec;
+import dev.opencollab.paletter.internal.component.Ops;
 import dev.opencollab.paletter.internal.component.Wire;
 import dev.opencollab.paletter.item.component.Projectile;
 import org.checkerframework.checker.nullness.qual.NonNull;
@@ -20,14 +23,14 @@ public final class ProjectileCodec {
     }
 
     /**
-     * Writes the component ({@code c}) or reads it ({@code c} null): {@link Io}.
+     * Encodes the component ({@code c}) or decodes it ({@code c} null): {@link Ops}.
      */
-    public static @Nullable Projectile describe(@NonNull Io io, @Nullable Projectile c) {
+    public static @Nullable Projectile describe(@NonNull Ops ops, @Nullable Projectile c) {
         Projectile.Builder b = Projectile.builder();
-        io.field("minecraft:projectile.minimum_critical_power", Leaf.decimal("float"), c, Projectile::minimumCriticalPower, b::minimumCriticalPower);
-        io.oneWay("projectile_entity", (ctx, out) -> {
+        ops.field("minecraft:projectile.minimum_critical_power", Codec.FLOAT, c, Projectile::minimumCriticalPower, b::minimumCriticalPower);
+        ops.encodeOnly("projectile_entity", (ctx, out) -> {
             out.put("minecraft:projectile.projectile_entity", "" + Wire.namespaced(String.valueOf(c.projectileEntity())) + "<>");
         });
-        return io.result(c, b::build);
+        return ops.build(c, b::build);
     }
 }

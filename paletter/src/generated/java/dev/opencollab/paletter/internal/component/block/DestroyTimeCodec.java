@@ -3,8 +3,11 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component.block;
 
+import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
+import static dev.opencollab.paletter.internal.component.Condition.*;
+
 import dev.opencollab.paletter.block.component.DestroyTime;
-import dev.opencollab.paletter.internal.component.Io;
+import dev.opencollab.paletter.internal.component.Ops;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
@@ -18,11 +21,11 @@ public final class DestroyTimeCodec {
     }
 
     /**
-     * Writes the component ({@code c}) or reads it ({@code c} null): {@link Io}.
+     * Encodes the component ({@code c}) or decodes it ({@code c} null): {@link Ops}.
      */
-    public static @Nullable DestroyTime describe(@NonNull Io io, @Nullable DestroyTime c) {
+    public static @Nullable DestroyTime describe(@NonNull Ops ops, @Nullable DestroyTime c) {
         DestroyTime.Builder b = DestroyTime.builder();
-        io.drop(DestroyTime.NAME, "is not sent to clients (BDS: rejected)");
-        return io.result(c, b::build);
+        ops.drop(DestroyTime.NAME, "is not sent to clients (BDS: rejected)");
+        return ops.build(c, b::build);
     }
 }

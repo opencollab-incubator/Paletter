@@ -3,8 +3,11 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component.item;
 
-import dev.opencollab.paletter.internal.component.Io;
-import dev.opencollab.paletter.internal.component.Leaf;
+import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
+import static dev.opencollab.paletter.internal.component.Condition.*;
+
+import dev.opencollab.paletter.internal.component.Codec;
+import dev.opencollab.paletter.internal.component.Ops;
 import dev.opencollab.paletter.item.component.ThrowableItem;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -19,16 +22,16 @@ public final class ThrowableItemCodec {
     }
 
     /**
-     * Writes the component ({@code c}) or reads it ({@code c} null): {@link Io}.
+     * Encodes the component ({@code c}) or decodes it ({@code c} null): {@link Ops}.
      */
-    public static @Nullable ThrowableItem describe(@NonNull Io io, @Nullable ThrowableItem c) {
+    public static @Nullable ThrowableItem describe(@NonNull Ops ops, @Nullable ThrowableItem c) {
         ThrowableItem.Builder b = ThrowableItem.builder();
-        io.field("minecraft:throwable.do_swing_animation", Leaf.BOOL, c, ThrowableItem::doSwingAnimation, b::doSwingAnimation);
-        io.field("minecraft:throwable.launch_power_scale", Leaf.decimal("float"), c, ThrowableItem::launchPowerScale, b::launchPowerScale);
-        io.field("minecraft:throwable.max_draw_duration", Leaf.decimal("float"), c, ThrowableItem::maxDrawDuration, b::maxDrawDuration);
-        io.field("minecraft:throwable.max_launch_power", Leaf.decimal("float"), c, ThrowableItem::maxLaunchPower, b::maxLaunchPower);
-        io.field("minecraft:throwable.min_draw_duration", Leaf.decimal("float"), c, ThrowableItem::minDrawDuration, b::minDrawDuration);
-        io.field("minecraft:throwable.scale_power_by_draw_duration", Leaf.BOOL, c, ThrowableItem::scalePowerByDrawDuration, b::scalePowerByDrawDuration);
-        return io.result(c, b::build);
+        ops.field("minecraft:throwable.do_swing_animation", Codec.BOOL, c, ThrowableItem::doSwingAnimation, b::doSwingAnimation);
+        ops.field("minecraft:throwable.launch_power_scale", Codec.FLOAT, c, ThrowableItem::launchPowerScale, b::launchPowerScale);
+        ops.field("minecraft:throwable.max_draw_duration", Codec.FLOAT, c, ThrowableItem::maxDrawDuration, b::maxDrawDuration);
+        ops.field("minecraft:throwable.max_launch_power", Codec.FLOAT, c, ThrowableItem::maxLaunchPower, b::maxLaunchPower);
+        ops.field("minecraft:throwable.min_draw_duration", Codec.FLOAT, c, ThrowableItem::minDrawDuration, b::minDrawDuration);
+        ops.field("minecraft:throwable.scale_power_by_draw_duration", Codec.BOOL, c, ThrowableItem::scalePowerByDrawDuration, b::scalePowerByDrawDuration);
+        return ops.build(c, b::build);
     }
 }

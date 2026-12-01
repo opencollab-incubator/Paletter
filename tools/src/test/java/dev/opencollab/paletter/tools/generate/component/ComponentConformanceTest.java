@@ -18,7 +18,7 @@ import dev.opencollab.paletter.data.DataVersion;
 import dev.opencollab.paletter.internal.component.BlockCompiler;
 import dev.opencollab.paletter.internal.component.ItemCompiler;
 import dev.opencollab.paletter.internal.component.WireContext;
-import dev.opencollab.paletter.internal.component.WireReader;
+import dev.opencollab.paletter.internal.component.DecoderOps;
 import dev.opencollab.paletter.internal.component.BlockWire;
 import dev.opencollab.paletter.internal.component.ItemWire;
 import dev.opencollab.paletter.block.component.BlockComponent;
@@ -406,7 +406,7 @@ private static void checkRetirements(JsonObject mappings, Set<String> compared) 
     }
 
     /**
-     * Wire -> value -> wire: the variant's component read from what BDS sent ({@code WireReader}), put in place of the bound
+     * Wire -> value -> wire: the variant's component read from what BDS sent ({@code DecoderOps}), put in place of the bound
      * one, compiled again and compared with what BDS sent. Components outside the item components and block components (traits,
      * descriptions, permutations, states) are {@code n/a}.
      */
@@ -416,7 +416,7 @@ private static void checkRetirements(JsonObject mappings, Set<String> compared) 
         String name = id.substring(id.indexOf(':') + 1);
         PaletteReportBuilder report = new PaletteReportBuilder();
         WireContext ctx = WireContext.of(data, report, "roundtrip").experiments(experiments);
-        WireReader reader;
+        DecoderOps reader;
         NbtMap actual;
         try {
             if (block) {
@@ -424,7 +424,7 @@ private static void checkRetirements(JsonObject mappings, Set<String> compared) 
                 if (custom.components().stream().noneMatch(c -> c.name().equals(name))) {
                     return new RoundTrip(identifier, componentId, "n/a", "");
                 }
-                reader = new WireReader(ctx.subject(custom.identifier()), expected.getCompound("components"));
+                reader = new DecoderOps(ctx.subject(custom.identifier()), expected.getCompound("components"));
                 BlockComponent read = BlockWire.read(name, reader);
                 if (read == null) {
                     return new RoundTrip(identifier, componentId, "asymmetric", "not read: " + reader.unrecoverable());
@@ -435,7 +435,7 @@ private static void checkRetirements(JsonObject mappings, Set<String> compared) 
                 if (custom.components().stream().noneMatch(c -> c.name().equals(name))) {
                     return new RoundTrip(identifier, componentId, "n/a", "");
                 }
-                reader = new WireReader(ctx.subject(custom.identifier()), expected);
+                reader = new DecoderOps(ctx.subject(custom.identifier()), expected);
                 ItemComponent read = ItemWire.read(name, reader);
                 if (read == null) {
                     return new RoundTrip(identifier, componentId, "asymmetric", "not read: " + reader.unrecoverable());

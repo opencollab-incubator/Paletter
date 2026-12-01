@@ -3,8 +3,11 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component.block;
 
+import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
+import static dev.opencollab.paletter.internal.component.Condition.*;
+
 import dev.opencollab.paletter.block.component.Loot;
-import dev.opencollab.paletter.internal.component.Io;
+import dev.opencollab.paletter.internal.component.Ops;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
@@ -18,11 +21,11 @@ public final class LootCodec {
     }
 
     /**
-     * Writes the component ({@code c}) or reads it ({@code c} null): {@link Io}.
+     * Encodes the component ({@code c}) or decodes it ({@code c} null): {@link Ops}.
      */
-    public static @Nullable Loot describe(@NonNull Io io, @Nullable Loot c) {
+    public static @Nullable Loot describe(@NonNull Ops ops, @Nullable Loot c) {
         Loot.Builder b = Loot.builder();
         // server only: BDS sends nothing to clients
-        return io.result(c, b::build);
+        return ops.build(c, b::build);
     }
 }

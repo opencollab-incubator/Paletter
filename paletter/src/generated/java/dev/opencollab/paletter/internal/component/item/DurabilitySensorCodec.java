@@ -3,7 +3,10 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component.item;
 
-import dev.opencollab.paletter.internal.component.Io;
+import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
+import static dev.opencollab.paletter.internal.component.Condition.*;
+
+import dev.opencollab.paletter.internal.component.Ops;
 import dev.opencollab.paletter.item.component.DurabilitySensor;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -18,12 +21,12 @@ public final class DurabilitySensorCodec {
     }
 
     /**
-     * Writes the component ({@code c}) or reads it ({@code c} null): {@link Io}.
+     * Encodes the component ({@code c}) or decodes it ({@code c} null): {@link Ops}.
      */
-    public static @Nullable DurabilitySensor describe(@NonNull Io io,
+    public static @Nullable DurabilitySensor describe(@NonNull Ops ops,
             @Nullable DurabilitySensor c) {
         DurabilitySensor.Builder b = DurabilitySensor.builder();
         // server only: BDS sends nothing to clients
-        return io.result(c, b::build);
+        return ops.build(c, b::build);
     }
 }

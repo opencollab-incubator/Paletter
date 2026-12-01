@@ -3,8 +3,11 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component.block;
 
+import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
+import static dev.opencollab.paletter.internal.component.Condition.*;
+
 import dev.opencollab.paletter.block.component.Leashable;
-import dev.opencollab.paletter.internal.component.Io;
+import dev.opencollab.paletter.internal.component.Ops;
 import dev.opencollab.paletter.internal.component.Wire;
 import java.util.List;
 import org.checkerframework.checker.nullness.qual.NonNull;
@@ -21,14 +24,14 @@ public final class LeashableCodec {
     }
 
     /**
-     * Writes the component ({@code c}) or reads it ({@code c} null): {@link Io}.
+     * Encodes the component ({@code c}) or decodes it ({@code c} null): {@link Ops}.
      */
-    public static @Nullable Leashable describe(@NonNull Io io, @Nullable Leashable c) {
+    public static @Nullable Leashable describe(@NonNull Ops ops, @Nullable Leashable c) {
         Leashable.Builder b = Leashable.builder();
-        io.oneWay("offset", (ctx, out) -> {
+        ops.encodeOnly("offset", (ctx, out) -> {
             Vector3f v0 = c.offset();
             out.put("minecraft:leashable.offset", Wire.floats(List.of(v0.getX(), v0.getY(), v0.getZ())));
         });
-        return io.result(c, b::build);
+        return ops.build(c, b::build);
     }
 }

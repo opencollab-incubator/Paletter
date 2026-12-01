@@ -3,7 +3,10 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component.item;
 
-import dev.opencollab.paletter.internal.component.Io;
+import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
+import static dev.opencollab.paletter.internal.component.Condition.*;
+
+import dev.opencollab.paletter.internal.component.Ops;
 import dev.opencollab.paletter.internal.component.Wire;
 import dev.opencollab.paletter.internal.component.WireNode;
 import dev.opencollab.paletter.item.component.EntityPlacer;
@@ -20,19 +23,19 @@ public final class EntityPlacerCodec {
     }
 
     /**
-     * Writes the component ({@code c}) or reads it ({@code c} null): {@link Io}.
+     * Encodes the component ({@code c}) or decodes it ({@code c} null): {@link Ops}.
      */
-    public static @Nullable EntityPlacer describe(@NonNull Io io, @Nullable EntityPlacer c) {
+    public static @Nullable EntityPlacer describe(@NonNull Ops ops, @Nullable EntityPlacer c) {
         EntityPlacer.Builder b = EntityPlacer.builder();
-        io.constant("minecraft:publisher_on_use_on.autoSucceedOnClient", (byte) 0);
-        io.oneWay("dispense_on", (ctx, out) -> {
+        ops.constant("minecraft:publisher_on_use_on.autoSucceedOnClient", (byte) 0);
+        ops.encodeOnly("dispense_on", (ctx, out) -> {
             out.list("minecraft:entity_placer.dispense_on");
             for (EntityPlacer.UseOn e0 : c.dispenseOn()) {
                 WireNode n1 = out.element("minecraft:entity_placer.dispense_on");
                 Wire.blockDescriptor(ctx, n1, "", e0.name(), e0.states(), e0.tags());
             }
         });
-        io.oneWay("entity", (ctx, out) -> {
+        ops.encodeOnly("entity", (ctx, out) -> {
             String v2 = c.entity();
             if (v2 != null) {
                 out.put("minecraft:entity_placer.entity", "" + Wire.namespaced(String.valueOf(v2)) + "<>");
@@ -40,13 +43,13 @@ public final class EntityPlacerCodec {
                 out.put("minecraft:entity_placer.entity", "minecraft:<>");
             }
         });
-        io.oneWay("use_on", (ctx, out) -> {
+        ops.encodeOnly("use_on", (ctx, out) -> {
             out.list("minecraft:entity_placer.use_on");
             for (EntityPlacer.UseOn e3 : c.useOn()) {
                 WireNode n4 = out.element("minecraft:entity_placer.use_on");
                 Wire.blockDescriptor(ctx, n4, "", e3.name(), e3.states(), e3.tags());
             }
         });
-        return io.result(c, b::build);
+        return ops.build(c, b::build);
     }
 }

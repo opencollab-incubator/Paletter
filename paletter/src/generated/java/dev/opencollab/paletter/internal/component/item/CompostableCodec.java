@@ -3,8 +3,11 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component.item;
 
-import dev.opencollab.paletter.internal.component.Io;
-import dev.opencollab.paletter.internal.component.Leaf;
+import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
+import static dev.opencollab.paletter.internal.component.Condition.*;
+
+import dev.opencollab.paletter.internal.component.Codec;
+import dev.opencollab.paletter.internal.component.Ops;
 import dev.opencollab.paletter.item.component.Compostable;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -19,11 +22,11 @@ public final class CompostableCodec {
     }
 
     /**
-     * Writes the component ({@code c}) or reads it ({@code c} null): {@link Io}.
+     * Encodes the component ({@code c}) or decodes it ({@code c} null): {@link Ops}.
      */
-    public static @Nullable Compostable describe(@NonNull Io io, @Nullable Compostable c) {
+    public static @Nullable Compostable describe(@NonNull Ops ops, @Nullable Compostable c) {
         Compostable.Builder b = Compostable.builder();
-        io.field("minecraft:compostable.composting_chance", Leaf.integer("byte"), c, Compostable::compostingChance, b::compostingChance);
-        return io.result(c, b::build);
+        ops.field("minecraft:compostable.composting_chance", Codec.BYTE, c, Compostable::compostingChance, b::compostingChance);
+        return ops.build(c, b::build);
     }
 }

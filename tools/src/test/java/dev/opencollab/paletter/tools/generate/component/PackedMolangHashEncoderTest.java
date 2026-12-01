@@ -38,8 +38,8 @@ class PackedMolangHashEncoderTest {
                "bones": {"status": "inferred", "rules": [{"kind": "molang", "nbt": "string", "tags": [], "wire": "test:cube.bones{}"}]},
                "locked": {"status": "inferred", "rules": [{"kind": "hash-ordered-set", "nbt": "string", "tags": [], "wire": "test:cube.locked[]"}]}
              }}]}"""));
-        String wire = Encoders.component(ComponentGenerator.generate(in), "block/CubeWire.java");
-        String cube = wire.substring(wire.indexOf("public static void write("));
+        String wire = Encoders.component(ComponentGenerator.generate(in), "block/CubeCodec.java");
+        String cube = wire.substring(wire.indexOf("public static @Nullable Cube describe("));
         return cube.substring(0, cube.indexOf("\n    }\n") + 1);
     }
 

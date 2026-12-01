@@ -3,8 +3,11 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component.item;
 
-import dev.opencollab.paletter.internal.component.Io;
-import dev.opencollab.paletter.internal.component.Leaf;
+import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
+import static dev.opencollab.paletter.internal.component.Condition.*;
+
+import dev.opencollab.paletter.internal.component.Codec;
+import dev.opencollab.paletter.internal.component.Ops;
 import dev.opencollab.paletter.item.component.BundleInteraction;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -19,12 +22,12 @@ public final class BundleInteractionCodec {
     }
 
     /**
-     * Writes the component ({@code c}) or reads it ({@code c} null): {@link Io}.
+     * Encodes the component ({@code c}) or decodes it ({@code c} null): {@link Ops}.
      */
-    public static @Nullable BundleInteraction describe(@NonNull Io io,
+    public static @Nullable BundleInteraction describe(@NonNull Ops ops,
             @Nullable BundleInteraction c) {
         BundleInteraction.Builder b = BundleInteraction.builder();
-        io.field("minecraft:bundle_interaction.num_viewable_slots", Leaf.integer("int"), c, BundleInteraction::numViewableSlots, b::numViewableSlots);
-        return io.result(c, b::build);
+        ops.field("minecraft:bundle_interaction.num_viewable_slots", Codec.INT, c, BundleInteraction::numViewableSlots, b::numViewableSlots);
+        return ops.build(c, b::build);
     }
 }

@@ -3,8 +3,11 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component.item;
 
-import dev.opencollab.paletter.internal.component.Io;
-import dev.opencollab.paletter.internal.component.Leaf;
+import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
+import static dev.opencollab.paletter.internal.component.Condition.*;
+
+import dev.opencollab.paletter.internal.component.Codec;
+import dev.opencollab.paletter.internal.component.Ops;
 import dev.opencollab.paletter.internal.component.Transforms;
 import dev.opencollab.paletter.internal.component.Wire;
 import dev.opencollab.paletter.internal.component.WireNode;
@@ -22,22 +25,22 @@ public final class BlockPlacerCodec {
     }
 
     /**
-     * Writes the component ({@code c}) or reads it ({@code c} null): {@link Io}.
+     * Encodes the component ({@code c}) or decodes it ({@code c} null): {@link Ops}.
      */
-    public static @Nullable BlockPlacer describe(@NonNull Io io, @Nullable BlockPlacer c) {
+    public static @Nullable BlockPlacer describe(@NonNull Ops ops, @Nullable BlockPlacer c) {
         BlockPlacer.Builder b = BlockPlacer.builder();
-        io.constant("minecraft:block_placer.canUseBlockAsIcon", (byte) 1);
-        io.constant("minecraft:publisher_on_use_on.autoSucceedOnClient", (byte) 0);
-        io.field("minecraft:block_placer.alignedPlacement", Leaf.BOOL, c, BlockPlacer::alignedPlacement, b::alignedPlacement);
-        io.oneWay("use_on", (ctx, out) -> {
+        ops.constant("minecraft:block_placer.canUseBlockAsIcon", (byte) 1);
+        ops.constant("minecraft:publisher_on_use_on.autoSucceedOnClient", (byte) 0);
+        ops.field("minecraft:block_placer.alignedPlacement", Codec.BOOL, c, BlockPlacer::alignedPlacement, b::alignedPlacement);
+        ops.encodeOnly("use_on", (ctx, out) -> {
             out.list("minecraft:block_placer.use_on");
             for (BlockPlacer.UseOn e0 : c.useOn()) {
                 WireNode n1 = out.element("minecraft:block_placer.use_on");
                 Wire.blockDescriptor(ctx, n1, "", e0.name(), e0.states(), e0.tags());
             }
         });
-        io.oneWay("block", (ctx, out) -> Transforms.blockName(ctx, out, c));
-        io.oneWay("replace_block_item", (ctx, out) -> Transforms.replaceBlockItem(ctx, out, c));
-        return io.result(c, b::build);
+        ops.encodeOnly("block", (ctx, out) -> Transforms.blockName(ctx, out, c));
+        ops.encodeOnly("replace_block_item", (ctx, out) -> Transforms.replaceBlockItem(ctx, out, c));
+        return ops.build(c, b::build);
     }
 }

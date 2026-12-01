@@ -3,7 +3,10 @@
 // data/model/ATTRIBUTION.md.
 package dev.opencollab.paletter.internal.component.item;
 
-import dev.opencollab.paletter.internal.component.Io;
+import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
+import static dev.opencollab.paletter.internal.component.Condition.*;
+
+import dev.opencollab.paletter.internal.component.Ops;
 import dev.opencollab.paletter.internal.component.Wire;
 import dev.opencollab.paletter.item.component.Tags;
 import java.util.List;
@@ -20,15 +23,15 @@ public final class TagsCodec {
     }
 
     /**
-     * Writes the component ({@code c}) or reads it ({@code c} null): {@link Io}.
+     * Encodes the component ({@code c}) or decodes it ({@code c} null): {@link Ops}.
      */
-    public static @Nullable Tags describe(@NonNull Io io, @Nullable Tags c) {
+    public static @Nullable Tags describe(@NonNull Ops ops, @Nullable Tags c) {
         Tags.Builder b = Tags.builder();
-        io.oneWay("tags", (ctx, out) -> {
+        ops.encodeOnly("tags", (ctx, out) -> {
             List<String> v0 = c.tags();
             out.put("item_tags", Wire.strings(v0.stream().distinct().toList()));
             out.put("minecraft:tags.tags", Wire.strings(v0));
         });
-        return io.result(c, b::build);
+        return ops.build(c, b::build);
     }
 }
