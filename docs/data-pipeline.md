@@ -541,7 +541,7 @@ hold nothing Paletter needs.
   (`BdsDistribution.ZIP_AGENT`): minecraft.net never answered the longer `Mozilla/5.0 (compatible; Paletter-tools/<version>;
   +<url>)` in CI (the download timed out on read).
 - `javadoc.yml` publishes the Javadoc of `main` and of each release to GitHub Pages.
-- [releasing.md](releasing.md) lists the repository settings, secrets and Pages setup these workflows need.
+- [releasing.md](releasing.md) covers snapshots and releases.
 
 ### The daily check
 

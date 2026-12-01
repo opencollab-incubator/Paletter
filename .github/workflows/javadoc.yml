@@ -2,7 +2,7 @@
 #   push to main      -> /latest/
 #   published release -> /X.Y.Z/ (tag vX.Y.Z)
 # Only the target folder is replaced, other versions are kept; index.html lists them. Enable Pages with source
-# "Deploy from a branch" -> gh-pages / (root); see docs/releasing.md.
+# "Deploy from a branch" -> gh-pages / (root).
 #
 # `build` runs Gradle with a read-only token and uploads the Javadoc as an artifact. `deploy` holds `contents: write`,
 # runs no Gradle or repository script, and pushes the branch with the default GITHUB_TOKEN through the checkout's
