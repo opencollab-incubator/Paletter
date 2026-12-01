@@ -65,7 +65,10 @@ public final class HandTransforms {
         entry("collisionBox", "HandCodecs"), entry("destructibleByMining", "HandCodecs"), entry("itemDescriptorList", "HandCodecs"),
         entry("geometry", "VisualCodecs"), entry("embeddedGeometry", "VisualCodecs"), entry("itemVisualBoneVisibility", "VisualCodecs"),
         entry("itemVisualUvLock", "VisualCodecs"), entry("materialInstances", "VisualCodecs"), entry("materialInstancesPacked", "VisualCodecs"),
-        entry("materialInstancesInline", "VisualCodecs"));
+        entry("materialInstancesInline", "VisualCodecs"), entry("useAnimationId", "LookupCodecs"), entry("formattingCode", "LookupCodecs"),
+        entry("iconTextures", "LookupCodecs"), entry("rgbColor", "LookupCodecs"), entry("usingConvertsTo", "LookupCodecs"),
+        entry("ammunitionItemDescriptor", "LookupCodecs"), entry("blockName", "LookupCodecs"), entry("replaceBlockItem", "LookupCodecs"),
+        entry("selectionBox", "LookupCodecs"), entry("blockDescriptorStates", "LookupCodecs"));
 
     private HandTransforms() {
     }

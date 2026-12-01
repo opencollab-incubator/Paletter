@@ -7,8 +7,8 @@ import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
 import static dev.opencollab.paletter.internal.component.Condition.*;
 
 import dev.opencollab.paletter.internal.component.Codec;
+import dev.opencollab.paletter.internal.component.LookupCodecs;
 import dev.opencollab.paletter.internal.component.Ops;
-import dev.opencollab.paletter.internal.component.Transforms;
 import dev.opencollab.paletter.internal.component.Wire;
 import dev.opencollab.paletter.item.component.BlockPlacer;
 import org.checkerframework.checker.nullness.qual.NonNull;
@@ -38,8 +38,8 @@ public final class BlockPlacerCodec {
             });
             return e0.build(x1, b2::build);
         });
-        ops.encodeOnly("block", (ctx, out) -> Transforms.blockName(ctx, out, c));
-        ops.encodeOnly("replace_block_item", (ctx, out) -> Transforms.replaceBlockItem(ctx, out, c));
+        LookupCodecs.blockName(ops, c, b);
+        LookupCodecs.replaceBlockItem(ops, c, b);
         return ops.build(c, b::build);
     }
 }

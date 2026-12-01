@@ -8,8 +8,8 @@ import static dev.opencollab.paletter.internal.component.Condition.*;
 
 import dev.opencollab.paletter.block.component.PlacementFilter;
 import dev.opencollab.paletter.internal.component.Codec;
+import dev.opencollab.paletter.internal.component.LookupCodecs;
 import dev.opencollab.paletter.internal.component.Ops;
-import dev.opencollab.paletter.internal.component.Transforms;
 import dev.opencollab.paletter.internal.component.Wire;
 import java.util.Map;
 import java.util.Set;
@@ -59,7 +59,7 @@ public final class PlacementFilterCodec {
                         out.remove("tags_version");
                     }
                 });
-                e4.encodeOnly("conditions[].block_filter[].states", (ctx, out) -> Transforms.blockDescriptorStates(ctx, out, x5));
+                LookupCodecs.blockDescriptorStates(e4, x5, b6);
                 return e4.build(x5, b6::build);
             });
             return e0.build(x1, b2::build);

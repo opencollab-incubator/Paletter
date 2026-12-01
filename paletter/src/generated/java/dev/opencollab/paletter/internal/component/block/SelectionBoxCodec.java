@@ -7,8 +7,8 @@ import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
 import static dev.opencollab.paletter.internal.component.Condition.*;
 
 import dev.opencollab.paletter.block.component.SelectionBox;
+import dev.opencollab.paletter.internal.component.LookupCodecs;
 import dev.opencollab.paletter.internal.component.Ops;
-import dev.opencollab.paletter.internal.component.Transforms;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
@@ -26,7 +26,7 @@ public final class SelectionBoxCodec {
      */
     public static @Nullable SelectionBox describe(@NonNull Ops ops, @Nullable SelectionBox c) {
         SelectionBox.Builder b = SelectionBox.builder();
-        ops.encodeOnly("minecraft:selection_box", (ctx, out) -> Transforms.selectionBox(ctx, out, c));
+        LookupCodecs.selectionBox(ops, c, b);
         return ops.build(c, b::build);
     }
 }

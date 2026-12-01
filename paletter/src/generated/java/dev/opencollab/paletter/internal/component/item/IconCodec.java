@@ -6,8 +6,8 @@ package dev.opencollab.paletter.internal.component.item;
 import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
 import static dev.opencollab.paletter.internal.component.Condition.*;
 
+import dev.opencollab.paletter.internal.component.LookupCodecs;
 import dev.opencollab.paletter.internal.component.Ops;
-import dev.opencollab.paletter.internal.component.Transforms;
 import dev.opencollab.paletter.item.component.Icon;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -26,7 +26,7 @@ public final class IconCodec {
      */
     public static @Nullable Icon describe(@NonNull Ops ops, @Nullable Icon c) {
         Icon.Builder b = Icon.builder();
-        ops.encodeOnly("minecraft:icon", (ctx, out) -> Transforms.iconTextures(ctx, out, c));
+        LookupCodecs.iconTextures(ops, c, b);
         return ops.build(c, b::build);
     }
 }

@@ -6,8 +6,8 @@ package dev.opencollab.paletter.internal.component.item;
 import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
 import static dev.opencollab.paletter.internal.component.Condition.*;
 
+import dev.opencollab.paletter.internal.component.LookupCodecs;
 import dev.opencollab.paletter.internal.component.Ops;
-import dev.opencollab.paletter.internal.component.Transforms;
 import dev.opencollab.paletter.item.component.Dyeable;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -26,7 +26,7 @@ public final class DyeableCodec {
      */
     public static @Nullable Dyeable describe(@NonNull Ops ops, @Nullable Dyeable c) {
         Dyeable.Builder b = Dyeable.builder();
-        ops.encodeOnly("default_color", (ctx, out) -> Transforms.rgbColor(ctx, out, c));
+        LookupCodecs.rgbColor(ops, c, b);
         return ops.build(c, b::build);
     }
 }

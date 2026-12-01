@@ -430,21 +430,8 @@ public final class Transforms {
      * named block's states are.
      */
     public static void blockDescriptorStates(@NonNull WireContext ctx, @NonNull WireNode out, PlacementFilter.BlockFilter d) {
-        if (d.states().isEmpty()) {
-            return;
-        }
-        out.list("states");
-        d.states().forEach((state, value) -> {
-            WireNode entry = out.element("states");
-            entry.put("state", state);
-            if (value instanceof String text) {
-                entry.put("type", 1);
-                entry.put("value", text);
-            } else {
-                entry.put("type", 2);
-                entry.put("value", value instanceof Boolean b ? (b ? 1 : 0) : value);
-            }
-        });
+        // Moved to its codec (LookupCodecs)
+        LookupCodecs.blockDescriptorStates(new EncoderOps(ctx, out, PlacementFilter.NAME), d, PlacementFilter.BlockFilter.builder());
     }
 
     // ---- block_name ----------------------------------------------------------------------------------------------------
@@ -458,17 +445,8 @@ public final class Transforms {
      * registered after the item, so it is sent as it is.
      */
     public static void blockName(@NonNull WireContext ctx, @NonNull WireNode out, @NonNull BlockPlacer c) {
-        String block = c.block();
-        if (block == null) {
-            return;
-        }
-        boolean vanilla = block.indexOf(':') < 0 || block.startsWith("minecraft:");
-        if (vanilla && ctx.registry().blockStates(block) == null) {
-            ctx.changed(BlockPlacer.NAME, "block " + block + " is not a block of this version; sent as an empty name, like BDS");
-            out.put("minecraft:block_placer.block", "");
-            return;
-        }
-        out.put("minecraft:block_placer.block", vanilla ? Wire.namespaced(block) : block);
+        // Moved to its codec (LookupCodecs)
+        LookupCodecs.blockName(new EncoderOps(ctx, out, BlockPlacer.NAME), c, BlockPlacer.builder());
     }
 
     /**
@@ -479,12 +457,8 @@ public final class Transforms {
      * item's identifier and 0 for {@code true} with {@code minecraft:dirt}.
      */
     public static void replaceBlockItem(@NonNull WireContext ctx, @NonNull WireNode out, @NonNull BlockPlacer c) {
-        boolean ownBlock = c.block() != null && Wire.namespaced(c.block()).equals(ctx.subject());
-        if (c.replaceBlockItem() && !ownBlock) {
-            ctx.changed(BlockPlacer.NAME, "replace_block_item needs the block to have the item's identifier, not " + c.block()
-                + "; sent as false, like BDS");
-        }
-        out.put("minecraft:block_placer.replaceBlockItem", Wire.bool(c.replaceBlockItem() && ownBlock));
+        // Moved to its codec (LookupCodecs)
+        LookupCodecs.replaceBlockItem(new EncoderOps(ctx, out, BlockPlacer.NAME), c, BlockPlacer.builder());
     }
 
     // ---- item descriptors --------------------------------------------------------------------------------------------
@@ -495,11 +469,8 @@ public final class Transforms {
      * for an empty name or none. The add-on JSON's object form {@code {"name": X}} is the same value X.
      */
     public static void usingConvertsTo(@NonNull WireContext ctx, @NonNull WireNode out, @NonNull Food c) {
-        String item = c.usingConvertsTo();
-        out.put("minecraft:food.using_converts_to", NbtMap.EMPTY);
-        if (item != null && !item.isEmpty()) {
-            out.put("minecraft:food.using_converts_to.name", item);
-        }
+        // Moved to its codec (LookupCodecs)
+        LookupCodecs.usingConvertsTo(new EncoderOps(ctx, out, Food.NAME), c, Food.builder());
     }
 
     /**
@@ -509,7 +480,8 @@ public final class Transforms {
      * requires the item, so every entry has one.
      */
     public static void ammunitionItemDescriptor(@NonNull WireContext ctx, @NonNull WireNode out, Shooter.@NonNull Ammunition c) {
-        Wire.itemDescriptor(ctx, out, "item", Shooter.NAME, "ammunition[].item", c.item());
+        // Moved to its codec (LookupCodecs)
+        LookupCodecs.ammunitionItemDescriptor(new EncoderOps(ctx, out, Shooter.NAME), c, Shooter.Ammunition.builder());
     }
 
     /**
@@ -535,7 +507,7 @@ public final class Transforms {
      * captures have only the names of the accepted {@code hover_text_color} variants; HandTransformsTest lists every other
      * entry as unverified.
      */
-    private static final Map<String, Character> FORMATTING = new LinkedHashMap<>();
+    static final Map<String, Character> FORMATTING = new LinkedHashMap<>();
 
     static {
         String[] names = {"black", "dark_blue", "dark_green", "dark_aqua", "dark_red", "dark_purple", "gold", "gray", "dark_gray",
@@ -555,14 +527,8 @@ public final class Transforms {
      * that covers the others: the codes are Bedrock's text color table ({@link #FORMATTING}).
      */
     public static void formattingCode(@NonNull WireContext ctx, @NonNull WireNode out, @NonNull HoverTextColor c) {
-        out.put("minecraft:hover_text_color.value", c.value() == null ? "" : c.value());
-        if (c.value() == null) {
-            return;
-        }
-        Character code = FORMATTING.get(c.value().toLowerCase(Locale.ROOT));
-        if (code != null) {
-            out.put("item_properties.hover_text_color", "§" + code);
-        }
+        // Moved to its codec (LookupCodecs)
+        LookupCodecs.formattingCode(new EncoderOps(ctx, out, HoverTextColor.NAME), c, HoverTextColor.builder());
     }
 
     // ---- icon_textures -----------------------------------------------------------------------------------------------
@@ -573,14 +539,8 @@ public final class Transforms {
      * {@code texture} field is unknown to BDS, so only the string form has an inferred rule.
      */
     public static void iconTextures(@NonNull WireContext ctx, @NonNull WireNode out, @NonNull Icon c) {
-        NbtMapBuilder textures = NbtMap.builder();
-        if (c.textures() != null) {
-            c.textures().forEach(textures::putString);
-        }
-        if (c.texture() != null) {
-            textures.putString("default", c.texture());
-        }
-        out.put("item_properties.minecraft:icon", NbtMap.builder().putCompound("textures", textures.build()).build());
+        // Moved to its codec (LookupCodecs)
+        LookupCodecs.iconTextures(new EncoderOps(ctx, out, Icon.NAME), c, Icon.builder());
     }
 
     // ---- rgb_color ---------------------------------------------------------------------------------------------------
@@ -593,29 +553,8 @@ public final class Transforms {
      * are uncaptured; they are treated as rejected, like BDS's message says.
      */
     public static void rgbColor(@NonNull WireContext ctx, @NonNull WireNode out, @NonNull Dyeable c) {
-        List<Integer> rgb = List.of(255, 255, 255);
-        switch (c.defaultColor()) {
-            case null -> {
-            }
-            case ColorValue.Hex color -> {
-                String hex = color.value().startsWith("#") ? color.value().substring(1) : color.value();
-                if (!HEX_COLOR.matcher(hex).matches()) {
-                    ctx.drop(Dyeable.NAME, "default_color " + color.value() + " is not a hex color of 6 digits");
-                    return;
-                }
-                int value = Integer.parseInt(hex, 16);
-                rgb = List.of((value >> 16) & 0xff, (value >> 8) & 0xff, value & 0xff);
-            }
-            case ColorValue.Channels color -> {
-                if (color.value().size() != 3) {
-                    ctx.drop(Dyeable.NAME, "default_color " + color.value() + " does not have exactly 3 channels");
-                    return;
-                }
-                rgb = color.value().stream().map(v -> Math.max(0, Math.min(255, v))).toList();
-            }
-            default -> throw new IllegalArgumentException(c.defaultColor().toString());
-        }
-        out.put("minecraft:dyeable.default_color", Wire.ints(rgb));
+        // Moved to its codec (LookupCodecs)
+        LookupCodecs.rgbColor(new EncoderOps(ctx, out, Dyeable.NAME), c, Dyeable.builder());
     }
 
     private static final Pattern HEX_COLOR = Pattern.compile("[0-9a-fA-F]{6}");
@@ -651,11 +590,8 @@ public final class Transforms {
      * the captures, so {@code origin} has no inferred rule.
      */
     public static void selectionBox(@NonNull WireContext ctx, @NonNull WireNode out, @NonNull SelectionBox c) {
-        Vector3f origin = c.origin() == null ? Vector3f.from(-8, 0, -8) : c.origin();
-        Vector3f size = c.size() == null ? Vector3f.from(16, 16, 16) : c.size();
-        out.put("minecraft:selection_box.enabled", Wire.bool(c.enabled() == null || c.enabled()));
-        out.put("minecraft:selection_box.origin", Wire.floats(List.of(origin.getX(), origin.getY(), origin.getZ())));
-        out.put("minecraft:selection_box.size", Wire.floats(List.of(size.getX(), size.getY(), size.getZ())));
+        // Moved to its codec (LookupCodecs)
+        LookupCodecs.selectionBox(new EncoderOps(ctx, out, SelectionBox.NAME), c, SelectionBox.builder());
     }
 
     // ---- use_animation_id --------------------------------------------------------------------------------------------
@@ -664,7 +600,7 @@ public final class Transforms {
      * Animation name -> {@code item_properties.use_animation}, hand-entered; every entry is captured (HandTransformsTest holds it
      * to the inference's table).
      */
-    private static final Map<String, Integer> USE_ANIMATIONS = Map.of("none", 0, "eat", 1, "drink", 2, "block", 3, "bow", 4,
+    static final Map<String, Integer> USE_ANIMATIONS = Map.of("none", 0, "eat", 1, "drink", 2, "block", 3, "bow", 4,
         "camera", 5, "spear", 6, "crossbow", 9, "spyglass", 10, "brush", 12);
 
     /**
@@ -672,10 +608,8 @@ public final class Transforms {
      * ({@link #USE_ANIMATIONS}: every name of BDS's schema enum is captured, from 1.26.36.1 to 1.26.70.26); unknown names are 0.
      */
     public static void useAnimationId(@NonNull WireContext ctx, @NonNull WireNode out, @NonNull UseAnimation c) {
-        // The value's add-on string (an enum of the schema's names, whose toString is that string)
-        String value = java.util.Objects.toString(c.value(), "none");
-        out.put("minecraft:use_animation.value", value);
-        out.put("item_properties.use_animation", USE_ANIMATIONS.getOrDefault(value, 0));
+        // Moved to its codec (LookupCodecs)
+        LookupCodecs.useAnimationId(new EncoderOps(ctx, out, UseAnimation.NAME), c, UseAnimation.builder());
     }
 
     // ---- permutation_components --------------------------------------------------------------------------------------

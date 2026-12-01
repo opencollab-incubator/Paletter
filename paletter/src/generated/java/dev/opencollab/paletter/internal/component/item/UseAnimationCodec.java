@@ -6,8 +6,8 @@ package dev.opencollab.paletter.internal.component.item;
 import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
 import static dev.opencollab.paletter.internal.component.Condition.*;
 
+import dev.opencollab.paletter.internal.component.LookupCodecs;
 import dev.opencollab.paletter.internal.component.Ops;
-import dev.opencollab.paletter.internal.component.Transforms;
 import dev.opencollab.paletter.item.component.UseAnimation;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -26,7 +26,7 @@ public final class UseAnimationCodec {
      */
     public static @Nullable UseAnimation describe(@NonNull Ops ops, @Nullable UseAnimation c) {
         UseAnimation.Builder b = UseAnimation.builder();
-        ops.encodeOnly("value", (ctx, out) -> Transforms.useAnimationId(ctx, out, c));
+        LookupCodecs.useAnimationId(ops, c, b);
         return ops.build(c, b::build);
     }
 }

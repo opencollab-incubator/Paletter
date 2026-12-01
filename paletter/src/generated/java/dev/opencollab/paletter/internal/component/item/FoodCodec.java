@@ -7,8 +7,8 @@ import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
 import static dev.opencollab.paletter.internal.component.Condition.*;
 
 import dev.opencollab.paletter.internal.component.Codec;
+import dev.opencollab.paletter.internal.component.LookupCodecs;
 import dev.opencollab.paletter.internal.component.Ops;
-import dev.opencollab.paletter.internal.component.Transforms;
 import dev.opencollab.paletter.item.component.Food;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -30,7 +30,7 @@ public final class FoodCodec {
         ops.field("minecraft:food.can_always_eat", Codec.BOOL, c, Food::canAlwaysEat, b::canAlwaysEat);
         ops.field("minecraft:food.nutrition", Codec.INT, c, Food::nutrition, b::nutrition);
         ops.field("minecraft:food.saturation_modifier", Codec.FLOAT, c, Food::saturationModifier, b::saturationModifier);
-        ops.encodeOnly("using_converts_to", (ctx, out) -> Transforms.usingConvertsTo(ctx, out, c));
+        LookupCodecs.usingConvertsTo(ops, c, b);
         return ops.build(c, b::build);
     }
 }

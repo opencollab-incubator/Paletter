@@ -6,8 +6,8 @@ package dev.opencollab.paletter.internal.component.item;
 import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
 import static dev.opencollab.paletter.internal.component.Condition.*;
 
+import dev.opencollab.paletter.internal.component.LookupCodecs;
 import dev.opencollab.paletter.internal.component.Ops;
-import dev.opencollab.paletter.internal.component.Transforms;
 import dev.opencollab.paletter.item.component.HoverTextColor;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -26,7 +26,7 @@ public final class HoverTextColorCodec {
      */
     public static @Nullable HoverTextColor describe(@NonNull Ops ops, @Nullable HoverTextColor c) {
         HoverTextColor.Builder b = HoverTextColor.builder();
-        ops.encodeOnly("value", (ctx, out) -> Transforms.formattingCode(ctx, out, c));
+        LookupCodecs.formattingCode(ops, c, b);
         return ops.build(c, b::build);
     }
 }

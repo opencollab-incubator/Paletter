@@ -7,8 +7,8 @@ import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
 import static dev.opencollab.paletter.internal.component.Condition.*;
 
 import dev.opencollab.paletter.internal.component.Codec;
+import dev.opencollab.paletter.internal.component.LookupCodecs;
 import dev.opencollab.paletter.internal.component.Ops;
-import dev.opencollab.paletter.internal.component.Transforms;
 import dev.opencollab.paletter.item.component.Shooter;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -32,7 +32,7 @@ public final class ShooterCodec {
             e0.field("search_inventory", Codec.BOOL, x1, Shooter.Ammunition::searchInventory, b2::searchInventory);
             e0.field("use_in_creative", Codec.BOOL, x1, Shooter.Ammunition::useInCreative, b2::useInCreative);
             e0.field("use_offhand", Codec.BOOL, x1, Shooter.Ammunition::useOffhand, b2::useOffhand);
-            e0.encodeOnly("ammunition[].item", (ctx, out) -> Transforms.ammunitionItemDescriptor(ctx, out, x1));
+            LookupCodecs.ammunitionItemDescriptor(e0, x1, b2);
             return e0.build(x1, b2::build);
         });
         ops.field("minecraft:shooter.charge_on_draw", Codec.BOOL, c, Shooter::chargeOnDraw, b::chargeOnDraw);
