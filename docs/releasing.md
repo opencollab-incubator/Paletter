@@ -11,17 +11,17 @@ What the workflows in `.github/workflows` need from the GitHub repository settin
   pull requests with `GITHUB_TOKEN`, then start `build.yml` on them by hand, since such a pull request starts no
   workflow itself.
 
-**Publishing** (`publish.yml`, Settings > Secrets and variables > Actions). Set exactly these; the names are Geyser's:
+**Publishing** (`publish.yml`, Settings > Secrets and variables > Actions). The deploy credentials are organization secrets of opencollab, so the repository only needs access to them:
 
 | Name | Where | Value | Required |
 |------|-------|-------|----------|
-| `DEPLOY_USER` | Variables tab (a variable, not a secret) | the repo.opencollab.dev deploy user | yes |
-| `DEPLOY_PASS` | Secrets tab | that user's password | yes |
+| `OPENCOLLAB_USERNAME` | organization secret | the repo.opencollab.dev deploy user | yes |
+| `OPENCOLLAB_PASSWORD` | organization secret | that user's password | yes |
 | `PALETTER_SIGNING_KEY` | Secrets tab | an ASCII-armored PGP private key | no |
 | `PALETTER_SIGNING_PASSWORD` | Secrets tab | the key's passphrase | no, but needed with the key |
 
 The deploy user needs write access to `dev/opencollab/paletter/` in `maven-snapshots` (and in `maven-releases`, for the
-first release). Without `DEPLOY_USER` or `DEPLOY_PASS` the publish job fails; it never succeeds without uploading.
+first release). Without `OPENCOLLAB_USERNAME` or `OPENCOLLAB_PASSWORD` the publish job fails; it never succeeds without uploading.
 Without both signing secrets nothing is signed, which repo.opencollab.dev accepts.
 
 No other secrets are used: `javadoc.yml` pushes with `GITHUB_TOKEN`.
@@ -65,7 +65,7 @@ Repositories, chosen by the version (Indra): a `-SNAPSHOT` goes to
 `https://repo.opencollab.dev/maven-snapshots`, anything else to `https://repo.opencollab.dev/maven-releases`. The
 repository is named `geysermc` and takes Geyser's credential properties `geysermcUsername` and `geysermcPassword`
 (`~/.gradle/gradle.properties`, or `ORG_GRADLE_PROJECT_geysermcUsername` / `..._geysermcPassword` in the environment;
-`publish.yml` maps `DEPLOY_USER` / `DEPLOY_PASS` to them). Nothing secret is in the repository.
+`publish.yml` maps `OPENCOLLAB_USERNAME` / `OPENCOLLAB_PASSWORD` to them). Nothing secret is in the repository.
 
 ### Guards
 

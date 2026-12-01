@@ -2,7 +2,7 @@
 #   push to main -> the -SNAPSHOT version of gradle.properties, to maven-snapshots
 #   tag vX.Y.Z   -> version X.Y.Z of gradle.properties, to maven-releases. Fails while any dependency is a snapshot
 #                   (checkReleaseDependencies), so no release before Cloudburst's protocol 3.0.0 is released
-# Never runs in a fork. Needs the variable DEPLOY_USER and the secret DEPLOY_PASS; without them the publish fails
+# Never runs in a fork. Needs the organization secrets OPENCOLLAB_USERNAME and OPENCOLLAB_PASSWORD; without them the publish fails
 # (requirePublishCredentials) instead of uploading nothing. PALETTER_SIGNING_KEY / PALETTER_SIGNING_PASSWORD are
 # optional: without them nothing is signed.
 
@@ -62,12 +62,12 @@ jobs:
         if: steps.version.outputs.publish == 'true'
         run: ./gradlew build
       # Indra checks that the tree is clean, and for a release that HEAD is tagged; requirePublishCredentials fails on a
-      # missing or empty DEPLOY_USER / DEPLOY_PASS; checkReleaseDependencies fails a release on any snapshot dependency
+      # missing or empty OPENCOLLAB_USERNAME / OPENCOLLAB_PASSWORD; checkReleaseDependencies fails a release on any snapshot dependency
       - name: Publish
         if: steps.version.outputs.publish == 'true'
         run: ./gradlew publish
         env:
-          ORG_GRADLE_PROJECT_geysermcUsername: ${{ vars.DEPLOY_USER }}
-          ORG_GRADLE_PROJECT_geysermcPassword: ${{ secrets.DEPLOY_PASS }}
+          ORG_GRADLE_PROJECT_geysermcUsername: ${{ secrets.OPENCOLLAB_USERNAME }}
+          ORG_GRADLE_PROJECT_geysermcPassword: ${{ secrets.OPENCOLLAB_PASSWORD }}
           ORG_GRADLE_PROJECT_paletterSigningKey: ${{ secrets.PALETTER_SIGNING_KEY }}
           ORG_GRADLE_PROJECT_paletterSigningPassword: ${{ secrets.PALETTER_SIGNING_PASSWORD }}
