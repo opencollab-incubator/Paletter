@@ -179,8 +179,8 @@ class ComponentWindowsTest {
         assertEquals(List.of(200, 300, Integer.MAX_VALUE), gadget.windows.stream().map(ApiModel.Window::until).toList());
         String source = itemWire(in);
         // one describe, each field under the windows that have it
-        assertTrue(source.contains("ops.field(\"test:gadget.active\", Codec.BOOL, c, Gadget::value, b::value, between(200, 300));"), source);
-        assertTrue(source.contains("ops.field(\"test:gadget.on\", Codec.BOOL, c, Gadget::value, b::value, until(200).or(since(300)));"), source);
+        assertTrue(source.contains("ops.when(between(200, 300), () -> {\n            ops.field(\"test:gadget.active\", Codec.BOOL, c, Gadget::value, b::value);"), source);
+        assertTrue(source.contains("ops.when(until(200).or(since(300)), () -> {\n            ops.field(\"test:gadget.on\", Codec.BOOL, c, Gadget::value, b::value);"), source);
     }
 
     @Test
@@ -204,8 +204,8 @@ class ComponentWindowsTest {
         String gadget = Encoders.component(files, "item/GadgetCodec.java");
         assertTrue(gadget.contains("package dev.opencollab.paletter.internal.component.item;"), gadget);
         assertTrue(gadget.contains("public final class GadgetCodec {"), gadget);
-        assertTrue(gadget.contains("ops.field(\"test:gadget.active\", Codec.BOOL, c, Gadget::value, b::value, since(V9_90));"), gadget);
-        assertTrue(gadget.contains("ops.field(\"test:gadget.on\", Codec.BOOL, c, Gadget::value, b::value, until(V9_90));"), gadget);
+        assertTrue(gadget.contains("ops.when(since(V9_90), () -> {\n            ops.field(\"test:gadget.active\", Codec.BOOL, c, Gadget::value, b::value);"), gadget);
+        assertTrue(gadget.contains("ops.when(until(V9_90), () -> {\n            ops.field(\"test:gadget.on\", Codec.BOOL, c, Gadget::value, b::value);"), gadget);
         assertTrue(gadget.contains("ops.field(\"test:gadget.on\""), gadget);
         assertTrue(gadget.contains("ops.field(\"test:gadget.active\""), gadget);
     }
@@ -219,7 +219,7 @@ class ComponentWindowsTest {
         });
         String source = itemWire(in);
         // the conditions of a field's windows cover every protocol between them: until, between, since
-        assertTrue(source.contains(", between(200, 300));") && source.contains(", until(200).or(since(300)));"), source);
+        assertTrue(source.contains("ops.when(between(200, 300), () -> {") && source.contains("ops.when(until(200).or(since(300)), () -> {"), source);
         assertTrue(!source.contains("protocol"), source);
     }
 
@@ -369,8 +369,8 @@ class ComponentWindowsTest {
         String source = itemWire(twoOverlays(overlay("moved", null), overlay("on", "1 (byte)")));
         // each change holds for its own toggle, whatever the other: with both on, both apply
         assertTrue(source.contains("ops.when(experiment(\"second_toggle\"), () -> {\n            ops.constant(\"test:gadget.extra\", (byte) 1);"), source);
-        assertTrue(source.contains("ops.field(\"test:gadget.moved\", Codec.BOOL, c, Gadget::value, b::value, experiment(\"first_toggle\"));"), source);
-        assertTrue(source.contains("ops.field(\"test:gadget.on\", Codec.BOOL, c, Gadget::value, b::value, without(\"first_toggle\"));"), source);
+        assertTrue(source.contains("ops.when(experiment(\"first_toggle\"), () -> {\n            ops.field(\"test:gadget.moved\", Codec.BOOL, c, Gadget::value, b::value);"), source);
+        assertTrue(source.contains("ops.when(without(\"first_toggle\"), () -> {\n            ops.field(\"test:gadget.on\", Codec.BOOL, c, Gadget::value, b::value);"), source);
         assertFalse(source.contains("throw new IllegalStateException"), source);
     }
 
@@ -453,7 +453,7 @@ class ComponentWindowsTest {
         String item = itemWire(in);
         // encoding a definition without one writes what BDS sent then
         assertTrue(item.contains("""
-                    if (ops.encoding() && c == null) {
+                    if (!ops.decoding() && c == null) {
                         ops.constant("props.tab", 9);
                         return null;
                     }

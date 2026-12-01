@@ -29,50 +29,28 @@ public final class MultiBlockCodec {
      */
     public static @Nullable MultiBlock describe(@NonNull Ops ops, @Nullable MultiBlock c) {
         MultiBlock.Builder b = MultiBlock.builder();
-        ops.when(until(V26_40), () -> until26_40(ops, c, b))
-                .orWhen(until(V26_50), () -> from26_40Until26_50(ops, c, b))
-                .otherwise(() -> from26_50(ops, c, b));
-        return ops.build(c, b::build);
-    }
-
-    private static void until26_40(Ops ops, MultiBlock c, MultiBlock.Builder b) {
-        ops.when(experiment("upcoming_creator_features"), () -> {
-            ops.constant("enabled_states.multi_block", (byte) 1);
-            ops.constant("name", "minecraft:multi_block");
-            ops.field("part_count", Codec.BYTE, c, MultiBlock::parts, b::parts);
-            ops.field("direction", Codec.table(Map.ofEntries(Map.entry("down", (byte) 0), Map.entry("up", (byte) 1))).xmap(MultiBlock.MultiBlockDirection::of, MultiBlock.MultiBlockDirection::value), c, MultiBlock::direction);
-            ops.unknown("direction", c, x -> x.direction().value(), Set.of("down", "up"), List.of(), List.of("direction"));
-            ops.notDecoded("direction");
-        }).otherwise(() -> {
+        ops.when(until(V26_40).and(without("upcoming_creator_features")), () -> {
             ops.drop("is not sent to clients without the experiment toggle upcoming_creator_features (BDS: rejected)");
         });
-    }
-
-    private static void from26_40Until26_50(Ops ops, MultiBlock c, MultiBlock.Builder b) {
-        ops.when(experiment("upcoming_creator_features"), () -> {
+        ops.when(since(V26_40).or(experiment("upcoming_creator_features")), () -> {
             ops.constant("enabled_states.multi_block", (byte) 1);
             ops.constant("name", "minecraft:multi_block");
+        });
+        ops.when(since(V26_40), () -> {
             ops.constant("place_behavior", (byte) 0);
+        });
+        ops.when(since(V26_40).or(experiment("upcoming_creator_features")), () -> {
             ops.field("part_count", Codec.BYTE, c, MultiBlock::parts, b::parts);
+        });
+        ops.when(since(V26_50).or(between(V26_40, V26_50).and(experiment("upcoming_creator_features"))), () -> {
             ops.field("direction", Codec.table(Map.ofEntries(Map.entry("down", (byte) 0), Map.entry("east", (byte) 5), Map.entry("north", (byte) 2), Map.entry("south", (byte) 3), Map.entry("up", (byte) 1), Map.entry("west", (byte) 4))).xmap(MultiBlock.MultiBlockDirection::of, MultiBlock.MultiBlockDirection::value), c, MultiBlock::direction, b::direction);
             ops.unknown("direction", c, x -> x.direction().value(), Set.of("down", "east", "north", "south", "up", "west"), List.of(), List.of("direction"));
-        }).otherwise(() -> {
-            ops.constant("enabled_states.multi_block", (byte) 1);
-            ops.constant("name", "minecraft:multi_block");
-            ops.constant("place_behavior", (byte) 0);
-            ops.field("part_count", Codec.BYTE, c, MultiBlock::parts, b::parts);
+        });
+        ops.when(until(V26_40).and(experiment("upcoming_creator_features")).or(between(V26_40, V26_50).and(without("upcoming_creator_features"))), () -> {
             ops.field("direction", Codec.table(Map.ofEntries(Map.entry("down", (byte) 0), Map.entry("up", (byte) 1))).xmap(MultiBlock.MultiBlockDirection::of, MultiBlock.MultiBlockDirection::value), c, MultiBlock::direction);
             ops.unknown("direction", c, x -> x.direction().value(), Set.of("down", "up"), List.of(), List.of("direction"));
             ops.notDecoded("direction");
         });
-    }
-
-    private static void from26_50(Ops ops, MultiBlock c, MultiBlock.Builder b) {
-        ops.constant("enabled_states.multi_block", (byte) 1);
-        ops.constant("name", "minecraft:multi_block");
-        ops.constant("place_behavior", (byte) 0);
-        ops.field("part_count", Codec.BYTE, c, MultiBlock::parts, b::parts);
-        ops.field("direction", Codec.table(Map.ofEntries(Map.entry("down", (byte) 0), Map.entry("east", (byte) 5), Map.entry("north", (byte) 2), Map.entry("south", (byte) 3), Map.entry("up", (byte) 1), Map.entry("west", (byte) 4))).xmap(MultiBlock.MultiBlockDirection::of, MultiBlock.MultiBlockDirection::value), c, MultiBlock::direction, b::direction);
-        ops.unknown("direction", c, x -> x.direction().value(), Set.of("down", "east", "north", "south", "up", "west"), List.of(), List.of("direction"));
+        return ops.build(c, b::build);
     }
 }

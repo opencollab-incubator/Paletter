@@ -28,7 +28,7 @@ public final class ItemMenuCategoryCodec {
     public static @Nullable ItemMenuCategory describe(@NonNull Ops ops,
             @Nullable ItemMenuCategory c) {
         ItemMenuCategory.Builder b = ItemMenuCategory.builder();
-        if (ops.encoding() && c == null) {
+        if (!ops.decoding() && c == null) {
             ops.constant("item_properties.creative_category", 5);
             ops.constant("item_properties.creative_group", "");
             ops.constant("item_properties.hidden_in_commands", (byte) 2);

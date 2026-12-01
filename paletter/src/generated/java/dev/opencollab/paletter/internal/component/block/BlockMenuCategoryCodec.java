@@ -25,7 +25,7 @@ public final class BlockMenuCategoryCodec {
     public static @Nullable BlockMenuCategory describe(@NonNull Ops ops,
             @Nullable BlockMenuCategory c) {
         BlockMenuCategory.Builder b = BlockMenuCategory.builder();
-        if (ops.encoding() && c == null) {
+        if (!ops.decoding() && c == null) {
             ops.constant("menu_category.category", "none");
             ops.constant("menu_category.group", "");
             ops.constant("menu_category.is_hidden_in_commands", (byte) 0);

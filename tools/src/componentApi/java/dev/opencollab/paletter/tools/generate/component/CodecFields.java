@@ -206,12 +206,8 @@ final class CodecFields {
         for (Rule rule : byPreference) {
             Reader reader = rule.writesValue() || rule instanceof PackedBits ? reader(w, f, rule, s.prefix()) : null;
             if (reader != null) {
-                CodeBlock call = CodeBlock.of("$N.field($S, $L, $N, $T::$N, $N::$N", s.ops(), reader.path(),
-                    reader.codec(), s.value(), s.holder(), f.java, s.builder(), f.java);
-                w.code().addStatement("$L)", call);
-                if (s.value().equals("c")) {
-                    w.pendingField = call;
-                }
+                w.code().addStatement("$N.field($S, $L, $N, $T::$N, $N::$N)", s.ops(), reader.path(), reader.codec(), s.value(), s.holder(), f.java,
+                    s.builder(), f.java);
                 w.suppressed.add(rule.toString());
                 return true;
             }

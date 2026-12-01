@@ -17,31 +17,14 @@ import java.util.function.Supplier;
  * <p>
  * What only one direction has: a {@link #field} without a setter encodes a leaf another leaf already decodes (a fan-out
  * into {@code item_properties}); {@link #notDecoded} names a field nothing decodes, which decoding reports as not
- * recoverable. Versions and experiments are {@link Condition}s: {@link #when}, the {@code when} of {@link #field},
- * {@link Codec#versioned}. A leaf several components write ({@link ComponentIndex#OWNERS}) keeps its owner's value.
+ * recoverable. Versions and experiments are {@link Condition}s: {@link #when} and {@link Codec#versioned}. A leaf several
+ * components write ({@link ComponentIndex#OWNERS}) keeps its owner's value.
  */
 public interface Ops {
     /** The palette's version, experiments, registry and report. */
     @NonNull WireContext ctx();
 
-    default int protocol() {
-        return ctx().protocol();
-    }
-
-    default boolean experiment(@NonNull String toggle) {
-        return ctx().experiment(toggle);
-    }
-
-    /** @return whether the condition holds for these ops */
-    default boolean holds(@NonNull Condition condition) {
-        return condition.test(this);
-    }
-
     boolean decoding();
-
-    default boolean encoding() {
-        return !decoding();
-    }
 
     /**
      * A field on one leaf.
@@ -52,14 +35,6 @@ public interface Ops {
      */
     <T, V> void field(@NonNull String path, @NonNull Codec<V> codec, @Nullable T c, @NonNull Function<T, ? extends V> get,
                       @NonNull Consumer<? super V> set);
-
-    /** {@link #field} only where {@code when} holds. */
-    default <T, V> void field(@NonNull String path, @NonNull Codec<V> codec, @Nullable T c, @NonNull Function<T, ? extends V> get,
-                              @NonNull Consumer<? super V> set, @NonNull Condition when) {
-        if (when.test(this)) {
-            field(path, codec, c, get, set);
-        }
-    }
 
     /**
      * A leaf encoded from a field that another leaf decodes (a fan-out, a second leaf of the value): decoding skips it.
@@ -83,7 +58,7 @@ public interface Ops {
 
     /** {@link #drop} where the value is set and {@code when} holds for it (a value this version cannot send). */
     default <T> void drop(@NonNull String message, @Nullable T c, java.util.function.@NonNull Predicate<T> when) {
-        if (encoding() && c != null && when.test(c)) {
+        if (!decoding() && c != null && when.test(c)) {
             drop(message);
         }
     }
@@ -110,34 +85,10 @@ public interface Ops {
     /** @return the value: encoding the one given, decoding the builder's, or null if it does not build */
     <T> @Nullable T build(@Nullable T c, @NonNull Supplier<T> build);
 
-    /** Runs {@code body} where {@code condition} holds; chain {@link Branch#orWhen} and {@link Branch#otherwise}. */
-    default @NonNull Branch when(@NonNull Condition condition, @NonNull Runnable body) {
-        return new Branch(this, false).orWhen(condition, body);
-    }
-
-    /** A chain of {@link #when}: the first that holds runs. */
-    final class Branch {
-        private final Ops ops;
-        private boolean taken;
-
-        private Branch(Ops ops, boolean taken) {
-            this.ops = ops;
-            this.taken = taken;
-        }
-
-        public @NonNull Branch orWhen(@NonNull Condition condition, @NonNull Runnable body) {
-            if (!taken && condition.test(ops)) {
-                taken = true;
-                body.run();
-            }
-            return this;
-        }
-
-        public void otherwise(@NonNull Runnable body) {
-            if (!taken) {
-                taken = true;
-                body.run();
-            }
+    /** Runs {@code body} where {@code condition} holds: a part for some versions or experiments only. */
+    default void when(@NonNull Condition condition, @NonNull Runnable body) {
+        if (condition.test(this)) {
+            body.run();
         }
     }
 }

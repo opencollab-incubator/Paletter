@@ -70,27 +70,22 @@ final class WindowWire {
 
     /**
      * A top-level piece of a codec window: a field, a constant, a write-only block. The windows of a component are merged unit
-     * by unit ({@link ComponentWire}); a unit that is one {@code ops.field} keeps its call without the closing parenthesis
-     * ({@code field}), so a condition can be its last argument.
+     * by unit ({@link ComponentWire}).
      */
-    record Unit(CodeBlock code, CodeBlock field) {
+    record Unit(CodeBlock code) {
     }
 
     /** The units of a codec window, cut by {@link #cut}. */
     final List<Unit> units = new ArrayList<>();
-    /** The {@code ops.field} call of the unit being written, if it is one. */
-    CodeBlock pendingField;
 
     /** Ends a unit of a codec window; local names start again in each unit, so equal units of two windows are equal text. */
     void cut() {
         CodeBlock unit = b.build();
         if (!unit.isEmpty()) {
-            boolean field = pendingField != null && unit.toString().equals(CodeBlock.builder().addStatement("$L)", pendingField).build().toString());
-            units.add(new Unit(unit, field ? pendingField : null));
+            units.add(new Unit(unit));
         }
         b = CodeBlock.builder();
         vars = 0;
-        pendingField = null;
     }
 
     WindowWire(Comp c, Window window, boolean exposed, Set<String> transformed, Map<String, String> sharedOwners) {
@@ -170,7 +165,7 @@ final class WindowWire {
             }
         }
         // encoding a definition without it: what BDS sent then, and nothing more
-        b.beginControlFlow("if (ops.encoding() && c == null)");
+        b.beginControlFlow("if (!ops.decoding() && c == null)");
         absent.forEach((path, value) -> b.addStatement("ops.constant($S, $L)", path,
             value.equals("omitted") ? CodeBlock.of("$T.REMOVE", CodecFields.CODEC) : literal(value)));
         b.addStatement("return null");

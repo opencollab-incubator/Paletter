@@ -29,7 +29,9 @@ public final class SoundCodec {
         ops.when(between(V26_40, V26_50).and(without("upcoming_creator_features")), () -> {
             ops.drop("is not sent to clients without the experiment toggle upcoming_creator_features (BDS: rejected)");
         });
-        ops.field("minecraft:sound.sound", Codec.STRING, c, Sound::sound, b::sound, since(V26_50).or(between(V26_40, V26_50).and(experiment("upcoming_creator_features"))));
+        ops.when(since(V26_50).or(between(V26_40, V26_50).and(experiment("upcoming_creator_features"))), () -> {
+            ops.field("minecraft:sound.sound", Codec.STRING, c, Sound::sound, b::sound);
+        });
         ops.when(until(V26_40), () -> {
             ops.drop("does not exist in this Bedrock version");
         });

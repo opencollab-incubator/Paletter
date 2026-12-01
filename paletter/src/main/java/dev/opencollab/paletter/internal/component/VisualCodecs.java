@@ -48,9 +48,9 @@ public final class VisualCodecs {
         ops.field(g + "culling_shape", Codec.STRING, c, x -> cullingShape(x.cullingShape()), v -> b.cullingShape(v.isEmpty() ? DEFAULT_CULLING_SHAPE : v));
         GEOMETRY_FLAGS.forEach(flag -> ops.constant(g + flag, (byte) 0));
         ops.field(g + "uv_lock", uvLock(Geometry.NAME), c, x -> x.uvLock() == null ? new UvLock.Flag(false) : x.uvLock(), b::uvLock);
-        ops.field(g + "n_way_visual_rotation", ROTATION_CODEC, c,
+        ops.when(ROTATION, () -> ops.field(g + "n_way_visual_rotation", ROTATION_CODEC, c,
             x -> x.nWayVisualRotation() == null ? null : new String[] {x.nWayVisualRotation().x(), x.nWayVisualRotation().y(), x.nWayVisualRotation().z()},
-            v -> b.nWayVisualRotation(Geometry.NWayVisualRotation.builder().x(v[0]).y(v[1]).z(v[2]).build()), ROTATION);
+            v -> b.nWayVisualRotation(Geometry.NWayVisualRotation.builder().x(v[0]).y(v[1]).z(v[2]).build())));
     }
 
     /** The geometry of {@code minecraft:embedded_visual} ({@link Transforms#embeddedGeometry}): {@link #geometry} without its flags. */
@@ -65,9 +65,9 @@ public final class VisualCodecs {
         ops.field(g + "culling_layer", Codec.STRING, geometry, x -> x.cullingLayer() == null ? DEFAULT_CULLING_LAYER : x.cullingLayer(), gb::cullingLayer);
         ops.field(g + "culling_shape", Codec.STRING, geometry, x -> cullingShape(x.cullingShape()), v -> gb.cullingShape(v.isEmpty() ? null : v));
         ops.field(g + "uv_lock", uvLock(EmbeddedVisual.NAME), geometry, x -> x.uvLock() == null ? new UvLock.Flag(false) : x.uvLock(), gb::uvLock);
-        ops.field(g + "n_way_visual_rotation", ROTATION_CODEC, geometry,
+        ops.when(ROTATION, () -> ops.field(g + "n_way_visual_rotation", ROTATION_CODEC, geometry,
             x -> x.nWayVisualRotation() == null ? null : new String[] {x.nWayVisualRotation().x(), x.nWayVisualRotation().y(), x.nWayVisualRotation().z()},
-            v -> gb.nWayVisualRotation(EmbeddedVisual.NWayVisualRotation.builder().x(v[0]).y(v[1]).z(v[2]).build()), ROTATION);
+            v -> gb.nWayVisualRotation(EmbeddedVisual.NWayVisualRotation.builder().x(v[0]).y(v[1]).z(v[2]).build())));
         ops.object(mark, gb::build, b::geometry);
     }
 
@@ -146,7 +146,7 @@ public final class VisualCodecs {
     private static Codec<Map<String, Molang>> boneVisibility(String component) {
         return Codec.resolved(ops -> {
             WireContext ctx = ops.ctx();
-            boolean compound = ops.holds(Condition.until(V26_40));
+            boolean compound = Condition.until(V26_40).test(ops);
             short blockVersion = 0;
             if (compound) {
                 WireNode envelope = new WireNode();
@@ -178,7 +178,7 @@ public final class VisualCodecs {
         for (Map.Entry<String, Molang> bone : bones.entrySet()) {
             String value = bone.getValue().expression();
             Integer written = bone.getValue().version();
-            if (ops.encoding() && written != null && (written < 0 || written > ComponentIndex.molangVersion(null))) {
+            if (!ops.decoding() && written != null && (written < 0 || written > ComponentIndex.molangVersion(null))) {
                 ctx.changed(component, "bone_visibility " + bone.getKey() + ": version " + written + " is outside 0 to "
                     + ComponentIndex.molangVersion(null) + ", for which BDS logs a bad expression; sent as written, as BDS does");
             }
@@ -186,7 +186,7 @@ public final class VisualCodecs {
             String expression = constant;
             if (expression == null) {
                 expression = value;
-                if (ops.encoding() && !Transforms.MOLANG_QUERY.matcher(value).find()) {
+                if (!ops.decoding() && !Transforms.MOLANG_QUERY.matcher(value).find()) {
                     ctx.changed(component, "bone_visibility " + bone.getKey() + ": " + value + " is sent as written; BDS computes an "
                         + "expression without a query where it can, which Paletter does not");
                 }

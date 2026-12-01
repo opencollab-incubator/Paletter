@@ -59,100 +59,10 @@ final class ComponentWire {
         return ClassName.get(WireSource.pkg(c.kind), c.className + "Codec");
     }
 
-    /** @return the codec class of the component: one {@code describe}, or a method per window ({@link #mergedCodec}) */
+    /** @return the codec class of the component: one {@code describe} ({@link #mergedCodec}) */
     TypeSpec type() {
-        Set<String> transformed = transformedLeaves();
-        TypeSpec merged = mergedCodec(transformed);
-        if (merged != null) {
-            return merged;
-        }
-        WHOLE_WINDOWS.add(c.id);
-        List<Window> windows = c.wireWindows;
-        List<CodeBlock> bodies = new ArrayList<>();
-        for (Window w : windows) {
-            bodies.add(body(w, transformed));
-        }
-        // ops.when(until(V26_40), () -> until26_40(ops, c, b)).orWhen(...).otherwise(() -> from26_60(ops, c, b));
-        CodeBlock.Builder dispatch = CodeBlock.builder().add(builder());
-        for (int i = 0; i < windows.size(); i++) {
-            Window w = windows.get(i);
-            if (i == 0) {
-                dispatch.add("ops.when($T.until($L), () -> $N(ops, c, b))\n$>$>", CONDITION, bound(w.until()), name(w));
-            } else if (i < windows.size() - 1) {
-                dispatch.add(".orWhen($T.until($L), () -> $N(ops, c, b))\n", CONDITION, bound(w.until()), name(w));
-            } else {
-                dispatch.add(".otherwise(() -> $N(ops, c, b));\n$<$<", name(w));
-            }
-        }
-        TypeSpec.Builder type = header().addMethod(write().addCode(dispatch.build()).addCode(result()).build());
-        for (int i = 0; i < windows.size(); i++) {
-            type.addMethod(window(windows.get(i)).addCode(bodies.get(i)).build());
-        }
-        return type.build();
+        return mergedCodec(transformedLeaves());
     }
-
-    /**
-     * The body of a window: with experiment overlays that encode otherwise, a branch per toggle the palette enables and the
-     * window itself without them. Several enabled together get a branch each combination: the window with what each
-     * changes ({@link OverlayMerge}); where two change the same field, constant or form differently the branch throws (the
-     * captures have one toggle on at a time, so what they do together is not known). A component BDS takes only with a
-     * toggle is left out without it, with a report entry naming it.
-     */
-    private CodeBlock body(Window w, Set<String> transformed) {
-        WindowWire without = new WindowWire(c, w, exposed, transformed, owners);
-        CodeBlock base = w != null && w.gatedBy() != null
-            // BDS takes it only with a toggle: say which
-            ? CodeBlock.builder().addStatement("ops.drop($S)", "is not sent to clients without the experiment toggle "
-                + w.gatedBy() + " (BDS: " + w.status() + ")").build()
-            : without.body();
-        if (w == null || w.experiments().isEmpty()) {
-            return base;
-        }
-        Map<String, Window> branching = new TreeMap<>();
-        Map<String, CodeBlock> bodies = new TreeMap<>();
-        for (Map.Entry<String, Window> overlay : w.experiments().entrySet()) {
-            CodeBlock body = new WindowWire(c, overlay.getValue(), exposed, transformed, owners).body();
-            // Left out with the toggle as without it (BDS says why in other words): nothing to branch on
-            if (body.toString().equals(base.toString()) || !overlay.getValue().status().equals("sent") && !w.status().equals("sent")) {
-                continue;
-            }
-            branching.put(overlay.getKey(), overlay.getValue());
-            bodies.put(overlay.getKey(), body);
-        }
-        if (branching.isEmpty()) {
-            return base;
-        }
-        CodeBlock.Builder b = CodeBlock.builder();
-        boolean branched = false;
-        for (List<String> toggles : combinations(List.copyOf(branching.keySet()))) {
-            CodeBlock body;
-            if (toggles.size() == 1) {
-                body = bodies.get(toggles.getFirst());
-            } else {
-                Map<String, JsonObject> overlays = new LinkedHashMap<>();
-                toggles.forEach(toggle -> overlays.put(toggle, branching.get(toggle).mapping()));
-                OverlayMerge.Result merged = OverlayMerge.merge(w.mapping(), overlays);
-                body = merged.conflict() != null
-                    ? CodeBlock.builder().addStatement("throw new $T($S)", IllegalStateException.class, c.id + ": the experiments "
-                        + merged.conflict() + "; what they do together was never captured, enable one of them").build()
-                    : new WindowWire(c, new Window(w.since(), w.until(), merged.mapping()), exposed, transformed, owners).body();
-            }
-            // ops.when(experiment("a").and(experiment("b")), () -> { ... }).orWhen(...).otherwise(() -> { ... });
-            CodeBlock.Builder condition = CodeBlock.builder();
-            for (int i = 0; i < toggles.size(); i++) {
-                condition.add(i == 0 ? "$T.experiment($S)" : ".and($T.experiment($S))", CONDITION, toggles.get(i));
-            }
-            b.add(branched ? ".orWhen($L, () -> {\n$>" : "ops.when($L, () -> {\n$>", condition.build()).add(body).add("$<})");
-            branched = true;
-        }
-        return b.add(".otherwise(() -> {\n$>").add(base).add("$<});\n").build();
-    }
-
-    /**
-     * The components whose windows differ in nearly every unit: their codec keeps a method per window (see
-     * {@link #mergedCodec}). Filled while generating, for the generator's report.
-     */
-    static final Set<String> WHOLE_WINDOWS = new java.util.TreeSet<>();
 
     /** One way a window encodes: the window, the experiment combination it holds for (null: every one), its units. */
     private record Variant(int window, List<String> on, List<String> toggles, List<WindowWire.Unit> units) {
@@ -171,11 +81,8 @@ final class ComponentWire {
     /**
      * One {@code describe} for every window and experiment overlay: each unit (a field, a constant, a write-only block) once,
      * under the condition of the variants that have it ({@code since}, {@code until}, {@code between}, {@code experiment},
-     * {@code without}), none where every variant has it. A lone {@code ops.field} takes the condition as its last argument;
-     * consecutive units of one condition share an {@code ops.when}. Each variant keeps its units' order.
-     *
-     * @return the class, or null where the variants share less than a quarter of eight or more units (a method per window
-     *         reads better)
+     * {@code without}), none where every variant has it. Consecutive units of one condition share an
+     * {@code ops.when}. Each variant keeps its units' order.
      */
     private TypeSpec mergedCodec(Set<String> transformed) {
         List<Window> windows = c.wireWindows.isEmpty() ? Collections.<Window>singletonList(null) : c.wireWindows;
@@ -207,10 +114,6 @@ final class ComponentWire {
                 pos = found;
             }
         }
-        long shared = merged.stream().filter(m -> m.cover.size() == variants.size()).count();
-        if (variants.size() > 1 && shared * 4 < merged.size() && merged.size() >= 8) {
-            return null;
-        }
         CodeBlock.Builder body = CodeBlock.builder().add(builder());
         for (int k = 0; k < merged.size(); ) {
             CodeBlock condition = condition(merged.get(k).cover, variants, windows);
@@ -220,8 +123,6 @@ final class ComponentWire {
             }
             if (condition == null) {
                 merged.subList(k, end).forEach(m -> body.add(m.unit.code()));
-            } else if (end - k == 1 && merged.get(k).unit.field() != null) {
-                body.addStatement("$L, $L)", merged.get(k).unit.field(), condition);
             } else {
                 body.add("ops.when($L, () -> {\n$>", condition);
                 merged.subList(k, end).forEach(m -> body.add(m.unit.code()));
@@ -238,7 +139,7 @@ final class ComponentWire {
         List<WindowWire.Unit> base;
         if (w != null && w.gatedBy() != null) {
             base = List.of(new WindowWire.Unit(CodeBlock.builder().addStatement("ops.drop($S)",
-                "is not sent to clients without the experiment toggle " + w.gatedBy() + " (BDS: " + w.status() + ")").build(), null));
+                "is not sent to clients without the experiment toggle " + w.gatedBy() + " (BDS: " + w.status() + ")").build()));
         } else {
             without.body();
             base = without.units;
@@ -273,7 +174,7 @@ final class ComponentWire {
                 OverlayMerge.Result result = OverlayMerge.merge(w.mapping(), mappings);
                 if (result.conflict() != null) {
                     units = List.of(new WindowWire.Unit(CodeBlock.builder().addStatement("throw new $T($S)", IllegalStateException.class, c.id
-                        + ": the experiments " + result.conflict() + "; what they do together was never captured, enable one of them").build(), null));
+                        + ": the experiments " + result.conflict() + "; what they do together was never captured, enable one of them").build()));
                 } else {
                     WindowWire both = new WindowWire(c, new Window(w.since(), w.until(), result.mapping()), exposed, transformed, owners);
                     both.body();
@@ -472,28 +373,10 @@ final class ComponentWire {
             .addParameter(ApiSource.nonNull(IO), "ops").addParameter(ApiSource.nullable(component), "c");
     }
 
-    private MethodSpec.Builder window(Window w) {
-        ClassName component = ApiSource.className(c);
-        return MethodSpec.methodBuilder(name(w)).addModifiers(Modifier.PRIVATE, Modifier.STATIC)
-            .addParameter(IO, "ops").addParameter(component, "c").addParameter(component.nestedClass("Builder"), "b");
-    }
-
     /** A bound of the dispatch: the {@code ComponentIndex} constant of its data version, else the protocol. */
     private CodeBlock bound(int protocol) {
         String version = versions.get(protocol);
         return version == null ? CodeBlock.of("$L", protocol) : CodeBlock.of("$T.V$L", COMPONENT_INDEX, version.replace('.', '_'));
-    }
-
-    /** The name of a window's encoder by data version: {@code from<since>Until<until>}, each bound left out where it is open. */
-    private String name(Window w) {
-        String from = w.since() == Integer.MIN_VALUE ? "" : "from" + version(w.since());
-        String until = w.until() == Integer.MAX_VALUE ? "" : (from.isEmpty() ? "until" : "Until") + version(w.until());
-        return from + until;
-    }
-
-    private String version(int protocol) {
-        String version = versions.get(protocol);
-        return version == null ? String.valueOf(protocol) : version.replace('.', '_');
     }
 
     /**

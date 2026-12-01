@@ -5,7 +5,7 @@ import org.checkerframework.checker.nullness.qual.NonNull;
 /**
  * When a part of a codec holds: a protocol window, an experiment toggle, or a combination. The codecs say
  * {@code since(V26_40)}, {@code until(V26_60)}, {@code experiment("voxel_shapes")}, {@code since(V26_70).and(...)};
- * {@link Ops#when}, the {@code when} argument of {@link Ops#field} and {@link Codec#versioned} take one. Not API.
+ * {@link Ops#when} and {@link Codec#versioned} take one. Not API.
  */
 @FunctionalInterface
 public interface Condition {
@@ -13,12 +13,12 @@ public interface Condition {
 
     /** From a protocol on (a {@link ComponentIndex} version constant). */
     static @NonNull Condition since(int protocol) {
-        return ops -> ops.protocol() >= protocol;
+        return ops -> ops.ctx().protocol() >= protocol;
     }
 
     /** Before a protocol. */
     static @NonNull Condition until(int protocol) {
-        return ops -> ops.protocol() < protocol;
+        return ops -> ops.ctx().protocol() < protocol;
     }
 
     /** From {@code since} on, before {@code until}. */
@@ -28,7 +28,7 @@ public interface Condition {
 
     /** With an experiment toggle the palette enables. */
     static @NonNull Condition experiment(@NonNull String toggle) {
-        return ops -> ops.experiment(toggle);
+        return ops -> ops.ctx().experiment(toggle);
     }
 
     /** Without an experiment toggle. */
@@ -44,7 +44,7 @@ public interface Condition {
         return ops -> test(ops) || other.test(ops);
     }
 
-    default @NonNull Condition negate() {
+    private @NonNull Condition negate() {
         return ops -> !test(ops);
     }
 }

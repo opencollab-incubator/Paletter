@@ -33,7 +33,7 @@ import static dev.opencollab.paletter.internal.component.Transforms.VOXEL_SHAPE_
  * The hand codecs: the hand transforms whose logic is not per field, written both ways in one method each
  ({@code name(Ops ops, C c, C.Builder b)}, called by the generated codecs by name, {@code HandTransforms.CODECS}). Each
  * keeps the evidence of the transform it replaces ({@link Transforms} has the Javadoc). Versions and experiments are
- * {@link Condition}s; what only one direction has is marked: {@code ops.encoding()} for a check that leaves the value out
+ * {@link Condition}s; what only one direction has is marked: {@code !ops.decoding()} for a check that leaves the value out
  * or a report, a {@code field} without a setter for a leaf another leaf decodes.
  */
 public final class HandCodecs {
@@ -57,9 +57,9 @@ public final class HandCodecs {
      * boolean (no boxes), or the boxes.
      */
     public static void collisionBox(@NonNull Ops ops, @Nullable CollisionBox c, CollisionBox.@NonNull Builder b) {
-        boolean voxelShapes = ops.holds(WITH_VOXEL_SHAPES);
-        boolean mirrorX = ops.holds(MIRRORED_X);
-        if (ops.encoding() && !sendable(ops.ctx(), c, ops.holds(VOXEL_FORM), voxelShapes)) {
+        boolean voxelShapes = WITH_VOXEL_SHAPES.test(ops);
+        boolean mirrorX = MIRRORED_X.test(ops);
+        if (!ops.decoding() && !sendable(ops.ctx(), c, VOXEL_FORM.test(ops), voxelShapes)) {
             return;
         }
         // Decoding collects the wire and picks the form at the end
@@ -69,9 +69,9 @@ public final class HandCodecs {
         Boolean[] useVoxelShapes = {null};
         ops.list(BOX + "boxes", c, x -> x.enabled() == null ? x.boxes() : List.of(), boxes::addAll, (e, box) -> box(e, box, mirrorX));
         ops.field(BOX + "enabled", Codec.BOOL, c, x -> x.enabled() == null || x.enabled(), v -> enabled[0] = v);
-        ops.field(BOX + "shape", Codec.STRING, c, x -> x.shape() == null ? "" : x.shape(), v -> shape[0] = v, VOXEL_FORM);
-        ops.field(BOX + "useVoxelShapes", Codec.BOOL, c, x -> x.shape() != null || voxelShapes && !(x.enabled() == null && x.boxes().isEmpty()),
-            v -> useVoxelShapes[0] = v, VOXEL_FORM);
+        ops.when(VOXEL_FORM, () -> ops.field(BOX + "shape", Codec.STRING, c, x -> x.shape() == null ? "" : x.shape(), v -> shape[0] = v));
+        ops.when(VOXEL_FORM, () -> ops.field(BOX + "useVoxelShapes", Codec.BOOL, c, x -> x.shape() != null || voxelShapes && !(x.enabled() == null && x.boxes().isEmpty()),
+            v -> useVoxelShapes[0] = v));
         if (ops.decoding()) {
             if (shape[0] != null && !shape[0].isEmpty()) {
                 b.shape(shape[0]);
