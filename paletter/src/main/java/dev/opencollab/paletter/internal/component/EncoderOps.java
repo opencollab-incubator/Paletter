@@ -3,8 +3,10 @@ package dev.opencollab.paletter.internal.component;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.function.BiFunction;
 import java.util.function.Consumer;
 import java.util.function.Function;
@@ -120,8 +122,28 @@ public final class EncoderOps implements Ops {
     }
 
     @Override
-    public void drop(@NonNull String component, @NonNull String message) {
+    public void drop(@NonNull String message) {
         ctx.drop(component, message);
+    }
+
+    @Override
+    public <T> void unknown(@NonNull String field, @Nullable T c, @NonNull Function<T, ?> key, @NonNull Set<String> known,
+                            @NonNull List<String> sent, @NonNull List<String> unset) {
+        Object value = c == null ? null : key.apply(c);
+        // a list's values each
+        Collection<?> values = value instanceof Collection<?> list ? list : value == null ? List.of() : List.of(value);
+        for (Object each : values) {
+            if (known.contains(String.valueOf(each))) {
+                continue;
+            }
+            if (sent.isEmpty()) {
+                ctx.drop(component, field + " = " + each + " has no known wire value");
+            } else {
+                boolean one = unset.size() == 1;
+                ctx.changed(component, field + " = " + each + " is sent as " + String.join(", ", sent) + ", but " + String.join(", ", unset)
+                    + (one ? " has" : " have") + " no known wire value for it and keep" + (one ? "s its" : " their") + " default");
+            }
+        }
     }
 
     @Override

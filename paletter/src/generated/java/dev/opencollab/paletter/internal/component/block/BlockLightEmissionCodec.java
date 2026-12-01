@@ -26,7 +26,7 @@ public final class BlockLightEmissionCodec {
     public static @Nullable BlockLightEmission describe(@NonNull Ops ops,
             @Nullable BlockLightEmission c) {
         BlockLightEmission.Builder b = BlockLightEmission.builder();
-        ops.drop(BlockLightEmission.NAME, "is not sent to clients (BDS: rejected)");
+        ops.drop("is not sent to clients (BDS: rejected)");
         return ops.build(c, b::build);
     }
 }

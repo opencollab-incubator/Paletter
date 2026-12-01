@@ -30,7 +30,7 @@ public final class ReplaceableCodec {
             ops.constant("minecraft:replaceable", NbtMap.EMPTY);
         });
         ops.when(until(V26_50), () -> {
-            ops.drop(Replaceable.NAME, "is not sent to clients (BDS: server-only)");
+            ops.drop("is not sent to clients (BDS: server-only)");
         });
         return ops.build(c, b::build);
     }

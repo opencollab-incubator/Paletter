@@ -27,14 +27,14 @@ public final class ClimbableCodec {
     public static @Nullable Climbable describe(@NonNull Ops ops, @Nullable Climbable c) {
         Climbable.Builder b = Climbable.builder();
         ops.when(since(V26_70).and(without("upcoming_creator_features")), () -> {
-            ops.drop(Climbable.NAME, "is not sent to clients without the experiment toggle upcoming_creator_features (BDS: untestable)");
+            ops.drop("is not sent to clients without the experiment toggle upcoming_creator_features (BDS: untestable)");
         });
         ops.when(since(V26_70).and(experiment("upcoming_creator_features")), () -> {
             ops.field("minecraft:climbable.can_climb", Codec.BOOL, c, Climbable::canClimb, b::canClimb);
             ops.field("minecraft:climbable.can_hold_position_while_sneaking", Codec.BOOL, c, Climbable::canHoldPositionWhileSneaking, b::canHoldPositionWhileSneaking);
         });
         ops.when(until(V26_70), () -> {
-            ops.drop(Climbable.NAME, "does not exist in this Bedrock version");
+            ops.drop("does not exist in this Bedrock version");
         });
         return ops.build(c, b::build);
     }

@@ -70,33 +70,21 @@ public interface Ops {
     <T> void absent(@NonNull String path, @Nullable Object nbt, @Nullable T c, @NonNull Function<T, ?> get);
 
     /**
-     * The report of a value no table of a field has a leaf for, once for all the field's tables of the same values: dropped
-     * ({@link WireContext#drop}) or sent through another leaf ({@link WireContext#changed}); the message is
-     * {@code field + " = " + key + tail}.
+     * The report of a value of {@code field} ({@code key}, each of a list) that no table of the field has a leaf for, once for
+     * all the field's tables of the same {@code known} values: dropped where no other leaf sends the value ({@code sent}
+     * empty), else sent through the leaves {@code sent} while the leaves {@code unset} keep their default. Decoding has
+     * nothing to report.
      */
-    default <T> void unknown(@NonNull String component, @Nullable T c, @NonNull Function<T, ?> key, java.util.@NonNull Set<String> known,
-                             boolean dropped, @NonNull String field, @NonNull String tail) {
-        Object value = encoding() && c != null ? key.apply(c) : null;
-        // a list's values each
-        java.util.Collection<?> values = value instanceof java.util.Collection<?> list ? list : value == null ? List.of() : List.of(value);
-        for (Object each : values) {
-            if (!known.contains(String.valueOf(each))) {
-                if (dropped) {
-                    ctx().drop(component, field + " = " + each + tail);
-                } else {
-                    ctx().changed(component, field + " = " + each + tail);
-                }
-            }
-        }
-    }
+    <T> void unknown(@NonNull String field, @Nullable T c, @NonNull Function<T, ?> key, java.util.@NonNull Set<String> known,
+                     @NonNull List<String> sent, @NonNull List<String> unset);
 
     /** A field that leaves encoded nothing decodes: decoding reports {@code what} as not recoverable when it is set. */
     void notDecoded(@NonNull String what);
 
     /** {@link #drop} where the value is set and {@code when} holds for it (a value this version cannot send). */
-    default <T> void drop(@NonNull String component, @NonNull String message, @Nullable T c, java.util.function.@NonNull Predicate<T> when) {
+    default <T> void drop(@NonNull String message, @Nullable T c, java.util.function.@NonNull Predicate<T> when) {
         if (encoding() && c != null && when.test(c)) {
-            drop(component, message);
+            drop(message);
         }
     }
 
@@ -113,8 +101,11 @@ public interface Ops {
     <T, E> void list(@NonNull String path, @Nullable T c, @NonNull Function<T, List<E>> get, @NonNull Consumer<List<E>> set,
                      @NonNull BiFunction<Ops, E, E> element);
 
-    /** Reports a value left out of this version ({@link WireContext#drop}); decoding has nothing to report. */
-    void drop(@NonNull String component, @NonNull String message);
+    /**
+     * Reports a value left out of this version ({@link WireContext#drop}) for the component of the ops; decoding has nothing
+     * to report.
+     */
+    void drop(@NonNull String message);
 
     /** @return the value: encoding the one given, decoding the builder's, or null if it does not build */
     <T> @Nullable T build(@Nullable T c, @NonNull Supplier<T> build);

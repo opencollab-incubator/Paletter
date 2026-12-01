@@ -26,7 +26,7 @@ public final class BlockLightAbsorptionCodec {
     public static @Nullable BlockLightAbsorption describe(@NonNull Ops ops,
             @Nullable BlockLightAbsorption c) {
         BlockLightAbsorption.Builder b = BlockLightAbsorption.builder();
-        ops.drop(BlockLightAbsorption.NAME, "is not sent to clients (BDS: rejected)");
+        ops.drop("is not sent to clients (BDS: rejected)");
         return ops.build(c, b::build);
     }
 }

@@ -325,7 +325,7 @@ final class CodecFields {
         }
         CodeBlock unmapped = w.unmappedWhen(f);
         if (unmapped != null) {
-            out.add(statement("$N.drop($L, $S, $N, $L)", s.ops(), w.name(), w.unmappedMessage(f), s.value(), unmapped));
+            out.add(statement("$N.drop($S, $N, $L)", s.ops(), w.unmappedMessage(f), s.value(), unmapped));
         }
         if (values && !recoverable) {
             out.add(statement("$N.notDecoded($S)", s.ops(), f.path));
@@ -370,15 +370,16 @@ final class CodecFields {
             : CodeBlock.of("x -> x.$N()", f.java);
         List<CodeBlock> out = new ArrayList<>();
         groups.forEach((known, leaves) -> {
-            List<String> derived = leaves.stream().distinct().toList();
-            String tail = sent.isEmpty() ? " has no known wire value"
-                : " is sent as " + String.join(", ", sent) + ", but " + String.join(", ", derived) + (derived.size() == 1 ? " has" : " have")
-                + " no known wire value for it and keep" + (derived.size() == 1 ? "s its" : " their") + " default";
             CodeBlock values = CodeBlock.join(known.stream().map(v -> CodeBlock.of("$S", v)).toList(), ", ");
-            out.add(statement("$N.unknown($L, $N, $L, $T.of($L), $L, $S, $S)", s.ops(), w.name(), s.value(), key, Set.class, values,
-                sent.isEmpty(), f.path, tail));
+            out.add(statement("$N.unknown($S, $N, $L, $T.of($L), $L, $L)", s.ops(), f.path, s.value(), key, Set.class, values, listOf(sent),
+                listOf(leaves.stream().distinct().toList())));
         });
         return out;
+    }
+
+    /** {@code List.of("a", "b")}. */
+    private static CodeBlock listOf(List<String> values) {
+        return CodeBlock.of("$T.of($L)", List.class, CodeBlock.join(values.stream().map(v -> CodeBlock.of("$S", v)).toList(), ", "));
     }
 
     /** Where a rule writes, relative to the node, its codec, and the getter of what it encodes (null: the field's own). */

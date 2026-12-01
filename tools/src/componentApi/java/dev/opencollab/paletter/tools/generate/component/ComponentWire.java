@@ -102,7 +102,7 @@ final class ComponentWire {
         WindowWire without = new WindowWire(c, w, exposed, transformed, owners);
         CodeBlock base = w != null && w.gatedBy() != null
             // BDS takes it only with a toggle: say which
-            ? CodeBlock.builder().addStatement("ops.drop($L, $S)", without.name(), "is not sent to clients without the experiment toggle "
+            ? CodeBlock.builder().addStatement("ops.drop($S)", "is not sent to clients without the experiment toggle "
                 + w.gatedBy() + " (BDS: " + w.status() + ")").build()
             : without.body();
         if (w == null || w.experiments().isEmpty()) {
@@ -237,7 +237,7 @@ final class ComponentWire {
         WindowWire without = new WindowWire(c, w, exposed, transformed, owners);
         List<WindowWire.Unit> base;
         if (w != null && w.gatedBy() != null) {
-            base = List.of(new WindowWire.Unit(CodeBlock.builder().addStatement("ops.drop($L, $S)", without.name(),
+            base = List.of(new WindowWire.Unit(CodeBlock.builder().addStatement("ops.drop($S)",
                 "is not sent to clients without the experiment toggle " + w.gatedBy() + " (BDS: " + w.status() + ")").build(), null));
         } else {
             without.body();

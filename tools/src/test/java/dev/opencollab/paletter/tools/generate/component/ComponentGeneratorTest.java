@@ -632,7 +632,7 @@ class ComponentGeneratorTest {
             .getAsJsonArray("rules").get(0).getAsJsonObject().getAsJsonObject("table").addProperty("odd_too", "rare");
         String wire = Encoders.item(ComponentGenerator.generate(in));
         assertTrue(wire.contains("Map.entry(\"odd\", \"common\")") && wire.contains("Map.entry(\"odd_too\", \"rare\")"), wire);
-        assertTrue(wire.contains("ops.unknown(Widget.NAME, c, x -> x.rarity(), Set.of(\"common\", \"odd\", \"odd_too\", \"rare\"), true, \"rarity\", \" has no known wire value\");"), wire);
+        assertTrue(wire.contains("ops.unknown(\"rarity\", c, x -> x.rarity(), Set.of(\"common\", \"odd\", \"odd_too\", \"rare\"), List.of(), List.of("), wire);
     }
 
     @Test
@@ -640,7 +640,7 @@ class ComponentGeneratorTest {
         Inputs in = inputs();
         window(in.mappings(), "item:test:widget").getAsJsonObject("fields").getAsJsonObject("rarity")
             .getAsJsonArray("rules").get(0).getAsJsonObject().getAsJsonObject("table").remove("odd");
-        assertTrue(Encoders.item(ComponentGenerator.generate(in)).contains("ops.unknown(Widget.NAME, c, x -> x.rarity(), Set.of(\"common\", \"rare\"), true, \"rarity\", "));
+        assertTrue(Encoders.item(ComponentGenerator.generate(in)).contains("ops.unknown(\"rarity\", c, x -> x.rarity(), Set.of(\"common\", \"rare\"), List.of(), List.of("));
     }
 
     private static JsonObject widgetField(Inputs in, String field) {
@@ -660,14 +660,15 @@ class ComponentGeneratorTest {
              {"kind": "table", "table": {"fast": "2", "slow": "3"}, "nbt": "byte", "tags": [], "wire": "test:widget.mode_bits"},
              {"kind": "identity", "nbt": "string", "tags": [], "wire": "test:widget.mode_name"}]""").getAsJsonArray());
         String wire = Encoders.item(ComponentGenerator.generate(in));
-        assertEquals(1, count(wire, "ops.unknown(Widget.NAME, c, x -> x.mode().value()"), wire);
-        assertTrue(wire.contains("ops.unknown(Widget.NAME, c, x -> x.mode().value(), Set.of(\"fast\", \"slow\"), false, \"mode\", \" is sent as test:widget.mode_name, but "
-            + "test:widget.mode, test:widget.mode_bits have no known wire value for it and keep their default\");"), wire);
+        assertEquals(1, count(wire, "ops.unknown(\"mode\", c, x -> x.mode().value()"), wire);
+        assertTrue(wire.contains("ops.unknown(\"mode\", c, x -> x.mode().value(), Set.of(\"fast\", \"slow\"), List.of(\"test:widget.mode_name\"), "
+            + "List.of(\"test:widget.mode\", \"test:widget.mode_bits\"));"), wire);
         // Without the leaf that sends the value, the value is left out: still one warning
         widgetField(in, "mode").getAsJsonArray("rules").remove(2);
         wire = Encoders.item(ComponentGenerator.generate(in));
-        assertEquals(1, count(wire, "ops.unknown(Widget.NAME, c, x -> x.mode().value()"), wire);
-        assertTrue(wire.contains("ops.unknown(Widget.NAME, c, x -> x.mode().value(), Set.of(\"fast\", \"slow\"), true, \"mode\", \" has no known wire value\");"), wire);
+        assertEquals(1, count(wire, "ops.unknown(\"mode\", c, x -> x.mode().value()"), wire);
+        assertTrue(wire.contains("ops.unknown(\"mode\", c, x -> x.mode().value(), Set.of(\"fast\", \"slow\"), List.of(), "
+            + "List.of(\"test:widget.mode\", \"test:widget.mode_bits\"));"), wire);
     }
 
     @Test
@@ -680,8 +681,8 @@ class ComponentGeneratorTest {
         // the first bitset decodes (Codec.bits), the second encodes from the same value; one report for both
         assertTrue(wire.contains("ops.field(\"test:widget.low\", Codec.bits(\"int\", "), wire);
         assertTrue(wire.contains("ops.field(\"test:widget.high\", Codec.bits(\"int\", "), wire);
-        assertEquals(1, count(wire, "ops.unknown(Widget.NAME, c, x -> x.tags()"), wire);
-        assertTrue(wire.contains("Set.of(\"a\", \"b\"), true, \"tags\", \" has no known wire value\");"), wire);
+        assertEquals(1, count(wire, "ops.unknown(\"tags\", c, x -> x.tags()"), wire);
+        assertTrue(wire.contains("Set.of(\"a\", \"b\"), List.of(), List.of(\"test:widget.low\", \"test:widget.high\"));"), wire);
     }
 
     @Test

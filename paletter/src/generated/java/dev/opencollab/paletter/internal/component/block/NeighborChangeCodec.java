@@ -26,13 +26,13 @@ public final class NeighborChangeCodec {
     public static @Nullable NeighborChange describe(@NonNull Ops ops, @Nullable NeighborChange c) {
         NeighborChange.Builder b = NeighborChange.builder();
         ops.when(since(V26_70), () -> {
-            ops.drop(NeighborChange.NAME, "is not sent to clients (BDS: server-only)");
+            ops.drop("is not sent to clients (BDS: server-only)");
         });
         ops.when(between(V26_60, V26_70), () -> {
-            ops.drop(NeighborChange.NAME, "is not sent to clients (BDS: rejected)");
+            ops.drop("is not sent to clients (BDS: rejected)");
         });
         ops.when(until(V26_60), () -> {
-            ops.drop(NeighborChange.NAME, "does not exist in this Bedrock version");
+            ops.drop("does not exist in this Bedrock version");
         });
         return ops.build(c, b::build);
     }

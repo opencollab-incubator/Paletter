@@ -28,13 +28,13 @@ public final class JukeboxPlaylistSourceCodec {
             @Nullable JukeboxPlaylistSource c) {
         JukeboxPlaylistSource.Builder b = JukeboxPlaylistSource.builder();
         ops.when(since(V26_70).and(without("upcoming_creator_features")), () -> {
-            ops.drop(JukeboxPlaylistSource.NAME, "is not sent to clients without the experiment toggle upcoming_creator_features (BDS: rejected)");
+            ops.drop("is not sent to clients without the experiment toggle upcoming_creator_features (BDS: rejected)");
         });
         ops.when(since(V26_70).and(experiment("upcoming_creator_features")), () -> {
             ops.constant("minecraft:jukebox_playlist_source", NbtMap.EMPTY);
         });
         ops.when(until(V26_70), () -> {
-            ops.drop(JukeboxPlaylistSource.NAME, "does not exist in this Bedrock version");
+            ops.drop("does not exist in this Bedrock version");
         });
         return ops.build(c, b::build);
     }

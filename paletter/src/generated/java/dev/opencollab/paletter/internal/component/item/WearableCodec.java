@@ -9,6 +9,7 @@ import static dev.opencollab.paletter.internal.component.Condition.*;
 import dev.opencollab.paletter.internal.component.Codec;
 import dev.opencollab.paletter.internal.component.Ops;
 import dev.opencollab.paletter.item.component.Wearable;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import org.checkerframework.checker.nullness.qual.NonNull;
@@ -36,10 +37,10 @@ public final class WearableCodec {
         });
         ops.field("item_properties.max_stack_size", Codec.table(Map.ofEntries(Map.entry("slot.armor.body", 1), Map.entry("slot.armor.chest", 1), Map.entry("slot.armor.feet", 1), Map.entry("slot.armor.head", 1), Map.entry("slot.armor.legs", 1), Map.entry("slot.weapon.mainhand", 64), Map.entry("slot.weapon.offhand", 64))).xmap(Wearable.Slot::of, Wearable.Slot::value), c, Wearable::slot);
         ops.when(since(V26_70).and(experiment("offhand_parity")), () -> {
-            ops.unknown(Wearable.NAME, c, x -> x.slot().value(), Set.of("slot.armor.body", "slot.armor.chest", "slot.armor.feet", "slot.armor.head", "slot.armor.legs", "slot.weapon.mainhand", "slot.weapon.offhand"), false, "slot", " is sent as minecraft:wearable.slot, but item_properties.max_stack_size has no known wire value for it and keeps its default");
+            ops.unknown("slot", c, x -> x.slot().value(), Set.of("slot.armor.body", "slot.armor.chest", "slot.armor.feet", "slot.armor.head", "slot.armor.legs", "slot.weapon.mainhand", "slot.weapon.offhand"), List.of("minecraft:wearable.slot"), List.of("item_properties.max_stack_size"));
         });
         ops.when(until(V26_70).or(without("offhand_parity")), () -> {
-            ops.unknown(Wearable.NAME, c, x -> x.slot().value(), Set.of("slot.armor.body", "slot.armor.chest", "slot.armor.feet", "slot.armor.head", "slot.armor.legs", "slot.weapon.mainhand", "slot.weapon.offhand"), false, "slot", " is sent as minecraft:wearable.slot, but item_properties.allow_off_hand, item_properties.max_stack_size have no known wire value for it and keep their default");
+            ops.unknown("slot", c, x -> x.slot().value(), Set.of("slot.armor.body", "slot.armor.chest", "slot.armor.feet", "slot.armor.head", "slot.armor.legs", "slot.weapon.mainhand", "slot.weapon.offhand"), List.of("minecraft:wearable.slot"), List.of("item_properties.allow_off_hand", "item_properties.max_stack_size"));
         });
         return ops.build(c, b::build);
     }

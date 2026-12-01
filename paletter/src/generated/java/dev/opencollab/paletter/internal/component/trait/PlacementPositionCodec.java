@@ -9,6 +9,7 @@ import static dev.opencollab.paletter.internal.component.Condition.*;
 import dev.opencollab.paletter.block.component.PlacementPosition;
 import dev.opencollab.paletter.internal.component.Codec;
 import dev.opencollab.paletter.internal.component.Ops;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import org.checkerframework.checker.nullness.qual.NonNull;
@@ -32,7 +33,7 @@ public final class PlacementPositionCodec {
         ops.constant("name", "minecraft:placement_position");
         ops.field("enabled_states.block_face", Codec.bits("byte", Map.ofEntries(Map.entry("minecraft:block_face", 1L), Map.entry("minecraft:vertical_half", 0L))).xmapEach(PlacementPosition.EnabledStates::of, PlacementPosition.EnabledStates::value), c, PlacementPosition::enabledStates, b::enabledStates);
         ops.field("enabled_states.vertical_half", Codec.bits("byte", Map.ofEntries(Map.entry("minecraft:block_face", 0L), Map.entry("minecraft:vertical_half", 1L))).xmapEach(PlacementPosition.EnabledStates::of, PlacementPosition.EnabledStates::value), c, PlacementPosition::enabledStates);
-        ops.unknown(PlacementPosition.NAME, c, x -> x.enabledStates().stream().map(v -> v.value()).toList(), Set.of("minecraft:block_face", "minecraft:vertical_half"), true, "enabled_states", " has no known wire value");
+        ops.unknown("enabled_states", c, x -> x.enabledStates().stream().map(v -> v.value()).toList(), Set.of("minecraft:block_face", "minecraft:vertical_half"), List.of(), List.of("enabled_states.block_face", "enabled_states.vertical_half"));
         return ops.build(c, b::build);
     }
 }

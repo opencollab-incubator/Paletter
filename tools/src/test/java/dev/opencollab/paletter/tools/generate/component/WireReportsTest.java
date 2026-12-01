@@ -22,7 +22,7 @@ class WireReportsTest {
         JsonObject widget = ComponentGeneratorTest.window(in.mappings(), "item:test:widget");
         widget.getAsJsonObject("fields").add("count", json("{\"status\": \"rejected\", \"unknownToBds\": true}"));
         String wire = Encoders.item(ComponentGenerator.generate(in));
-        assertTrue(wire.contains("ops.drop(Widget.NAME, \"count does not exist in this Bedrock version\", c, x -> x.count() != 1);"), wire);
+        assertTrue(wire.contains("ops.drop(\"count does not exist in this Bedrock version\", c, x -> x.count() != 1);"), wire);
     }
 
     @Test
@@ -32,7 +32,7 @@ class WireReportsTest {
         ComponentGeneratorTest.window(in.mappings(), "item:test:widget").getAsJsonObject("fields").add("tags", json(
             "{\"status\": \"inferred\", \"rules\": [{\"kind\": \"ordered-set\", \"order\": [\"b\", \"a\"], \"nbt\": \"string\", \"tags\": [], \"wire\": \"test:widget.tags[]\"}]}"));
         String wire = Encoders.item(ComponentGenerator.generate(in));
-        assertTrue(wire.contains("Set.of(\"a\", \"b\"), true, \"tags\", \" has no known wire value\");"), wire);
+        assertTrue(wire.contains("Set.of(\"a\", \"b\"), List.of(), List.of(\"test:widget.tags[]\"));"), wire);
         assertTrue(wire.contains("ops.field(\"test:widget.tags\", Codec.orderedSet(List.of(\"b\", \"a\")), c, Widget::tags, b::tags);"), wire);
     }
 

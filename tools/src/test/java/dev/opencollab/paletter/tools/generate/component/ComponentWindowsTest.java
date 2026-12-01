@@ -71,8 +71,8 @@ class ComponentWindowsTest {
         assertEquals(List.of("server-only", "sent"), gadget.windows.stream().map(ApiModel.Window::status).toList());
         assertEquals(gadget.windows.get(1), gadget.latest(), "the API follows the newest window that sends the component");
         String source = itemWire(in);
-        assertTrue(source.contains("ops.when(until(200), () -> {\n            ops.drop(Gadget.NAME, "), source);
-        assertTrue(source.contains("ops.drop(Gadget.NAME, \"is not sent to clients (BDS: server-only)\")"), source);
+        assertTrue(source.contains("ops.when(until(200), () -> {\n            ops.drop("), source);
+        assertTrue(source.contains("ops.drop(\"is not sent to clients (BDS: server-only)\")"), source);
         assertTrue(source.contains("ops.field(\"test:gadget.on\""), source);
     }
 
@@ -114,7 +114,7 @@ class ComponentWindowsTest {
         assertTrue(gadget.serverOnly != null && gadget.serverOnly.since() == 200);
         assertTrue(model.omitted.isEmpty(), model.omitted.toString());
         // Server only from 200 only: the earlier rejection and the range keep the warning
-        assertTrue(itemWire(in).contains("ops.drop(Gadget.NAME, \"is not sent to clients (BDS: server-only)\")"));
+        assertTrue(itemWire(in).contains("ops.drop(\"is not sent to clients (BDS: server-only)\")"));
     }
 
     @Test
@@ -135,7 +135,7 @@ class ComponentWindowsTest {
         assertTrue(source.contains("rejected by BDS since protocol 200: test:gadget: gone"), source);
         assertTrue(source.contains("@deprecated replaced by {@link Widget}"), source);
         assertTrue(Encoders.item(files)
-            .contains("ops.drop(Gadget.NAME, \"is not sent to clients (BDS: rejected)\")"));
+            .contains("ops.drop(\"is not sent to clients (BDS: rejected)\")"));
         assertFalse(source.contains("@BedrockUntil"), "no data version names the window: " + source);
 
         // With the captures' windows and data versions, the first version that rejects it is @BedrockUntil
@@ -283,8 +283,8 @@ class ComponentWindowsTest {
         assertTrue(api.contains("Bedrock 9.90 is the first bundled version with it"), api);
         String wire = Encoders.item(files);
         // Not sent before the first version with it (protocol 200): the existing per-window drop, with a report entry
-        assertTrue(wire.contains("ops.when(until(V9_90), () -> {\n            ops.drop(Gadget.NAME, \"does not exist in this Bedrock version\");"), wire);
-        assertTrue(wire.contains("ops.drop(Gadget.NAME, \"does not exist in this Bedrock version\")"), wire);
+        assertTrue(wire.contains("ops.when(until(V9_90), () -> {\n            ops.drop(\"does not exist in this Bedrock version\");"), wire);
+        assertTrue(wire.contains("ops.drop(\"does not exist in this Bedrock version\")"), wire);
         assertTrue(wire.contains("ops.field(\"test:gadget.on\""), wire);
     }
 
@@ -459,7 +459,7 @@ class ComponentWindowsTest {
                     }
             """), item);
         assertTrue(item.contains("Map.entry(\"blocks\", 1)"), item);
-        // A report entry names the standalone type by its NAME, the key in the description
-        assertTrue(item.contains("ops.unknown(Menu.NAME, "), item);
+        // A report entry names the component of the ops: ItemCompiler gives the standalone type its NAME, the key in the description
+        assertTrue(item.contains("ops.unknown(\""), item);
     }
 }

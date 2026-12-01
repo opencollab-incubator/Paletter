@@ -27,11 +27,11 @@ public final class SoundCodec {
     public static @Nullable Sound describe(@NonNull Ops ops, @Nullable Sound c) {
         Sound.Builder b = Sound.builder();
         ops.when(between(V26_40, V26_50).and(without("upcoming_creator_features")), () -> {
-            ops.drop(Sound.NAME, "is not sent to clients without the experiment toggle upcoming_creator_features (BDS: rejected)");
+            ops.drop("is not sent to clients without the experiment toggle upcoming_creator_features (BDS: rejected)");
         });
         ops.field("minecraft:sound.sound", Codec.STRING, c, Sound::sound, b::sound, since(V26_50).or(between(V26_40, V26_50).and(experiment("upcoming_creator_features"))));
         ops.when(until(V26_40), () -> {
-            ops.drop(Sound.NAME, "does not exist in this Bedrock version");
+            ops.drop("does not exist in this Bedrock version");
         });
         return ops.build(c, b::build);
     }

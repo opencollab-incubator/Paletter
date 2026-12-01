@@ -118,11 +118,11 @@ final class WindowWire {
             // BDS of these protocols does not send the component (server only, or it rejects it): leave it out, say so.
             // Server only in every protocol, it is no error to use: nothing to report
             if (w.absent()) {
-                b.addStatement("ops.drop($L, $S)", name(), "does not exist in this Bedrock version");
+                b.addStatement("ops.drop($S)", "does not exist in this Bedrock version");
             } else if (c.serverOnly != null && !c.serverOnly.bounded()) {
                 b.add("// server only: BDS sends nothing to clients\n");
             } else {
-                b.addStatement("ops.drop($L, $S)", name(), "is not sent to clients (BDS: " + w.status() + ")");
+                b.addStatement("ops.drop($S)", "is not sent to clients (BDS: " + w.status() + ")");
             }
             return;
         }
@@ -144,7 +144,7 @@ final class WindowWire {
             return;
         }
         if (w == null) {
-            b.addStatement("ops.drop($L, $S)", name(), "has no known wire mapping");
+            b.addStatement("ops.drop($S)", "has no known wire mapping");
             return;
         }
         CodecFields.fields(this, c.root);

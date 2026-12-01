@@ -129,7 +129,12 @@ public final class DecoderOps implements Ops {
     }
 
     @Override
-    public void drop(@NonNull String component, @NonNull String message) {
+    public void drop(@NonNull String message) {
+    }
+
+    @Override
+    public <T> void unknown(@NonNull String field, @Nullable T c, @NonNull Function<T, ?> key, java.util.@NonNull Set<String> known,
+                            @NonNull List<String> sent, @NonNull List<String> unset) {
     }
 
     @Override

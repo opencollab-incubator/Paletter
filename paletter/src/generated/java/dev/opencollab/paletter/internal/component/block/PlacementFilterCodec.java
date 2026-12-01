@@ -11,6 +11,7 @@ import dev.opencollab.paletter.internal.component.Codec;
 import dev.opencollab.paletter.internal.component.LookupCodecs;
 import dev.opencollab.paletter.internal.component.Ops;
 import dev.opencollab.paletter.internal.component.Wire;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import org.checkerframework.checker.nullness.qual.NonNull;
@@ -35,7 +36,7 @@ public final class PlacementFilterCodec {
             PlacementFilter.Conditions.Builder b2 = PlacementFilter.Conditions.builder();
             e0.field("allowed_faces", Codec.bits("byte", Map.ofEntries(Map.entry("down", 1L), Map.entry("east", 32L), Map.entry("north", 4L), Map.entry("south", 8L), Map.entry("up", 2L), Map.entry("west", 16L))).xmapEach(PlacementFilter.AllowedFaces::of, PlacementFilter.AllowedFaces::value), x1, PlacementFilter.Conditions::allowedFaces, b2::allowedFaces);
             e0.field("block_filter", Codec.constant(Wire.EMPTY_LIST), x1, PlacementFilter.Conditions::allowedFaces);
-            e0.unknown(PlacementFilter.NAME, x1, x -> x.allowedFaces().stream().map(v -> v.value()).toList(), Set.of("down", "east", "north", "south", "up", "west"), true, "conditions[].allowed_faces", " has no known wire value");
+            e0.unknown("conditions[].allowed_faces", x1, x -> x.allowedFaces().stream().map(v -> v.value()).toList(), Set.of("down", "east", "north", "south", "up", "west"), List.of(), List.of("minecraft:placement_filter.conditions[].allowed_faces"));
             e0.list("block_filter", x1, PlacementFilter.Conditions::blockFilter, b2::blockFilter, (e3, x4) -> {
                 PlacementFilter.BlockFilter.Builder b5 = PlacementFilter.BlockFilter.builder();
                 e3.field("name", Codec.STRING, x4, PlacementFilter.BlockFilter::name, b5::name);

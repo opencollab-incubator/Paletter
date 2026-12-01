@@ -25,7 +25,7 @@ public final class DestroyTimeCodec {
      */
     public static @Nullable DestroyTime describe(@NonNull Ops ops, @Nullable DestroyTime c) {
         DestroyTime.Builder b = DestroyTime.builder();
-        ops.drop(DestroyTime.NAME, "is not sent to clients (BDS: rejected)");
+        ops.drop("is not sent to clients (BDS: rejected)");
         return ops.build(c, b::build);
     }
 }

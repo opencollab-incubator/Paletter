@@ -25,7 +25,7 @@ public final class UseDurationCodec {
      */
     public static @Nullable UseDuration describe(@NonNull Ops ops, @Nullable UseDuration c) {
         UseDuration.Builder b = UseDuration.builder();
-        ops.drop(UseDuration.NAME, "is not sent to clients (BDS: rejected)");
+        ops.drop("is not sent to clients (BDS: rejected)");
         return ops.build(c, b::build);
     }
 }
