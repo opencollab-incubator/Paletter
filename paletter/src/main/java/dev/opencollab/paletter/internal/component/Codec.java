@@ -130,15 +130,18 @@ public interface Codec<V> {
 
     /**
      * Strings as the bits each sets in a number leaf ({@code bitset} rules). Decoding gives the values whose bits are all set,
-     * in table order, if they set exactly the leaf's bits; else no value.
+     * ordered by their bits (then by name), if they set exactly the leaf's bits; else no value. The order is fixed: the
+     * table's own ({@code Map.ofEntries}) differs from one run to the next.
      */
     static @NonNull Codec<List<String>> bits(@NonNull String nbt, @NonNull Map<String, Long> bits) {
+        List<Map.Entry<String, Long>> ordered = bits.entrySet().stream()
+            .sorted(Map.Entry.<String, Long>comparingByValue().thenComparing(Map.Entry.comparingByKey())).toList();
         return of(v -> number(nbt, v.stream().mapToLong(x -> bits.getOrDefault(x, 0L)).reduce(0, (a, x) -> a | x)), n -> {
             if (!(n instanceof Number number)) {
                 return null;
             }
             long value = number.longValue() & (nbt.equals("byte") ? 0xFF : nbt.equals("short") ? 0xFFFF : 0xFFFFFFFFL);
-            List<String> values = bits.entrySet().stream().filter(e -> e.getValue() != 0 && (value & e.getValue()) == e.getValue())
+            List<String> values = ordered.stream().filter(e -> e.getValue() != 0 && (value & e.getValue()) == e.getValue())
                 .map(Map.Entry::getKey).toList();
             long set = values.stream().mapToLong(bits::get).reduce(0, (a, x) -> a | x);
             return set == value ? values : null;
