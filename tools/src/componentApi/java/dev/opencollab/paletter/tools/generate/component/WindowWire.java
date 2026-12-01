@@ -461,9 +461,7 @@ final class WindowWire {
                 continue;
             }
             mapped = true;
-            if (!suppressed.contains(r.toString())) {
-                value(f, r, var, node, prefix, wire);
-            }
+            value(f, r, var, node, prefix, wire);
         }
         if (f.type instanceof ObjRef r) {
             fields(r.wire(), var, node, prefix);
@@ -591,7 +589,7 @@ final class WindowWire {
         if (r.wholeList() && wire.endsWith("[]") && (t instanceof ListOf l && !(l.element() instanceof ObjRef) || t instanceof Vec3)) {
             String listWire = wire.substring(0, wire.length() - 2);
             checkPlaceable(f, listWire, prefix);
-            r.emit(new LeafEmitter(this, f, t, expr, node, relative(listWire, prefix), true));
+            emit(r, new LeafEmitter(this, f, t, expr, node, relative(listWire, prefix), true));
             return;
         }
         // A list of scalars sent as a list of objects that hold each value under one key ({name})
@@ -642,9 +640,18 @@ final class WindowWire {
         if (r.nbt == null) {
             throw new GenerationException(c.id + " " + f.path + ": the rule for " + wire + " has no NBT type");
         }
-        r.emit(new LeafEmitter(this, f, t, expr, node, relative(wire, prefix), false));
+        emit(r, new LeafEmitter(this, f, t, expr, node, relative(wire, prefix), false));
         if (guarded) {
             b.endControlFlow();
+        }
+    }
+
+    /** A rule's code; for a rule a codec encodes through {@code ops.field} only its checks ({@link Rule#emitChecks}). */
+    private void emit(Rule r, LeafEmitter e) {
+        if (suppressed.contains(r.toString())) {
+            r.emitChecks(e);
+        } else {
+            r.emit(e);
         }
     }
 

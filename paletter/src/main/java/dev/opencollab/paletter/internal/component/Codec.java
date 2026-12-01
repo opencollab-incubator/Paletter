@@ -113,6 +113,54 @@ public interface Codec<V> {
         });
     }
 
+    /** A string between a fixed prefix and suffix, namespaced ({@code affix} rules: {@code minecraft:pig<>}). */
+    static @NonNull Codec<String> affix(@NonNull String prefix, @NonNull String suffix) {
+        return of(v -> prefix + Wire.namespaced(v) + suffix, nbt -> nbt instanceof String s && s.length() >= prefix.length() + suffix.length()
+            && s.startsWith(prefix) && s.endsWith(suffix) ? s.substring(prefix.length(), s.length() - suffix.length()) : null);
+    }
+
+    /**
+     * Strings as a list in BDS's order ({@code ordered-set} rules): {@code order}'s values that the list has, or without an
+     * order the list's own without duplicates. A value outside the order is left out (the codec's check reports it).
+     */
+    static @NonNull Codec<List<String>> orderedSet(@Nullable List<String> order) {
+        return of(v -> Wire.strings(order == null ? v.stream().distinct().toList() : order.stream().filter(v::contains).toList()),
+            STRINGS::decode);
+    }
+
+    /** Strings as a list ordered by the hash of each name ({@code hash-ordered-set}: {@link Wire#byNameHash}). */
+    Codec<List<String>> HASH_ORDERED = of(v -> Wire.strings(Wire.byNameHash(v)), STRINGS::decode);
+
+    /** A Molang expression as BDS sends it ({@link Wire#molang}: numbers and booleans normalised). */
+    Codec<String> MOLANG = of(Wire::molang, STRING::decode);
+
+    /**
+     * Strings as the bits each sets in a number leaf ({@code bitset} rules). Decoding gives the values whose bits are all set,
+     * in table order, if they set exactly the leaf's bits; else no value.
+     */
+    static @NonNull Codec<List<String>> bits(@NonNull String nbt, @NonNull Map<String, Long> bits) {
+        return of(v -> number(nbt, v.stream().mapToLong(x -> bits.getOrDefault(x, 0L)).reduce(0, (a, x) -> a | x)), n -> {
+            if (!(n instanceof Number number)) {
+                return null;
+            }
+            long value = number.longValue() & (nbt.equals("byte") ? 0xFF : nbt.equals("short") ? 0xFFFF : 0xFFFFFFFFL);
+            List<String> values = bits.entrySet().stream().filter(e -> e.getValue() != 0 && (value & e.getValue()) == e.getValue())
+                .map(Map.Entry::getKey).toList();
+            long set = values.stream().mapToLong(bits::get).reduce(0, (a, x) -> a | x);
+            return set == value ? values : null;
+        });
+    }
+
+    /**
+     * One bit of a byte several fields share ({@code packed-bits} rules), for decoding: encoding sets the bit in what the
+     * other fields wrote, which the write-only code does ({@link Ops#decoded}).
+     */
+    static @NonNull Codec<Boolean> bit(long mask, boolean inverted) {
+        return of(v -> {
+            throw new UnsupportedOperationException("a packed bit is encoded by the write-only code");
+        }, n -> n instanceof Number x ? ((x.longValue() & mask) != 0) != inverted : null);
+    }
+
     /** {@code then} where {@code condition} holds, else {@code otherwise}: a leaf whose shape changed between versions. */
     static <V> @NonNull Codec<V> versioned(@NonNull Condition condition, @NonNull Codec<V> then, @NonNull Codec<V> otherwise) {
         return new Codec<>() {

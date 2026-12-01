@@ -97,6 +97,13 @@ public abstract sealed class Rule permits Identity, Linear, Table, Affix, Bitset
     }
 
     /**
+     * Writes only the reports of {@link #emit}, for a rule whose leaf a codec encodes ({@code ops.field}): the values it
+     * has no leaf for. None by default.
+     */
+    public void emitChecks(Emitter e) {
+    }
+
+    /**
      * Evaluates the rule on a JSON value the way the encoder does, as a {@code value (type)} literal; null if the rule
      * cannot be evaluated on it.
      */

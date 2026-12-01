@@ -80,6 +80,20 @@ public final class Bitset extends Rule {
     }
 
     @Override
+    public void emitChecks(Emitter e) {
+        TypeName element = e.elementType();
+        String x = e.local("x");
+        CodeBlock unknown = e.unknown(this, e.elementString(CodeBlock.of("$N", x)));
+        if (unknown != null) {
+            CodeBlock keys = CodeBlock.join(new TreeSet<>(bits.keySet()).stream().map(k -> CodeBlock.of("$S", k)).toList(), ", ");
+            e.code().beginControlFlow("for ($T $N : $L)", element, x, e.value());
+            e.code().beginControlFlow("if (!$T.of($L).contains($L))", java.util.Set.class, keys, e.elementString(CodeBlock.of("$N", x)))
+                .addStatement(unknown).endControlFlow();
+            e.code().endControlFlow();
+        }
+    }
+
+    @Override
     public void emit(Emitter e) {
         TypeName element = e.elementType();
         if (element == null) {

@@ -59,13 +59,13 @@ class PackedMolangHashEncoderTest {
     @Test
     void molangSendsTheExpressionNormalisedForAFieldAndForEveryKeyOfAMap() {
         String cube = cube();
-        assertTrue(cube.contains("out.put(\"test:cube.visible\", Wire.molang("), cube);
+        assertTrue(cube.contains("ops.field(\"test:cube.visible\", Codec.MOLANG, c, Cube::visible, b::visible);"), cube);
         assertTrue(cube.contains("out.put(\"test:cube.bones.\" + x") && cube.contains("Wire.molang(x") && cube.contains(".getValue())"), cube);
     }
 
     @Test
     void hashOrderedSetSendsTheNamesOrderedByTheirHash() {
         String cube = cube();
-        assertTrue(cube.contains("out.put(\"test:cube.locked\", Wire.strings(Wire.byNameHash("), cube);
+        assertTrue(cube.contains("ops.field(\"test:cube.locked\", Codec.HASH_ORDERED, c, Cube::locked, b::locked);"), cube);
     }
 }

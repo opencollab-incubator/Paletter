@@ -84,6 +84,11 @@ public final class DecoderOps implements Ops {
     }
 
     @Override
+    public <V> void decoded(@NonNull String path, @NonNull Codec<V> codec, @NonNull Consumer<? super V> set) {
+        field(path, codec, null, x -> null, set);
+    }
+
+    @Override
     public int mark() {
         return decoded[0];
     }

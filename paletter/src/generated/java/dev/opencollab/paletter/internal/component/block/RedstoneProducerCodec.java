@@ -9,7 +9,6 @@ import static dev.opencollab.paletter.internal.component.Condition.*;
 import dev.opencollab.paletter.block.component.RedstoneProducer;
 import dev.opencollab.paletter.internal.component.Codec;
 import dev.opencollab.paletter.internal.component.Ops;
-import dev.opencollab.paletter.internal.component.Wire;
 import java.util.List;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -31,14 +30,13 @@ public final class RedstoneProducerCodec {
         RedstoneProducer.Builder b = RedstoneProducer.builder();
         ops.constant("minecraft:redstone_producer.allowPowerDown", (byte) 1);
         ops.constant("minecraft:redstone_producer.allowPowerUp", (byte) 0);
-        ops.encodeOnly("connected_faces", (ctx, out) -> {
-            List<RedstoneProducer.ConnectedFaces> v0 = c.connectedFaces();
-            for (String x1 : v0.stream().map(x -> x.value()).toList()) {
-                if (!List.of("down", "up", "north", "south", "west", "east").contains(x1)) {
-                    ctx.drop(RedstoneProducer.NAME, "connected_faces = " + x1 + " has no known wire value");
+        ops.field("minecraft:redstone_producer.connected_faces", Codec.orderedSet(List.of("down", "up", "north", "south", "west", "east")).xmap(l -> l.stream().map(RedstoneProducer.ConnectedFaces::of).toList(), l -> l.stream().map(RedstoneProducer.ConnectedFaces::value).toList()), c, RedstoneProducer::connectedFaces, b::connectedFaces);
+        ops.derived((ctx, out) -> {
+            for (String x0 : c.connectedFaces().stream().map(x -> x.value()).toList()) {
+                if (!List.of("down", "up", "north", "south", "west", "east").contains(x0)) {
+                    ctx.drop(RedstoneProducer.NAME, "connected_faces = " + x0 + " has no known wire value");
                 }
             }
-            out.put("minecraft:redstone_producer.connected_faces", Wire.strings(List.of("down", "up", "north", "south", "west", "east").stream().filter(v0.stream().map(x -> x.value()).toList()::contains).toList()));
         });
         ops.field("minecraft:redstone_producer.power", Codec.BYTE, c, RedstoneProducer::power, b::power);
         ops.field("minecraft:redstone_producer.strongly_powered_face", Codec.STRING.xmap(RedstoneProducer.StronglyPoweredFace::of, RedstoneProducer.StronglyPoweredFace::value), c, RedstoneProducer::stronglyPoweredFace, b::stronglyPoweredFace);

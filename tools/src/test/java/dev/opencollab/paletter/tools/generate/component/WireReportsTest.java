@@ -33,7 +33,7 @@ class WireReportsTest {
             "{\"status\": \"inferred\", \"rules\": [{\"kind\": \"ordered-set\", \"order\": [\"b\", \"a\"], \"nbt\": \"string\", \"tags\": [], \"wire\": \"test:widget.tags[]\"}]}"));
         String wire = Encoders.item(ComponentGenerator.generate(in));
         assertTrue(java.util.regex.Pattern.compile("ctx\\.drop\\(Widget\\.NAME, \"tags = \" \\+ x\\d*").matcher(wire).find(), wire);
-        assertTrue(wire.contains("List.of(\"b\", \"a\").stream().filter("), wire);
+        assertTrue(wire.contains("ops.field(\"test:widget.tags\", Codec.orderedSet(List.of(\"b\", \"a\")), c, Widget::tags, b::tags);"), wire);
     }
 
     @Test

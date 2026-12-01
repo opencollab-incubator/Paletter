@@ -6,10 +6,10 @@ package dev.opencollab.paletter.internal.component.item;
 import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
 import static dev.opencollab.paletter.internal.component.Condition.*;
 
+import dev.opencollab.paletter.internal.component.Codec;
 import dev.opencollab.paletter.internal.component.Ops;
 import dev.opencollab.paletter.internal.component.Wire;
 import dev.opencollab.paletter.item.component.Tags;
-import java.util.List;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
@@ -27,10 +27,9 @@ public final class TagsCodec {
      */
     public static @Nullable Tags describe(@NonNull Ops ops, @Nullable Tags c) {
         Tags.Builder b = Tags.builder();
-        ops.encodeOnly("tags", (ctx, out) -> {
-            List<String> v0 = c.tags();
-            out.put("item_tags", Wire.strings(v0.stream().distinct().toList()));
-            out.put("minecraft:tags.tags", Wire.strings(v0));
+        ops.field("item_tags", Codec.orderedSet(null), c, Tags::tags, b::tags);
+        ops.derived((ctx, out) -> {
+            out.put("minecraft:tags.tags", Wire.strings(c.tags()));
         });
         return ops.build(c, b::build);
     }

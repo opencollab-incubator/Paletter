@@ -60,6 +60,9 @@ public interface Ops {
         }
     }
 
+    /** A field decoded from a leaf the write-only code encodes ({@link #derived}): a bit of a byte several fields share. */
+    <V> void decoded(@NonNull String path, @NonNull Codec<V> codec, @NonNull Consumer<? super V> set);
+
     /** {@link #field} on a leaf several components write, owned by this one ({@link WireNode#own}). */
     <T, V> void own(@NonNull String path, @NonNull Codec<V> codec, @Nullable T c, @NonNull Function<T, ? extends V> get,
                     @NonNull Consumer<? super V> set);

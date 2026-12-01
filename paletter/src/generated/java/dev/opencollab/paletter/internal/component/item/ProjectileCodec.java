@@ -8,7 +8,6 @@ import static dev.opencollab.paletter.internal.component.Condition.*;
 
 import dev.opencollab.paletter.internal.component.Codec;
 import dev.opencollab.paletter.internal.component.Ops;
-import dev.opencollab.paletter.internal.component.Wire;
 import dev.opencollab.paletter.item.component.Projectile;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -28,9 +27,7 @@ public final class ProjectileCodec {
     public static @Nullable Projectile describe(@NonNull Ops ops, @Nullable Projectile c) {
         Projectile.Builder b = Projectile.builder();
         ops.field("minecraft:projectile.minimum_critical_power", Codec.FLOAT, c, Projectile::minimumCriticalPower, b::minimumCriticalPower);
-        ops.encodeOnly("projectile_entity", (ctx, out) -> {
-            out.put("minecraft:projectile.projectile_entity", "" + Wire.namespaced(String.valueOf(c.projectileEntity())) + "<>");
-        });
+        ops.field("minecraft:projectile.projectile_entity", Codec.affix("", "<>"), c, Projectile::projectileEntity, b::projectileEntity);
         return ops.build(c, b::build);
     }
 }

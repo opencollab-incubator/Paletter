@@ -7,9 +7,12 @@ import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
 import static dev.opencollab.paletter.internal.component.Condition.*;
 
 import dev.opencollab.paletter.block.component.PlacementPosition;
+import dev.opencollab.paletter.internal.component.Codec;
 import dev.opencollab.paletter.internal.component.Ops;
 import dev.opencollab.paletter.internal.component.Wire;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
@@ -29,29 +32,23 @@ public final class PlacementPositionCodec {
             @Nullable PlacementPosition c) {
         PlacementPosition.Builder b = PlacementPosition.builder();
         ops.constant("name", "minecraft:placement_position");
-        ops.encodeOnly("enabled_states", (ctx, out) -> {
+        ops.field("enabled_states.block_face", Codec.bits("byte", Map.ofEntries(Map.entry("minecraft:block_face", 1L), Map.entry("minecraft:vertical_half", 0L))).xmap(l -> l.stream().map(PlacementPosition.EnabledStates::of).toList(), l -> l.stream().map(PlacementPosition.EnabledStates::value).toList()), c, PlacementPosition::enabledStates, b::enabledStates);
+        ops.derived((ctx, out) -> {
             List<PlacementPosition.EnabledStates> v0 = c.enabledStates();
-            int bits1 = 0;
-            for (PlacementPosition.EnabledStates x2 : v0) {
-                bits1 |= switch (x2.value()) {
-                            case "minecraft:block_face" -> 1;
-                            case "minecraft:vertical_half" -> 0;
-                            default -> {
-                                ctx.drop(PlacementPosition.NAME, "enabled_states = " + x2.value() + " has no known wire value");
-                                yield 0;
-                            }
-                        };
+            for (PlacementPosition.EnabledStates x1 : v0) {
+                if (!Set.of("minecraft:block_face", "minecraft:vertical_half").contains(x1.value())) {
+                    ctx.drop(PlacementPosition.NAME, "enabled_states = " + x1.value() + " has no known wire value");
+                }
             }
-            out.put("enabled_states.block_face", Wire.toByte(bits1));
-            int bits3 = 0;
-            for (PlacementPosition.EnabledStates x4 : v0) {
-                bits3 |= switch (x4.value()) {
+            int bits2 = 0;
+            for (PlacementPosition.EnabledStates x3 : v0) {
+                bits2 |= switch (x3.value()) {
                             case "minecraft:block_face" -> 0;
                             case "minecraft:vertical_half" -> 1;
                             default -> 0;
                         };
             }
-            out.put("enabled_states.vertical_half", Wire.toByte(bits3));
+            out.put("enabled_states.vertical_half", Wire.toByte(bits2));
         });
         return ops.build(c, b::build);
     }

@@ -63,6 +63,10 @@ public final class EncoderOps implements Ops {
     }
 
     @Override
+    public <V> void decoded(@NonNull String path, @NonNull Codec<V> codec, @NonNull Consumer<? super V> set) {
+    }
+
+    @Override
     public int mark() {
         return 0;
     }

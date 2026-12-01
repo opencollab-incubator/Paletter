@@ -6,6 +6,7 @@ package dev.opencollab.paletter.internal.component.item;
 import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
 import static dev.opencollab.paletter.internal.component.Condition.*;
 
+import dev.opencollab.paletter.internal.component.Codec;
 import dev.opencollab.paletter.internal.component.Ops;
 import dev.opencollab.paletter.internal.component.Wire;
 import dev.opencollab.paletter.item.component.EntityPlacer;
@@ -34,20 +35,18 @@ public final class EntityPlacerCodec {
             });
             return e0.build(x1, b2::build);
         });
-        ops.encodeOnly("entity", (ctx, out) -> {
-            String v3 = c.entity();
-            if (v3 != null) {
-                out.put("minecraft:entity_placer.entity", "" + Wire.namespaced(String.valueOf(v3)) + "<>");
-            } else {
+        ops.field("minecraft:entity_placer.entity", Codec.affix("", "<>"), c, EntityPlacer::entity, b::entity);
+        ops.derived((ctx, out) -> {
+            if (c.entity() == null) {
                 out.put("minecraft:entity_placer.entity", "minecraft:<>");
             }
         });
-        ops.list("minecraft:entity_placer.use_on", c, EntityPlacer::useOn, b::useOn, (e4, x5) -> {
-            EntityPlacer.UseOn.Builder b6 = EntityPlacer.UseOn.builder();
-            e4.encodeOnly("use_on[].states", (ctx, out) -> {
-                Wire.blockDescriptor(ctx, out, "", x5.name(), x5.states(), x5.tags());
+        ops.list("minecraft:entity_placer.use_on", c, EntityPlacer::useOn, b::useOn, (e3, x4) -> {
+            EntityPlacer.UseOn.Builder b5 = EntityPlacer.UseOn.builder();
+            e3.encodeOnly("use_on[].states", (ctx, out) -> {
+                Wire.blockDescriptor(ctx, out, "", x4.name(), x4.states(), x4.tags());
             });
-            return e4.build(x5, b6::build);
+            return e3.build(x4, b5::build);
         });
         return ops.build(c, b::build);
     }

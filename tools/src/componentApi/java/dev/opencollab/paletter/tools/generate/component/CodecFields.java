@@ -9,7 +9,13 @@ import dev.opencollab.paletter.tools.generate.component.ApiModel.Scalar;
 import dev.opencollab.paletter.tools.generate.component.ApiModel.ScalarKind;
 import dev.opencollab.paletter.tools.generate.component.ApiModel.Type;
 import dev.opencollab.paletter.tools.generate.component.ComponentGenerator.GenerationException;
+import dev.opencollab.paletter.tools.model.rule.Affix;
+import dev.opencollab.paletter.tools.model.rule.Bitset;
 import dev.opencollab.paletter.tools.model.rule.EnumTable;
+import dev.opencollab.paletter.tools.model.rule.HashOrderedSet;
+import dev.opencollab.paletter.tools.model.rule.Molang;
+import dev.opencollab.paletter.tools.model.rule.OrderedSet;
+import dev.opencollab.paletter.tools.model.rule.PackedBits;
 import dev.opencollab.paletter.tools.model.rule.Identity;
 import dev.opencollab.paletter.tools.model.rule.Rule;
 import dev.opencollab.paletter.tools.model.rule.Table;
@@ -121,7 +127,18 @@ final class CodecFields {
             return list(w, f, r, s);
         }
         List<Rule> rules = w.rules(f);
-        for (Rule rule : rules) {
+        // An identity decodes what was given as given; the other rules (distinct, ordered, namespaced) may lose some of it
+        List<Rule> byPreference = new java.util.ArrayList<>(rules);
+        byPreference.sort(java.util.Comparator.comparing(rule -> !(rule instanceof Identity)));
+        for (Rule rule : byPreference) {
+            if (rule instanceof PackedBits p && f.type instanceof Scalar sc && sc.kind() == ScalarKind.BOOL && rule.wire != null
+                && (s.prefix().isEmpty() || w.strip(rule.wire).startsWith(s.prefix() + "."))) {
+                String path = WindowWire.relative(w.strip(rule.wire), s.prefix());
+                if (!path.contains("[]")) {
+                    w.code().addStatement("$N.decoded($S, $T.bit($LL, $L), $N::$N)", s.ops(), path, CODEC, p.mask, p.inverted, s.builder(), f.java);
+                    return true;
+                }
+            }
             Reader reader = rule.writesValue() ? reader(w, f, rule, s.prefix()) : null;
             if (reader != null) {
                 String owner = s.prefix().isEmpty() ? w.sharedOwner(reader.path()) : null;
@@ -200,12 +217,30 @@ final class CodecFields {
         }
         wire = WindowWire.relative(wire, prefix);
         // A rule of every element of a list onto a list leaf: the list itself
-        if (wire.endsWith("[]") && r instanceof Identity && !wire.substring(0, wire.length() - 2).contains("[]")) {
-            CodeBlock list = list(f.type);
+        if (wire.endsWith("[]") && !wire.substring(0, wire.length() - 2).contains("[]")) {
+            CodeBlock list = switch (r) {
+                case Identity i -> list(f.type);
+                case OrderedSet o -> strings(w, f.type, o.order == null ? CodeBlock.of("$T.orderedSet(null)", CODEC)
+                    : CodeBlock.of("$T.orderedSet($T.of($L))", CODEC, List.class, CodeBlock.join(o.order.stream().map(v -> CodeBlock.of("$S", v)).toList(), ", ")));
+                case HashOrderedSet h -> strings(w, f.type, CodeBlock.of("$T.HASH_ORDERED", CODEC));
+                default -> null;
+            };
             return list == null ? null : new Reader(wire.substring(0, wire.length() - 2), list);
         }
         CodeBlock leaf = r.nbt == null || wire.contains("[]") || wire.isEmpty() ? null : leaf(w, f, r, wire);
         return leaf == null ? null : new Reader(wire, leaf);
+    }
+
+    /** A codec of a list of strings for a list field of strings or of an enum's values. */
+    private static CodeBlock strings(WindowWire w, Type t, CodeBlock codec) {
+        if (t instanceof ApiModel.ListOf l && l.element() instanceof Scalar s && s.kind() == ScalarKind.STRING) {
+            return codec;
+        }
+        if (t instanceof ApiModel.ListOf l && l.element() instanceof EnumRef e && e.type().external == null) {
+            ClassName type = enumClass(w, e);
+            return CodeBlock.of("$L.xmap(l -> l.stream().map($T::of).toList(), l -> l.stream().map($T::value).toList())", codec, type, type);
+        }
+        return null;
     }
 
     private static CodeBlock list(Type t) {
@@ -239,6 +274,19 @@ final class CodecFields {
         Type t = f.type;
         if (r instanceof Identity) {
             return identity(w, t, r.nbt);
+        }
+        if (r instanceof Affix a && r.nbt.equals("string")) {
+            CodeBlock affix = CodeBlock.of("$T.affix($S, $S)", CODEC, a.prefix, a.suffix);
+            return t instanceof Scalar s && s.kind() == ScalarKind.STRING ? affix
+                : t instanceof EnumRef e && e.type().external == null ? CodeBlock.of("$L.xmap($T::of, $T::value)", affix, enumClass(w, e), enumClass(w, e)) : null;
+        }
+        if (r instanceof Molang && r.nbt.equals("string") && t instanceof Scalar s && s.kind() == ScalarKind.STRING) {
+            return CodeBlock.of("$T.MOLANG", CODEC);
+        }
+        if (r instanceof Bitset bitset) {
+            CodeBlock entries = CodeBlock.join(new TreeMap<>(bitset.bits).entrySet().stream()
+                .map(e -> CodeBlock.of("$T.entry($S, $LL)", Map.class, e.getKey(), e.getValue())).toList(), ", ");
+            return strings(w, t, CodeBlock.of("$T.bits($S, $T.ofEntries($L))", CODEC, r.nbt, Map.class, entries));
         }
         Map<String, String> table = r instanceof EnumTable e ? e.table : r instanceof Table x && f.documentedValues == null ? x.table : null;
         if (table == null || table.containsValue(Rule.NOT_SENT) || new HashSet<>(table.values()).size() != table.size()) {

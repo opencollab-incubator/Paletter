@@ -680,7 +680,9 @@ class ComponentGeneratorTest {
              {"kind": "bitset", "bits": {"a": 4, "b": 8}, "nbt": "int", "tags": [], "wire": "test:widget.high"}]""").getAsJsonArray());
         String wire = Encoders.item(ComponentGenerator.generate(in));
         assertEquals(1, count(wire, "\"tags = \""), wire);
-        assertTrue(wire.matches("(?s).*default -> \\{\\s*ctx\\.drop\\(Widget\\.NAME, \"tags = \" \\+ String\\.valueOf\\(x\\d+\\) \\+ \" has no known wire value\"\\);\\s*yield 0;\\s*}.*"),
+        // the first bitset is the codec's (Codec.bits), which keeps its check; the second encodes from it
+        assertTrue(wire.contains("ops.field(\"test:widget.low\", Codec.bits(\"int\", "), wire);
+        assertTrue(wire.matches("(?s).*ctx\\.drop\\(Widget\\.NAME, \"tags = \" \\+ String\\.valueOf\\(x\\d+\\) \\+ \" has no known wire value\"\\);.*"),
             wire);
         assertEquals(1, count(wire, "default -> 0;"), "the second bitset sets no bits for it and does not warn again: " + wire);
     }

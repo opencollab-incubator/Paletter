@@ -11,6 +11,8 @@ import dev.opencollab.paletter.internal.component.Codec;
 import dev.opencollab.paletter.internal.component.Ops;
 import dev.opencollab.paletter.internal.component.Transforms;
 import dev.opencollab.paletter.internal.component.Wire;
+import java.util.Map;
+import java.util.Set;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
@@ -31,44 +33,34 @@ public final class PlacementFilterCodec {
         PlacementFilter.Builder b = PlacementFilter.builder();
         ops.list("minecraft:placement_filter.conditions", c, PlacementFilter::conditions, b::conditions, (e0, x1) -> {
             PlacementFilter.Conditions.Builder b2 = PlacementFilter.Conditions.builder();
-            e0.encodeOnly("conditions[].allowed_faces", (ctx, out) -> {
-                int bits3 = 0;
-                for (PlacementFilter.AllowedFaces x4 : x1.allowedFaces()) {
-                    bits3 |= switch (x4.value()) {
-                                case "down" -> 1;
-                                case "east" -> 32;
-                                case "north" -> 4;
-                                case "south" -> 8;
-                                case "up" -> 2;
-                                case "west" -> 16;
-                                default -> {
-                                    ctx.drop(PlacementFilter.NAME, "conditions[].allowed_faces = " + x4.value() + " has no known wire value");
-                                    yield 0;
-                                }
-                            };
+            e0.field("allowed_faces", Codec.bits("byte", Map.ofEntries(Map.entry("down", 1L), Map.entry("east", 32L), Map.entry("north", 4L), Map.entry("south", 8L), Map.entry("up", 2L), Map.entry("west", 16L))).xmap(l -> l.stream().map(PlacementFilter.AllowedFaces::of).toList(), l -> l.stream().map(PlacementFilter.AllowedFaces::value).toList()), x1, PlacementFilter.Conditions::allowedFaces, b2::allowedFaces);
+            e0.derived((ctx, out) -> {
+                for (PlacementFilter.AllowedFaces x3 : x1.allowedFaces()) {
+                    if (!Set.of("down", "east", "north", "south", "up", "west").contains(x3.value())) {
+                        ctx.drop(PlacementFilter.NAME, "conditions[].allowed_faces = " + x3.value() + " has no known wire value");
+                    }
                 }
-                out.put("allowed_faces", Wire.toByte(bits3));
                 out.put("block_filter", Wire.EMPTY_LIST);
             });
-            e0.list("block_filter", x1, PlacementFilter.Conditions::blockFilter, b2::blockFilter, (e5, x6) -> {
-                PlacementFilter.BlockFilter.Builder b7 = PlacementFilter.BlockFilter.builder();
-                e5.field("name", Codec.STRING, x6, PlacementFilter.BlockFilter::name, b7::name);
-                e5.derived((ctx, out) -> {
-                    if (x6.name() == null) {
+            e0.list("block_filter", x1, PlacementFilter.Conditions::blockFilter, b2::blockFilter, (e4, x5) -> {
+                PlacementFilter.BlockFilter.Builder b6 = PlacementFilter.BlockFilter.builder();
+                e4.field("name", Codec.STRING, x5, PlacementFilter.BlockFilter::name, b6::name);
+                e4.derived((ctx, out) -> {
+                    if (x5.name() == null) {
                         out.remove("name");
                     }
                 });
-                e5.field("tags", Codec.STRING, x6, PlacementFilter.BlockFilter::tags, b7::tags);
-                e5.derived((ctx, out) -> {
-                    if (x6.tags() != null) {
+                e4.field("tags", Codec.STRING, x5, PlacementFilter.BlockFilter::tags, b6::tags);
+                e4.derived((ctx, out) -> {
+                    if (x5.tags() != null) {
                         out.put("tags_version", 13);
                     } else {
                         out.remove("tags");
                         out.remove("tags_version");
                     }
                 });
-                e5.encodeOnly("conditions[].block_filter[].states", (ctx, out) -> Transforms.blockDescriptorStates(ctx, out, x6));
-                return e5.build(x6, b7::build);
+                e4.encodeOnly("conditions[].block_filter[].states", (ctx, out) -> Transforms.blockDescriptorStates(ctx, out, x5));
+                return e4.build(x5, b6::build);
             });
             return e0.build(x1, b2::build);
         });
