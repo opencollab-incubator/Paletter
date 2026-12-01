@@ -1,9 +1,8 @@
 # tools
 
-The tooling that captures Bedrock data from BDS and turns it into what the library ships. Never published. One command
-line: `./gradlew :tools:run --args="<command> ..."`; the packages and the command groups follow the same stages.
-[docs/data-pipeline.md](../docs/data-pipeline.md) has the details of each step, [docs/updating.md](../docs/updating.md)
-the runbook.
+Captures Bedrock data from BDS and turns it into what the library ships. Never published. One command line:
+`./gradlew :tools:run --args="<command> ..."`; packages and command groups follow the stages below.
+Details: [docs/data-pipeline.md](../docs/data-pipeline.md), runbook: [docs/updating.md](../docs/updating.md).
 
 ```mermaid
 flowchart LR
@@ -32,14 +31,9 @@ flowchart LR
 | Pipeline | `pipeline` | all of the above | the daily data pull request, a full recapture | `update`, `ci daily\|recapture` |
 | Command line | `cli` | | | `--help` |
 
-Not on the way to the jar, run by hand when a value needs checking:
-
-- `verify cloudburst|data-diff|bds-compare|recipes-diff|compare`: comparisons with CloudburstMC/Data, between versions
-  and between captures.
-- `verify whitebox|whitebox-coverage|bds-inventory`: what the server binary can send that no capture shows yet.
-- `dev inspect|export|blocks-export|baseline|fallback-gaps`: dumps of the bundled data.
-- `capture client|experiments|addon`: the headless client on its own, toggling experiments, writing an add-on to look at.
+Run by hand, not on the way to the jar: `verify cloudburst|data-diff|bds-compare|recipes-diff|compare` (comparisons),
+`verify whitebox|whitebox-coverage|bds-inventory` (what the binary can send), `dev inspect|export|blocks-export|baseline|fallback-gaps`
+(dumps of the bundled data), `capture client|experiments|addon`.
 
 `componentApi` is its own source set: it builds without the library, so the component API can be generated while the
-library does not compile. Shared helpers: `Json` (reading and writing the repository's JSON), `Console`, `Layout`
-(where things are), `Versions` (BDS build numbers).
+library does not compile.
