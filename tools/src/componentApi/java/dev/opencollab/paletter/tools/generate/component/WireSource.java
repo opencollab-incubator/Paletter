@@ -43,9 +43,18 @@ final class WireSource {
     }
 
     static void write(ApiModel model, Map<String, String> files) {
+        // leaf -> the name of its owning component, every kind (ComponentIndex.OWNERS)
+        Map<String, String> owned = new java.util.TreeMap<>();
         for (Kind kind : Kind.values()) {
             files.put(PKG.replace('.', '/') + "/" + wireClass(kind) + ".java", ApiSource.file(PKG, kindClass(kind, model)));
             Map<String, String> owners = SharedLeaves.owners(model, kind);
+            owners.forEach((leaf, id) -> {
+                String name = model.components.stream().filter(c -> c.id.equals(id)).findFirst().orElseThrow().name;
+                if (owned.containsKey(leaf) && !owned.get(leaf).equals(name)) {
+                    throw new ComponentGenerator.GenerationException(leaf + " is owned by " + owned.get(leaf) + " and " + name + " (two kinds)");
+                }
+                owned.put(leaf, name);
+            });
             for (Comp c : model.components.stream().filter(c -> c.kind == kind).toList()) {
                 String pkg = pkg(kind);
                 TypeSpec type = new ComponentWire(c, c.standalone, owners, model.dataVersions).type();
@@ -56,7 +65,7 @@ final class WireSource {
                 files.put(pkg.replace('.', '/') + "/" + type.name() + ".java", source);
             }
         }
-        files.put(PKG.replace('.', '/') + "/ComponentIndex.java", ApiSource.file(PKG, IndexSource.index(model)));
+        files.put(PKG.replace('.', '/') + "/ComponentIndex.java", ApiSource.file(PKG, IndexSource.index(model, owned)));
         if (!model.traitStates.isEmpty()) {
             files.put(PKG.replace('.', '/') + "/TraitStateTable.java", ApiSource.file(PKG, TraitStateSource.table(model)));
         }

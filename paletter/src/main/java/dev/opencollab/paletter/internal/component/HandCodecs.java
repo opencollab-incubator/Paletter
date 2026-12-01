@@ -33,8 +33,8 @@ import static dev.opencollab.paletter.internal.component.Transforms.VOXEL_SHAPE_
  * The hand codecs: the hand transforms whose logic is not per field, written both ways in one method each
  ({@code name(Ops ops, C c, C.Builder b)}, called by the generated codecs by name, {@code HandTransforms.CODECS}). Each
  * keeps the evidence of the transform it replaces ({@link Transforms} has the Javadoc). Versions and experiments are
- * {@link Condition}s; what only one direction has is marked: {@code ops.encoding()} for a check that leaves the value out,
- * {@code ops.derived} for a report.
+ * {@link Condition}s; what only one direction has is marked: {@code ops.encoding()} for a check that leaves the value out
+ * or a report, a {@code field} without a setter for a leaf another leaf decodes.
  */
 public final class HandCodecs {
     private HandCodecs() {
@@ -218,14 +218,14 @@ public final class HandCodecs {
      * change of BDS 1.26.36.1 (a compound {@code {expression, version}}) to 1.26.45.1 (a string): {@link #repairAmount}.
      */
     public static void itemDescriptorList(@NonNull Ops ops, @Nullable Repairable c, Repairable.@NonNull Builder b) {
-        ops.derived((ctx, out) -> {
+        if (!ops.decoding()) {
             for (Repairable.RepairItems entry : c.repairItems()) {
                 if (entry.items() instanceof ItemsOrTags.Items items) {
-                    items.value().stream().filter(item -> !ctx.registry().itemExists(item)).forEach(item -> ctx.changed(Repairable.NAME,
+                    items.value().stream().filter(item -> !ops.ctx().registry().itemExists(item)).forEach(item -> ops.ctx().changed(Repairable.NAME,
                         "repair item " + item + " is not an item of this version; sent anyway, as BDS does"));
                 }
             }
-        });
+        }
         ops.list("minecraft:repairable.repair_items", c, Repairable::repairItems, b::repairItems, HandCodecs::repairItem);
     }
 

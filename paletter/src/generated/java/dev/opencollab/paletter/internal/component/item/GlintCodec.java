@@ -27,7 +27,7 @@ public final class GlintCodec {
     public static @Nullable Glint describe(@NonNull Ops ops, @Nullable Glint c) {
         Glint.Builder b = Glint.builder();
         ops.field("item_properties.foil", Codec.BOOL, c, Glint::value, b::value);
-        ops.encoded("minecraft:glint.value", Codec.BOOL, c, Glint::value);
+        ops.field("minecraft:glint.value", Codec.BOOL, c, Glint::value);
         return ops.build(c, b::build);
     }
 }

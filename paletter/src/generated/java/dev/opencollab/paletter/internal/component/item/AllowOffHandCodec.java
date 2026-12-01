@@ -26,8 +26,8 @@ public final class AllowOffHandCodec {
      */
     public static @Nullable AllowOffHand describe(@NonNull Ops ops, @Nullable AllowOffHand c) {
         AllowOffHand.Builder b = AllowOffHand.builder();
-        ops.own("item_properties.allow_off_hand", Codec.BOOL, c, AllowOffHand::value, b::value);
-        ops.encoded("minecraft:allow_off_hand.value", Codec.BOOL, c, AllowOffHand::value);
+        ops.field("item_properties.allow_off_hand", Codec.BOOL, c, AllowOffHand::value, b::value);
+        ops.field("minecraft:allow_off_hand.value", Codec.BOOL, c, AllowOffHand::value);
         return ops.build(c, b::build);
     }
 }

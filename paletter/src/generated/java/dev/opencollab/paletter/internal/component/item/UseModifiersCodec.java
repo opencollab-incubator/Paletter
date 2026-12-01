@@ -34,7 +34,7 @@ public final class UseModifiersCodec {
         ops.field("minecraft:use_modifiers.start_using", Codec.STRING.xmap(UseModifiers.StartUsing::of, UseModifiers.StartUsing::value), c, UseModifiers::startUsing, b::startUsing);
         ops.absent("minecraft:use_modifiers.start_using", "if_first", c, UseModifiers::startUsing);
         ops.field("minecraft:use_modifiers.use_duration", Codec.FLOAT, c, UseModifiers::useDuration, b::useDuration);
-        ops.encoded("item_properties.use_duration", Codec.linear("int").times(20).float32(), c, UseModifiers::useDuration);
+        ops.field("item_properties.use_duration", Codec.linear("int").times(20).float32(), c, UseModifiers::useDuration);
         return ops.build(c, b::build);
     }
 }

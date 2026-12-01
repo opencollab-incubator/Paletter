@@ -27,9 +27,9 @@ public final class InteractButtonCodec {
     public static @Nullable InteractButton describe(@NonNull Ops ops, @Nullable InteractButton c) {
         InteractButton.Builder b = InteractButton.builder();
         ops.field("minecraft:interact_button.requires_interact", Codec.BOOL, c, InteractButton::enabled, b::enabled);
-        ops.encoded("minecraft:interact_button.interact_text", Codec.constant("action.interact.use"), c, InteractButton::enabled);
+        ops.field("minecraft:interact_button.interact_text", Codec.constant("action.interact.use"), c, InteractButton::enabled);
         ops.field("minecraft:interact_button.interact_text", Codec.STRING, c, InteractButton::text, b::text);
-        ops.encoded("minecraft:interact_button.requires_interact", Codec.constant((byte) 1), c, InteractButton::text);
+        ops.field("minecraft:interact_button.requires_interact", Codec.constant((byte) 1), c, InteractButton::text);
         return ops.build(c, b::build);
     }
 }

@@ -51,7 +51,7 @@ import static dev.opencollab.paletter.tools.generate.component.WireValues.litera
  * <ul>
  *   <li>the rule a field decodes from as {@code ops.field} with the field's getter and its builder's setter (an object field
  *   by field with a builder of its own, a list of objects element by element);</li>
- *   <li>its other rules as {@code ops.encoded} with their codec (a fan-out table, a second leaf, a number function, a
+ *   <li>its other rules as {@code ops.field} without a setter, with their codec (a fan-out table, a second leaf, a number function, a
  *   constant its presence switches on);</li>
  *   <li>what BDS sends for it unset as {@code ops.absent}, a value the window cannot send as a guarded {@code ops.drop}, a
  *   value no table has a leaf for as {@code ops.unknown}, and a field nothing decodes as {@code ops.notDecoded}.</li>
@@ -60,7 +60,6 @@ import static dev.opencollab.paletter.tools.generate.component.WireValues.litera
  */
 final class CodecFields {
     static final ClassName CODEC = ClassName.get(WireSource.PKG, "Codec");
-    private static final ClassName SHARE = ComponentWire.IO.nestedClass("Share");
 
     /** @return the class of a hand codec ({@link HandTransforms#CODECS}) */
     static ClassName handCodecs(String transform) {
@@ -149,10 +148,10 @@ final class CodecFields {
             if (r instanceof Descriptor d && d.writesHolder()) {
                 String path = WindowWire.relative(w.strip(r.wire), s.prefix());
                 String prefix = path.isEmpty() ? "" : path + ".";
-                out.add(statement("$N.encoded($S, $T.STRING, $N, x -> $T.requireNonNullElse(x.name(), \"\"))", s.ops(), prefix + "name", CODEC,
+                out.add(statement("$N.field($S, $T.STRING, $N, x -> $T.requireNonNullElse(x.name(), \"\"))", s.ops(), prefix + "name", CODEC,
                     s.value(), Objects.class));
-                out.add(statement("$N.encoded($S, $T.BLOCK_STATES, $N, x -> x.states())", s.ops(), prefix + "states", CODEC, s.value()));
-                out.add(statement("$N.encoded($S, $T.STRING, $N, x -> $T.requireNonNullElse(x.tags(), \"\"))", s.ops(), prefix + "tags", CODEC,
+                out.add(statement("$N.field($S, $T.BLOCK_STATES, $N, x -> x.states())", s.ops(), prefix + "states", CODEC, s.value()));
+                out.add(statement("$N.field($S, $T.STRING, $N, x -> $T.requireNonNullElse(x.tags(), \"\"))", s.ops(), prefix + "tags", CODEC,
                     s.value(), Objects.class));
                 out.add(statement("$N.notDecoded($S)", s.ops(), f.path));
             }
@@ -207,8 +206,7 @@ final class CodecFields {
         for (Rule rule : byPreference) {
             Reader reader = rule.writesValue() || rule instanceof PackedBits ? reader(w, f, rule, s.prefix()) : null;
             if (reader != null) {
-                String owner = s.prefix().isEmpty() ? w.sharedOwner(reader.path()) : null;
-                CodeBlock call = CodeBlock.of("$N.$N($S, $L, $N, $T::$N, $N::$N", s.ops(), owner == null ? "field" : "own", reader.path(),
+                CodeBlock call = CodeBlock.of("$N.field($S, $L, $N, $T::$N, $N::$N", s.ops(), reader.path(),
                     reader.codec(), s.value(), s.holder(), f.java, s.builder(), f.java);
                 w.code().addStatement("$L)", call);
                 if (s.value().equals("c")) {
@@ -288,7 +286,7 @@ final class CodecFields {
                         continue;
                     }
                     CodeBlock nbt = constant.value.equals(Rule.NOT_SENT) ? CodeBlock.of("$T.REMOVE", CODEC) : literal(constant.value + " (" + r.nbt + ")");
-                    out.add(encoded(w, s, WindowWire.relative(wire, s.prefix()), CodeBlock.of("$T.constant($L)", CODEC, nbt), get));
+                    out.add(encoded(s, WindowWire.relative(wire, s.prefix()), CodeBlock.of("$T.constant($L)", CODEC, nbt), get));
                     continue;
                 }
                 if (!r.writesValue() && !(r instanceof PackedBits)) {
@@ -299,7 +297,7 @@ final class CodecFields {
                     throw new GenerationException(w.id() + " " + f.path + ": no codec for the " + r.kind() + " rule onto " + r.wire
                         + "; name a hand codec for it in HandTransforms");
                 }
-                out.add(encoded(w, s, leaf.path(), leaf.codec(), leaf.get() == null ? get : leaf.get()));
+                out.add(encoded(s, leaf.path(), leaf.codec(), leaf.get() == null ? get : leaf.get()));
                 values = true;
             }
             out.addAll(unknowns(w, f, s));
@@ -335,12 +333,9 @@ final class CodecFields {
         return out;
     }
 
-    private static CodeBlock encoded(WindowWire w, Scope s, String path, CodeBlock codec, CodeBlock get) {
-        String owner = s.prefix().isEmpty() ? w.sharedOwner(path) : null;
-        if (owner == null) {
-            return statement("$N.encoded($S, $L, $N, $L)", s.ops(), path, codec, s.value(), get);
-        }
-        return statement("$N.encoded($T.$N, $S, $L, $N, $L)", s.ops(), SHARE, owner.equals(w.id()) ? "OWN" : "UNOWNED", path, codec, s.value(), get);
+    /** A leaf encoded from the field that another leaf decodes (or nothing): {@code ops.field} without a setter. */
+    private static CodeBlock encoded(Scope s, String path, CodeBlock codec, CodeBlock get) {
+        return statement("$N.field($S, $L, $N, $L)", s.ops(), path, codec, s.value(), get);
     }
 
     static CodeBlock statement(String format, Object... args) {

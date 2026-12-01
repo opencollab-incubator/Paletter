@@ -28,7 +28,7 @@ public final class CanDestroyInCreativeCodec {
             @Nullable CanDestroyInCreative c) {
         CanDestroyInCreative.Builder b = CanDestroyInCreative.builder();
         ops.field("item_properties.can_destroy_in_creative", Codec.BOOL, c, CanDestroyInCreative::value, b::value);
-        ops.encoded("minecraft:can_destroy_in_creative.value", Codec.BOOL, c, CanDestroyInCreative::value);
+        ops.field("minecraft:can_destroy_in_creative.value", Codec.BOOL, c, CanDestroyInCreative::value);
         return ops.build(c, b::build);
     }
 }

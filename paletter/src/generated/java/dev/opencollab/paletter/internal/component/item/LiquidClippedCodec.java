@@ -27,7 +27,7 @@ public final class LiquidClippedCodec {
     public static @Nullable LiquidClipped describe(@NonNull Ops ops, @Nullable LiquidClipped c) {
         LiquidClipped.Builder b = LiquidClipped.builder();
         ops.field("item_properties.liquid_clipped", Codec.BOOL, c, LiquidClipped::value, b::value);
-        ops.encoded("minecraft:liquid_clipped.value", Codec.BOOL, c, LiquidClipped::value);
+        ops.field("minecraft:liquid_clipped.value", Codec.BOOL, c, LiquidClipped::value);
         return ops.build(c, b::build);
     }
 }

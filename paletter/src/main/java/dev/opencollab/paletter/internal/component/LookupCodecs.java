@@ -35,20 +35,21 @@ public final class LookupCodecs {
     public static void useAnimationId(@NonNull Ops ops, @Nullable UseAnimation c, UseAnimation.@NonNull Builder b) {
         ops.field("minecraft:use_animation.value", Codec.STRING, c, x -> java.util.Objects.toString(x.value(), "none"),
             v -> b.value(UseAnimation.Value.of(v)));
-        ops.derived((ctx, out) -> out.put("item_properties.use_animation",
-            Transforms.USE_ANIMATIONS.getOrDefault(java.util.Objects.toString(c.value(), "none"), 0)));
+        ops.field("item_properties.use_animation", Codec.<String>of(v -> Transforms.USE_ANIMATIONS.getOrDefault(v, 0), n -> null), c,
+            x -> java.util.Objects.toString(x.value(), "none"));
     }
 
     /** {@code minecraft:hover_text_color} ({@link Transforms#formattingCode}): the name, and its code, which the name gives back. */
     public static void formattingCode(@NonNull Ops ops, @Nullable HoverTextColor c, HoverTextColor.@NonNull Builder b) {
         ops.field("minecraft:hover_text_color.value", Codec.STRING, c, x -> x.value() == null ? "" : x.value(), v -> b.value(v.isEmpty() ? null : v));
-        ops.derived((ctx, out) -> {
-            Character code = c.value() == null ? null : Transforms.FORMATTING.get(c.value().toLowerCase(java.util.Locale.ROOT));
-            if (code != null) {
-                out.put("item_properties.hover_text_color", "§" + code);
-            }
-        });
+        ops.field("item_properties.hover_text_color", FORMATTING_CODE, c, HoverTextColor::value);
     }
+
+    /** A color's formatting code ({@code §} and its character); a color without one has no leaf. Encode only. */
+    private static final Codec<String> FORMATTING_CODE = Codec.of(value -> {
+        Character code = Transforms.FORMATTING.get(value.toLowerCase(java.util.Locale.ROOT));
+        return code == null ? null : "§" + code;
+    }, n -> null);
 
     /** {@code minecraft:icon} ({@link Transforms#iconTextures}): decoding gives the textures map, the string form included as {@code default}. */
     public static void iconTextures(@NonNull Ops ops, @Nullable Icon c, Icon.@NonNull Builder b) {

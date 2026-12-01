@@ -33,9 +33,9 @@ public final class BlockPlacerCodec {
         ops.field("minecraft:block_placer.alignedPlacement", Codec.BOOL, c, BlockPlacer::alignedPlacement, b::alignedPlacement);
         ops.list("minecraft:block_placer.use_on", c, BlockPlacer::useOn, b::useOn, (e0, x1) -> {
             BlockPlacer.UseOn.Builder b2 = BlockPlacer.UseOn.builder();
-            e0.encoded("name", Codec.STRING, x1, x -> Objects.requireNonNullElse(x.name(), ""));
-            e0.encoded("states", Codec.BLOCK_STATES, x1, x -> x.states());
-            e0.encoded("tags", Codec.STRING, x1, x -> Objects.requireNonNullElse(x.tags(), ""));
+            e0.field("name", Codec.STRING, x1, x -> Objects.requireNonNullElse(x.name(), ""));
+            e0.field("states", Codec.BLOCK_STATES, x1, x -> x.states());
+            e0.field("tags", Codec.STRING, x1, x -> Objects.requireNonNullElse(x.tags(), ""));
             e0.notDecoded("use_on[].states");
             return e0.build(x1, b2::build);
         });

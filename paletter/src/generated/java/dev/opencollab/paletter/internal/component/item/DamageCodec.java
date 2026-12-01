@@ -27,7 +27,7 @@ public final class DamageCodec {
     public static @Nullable Damage describe(@NonNull Ops ops, @Nullable Damage c) {
         Damage.Builder b = Damage.builder();
         ops.field("item_properties.damage", Codec.INT, c, Damage::value, b::value);
-        ops.encoded("minecraft:damage.value", Codec.SHORT, c, Damage::value);
+        ops.field("minecraft:damage.value", Codec.SHORT, c, Damage::value);
         return ops.build(c, b::build);
     }
 }

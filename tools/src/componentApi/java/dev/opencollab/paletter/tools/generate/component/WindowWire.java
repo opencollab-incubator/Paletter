@@ -134,12 +134,7 @@ final class WindowWire {
             for (Map.Entry<String, String> e : w.constants().entrySet()) {
                 String path = strip(e.getKey());
                 if (!path.contains("[]") && transformed.stream().noneMatch(leaf -> path.equals(leaf) || path.startsWith(leaf + "."))) {
-                    if (shared("out", path) == null) {
-                        b.addStatement("ops.constant($S, $L)", path, literal(e.getValue()));
-                    } else {
-                        b.addStatement("ops.encoded($T.$N, $S, $T.constant($L), c, x -> x)", ComponentWire.IO.nestedClass("Share"),
-                            shared("out", path).equals(c.id) ? "OWN" : "UNOWNED", path, CodecFields.CODEC, literal(e.getValue()));
-                    }
+                    b.addStatement("ops.constant($S, $L)", path, literal(e.getValue()));
                     cut();
                 }
             }

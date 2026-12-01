@@ -218,11 +218,13 @@ public final class VisualCodecs {
      * bytes, aliases not sent, {@code alpha_masked_tint} sent as 0 (reported when set).
      */
     public static void materialInstancesInline(@NonNull Ops ops, @Nullable EmbeddedVisual c, EmbeddedVisual.@NonNull Builder b) {
-        ops.derived((ctx, out) -> faces(c.materialInstances()).forEach((face, instance) -> {
-            if (Boolean.TRUE.equals(instance.alphaMaskedTint())) {
-                ctx.changed(EmbeddedVisual.NAME, "material instance " + face + " alpha_masked_tint is sent as 0; no capture shows BDS sending it");
-            }
-        }));
+        if (!ops.decoding()) {
+            faces(c.materialInstances()).forEach((face, instance) -> {
+                if (Boolean.TRUE.equals(instance.alphaMaskedTint())) {
+                    ops.ctx().changed(EmbeddedVisual.NAME, "material instance " + face + " alpha_masked_tint is sent as 0; no capture shows BDS sending it");
+                }
+            });
+        }
         ops.field("minecraft:embedded_visual.material_instances", INLINE, c, EmbeddedVisual::materialInstances, b::materialInstances);
     }
 

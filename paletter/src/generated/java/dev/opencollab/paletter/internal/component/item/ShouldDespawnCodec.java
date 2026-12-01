@@ -27,7 +27,7 @@ public final class ShouldDespawnCodec {
     public static @Nullable ShouldDespawn describe(@NonNull Ops ops, @Nullable ShouldDespawn c) {
         ShouldDespawn.Builder b = ShouldDespawn.builder();
         ops.field("item_properties.should_despawn", Codec.BOOL, c, ShouldDespawn::value, b::value);
-        ops.encoded("minecraft:should_despawn.value", Codec.BOOL, c, ShouldDespawn::value);
+        ops.field("minecraft:should_despawn.value", Codec.BOOL, c, ShouldDespawn::value);
         return ops.build(c, b::build);
     }
 }

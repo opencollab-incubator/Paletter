@@ -15,9 +15,10 @@ import java.util.function.Supplier;
  * {@code protocol.IO} over an NBT compound by dotted path, in DataFixerUpper's words). A field is a getter of the value
  * and a setter of its builder: encoding calls the getter, decoding the setter.
  * <p>
- * What only one direction has: {@link #derived} encodes leaves another leaf already decodes (a fan-out into
- * {@code item_properties}); {@link #notDecoded} names a field nothing decodes, which decoding reports as not recoverable.
- * Versions and experiments are {@link Condition}s: {@link #when}, the {@code when} of {@link #field}, {@link Codec#versioned}.
+ * What only one direction has: a {@link #field} without a setter encodes a leaf another leaf already decodes (a fan-out
+ * into {@code item_properties}); {@link #notDecoded} names a field nothing decodes, which decoding reports as not
+ * recoverable. Versions and experiments are {@link Condition}s: {@link #when}, the {@code when} of {@link #field},
+ * {@link Codec#versioned}. A leaf several components write ({@link ComponentIndex#OWNERS}) keeps its owner's value.
  */
 public interface Ops {
     /** The palette's version, experiments, registry and report. */
@@ -46,7 +47,7 @@ public interface Ops {
      * A field on one leaf.
      *
      * @param c   the value being encoded, null when decoding (or when an enclosing object is not set)
-     * @param get the field of the value; a null field encodes nothing (its absent leaves are {@link #derived})
+     * @param get the field of the value; a null field encodes nothing (its absent leaves are {@link #absent})
      * @param set the field of the builder, given what the leaf decodes to
      */
     <T, V> void field(@NonNull String path, @NonNull Codec<V> codec, @Nullable T c, @NonNull Function<T, ? extends V> get,
@@ -62,20 +63,8 @@ public interface Ops {
 
     /**
      * A leaf encoded from a field that another leaf decodes (a fan-out, a second leaf of the value): decoding skips it.
-     * {@code share} is how the leaf is put: {@link Share#SET}, or for a leaf several components write {@link Share#OWN} or
-     * {@link Share#UNOWNED} ({@link WireNode#own}).
      */
-    <T, V> void encoded(@NonNull Share share, @NonNull String path, @NonNull Codec<V> codec, @Nullable T c, @NonNull Function<T, ? extends V> get);
-
-    /** {@link #encoded} with {@link Share#SET}. */
-    default <T, V> void encoded(@NonNull String path, @NonNull Codec<V> codec, @Nullable T c, @NonNull Function<T, ? extends V> get) {
-        encoded(Share.SET, path, codec, c, get);
-    }
-
-    /** How a leaf is put into the node. */
-    enum Share {
-        SET, OWN, UNOWNED
-    }
+    <T, V> void field(@NonNull String path, @NonNull Codec<V> codec, @Nullable T c, @NonNull Function<T, ? extends V> get);
 
     /** What BDS sends for a field that is not set: {@code nbt}, or the leaf left out for null. Decoding skips it. */
     <T> void absent(@NonNull String path, @Nullable Object nbt, @Nullable T c, @NonNull Function<T, ?> get);
@@ -111,18 +100,6 @@ public interface Ops {
         }
     }
 
-    /** {@link #field} on a leaf several components write, owned by this one ({@link WireNode#own}). */
-    <T, V> void own(@NonNull String path, @NonNull Codec<V> codec, @Nullable T c, @NonNull Function<T, ? extends V> get,
-                    @NonNull Consumer<? super V> set);
-
-    /** {@link #own} only where {@code when} holds. */
-    default <T, V> void own(@NonNull String path, @NonNull Codec<V> codec, @Nullable T c, @NonNull Function<T, ? extends V> get,
-                            @NonNull Consumer<? super V> set, @NonNull Condition when) {
-        if (when.test(this)) {
-            own(path, codec, c, get, set);
-        }
-    }
-
     /** @return a mark before the fields of an object ({@link #object}) */
     int mark();
 
@@ -139,21 +116,12 @@ public interface Ops {
     /** Reports a value left out of this version ({@link WireContext#drop}); decoding has nothing to report. */
     void drop(@NonNull String component, @NonNull String message);
 
-    /** Leaves encoded from the value that another leaf decodes: decoding skips them. */
-    void derived(@NonNull Encode encode);
-
     /** @return the value: encoding the one given, decoding the builder's, or null if it does not build */
     <T> @Nullable T build(@Nullable T c, @NonNull Supplier<T> build);
 
     /** Runs {@code body} where {@code condition} holds; chain {@link Branch#orWhen} and {@link Branch#otherwise}. */
     default @NonNull Branch when(@NonNull Condition condition, @NonNull Runnable body) {
         return new Branch(this, false).orWhen(condition, body);
-    }
-
-    /** Encodes into the node of the codec: write-only code, for {@link #derived}. */
-    @FunctionalInterface
-    interface Encode {
-        void encode(@NonNull WireContext ctx, @NonNull WireNode out);
     }
 
     /** A chain of {@link #when}: the first that holds runs. */

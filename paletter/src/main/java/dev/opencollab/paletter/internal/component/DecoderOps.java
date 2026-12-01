@@ -78,14 +78,7 @@ public final class DecoderOps implements Ops {
     }
 
     @Override
-    public <T, V> void own(@NonNull String path, @NonNull Codec<V> codec, @Nullable T c, @NonNull Function<T, ? extends V> get,
-                           @NonNull Consumer<? super V> set) {
-        field(path, codec, c, get, set);
-    }
-
-    @Override
-    public <T, V> void encoded(@NonNull Share share, @NonNull String path, @NonNull Codec<V> codec, @Nullable T c,
-                               @NonNull Function<T, ? extends V> get) {
+    public <T, V> void field(@NonNull String path, @NonNull Codec<V> codec, @Nullable T c, @NonNull Function<T, ? extends V> get) {
     }
 
     @Override
@@ -137,10 +130,6 @@ public final class DecoderOps implements Ops {
 
     @Override
     public void drop(@NonNull String component, @NonNull String message) {
-    }
-
-    @Override
-    public void derived(@NonNull Encode encode) {
     }
 
     @Override

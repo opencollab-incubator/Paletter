@@ -26,8 +26,8 @@ public final class MaxStackSizeCodec {
      */
     public static @Nullable MaxStackSize describe(@NonNull Ops ops, @Nullable MaxStackSize c) {
         MaxStackSize.Builder b = MaxStackSize.builder();
-        ops.own("item_properties.max_stack_size", Codec.INT, c, MaxStackSize::value, b::value);
-        ops.encoded("minecraft:max_stack_size.value", Codec.BYTE, c, MaxStackSize::value);
+        ops.field("item_properties.max_stack_size", Codec.INT, c, MaxStackSize::value, b::value);
+        ops.field("minecraft:max_stack_size.value", Codec.BYTE, c, MaxStackSize::value);
         return ops.build(c, b::build);
     }
 }

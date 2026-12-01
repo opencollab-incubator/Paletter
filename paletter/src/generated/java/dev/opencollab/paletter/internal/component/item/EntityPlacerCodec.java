@@ -30,9 +30,9 @@ public final class EntityPlacerCodec {
         ops.constant("minecraft:publisher_on_use_on.autoSucceedOnClient", (byte) 0);
         ops.list("minecraft:entity_placer.dispense_on", c, EntityPlacer::dispenseOn, b::dispenseOn, (e0, x1) -> {
             EntityPlacer.UseOn.Builder b2 = EntityPlacer.UseOn.builder();
-            e0.encoded("name", Codec.STRING, x1, x -> Objects.requireNonNullElse(x.name(), ""));
-            e0.encoded("states", Codec.BLOCK_STATES, x1, x -> x.states());
-            e0.encoded("tags", Codec.STRING, x1, x -> Objects.requireNonNullElse(x.tags(), ""));
+            e0.field("name", Codec.STRING, x1, x -> Objects.requireNonNullElse(x.name(), ""));
+            e0.field("states", Codec.BLOCK_STATES, x1, x -> x.states());
+            e0.field("tags", Codec.STRING, x1, x -> Objects.requireNonNullElse(x.tags(), ""));
             e0.notDecoded("dispense_on[].states");
             return e0.build(x1, b2::build);
         });
@@ -40,9 +40,9 @@ public final class EntityPlacerCodec {
         ops.absent("minecraft:entity_placer.entity", "minecraft:<>", c, EntityPlacer::entity);
         ops.list("minecraft:entity_placer.use_on", c, EntityPlacer::useOn, b::useOn, (e0, x1) -> {
             EntityPlacer.UseOn.Builder b2 = EntityPlacer.UseOn.builder();
-            e0.encoded("name", Codec.STRING, x1, x -> Objects.requireNonNullElse(x.name(), ""));
-            e0.encoded("states", Codec.BLOCK_STATES, x1, x -> x.states());
-            e0.encoded("tags", Codec.STRING, x1, x -> Objects.requireNonNullElse(x.tags(), ""));
+            e0.field("name", Codec.STRING, x1, x -> Objects.requireNonNullElse(x.name(), ""));
+            e0.field("states", Codec.BLOCK_STATES, x1, x -> x.states());
+            e0.field("tags", Codec.STRING, x1, x -> Objects.requireNonNullElse(x.tags(), ""));
             e0.notDecoded("use_on[].states");
             return e0.build(x1, b2::build);
         });

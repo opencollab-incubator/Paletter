@@ -4,6 +4,7 @@ import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 import java.util.List;
+import java.util.Map;
 import java.util.function.BiFunction;
 import java.util.function.Consumer;
 import java.util.function.Function;
@@ -13,13 +14,20 @@ import java.util.function.Supplier;
 public final class EncoderOps implements Ops {
     private final WireContext ctx;
     private final WireNode out;
-    /** The component, for reports. */
+    /** The component, for reports and for the leaves it owns ({@link ComponentIndex#OWNERS}). */
     private final String component;
+    /** The owner of each leaf several components write: the component's own node has them, an element's has none. */
+    private final Map<String, String> owners;
 
     public EncoderOps(@NonNull WireContext ctx, @NonNull WireNode out, @NonNull String component) {
+        this(ctx, out, component, ComponentIndex.OWNERS);
+    }
+
+    private EncoderOps(WireContext ctx, WireNode out, String component, Map<String, String> owners) {
         this.ctx = ctx;
         this.out = out;
         this.component = component;
+        this.owners = owners;
     }
 
     @Override
@@ -35,40 +43,37 @@ public final class EncoderOps implements Ops {
     @Override
     public <T, V> void field(@NonNull String path, @NonNull Codec<V> codec, @Nullable T c, @NonNull Function<T, ? extends V> get,
                              @NonNull Consumer<? super V> set) {
-        Object nbt = encode(path, codec, c, get);
-        if (nbt != null) {
-            out.put(path, nbt);
-        }
+        field(path, codec, c, get);
     }
 
     @Override
-    public <T, V> void own(@NonNull String path, @NonNull Codec<V> codec, @Nullable T c, @NonNull Function<T, ? extends V> get,
-                           @NonNull Consumer<? super V> set) {
-        Object nbt = encode(path, codec, c, get);
-        if (nbt != null) {
-            out.own(path, nbt);
-        }
-    }
-
-    @Override
-    public <T, V> void encoded(@NonNull Share share, @NonNull String path, @NonNull Codec<V> codec, @Nullable T c,
-                               @NonNull Function<T, ? extends V> get) {
+    public <T, V> void field(@NonNull String path, @NonNull Codec<V> codec, @Nullable T c, @NonNull Function<T, ? extends V> get) {
         V value = c == null ? null : get.apply(c);
-        if (value == null) {
-            return;
+        if (value != null) {
+            // a value without a leaf keeps the leaf's default; Ops#unknown reports it
+            put(path, codec.resolve(this).encode(value));
         }
-        // a value without a leaf keeps the leaf's default; Ops#unknown reports it
-        Object nbt = codec.resolve(this).encode(value);
+    }
+
+    /**
+     * Puts a leaf: nothing for null, removes it for {@link Codec#REMOVE}; a leaf several components write keeps its owner's
+     * value whatever the order of the components ({@link WireNode#own}).
+     */
+    private void put(String path, @Nullable Object nbt) {
         if (nbt == null) {
             return;
-        } else if (nbt == Codec.REMOVE) {
+        }
+        if (nbt == Codec.REMOVE) {
             out.remove(path);
+            return;
+        }
+        String owner = owners.get(path);
+        if (owner == null) {
+            out.put(path, nbt);
+        } else if (owner.equals(component)) {
+            out.own(path, nbt);
         } else {
-            switch (share) {
-                case SET -> out.put(path, nbt);
-                case OWN -> out.own(path, nbt);
-                case UNOWNED -> out.putUnowned(path, nbt);
-            }
+            out.putUnowned(path, nbt);
         }
     }
 
@@ -87,15 +92,6 @@ public final class EncoderOps implements Ops {
     public void notDecoded(@NonNull String what) {
     }
 
-    private <T, V> @Nullable Object encode(String path, Codec<V> codec, @Nullable T c, Function<T, ? extends V> get) {
-        V value = c == null ? null : get.apply(c);
-        if (value == null) {
-            return null;
-        }
-        // a value without a leaf keeps the leaf's default; Ops#unknown reports it
-        return codec.resolve(this).encode(value);
-    }
-
     @Override
     public int mark() {
         return 0;
@@ -107,11 +103,7 @@ public final class EncoderOps implements Ops {
 
     @Override
     public void constant(@NonNull String path, @NonNull Object nbt) {
-        if (nbt == Codec.REMOVE) {
-            out.remove(path);
-        } else {
-            out.put(path, nbt);
-        }
+        put(path, nbt);
     }
 
     @Override
@@ -123,18 +115,13 @@ public final class EncoderOps implements Ops {
         }
         out.list(path);
         for (E e : list) {
-            element.apply(new EncoderOps(ctx, out.element(path), component), e);
+            element.apply(new EncoderOps(ctx, out.element(path), component, Map.of()), e);
         }
     }
 
     @Override
     public void drop(@NonNull String component, @NonNull String message) {
         ctx.drop(component, message);
-    }
-
-    @Override
-    public void derived(@NonNull Encode encode) {
-        encode.encode(ctx, out);
     }
 
     @Override

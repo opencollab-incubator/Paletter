@@ -27,7 +27,7 @@ public final class StackedByDataCodec {
     public static @Nullable StackedByData describe(@NonNull Ops ops, @Nullable StackedByData c) {
         StackedByData.Builder b = StackedByData.builder();
         ops.field("item_properties.stacked_by_data", Codec.BOOL, c, StackedByData::value, b::value);
-        ops.encoded("minecraft:stacked_by_data.value", Codec.BOOL, c, StackedByData::value);
+        ops.field("minecraft:stacked_by_data.value", Codec.BOOL, c, StackedByData::value);
         return ops.build(c, b::build);
     }
 }

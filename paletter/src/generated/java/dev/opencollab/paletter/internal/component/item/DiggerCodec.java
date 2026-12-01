@@ -32,9 +32,9 @@ public final class DiggerCodec {
             Digger.Block c3 = x1 == null ? null : x1.block();
             Digger.Block.Builder b4 = Digger.Block.builder();
             int m5 = e0.mark();
-            e0.encoded("block.name", Codec.STRING, c3, x -> Objects.requireNonNullElse(x.name(), ""));
-            e0.encoded("block.states", Codec.BLOCK_STATES, c3, x -> x.states());
-            e0.encoded("block.tags", Codec.STRING, c3, x -> Objects.requireNonNullElse(x.tags(), ""));
+            e0.field("block.name", Codec.STRING, c3, x -> Objects.requireNonNullElse(x.name(), ""));
+            e0.field("block.states", Codec.BLOCK_STATES, c3, x -> x.states());
+            e0.field("block.tags", Codec.STRING, c3, x -> Objects.requireNonNullElse(x.tags(), ""));
             e0.notDecoded("destroy_speeds[].block.states");
             e0.object(m5, b4::build, b2::block);
             e0.field("speed", Codec.INT, x1, Digger.DestroySpeeds::speed, b2::speed);

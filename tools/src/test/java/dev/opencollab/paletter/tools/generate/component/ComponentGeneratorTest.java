@@ -679,7 +679,7 @@ class ComponentGeneratorTest {
         String wire = Encoders.item(ComponentGenerator.generate(in));
         // the first bitset decodes (Codec.bits), the second encodes from the same value; one report for both
         assertTrue(wire.contains("ops.field(\"test:widget.low\", Codec.bits(\"int\", "), wire);
-        assertTrue(wire.contains("ops.encoded(\"test:widget.high\", Codec.bits(\"int\", "), wire);
+        assertTrue(wire.contains("ops.field(\"test:widget.high\", Codec.bits(\"int\", "), wire);
         assertEquals(1, count(wire, "ops.unknown(Widget.NAME, c, x -> x.tags()"), wire);
         assertTrue(wire.contains("Set.of(\"a\", \"b\"), true, \"tags\", \" has no known wire value\");"), wire);
     }

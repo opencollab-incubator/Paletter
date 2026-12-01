@@ -61,11 +61,16 @@ class SharedLeavesTest {
     @Test
     void theCommittedEncodersKeepTheOwnersValue() throws IOException {
         Path root = Path.of(System.getProperty("paletter.root", ".."));
-        String wire = Encoders.item(ComponentGenerator.generate(ComponentGenerator.read(root.resolve("data/model"), Main.version(root),
-            Main.context(root))));
-        assertTrue(wire.contains("ops.own(\"item_properties.max_stack_size\", Codec.INT, c, MaxStackSize::value, b::value);"), wire);
-        assertTrue(wire.contains("ops.own(\"item_properties.allow_off_hand\", Codec.BOOL, c, AllowOffHand::value, b::value);"), wire);
-        assertTrue(wire.contains("ops.encoded(Ops.Share.UNOWNED, \"item_properties.max_stack_size\", Codec.table(Map.ofEntries("), wire);
-        assertTrue(wire.contains("ops.encoded(Ops.Share.UNOWNED, \"item_properties.allow_off_hand\", Codec.table(Map.ofEntries("), wire);
+        Map<String, String> files = ComponentGenerator.generate(ComponentGenerator.read(root.resolve("data/model"), Main.version(root),
+            Main.context(root)));
+        String wire = Encoders.item(files);
+        // one field verb: EncoderOps puts an owned leaf by ComponentIndex.OWNERS
+        assertTrue(wire.contains("ops.field(\"item_properties.max_stack_size\", Codec.INT, c, MaxStackSize::value, b::value);"), wire);
+        assertTrue(wire.contains("ops.field(\"item_properties.allow_off_hand\", Codec.BOOL, c, AllowOffHand::value, b::value);"), wire);
+        assertTrue(wire.contains("ops.field(\"item_properties.max_stack_size\", Codec.table(Map.ofEntries("), wire);
+        assertTrue(wire.contains("ops.field(\"item_properties.allow_off_hand\", Codec.table(Map.ofEntries("), wire);
+        String index = files.get("dev/opencollab/paletter/internal/component/ComponentIndex.java");
+        assertTrue(index.contains("OWNERS = Map.ofEntries(Map.entry(\"item_properties.allow_off_hand\", \"minecraft:allow_off_hand\"), "
+            + "Map.entry(\"item_properties.max_stack_size\", \"minecraft:max_stack_size\"));"), index);
     }
 }

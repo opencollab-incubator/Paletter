@@ -27,7 +27,7 @@ public final class HandEquippedCodec {
     public static @Nullable HandEquipped describe(@NonNull Ops ops, @Nullable HandEquipped c) {
         HandEquipped.Builder b = HandEquipped.builder();
         ops.field("item_properties.hand_equipped", Codec.BOOL, c, HandEquipped::value, b::value);
-        ops.encoded("minecraft:hand_equipped.value", Codec.BOOL, c, HandEquipped::value);
+        ops.field("minecraft:hand_equipped.value", Codec.BOOL, c, HandEquipped::value);
         return ops.build(c, b::build);
     }
 }
