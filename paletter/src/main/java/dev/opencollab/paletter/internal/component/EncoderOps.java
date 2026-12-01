@@ -58,7 +58,7 @@ public final class EncoderOps implements Ops {
             return;
         }
         // a value without a leaf keeps the leaf's default; Ops#unknown reports it
-        Object nbt = codec.resolve(this).encode(value, out.get(path));
+        Object nbt = codec.resolve(this).encode(value);
         if (nbt == null) {
             return;
         } else if (nbt == Codec.REMOVE) {
@@ -93,7 +93,7 @@ public final class EncoderOps implements Ops {
             return null;
         }
         // a value without a leaf keeps the leaf's default; Ops#unknown reports it
-        return codec.resolve(this).encode(value, out.get(path));
+        return codec.resolve(this).encode(value);
     }
 
     @Override
@@ -134,11 +134,6 @@ public final class EncoderOps implements Ops {
 
     @Override
     public void derived(@NonNull Encode encode) {
-        encode.encode(ctx, out);
-    }
-
-    @Override
-    public void encodeOnly(@NonNull String what, @NonNull Encode encode) {
         encode.encode(ctx, out);
     }
 

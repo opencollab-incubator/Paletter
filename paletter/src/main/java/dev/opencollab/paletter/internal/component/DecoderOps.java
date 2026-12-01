@@ -144,11 +144,6 @@ public final class DecoderOps implements Ops {
     }
 
     @Override
-    public void encodeOnly(@NonNull String what, @NonNull Encode encode) {
-        unrecoverable.add(what + " is not recoverable (encode only)");
-    }
-
-    @Override
     public <T> @Nullable T build(@Nullable T c, @NonNull Supplier<T> build) {
         try {
             return build.get();

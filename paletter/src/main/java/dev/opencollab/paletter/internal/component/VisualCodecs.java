@@ -129,10 +129,34 @@ public final class VisualCodecs {
     }
 
     /**
-     * {@code bone_visibility} ({@link Transforms} has the evidence): per bone a Molang expression, from 26.40 a string, before
-     * it {@code {expression, version}} with the block's Molang version for a constant or an expression without one. Decoding
-     * gives a constant as its normalised number ({@code "1.000000"}, which encodes alike), and an expression with the block's
-     * version as one without a version.
+     * {@code bone_visibility} as BDS sends it for the geometry of {@code minecraft:geometry}, {@code embedded_visual} and
+     * {@code item_visual} alike: per bone a Molang expression, which BDS parses. The map of the API holds text: the
+     * expression as the add-on JSON has it, {@code "true"} or {@code "false"} for a JSON boolean. The captures of BDS
+     * 1.26.36.1 to 1.26.70.26, with a geometry other than {@code minecraft:geometry.full_block} (BDS refuses an entry
+     * for that one, and so does the API; a bone the geometry does not have is taken), show the same in every build:
+     * <ul>
+     *     <li>A number is sent as the float it is, in six decimals: {@code "1"}, {@code "1.0"}, {@code " 1 "} and
+     *     {@code "1."} as {@code "1.000000"}, {@code ".5"} as {@code "0.500000"}, {@code "1e3"} as {@code "1000.000000"},
+     *     {@code "16777217"} as {@code "16777216.000000"}, {@code "0.0078125"} as {@code "0.007812"}, {@code "-0"} as
+     *     {@code "-0.000000"} ({@link Wire#molangNumber}).</li>
+     *     <li>{@code "true"} is {@code "1.000000"} and {@code "false"} is {@code "0.000000"}. That is what BDS sends for
+     *     the text in every build and for the JSON boolean from 1.26.63.1 on; the older builds refuse the JSON boolean
+     *     ("expected an object"), so there the text is what an add-on can write.</li>
+     *     <li>An expression with a query is sent as written ({@code "q.block_state('a:b')"},
+     *     {@code "!q.block_state('a:b')"}, {@code "query.block_state('a:b')"}).</li>
+     *     <li>Any other expression BDS computes where it can ({@code "1 + 1"} is {@code "2.000000"}: a capture that is
+     *     not kept, see {@code mapValues} of {@code fixtures.json}) and sends as written where it cannot ({@code "+1"},
+     *     with an error in its log). Paletter does not compute Molang: it sends the text as written, with a warning.</li>
+     * </ul>
+     * BDS 1.26.36.1 sends each entry as a compound {@code {expression, version}}; 1.26.45.1 and later send the expression as
+     * a string. The version of the compound is the {@code molangVersion} BDS sends for every block, for an expression
+     * without a version and for a number or a boolean (the captures have those with version 1 only); another expression
+     * with a version (the JSON object {@code {expression, version}}, {@link Molang#of(String, int)}) keeps it. BDS logs "Bad expression" for a version
+     * below 0 or past the newest Molang version ({@code -1} and 14 to 100 in every captured build, where 13 is the newest)
+     * and sends it all the same; so does Paletter, with a warning.
+     * <p>
+     * Decoding gives a constant as its normalised number ({@code "1.000000"}, which encodes alike), and an expression with the
+     * block's version as one without a version.
      */
     private static Codec<Map<String, Molang>> boneVisibility(String component) {
         return new Codec<>() {

@@ -16,7 +16,7 @@ import java.util.function.Supplier;
  * and a setter of its builder: encoding calls the getter, decoding the setter.
  * <p>
  * What only one direction has: {@link #derived} encodes leaves another leaf already decodes (a fan-out into
- * {@code item_properties}), {@link #encodeOnly} encodes leaves nothing decodes; decoding reports those as not recoverable.
+ * {@code item_properties}); {@link #notDecoded} names a field nothing decodes, which decoding reports as not recoverable.
  * Versions and experiments are {@link Condition}s: {@link #when}, the {@code when} of {@link #field}, {@link Codec#versioned}.
  */
 public interface Ops {
@@ -142,9 +142,6 @@ public interface Ops {
     /** Leaves encoded from the value that another leaf decodes: decoding skips them. */
     void derived(@NonNull Encode encode);
 
-    /** Leaves encoded from the value that nothing decodes: decoding reports {@code what} as not recoverable. */
-    void encodeOnly(@NonNull String what, @NonNull Encode encode);
-
     /** @return the value: encoding the one given, decoding the builder's, or null if it does not build */
     <T> @Nullable T build(@Nullable T c, @NonNull Supplier<T> build);
 
@@ -153,7 +150,7 @@ public interface Ops {
         return new Branch(this, false).orWhen(condition, body);
     }
 
-    /** Encodes into the node of the codec: write-only code, for {@link #derived} and {@link #encodeOnly}. */
+    /** Encodes into the node of the codec: write-only code, for {@link #derived}. */
     @FunctionalInterface
     interface Encode {
         void encode(@NonNull WireContext ctx, @NonNull WireNode out);

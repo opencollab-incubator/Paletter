@@ -24,14 +24,6 @@ public interface Codec<V> {
     /** @return the value of an NBT leaf, or null if the leaf does not give one */
     @Nullable V decode(@NonNull Object nbt);
 
-    /**
-     * Encodes over what the leaf holds already ({@code current}, null if nothing): a bit of a byte several fields share
-     * ({@link #bit}). Every other codec ignores it.
-     */
-    default @Nullable Object encode(@NonNull V value, @Nullable Object current) {
-        return encode(value);
-    }
-
     /** @return the codec for these ops: itself, or the branch of a {@link #versioned} codec */
     default @NonNull Codec<V> resolve(@NonNull Ops ops) {
         return this;
@@ -67,19 +59,16 @@ public interface Codec<V> {
     /** Lists of scalars as list leaves (an empty list has no element type, as BDS sends it). */
     Codec<List<String>> STRINGS = listOf(Wire::strings, String.class);
     Codec<List<Integer>> INTS = listOf(Wire::ints, Integer.class);
-    Codec<List<Float>> FLOATS = listOf(Wire::floats, Float.class);
 
     private static <E> Codec<List<E>> listOf(Function<List<E>, Object> encode, Class<E> type) {
         return of(encode, nbt -> nbt instanceof List<?> l && l.stream().allMatch(type::isInstance) ? l.stream().map(type::cast).toList() : null);
     }
 
-    /** An int as a numeric leaf of an NBT type. */
-    static @NonNull Codec<Integer> intAs(@NonNull String nbt) {
+    private static Codec<Integer> intAs(String nbt) {
         return of(v -> number(nbt, v), n -> n instanceof Number x ? x.intValue() : null);
     }
 
-    /** A float as a numeric leaf of an NBT type. */
-    static @NonNull Codec<Float> floatAs(@NonNull String nbt) {
+    private static Codec<Float> floatAs(String nbt) {
         return of(v -> number(nbt, v), n -> n instanceof Number x ? x.floatValue() : null);
     }
 
@@ -139,12 +128,6 @@ public interface Codec<V> {
             STRINGS::decode);
     }
 
-    /** Strings as a list ordered by the hash of each name ({@code hash-ordered-set}: {@link Wire#byNameHash}). */
-    Codec<List<String>> HASH_ORDERED = of(v -> Wire.strings(Wire.byNameHash(v)), STRINGS::decode);
-
-    /** A Molang expression as BDS sends it ({@link Wire#molang}: numbers and booleans normalised). */
-    Codec<String> MOLANG = of(Wire::molang, STRING::decode);
-
     /**
      * Strings as the bits each sets in a number leaf ({@code bitset} rules). Decoding gives the values whose bits are all set,
      * in table order, if they set exactly the leaf's bits; else no value.
@@ -162,30 +145,6 @@ public interface Codec<V> {
         });
     }
 
-    /**
-     * One bit of a number several fields share ({@code packed-bits} rules): encoding sets or clears it in what the leaf holds,
-     * {@code base} where nothing wrote it yet; {@code inverted} for a bit that false sets.
-     */
-    static @NonNull Codec<Boolean> bit(long mask, long base, boolean inverted, @NonNull String nbt) {
-        return new Codec<>() {
-            @Override
-            public Object encode(@NonNull Boolean value) {
-                return encode(value, null);
-            }
-
-            @Override
-            public Object encode(@NonNull Boolean value, @Nullable Object current) {
-                long bits = current instanceof Number n ? n.intValue() : base;
-                return number(nbt, value != inverted ? bits | mask : bits & ~mask);
-            }
-
-            @Override
-            public Boolean decode(@NonNull Object nbt) {
-                return nbt instanceof Number x ? ((x.longValue() & mask) != 0) != inverted : null;
-            }
-        };
-    }
-
     /** A value as a number leaf through a function ({@code linear} rules: the scale, offset, rounding of the data). Encode only. */
     static <V> @NonNull Codec<V> number(@NonNull String nbt, java.util.function.@NonNull ToDoubleFunction<V> f) {
         return of(v -> number(nbt, f.applyAsDouble(v)), n -> null);
@@ -198,23 +157,6 @@ public interface Codec<V> {
                     values.stream().map(v -> org.cloudburstmc.nbt.NbtMap.builder().putString(key, v).build()).toList()),
             nbt -> nbt instanceof List<?> l && l.stream().allMatch(e -> e instanceof org.cloudburstmc.nbt.NbtMap m && m.get(key) instanceof String)
                 ? l.stream().map(e -> ((org.cloudburstmc.nbt.NbtMap) e).getString(key)).toList() : null);
-    }
-
-    /** A map whose keys reach the wire: a compound of each value's leaf ({@code a{}} rules). */
-    default @NonNull Codec<Map<String, V>> map() {
-        Codec<V> codec = this;
-        return of(values -> {
-            org.cloudburstmc.nbt.NbtMapBuilder map = org.cloudburstmc.nbt.NbtMap.builder();
-            values.forEach((k, v) -> map.put(k, codec.encode(v)));
-            return map.build();
-        }, nbt -> {
-            if (!(nbt instanceof org.cloudburstmc.nbt.NbtMap m)) {
-                return null;
-            }
-            Map<String, V> values = new java.util.LinkedHashMap<>();
-            m.forEach((k, v) -> values.put(k, codec.decode(v)));
-            return values.containsValue(null) ? null : values;
-        });
     }
 
     /**
@@ -237,35 +179,6 @@ public interface Codec<V> {
             return of(states -> Wire.states(ops.ctx(), states), nbt -> nbt instanceof org.cloudburstmc.nbt.NbtMap m ? new java.util.LinkedHashMap<>(m) : null);
         }
     };
-
-    /**
-     * An item descriptor ({@code descriptor} rules of items): {@code {name}} for an item the registry knows, {@code {}} with a
-     * report ({@code field} of {@code component}) for any other; {@code {}} decodes to no item.
-     */
-    static @NonNull Codec<String> item(@NonNull String component, @NonNull String field) {
-        return new Codec<>() {
-            @Override
-            public Object encode(@NonNull String value) {
-                throw new IllegalStateException("resolve first");
-            }
-
-            @Override
-            public String decode(@NonNull Object nbt) {
-                throw new IllegalStateException("resolve first");
-            }
-
-            @Override
-            public @NonNull Codec<String> resolve(@NonNull Ops ops) {
-                return of(item -> {
-                    if (ops.ctx().registry().itemExists(item)) {
-                        return org.cloudburstmc.nbt.NbtMap.builder().putString("name", Wire.namespaced(item)).build();
-                    }
-                    ops.ctx().drop(component, field + " " + item + " is not an item");
-                    return org.cloudburstmc.nbt.NbtMap.EMPTY;
-                }, nbt -> nbt instanceof org.cloudburstmc.nbt.NbtMap m && m.get("name") instanceof String s ? s : null);
-            }
-        };
-    }
 
     /** What a codec encodes to remove its leaf ({@code <not sent>} in a table of {@code mappings.json}). */
     Object REMOVE = new Object() {

@@ -209,8 +209,8 @@ class ComponentGeneratorTest {
     static Inputs inputs() {
         return new Inputs(components(), json("{\"errata\": [], \"replacedBy\": {\"item:test:ancient\": {\"by\": [\"item:test:widget\"], \"evidence\": \"hand evidence\"}}}"),
             json("{\"item:test:widget\": {\"count\": [\"range 1 64\"]}}"), mappings(),
-            Map.of("item:test:widget:colors", "testMap", "item:test:widget:stripes", "testMap", "item:test:widget:outline", "testMap",
-                "block:test:slab:[]", "testMap"),
+            Map.of("item:test:widget:colors", "iconTextures", "item:test:widget:stripes", "iconTextures", "item:test:widget:outline", "iconTextures",
+                "block:test:slab:[]", "iconTextures"),
             json("{\"since\": \"1.0.0\", \"keyedExtras\": {\"item:test:widget\": "
                 + "{\"from\": \"nested\", \"field\": \"moreNested\", \"doc\": \"Nested things under any other key.\"}}, "
                 + "\"openEnums\": [\"item:test:widget:rarity\"], \"optional\": [\"item:test:widget:reach\"], "
@@ -231,13 +231,14 @@ class ComponentGeneratorTest {
 
     /** Compiles generated sources against the paletter classes, as they are compiled in the paletter module. */
     private static void compile(Map<String, String> files, Path dir) throws IOException {
-        // The fixture's hand transform testMap is no real one: a stub of Transforms (used in place of the real class) has it
+        // The fixture's hand transforms borrow the name of a hand codec (iconTextures): a stub of its class (used in place of
+        // the real one) takes any value
         Map<String, String> all = new java.util.TreeMap<>(files);
-        all.put("dev/opencollab/paletter/internal/component/Transforms.java", """
+        all.put("dev/opencollab/paletter/internal/component/LookupCodecs.java", """
             package dev.opencollab.paletter.internal.component;
 
-            public final class Transforms {
-                public static void testMap(WireContext ctx, WireNode out, Object owner) {
+            public final class LookupCodecs {
+                public static void iconTextures(Ops ops, Object c, Object b) {
                 }
             }
             """);
@@ -462,13 +463,13 @@ class ComponentGeneratorTest {
              {"status": "sent", "wire": ["test:lamp"], "protocols": [200],
                "constants": {"test:lamp.geo.solid": "0 (byte)"},
                "fields": {"geo": {"status": "inferred", "rules": []}, %s,
-                 "geo.bones": {"status": "hand-rule", "transform": "testMap",
+                 "geo.bones": {"status": "hand-rule", "transform": "iconTextures",
                    "rules": [{"kind": "empty-map", "nbt": "compound", "tags": [], "wire": "test:lamp.geo.bones"},
                              {"kind": "constant", "value": "1.000000", "mapEntry": true, "nbt": "string", "tags": [], "wire": "test:lamp.geo.bones.arm"},
                              {"kind": "constant", "value": "paletter", "nbt": "string", "tags": ["injected-default"], "wire": "test:lamp.geo.id"}],
                    "whenAbsent": {"test:lamp.geo.bones": "{} (compound)", "test:lamp.geo.id": "none (string)"}}}}]}""".formatted(id, id)));
         Map<String, String> transforms = new java.util.TreeMap<>(in.transforms());
-        transforms.put("block:test:lamp:geo.bones", "testMap");
+        transforms.put("block:test:lamp:geo.bones", "iconTextures");
         return new Inputs(in.components(), in.fixtures(), in.feedback(), in.mappings(), transforms, in.api(), in.since());
     }
 
@@ -481,7 +482,7 @@ class ComponentGeneratorTest {
         assertTrue(lamp.contains("ops.field(\"test:lamp.geo.id\", Codec.STRING, geo, Lamp.Geo::id, geoBuilder::id);"), lamp);
         assertTrue(lamp.contains("ops.absent(\"test:lamp.geo.id\", \"none\", geo, Lamp.Geo::id);"), lamp);
         // The transform is called with the object that holds the field, after the generic rules
-        assertTrue(lamp.indexOf("Transforms.testMap(ctx, out, geo);") > lamp.indexOf("ops.field(\"test:lamp.geo.id\""), lamp);
+        assertTrue(lamp.indexOf("LookupCodecs.iconTextures(ops, geo, geoBuilder);") > lamp.indexOf("ops.field(\"test:lamp.geo.id\""), lamp);
         // What the transform writes is not written as a constant first; a constant nothing else writes still is
         assertFalse(lamp.contains("\"test:lamp.geo.bones\""), lamp);
         assertTrue(lamp.contains("ops.constant(\"test:lamp.geo.solid\", (byte) 0);"), lamp);
@@ -776,8 +777,8 @@ class ComponentGeneratorTest {
 
     void aUnionFieldNeedsAHandTransformUntilItsEncoderIsGenerated() {
         Inputs base = inputs();
-        Inputs in = new Inputs(base.components(), base.fixtures(), base.feedback(), base.mappings(), Map.of("item:test:widget:colors", "testMap",
-            "item:test:widget:stripes", "testMap", "block:test:slab:[]", "testMap"), base.api(), base.since());
+        Inputs in = new Inputs(base.components(), base.fixtures(), base.feedback(), base.mappings(), Map.of("item:test:widget:colors", "iconTextures",
+            "item:test:widget:stripes", "iconTextures", "block:test:slab:[]", "iconTextures"), base.api(), base.since());
         GenerationException e = assertThrows(GenerationException.class, () -> ComponentGenerator.generate(in));
         assertTrue(e.getMessage().contains("item:test:widget outline takes several forms; name a hand transform"), e.getMessage());
     }

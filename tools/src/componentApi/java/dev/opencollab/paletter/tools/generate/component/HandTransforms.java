@@ -59,7 +59,7 @@ public final class HandTransforms {
 
     /**
      * The transforms that are codecs ({@code HandCodecs}, both directions in one {@code name(Ops ops, C c, C.Builder b)}); the
-     * others are write-only and go through {@code ops.encodeOnly}.
+     * others fail the generation (name a codec for each).
      */
     public static final Map<String, String> CODECS = Map.ofEntries(
         entry("collisionBox", "HandCodecs"), entry("destructibleByMining", "HandCodecs"), entry("itemDescriptorList", "HandCodecs"),

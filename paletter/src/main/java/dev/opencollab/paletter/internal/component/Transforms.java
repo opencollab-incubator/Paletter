@@ -3,8 +3,6 @@ package dev.opencollab.paletter.internal.component;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.cloudburstmc.math.vector.Vector3f;
-import org.cloudburstmc.nbt.NbtMap;
-import org.cloudburstmc.nbt.NbtMapBuilder;
 import dev.opencollab.paletter.Molang;
 import dev.opencollab.paletter.block.CustomBlock;
 import dev.opencollab.paletter.block.component.BlockComponent;
@@ -68,10 +66,6 @@ public final class Transforms {
     static final int ALPHA_MASKED_TINT_BIT = 1 << 3;
     /** {@code mDithering}: BDS never sends it (it rejects or ignores JSON {@code dithering}), so Paletter does not either. */
     static final int DITHERING_BIT = 1 << 4;
-
-    private static final String DEFAULT_CULLING_LAYER = "minecraft:culling_layer.undefined";
-    /** The documented default of {@code culling_shape}; BDS sends an empty string when it is omitted. */
-    private static final String DEFAULT_CULLING_SHAPE = "minecraft:empty";
 
     private Transforms() {
     }
@@ -162,7 +156,7 @@ public final class Transforms {
      * {@code minecraft:geometry}, in the shape every BDS 1.26.63.1 capture shows: the description fields plus four flags
      * BDS always sends as 0 ({@code ignoreGeometryForIsSolid}, {@code isV1Fullblock}, {@code needsLegacyTopRotation},
      * {@code useBlockTypeLightAbsorption}), unset fields as BDS sends them ({@code culling} "", {@code culling_layer}
-     * undefined). Bone visibility is {@link #boneVisibility}.
+     * undefined). Bone visibility is in {@link VisualCodecs}.
      * <p>
      * BDS sends {@code n_way_visual_rotation} from 1.26.63.1 on, every axis, "" for an axis not set. The captures of
      * BDS 1.26.36.1 to 1.26.52.3 rejected the base of the component, so their shape is this one without it.
@@ -175,7 +169,7 @@ public final class Transforms {
     /**
      * The geometry of {@code minecraft:embedded_visual}: the shape of {@link #geometry} without its four flags, inline,
      * with {@code n_way_visual_rotation} from BDS 1.26.63.1 on, the {@code uv_lock} of {@link #uvLock(UvLock)} and the
-     * bone visibility of {@link #boneVisibility}. The captures of BDS 1.26.36.1 to 1.26.70.26 bear it out.
+     * bone visibility of {@link VisualCodecs}. The captures of BDS 1.26.36.1 to 1.26.70.26 bear it out.
      */
     public static void embeddedGeometry(@NonNull WireContext ctx, @NonNull WireNode out, @NonNull EmbeddedVisual c) {
         // Moved to its codec (VisualCodecs)
@@ -183,7 +177,7 @@ public final class Transforms {
     }
 
     /**
-     * {@code item_visual.geometry.bone_visibility}: the {@link #boneVisibility} every geometry sends, which no rule over the
+     * {@code item_visual.geometry.bone_visibility}: the bone visibility every geometry sends ({@link VisualCodecs}), which no rule over the
      * JSON value fits (BDS parses the expression); the other geometry fields of {@code item_visual} have inferred rules.
      */
     public static void itemVisualBoneVisibility(@NonNull WireContext ctx, @NonNull WireNode out, ItemVisual.@NonNull VisualGeometry c) {
@@ -191,100 +185,8 @@ public final class Transforms {
         VisualCodecs.itemVisualBoneVisibility(new EncoderOps(ctx, out, ItemVisual.NAME), c, ItemVisual.VisualGeometry.builder());
     }
 
-    /**
-     * {@code bone_visibility} as BDS sends it for the geometry of {@code minecraft:geometry}, {@code embedded_visual} and
-     * {@code item_visual} alike: per bone a Molang expression, which BDS parses. The map of the API holds text: the
-     * expression as the add-on JSON has it, {@code "true"} or {@code "false"} for a JSON boolean. The captures of BDS
-     * 1.26.36.1 to 1.26.70.26, with a geometry other than {@code minecraft:geometry.full_block} (BDS refuses an entry
-     * for that one, and so does the API; a bone the geometry does not have is taken), show the same in every build:
-     * <ul>
-     *     <li>A number is sent as the float it is, in six decimals: {@code "1"}, {@code "1.0"}, {@code " 1 "} and
-     *     {@code "1."} as {@code "1.000000"}, {@code ".5"} as {@code "0.500000"}, {@code "1e3"} as {@code "1000.000000"},
-     *     {@code "16777217"} as {@code "16777216.000000"}, {@code "0.0078125"} as {@code "0.007812"}, {@code "-0"} as
-     *     {@code "-0.000000"} ({@link Wire#molangNumber}).</li>
-     *     <li>{@code "true"} is {@code "1.000000"} and {@code "false"} is {@code "0.000000"}. That is what BDS sends for
-     *     the text in every build and for the JSON boolean from 1.26.63.1 on; the older builds refuse the JSON boolean
-     *     ("expected an object"), so there the text is what an add-on can write.</li>
-     *     <li>An expression with a query is sent as written ({@code "q.block_state('a:b')"},
-     *     {@code "!q.block_state('a:b')"}, {@code "query.block_state('a:b')"}).</li>
-     *     <li>Any other expression BDS computes where it can ({@code "1 + 1"} is {@code "2.000000"}: a capture that is
-     *     not kept, see {@code mapValues} of {@code fixtures.json}) and sends as written where it cannot ({@code "+1"},
-     *     with an error in its log). Paletter does not compute Molang: it sends the text as written, with a warning.</li>
-     * </ul>
-     * BDS 1.26.36.1 sends each entry as a compound {@code {expression, version}}; 1.26.45.1 and later send the expression as
-     * a string. The version of the compound is the {@code molangVersion} BDS sends for every block, for an expression
-     * without a version and for a number or a boolean (the captures have those with version 1 only); another expression
-     * with a version (the JSON object {@code {expression, version}}, {@link Molang#of(String, int)}) keeps it. BDS logs "Bad expression" for a version
-     * below 0 or past the newest Molang version ({@code -1} and 14 to 100 in every captured build, where 13 is the newest)
-     * and sends it all the same; so does Paletter, with a warning.
-     */
-    private static @NonNull NbtMap boneVisibility(@NonNull WireContext ctx, @NonNull String component, @Nullable Map<String, Molang> bones) {
-        NbtMapBuilder visibility = NbtMap.builder();
-        if (bones == null || bones.isEmpty()) {
-            return visibility.build();
-        }
-        boolean compound = ctx.protocol() < ComponentIndex.V26_40;
-        short blockVersion = 0;
-        if (compound) {
-            WireNode envelope = new WireNode();
-            BlockWire.envelope(ctx, envelope);
-            blockVersion = (short) envelope.build().getInt("molangVersion");
-        }
-        for (Map.Entry<String, Molang> bone : bones.entrySet()) {
-            String value = bone.getValue().expression();
-            Integer written = bone.getValue().version();
-            if (written != null && (written < 0 || written > ComponentIndex.molangVersion(null))) {
-                ctx.changed(component, "bone_visibility " + bone.getKey() + ": version " + written + " is outside 0 to "
-                    + ComponentIndex.molangVersion(null) + ", for which BDS logs a bad expression; sent as written, as BDS does");
-            }
-            String constant = value.equals("true") ? "1.000000" : value.equals("false") ? "0.000000" : Wire.molangNumber(value);
-            String expression = constant;
-            if (expression == null) {
-                expression = value;
-                if (!MOLANG_QUERY.matcher(value).find()) {
-                    ctx.changed(component, "bone_visibility " + bone.getKey() + ": " + value + " is sent as written; BDS computes an "
-                        + "expression without a query where it can, which Paletter does not");
-                }
-            }
-            if (compound) {
-                short version = constant != null || written == null ? blockVersion : written.shortValue();
-                visibility.putCompound(bone.getKey(), NbtMap.builder().putString("expression", expression).putShort("version", version).build());
-            } else {
-                visibility.putString(bone.getKey(), expression);
-            }
-        }
-        return visibility.build();
-    }
-
     /** A query in a Molang expression: BDS sends an expression that has one as written. */
     static final Pattern MOLANG_QUERY = Pattern.compile("(?<![A-Za-z0-9_.])(q|query)\\.[a-z_]");
-
-    /** {@code n_way_visual_rotation}: every axis, an empty string for an axis that is not set. */
-    private static NbtMap rotation(@Nullable String x, @Nullable String y, @Nullable String z) {
-        return NbtMap.builder()
-            .putString("x", x == null ? "" : x)
-            .putString("y", y == null ? "" : y)
-            .putString("z", z == null ? "" : z)
-            .build();
-    }
-
-    static @NonNull NbtMap geometry(String identifier, @NonNull NbtMap boneVisibility, @Nullable String culling,
-                                    @Nullable String cullingLayer, @Nullable String cullingShape, @Nullable UvLock uvLock) {
-        NbtMapBuilder geometry = NbtMap.builder()
-            .putCompound("bone_visibility", boneVisibility)
-            .putString("culling", culling == null ? "" : culling)
-            .putString("culling_layer", cullingLayer == null ? DEFAULT_CULLING_LAYER : cullingLayer)
-            .putString("culling_shape", cullingShape == null || cullingShape.equals(DEFAULT_CULLING_SHAPE) ? "" : cullingShape)
-            .putString("identifier", identifier)
-            // 1 for ignoreGeometryForIsSolid below format_version 1.21.90 and for isV1Fullblock of the full block geometry up to
-            // 1.21.120 (the format sweep of BDS 1.26.63.1); 0 for the current format Paletter writes
-            .putByte("ignoreGeometryForIsSolid", (byte) 0)
-            .putByte("isV1Fullblock", (byte) 0)
-            .putByte("needsLegacyTopRotation", (byte) 0)
-            .putByte("useBlockTypeLightAbsorption", (byte) 0);
-        geometry.put("uv_lock", uvLock(uvLock));
-        return geometry.build();
-    }
 
     /**
      * {@code geometry.uv_lock} of {@code minecraft:item_visual}: the value {@code minecraft:geometry} sends for its
@@ -361,64 +263,6 @@ public final class Transforms {
     public static void materialInstancesInline(@NonNull WireContext ctx, @NonNull WireNode out, @NonNull EmbeddedVisual c) {
         // Moved to its codec (VisualCodecs)
         VisualCodecs.materialInstancesInline(new EncoderOps(ctx, out, EmbeddedVisual.NAME), c, EmbeddedVisual.builder());
-    }
-
-    static @NonNull NbtMap materials(@NonNull MaterialInstances c) {
-        NbtMapBuilder mappings = NbtMap.builder();
-        aliases(c).forEach((face, target) -> mappings.putCompound(face, NbtMap.builder().putString("value", target).build()));
-        NbtMapBuilder materials = NbtMap.builder();
-        faces(c).forEach((face, instance) -> {
-            int packed = SUPPORTS_TEXTURE_VARIATIONS_BIT | (instance.faceDimming() == null || instance.faceDimming() ? FACE_DIMMING_BIT : 0)
-                | (instance.isotropic() ? RANDOMIZE_UV_ROTATION_BIT : 0) | (Boolean.TRUE.equals(instance.alphaMaskedTint()) ? ALPHA_MASKED_TINT_BIT : 0);
-            materials.putCompound(face, NbtMap.builder()
-                .putFloat("ambient_occlusion", instance.ambientOcclusion() == null ? 1f : instance.ambientOcclusion())
-                .putByte("packed_bools", (byte) packed)
-                .putString("render_method", instance.renderMethod() == null ? "opaque" : instance.renderMethod().value())
-                .putString("texture", instance.texture() == null ? "" : instance.texture())
-                .putString("tint_method", instance.tintMethod() == null ? "none" : instance.tintMethod())
-                .build());
-        });
-        return NbtMap.builder().putCompound("mappings", mappings.build()).putCompound("materials", materials.build()).build();
-    }
-
-    /** The faces and instances that are set, in the order they are sent: the fixed faces, then the others. */
-    private static Map<String, MaterialInstances.InstanceOrAlias> entries(MaterialInstances c) {
-        Map<String, MaterialInstances.InstanceOrAlias> entries = new LinkedHashMap<>();
-        putIfSet(entries, "*", c.all());
-        putIfSet(entries, "down", c.down());
-        putIfSet(entries, "east", c.east());
-        putIfSet(entries, "north", c.north());
-        putIfSet(entries, "south", c.south());
-        putIfSet(entries, "up", c.up());
-        putIfSet(entries, "west", c.west());
-        entries.putAll(c.instances());
-        return entries;
-    }
-
-    private static Map<String, MaterialInstances.Instance> faces(MaterialInstances c) {
-        Map<String, MaterialInstances.Instance> faces = new LinkedHashMap<>();
-        entries(c).forEach((face, value) -> {
-            if (value instanceof MaterialInstances.InstanceOrAlias.Define define) {
-                faces.put(face, define.value());
-            }
-        });
-        return faces;
-    }
-
-    private static Map<String, String> aliases(MaterialInstances c) {
-        Map<String, String> aliases = new LinkedHashMap<>();
-        entries(c).forEach((face, value) -> {
-            if (value instanceof MaterialInstances.InstanceOrAlias.Alias alias) {
-                aliases.put(face, alias.value());
-            }
-        });
-        return aliases;
-    }
-
-    private static <V> void putIfSet(Map<String, V> map, String key, @Nullable V value) {
-        if (value != null) {
-            map.put(key, value);
-        }
     }
 
     // ---- block_descriptor_states -------------------------------------------------------------------------------------
@@ -556,8 +400,6 @@ public final class Transforms {
         // Moved to its codec (LookupCodecs)
         LookupCodecs.rgbColor(new EncoderOps(ctx, out, Dyeable.NAME), c, Dyeable.builder());
     }
-
-    private static final Pattern HEX_COLOR = Pattern.compile("[0-9a-fA-F]{6}");
 
     // ---- destructible_by_mining --------------------------------------------------------------------------------------
 

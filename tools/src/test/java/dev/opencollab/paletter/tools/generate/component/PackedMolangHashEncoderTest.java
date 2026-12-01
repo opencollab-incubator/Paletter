@@ -1,69 +1,54 @@
 package dev.opencollab.paletter.tools.generate.component;
 
 import com.google.gson.JsonObject;
+import dev.opencollab.paletter.tools.generate.component.ComponentGenerator.GenerationException;
 import dev.opencollab.paletter.tools.generate.component.ComponentGenerator.Inputs;
 import org.junit.jupiter.api.Test;
 
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** The encoders the packed bits, Molang and hash ordered set rules write, on a synthetic component. */
+/**
+ * The packed bits, Molang and hash ordered set rules have no generic codec (every field of today's data with one has a hand
+ * codec): a field with only such a rule fails the generation, naming the rule.
+ */
 class PackedMolangHashEncoderTest {
     private static JsonObject json(String text) {
         return ComponentGeneratorTest.json(text);
     }
 
-    private static String cube() {
+    /** A synthetic block component of one field and its rule; the generation fails with the message. */
+    private static String fails(String type, String rule) {
         Inputs in = ComponentGeneratorTest.inputs();
         in.components().getAsJsonArray("components").add(json("""
             {"id": "block:test:cube", "kind": "block", "category": "component", "name": "test:cube", "status": "active",
              "doc": "A cube.", "page": "", "experiments": [], "forms": [{"type": "object"}], "notes": [],
              "fields": [
-               {"path": "dimming", "types": [{"type": "boolean"}], "defaultValue": true, "required": false, "enumValues": [], "examples": [], "doc": "A bit."},
-               {"path": "isotropic", "types": [{"type": "boolean"}], "defaultValue": false, "required": false, "enumValues": [], "examples": [], "doc": "A bit."},
-               {"path": "culled", "types": [{"type": "boolean"}], "defaultValue": false, "required": false, "enumValues": [], "examples": [], "doc": "A bit."},
-               {"path": "visible", "types": [{"type": "string"}], "required": false, "enumValues": [], "examples": [], "doc": "A Molang expression."},
-               {"path": "bones", "types": [{"type": "map", "items": {"type": "string"}}], "required": false, "enumValues": [], "examples": [], "doc": "Molang by bone."},
-               {"path": "locked", "types": [{"type": "array", "items": {"type": "string"}}], "required": false, "enumValues": [], "examples": [], "doc": "Bones."}
-             ]}"""));
+               {"path": "value", "types": [%s], "required": false, "enumValues": [], "examples": [], "doc": "A value."}
+             ]}""".formatted(type)));
         in.mappings().getAsJsonObject("components").add("block:test:cube", json("""
             {"windows": [{"status": "sent", "wire": ["test:cube"], "protocols": [100, 200],
-             "fields": {
-               "dimming": {"status": "inferred", "rules": [{"kind": "packed-bits", "mask": 1, "base": 5, "nbt": "byte", "tags": [], "wire": "test:cube.packed"}],
-                           "whenAbsent": {"test:cube.packed": "5 (byte)"}},
-               "isotropic": {"status": "inferred", "rules": [{"kind": "packed-bits", "mask": 2, "base": 5, "nbt": "byte", "tags": [], "wire": "test:cube.packed"}],
-                             "whenAbsent": {"test:cube.packed": "5 (byte)"}},
-               "culled": {"status": "inferred", "rules": [{"kind": "packed-bits", "mask": 4, "base": 5, "inverted": true, "nbt": "byte", "tags": [], "wire": "test:cube.packed"}],
-                          "whenAbsent": {"test:cube.packed": "5 (byte)"}},
-               "visible": {"status": "inferred", "rules": [{"kind": "molang", "nbt": "string", "tags": [], "wire": "test:cube.visible"}]},
-               "bones": {"status": "inferred", "rules": [{"kind": "molang", "nbt": "string", "tags": [], "wire": "test:cube.bones{}"}]},
-               "locked": {"status": "inferred", "rules": [{"kind": "hash-ordered-set", "nbt": "string", "tags": [], "wire": "test:cube.locked[]"}]}
-             }}]}"""));
-        String wire = Encoders.component(ComponentGenerator.generate(in), "block/CubeCodec.java");
-        String cube = wire.substring(wire.indexOf("public static @Nullable Cube describe("));
-        return cube.substring(0, cube.indexOf("\n    }\n") + 1);
+             "fields": {"value": {"status": "inferred", "rules": [%s]}}}]}""".formatted(rule)));
+        return assertThrows(GenerationException.class, () -> ComponentGenerator.generate(in)).getMessage();
     }
 
     @Test
-    void packedBitsSetOrClearTheirBitInWhatTheLeafHolds() {
-        String cube = cube();
-        // the leaf's current value, or the base of the fields at their default; then the bit, whichever order the fields go in
-        // Codec.bit sets or clears its bit in what the leaf holds, the base where nothing wrote it yet
-        assertTrue(cube.contains("ops.field(\"test:cube.packed\", Codec.bit(1L, 5L, false, \"byte\"), c, Cube::dimming, b::dimming);"), cube);
-        assertTrue(cube.contains("ops.field(\"test:cube.packed\", Codec.bit(2L, 5L, false, \"byte\"), c, Cube::isotropic, b::isotropic);"), cube);
-        // a bit that false sets
-        assertTrue(cube.contains("ops.field(\"test:cube.packed\", Codec.bit(4L, 5L, true, \"byte\"), c, Cube::culled, b::culled);"), cube);
+    void aPackedBitNamesAHandCodec() {
+        String message = fails("{\"type\": \"boolean\"}",
+            "{\"kind\": \"packed-bits\", \"mask\": 1, \"base\": 5, \"nbt\": \"byte\", \"tags\": [], \"wire\": \"test:cube.packed\"}");
+        assertTrue(message.contains("packed-bits") && message.contains("name a hand codec"), message);
     }
 
     @Test
-    void molangSendsTheExpressionNormalisedForAFieldAndForEveryKeyOfAMap() {
-        String cube = cube();
-        assertTrue(cube.contains("ops.field(\"test:cube.visible\", Codec.MOLANG, c, Cube::visible, b::visible);"), cube);
-        assertTrue(cube.contains("ops.encoded(\"test:cube.bones\", Codec.MOLANG.map(), c, "), cube);
+    void molangNamesAHandCodec() {
+        String message = fails("{\"type\": \"string\"}", "{\"kind\": \"molang\", \"nbt\": \"string\", \"tags\": [], \"wire\": \"test:cube.visible\"}");
+        assertTrue(message.contains("molang") && message.contains("name a hand codec"), message);
     }
 
     @Test
-    void hashOrderedSetSendsTheNamesOrderedByTheirHash() {
-        String cube = cube();
-        assertTrue(cube.contains("ops.field(\"test:cube.locked\", Codec.HASH_ORDERED, c, Cube::locked, b::locked);"), cube);
+    void aHashOrderedSetNamesAHandCodec() {
+        String message = fails("{\"type\": \"array\", \"items\": {\"type\": \"string\"}}",
+            "{\"kind\": \"hash-ordered-set\", \"nbt\": \"string\", \"tags\": [], \"wire\": \"test:cube.locked[]\"}");
+        assertTrue(message.contains("hash-ordered-set") && message.contains("name a hand codec"), message);
     }
 }

@@ -125,14 +125,13 @@ final class CodecFields {
         }
     }
 
-    /** A hand transform: its codec ({@link HandTransforms#CODECS}), else the write-only transform through {@code ops.encodeOnly}. */
+    /** A hand transform: its codec ({@link HandTransforms#CODECS}); a transform without one fails the generation. */
     static void transform(WindowWire w, String transform, String path, Scope s) {
-        if (HandTransforms.CODECS.containsKey(transform)) {
-            w.code().addStatement("$T.$N($N, $N, $N)", handCodecs(transform), transform, s.ops(), s.value(), s.builder());
-            return;
+        if (!HandTransforms.CODECS.containsKey(transform)) {
+            throw new GenerationException(w.id() + " " + (path.isEmpty() ? w.component().name : path) + ": the hand transform " + transform
+                + " has no codec; name a hand codec for it in HandTransforms");
         }
-        w.code().addStatement("$N.encodeOnly($S, (ctx, out) -> { if ($N != null) $T.$N(ctx, out, $N); })", s.ops(),
-            path.isEmpty() ? w.component().name : path, s.value(), WireSource.TRANSFORMS, transform, s.value());
+        w.code().addStatement("$T.$N($N, $N, $N)", handCodecs(transform), transform, s.ops(), s.value(), s.builder());
     }
 
     /** A component-level transform. */
@@ -411,16 +410,9 @@ final class CodecFields {
             CodeBlock codec = strings(w, t, CodeBlock.of("$T.keyed($S)", CODEC, rel.substring(at + 3)));
             return codec == null ? null : new Leaf(rel.substring(0, at), codec, null);
         }
-        // a map whose keys reach the wire: a compound of its entries
-        if (rel.endsWith("{}") && t instanceof MapOf m && r.mapValue() && !rel.substring(0, rel.length() - 2).contains("[]")) {
-            String path = rel.substring(0, rel.length() - 2);
-            CodeBlock value = scalar(w, f, m.value(), r, path);
-            if (value == null) {
-                return null;
-            }
-            boolean keepsEmpty = w.rules(f).stream().anyMatch(x -> x instanceof EmptyMap && x.wire != null && WindowWire.relative(w.strip(x.wire), s.prefix()).equals(path));
-            return new Leaf(path, CodeBlock.of("$L.map()", value), keepsEmpty ? null
-                : CodeBlock.of("x -> x.$N() == null || x.$N().isEmpty() ? null : x.$N()", f.java, f.java, f.java));
+        // a map whose keys reach the wire: no generic codec (today's maps all have hand codecs)
+        if (rel.endsWith("{}") && t instanceof MapOf && r.mapValue() && !rel.substring(0, rel.length() - 2).contains("[]")) {
+            throw handCodec(w, f, r);
         }
         if (rel.isEmpty() || rel.contains("[]") || rel.contains("{}") || r.mapEntry) {
             return null;
@@ -453,7 +445,7 @@ final class CodecFields {
             case Identity i -> t instanceof Vec3 ? CodeBlock.of("$T.VEC3", CODEC) : list(w, t);
             case OrderedSet o -> strings(w, t, o.order == null ? CodeBlock.of("$T.orderedSet(null)", CODEC)
                 : CodeBlock.of("$T.orderedSet($T.of($L))", CODEC, List.class, CodeBlock.join(o.order.stream().map(v -> CodeBlock.of("$S", v)).toList(), ", ")));
-            case HashOrderedSet h -> strings(w, t, CodeBlock.of("$T.HASH_ORDERED", CODEC));
+            case HashOrderedSet h -> throw handCodec(w, null, r);
             default -> null;
         };
     }
@@ -510,7 +502,7 @@ final class CodecFields {
             return switch (s.kind()) {
                 case STRING -> CodeBlock.of("$T.STRINGS", CODEC);
                 case INT -> CodeBlock.of("$T.INTS", CODEC);
-                case FLOAT -> CodeBlock.of("$T.FLOATS", CODEC);
+                case FLOAT -> throw handCodec(w, null, null);
                 case BOOL -> null;
             };
         }
@@ -529,22 +521,20 @@ final class CodecFields {
                 yield t instanceof Scalar s && s.kind() == ScalarKind.STRING ? affix
                     : t instanceof EnumRef e && e.type().external == null ? CodeBlock.of("$L.xmap($T::of, $T::value)", affix, enumClass(w, e), enumClass(w, e)) : null;
             }
-            case Molang m when "string".equals(r.nbt) && t instanceof Scalar s && s.kind() == ScalarKind.STRING -> CodeBlock.of("$T.MOLANG", CODEC);
+            case Molang m -> throw handCodec(w, f, r);
             case Bitset bitset -> {
                 CodeBlock entries = CodeBlock.join(new TreeMap<>(bitset.bits).entrySet().stream()
                     .map(e -> CodeBlock.of("$T.entry($S, $LL)", Map.class, e.getKey(), e.getValue())).toList(), ", ");
                 yield strings(w, t, CodeBlock.of("$T.bits($S, $T.ofEntries($L))", CODEC, r.nbt, Map.class, entries));
             }
-            case PackedBits p when t instanceof Scalar s && s.kind() == ScalarKind.BOOL ->
-                CodeBlock.of("$T.bit($LL, $LL, $L, $S)", CODEC, p.mask, p.base, p.inverted, r.nbt);
+            case PackedBits p -> throw handCodec(w, f, r);
             case Linear linear -> {
                 TypeName boxed = ApiSource.typeName(w.component(), t, true);
                 CodeBlock number = t instanceof Scalar s && s.kind() == ScalarKind.BOOL ? CodeBlock.of("(v ? 1 : 0)") : CodeBlock.of("(double) v");
                 yield CodeBlock.of("$T.<$T>number($S, v -> $L)", CODEC, boxed, r.nbt, linear.expression(number));
             }
             case Count c -> identity(w, t, r.nbt);
-            case Descriptor d when !d.writesHolder() && (t instanceof Scalar s && s.kind() == ScalarKind.STRING) ->
-                CodeBlock.of("$T.item($L, $S)", CODEC, w.name(), f.path);
+            case Descriptor d when !d.writesHolder() -> throw handCodec(w, f, r);
             case Table x -> table(w, f, t, r, x.table, f.documentedValues);
             case EnumTable x -> table(w, f, t, r, x.table, null);
             default -> null;
@@ -614,9 +604,9 @@ final class CodecFields {
             return switch (s.kind()) {
                 case BOOL -> nbt.equals("byte") ? CodeBlock.of("$T.BOOL", CODEC) : numeric.contains(nbt) || nbt.equals("string") ? boolAs(nbt) : null;
                 case STRING -> nbt.equals("string") ? CodeBlock.of("$T.STRING", CODEC) : null;
-                case INT -> numeric.contains(nbt) ? List.of("byte", "short", "int").contains(nbt) ? CodeBlock.of("$T.$N", CODEC, nbt.toUpperCase(java.util.Locale.ROOT))
-                    : CodeBlock.of("$T.intAs($S)", CODEC, nbt) : nbt.equals("string") ? CodeBlock.of("$T.STRING.xmap($T::valueOf, $T::valueOf)", CODEC, Integer.class, String.class) : null;
-                case FLOAT -> numeric.contains(nbt) ? nbt.equals("float") ? CodeBlock.of("$T.FLOAT", CODEC) : CodeBlock.of("$T.floatAs($S)", CODEC, nbt)
+                case INT -> List.of("byte", "short", "int").contains(nbt) ? CodeBlock.of("$T.$N", CODEC, nbt.toUpperCase(java.util.Locale.ROOT))
+                    : numeric.contains(nbt) ? noCodec(w) : nbt.equals("string") ? CodeBlock.of("$T.STRING.xmap($T::valueOf, $T::valueOf)", CODEC, Integer.class, String.class) : null;
+                case FLOAT -> nbt.equals("float") ? CodeBlock.of("$T.FLOAT", CODEC) : numeric.contains(nbt) ? noCodec(w)
                     : nbt.equals("string") ? CodeBlock.of("$T.STRING.xmap($T::valueOf, $T::valueOf)", CODEC, Float.class, String.class) : null;
             };
         }
@@ -628,6 +618,17 @@ final class CodecFields {
         return nbt.equals("string") ? CodeBlock.of("$T.<$T>table($T::valueOf, $T::valueOf, $T.of(\"true\", \"true\", \"false\", \"false\"))", CODEC,
             Boolean.class, String.class, Boolean.class, Map.class)
             : CodeBlock.of("$T.<$T>number($S, v -> v ? 1 : 0)", CODEC, Boolean.class, nbt);
+    }
+
+    /** A rule no generic codec describes (none of today's fields needs one: their hand codecs cover them). */
+    private static GenerationException handCodec(WindowWire w, Field f, Rule r) {
+        return new GenerationException(w.id() + (f == null ? "" : " " + f.path) + ": no generic codec for "
+            + (r == null ? "this number or list type" : "the " + r.kind() + " rule onto " + r.wire) + "; name a hand codec for it in HandTransforms");
+    }
+
+    /** A number type other than byte, short and int for an int, float for a float: {@link #handCodec}. */
+    private static CodeBlock noCodec(WindowWire w) {
+        throw handCodec(w, null, null);
     }
 
     private static ClassName enumClass(WindowWire w, EnumRef e) {
