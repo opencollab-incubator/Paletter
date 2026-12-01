@@ -13,8 +13,8 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 import org.cloudburstmc.nbt.NbtMap;
 
 /**
- * Describes {@link JukeboxPlaylistSource} ({@code minecraft:jukebox_playlist_source}) both ways, for each protocol window: the rules of
- * {@code data/model/mappings.json}, hand codecs and transforms by name. Not API.
+ * Describes {@link JukeboxPlaylistSource} ({@code minecraft:jukebox_playlist_source}) both ways: the rules of {@code data/model/mappings.json}, each
+ * under the versions and experiments it holds for, hand codecs and transforms by name. Not API.
  */
 @SuppressWarnings({"unused", "deprecation", "removal"})
 public final class JukeboxPlaylistSourceCodec {
@@ -27,22 +27,15 @@ public final class JukeboxPlaylistSourceCodec {
     public static @Nullable JukeboxPlaylistSource describe(@NonNull Ops ops,
             @Nullable JukeboxPlaylistSource c) {
         JukeboxPlaylistSource.Builder b = JukeboxPlaylistSource.builder();
-        ops.when(until(V26_70), () -> until26_70(ops, c, b))
-                .otherwise(() -> from26_70(ops, c, b));
-        return ops.build(c, b::build);
-    }
-
-    private static void until26_70(Ops ops, JukeboxPlaylistSource c,
-            JukeboxPlaylistSource.Builder b) {
-        ops.drop(JukeboxPlaylistSource.NAME, "does not exist in this Bedrock version");
-    }
-
-    private static void from26_70(Ops ops, JukeboxPlaylistSource c,
-            JukeboxPlaylistSource.Builder b) {
-        ops.when(experiment("upcoming_creator_features"), () -> {
-            ops.constant("minecraft:jukebox_playlist_source", NbtMap.EMPTY);
-        }).otherwise(() -> {
+        ops.when(since(V26_70).and(without("upcoming_creator_features")), () -> {
             ops.drop(JukeboxPlaylistSource.NAME, "is not sent to clients without the experiment toggle upcoming_creator_features (BDS: rejected)");
         });
+        ops.when(since(V26_70).and(experiment("upcoming_creator_features")), () -> {
+            ops.constant("minecraft:jukebox_playlist_source", NbtMap.EMPTY);
+        });
+        ops.when(until(V26_70), () -> {
+            ops.drop(JukeboxPlaylistSource.NAME, "does not exist in this Bedrock version");
+        });
+        return ops.build(c, b::build);
     }
 }

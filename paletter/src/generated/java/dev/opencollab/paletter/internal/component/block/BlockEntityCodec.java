@@ -39,18 +39,18 @@ public final class BlockEntityCodec {
 
     private static void from26_50Until26_60(Ops ops, BlockEntity c, BlockEntity.Builder b) {
         ops.when(experiment("upcoming_creator_features"), () -> {
-            BlockEntity.Container c0 = c == null ? null : c.container();
-            BlockEntity.Container.Builder b1 = BlockEntity.Container.builder();
-            int m2 = ops.mark();
-            ops.field("minecraft:container.slot_count", Codec.BYTE, c0, BlockEntity.Container::slotCount, b1::slotCount);
-            ops.object(m2, b1::build, b::container);
+            BlockEntity.Container container = c == null ? null : c.container();
+            BlockEntity.Container.Builder containerBuilder = BlockEntity.Container.builder();
+            int containerMark = ops.mark();
+            ops.field("minecraft:container.slot_count", Codec.BYTE, container, BlockEntity.Container::slotCount, containerBuilder::slotCount);
+            ops.object(containerMark, containerBuilder::build, b::container);
             ops.derived((ctx, out) -> {
-                BlockEntity.Container v3 = c.container();
-                if (v3 != null) {
-                    if (v3.showUiOnInteraction() != true) {
+                BlockEntity.Container v0 = c.container();
+                if (v0 != null) {
+                    if (v0.showUiOnInteraction() != true) {
                         ctx.drop(BlockEntity.NAME, "container.show_ui_on_interaction does not exist in this Bedrock version");
                     }
-                    if (v3.title() != null) {
+                    if (v0.title() != null) {
                         ctx.drop(BlockEntity.NAME, "container.title does not exist in this Bedrock version");
                     }
                 } else {
@@ -69,19 +69,19 @@ public final class BlockEntityCodec {
 
     private static void from26_60Until26_70(Ops ops, BlockEntity c, BlockEntity.Builder b) {
         ops.when(experiment("upcoming_creator_features"), () -> {
-            BlockEntity.Container c0 = c == null ? null : c.container();
-            BlockEntity.Container.Builder b1 = BlockEntity.Container.builder();
-            int m2 = ops.mark();
-            ops.field("minecraft:container.slot_count", Codec.BYTE, c0, BlockEntity.Container::slotCount, b1::slotCount);
-            ops.field("minecraft:container.title", Codec.STRING, c0, BlockEntity.Container::title, b1::title);
-            ops.object(m2, b1::build, b::container);
+            BlockEntity.Container container = c == null ? null : c.container();
+            BlockEntity.Container.Builder containerBuilder = BlockEntity.Container.builder();
+            int containerMark = ops.mark();
+            ops.field("minecraft:container.slot_count", Codec.BYTE, container, BlockEntity.Container::slotCount, containerBuilder::slotCount);
+            ops.field("minecraft:container.title", Codec.STRING, container, BlockEntity.Container::title, containerBuilder::title);
+            ops.object(containerMark, containerBuilder::build, b::container);
             ops.derived((ctx, out) -> {
-                BlockEntity.Container v3 = c.container();
-                if (v3 != null) {
-                    if (v3.showUiOnInteraction() != true) {
+                BlockEntity.Container v0 = c.container();
+                if (v0 != null) {
+                    if (v0.showUiOnInteraction() != true) {
                         ctx.drop(BlockEntity.NAME, "container.show_ui_on_interaction does not exist in this Bedrock version");
                     }
-                    if (v3.title() == null) {
+                    if (v0.title() == null) {
                         out.remove("minecraft:container.title");
                     }
                 } else {
@@ -95,17 +95,17 @@ public final class BlockEntityCodec {
     }
 
     private static void from26_70(Ops ops, BlockEntity c, BlockEntity.Builder b) {
-        BlockEntity.Container c0 = c == null ? null : c.container();
-        BlockEntity.Container.Builder b1 = BlockEntity.Container.builder();
-        int m2 = ops.mark();
-        ops.field("minecraft:container.show_ui_on_interaction", Codec.BOOL, c0, BlockEntity.Container::showUiOnInteraction, b1::showUiOnInteraction);
-        ops.field("minecraft:container.slot_count", Codec.BYTE, c0, BlockEntity.Container::slotCount, b1::slotCount);
-        ops.field("minecraft:container.title", Codec.STRING, c0, BlockEntity.Container::title, b1::title);
-        ops.object(m2, b1::build, b::container);
+        BlockEntity.Container container = c == null ? null : c.container();
+        BlockEntity.Container.Builder containerBuilder = BlockEntity.Container.builder();
+        int containerMark = ops.mark();
+        ops.field("minecraft:container.show_ui_on_interaction", Codec.BOOL, container, BlockEntity.Container::showUiOnInteraction, containerBuilder::showUiOnInteraction);
+        ops.field("minecraft:container.slot_count", Codec.BYTE, container, BlockEntity.Container::slotCount, containerBuilder::slotCount);
+        ops.field("minecraft:container.title", Codec.STRING, container, BlockEntity.Container::title, containerBuilder::title);
+        ops.object(containerMark, containerBuilder::build, b::container);
         ops.derived((ctx, out) -> {
-            BlockEntity.Container v3 = c.container();
-            if (v3 != null) {
-                if (v3.title() == null) {
+            BlockEntity.Container v0 = c.container();
+            if (v0 != null) {
+                if (v0.title() == null) {
                     out.remove("minecraft:container.title");
                 }
             } else {

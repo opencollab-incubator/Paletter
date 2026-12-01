@@ -480,10 +480,10 @@ class ComponentGeneratorTest {
         String lamp = wire.substring(wire.indexOf("public static @Nullable Lamp describe("));
         lamp = lamp.substring(0, lamp.indexOf("\n    }\n") + 1);
         // The sibling keeps its inferred rule and its absent value, although the transformed field's variants touched its leaf
-        assertTrue(lamp.contains("ops.field(\"test:lamp.geo.id\", Codec.STRING, c0, Lamp.Geo::id, b1::id);"), lamp);
+        assertTrue(lamp.contains("ops.field(\"test:lamp.geo.id\", Codec.STRING, geo, Lamp.Geo::id, geoBuilder::id);"), lamp);
         assertTrue(lamp.contains("out.put(\"test:lamp.geo.id\", \"none\");"), lamp);
         // The transform is called with the object that holds the field, after the generic rules
-        assertTrue(lamp.indexOf("Transforms.testMap(ctx, out, v3);") > lamp.indexOf("ops.field(\"test:lamp.geo.id\""), lamp);
+        assertTrue(lamp.indexOf("Transforms.testMap(ctx, out, v0);") > lamp.indexOf("ops.field(\"test:lamp.geo.id\""), lamp);
         // What the transform writes is not written as a constant first; a constant nothing else writes still is
         assertFalse(lamp.contains("\"test:lamp.geo.bones\""), lamp);
         assertTrue(lamp.contains("ops.constant(\"test:lamp.geo.solid\", (byte) 0);"), lamp);

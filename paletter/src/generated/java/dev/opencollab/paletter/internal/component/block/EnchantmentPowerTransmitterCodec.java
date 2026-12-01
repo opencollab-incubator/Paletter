@@ -12,8 +12,8 @@ import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /**
- * Describes {@link EnchantmentPowerTransmitter} ({@code minecraft:enchantment_power_transmitter}) both ways, for each protocol window: the rules of
- * {@code data/model/mappings.json}, hand codecs and transforms by name. Not API.
+ * Describes {@link EnchantmentPowerTransmitter} ({@code minecraft:enchantment_power_transmitter}) both ways: the rules of {@code data/model/mappings.json}, each
+ * under the versions and experiments it holds for, hand codecs and transforms by name. Not API.
  */
 @SuppressWarnings({"unused", "deprecation", "removal"})
 public final class EnchantmentPowerTransmitterCodec {
@@ -26,24 +26,15 @@ public final class EnchantmentPowerTransmitterCodec {
     public static @Nullable EnchantmentPowerTransmitter describe(@NonNull Ops ops,
             @Nullable EnchantmentPowerTransmitter c) {
         EnchantmentPowerTransmitter.Builder b = EnchantmentPowerTransmitter.builder();
-        ops.when(until(V26_60), () -> until26_60(ops, c, b))
-                .orWhen(until(V26_70), () -> from26_60Until26_70(ops, c, b))
-                .otherwise(() -> from26_70(ops, c, b));
+        ops.when(since(V26_70), () -> {
+            ops.drop(EnchantmentPowerTransmitter.NAME, "is not sent to clients (BDS: server-only)");
+        });
+        ops.when(between(V26_60, V26_70), () -> {
+            ops.drop(EnchantmentPowerTransmitter.NAME, "is not sent to clients (BDS: rejected)");
+        });
+        ops.when(until(V26_60), () -> {
+            ops.drop(EnchantmentPowerTransmitter.NAME, "does not exist in this Bedrock version");
+        });
         return ops.build(c, b::build);
-    }
-
-    private static void until26_60(Ops ops, EnchantmentPowerTransmitter c,
-            EnchantmentPowerTransmitter.Builder b) {
-        ops.drop(EnchantmentPowerTransmitter.NAME, "does not exist in this Bedrock version");
-    }
-
-    private static void from26_60Until26_70(Ops ops, EnchantmentPowerTransmitter c,
-            EnchantmentPowerTransmitter.Builder b) {
-        ops.drop(EnchantmentPowerTransmitter.NAME, "is not sent to clients (BDS: rejected)");
-    }
-
-    private static void from26_70(Ops ops, EnchantmentPowerTransmitter c,
-            EnchantmentPowerTransmitter.Builder b) {
-        ops.drop(EnchantmentPowerTransmitter.NAME, "is not sent to clients (BDS: server-only)");
     }
 }

@@ -67,6 +67,14 @@ public interface Ops {
     <T, V> void own(@NonNull String path, @NonNull Codec<V> codec, @Nullable T c, @NonNull Function<T, ? extends V> get,
                     @NonNull Consumer<? super V> set);
 
+    /** {@link #own} only where {@code when} holds. */
+    default <T, V> void own(@NonNull String path, @NonNull Codec<V> codec, @Nullable T c, @NonNull Function<T, ? extends V> get,
+                            @NonNull Consumer<? super V> set, @NonNull Condition when) {
+        if (when.test(this)) {
+            own(path, codec, c, get, set);
+        }
+    }
+
     /** @return a mark before the fields of an object ({@link #object}) */
     int mark();
 

@@ -31,6 +31,11 @@ public interface Condition {
         return ops -> ops.experiment(toggle);
     }
 
+    /** Without an experiment toggle. */
+    static @NonNull Condition without(@NonNull String toggle) {
+        return experiment(toggle).negate();
+    }
+
     default @NonNull Condition and(@NonNull Condition other) {
         return ops -> test(ops) && other.test(ops);
     }

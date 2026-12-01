@@ -12,8 +12,8 @@ import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /**
- * Describes {@link VibrationProperties} ({@code minecraft:vibration_properties}) both ways, for each protocol window: the rules of
- * {@code data/model/mappings.json}, hand codecs and transforms by name. Not API.
+ * Describes {@link VibrationProperties} ({@code minecraft:vibration_properties}) both ways: the rules of {@code data/model/mappings.json}, each
+ * under the versions and experiments it holds for, hand codecs and transforms by name. Not API.
  */
 @SuppressWarnings({"unused", "deprecation", "removal"})
 public final class VibrationPropertiesCodec {
@@ -26,22 +26,15 @@ public final class VibrationPropertiesCodec {
     public static @Nullable VibrationProperties describe(@NonNull Ops ops,
             @Nullable VibrationProperties c) {
         VibrationProperties.Builder b = VibrationProperties.builder();
-        ops.when(until(V26_60), () -> until26_60(ops, c, b))
-                .orWhen(until(V26_70), () -> from26_60Until26_70(ops, c, b))
-                .otherwise(() -> from26_70(ops, c, b));
+        ops.when(since(V26_70), () -> {
+            ops.drop(VibrationProperties.NAME, "is not sent to clients (BDS: server-only)");
+        });
+        ops.when(between(V26_60, V26_70), () -> {
+            ops.drop(VibrationProperties.NAME, "is not sent to clients (BDS: rejected)");
+        });
+        ops.when(until(V26_60), () -> {
+            ops.drop(VibrationProperties.NAME, "does not exist in this Bedrock version");
+        });
         return ops.build(c, b::build);
-    }
-
-    private static void until26_60(Ops ops, VibrationProperties c, VibrationProperties.Builder b) {
-        ops.drop(VibrationProperties.NAME, "does not exist in this Bedrock version");
-    }
-
-    private static void from26_60Until26_70(Ops ops, VibrationProperties c,
-            VibrationProperties.Builder b) {
-        ops.drop(VibrationProperties.NAME, "is not sent to clients (BDS: rejected)");
-    }
-
-    private static void from26_70(Ops ops, VibrationProperties c, VibrationProperties.Builder b) {
-        ops.drop(VibrationProperties.NAME, "is not sent to clients (BDS: server-only)");
     }
 }

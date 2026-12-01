@@ -71,7 +71,7 @@ class ComponentWindowsTest {
         assertEquals(List.of("server-only", "sent"), gadget.windows.stream().map(ApiModel.Window::status).toList());
         assertEquals(gadget.windows.get(1), gadget.latest(), "the API follows the newest window that sends the component");
         String source = itemWire(in);
-        assertTrue(source.contains("until200(ops, c, b)"), source);
+        assertTrue(source.contains("ops.when(until(200), () -> {\n            ops.drop(Gadget.NAME, "), source);
         assertTrue(source.contains("ops.drop(Gadget.NAME, \"is not sent to clients (BDS: server-only)\")"), source);
         assertTrue(source.contains("ops.field(\"test:gadget.on\""), source);
     }
@@ -178,9 +178,9 @@ class ComponentWindowsTest {
         assertEquals(List.of(Integer.MIN_VALUE, 200, 300), gadget.windows.stream().map(ApiModel.Window::since).toList());
         assertEquals(List.of(200, 300, Integer.MAX_VALUE), gadget.windows.stream().map(ApiModel.Window::until).toList());
         String source = itemWire(in);
-        assertTrue(source.contains("private static void until200(Ops ops, Gadget c"), source);
-        assertTrue(source.contains("private static void from200Until300(Ops ops, Gadget c"), source);
-        assertTrue(source.contains("private static void from300(Ops ops, Gadget c"), source);
+        // one describe, each field under the windows that have it
+        assertTrue(source.contains("ops.field(\"test:gadget.active\", Codec.BOOL, c, Gadget::value, b::value, between(200, 300));"), source);
+        assertTrue(source.contains("ops.field(\"test:gadget.on\", Codec.BOOL, c, Gadget::value, b::value, until(200).or(since(300)));"), source);
     }
 
     @Test
@@ -204,9 +204,8 @@ class ComponentWindowsTest {
         String gadget = Encoders.component(files, "item/GadgetCodec.java");
         assertTrue(gadget.contains("package dev.opencollab.paletter.internal.component.item;"), gadget);
         assertTrue(gadget.contains("public final class GadgetCodec {"), gadget);
-        assertTrue(gadget.contains("ops.when(until(V9_90), () -> until9_90(ops, c, b))\n                .otherwise(() -> from9_90(ops, c, b));"), gadget);
-        assertTrue(gadget.contains("private static void until9_90(Ops ops, Gadget c, Gadget.Builder b) {"), gadget);
-        assertTrue(gadget.contains("private static void from9_90(Ops ops, Gadget c, Gadget.Builder b) {"), gadget);
+        assertTrue(gadget.contains("ops.field(\"test:gadget.active\", Codec.BOOL, c, Gadget::value, b::value, since(V9_90));"), gadget);
+        assertTrue(gadget.contains("ops.field(\"test:gadget.on\", Codec.BOOL, c, Gadget::value, b::value, until(V9_90));"), gadget);
         assertTrue(gadget.contains("ops.field(\"test:gadget.on\""), gadget);
         assertTrue(gadget.contains("ops.field(\"test:gadget.active\""), gadget);
     }
@@ -219,8 +218,9 @@ class ComponentWindowsTest {
             g.add(window("on", 300));
         });
         String source = itemWire(in);
-        assertTrue(source.contains("ops.when(until(200), ") && source.contains(".orWhen(until(300), ") && source.contains(".otherwise("), source);
-        assertTrue(!source.contains("since("), source);
+        // the conditions of a field's windows cover every protocol between them: until, between, since
+        assertTrue(source.contains(", between(200, 300));") && source.contains(", until(200).or(since(300)));"), source);
+        assertTrue(!source.contains("protocol"), source);
     }
 
     @Test
@@ -283,7 +283,7 @@ class ComponentWindowsTest {
         assertTrue(api.contains("Bedrock 9.90 is the first bundled version with it"), api);
         String wire = Encoders.item(files);
         // Not sent before the first version with it (protocol 200): the existing per-window drop, with a report entry
-        assertTrue(wire.contains("ops.when(until(V9_90), () -> until9_90(ops, c, b))"), wire);
+        assertTrue(wire.contains("ops.when(until(V9_90), () -> {\n            ops.drop(Gadget.NAME, \"does not exist in this Bedrock version\");"), wire);
         assertTrue(wire.contains("ops.drop(Gadget.NAME, \"does not exist in this Bedrock version\")"), wire);
         assertTrue(wire.contains("ops.field(\"test:gadget.on\""), wire);
     }
@@ -367,27 +367,22 @@ class ComponentWindowsTest {
     void twoEnabledOverlaysAreMergedNotTheFirstTaken() {
         // first_toggle moves the value to another leaf, second_toggle adds a constant: with both on, both apply
         String source = itemWire(twoOverlays(overlay("moved", null), overlay("on", "1 (byte)")));
-        int both = source.indexOf("ops.when(experiment(\"first_toggle\").and(experiment(\"second_toggle\")), () -> {");
-        int first = source.indexOf("}).orWhen(experiment(\"first_toggle\"), () -> {");
-        int second = source.indexOf("}).orWhen(experiment(\"second_toggle\"), () -> {");
-        assertTrue(both >= 0 && both < first && first < second, source);
-        String merged = source.substring(both, first);
-        assertTrue(merged.contains("ops.constant(\"test:gadget.extra\", (byte) 1)"), merged);
-        assertTrue(merged.contains("\"test:gadget.moved\""), merged);
-        assertFalse(merged.contains("\"test:gadget.on\""), merged);
+        // each change holds for its own toggle, whatever the other: with both on, both apply
+        assertTrue(source.contains("ops.when(experiment(\"second_toggle\"), () -> {\n            ops.constant(\"test:gadget.extra\", (byte) 1);"), source);
+        assertTrue(source.contains("ops.field(\"test:gadget.moved\", Codec.BOOL, c, Gadget::value, b::value, experiment(\"first_toggle\"));"), source);
+        assertTrue(source.contains("ops.field(\"test:gadget.on\", Codec.BOOL, c, Gadget::value, b::value, without(\"first_toggle\"));"), source);
         assertFalse(source.contains("throw new IllegalStateException"), source);
     }
 
     @Test
     void twoEnabledOverlaysThatChangeTheSameThingDifferentlyFail() {
         String source = itemWire(twoOverlays(overlay("on", "1 (byte)"), overlay("on", "2 (byte)")));
-        int both = source.indexOf("ops.when(experiment(\"first_toggle\").and(experiment(\"second_toggle\")), () -> {");
-        int first = source.indexOf("}).orWhen(experiment(\"first_toggle\"), () -> {");
-        assertTrue(both >= 0 && both < first, source);
-        assertTrue(source.substring(both, first).contains("throw new IllegalStateException(\"item:test:gadget: the experiments first_toggle and "
+        assertTrue(source.contains("ops.when(experiment(\"first_toggle\").and(experiment(\"second_toggle\")), () -> {\n"
+            + "            throw new IllegalStateException(\"item:test:gadget: the experiments first_toggle and "
             + "second_toggle change constants.test:gadget.extra differently;"), source);
         // Each on its own still encodes as BDS sent it
-        assertTrue(source.substring(first).contains("ops.constant(\"test:gadget.extra\", (byte) 2)"), source);
+        assertTrue(source.contains("ops.when(without(\"first_toggle\").and(experiment(\"second_toggle\")), () -> {\n"
+            + "            ops.constant(\"test:gadget.extra\", (byte) 2);"), source);
     }
 
     @Test

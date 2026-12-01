@@ -418,16 +418,22 @@ private static void checkRetirements(JsonObject mappings, Set<String> compared) 
         WireContext ctx = WireContext.of(data, report, "roundtrip").experiments(experiments);
         DecoderOps reader;
         NbtMap actual;
+        // whether the component writes anything here: one that writes nothing (server only) has no round trip
+        boolean onWire;
         try {
             if (block) {
                 CustomBlock custom = ApiBinder.block(definition, protocol);
                 if (custom.components().stream().noneMatch(c -> c.name().equals(name))) {
                     return new RoundTrip(identifier, componentId, "n/a", "");
                 }
+                dev.opencollab.paletter.internal.component.WireNode alone = new dev.opencollab.paletter.internal.component.WireNode();
+                BlockWire.write(custom.components().stream().filter(c -> c.name().equals(name)).findFirst().orElseThrow(), ctx.subject(custom.identifier()), alone);
+                onWire = !alone.isEmpty();
                 reader = new DecoderOps(ctx.subject(custom.identifier()), expected.getCompound("components"));
                 BlockComponent read = BlockWire.read(name, reader);
                 if (read == null) {
-                    return new RoundTrip(identifier, componentId, "asymmetric", "not read: " + reader.unrecoverable());
+                    return onWire ? new RoundTrip(identifier, componentId, "asymmetric", "not read: " + reader.unrecoverable())
+                        : new RoundTrip(identifier, componentId, "n/a", "nothing on the wire (server only)");
                 }
                 actual = withoutBlockId(BlockCompiler.propertyData(custom.toBuilder().component(read).build(), 10000, ctx));
             } else {
@@ -435,10 +441,14 @@ private static void checkRetirements(JsonObject mappings, Set<String> compared) 
                 if (custom.components().stream().noneMatch(c -> c.name().equals(name))) {
                     return new RoundTrip(identifier, componentId, "n/a", "");
                 }
+                dev.opencollab.paletter.internal.component.WireNode alone = new dev.opencollab.paletter.internal.component.WireNode();
+                ItemWire.write(custom.components().stream().filter(c -> c.name().equals(name)).findFirst().orElseThrow(), ctx.subject(custom.identifier()), alone);
+                onWire = !alone.isEmpty();
                 reader = new DecoderOps(ctx.subject(custom.identifier()), expected);
                 ItemComponent read = ItemWire.read(name, reader);
                 if (read == null) {
-                    return new RoundTrip(identifier, componentId, "asymmetric", "not read: " + reader.unrecoverable());
+                    return onWire ? new RoundTrip(identifier, componentId, "asymmetric", "not read: " + reader.unrecoverable())
+                        : new RoundTrip(identifier, componentId, "n/a", "nothing on the wire (server only)");
                 }
                 List<ItemComponent> components = new ArrayList<>(custom.components());
                 components.replaceAll(c -> c.name().equals(name) ? read : c);
@@ -449,6 +459,9 @@ private static void checkRetirements(JsonObject mappings, Set<String> compared) 
         }
         if (actual.equals(expected)) {
             return new RoundTrip(identifier, componentId, "symmetric", "");
+        }
+        if (!onWire) {
+            return new RoundTrip(identifier, componentId, "n/a", "nothing on the wire (server only)");
         }
         return new RoundTrip(identifier, componentId, "asymmetric", diff(expected, actual)
             + (reader.unrecoverable().isEmpty() ? "" : " unrecoverable: " + reader.unrecoverable()));

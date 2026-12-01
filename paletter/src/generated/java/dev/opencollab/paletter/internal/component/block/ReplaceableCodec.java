@@ -13,8 +13,8 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 import org.cloudburstmc.nbt.NbtMap;
 
 /**
- * Describes {@link Replaceable} ({@code minecraft:replaceable}) both ways, for each protocol window: the rules of
- * {@code data/model/mappings.json}, hand codecs and transforms by name. Not API.
+ * Describes {@link Replaceable} ({@code minecraft:replaceable}) both ways: the rules of {@code data/model/mappings.json}, each
+ * under the versions and experiments it holds for, hand codecs and transforms by name. Not API.
  */
 @SuppressWarnings({"unused", "deprecation", "removal"})
 public final class ReplaceableCodec {
@@ -26,16 +26,12 @@ public final class ReplaceableCodec {
      */
     public static @Nullable Replaceable describe(@NonNull Ops ops, @Nullable Replaceable c) {
         Replaceable.Builder b = Replaceable.builder();
-        ops.when(until(V26_50), () -> until26_50(ops, c, b))
-                .otherwise(() -> from26_50(ops, c, b));
+        ops.when(since(V26_50), () -> {
+            ops.constant("minecraft:replaceable", NbtMap.EMPTY);
+        });
+        ops.when(until(V26_50), () -> {
+            ops.drop(Replaceable.NAME, "is not sent to clients (BDS: server-only)");
+        });
         return ops.build(c, b::build);
-    }
-
-    private static void until26_50(Ops ops, Replaceable c, Replaceable.Builder b) {
-        ops.drop(Replaceable.NAME, "is not sent to clients (BDS: server-only)");
-    }
-
-    private static void from26_50(Ops ops, Replaceable c, Replaceable.Builder b) {
-        ops.constant("minecraft:replaceable", NbtMap.EMPTY);
     }
 }

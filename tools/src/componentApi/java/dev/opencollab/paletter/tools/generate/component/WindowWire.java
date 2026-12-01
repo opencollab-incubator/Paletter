@@ -73,6 +73,31 @@ final class WindowWire {
     private CodeBlock.Builder b = CodeBlock.builder();
     private int vars;
 
+    /**
+     * A top-level piece of a codec window: a field, a constant, a write-only block. The windows of a component are merged unit
+     * by unit ({@link ComponentWire}); a unit that is one {@code ops.field} keeps its call without the closing parenthesis
+     * ({@code field}), so a condition can be its last argument.
+     */
+    record Unit(CodeBlock code, CodeBlock field) {
+    }
+
+    /** The units of a codec window, cut by {@link #cut}. */
+    final List<Unit> units = new ArrayList<>();
+    /** The {@code ops.field} call of the unit being written, if it is one. */
+    CodeBlock pendingField;
+
+    /** Ends a unit of a codec window; local names start again in each unit, so equal units of two windows are equal text. */
+    void cut() {
+        CodeBlock unit = b.build();
+        if (!unit.isEmpty()) {
+            boolean field = pendingField != null && unit.toString().equals(CodeBlock.builder().addStatement("$L)", pendingField).build().toString());
+            units.add(new Unit(unit, field ? pendingField : null));
+        }
+        b = CodeBlock.builder();
+        vars = 0;
+        pendingField = null;
+    }
+
     WindowWire(Comp c, Window window, boolean exposed, Set<String> transformed, Map<String, String> sharedOwners) {
         this.c = c;
         this.codec = !exposed;
@@ -86,8 +111,17 @@ final class WindowWire {
         }
     }
 
-    /** @return the code of the window's encoder */
+    /** @return the code of the window's encoder; for a codec its {@link #units} too */
     CodeBlock body() {
+        CodeBlock code = bodyCode();
+        if (!codec) {
+            return code;
+        }
+        cut();
+        return CodeBlock.join(units.stream().map(Unit::code).toList(), "");
+    }
+
+    private CodeBlock bodyCode() {
         Window w = window;
         if (w != null && !w.sent()) {
             // BDS of these protocols does not send the component (server only, or it rejects it): leave it out, say so.
@@ -110,8 +144,10 @@ final class WindowWire {
                 if (!path.contains("[]") && transformed.stream().noneMatch(leaf -> path.equals(leaf) || path.startsWith(leaf + "."))) {
                     if (codec && shared("out", path) == null) {
                         b.addStatement("ops.constant($S, $L)", path, literal(e.getValue()));
+                        cut();
                     } else if (codec) {
                         b.addStatement("ops.derived((ctx, out) -> $L)", putCode("out", path, literal(e.getValue())));
+                        cut();
                     } else {
                         put("out", path, literal(e.getValue()));
                     }

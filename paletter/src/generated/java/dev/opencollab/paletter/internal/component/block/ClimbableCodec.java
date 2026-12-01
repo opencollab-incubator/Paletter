@@ -13,8 +13,8 @@ import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /**
- * Describes {@link Climbable} ({@code minecraft:climbable}) both ways, for each protocol window: the rules of
- * {@code data/model/mappings.json}, hand codecs and transforms by name. Not API.
+ * Describes {@link Climbable} ({@code minecraft:climbable}) both ways: the rules of {@code data/model/mappings.json}, each
+ * under the versions and experiments it holds for, hand codecs and transforms by name. Not API.
  */
 @SuppressWarnings({"unused", "deprecation", "removal"})
 public final class ClimbableCodec {
@@ -26,21 +26,16 @@ public final class ClimbableCodec {
      */
     public static @Nullable Climbable describe(@NonNull Ops ops, @Nullable Climbable c) {
         Climbable.Builder b = Climbable.builder();
-        ops.when(until(V26_70), () -> until26_70(ops, c, b))
-                .otherwise(() -> from26_70(ops, c, b));
-        return ops.build(c, b::build);
-    }
-
-    private static void until26_70(Ops ops, Climbable c, Climbable.Builder b) {
-        ops.drop(Climbable.NAME, "does not exist in this Bedrock version");
-    }
-
-    private static void from26_70(Ops ops, Climbable c, Climbable.Builder b) {
-        ops.when(experiment("upcoming_creator_features"), () -> {
-            ops.field("minecraft:climbable.can_climb", Codec.BOOL, c, Climbable::canClimb, b::canClimb);
-            ops.field("minecraft:climbable.can_hold_position_while_sneaking", Codec.BOOL, c, Climbable::canHoldPositionWhileSneaking, b::canHoldPositionWhileSneaking);
-        }).otherwise(() -> {
+        ops.when(since(V26_70).and(without("upcoming_creator_features")), () -> {
             ops.drop(Climbable.NAME, "is not sent to clients without the experiment toggle upcoming_creator_features (BDS: untestable)");
         });
+        ops.when(since(V26_70).and(experiment("upcoming_creator_features")), () -> {
+            ops.field("minecraft:climbable.can_climb", Codec.BOOL, c, Climbable::canClimb, b::canClimb);
+            ops.field("minecraft:climbable.can_hold_position_while_sneaking", Codec.BOOL, c, Climbable::canHoldPositionWhileSneaking, b::canHoldPositionWhileSneaking);
+        });
+        ops.when(until(V26_70), () -> {
+            ops.drop(Climbable.NAME, "does not exist in this Bedrock version");
+        });
+        return ops.build(c, b::build);
     }
 }

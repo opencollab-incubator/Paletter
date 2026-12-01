@@ -13,8 +13,8 @@ import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /**
- * Describes {@link RandomOffset} ({@code minecraft:random_offset}) both ways, for each protocol window: the rules of
- * {@code data/model/mappings.json}, hand codecs and transforms by name. Not API.
+ * Describes {@link RandomOffset} ({@code minecraft:random_offset}) both ways: the rules of {@code data/model/mappings.json}, each
+ * under the versions and experiments it holds for, hand codecs and transforms by name. Not API.
  */
 @SuppressWarnings({"unused", "deprecation", "removal"})
 public final class RandomOffsetCodec {
@@ -26,39 +26,39 @@ public final class RandomOffsetCodec {
      */
     public static @Nullable RandomOffset describe(@NonNull Ops ops, @Nullable RandomOffset c) {
         RandomOffset.Builder b = RandomOffset.builder();
-        RandomOffset.Axis c0 = c == null ? null : c.x();
-        RandomOffset.Axis.Builder b1 = RandomOffset.Axis.builder();
-        int m2 = ops.mark();
-        RandomOffset.Range c3 = c0 == null ? null : c0.range();
-        RandomOffset.Range.Builder b4 = RandomOffset.Range.builder();
-        int m5 = ops.mark();
-        ops.field("minecraft:random_offset.x.range.max", Codec.FLOAT, c3, RandomOffset.Range::max, b4::max);
-        ops.field("minecraft:random_offset.x.range.min", Codec.FLOAT, c3, RandomOffset.Range::min, b4::min);
-        ops.object(m5, b4::build, b1::range);
-        ops.field("minecraft:random_offset.x.steps", Codec.INT, c0, RandomOffset.Axis::steps, b1::steps);
-        ops.object(m2, b1::build, b::x);
-        RandomOffset.Axis c6 = c == null ? null : c.y();
-        RandomOffset.Axis.Builder b7 = RandomOffset.Axis.builder();
-        int m8 = ops.mark();
-        RandomOffset.Range c9 = c6 == null ? null : c6.range();
-        RandomOffset.Range.Builder b10 = RandomOffset.Range.builder();
-        int m11 = ops.mark();
-        ops.field("minecraft:random_offset.y.range.max", Codec.FLOAT, c9, RandomOffset.Range::max, b10::max);
-        ops.field("minecraft:random_offset.y.range.min", Codec.FLOAT, c9, RandomOffset.Range::min, b10::min);
-        ops.object(m11, b10::build, b7::range);
-        ops.field("minecraft:random_offset.y.steps", Codec.INT, c6, RandomOffset.Axis::steps, b7::steps);
-        ops.object(m8, b7::build, b::y);
-        RandomOffset.Axis c12 = c == null ? null : c.z();
-        RandomOffset.Axis.Builder b13 = RandomOffset.Axis.builder();
-        int m14 = ops.mark();
-        RandomOffset.Range c15 = c12 == null ? null : c12.range();
-        RandomOffset.Range.Builder b16 = RandomOffset.Range.builder();
-        int m17 = ops.mark();
-        ops.field("minecraft:random_offset.z.range.max", Codec.FLOAT, c15, RandomOffset.Range::max, b16::max);
-        ops.field("minecraft:random_offset.z.range.min", Codec.FLOAT, c15, RandomOffset.Range::min, b16::min);
-        ops.object(m17, b16::build, b13::range);
-        ops.field("minecraft:random_offset.z.steps", Codec.INT, c12, RandomOffset.Axis::steps, b13::steps);
-        ops.object(m14, b13::build, b::z);
+        RandomOffset.Axis x = c == null ? null : c.x();
+        RandomOffset.Axis.Builder xBuilder = RandomOffset.Axis.builder();
+        int xMark = ops.mark();
+        RandomOffset.Range xRange = x == null ? null : x.range();
+        RandomOffset.Range.Builder xRangeBuilder = RandomOffset.Range.builder();
+        int xRangeMark = ops.mark();
+        ops.field("minecraft:random_offset.x.range.max", Codec.FLOAT, xRange, RandomOffset.Range::max, xRangeBuilder::max);
+        ops.field("minecraft:random_offset.x.range.min", Codec.FLOAT, xRange, RandomOffset.Range::min, xRangeBuilder::min);
+        ops.object(xRangeMark, xRangeBuilder::build, xBuilder::range);
+        ops.field("minecraft:random_offset.x.steps", Codec.INT, x, RandomOffset.Axis::steps, xBuilder::steps);
+        ops.object(xMark, xBuilder::build, b::x);
+        RandomOffset.Axis y = c == null ? null : c.y();
+        RandomOffset.Axis.Builder yBuilder = RandomOffset.Axis.builder();
+        int yMark = ops.mark();
+        RandomOffset.Range yRange = y == null ? null : y.range();
+        RandomOffset.Range.Builder yRangeBuilder = RandomOffset.Range.builder();
+        int yRangeMark = ops.mark();
+        ops.field("minecraft:random_offset.y.range.max", Codec.FLOAT, yRange, RandomOffset.Range::max, yRangeBuilder::max);
+        ops.field("minecraft:random_offset.y.range.min", Codec.FLOAT, yRange, RandomOffset.Range::min, yRangeBuilder::min);
+        ops.object(yRangeMark, yRangeBuilder::build, yBuilder::range);
+        ops.field("minecraft:random_offset.y.steps", Codec.INT, y, RandomOffset.Axis::steps, yBuilder::steps);
+        ops.object(yMark, yBuilder::build, b::y);
+        RandomOffset.Axis z = c == null ? null : c.z();
+        RandomOffset.Axis.Builder zBuilder = RandomOffset.Axis.builder();
+        int zMark = ops.mark();
+        RandomOffset.Range zRange = z == null ? null : z.range();
+        RandomOffset.Range.Builder zRangeBuilder = RandomOffset.Range.builder();
+        int zRangeMark = ops.mark();
+        ops.field("minecraft:random_offset.z.range.max", Codec.FLOAT, zRange, RandomOffset.Range::max, zRangeBuilder::max);
+        ops.field("minecraft:random_offset.z.range.min", Codec.FLOAT, zRange, RandomOffset.Range::min, zRangeBuilder::min);
+        ops.object(zRangeMark, zRangeBuilder::build, zBuilder::range);
+        ops.field("minecraft:random_offset.z.steps", Codec.INT, z, RandomOffset.Axis::steps, zBuilder::steps);
+        ops.object(zMark, zBuilder::build, b::z);
         return ops.build(c, b::build);
     }
 }

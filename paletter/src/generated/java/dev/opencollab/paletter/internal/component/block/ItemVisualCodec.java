@@ -15,8 +15,8 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 import org.cloudburstmc.nbt.NbtMap;
 
 /**
- * Describes {@link ItemVisual} ({@code minecraft:item_visual}) both ways, for each protocol window: the rules of
- * {@code data/model/mappings.json}, hand codecs and transforms by name. Not API.
+ * Describes {@link ItemVisual} ({@code minecraft:item_visual}) both ways: the rules of {@code data/model/mappings.json}, each
+ * under the versions and experiments it holds for, hand codecs and transforms by name. Not API.
  */
 @SuppressWarnings({"unused", "deprecation", "removal"})
 public final class ItemVisualCodec {
@@ -28,97 +28,87 @@ public final class ItemVisualCodec {
      */
     public static @Nullable ItemVisual describe(@NonNull Ops ops, @Nullable ItemVisual c) {
         ItemVisual.Builder b = ItemVisual.builder();
-        ops.when(until(V26_60), () -> until26_60(ops, c, b))
-                .otherwise(() -> from26_60(ops, c, b));
-        return ops.build(c, b::build);
-    }
-
-    private static void until26_60(Ops ops, ItemVisual c, ItemVisual.Builder b) {
         ops.constant("minecraft:item_visual.geometryDescription.ignoreGeometryForIsSolid", (byte) 0);
         ops.constant("minecraft:item_visual.geometryDescription.isV1Fullblock", (byte) 0);
         ops.constant("minecraft:item_visual.geometryDescription.needsLegacyTopRotation", (byte) 0);
         ops.constant("minecraft:item_visual.geometryDescription.useBlockTypeLightAbsorption", (byte) 0);
         ops.constant("minecraft:item_visual.materialInstancesDescription.mappings", NbtMap.EMPTY);
-        ItemVisual.VisualGeometry c0 = c == null ? null : c.geometry();
-        ItemVisual.VisualGeometry.Builder b1 = ItemVisual.VisualGeometry.builder();
-        int m2 = ops.mark();
-        VisualCodecs.itemVisualBoneVisibility(ops, c0, b1);
-        ops.field("minecraft:item_visual.geometryDescription.culling", Codec.STRING, c0, ItemVisual.VisualGeometry::culling, b1::culling);
-        ops.field("minecraft:item_visual.geometryDescription.culling_layer", Codec.STRING, c0, ItemVisual.VisualGeometry::cullingLayer, b1::cullingLayer);
-        ops.field("minecraft:item_visual.geometryDescription.culling_shape", Codec.STRING, c0, ItemVisual.VisualGeometry::cullingShape, b1::cullingShape);
-        ops.field("minecraft:item_visual.geometryDescription.identifier", Codec.STRING, c0, ItemVisual.VisualGeometry::identifier, b1::identifier);
-        ItemVisual.NWayVisualRotation c3 = c0 == null ? null : c0.nWayVisualRotation();
-        ItemVisual.NWayVisualRotation.Builder b4 = ItemVisual.NWayVisualRotation.builder();
-        int m5 = ops.mark();
-        ops.object(m5, b4::build, b1::nWayVisualRotation);
-        VisualCodecs.itemVisualUvLock(ops, c0, b1);
-        ops.object(m2, b1::build, b::geometry);
-        ops.derived((ctx, out) -> {
-            ItemVisual.VisualGeometry v6 = c.geometry();
-            if (v6.culling() == null) {
-                out.put("minecraft:item_visual.geometryDescription.culling", "");
-            }
-            if (v6.cullingLayer() == null) {
-                out.put("minecraft:item_visual.geometryDescription.culling_layer", "minecraft:culling_layer.undefined");
-            }
-            if (v6.cullingShape() == null) {
-                out.put("minecraft:item_visual.geometryDescription.culling_shape", "");
-            }
-        });
-        VisualCodecs.materialInstancesPacked(ops, c, b);
-    }
-
-    private static void from26_60(Ops ops, ItemVisual c, ItemVisual.Builder b) {
-        ops.constant("minecraft:item_visual.geometryDescription.ignoreGeometryForIsSolid", (byte) 0);
-        ops.constant("minecraft:item_visual.geometryDescription.isV1Fullblock", (byte) 0);
-        ops.constant("minecraft:item_visual.geometryDescription.needsLegacyTopRotation", (byte) 0);
-        ops.constant("minecraft:item_visual.geometryDescription.useBlockTypeLightAbsorption", (byte) 0);
-        ops.constant("minecraft:item_visual.materialInstancesDescription.mappings", NbtMap.EMPTY);
-        ItemVisual.VisualGeometry c0 = c == null ? null : c.geometry();
-        ItemVisual.VisualGeometry.Builder b1 = ItemVisual.VisualGeometry.builder();
-        int m2 = ops.mark();
-        VisualCodecs.itemVisualBoneVisibility(ops, c0, b1);
-        ops.field("minecraft:item_visual.geometryDescription.culling", Codec.STRING, c0, ItemVisual.VisualGeometry::culling, b1::culling);
-        ops.field("minecraft:item_visual.geometryDescription.culling_layer", Codec.STRING, c0, ItemVisual.VisualGeometry::cullingLayer, b1::cullingLayer);
-        ops.field("minecraft:item_visual.geometryDescription.culling_shape", Codec.STRING, c0, ItemVisual.VisualGeometry::cullingShape, b1::cullingShape);
-        ops.field("minecraft:item_visual.geometryDescription.identifier", Codec.STRING, c0, ItemVisual.VisualGeometry::identifier, b1::identifier);
-        ItemVisual.NWayVisualRotation c3 = c0 == null ? null : c0.nWayVisualRotation();
-        ItemVisual.NWayVisualRotation.Builder b4 = ItemVisual.NWayVisualRotation.builder();
-        int m5 = ops.mark();
-        ops.field("minecraft:item_visual.geometryDescription.n_way_visual_rotation.x", Codec.STRING, c3, ItemVisual.NWayVisualRotation::x, b4::x);
-        ops.field("minecraft:item_visual.geometryDescription.n_way_visual_rotation.y", Codec.STRING, c3, ItemVisual.NWayVisualRotation::y, b4::y);
-        ops.field("minecraft:item_visual.geometryDescription.n_way_visual_rotation.z", Codec.STRING, c3, ItemVisual.NWayVisualRotation::z, b4::z);
-        ops.object(m5, b4::build, b1::nWayVisualRotation);
-        VisualCodecs.itemVisualUvLock(ops, c0, b1);
-        ops.object(m2, b1::build, b::geometry);
-        ops.derived((ctx, out) -> {
-            ItemVisual.VisualGeometry v6 = c.geometry();
-            if (v6.culling() == null) {
-                out.put("minecraft:item_visual.geometryDescription.culling", "");
-            }
-            if (v6.cullingLayer() == null) {
-                out.put("minecraft:item_visual.geometryDescription.culling_layer", "minecraft:culling_layer.undefined");
-            }
-            if (v6.cullingShape() == null) {
-                out.put("minecraft:item_visual.geometryDescription.culling_shape", "");
-            }
-            ItemVisual.NWayVisualRotation v7 = v6.nWayVisualRotation();
-            if (v7 != null) {
-                if (v7.x() == null) {
+        ops.when(since(V26_60), () -> {
+            ItemVisual.VisualGeometry geometry = c == null ? null : c.geometry();
+            ItemVisual.VisualGeometry.Builder geometryBuilder = ItemVisual.VisualGeometry.builder();
+            int geometryMark = ops.mark();
+            VisualCodecs.itemVisualBoneVisibility(ops, geometry, geometryBuilder);
+            ops.field("minecraft:item_visual.geometryDescription.culling", Codec.STRING, geometry, ItemVisual.VisualGeometry::culling, geometryBuilder::culling);
+            ops.field("minecraft:item_visual.geometryDescription.culling_layer", Codec.STRING, geometry, ItemVisual.VisualGeometry::cullingLayer, geometryBuilder::cullingLayer);
+            ops.field("minecraft:item_visual.geometryDescription.culling_shape", Codec.STRING, geometry, ItemVisual.VisualGeometry::cullingShape, geometryBuilder::cullingShape);
+            ops.field("minecraft:item_visual.geometryDescription.identifier", Codec.STRING, geometry, ItemVisual.VisualGeometry::identifier, geometryBuilder::identifier);
+            ItemVisual.NWayVisualRotation geometryNWayVisualRotation = geometry == null ? null : geometry.nWayVisualRotation();
+            ItemVisual.NWayVisualRotation.Builder geometryNWayVisualRotationBuilder = ItemVisual.NWayVisualRotation.builder();
+            int geometryNWayVisualRotationMark = ops.mark();
+            ops.field("minecraft:item_visual.geometryDescription.n_way_visual_rotation.x", Codec.STRING, geometryNWayVisualRotation, ItemVisual.NWayVisualRotation::x, geometryNWayVisualRotationBuilder::x);
+            ops.field("minecraft:item_visual.geometryDescription.n_way_visual_rotation.y", Codec.STRING, geometryNWayVisualRotation, ItemVisual.NWayVisualRotation::y, geometryNWayVisualRotationBuilder::y);
+            ops.field("minecraft:item_visual.geometryDescription.n_way_visual_rotation.z", Codec.STRING, geometryNWayVisualRotation, ItemVisual.NWayVisualRotation::z, geometryNWayVisualRotationBuilder::z);
+            ops.object(geometryNWayVisualRotationMark, geometryNWayVisualRotationBuilder::build, geometryBuilder::nWayVisualRotation);
+            VisualCodecs.itemVisualUvLock(ops, geometry, geometryBuilder);
+            ops.object(geometryMark, geometryBuilder::build, b::geometry);
+            ops.derived((ctx, out) -> {
+                ItemVisual.VisualGeometry v0 = c.geometry();
+                if (v0.culling() == null) {
+                    out.put("minecraft:item_visual.geometryDescription.culling", "");
+                }
+                if (v0.cullingLayer() == null) {
+                    out.put("minecraft:item_visual.geometryDescription.culling_layer", "minecraft:culling_layer.undefined");
+                }
+                if (v0.cullingShape() == null) {
+                    out.put("minecraft:item_visual.geometryDescription.culling_shape", "");
+                }
+                ItemVisual.NWayVisualRotation v1 = v0.nWayVisualRotation();
+                if (v1 != null) {
+                    if (v1.x() == null) {
+                        out.remove("minecraft:item_visual.geometryDescription.n_way_visual_rotation.x");
+                    }
+                    if (v1.y() == null) {
+                        out.remove("minecraft:item_visual.geometryDescription.n_way_visual_rotation.y");
+                    }
+                    if (v1.z() == null) {
+                        out.remove("minecraft:item_visual.geometryDescription.n_way_visual_rotation.z");
+                    }
+                } else {
                     out.remove("minecraft:item_visual.geometryDescription.n_way_visual_rotation.x");
-                }
-                if (v7.y() == null) {
                     out.remove("minecraft:item_visual.geometryDescription.n_way_visual_rotation.y");
-                }
-                if (v7.z() == null) {
                     out.remove("minecraft:item_visual.geometryDescription.n_way_visual_rotation.z");
                 }
-            } else {
-                out.remove("minecraft:item_visual.geometryDescription.n_way_visual_rotation.x");
-                out.remove("minecraft:item_visual.geometryDescription.n_way_visual_rotation.y");
-                out.remove("minecraft:item_visual.geometryDescription.n_way_visual_rotation.z");
-            }
+            });
+        });
+        ops.when(until(V26_60), () -> {
+            ItemVisual.VisualGeometry geometry = c == null ? null : c.geometry();
+            ItemVisual.VisualGeometry.Builder geometryBuilder = ItemVisual.VisualGeometry.builder();
+            int geometryMark = ops.mark();
+            VisualCodecs.itemVisualBoneVisibility(ops, geometry, geometryBuilder);
+            ops.field("minecraft:item_visual.geometryDescription.culling", Codec.STRING, geometry, ItemVisual.VisualGeometry::culling, geometryBuilder::culling);
+            ops.field("minecraft:item_visual.geometryDescription.culling_layer", Codec.STRING, geometry, ItemVisual.VisualGeometry::cullingLayer, geometryBuilder::cullingLayer);
+            ops.field("minecraft:item_visual.geometryDescription.culling_shape", Codec.STRING, geometry, ItemVisual.VisualGeometry::cullingShape, geometryBuilder::cullingShape);
+            ops.field("minecraft:item_visual.geometryDescription.identifier", Codec.STRING, geometry, ItemVisual.VisualGeometry::identifier, geometryBuilder::identifier);
+            ItemVisual.NWayVisualRotation geometryNWayVisualRotation = geometry == null ? null : geometry.nWayVisualRotation();
+            ItemVisual.NWayVisualRotation.Builder geometryNWayVisualRotationBuilder = ItemVisual.NWayVisualRotation.builder();
+            int geometryNWayVisualRotationMark = ops.mark();
+            ops.object(geometryNWayVisualRotationMark, geometryNWayVisualRotationBuilder::build, geometryBuilder::nWayVisualRotation);
+            VisualCodecs.itemVisualUvLock(ops, geometry, geometryBuilder);
+            ops.object(geometryMark, geometryBuilder::build, b::geometry);
+            ops.derived((ctx, out) -> {
+                ItemVisual.VisualGeometry v0 = c.geometry();
+                if (v0.culling() == null) {
+                    out.put("minecraft:item_visual.geometryDescription.culling", "");
+                }
+                if (v0.cullingLayer() == null) {
+                    out.put("minecraft:item_visual.geometryDescription.culling_layer", "minecraft:culling_layer.undefined");
+                }
+                if (v0.cullingShape() == null) {
+                    out.put("minecraft:item_visual.geometryDescription.culling_shape", "");
+                }
+            });
         });
         VisualCodecs.materialInstancesPacked(ops, c, b);
+        return ops.build(c, b::build);
     }
 }

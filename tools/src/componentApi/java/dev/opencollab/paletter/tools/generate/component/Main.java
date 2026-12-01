@@ -59,6 +59,7 @@ public final class Main {
         Map<String, String> files = new java.util.TreeMap<>(output.sources());
         // Reported, not removed: BDS rejects these with the experiments on, in every build with a gating capture
         Gating.rejectedEverywhere(inputs.context().gating()).forEach(id -> System.out.println("rejected by BDS even with experiments on: " + id));
+        ComponentWire.WHOLE_WINDOWS.forEach(id -> System.out.println("codec with a method per window (its windows share under a quarter): " + id));
         Path probe = newestProbe(root);
         files.putAll(BehaviourSource.generate(BehaviourKeys.KEYS, inputs.mappings(), probe == null ? null
             : JsonParser.parseString(Files.readString(probe, StandardCharsets.UTF_8)).getAsJsonObject(),

@@ -13,8 +13,8 @@ import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /**
- * Describes {@link Durability} ({@code minecraft:durability}) both ways, for each protocol window: the rules of
- * {@code data/model/mappings.json}, hand codecs and transforms by name. Not API.
+ * Describes {@link Durability} ({@code minecraft:durability}) both ways: the rules of {@code data/model/mappings.json}, each
+ * under the versions and experiments it holds for, hand codecs and transforms by name. Not API.
  */
 @SuppressWarnings({"unused", "deprecation", "removal"})
 public final class DurabilityCodec {
@@ -26,12 +26,12 @@ public final class DurabilityCodec {
      */
     public static @Nullable Durability describe(@NonNull Ops ops, @Nullable Durability c) {
         Durability.Builder b = Durability.builder();
-        Durability.DamageChance c0 = c == null ? null : c.damageChance();
-        Durability.DamageChance.Builder b1 = Durability.DamageChance.builder();
-        int m2 = ops.mark();
-        ops.field("minecraft:durability.damage_chance.max", Codec.INT, c0, Durability.DamageChance::max, b1::max);
-        ops.field("minecraft:durability.damage_chance.min", Codec.INT, c0, Durability.DamageChance::min, b1::min);
-        ops.object(m2, b1::build, b::damageChance);
+        Durability.DamageChance damageChance = c == null ? null : c.damageChance();
+        Durability.DamageChance.Builder damageChanceBuilder = Durability.DamageChance.builder();
+        int damageChanceMark = ops.mark();
+        ops.field("minecraft:durability.damage_chance.max", Codec.INT, damageChance, Durability.DamageChance::max, damageChanceBuilder::max);
+        ops.field("minecraft:durability.damage_chance.min", Codec.INT, damageChance, Durability.DamageChance::min, damageChanceBuilder::min);
+        ops.object(damageChanceMark, damageChanceBuilder::build, b::damageChance);
         ops.field("minecraft:durability.max_durability", Codec.INT, c, Durability::maxDurability, b::maxDurability);
         return ops.build(c, b::build);
     }

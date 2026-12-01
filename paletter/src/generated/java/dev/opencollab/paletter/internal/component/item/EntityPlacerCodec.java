@@ -14,8 +14,8 @@ import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /**
- * Describes {@link EntityPlacer} ({@code minecraft:entity_placer}) both ways, for each protocol window: the rules of
- * {@code data/model/mappings.json}, hand codecs and transforms by name. Not API.
+ * Describes {@link EntityPlacer} ({@code minecraft:entity_placer}) both ways: the rules of {@code data/model/mappings.json}, each
+ * under the versions and experiments it holds for, hand codecs and transforms by name. Not API.
  */
 @SuppressWarnings({"unused", "deprecation", "removal"})
 public final class EntityPlacerCodec {
@@ -41,12 +41,12 @@ public final class EntityPlacerCodec {
                 out.put("minecraft:entity_placer.entity", "minecraft:<>");
             }
         });
-        ops.list("minecraft:entity_placer.use_on", c, EntityPlacer::useOn, b::useOn, (e3, x4) -> {
-            EntityPlacer.UseOn.Builder b5 = EntityPlacer.UseOn.builder();
-            e3.encodeOnly("use_on[].states", (ctx, out) -> {
-                Wire.blockDescriptor(ctx, out, "", x4.name(), x4.states(), x4.tags());
+        ops.list("minecraft:entity_placer.use_on", c, EntityPlacer::useOn, b::useOn, (e0, x1) -> {
+            EntityPlacer.UseOn.Builder b2 = EntityPlacer.UseOn.builder();
+            e0.encodeOnly("use_on[].states", (ctx, out) -> {
+                Wire.blockDescriptor(ctx, out, "", x1.name(), x1.states(), x1.tags());
             });
-            return e3.build(x4, b5::build);
+            return e0.build(x1, b2::build);
         });
         return ops.build(c, b::build);
     }

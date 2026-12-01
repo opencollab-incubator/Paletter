@@ -14,8 +14,8 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 import org.cloudburstmc.math.vector.Vector3f;
 
 /**
- * Describes {@link Transformation} ({@code minecraft:transformation}) both ways, for each protocol window: the rules of
- * {@code data/model/mappings.json}, hand codecs and transforms by name. Not API.
+ * Describes {@link Transformation} ({@code minecraft:transformation}) both ways: the rules of {@code data/model/mappings.json}, each
+ * under the versions and experiments it holds for, hand codecs and transforms by name. Not API.
  */
 @SuppressWarnings({"unused", "deprecation", "removal"})
 public final class TransformationCodec {
@@ -35,28 +35,28 @@ public final class TransformationCodec {
             out.put("minecraft:transformation.RZ", Wire.toInt(Math.floorMod(Math.round(((double) v0.getZ() / 90.0 + 0.0)), 4L)));
         });
         ops.encodeOnly("rotation_pivot", (ctx, out) -> {
-            Vector3f v1 = c.rotationPivot();
-            out.put("minecraft:transformation.RXP", Wire.toFloat(v1.getX()));
-            out.put("minecraft:transformation.RYP", Wire.toFloat(v1.getY()));
-            out.put("minecraft:transformation.RZP", Wire.toFloat(v1.getZ()));
+            Vector3f v0 = c.rotationPivot();
+            out.put("minecraft:transformation.RXP", Wire.toFloat(v0.getX()));
+            out.put("minecraft:transformation.RYP", Wire.toFloat(v0.getY()));
+            out.put("minecraft:transformation.RZP", Wire.toFloat(v0.getZ()));
         });
         ops.encodeOnly("scale", (ctx, out) -> {
-            Vector3f v2 = c.scale();
-            out.put("minecraft:transformation.SX", Wire.toFloat(v2.getX()));
-            out.put("minecraft:transformation.SY", Wire.toFloat(v2.getY()));
-            out.put("minecraft:transformation.SZ", Wire.toFloat(v2.getZ()));
+            Vector3f v0 = c.scale();
+            out.put("minecraft:transformation.SX", Wire.toFloat(v0.getX()));
+            out.put("minecraft:transformation.SY", Wire.toFloat(v0.getY()));
+            out.put("minecraft:transformation.SZ", Wire.toFloat(v0.getZ()));
         });
         ops.encodeOnly("scale_pivot", (ctx, out) -> {
-            Vector3f v3 = c.scalePivot();
-            out.put("minecraft:transformation.SXP", Wire.toFloat(v3.getX()));
-            out.put("minecraft:transformation.SYP", Wire.toFloat(v3.getY()));
-            out.put("minecraft:transformation.SZP", Wire.toFloat(v3.getZ()));
+            Vector3f v0 = c.scalePivot();
+            out.put("minecraft:transformation.SXP", Wire.toFloat(v0.getX()));
+            out.put("minecraft:transformation.SYP", Wire.toFloat(v0.getY()));
+            out.put("minecraft:transformation.SZP", Wire.toFloat(v0.getZ()));
         });
         ops.encodeOnly("translation", (ctx, out) -> {
-            Vector3f v4 = c.translation();
-            out.put("minecraft:transformation.TX", Wire.toFloat(v4.getX()));
-            out.put("minecraft:transformation.TY", Wire.toFloat(v4.getY()));
-            out.put("minecraft:transformation.TZ", Wire.toFloat(v4.getZ()));
+            Vector3f v0 = c.translation();
+            out.put("minecraft:transformation.TX", Wire.toFloat(v0.getX()));
+            out.put("minecraft:transformation.TY", Wire.toFloat(v0.getY()));
+            out.put("minecraft:transformation.TZ", Wire.toFloat(v0.getZ()));
         });
         return ops.build(c, b::build);
     }

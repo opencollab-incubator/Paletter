@@ -13,8 +13,8 @@ import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /**
- * Describes {@link StorageItem} ({@code minecraft:storage_item}) both ways, for each protocol window: the rules of
- * {@code data/model/mappings.json}, hand codecs and transforms by name. Not API.
+ * Describes {@link StorageItem} ({@code minecraft:storage_item}) both ways: the rules of {@code data/model/mappings.json}, each
+ * under the versions and experiments it holds for, hand codecs and transforms by name. Not API.
  */
 @SuppressWarnings({"unused", "deprecation", "removal"})
 public final class StorageItemCodec {
@@ -35,8 +35,8 @@ public final class StorageItemCodec {
         });
         ops.encodeOnly("banned_items", (ctx, out) -> {
             out.list("minecraft:storage_item.banned_items");
-            for (String x1 : c.bannedItems()) {
-                out.element("minecraft:storage_item.banned_items").put("name", x1);
+            for (String x0 : c.bannedItems()) {
+                out.element("minecraft:storage_item.banned_items").put("name", x0);
             }
         });
         ops.field("minecraft:storage_item.max_slots", Codec.INT, c, StorageItem::maxSlots, b::maxSlots);

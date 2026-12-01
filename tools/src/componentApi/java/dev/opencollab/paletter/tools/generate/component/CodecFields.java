@@ -54,16 +54,19 @@ final class CodecFields {
                 throw new GenerationException(w.id() + " " + f.path + " takes several forms; name a hand transform for it in HandTransforms");
             }
             field(w, f);
+            w.cut();
         }
         // Written from the holder last, in field order, as the write-only encoder does
         Set<String> called = new LinkedHashSet<>();
         for (Field f : root.fields) {
             if (f.transform != null && called.add(f.transform)) {
                 transform(w, f.transform, f.path);
+                w.cut();
             }
             CodeBlock holder = w.code(x -> w.holderRules(f));
             if (!holder.isEmpty()) {
                 wrap(w, CodeBlock.of("ops.encodeOnly($S, ", f.path), holder);
+                w.cut();
             }
         }
     }
@@ -88,6 +91,8 @@ final class CodecFields {
     private static void field(WindowWire w, Field f) {
         Scope top = new Scope("ops", "c", "b", ApiSource.className(w.component()), "");
         boolean recoverable = describe(w, f, top);
+        // the field's ops calls and its write-only rest are two units: a window that differs only in the rest shares the call
+        w.cut();
         rest(w, f, top, recoverable);
     }
 
@@ -109,9 +114,13 @@ final class CodecFields {
     private static boolean describe(WindowWire w, Field f, Scope s) {
         if (f.type instanceof ApiModel.ObjRef r) {
             ClassName type = ApiSource.className(w.component()).nestedClass(r.type().name);
-            String c = w.local("c");
-            String b = w.local("b");
-            String m = w.local("m");
+            // At the method's own scope an object's locals are named by its path (damageChance, damageChanceBuilder): the
+            // same in every window, so the windows' units compare equal and conditioned ones do not clash
+            boolean method = s.ops().equals("ops") && s.prefix().isEmpty();
+            String base = s.value().equals("c") ? f.java : s.value() + Character.toUpperCase(f.java.charAt(0)) + f.java.substring(1);
+            String c = method ? base : w.local("c");
+            String b = method ? base + "Builder" : w.local("b");
+            String m = method ? base + "Mark" : w.local("m");
             w.code().addStatement("$T $N = $N == null ? null : $N.$N()", type, c, s.value(), s.value(), f.java);
             w.code().addStatement("$T $N = $T.builder()", type.nestedClass("Builder"), b, type);
             w.code().addStatement("int $N = $N.mark()", m, s.ops());
@@ -152,8 +161,12 @@ final class CodecFields {
             Reader reader = rule.writesValue() ? reader(w, f, rule, s.prefix()) : null;
             if (reader != null) {
                 String owner = s.prefix().isEmpty() ? w.sharedOwner(reader.path()) : null;
-                w.code().addStatement("$N.$N($S, $L, $N, $T::$N, $N::$N)", s.ops(), owner == null ? "field" : "own", reader.path(),
+                CodeBlock call = CodeBlock.of("$N.$N($S, $L, $N, $T::$N, $N::$N", s.ops(), owner == null ? "field" : "own", reader.path(),
                     reader.leaf(), s.value(), s.holder(), f.java, s.builder(), f.java);
+                w.code().addStatement("$L)", call);
+                if (s.value().equals("c")) {
+                    w.pendingField = call;
+                }
                 w.suppressed.add(rule.toString());
                 return true;
             }

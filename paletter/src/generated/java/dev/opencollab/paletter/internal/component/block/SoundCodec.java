@@ -13,8 +13,8 @@ import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /**
- * Describes {@link Sound} ({@code minecraft:sound}) both ways, for each protocol window: the rules of
- * {@code data/model/mappings.json}, hand codecs and transforms by name. Not API.
+ * Describes {@link Sound} ({@code minecraft:sound}) both ways: the rules of {@code data/model/mappings.json}, each
+ * under the versions and experiments it holds for, hand codecs and transforms by name. Not API.
  */
 @SuppressWarnings({"unused", "deprecation", "removal"})
 public final class SoundCodec {
@@ -26,25 +26,13 @@ public final class SoundCodec {
      */
     public static @Nullable Sound describe(@NonNull Ops ops, @Nullable Sound c) {
         Sound.Builder b = Sound.builder();
-        ops.when(until(V26_40), () -> until26_40(ops, c, b))
-                .orWhen(until(V26_50), () -> from26_40Until26_50(ops, c, b))
-                .otherwise(() -> from26_50(ops, c, b));
-        return ops.build(c, b::build);
-    }
-
-    private static void until26_40(Ops ops, Sound c, Sound.Builder b) {
-        ops.drop(Sound.NAME, "does not exist in this Bedrock version");
-    }
-
-    private static void from26_40Until26_50(Ops ops, Sound c, Sound.Builder b) {
-        ops.when(experiment("upcoming_creator_features"), () -> {
-            ops.field("minecraft:sound.sound", Codec.STRING, c, Sound::sound, b::sound);
-        }).otherwise(() -> {
+        ops.when(between(V26_40, V26_50).and(without("upcoming_creator_features")), () -> {
             ops.drop(Sound.NAME, "is not sent to clients without the experiment toggle upcoming_creator_features (BDS: rejected)");
         });
-    }
-
-    private static void from26_50(Ops ops, Sound c, Sound.Builder b) {
-        ops.field("minecraft:sound.sound", Codec.STRING, c, Sound::sound, b::sound);
+        ops.field("minecraft:sound.sound", Codec.STRING, c, Sound::sound, b::sound, since(V26_50).or(between(V26_40, V26_50).and(experiment("upcoming_creator_features"))));
+        ops.when(until(V26_40), () -> {
+            ops.drop(Sound.NAME, "does not exist in this Bedrock version");
+        });
+        return ops.build(c, b::build);
     }
 }
