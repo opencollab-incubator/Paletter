@@ -56,7 +56,8 @@ import java.util.zip.GZIPInputStream;
  * </ul>
  * Per protocol window (the window of each spec capture's build, as the component mappings), a state with BDS's values has
  * the values of that build's own dump: BDS 1.26.36.1 lists {@code minecraft:sixteen_way_rotation} as
- * {@code [down, up, north, south, west, east, down, ...]}, the newer builds as 0 to 15. Where a build's own dump gives no
+ * {@code [down, up, north, south, west, east, down, ...]} (16 values, 11 {@code down}; Script API {@code BlockStates.getAll()})
+ * and hashed the default state with {@code down}, the newer builds list 0 to 15. Where a build's own dump gives no
  * well-defined state set (duplicate values, or no state of that name), the value is unsupported in its window, with the
  * build's dump values and the hashes BDS sent as evidence: the library leaves it out there and reports it.
  */

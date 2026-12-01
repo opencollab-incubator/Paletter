@@ -5,7 +5,8 @@ import org.checkerframework.checker.nullness.qual.NonNull;
 /**
  * {@code minecraft:publisher_on_use_on}: sent for an item whose custom component registers {@code onUseOn}. Add-on JSON
  * cannot set it; Bedrock Dedicated Server adds it for such a component, and (as {@code autoSucceedOnClient} false) for
- * {@code block_placer} and {@code entity_placer}, which Paletter writes itself.
+ * {@code block_placer} and {@code entity_placer}, which Paletter writes itself. An item's custom component itself is never
+ * sent; {@code onUseOn} makes BDS add {@code {autoSucceedOnClient: 1b}}, no other callback changes the item (BDS 1.26.63.1).
  * <p>
  * The placer encoders write 0 for this same key, so with both on an item the order of the writes decides which byte is sent
  * (today the later component wins). What BDS sends for a placer together with an {@code onUseOn} component is unverified; the

@@ -5,19 +5,7 @@ Goes deeper than the [README](../README.md). Method-level details are in the
 
 ## Installation
 
-`dev.opencollab.paletter:paletter`, and `dev.opencollab.paletter:paletter-recipes` for the vanilla recipes, from
-`https://repo.opencollab.dev/main`. Only `1.0.0-SNAPSHOT` is published so far ([releasing.md](releasing.md)).
-
-```kotlin
-repositories {
-    maven("https://repo.opencollab.dev/main")
-}
-
-dependencies {
-    implementation("dev.opencollab.paletter:paletter:1.0.0-SNAPSHOT")
-    implementation("dev.opencollab.paletter:paletter-recipes:1.0.0-SNAPSHOT") // only for the recipes
-}
-```
+See the [README](../README.md#installation).
 
 ## What is API
 
@@ -32,8 +20,8 @@ bundled data format and the `tools` module.
 `@Experimental` means the API itself is unstable. `@BedrockExperiment("<toggle>")` marks a component or field Bedrock
 only accepts with that experiment toggle (ids are the constants of `BedrockExperiments`; `@BedrockSince`/`@BedrockUntil`
 give the bundled data versions whose captures have the toggle current). `@Experimental` also marks vanilla item
-overrides (`PaletteLayer.Builder#overrideItem`): their client behaviour is unverified
-([wire-notes](wire-notes.md#overriding-vanilla-items)). `replaceComponents` has BDS's shape, `modifyComponents` merges.
+overrides (`PaletteLayer.Builder#overrideItem`): their client behaviour is unverified. `replaceComponents` has BDS's
+shape, `modifyComponents` merges.
 
 Until 1.0 any build may change or remove API. `:paletter:apiCompat` runs japicmp against the release in
 `paletter/api/released.version` (absent so far, so skipped). `ApiBoundaryTest` checks that no exported signature uses an
@@ -289,10 +277,9 @@ format sweep of `update` (`spec-format/`) puts each rejected component at every 
 | item `minecraft:weapon` | `damage`, `cooldown`, `durability` | retired | accepted at formats 1.20.30 and 1.20.40, nothing sent |
 
 `MiningSpeed`, `FrameCount`, `RenderOffsets` and `OnPlayerPlacing` are hand-written wire fields Geyser needs, with no
-add-on JSON form and so no BDS capture to verify them against. `ScriptHooks` (block `custom_components`) and `UseOnHook`
-(item `publisher_on_use_on`) are hand-written because the add-on JSON is component names that never reach the wire; the
-spec capture will check them after the next recapture. `RenderOffsets` and `OnPlayerPlacing` are retired from the add-on
-format. All four are `@Experimental`.
+add-on JSON form and so no BDS capture to verify them against (`RenderOffsets` and `OnPlayerPlacing` are retired from the
+add-on format). `ScriptHooks` (block `custom_components`) and `UseOnHook` (item `publisher_on_use_on`) are hand-written
+because the add-on JSON names components that never reach the wire. All four are `@Experimental`.
 
 For a wire field Paletter does not model, `RawItemComponent.of(key, nbt)` and `RawBlockComponent.of(key, nbt)`
 (`@Experimental`) merge NBT into the component data after every other component, so their keys win:
@@ -320,7 +307,7 @@ A `CreativePlacement` adjusts only the position within the category and group: `
 `after(ItemMatcher | BedrockItemVariant)` / `afterAnyVariantOf(type)`, `before(...)` / `beforeAnyVariantOf(type)`, set
 with `creativePlacement(placement)`. An anchor that matches nothing falls back to the default position with a report
 warning. `CreativeOrdering` (on `Paletter.Builder`) only decides order, never presence; the default `BDS` puts content
-where BDS puts add-on content ([wire-notes.md](wire-notes.md#creative-inventory-order)). `CreativeContent` produces a
+where BDS puts add-on content. `CreativeContent` produces a
 valid packet: categories in client order, items the version lacks and empty groups dropped (they crash the client),
 network ids from 1.
 
@@ -430,7 +417,7 @@ PaletteLayer.builder("content")
 `palette.voxelShapesPacket()` is byte for byte what BDS sends for the same content, including the shapes derived for
 custom blocks. Send it to every client before start game, also without custom shapes. A palette whose version has no
 vanilla shapes fails to build with a `PaletteException`. `VoxelShape.ofBoxes` rejects what BDS rejects. In 26.30 the
-vanilla shapes are behind the `voxel_shapes` experiment. Registry details: [wire-notes.md](wire-notes.md#voxel-shapes).
+vanilla shapes are behind the `voxel_shapes` experiment.
 
 ## Recipes
 

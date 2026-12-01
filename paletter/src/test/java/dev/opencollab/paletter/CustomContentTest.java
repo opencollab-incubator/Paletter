@@ -76,6 +76,17 @@ class CustomContentTest {
         }
     }
 
+    /**
+     * What BDS sends for a custom item (spec capture of BDS 1.26.63.1, Windows, protocol 2225, {@code data/bds/1.26.63.1/spec}):
+     * {@code {components: {item_properties: {...}, item_tags: [...], <component>: {...}}}}, shorthand components as
+     * {@code {value: X}}. {@code item_properties} always has all 18 keys; {@code creative_category} is 1 construction, 2 nature,
+     * 3 equipment, 4 items, 5 none; {@code creative_group} keeps the {@code minecraft:} prefix (the creative packet drops it;
+     * a group without a namespace is rejected); {@code hidden_in_commands} is 2 when not set and 1 when true;
+     * {@code hover_text_color} becomes a formatting code ({@code red} is {@code §c}), only when set; {@code minecraft:icon}
+     * only appears in {@code item_properties}, the string shorthand as {@code textures.default}; {@code use_animation} and
+     * {@code use_duration} are ints, seconds in ticks; {@code mining_speed} and {@code frame_count} are always 1.0 and 1; an
+     * item without {@code minecraft:display_name} sends no display name.
+     */
     @Test
     void itemsGetTheCustomItemPropertiesAndTheirComponents() {
         Palette palette = Palettes.palette(PALETTER.latest().protocolVersion(), PaletteLayer.builder("content").item(ruby()).build());
@@ -96,6 +107,13 @@ class CustomContentTest {
         assertTrue(palette.items().tags().get("minecraft:gems").contains("example:ruby"));
     }
 
+    /**
+     * What BDS sends for a custom block (spec capture of BDS 1.26.63.1, Windows): {@code {components, menu_category:
+     * {category, group, is_hidden_in_commands}, molangVersion, vanilla_block_data: {block_id: 10000+, material}, properties?,
+     * traits?, permutations?, blockTags?}}. {@code properties} is a list of {@code {name, enum}} (integer states as int lists,
+     * booleans as byte lists, ranges expanded; wire order is not JSON order) without the states traits add.
+     * {@code minecraft:tags} is no component on the wire but the top level {@code blockTags}.
+     */
     @Test
     void blocksGetTheEnvelopeTraitStatesAndPermutations() {
         CustomBlock lamp = lamp();

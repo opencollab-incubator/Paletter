@@ -34,7 +34,9 @@ import java.util.List;
  * </ul>
  * Two well-known components ({@link ComponentDiscovery#BLOCK_ANCHOR}, {@link ComponentDiscovery#ITEM_ANCHOR}) anchor the search; if one is not found the
  * discovery fails rather than guess. Type names are added as {@code class} when the build has them (Linux releases),
- * as a label only. See docs/data-pipeline.md, "White-box discovery".
+ * as a label only. A Linux preview gives the same without {@code class}. The Windows build gives block components, traits
+ * and envelopes as Linux does, without tag types; its item classes are found with kinds and keys but cannot be paired with
+ * names, so {@code whitebox.windows.json} is a cross-check only. See docs/data-pipeline.md, "White-box discovery".
  */
 public final class Whitebox {
     public static final String FILE = "whitebox.json";

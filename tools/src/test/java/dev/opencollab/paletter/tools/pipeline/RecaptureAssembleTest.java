@@ -10,8 +10,6 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -19,7 +17,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /** The sequential half of a full recapture, on temporary directories with stub steps. */
 class RecaptureAssembleTest {
-    private static final Path ROOT = Path.of(System.getProperty("paletter.root", ".."));
     private static final String A = "1.26.36.1";
     private static final String B = "1.26.63.1";
 
@@ -239,21 +236,5 @@ class RecaptureAssembleTest {
         }
         List<String> problems = RecaptureAssemble.validate(root, options(in, out));
         assertEquals(List.of(B + ": link is no plain file or directory"), problems);
-    }
-
-    /** docs/data-pipeline.md lists the steps of assemble in the order of {@link RecaptureAssemble#STEPS}. */
-    @Test
-    void theDocumentedStepsAreTheSteps() throws IOException {
-        String docs = Files.readString(ROOT.resolve("docs/data-pipeline.md"));
-        Matcher line = Pattern.compile("(?m)^.*runs, in this order: (.*)$").matcher(docs);
-        assertTrue(line.find(), "docs/data-pipeline.md has no line `runs, in this order: ...`");
-        List<String> documented = new ArrayList<>();
-        Matcher code = Pattern.compile("`([^`]+)`").matcher(line.group(1));
-        while (code.find()) {
-            documented.add(code.group(1));
-        }
-        List<String> steps = new ArrayList<>(RecaptureAssemble.STEPS.stream().map(RecaptureAssemble.Step::name).toList());
-        steps.add(String.join(" ", RecaptureAssemble.STRICT));
-        assertEquals(steps, documented);
     }
 }

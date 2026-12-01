@@ -20,7 +20,8 @@ import java.util.TreeSet;
  * decides the order. A {@link CreativePlacement#after(dev.opencollab.paletter.creative.ItemMatcher) placement after an
  * anchor} is an explicit override and goes right after the anchor under every policy.
  * <p>
- * The rule BDS follows, and the evidence for it, is in {@code docs/wire-notes.md}.
+ * The evidence for the rule BDS follows is with the test that holds Paletter to it, {@code CreativeOrderCheckTest} in the
+ * tools.
  *
  * @since 1.0.0
  */
@@ -59,7 +60,7 @@ public enum CreativeOrdering {
      * then the vanilla data driven blocks in descending identifier order. This reproduces the map's iteration order.
      * BDS numbers custom blocks in descending order of their <i>file names</i>; Paletter, which has no files, numbers
      * them by identifier, descending, which is the same for the usual add-on layout of one file per block named after
-     * it (see {@code docs/wire-notes.md}).
+     * it ({@code BlockIdOrder}).
      *
      * @param customBlocks every custom block identifier of the palette, in block id order
      * @param vanillaDataDrivenBlocks the identifiers of the version's vanilla data driven blocks

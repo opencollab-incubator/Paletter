@@ -1094,7 +1094,10 @@ public final class ItemRegistry implements DefinitionRegistry<ItemDefinition> {
             }
         }
 
-        /** BDS gives the plain item of a custom block the id {@code 255 - block_id}: negative, as block ids start at 10000. */
+        /**
+         * BDS gives the plain item of a custom block the id {@code 255 - block_id} (negative, as block ids start at 10000) and
+         * item version NONE.
+         */
         private int plainBlockItemId(String block) {
             return ComponentIndex.BLOCK_ITEM_ID_PLUS_BLOCK_ID - blocks.customBlockId(block);
         }
@@ -1176,7 +1179,9 @@ public final class ItemRegistry implements DefinitionRegistry<ItemDefinition> {
         }
 
         /**
-         * Registers a custom item with the next runtime id.
+         * Registers a custom item with the next runtime id. BDS numbers data driven items after the last legacy item, so its
+         * custom items shift the vanilla data driven items up (BDS 1.26.63.1); Paletter keeps vanilla ids fixed and numbers
+         * custom items after them in registration order, its own rule.
          *
          * @param custom the custom item
          * @param report where the compilation of the components reports problems

@@ -88,7 +88,16 @@ public final class CaptureClient {
         public final Map<String, Integer> packetCounts = new TreeMap<>();
         /**
          * Every packet of the session in the order it was received ({@code <- Name}) or sent ({@code -> Name}); sends are
-         * listed when they are queued. What BDS sent in which order, not what a client requires.
+         * listed when they are queued. What BDS sent in which order, not what a client requires (unverified, no client test).
+         * This client never sends {@code SetLocalPlayerAsInitialized}, so the order after start game also depends on its chunk
+         * radius and sub-chunk requests. One run of a one-off capture (BDS 1.26.63.1) gave, before start game:
+         * NetworkSettings, ServerToClientHandshake, PlayStatus (login success), ResourcePacksInfo, ResourcePackStack,
+         * LevelEventGeneric, PlayerList, SyncWorldClocks, JigsawStructureData, VoxelShapes; after it: 13 SyncEntityProperty,
+         * ItemComponent, SetSpawnPosition, SyncWorldClocks, SetDifficulty, SetCommandsEnabled, UpdateAdventureSettings,
+         * UpdateAbilities, GameRulesChanged, PlayerList, UpdateAbilities, BiomeDefinitionList, AvailableEntityIdentifiers,
+         * PlayerFog, CameraPresets, CameraAimAssistPresets, CameraSpline, UpdateAttributes, CreativeContent, TrimData,
+         * 4 InventoryContent, PlayerHotbar, CraftingData, AvailableCommands, 3 Respawn, NetworkChunkPublisherUpdate, then
+         * the level chunks.
          */
         public final List<String> packetOrder = new java.util.concurrent.CopyOnWriteArrayList<>();
         /** The index of the start game packet in {@link #packetOrder}, or -1. */

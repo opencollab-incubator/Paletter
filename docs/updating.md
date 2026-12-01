@@ -154,10 +154,10 @@ When Paletter stops bundling a data version:
    joins neighbouring windows whose wire shape is now the same.
 2. It prints what else belongs to the protocol: the `versions.txt` row and bundled data (`<version>.nbt`, the recipes
    bundle), its `data/bds/<build>` directories, its CloudburstMC/Data test data and `SOURCE.md` row, its block id order
-   file. Delete or edit those by hand. A build directory can hold one-off evidence that [wire-notes.md](wire-notes.md) and
-   tests pin: for `1.26.63.1` that is `creative-large`, `creative-probe-file-order`, `override`, `spec-keys` and
-   `capture behaviour-probe` (`BlockHashesTest`, `CreativeOrderCheckTest`, `FixedAddonsTest`, `AbsentComponentTest`). Keep
-   them, or move the evidence and its tests first.
+   file. Delete or edit those by hand. A build directory can hold one-off evidence that tests pin: for `1.26.63.1` that
+   is `creative-large`, `creative-probe-file-order`, `override`, `spec-keys` and `capture behaviour-probe`
+   (`BlockHashesTest`, `CreativeOrderCheckTest`, `FixedAddonsTest`, `AbsentComponentTest`, `ItemOverrideTest`). Keep them,
+   or move the evidence and its tests first.
 3. Then `builds table`, `inferMappings` (must change nothing), `generateComponentApi`, `generateConstants`,
    `generateBehaviour` and `generateBlocks`, each in its own Gradle run; the build must be green. `generateBlocks` and
    `generateBehaviour` make the next version the base with what it inherited folded in (`retire` marked the version

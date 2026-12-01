@@ -11,9 +11,16 @@ import java.util.Map;
 
 /**
  * Probe recipes for how BDS sends {@code unlock}: one shapeless recipe per unlock form and per recipe format version, so
- * the crafting data of the world they are in shows what BDS makes of each. The add-on {@code unlock: AlwaysUnlocked} of
- * format {@code 1.20.10} was sent as {@code NONE} (docs/wire-notes.md), so the answer depends on the format, which a single
- * recipe cannot show. Shaped recipes have the same field and are not probed.
+ * the crafting data of the world they are in shows what BDS makes of each. A one-off probe on 1.26.63.1 (not kept) saw the
+ * add-on {@code unlock: AlwaysUnlocked} of format {@code 1.20.10} sent as {@code NONE}, which suggested the answer depends on the
+ * format. Shaped, furnace and smithing recipes have the same field and are not probed.
+ * <p>
+ * Captured ({@code data/bds/<build>/recipe-probe/crafting_data.json.gz}, the same 130 probe recipes in every build from 1.26.36.1
+ * to 1.26.70.26): every form is sent at every format as written, the contexts as their context with no ingredients, the item
+ * forms as context {@code none} with the item ({@code aux} 32767 without {@code "data"}), the tag form as context {@code none}
+ * with the tag. The control without {@code unlock} is sent as {@code always_unlocked} at formats 1.12 to 1.19 and not at all
+ * from 1.20.10 on. <b>Disputed</b>: the capture sends {@code AlwaysUnlocked} at 1.20.10 as {@code always_unlocked}, not as the
+ * one-off probe's {@code NONE}.
  * <p>
  * Everything comes from BDS, nothing is guessed:
  * <ul>

@@ -70,6 +70,9 @@ import java.util.zip.GZIPInputStream;
  * blocks_without_item: [block]     optional: the blocks of the palette no item places; with it, every other block of the
  *                                  palette is placed by the item of its own identifier
  * </pre>
+ * Items stay data because nothing derives them: their ids are BDS's registration order with holes, and an update shifted 45
+ * to 584 of them. So do the creative inventory (about 2,000 ordered stacks) and the part of the block to item relation that
+ * is not the block's own identifier (about 190 of 1,500 blocks).
  */
 @Internal
 public final class PaletteDataCodec {

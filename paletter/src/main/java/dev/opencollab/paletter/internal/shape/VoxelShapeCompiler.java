@@ -20,15 +20,19 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Builds the voxel shape registry of a palette the way BDS builds its own (docs/wire-notes.md, "Voxel shapes"):
+ * Builds the voxel shape registry of a palette the way BDS builds its own (captures in {@code data/bds/<build>/voxel-shapes},
+ * checked by {@code VoxelShapeConformanceTest}):
  * <ol>
- *     <li>the named vanilla shapes, in the order of the bundled capture;</li>
- *     <li>the custom shapes in the order they were registered (BDS: the order of their file names). A shape equal to one
- *     that is there shares its id;</li>
+ *     <li>the named vanilla shapes, in the order of the bundled capture ({@code minecraft:empty} 0, {@code minecraft:unit_cube}
+ *     1, then BDS's shape files by name);</li>
+ *     <li>the custom shapes in the order they were registered (BDS: the order the file system lists their files in, on NTFS
+ *     by upper case name). A shape equal to one that is there shares its id;</li>
  *     <li>the shapes BDS makes for blocks, without a name, walking all blocks in the order of their name hashes
- *     ({@link BlockRegistry#nameHash}): for a vanilla block what the capture has for it, for every state of a custom block
- *     its culling shape with the block's transformation applied and then the shapes of its six faces
- *     ({@link VoxelGrid#faces}).</li>
+ *     ({@link BlockRegistry#nameHash}): for a vanilla block what the capture has for it (vanilla blocks name no culling
+ *     shape on the wire; which vanilla block makes which shape was measured with anchors, custom blocks whose names hash
+ *     just before each vanilla block), for every state of a custom block its culling shape with the block's
+ *     transformation applied and then the shapes of its six faces ({@link VoxelGrid#faces}). A block without a culling
+ *     shape, or with {@code minecraft:geometry.full_block}, adds nothing; an unknown name is {@code minecraft:empty}.</li>
  * </ol>
  * The names are sent in the order BDS's hash map gives them ({@link #hashMapOrder}).
  */

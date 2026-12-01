@@ -217,7 +217,7 @@ public final class SpecStage {
                     : "BDS numbers or orders custom blocks differently: " + String.join("; ", order.differences()),
                     "the spec capture's block ids and order are compared with the earlier build's");
                 if (!order.matches() && ctx.against == null) {
-                    ctx.report.action("update BlockIdOrder and CreativeOrdering.BDS (BDS changed how it numbers or orders custom blocks; docs/wire-notes.md)");
+                    ctx.report.action("update BlockIdOrder and CreativeOrdering.BDS (BDS changed how it numbers or orders custom blocks; CreativeOrderCheckTest)");
                 }
             }
         }

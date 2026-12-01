@@ -28,7 +28,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
  * The ids BDS gave the spec add-on's pair of blocks whose hashes collide ({@code hashCollision} in {@code data/model/fixtures.json}),
- * as their creative stacks carry them, against the ids Paletter gives them (docs/wire-notes.md, hash collisions). Paletter compiles
+ * as their creative stacks carry them, against the ids Paletter gives them ({@code HashedIds}). Paletter compiles
  * the pair alone: which of the two gets the hash depends only on their order among the custom blocks, which is the same.
  */
 class HashCollisionCaptureTest {

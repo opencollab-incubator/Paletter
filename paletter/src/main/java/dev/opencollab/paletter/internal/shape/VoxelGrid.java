@@ -12,8 +12,9 @@ import java.util.TreeSet;
  * A voxel shape as Bedrock keeps and sends it: per axis the sorted coordinates of a grid (in blocks), and which of the
  * cells between them are filled. Immutable, with value equality: BDS keeps one shape per distinct grid.
  * <p>
- * Every rule here is what BDS does, read from captures (docs/wire-notes.md, "Voxel shapes") and checked by the
- * conformance test of the tools against every captured build:
+ * Every rule here is what BDS does, read from captures ({@code data/bds/<build>/voxel-shapes}) and checked by the
+ * conformance test of the tools against every captured build ({@code VoxelShapeConformanceTest}; the 218 shape files of
+ * 1.26.63.1 re-encode to the exact bytes BDS sends):
  * <ul>
  *     <li>a grid is minimal: no coordinate with the same cells on both sides, none outside the filled cells;</li>
  *     <li>the cell at {@code (x, y, z)} is bit {@code (x * ySize + y) * zSize + z} of the storage, the least significant

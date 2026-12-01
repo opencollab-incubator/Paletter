@@ -6,8 +6,11 @@ import java.util.Locale;
 /**
  * The order in which BDS numbers custom blocks: descending by the name of the block's file, and the file listing of Windows
  * BDS sorts names in upper case, so {@code _} comes after every letter ({@code b_x} before {@code block_x} when listed, and
- * after it when descending); digits compare as text ({@code _80} before {@code _8} when descending). Verified on every
- * captured spec capture (1190 blocks and more, no exception; BDS 1.26.36.1 with the schema in the add-on: 1338 blocks).
+ * after it when descending); digits compare as text ({@code _80} before {@code _8} when descending). Captured: in
+ * {@code data/bds/1.26.63.1/creative-probe-file-order} the files {@code b14.json} to {@code b01.json} got ids 10000 to 10013;
+ * every committed spec capture follows the rule (1190 blocks and more, no exception; BDS 1.26.36.1 with the schema in the
+ * add-on: 1338 blocks; {@code CreativeOrderCheckTest.blockMapOrderMatchesTheSpecCaptures}). For add-ons whose file names do
+ * not sort like their identifiers, block items order differently than on BDS; item order is unaffected.
  * Paletter has no files and uses the identifier, which has the same order for the usual layout of one file per block
  * named after it.
  * <p>

@@ -21,8 +21,9 @@ import java.util.TreeMap;
  * has the same id in every version and in every palette, custom blocks included, so tables and encoded chunks can be
  * shared between client versions.
  * <p>
- * The exception is a custom state whose hash a state of another block has: like BDS, the palette gives it the next free
- * id (see docs/wire-notes.md), so its id depends on the other blocks of the palette.
+ * Custom blocks hash the same way, with the states their traits add (which the block's {@code properties} on the wire do
+ * not list). The exception is a custom state whose hash a state of another block has: like BDS, the palette gives it the
+ * next free id ({@code internal.block.HashedIds}), so its id depends on the other blocks of the palette.
  *
  * @since 1.0.0
  */
@@ -47,7 +48,8 @@ public final class BlockHashes {
      * <p>
      * Sources: Alemiz112's reference implementation (gist 504d0f79feac7ef57eda174b668dd345, used by CloudburstMC /
      * WaterdogPE), and GeyserMC/Geyser#6253. Verified against the {@code network_id} BDS writes into its block palette
-     * dumps: every state of 26.40, 26.50 and 26.60 matches, e.g. {@code minecraft:air} is {@code -604749536}.
+     * dumps: every state of 26.40, 26.50 and 26.60 matches, e.g. {@code minecraft:air} is {@code -604749536}; and every
+ * capture checks every creative block id BDS sent against it.
      *
      * @param state a block state as {@code {name, states}}; other keys are ignored
      * @return the hash, which is the runtime id of the state

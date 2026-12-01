@@ -41,13 +41,16 @@ class GeneratedRulesTest {
 
     @Test
     void faceListsAndFaceBits() {
-        // ordered-set without an order of BDS's own: the faces as given, without duplicates. The recapture's add-on writes the
-        // faces in the schema's order (down, up, north, south, west, east), which is BDS's, so it cannot show a reordering;
-        // TODO(recapture): a list in another order settles it (docs/data-pipeline.md, "Recapture to-do")
+        // ordered-set in BDS's own order (down, up, north, south, west, east), without duplicates: with the values written
+        // reversed every build sends that order (recapture of 2026-11-24, CI run 45312734413)
         NbtMap producer = block(RedstoneProducer.builder().power(15).connectedFaces(RedstoneProducer.ConnectedFaces.UP,
             RedstoneProducer.ConnectedFaces.NORTH, RedstoneProducer.ConnectedFaces.EAST, RedstoneProducer.ConnectedFaces.NORTH).build(), ctx);
         assertEquals(List.of("up", "north", "east"),
             producer.getCompound("minecraft:redstone_producer").getList("connected_faces", NbtType.STRING));
+        NbtMap reversed = block(RedstoneProducer.builder().power(15).connectedFaces(RedstoneProducer.ConnectedFaces.EAST,
+            RedstoneProducer.ConnectedFaces.NORTH, RedstoneProducer.ConnectedFaces.UP).build(), ctx);
+        assertEquals(List.of("up", "north", "east"),
+            reversed.getCompound("minecraft:redstone_producer").getList("connected_faces", NbtType.STRING));
         // list identity: the directions as given
         NbtMap rule = block(ConnectionRule.builder().enabledDirections(ConnectionRule.EnabledDirections.EAST,
             ConnectionRule.EnabledDirections.NORTH).build(), ctx);
@@ -72,7 +75,8 @@ class GeneratedRulesTest {
 
     @Test
     void aLeafSeveralComponentsWriteKeepsItsOwnersValueInEitherOrder() {
-        // Unverified against BDS (no capture has both): the component the leaf carries the value of owns it
+        // BDS keeps max_stack_size's and allow_off_hand's value over wearable's slot table in both orders, in every build
+        // (the spec add-on's combinations variants)
         var stack = dev.opencollab.paletter.item.component.MaxStackSize.of(16);
         var weapon = dev.opencollab.paletter.item.component.Wearable.builder()
             .slot(dev.opencollab.paletter.item.component.Wearable.Slot.SLOT_WEAPON_OFFHAND).build();
@@ -95,7 +99,24 @@ class GeneratedRulesTest {
         assertThrows(IllegalArgumentException.class, () -> Wire.toShort(70000));
         assertThrows(IllegalArgumentException.class, () -> Wire.toInt(1e12));
         assertThrows(IllegalArgumentException.class, () -> Wire.toInt(Double.NaN));
-        assertEquals(13, Wire.toInt(20.0 * (double) 0.7f)); // truncated: unverified against BDS (docs/data-pipeline.md)
+        // A linear rule whose captures only hold whole results keeps truncating the double product: unverified against BDS
+        assertEquals(13, Wire.toInt(20.0 * (double) 0.7f));
+    }
+
+    /**
+     * {@code use_modifiers.use_duration} in ticks is the float product with 20, truncated (the linear rule's
+     * {@code "arithmetic": "float32", "rounding": "truncate"}): what every build sent in the recapture of 2026-11-24 (CI run
+     * 45312734413). The truncated double product would give 6, 13 and 18 for 0.35, 0.7 and 0.95; rounding half up 7, 8, 1, 2,
+     * 3 for 0.33, 0.38, 0.025, 0.075, 0.125; a ceiling 7 for 0.31. BDS refuses -1.
+     */
+    @Test
+    void useDurationIsTheFloatProductTruncated() {
+        float[] seconds = {0.35f, 0.7f, 0.95f, 0.33f, 0.38f, 0.025f, 0.075f, 0.125f, 0.31f, 0f, 0.5f, 1f, 2.25f, 30f};
+        int[] bds = {7, 14, 19, 6, 7, 0, 1, 2, 6, 0, 10, 20, 45, 600};
+        for (int i = 0; i < seconds.length; i++) {
+            var modifiers = dev.opencollab.paletter.item.component.UseModifiers.builder().useDuration(seconds[i]).build();
+            assertEquals(bds[i], item(List.of(modifiers)).getInt("use_duration"), seconds[i] + " s");
+        }
     }
 
     @Test

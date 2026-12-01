@@ -72,8 +72,8 @@ public final class CaptureWriter {
     private final Map<String, Set<String>> unsupportedTraitStates = new TreeMap<>();
     private final Set<Integer> unsupportedHashes = new LinkedHashSet<>();
     /**
-     * Blocks with a state whose hash a state of another block has: BDS gives one of them another id (docs/wire-notes.md, hash
-     * collisions), so their creative block ids are kept apart ({@link #collidingHashes}) and not resolved to a state.
+     * Blocks with a state whose hash a state of another block has: BDS gives one of them another id ({@code HashedIds}),
+     * so their creative block ids are kept apart ({@link #collidingHashes}) and not resolved to a state.
      */
     private final Set<String> collidingBlocks = new TreeSet<>();
     private final Set<Integer> collidingHashes = new LinkedHashSet<>();
@@ -445,7 +445,8 @@ public final class CaptureWriter {
         result.packetCounts.forEach(counts::addProperty);
         json.add("packets", counts);
         // What BDS sent, in order, with the client's own sends; not what a client requires (unverified). Captures made
-        // before this field was added do not have it.
+        // before this field was added do not have it. TODO(recapture): no committed vanilla/capture.json has it yet, as a
+        // recapture does not rewrite a build's vanilla/capture.json (only the import does).
         addPacketOrder(json, result);
         return json;
     }

@@ -20,6 +20,16 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /**
  * A vanilla item override against what BDS 1.26.63.1 sent for an add-on that overrides {@code minecraft:apple}
  * (data/bds/1.26.63.1/override). Experimental: the client's reaction to Paletter's overrides is unverified.
+ * <p>
+ * What the probe showed (one capture, by hand): the data driven {@code minecraft:apple} at format 1.26.60 gets the pack's
+ * components <i>instead of</i> the vanilla ones, only {@code item_properties.creative_category} keeps the vanilla value (2); its
+ * runtime id moves from 883 to 853, the front of the data driven range. With the probe's control item also present 32 vanilla
+ * ids changed: the apple, 30 items +2 ({@code red_shrub} to {@code wind_charge}) and {@code glow_berries} +1 (the override
+ * alone would be +1 on the 30: inferred, not captured). {@code minecraft:feather} at format 1.10 became a legacy item (version
+ * 2 to 0) with legacy style component NBT ({@code {minecraft:max_stack_size: 9}}), id 330 kept. {@code minecraft:stick} at
+ * 1.26.60 was rejected ("no 1.16.100+ Vanilla format version exists"), {@code minecraft:bread} at 1.16.100 too, asking for
+ * 1.20.0 or higher (never tried). Several packs overriding one item: the top pack wins (from strings in the binary only, not
+ * captured).
  */
 class ItemOverrideTest {
     private static final Paletter PALETTER = Paletter.bundled();

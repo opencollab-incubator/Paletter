@@ -23,7 +23,7 @@ public final class AddonChecksStage {
 
     /**
      * Paletter's default creative ordering ({@code CreativeOrdering.BDS}) against what BDS sent for the creative order probe
-     * (docs/wire-notes.md). A difference means BDS changed where it puts custom content. The block map order of the spec
+     * ({@code CreativeOrderCheckTest}). A difference means BDS changed where it puts custom content. The block map order of the spec
      * add-on is checked with the spec capture ({@link SpecStage}).
      */
     public void creativeOrder(Runs runs) throws IOException {
@@ -53,7 +53,7 @@ public final class AddonChecksStage {
             List<String> lines = new ArrayList<>();
             result.differences().forEach(difference -> lines.add("- `" + difference.replace("`", "'") + "`"));
             ctx.report.evidence("Differences", lines);
-            ctx.report.action("update CreativeOrdering.BDS and the committed probe captures (docs/wire-notes.md)");
+            ctx.report.action("update CreativeOrdering.BDS and the committed probe captures (CreativeOrderCheckTest)");
         }
     }
 

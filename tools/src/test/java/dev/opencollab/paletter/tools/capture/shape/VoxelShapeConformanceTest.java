@@ -47,6 +47,12 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * </ul>
  * The shapes BDS refused are exactly those {@code voxelShape} refuses, and every shape file BDS ships gives the shape
  * BDS sends under its name. No capture and no variant is left out.
+ * <p>
+ * {@code VoxelShapesPacket} (id 337, protocol 924 on) comes before start game: every shape the server knows, a name to id
+ * map and, from protocol 944, the number of shapes beyond vanilla. Per build: 1.26.36.1 (26.30) sends only
+ * {@code minecraft:empty} and {@code minecraft:unit_cube} unless the world has the {@code voxel_shapes} experiment; from
+ * 1.26.45.1 the vanilla shapes are always sent and the experiment changes nothing; 1.26.45.1, 1.26.52.3 and 1.26.63.1 send
+ * the same vanilla registry. The string form of {@code collision_box} (a shape name) is refused by every captured build.
  */
 class VoxelShapeConformanceTest {
     private static final Path ROOT = Path.of("").toAbsolutePath().getParent();

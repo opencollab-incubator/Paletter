@@ -11,7 +11,7 @@ import java.util.List;
 
 /**
  * The pair of custom blocks of the spec add-on whose network hashes collide, so the capture shows which of the two BDS gives
- * the hash and which the next id (docs/wire-notes.md, hash collisions). {@code hashCollision} in {@code data/model/fixtures.json}
+ * the hash and which the next id ({@code HashedIds}). {@code hashCollision} in {@code data/model/fixtures.json}
  * holds the pair {@link #firstPair} finds; the generator writes them as plain blocks without properties, in the creative inventory,
  * where their stacks carry the ids.
  */

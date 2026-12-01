@@ -13,7 +13,7 @@ There can be no release yet: the Cloudburst protocol library has no 3.0.0 releas
 snapshot (`checkReleaseDependencies` fails it).
 
 1. Set `version` in `gradle.properties` to `X.Y.Z` (no `-SNAPSHOT`), and update the version in the installation
-   snippets of the [README](../README.md#installation) and [api.md](api.md#installation). Commit.
+   snippet of the [README](../README.md#installation). Commit.
 2. Tag the commit `vX.Y.Z` and push both. The tag publishes the release to `https://repo.opencollab.dev/maven-releases`.
 3. Publish a GitHub release from the tag.
 4. Write `X.Y.Z` into `paletter/api/released.version` and `paletter-recipes/api/released.version`. From then on the

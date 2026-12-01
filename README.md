@@ -153,7 +153,6 @@ the 26.70 preview (only with `Paletter.builder().previews(true)`). Known gaps:
 - [tools/README.md](tools/README.md): the tools, stage by stage.
 - [docs/data-pipeline.md](docs/data-pipeline.md): BDS captures, code generation and CI.
 - [docs/updating.md](docs/updating.md): maintainer runbook.
-- [docs/wire-notes.md](docs/wire-notes.md): what BDS sends and how it orders custom content.
 - [docs/native-capture.md](docs/native-capture.md): design notes for capturing BDS internals.
 - [docs/benchmarks.md](docs/benchmarks.md): speed and memory figures.
 - [docs/releasing.md](docs/releasing.md): releases.

@@ -35,7 +35,8 @@ import java.util.TreeMap;
  * versions: [string]               version names, oldest first
  * items: {identifier: {property: [{from: name, to: name, value: tag}]}}
  * blocks: {identifier: {property: [{from: name, to: name, value: tag}]}}
- * block_order: {version: [identifier]}   optional: the order BDS sends the data driven blocks of a version in
+ * block_order: {version: [identifier]}   optional: the order BDS sends the data driven blocks of a version in (neither
+ *                                        sorted nor by name hash or block id, so it is stored)
  * </pre>
  * A property name is the {@link PropertyKind#prefix() kind prefix} and the name. Ranges are inclusive, in version order,
  * and an equal value in consecutive versions is one range. Item component data and the property compound of a data

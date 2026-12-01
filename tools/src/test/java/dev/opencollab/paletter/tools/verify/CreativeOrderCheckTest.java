@@ -32,10 +32,34 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Paletter's default creative ordering against what BDS sent (see docs/wire-notes.md): the creative inventory of the
+ * Paletter's default creative ordering ({@code CreativeOrdering.BDS}) against what BDS sent: the creative inventory of the
  * creative order probe (every kind of menu category placement) of every build that has one (the preview's layout has items only
  * the preview has), and of the large probe (700 blocks, so BDS's block map has more than 512 buckets), and the block ids and block
  * map order of the spec add-on of every build, which BDS iterates for the start game block properties and for the block pass alike.
+ * <p>
+ * The rule, as captured on Windows BDS ({@code capture creative-probe}; {@code creative-large}: 700 blocks and 40 items with
+ * random identifiers, the map grows to 1024 buckets; {@code creative-probe-file-order}; all in {@code data/bds/1.26.63.1},
+ * repeated starts give identical packets; {@code update} repeats the check on every new build): BDS builds the vanilla
+ * inventory first (experiment content included), then adds custom content in two passes.
+ * <ol>
+ *     <li>Blocks, in the iteration order of BDS's MSVC {@code std::unordered_map} of data driven blocks (FNV-1a 64 of the
+ *     identifier; custom blocks inserted first by block id, then the vanilla data driven blocks in descending identifier
+ *     order): a custom block whose menu category is not {@code none} adds its item, or, if a data driven item has the same
+ *     identifier ({@code block_placer} with {@code replace_block_item}), that item with the item's menu category.</li>
+ *     <li>Items: every other custom item whose menu category is not {@code none}, in the order BDS loaded the files (one
+ *     file per item: file name order).</li>
+ * </ol>
+ * With a group (the {@code minecraft:} prefix dropped): the end of that group in the same category, else a new group
+ * appended to the packet's group list with an air icon. Without a group: loose at the end of the category, into the last
+ * group if unnamed, else a new unnamed group. Category {@code none} or no {@code menu_category}: not in creative;
+ * {@code is_hidden_in_commands} has no effect.
+ * <p>
+ * A replacing item's creative stack has no block state and sits in the item's category ({@code items}) while the block's
+ * {@code menu_category} is {@code construction} ({@code paletter:plain_block} of the {@code addon} capture). Not captured: a replacing
+ * item whose block has no menu category, or is hidden in creative; Paletter places it by its own category and the block's
+ * order. Also not captured: the order on Linux BDS, whose standard library has another map; each Paletter layer runs both
+ * passes over its own content after earlier layers. By hand:
+ * {@code ./gradlew :tools:run --args="capture creative-probe --version <build> --addon <dir> --out <dir> --starts 2"}.
  */
 class CreativeOrderCheckTest {
     private static final Path CAPTURES = Path.of("../data/bds/1.26.63.1");

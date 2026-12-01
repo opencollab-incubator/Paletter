@@ -23,7 +23,9 @@ import java.util.Map;
  * {@code components.json}, which also drive {@code @BedrockExperiment}), each as a base and as a control without it, loaded in a world
  * without experiments. BDS rejects the component (an error in the content log, or the file not sent), ignores it (sends the same as
  * the control), or accepts it. The result goes to {@code gating.json} ({@link Gating}), beside what the experiment runs of the
- * spec capture (one toggle on each) did with the same base.
+ * spec capture (one toggle on each) did with the same base. A build without the file leaves the gating "unverified against
+ * BDS", never a failure. The docs name one entry for {@code collision_box} (Holiday Creator Features and Upcoming Creator
+ * Features), captured at the current format; the Holiday form of an older format is not a variant of its own.
  */
 final class GatingCapture {
     private GatingCapture() {

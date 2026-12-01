@@ -45,7 +45,10 @@ public final class FixedAddons {
 
     /**
      * Writes the creative order probe add-on ({@code behavior_pack} only) into {@code out}: custom items and blocks with every
-     * kind of menu_category placement, to see where BDS puts them in the creative inventory (docs/wire-notes.md).
+     * kind of menu_category placement, to see where BDS puts them in the creative inventory ({@code CreativeOrderCheckTest}).
+     * TODO(recapture): {@code paletter:replaced_hidden_block} (block {@code none}, item {@code items}) and
+     * {@code paletter:replaced_shown_block} (block {@code construction}, item {@code none}) are in no capture yet; they show
+     * whether a block whose item is replaced is in creative when the two menu categories differ.
      * Item file names are deliberately unrelated to the identifiers; BDS numbers custom blocks in descending file name order
      * and Paletter (no files) by descending identifier, so the block files are named b&lt;rank in identifier order&gt;.
      */

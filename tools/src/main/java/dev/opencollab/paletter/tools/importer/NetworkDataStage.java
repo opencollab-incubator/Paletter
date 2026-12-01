@@ -21,7 +21,17 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Stream;
 
-/** The network data of the capture against the bundled version: the import, the variant names, the previews it drops. */
+/**
+ * The network data of the capture against the bundled version: the import, the variant names, the previews it drops.
+ * <p>
+ * What the wire carries (BDS 1.26.63.1, Windows): the item registry packet each item's identifier, runtime id,
+ * {@code componentBased} flag, version and component NBT; the creative content packet groups and stacks; start game the block
+ * properties of data driven blocks. The vanilla block palette is not sent (the client has it built in), item tags only per
+ * item as {@code item_tags}, default block states not at all, server only components never: the Script API dump provides tags
+ * and defaults. Vanilla state order is observable from neither, so the bundled palettes descend from CloudburstMC/Data and
+ * Geyser's files and are verified against BDS. The bedrock-samples metadata and BDS's {@code definitions/} folder are not used:
+ * they miss items, defaults or the order.
+ */
 public final class NetworkDataStage {
     private final UpdateContext ctx;
     private final RecipeStage recipes;

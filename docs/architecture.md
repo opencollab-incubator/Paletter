@@ -33,7 +33,7 @@ shared with the parent. Stages, in order:
 - **Resolution** maps a canonical id to what an older version sends: exact, adapted, fallback or `minecraft:unknown`.
   **Forwarding** is the reverse: content of any bundled version maps to the newest canonical id, directly, through
   `renames.txt`, or adapted.
-- Custom blocks are numbered by identifier, descending ([wire-notes.md](wire-notes.md#creative-inventory-order)).
+- Custom blocks are numbered by identifier, descending (`BlockIdOrder`).
 
 No static map holds custom keys: a client can send any identifier, so nothing may grow per identifier.
 

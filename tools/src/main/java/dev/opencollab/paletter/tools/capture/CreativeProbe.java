@@ -24,7 +24,7 @@ import java.util.stream.Stream;
 
 /**
  * {@code creative-probe}: runs an add-on on its own copy of BDS and captures the creative inventory, once per server
- * start, to see where BDS puts custom content (see docs/wire-notes.md). The options are {@link Options}; the protocol and
+ * start, to see where BDS puts custom content ({@code CreativeOrderCheckTest}). The options are {@link Options}; the protocol and
  * the bundled version the capture resolves block hashes against follow from the build unless given.
  * The server is extracted into {@code <cache>/servers/creative-probe-<platform>-<version>} and kept.
  */

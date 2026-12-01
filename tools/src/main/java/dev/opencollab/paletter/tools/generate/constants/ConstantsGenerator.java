@@ -41,6 +41,19 @@ import java.util.regex.Pattern;
  * {@code BedrockItems} with the getter classes of its named variants, {@code BedrockPotionTypes} and the state enums) from the newest bundled release, with what only a newer bundled preview has
  * marked {@code @SincePreview}, {@code renames.txt} and
  * {@code data/model/constants-history.json}. See {@code docs/data-pipeline.md}.
+ * <ul>
+ *     <li>Names are the UPPER_SNAKE of the identifier path; a state and a state enum keep the name the history records. A new
+ *     name that is invalid or collides fails until {@code data/model/constant-names.txt} names it
+ *     ({@code blocks|items|states|enums <key> <name>}; a line that matches nothing fails too).</li>
+ *     <li>A state keeps its type and enum; a state that changes kind fails.</li>
+ *     <li>Removed content stays as a deprecated constant ({@code @Deprecated(since)}, never {@code forRemoval}): an alias
+ *     where the identifier moved (following rename chains), else resolving to {@code minecraft:unknown}. A removed block
+ *     keeps its last states; preview constants are recorded with {@code "preview"}, so one a newer preview drops stays.</li>
+ *     <li>{@code @since} is the Paletter version that added the constant. {@code First in Bedrock <release>} is the first
+ *     bundled release with the content without an experiment ({@code data/bds/<build>/experiments.json}; a preview's captures
+ *     do not count), derived on every run; content of {@code data/model/baseline-26.20.txt} (the release before the oldest
+ *     bundled one) has no such line, and content gated in 26.30 that a later release ungated keeps the later release.</li>
+ * </ul>
  * <p>
  * Used by {@code :tools:generateConstants} / {@code checkConstants} ({@link Main}) and by the generator's
  * {@code update} pipeline.
