@@ -31,7 +31,7 @@ public final class BlockMenuCategoryCodec {
             ops.constant("menu_category.is_hidden_in_commands", (byte) 0);
             return null;
         }
-        ops.field("menu_category.category", Codec.STRING.<CreativeCategory>xmap(null, v -> v.bedrockName()), c, BlockMenuCategory::category, b::category);
+        ops.field("menu_category.category", Codec.STRING.<CreativeCategory>comap(v -> v.bedrockName()), c, BlockMenuCategory::category, b::category);
         ops.absent("menu_category.category", "none", c, BlockMenuCategory::category);
         ops.field("menu_category.group", Codec.STRING, c, BlockMenuCategory::group, b::group);
         ops.absent("menu_category.group", "", c, BlockMenuCategory::group);

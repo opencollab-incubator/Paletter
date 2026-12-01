@@ -12,7 +12,7 @@ import java.util.function.Function;
 /**
  * One value as one wire leaf, both ways: {@link #encode} gives the NBT value, {@link #decode} the value back, null where
  * the leaf gives none (the codecs then report the field as not recoverable). The names follow DataFixerUpper:
- * {@code Codec.INT}, {@link #xmap}, plus {@link #table} for the value tables of {@code mappings.json} and
+ * {@code Codec.INT}, {@link #xmap}, {@link #comap}, plus {@link #table} for the value tables of {@code mappings.json} and
  * {@link #versioned} for a leaf whose shape changed between versions. Not API.
  *
  * @param <V> the API value
@@ -24,7 +24,7 @@ public interface Codec<V> {
     /** @return the value of an NBT leaf, or null if the leaf does not give one */
     @Nullable V decode(@NonNull Object nbt);
 
-    /** @return the codec for these ops: itself, or the branch of a {@link #versioned} codec */
+    /** @return the codec for these ops: itself, or what a {@link #resolved} codec gives for them */
     default @NonNull Codec<V> resolve(@NonNull Ops ops) {
         return this;
     }
@@ -43,6 +43,34 @@ public interface Codec<V> {
         };
     }
 
+    /**
+     * A codec that depends on the ops (the version, the experiments, the registry, the report): {@code resolve} gives the
+     * codec {@code codec} makes for them.
+     */
+    static <V> @NonNull Codec<V> resolved(@NonNull Function<Ops, Codec<V>> codec) {
+        return new Codec<>() {
+            @Override
+            public Object encode(@NonNull V value) {
+                throw new IllegalStateException("resolve first");
+            }
+
+            @Override
+            public V decode(@NonNull Object nbt) {
+                throw new IllegalStateException("resolve first");
+            }
+
+            @Override
+            public @NonNull Codec<V> resolve(@NonNull Ops ops) {
+                return codec.apply(ops).resolve(ops);
+            }
+        };
+    }
+
+    /** {@code then} where {@code condition} holds, else {@code otherwise}: a leaf whose shape changed between versions. */
+    static <V> @NonNull Codec<V> versioned(@NonNull Condition condition, @NonNull Codec<V> then, @NonNull Codec<V> otherwise) {
+        return resolved(ops -> condition.test(ops) ? then : otherwise);
+    }
+
     /** A boolean as a byte, 1 or 0. */
     Codec<Boolean> BOOL = of(Wire::bool, nbt -> nbt instanceof Number n ? n.byteValue() != 0 : null);
     Codec<String> STRING = of(v -> v, nbt -> nbt instanceof String s ? s : null);
@@ -51,7 +79,7 @@ public interface Codec<V> {
     Codec<Integer> SHORT = intAs("short");
     Codec<Integer> INT = intAs("int");
     /** A float as a float leaf. */
-    Codec<Float> FLOAT = floatAs("float");
+    Codec<Float> FLOAT = of(v -> number("float", v), n -> n instanceof Number x ? x.floatValue() : null);
     /** A vector as a list of three floats. */
     Codec<Vector3f> VEC3 = of(v -> Wire.floats(List.of(v.getX(), v.getY(), v.getZ())),
         nbt -> nbt instanceof List<?> l && l.size() == 3 && l.stream().allMatch(Float.class::isInstance)
@@ -68,10 +96,6 @@ public interface Codec<V> {
         return of(v -> number(nbt, v), n -> n instanceof Number x ? x.intValue() : null);
     }
 
-    private static Codec<Float> floatAs(String nbt) {
-        return of(v -> number(nbt, v), n -> n instanceof Number x ? x.floatValue() : null);
-    }
-
     private static Object number(String nbt, Number value) {
         double v = value.doubleValue();
         return switch (nbt) {
@@ -85,32 +109,45 @@ public interface Codec<V> {
         };
     }
 
-    /**
-     * This codec on another value type: an API enum as its add-on string ({@code Slot::value}, {@code Slot::of}); a null
-     * {@code to} encodes only.
-     */
+    /** This codec on another value type: an API enum as its add-on string ({@code Slot::of}, {@code Slot::value}). */
     default <W> @NonNull Codec<W> xmap(@NonNull Function<V, W> to, @NonNull Function<W, V> from) {
         Codec<V> codec = this;
         return of(w -> codec.encode(from.apply(w)), nbt -> {
             V v = codec.decode(nbt);
-            return v == null || to == null ? null : to.apply(v);
+            return v == null ? null : to.apply(v);
         });
     }
 
+    /** This codec on another value type, encode only (DataFixerUpper's {@code Encoder.comap}): an external enum's name. */
+    default <W> @NonNull Codec<W> comap(@NonNull Function<W, V> from) {
+        Codec<V> codec = this;
+        return of(w -> codec.encode(from.apply(w)), nbt -> null);
+    }
+
+    /** {@link #xmap} of each element, for a codec of a list: a list of API enums as their add-on strings. */
+    @SuppressWarnings("unchecked")
+    default <E, W> @NonNull Codec<List<W>> xmapEach(@NonNull Function<E, W> to, @NonNull Function<W, E> from) {
+        return ((Codec<List<E>>) this).xmap(l -> l.stream().map(to).toList(), l -> l.stream().map(from).toList());
+    }
+
     /**
-     * A value table ({@code enum-table} and {@code table} rules of {@code mappings.json}): the leaf of each key. It decodes
-     * only where no two keys share a leaf; the generator gives a table that is not one-to-one as a derived leaf.
-     *
-     * @param key   the key of a value (its add-on string)
-     * @param value the value of a key
+     * A value table ({@code enum-table} and {@code table} rules of {@code mappings.json}): the leaf of each key (the value's
+     * add-on string; {@link #xmap} or {@link #comap} from the API value). It decodes only where no two keys share a leaf;
+     * the generator gives a table that is not one-to-one as an encode-only leaf.
      */
-    static <V> @NonNull Codec<V> table(@NonNull Function<V, String> key, @NonNull Function<String, V> value, @NonNull Map<String, Object> table) {
+    static @NonNull Codec<String> table(@NonNull Map<String, Object> table) {
         Map<Object, String> back = new HashMap<>();
         table.forEach((k, v) -> back.put(v, k));
-        return of(v -> table.get(key.apply(v)), nbt -> {
-            String k = back.get(nbt);
-            return k == null || value == null ? null : value.apply(k);
-        });
+        return of(table::get, back::get);
+    }
+
+    /**
+     * {@link #table} with the leaf of every key it does not list (an open enum's undocumented values, {@code table} rules
+     * with a fallback).
+     */
+    static @NonNull Codec<String> table(@NonNull Map<String, Object> table, @NonNull Object fallback) {
+        Codec<String> listed = table(table);
+        return of(k -> table.getOrDefault(k, fallback), listed::decode);
     }
 
     /** A string between a fixed prefix and suffix, namespaced ({@code affix} rules: {@code minecraft:pig<>}). */
@@ -148,9 +185,49 @@ public interface Codec<V> {
         });
     }
 
-    /** A value as a number leaf through a function ({@code linear} rules: the scale, offset, rounding of the data). Encode only. */
-    static <V> @NonNull Codec<V> number(@NonNull String nbt, java.util.function.@NonNull ToDoubleFunction<V> f) {
-        return of(v -> number(nbt, f.applyAsDouble(v)), n -> null);
+    /** A number as a number leaf through a line ({@code linear} rules): {@code linear("int").divide(90).wrap(4)}. */
+    static @NonNull Linear linear(@NonNull String nbt) {
+        return new Linear(nbt, 1, 0, 0, 0, false);
+    }
+
+    /**
+     * {@code leaf = value * scale + offset} ({@code value / divisor + offset} for a scale of one over a whole number, which
+     * an integral leaf would otherwise truncate short of), wrapped into {@code [0, modulo)} if one is given, in float
+     * arithmetic for {@link #float32()} (the value, the scale and the offset as floats, as BDS computes {@code use_duration}).
+     * An integral leaf truncates the result. Encode only. The parameters are those of the rule in {@code mappings.json}.
+     */
+    record Linear(@NonNull String nbt, double scale, double divisor, double offset, long modulo, boolean inFloats) implements Codec<Number> {
+        public @NonNull Linear times(double scale) {
+            return new Linear(nbt, scale, 0, offset, modulo, inFloats);
+        }
+
+        public @NonNull Linear divide(double divisor) {
+            return new Linear(nbt, 1, divisor, offset, modulo, inFloats);
+        }
+
+        public @NonNull Linear plus(double offset) {
+            return new Linear(nbt, scale, divisor, offset, modulo, inFloats);
+        }
+
+        public @NonNull Linear wrap(long modulo) {
+            return new Linear(nbt, scale, divisor, offset, modulo, inFloats);
+        }
+
+        public @NonNull Linear float32() {
+            return new Linear(nbt, scale, divisor, offset, modulo, true);
+        }
+
+        @Override
+        public Object encode(@NonNull Number value) {
+            double x = value.doubleValue();
+            double line = inFloats ? (double) ((float) x * (float) scale + (float) offset) : divisor != 0 ? x / divisor + offset : scale * x + offset;
+            return number(nbt, modulo != 0 ? Math.floorMod(Math.round(line), modulo) : line);
+        }
+
+        @Override
+        public Number decode(@NonNull Object nbt) {
+            return null;
+        }
     }
 
     /** Strings as a list of compounds holding each under one key ({@code [{name: "minecraft:dirt"}]}). */
@@ -166,22 +243,8 @@ public interface Codec<V> {
      * A block descriptor's states as item components send them ({@link Wire#states}: every value an int, a string as 0 with a
      * report); decoding gives the ints.
      */
-    Codec<Map<String, Object>> BLOCK_STATES = new Codec<>() {
-        @Override
-        public Object encode(@NonNull Map<String, Object> value) {
-            throw new IllegalStateException("resolve first");
-        }
-
-        @Override
-        public Map<String, Object> decode(@NonNull Object nbt) {
-            throw new IllegalStateException("resolve first");
-        }
-
-        @Override
-        public @NonNull Codec<Map<String, Object>> resolve(@NonNull Ops ops) {
-            return of(states -> Wire.states(ops.ctx(), states), nbt -> nbt instanceof org.cloudburstmc.nbt.NbtMap m ? new java.util.LinkedHashMap<>(m) : null);
-        }
-    };
+    Codec<Map<String, Object>> BLOCK_STATES = resolved(ops -> of(states -> Wire.states(ops.ctx(), states),
+        nbt -> nbt instanceof org.cloudburstmc.nbt.NbtMap m ? new java.util.LinkedHashMap<>(m) : null));
 
     /** What a codec encodes to remove its leaf ({@code <not sent>} in a table of {@code mappings.json}). */
     Object REMOVE = new Object() {
@@ -194,35 +257,5 @@ public interface Codec<V> {
     /** The same leaf for every value: a constant the field's presence switches on. Encode only. */
     static <V> @NonNull Codec<V> constant(@NonNull Object nbt) {
         return of(v -> nbt, n -> null);
-    }
-
-    /**
-     * {@link #table} with the leaf of every key it does not list (an open enum's undocumented values, {@code table} rules
-     * with a fallback).
-     */
-    static <V> @NonNull Codec<V> table(@NonNull Function<V, String> key, @NonNull Function<String, V> value, @NonNull Map<String, Object> table,
-                                       @NonNull Object fallback) {
-        Codec<V> listed = table(key, value, table);
-        return of(v -> table.getOrDefault(key.apply(v), fallback), listed::decode);
-    }
-
-    /** {@code then} where {@code condition} holds, else {@code otherwise}: a leaf whose shape changed between versions. */
-    static <V> @NonNull Codec<V> versioned(@NonNull Condition condition, @NonNull Codec<V> then, @NonNull Codec<V> otherwise) {
-        return new Codec<>() {
-            @Override
-            public Object encode(@NonNull V value) {
-                throw new IllegalStateException("resolve a versioned codec first");
-            }
-
-            @Override
-            public V decode(@NonNull Object nbt) {
-                throw new IllegalStateException("resolve a versioned codec first");
-            }
-
-            @Override
-            public @NonNull Codec<V> resolve(@NonNull Ops ops) {
-                return (condition.test(ops) ? then : otherwise).resolve(ops);
-            }
-        };
     }
 }

@@ -492,7 +492,7 @@ final class CodecFields {
         }
         if (t instanceof ListOf l && l.element() instanceof EnumRef e && e.type().external == null) {
             ClassName type = enumClass(w, e);
-            return CodeBlock.of("$L.xmap(l -> l.stream().map($T::of).toList(), l -> l.stream().map($T::value).toList())", codec, type, type);
+            return CodeBlock.of("$L.xmapEach($T::of, $T::value)", codec, type, type);
         }
         return null;
     }
@@ -528,11 +528,10 @@ final class CodecFields {
                 yield strings(w, t, CodeBlock.of("$T.bits($S, $T.ofEntries($L))", CODEC, r.nbt, Map.class, entries));
             }
             case PackedBits p -> throw handCodec(w, f, r);
-            case Linear linear -> {
-                TypeName boxed = ApiSource.typeName(w.component(), t, true);
-                CodeBlock number = t instanceof Scalar s && s.kind() == ScalarKind.BOOL ? CodeBlock.of("(v ? 1 : 0)") : CodeBlock.of("(double) v");
-                yield CodeBlock.of("$T.<$T>number($S, v -> $L)", CODEC, boxed, r.nbt, linear.expression(number));
-            }
+            // Codec.linear("int").divide(90).wrap(4): the rule's data; a boolean or a rounding other than truncation has none
+            case Linear linear when t instanceof Scalar s && s.kind() != ScalarKind.BOOL && s.kind() != ScalarKind.STRING
+                && (linear.rounding == null || linear.rounding.mode.equals("truncate")) -> linear.code(CODEC, r.nbt);
+            case Linear linear -> throw handCodec(w, f, r);
             case Count c -> identity(w, t, r.nbt);
             case Descriptor d when !d.writesHolder() -> throw handCodec(w, f, r);
             case Table x -> table(w, f, t, r, x.table, f.documentedValues);
@@ -566,24 +565,25 @@ final class CodecFields {
         CodeBlock map = CodeBlock.of("$T.ofEntries($L)", Map.class, entries.build());
         CodeBlock tail = fallback == null ? map : CodeBlock.of("$L, $L", map, fallback.equals(Rule.NOT_SENT) ? CodeBlock.of("$T.REMOVE", CODEC)
             : literal(fallback + " (" + r.nbt + ")"));
+        CodeBlock codec = CodeBlock.of("$T.table($L)", CODEC, tail);
         if (t instanceof EnumRef e && e.type().external == null) {
             ClassName type = enumClass(w, e);
-            return CodeBlock.of("$T.<$T>table($T::value, $T::of, $L)", CODEC, type, type, type, tail);
+            return CodeBlock.of("$L.xmap($T::of, $T::value)", codec, type, type);
         }
         if (t instanceof EnumRef e) {
             TypeName type = ApiSource.typeName(w.component(), t, true);
-            return CodeBlock.of("$T.<$T>table(v -> v.$N(), null, $L)", CODEC, type, e.type().accessor, tail);
+            return CodeBlock.of("$L.<$T>comap(v -> v.$N())", codec, type, e.type().accessor);
         }
         if (t instanceof Scalar s && s.kind() == ScalarKind.BOOL) {
-            return CodeBlock.of("$T.<$T>table($T::valueOf, $T::valueOf, $L)", CODEC, Boolean.class, String.class, Boolean.class, tail);
+            return CodeBlock.of("$L.xmap($T::valueOf, $T::valueOf)", codec, Boolean.class, String.class);
         }
         if (t instanceof Scalar s && s.kind() == ScalarKind.STRING) {
-            return CodeBlock.of("$T.<$T>table(v -> v, v -> v, $L)", CODEC, String.class, tail);
+            return codec;
         }
         if (t instanceof Scalar s) {
             // a number's key is the number as add-on JSON writes it
             TypeName type = ApiSource.typeName(w.component(), t, true);
-            return CodeBlock.of("$T.<$T>table(v -> $T.key(v), null, $L)", CODEC, type, WireSource.WIRE, tail);
+            return CodeBlock.of("$L.<$T>comap(v -> $T.key(v))", codec, type, WireSource.WIRE);
         }
         return null;
     }
@@ -595,14 +595,14 @@ final class CodecFields {
         List<String> numeric = List.of("byte", "short", "int", "long", "float", "double");
         if (t instanceof EnumRef e && nbt.equals("string")) {
             if (e.type().external != null) {
-                return CodeBlock.of("$T.STRING.<$T>xmap(null, v -> v.$N())", CODEC, ApiSource.typeName(w.component(), t, true), e.type().accessor);
+                return CodeBlock.of("$T.STRING.<$T>comap(v -> v.$N())", CODEC, ApiSource.typeName(w.component(), t, true), e.type().accessor);
             }
             ClassName type = enumClass(w, e);
             return CodeBlock.of("$T.STRING.xmap($T::of, $T::value)", CODEC, type, type);
         }
         if (t instanceof Scalar s) {
             return switch (s.kind()) {
-                case BOOL -> nbt.equals("byte") ? CodeBlock.of("$T.BOOL", CODEC) : numeric.contains(nbt) || nbt.equals("string") ? boolAs(nbt) : null;
+                case BOOL -> nbt.equals("byte") ? CodeBlock.of("$T.BOOL", CODEC) : numeric.contains(nbt) || nbt.equals("string") ? boolAs(w, nbt) : null;
                 case STRING -> nbt.equals("string") ? CodeBlock.of("$T.STRING", CODEC) : null;
                 case INT -> List.of("byte", "short", "int").contains(nbt) ? CodeBlock.of("$T.$N", CODEC, nbt.toUpperCase(java.util.Locale.ROOT))
                     : numeric.contains(nbt) ? noCodec(w) : nbt.equals("string") ? CodeBlock.of("$T.STRING.xmap($T::valueOf, $T::valueOf)", CODEC, Integer.class, String.class) : null;
@@ -613,11 +613,13 @@ final class CodecFields {
         return null;
     }
 
-    /** A boolean as a number other than a byte, or as its text. Encode only. */
-    private static CodeBlock boolAs(String nbt) {
-        return nbt.equals("string") ? CodeBlock.of("$T.<$T>table($T::valueOf, $T::valueOf, $T.of(\"true\", \"true\", \"false\", \"false\"))", CODEC,
-            Boolean.class, String.class, Boolean.class, Map.class)
-            : CodeBlock.of("$T.<$T>number($S, v -> v ? 1 : 0)", CODEC, Boolean.class, nbt);
+    /** A boolean as its text. Encode only. A boolean as a number other than a byte has no generic codec. */
+    private static CodeBlock boolAs(WindowWire w, String nbt) {
+        if (!nbt.equals("string")) {
+            throw handCodec(w, null, null);
+        }
+        return CodeBlock.of("$T.table($T.of(\"true\", \"true\", \"false\", \"false\")).xmap($T::valueOf, $T::valueOf)", CODEC, Map.class,
+            Boolean.class, String.class);
     }
 
     /** A rule no generic codec describes (none of today's fields needs one: their hand codecs cover them). */

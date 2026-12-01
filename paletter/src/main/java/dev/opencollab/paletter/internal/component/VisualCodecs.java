@@ -106,26 +106,11 @@ public final class VisualCodecs {
      * the bones in that order. A list past {@link Transforms#MAX_UV_LOCK_BONES} is left out with a report, as unset.
      */
     private static Codec<UvLock> uvLock(String component) {
-        return new Codec<>() {
-            @Override
-            public Object encode(@NonNull UvLock value) {
-                throw new IllegalStateException("resolve first");
-            }
-
-            @Override
-            public UvLock decode(@NonNull Object nbt) {
-                throw new IllegalStateException("resolve first");
-            }
-
-            @Override
-            public @NonNull Codec<UvLock> resolve(@NonNull Ops ops) {
-                return Codec.of(v -> Transforms.uvLock(Transforms.uvLock(ops.ctx(), component, v)), nbt -> switch (nbt) {
-                    case Number n -> new UvLock.Flag(n.byteValue() != 0);
-                    case List<?> l when l.stream().allMatch(String.class::isInstance) -> new UvLock.Bones(l.stream().map(String.class::cast).toList());
-                    default -> null;
-                });
-            }
-        };
+        return Codec.resolved(ops -> Codec.of(v -> Transforms.uvLock(Transforms.uvLock(ops.ctx(), component, v)), nbt -> switch (nbt) {
+            case Number n -> new UvLock.Flag(n.byteValue() != 0);
+            case List<?> l when l.stream().allMatch(String.class::isInstance) -> new UvLock.Bones(l.stream().map(String.class::cast).toList());
+            default -> null;
+        }));
     }
 
     /**
@@ -159,45 +144,32 @@ public final class VisualCodecs {
      * block's version as one without a version.
      */
     private static Codec<Map<String, Molang>> boneVisibility(String component) {
-        return new Codec<>() {
-            @Override
-            public Object encode(@NonNull Map<String, Molang> value) {
-                throw new IllegalStateException("resolve first");
+        return Codec.resolved(ops -> {
+            WireContext ctx = ops.ctx();
+            boolean compound = ops.holds(Condition.until(V26_40));
+            short blockVersion = 0;
+            if (compound) {
+                WireNode envelope = new WireNode();
+                BlockWire.envelope(ctx, envelope);
+                blockVersion = (short) envelope.build().getInt("molangVersion");
             }
-
-            @Override
-            public Map<String, Molang> decode(@NonNull Object nbt) {
-                throw new IllegalStateException("resolve first");
-            }
-
-            @Override
-            public @NonNull Codec<Map<String, Molang>> resolve(@NonNull Ops ops) {
-                WireContext ctx = ops.ctx();
-                boolean compound = ops.holds(Condition.until(V26_40));
-                short blockVersion = 0;
-                if (compound) {
-                    WireNode envelope = new WireNode();
-                    BlockWire.envelope(ctx, envelope);
-                    blockVersion = (short) envelope.build().getInt("molangVersion");
+            short block = blockVersion;
+            return Codec.of(bones -> encodeBones(ops, component, bones, compound, block), nbt -> {
+                if (!(nbt instanceof NbtMap map)) {
+                    return null;
                 }
-                short block = blockVersion;
-                return Codec.of(bones -> encodeBones(ops, component, bones, compound, block), nbt -> {
-                    if (!(nbt instanceof NbtMap map)) {
-                        return null;
+                Map<String, Molang> bones = new LinkedHashMap<>();
+                map.forEach((bone, value) -> {
+                    if (value instanceof String s) {
+                        bones.put(bone, Molang.of(s));
+                    } else if (value instanceof NbtMap m) {
+                        short version = m.getShort("version");
+                        bones.put(bone, version == block ? Molang.of(m.getString("expression")) : Molang.of(m.getString("expression"), version));
                     }
-                    Map<String, Molang> bones = new LinkedHashMap<>();
-                    map.forEach((bone, value) -> {
-                        if (value instanceof String s) {
-                            bones.put(bone, Molang.of(s));
-                        } else if (value instanceof NbtMap m) {
-                            short version = m.getShort("version");
-                            bones.put(bone, version == block ? Molang.of(m.getString("expression")) : Molang.of(m.getString("expression"), version));
-                        }
-                    });
-                    return bones.size() == map.size() ? bones : null;
                 });
-            }
-        };
+                return bones.size() == map.size() ? bones : null;
+            });
+        });
     }
 
     private static NbtMap encodeBones(Ops ops, String component, Map<String, Molang> bones, boolean compound, short blockVersion) {

@@ -33,7 +33,7 @@ public final class PlacementFilterCodec {
         PlacementFilter.Builder b = PlacementFilter.builder();
         ops.list("minecraft:placement_filter.conditions", c, PlacementFilter::conditions, b::conditions, (e0, x1) -> {
             PlacementFilter.Conditions.Builder b2 = PlacementFilter.Conditions.builder();
-            e0.field("allowed_faces", Codec.bits("byte", Map.ofEntries(Map.entry("down", 1L), Map.entry("east", 32L), Map.entry("north", 4L), Map.entry("south", 8L), Map.entry("up", 2L), Map.entry("west", 16L))).xmap(l -> l.stream().map(PlacementFilter.AllowedFaces::of).toList(), l -> l.stream().map(PlacementFilter.AllowedFaces::value).toList()), x1, PlacementFilter.Conditions::allowedFaces, b2::allowedFaces);
+            e0.field("allowed_faces", Codec.bits("byte", Map.ofEntries(Map.entry("down", 1L), Map.entry("east", 32L), Map.entry("north", 4L), Map.entry("south", 8L), Map.entry("up", 2L), Map.entry("west", 16L))).xmapEach(PlacementFilter.AllowedFaces::of, PlacementFilter.AllowedFaces::value), x1, PlacementFilter.Conditions::allowedFaces, b2::allowedFaces);
             e0.encoded("block_filter", Codec.constant(Wire.EMPTY_LIST), x1, PlacementFilter.Conditions::allowedFaces);
             e0.unknown(PlacementFilter.NAME, x1, x -> x.allowedFaces().stream().map(v -> v.value()).toList(), Set.of("down", "east", "north", "south", "up", "west"), true, "conditions[].allowed_faces", " has no known wire value");
             e0.list("block_filter", x1, PlacementFilter.Conditions::blockFilter, b2::blockFilter, (e3, x4) -> {

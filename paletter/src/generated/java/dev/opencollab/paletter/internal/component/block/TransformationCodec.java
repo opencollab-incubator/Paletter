@@ -27,9 +27,9 @@ public final class TransformationCodec {
     public static @Nullable Transformation describe(@NonNull Ops ops, @Nullable Transformation c) {
         Transformation.Builder b = Transformation.builder();
         ops.constant("minecraft:transformation.hasJsonVersionBeforeValidation", (byte) 0);
-        ops.encoded("minecraft:transformation.RX", Codec.<Float>number("int", v -> Math.floorMod(Math.round(((double) v / 90.0 + 0.0)), 4L)), c, x -> x.rotation() == null ? null : x.rotation().getX());
-        ops.encoded("minecraft:transformation.RY", Codec.<Float>number("int", v -> Math.floorMod(Math.round(((double) v / 90.0 + 0.0)), 4L)), c, x -> x.rotation() == null ? null : x.rotation().getY());
-        ops.encoded("minecraft:transformation.RZ", Codec.<Float>number("int", v -> Math.floorMod(Math.round(((double) v / 90.0 + 0.0)), 4L)), c, x -> x.rotation() == null ? null : x.rotation().getZ());
+        ops.encoded("minecraft:transformation.RX", Codec.linear("int").divide(90).wrap(4), c, x -> x.rotation() == null ? null : x.rotation().getX());
+        ops.encoded("minecraft:transformation.RY", Codec.linear("int").divide(90).wrap(4), c, x -> x.rotation() == null ? null : x.rotation().getY());
+        ops.encoded("minecraft:transformation.RZ", Codec.linear("int").divide(90).wrap(4), c, x -> x.rotation() == null ? null : x.rotation().getZ());
         ops.notDecoded("rotation");
         ops.encoded("minecraft:transformation.RXP", Codec.FLOAT, c, x -> x.rotationPivot() == null ? null : x.rotationPivot().getX());
         ops.encoded("minecraft:transformation.RYP", Codec.FLOAT, c, x -> x.rotationPivot() == null ? null : x.rotationPivot().getY());

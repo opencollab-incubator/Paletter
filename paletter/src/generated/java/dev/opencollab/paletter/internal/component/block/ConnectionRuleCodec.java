@@ -27,7 +27,7 @@ public final class ConnectionRuleCodec {
     public static @Nullable ConnectionRule describe(@NonNull Ops ops, @Nullable ConnectionRule c) {
         ConnectionRule.Builder b = ConnectionRule.builder();
         ops.field("minecraft:connection_rule.accepts_connections_from", Codec.STRING.xmap(ConnectionRule.AcceptsConnectionsFrom::of, ConnectionRule.AcceptsConnectionsFrom::value), c, ConnectionRule::acceptsConnectionsFrom, b::acceptsConnectionsFrom);
-        ops.field("minecraft:connection_rule.enabled_directions", Codec.STRINGS.xmap(l -> l.stream().map(ConnectionRule.EnabledDirections::of).toList(), l -> l.stream().map(ConnectionRule.EnabledDirections::value).toList()), c, ConnectionRule::enabledDirections, b::enabledDirections);
+        ops.field("minecraft:connection_rule.enabled_directions", Codec.STRINGS.xmapEach(ConnectionRule.EnabledDirections::of, ConnectionRule.EnabledDirections::value), c, ConnectionRule::enabledDirections, b::enabledDirections);
         return ops.build(c, b::build);
     }
 }

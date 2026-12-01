@@ -39,7 +39,7 @@ public final class MultiBlockCodec {
             ops.constant("enabled_states.multi_block", (byte) 1);
             ops.constant("name", "minecraft:multi_block");
             ops.field("part_count", Codec.BYTE, c, MultiBlock::parts, b::parts);
-            ops.encoded("direction", Codec.<MultiBlock.MultiBlockDirection>table(MultiBlock.MultiBlockDirection::value, MultiBlock.MultiBlockDirection::of, Map.ofEntries(Map.entry("down", (byte) 0), Map.entry("up", (byte) 1))), c, MultiBlock::direction);
+            ops.encoded("direction", Codec.table(Map.ofEntries(Map.entry("down", (byte) 0), Map.entry("up", (byte) 1))).xmap(MultiBlock.MultiBlockDirection::of, MultiBlock.MultiBlockDirection::value), c, MultiBlock::direction);
             ops.unknown(MultiBlock.NAME, c, x -> x.direction().value(), Set.of("down", "up"), true, "direction", " has no known wire value");
             ops.notDecoded("direction");
         }).otherwise(() -> {
@@ -53,14 +53,14 @@ public final class MultiBlockCodec {
             ops.constant("name", "minecraft:multi_block");
             ops.constant("place_behavior", (byte) 0);
             ops.field("part_count", Codec.BYTE, c, MultiBlock::parts, b::parts);
-            ops.field("direction", Codec.<MultiBlock.MultiBlockDirection>table(MultiBlock.MultiBlockDirection::value, MultiBlock.MultiBlockDirection::of, Map.ofEntries(Map.entry("down", (byte) 0), Map.entry("east", (byte) 5), Map.entry("north", (byte) 2), Map.entry("south", (byte) 3), Map.entry("up", (byte) 1), Map.entry("west", (byte) 4))), c, MultiBlock::direction, b::direction);
+            ops.field("direction", Codec.table(Map.ofEntries(Map.entry("down", (byte) 0), Map.entry("east", (byte) 5), Map.entry("north", (byte) 2), Map.entry("south", (byte) 3), Map.entry("up", (byte) 1), Map.entry("west", (byte) 4))).xmap(MultiBlock.MultiBlockDirection::of, MultiBlock.MultiBlockDirection::value), c, MultiBlock::direction, b::direction);
             ops.unknown(MultiBlock.NAME, c, x -> x.direction().value(), Set.of("down", "east", "north", "south", "up", "west"), true, "direction", " has no known wire value");
         }).otherwise(() -> {
             ops.constant("enabled_states.multi_block", (byte) 1);
             ops.constant("name", "minecraft:multi_block");
             ops.constant("place_behavior", (byte) 0);
             ops.field("part_count", Codec.BYTE, c, MultiBlock::parts, b::parts);
-            ops.encoded("direction", Codec.<MultiBlock.MultiBlockDirection>table(MultiBlock.MultiBlockDirection::value, MultiBlock.MultiBlockDirection::of, Map.ofEntries(Map.entry("down", (byte) 0), Map.entry("up", (byte) 1))), c, MultiBlock::direction);
+            ops.encoded("direction", Codec.table(Map.ofEntries(Map.entry("down", (byte) 0), Map.entry("up", (byte) 1))).xmap(MultiBlock.MultiBlockDirection::of, MultiBlock.MultiBlockDirection::value), c, MultiBlock::direction);
             ops.unknown(MultiBlock.NAME, c, x -> x.direction().value(), Set.of("down", "up"), true, "direction", " has no known wire value");
             ops.notDecoded("direction");
         });
@@ -71,7 +71,7 @@ public final class MultiBlockCodec {
         ops.constant("name", "minecraft:multi_block");
         ops.constant("place_behavior", (byte) 0);
         ops.field("part_count", Codec.BYTE, c, MultiBlock::parts, b::parts);
-        ops.field("direction", Codec.<MultiBlock.MultiBlockDirection>table(MultiBlock.MultiBlockDirection::value, MultiBlock.MultiBlockDirection::of, Map.ofEntries(Map.entry("down", (byte) 0), Map.entry("east", (byte) 5), Map.entry("north", (byte) 2), Map.entry("south", (byte) 3), Map.entry("up", (byte) 1), Map.entry("west", (byte) 4))), c, MultiBlock::direction, b::direction);
+        ops.field("direction", Codec.table(Map.ofEntries(Map.entry("down", (byte) 0), Map.entry("east", (byte) 5), Map.entry("north", (byte) 2), Map.entry("south", (byte) 3), Map.entry("up", (byte) 1), Map.entry("west", (byte) 4))).xmap(MultiBlock.MultiBlockDirection::of, MultiBlock.MultiBlockDirection::value), c, MultiBlock::direction, b::direction);
         ops.unknown(MultiBlock.NAME, c, x -> x.direction().value(), Set.of("down", "east", "north", "south", "up", "west"), true, "direction", " has no known wire value");
     }
 }

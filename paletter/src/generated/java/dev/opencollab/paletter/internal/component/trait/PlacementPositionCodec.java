@@ -30,8 +30,8 @@ public final class PlacementPositionCodec {
             @Nullable PlacementPosition c) {
         PlacementPosition.Builder b = PlacementPosition.builder();
         ops.constant("name", "minecraft:placement_position");
-        ops.field("enabled_states.block_face", Codec.bits("byte", Map.ofEntries(Map.entry("minecraft:block_face", 1L), Map.entry("minecraft:vertical_half", 0L))).xmap(l -> l.stream().map(PlacementPosition.EnabledStates::of).toList(), l -> l.stream().map(PlacementPosition.EnabledStates::value).toList()), c, PlacementPosition::enabledStates, b::enabledStates);
-        ops.encoded("enabled_states.vertical_half", Codec.bits("byte", Map.ofEntries(Map.entry("minecraft:block_face", 0L), Map.entry("minecraft:vertical_half", 1L))).xmap(l -> l.stream().map(PlacementPosition.EnabledStates::of).toList(), l -> l.stream().map(PlacementPosition.EnabledStates::value).toList()), c, PlacementPosition::enabledStates);
+        ops.field("enabled_states.block_face", Codec.bits("byte", Map.ofEntries(Map.entry("minecraft:block_face", 1L), Map.entry("minecraft:vertical_half", 0L))).xmapEach(PlacementPosition.EnabledStates::of, PlacementPosition.EnabledStates::value), c, PlacementPosition::enabledStates, b::enabledStates);
+        ops.encoded("enabled_states.vertical_half", Codec.bits("byte", Map.ofEntries(Map.entry("minecraft:block_face", 0L), Map.entry("minecraft:vertical_half", 1L))).xmapEach(PlacementPosition.EnabledStates::of, PlacementPosition.EnabledStates::value), c, PlacementPosition::enabledStates);
         ops.unknown(PlacementPosition.NAME, c, x -> x.enabledStates().stream().map(v -> v.value()).toList(), Set.of("minecraft:block_face", "minecraft:vertical_half"), true, "enabled_states", " has no known wire value");
         return ops.build(c, b::build);
     }

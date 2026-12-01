@@ -33,12 +33,12 @@ public final class ItemMenuCategoryCodec {
             ops.constant("item_properties.hidden_in_commands", (byte) 2);
             return null;
         }
-        ops.field("item_properties.creative_category", Codec.<CreativeCategory>table(v -> v.bedrockName(), null, Map.ofEntries(Map.entry("construction", 1), Map.entry("equipment", 3), Map.entry("items", 4), Map.entry("nature", 2), Map.entry("none", 5))), c, ItemMenuCategory::category, b::category);
+        ops.field("item_properties.creative_category", Codec.table(Map.ofEntries(Map.entry("construction", 1), Map.entry("equipment", 3), Map.entry("items", 4), Map.entry("nature", 2), Map.entry("none", 5))).<CreativeCategory>comap(v -> v.bedrockName()), c, ItemMenuCategory::category, b::category);
         ops.unknown(ItemMenuCategory.NAME, c, x -> x.category() == null ? null : x.category().bedrockName(), Set.of("construction", "equipment", "items", "nature", "none"), true, "category", " has no known wire value");
         ops.absent("item_properties.creative_category", 5, c, ItemMenuCategory::category);
         ops.field("item_properties.creative_group", Codec.STRING, c, ItemMenuCategory::group, b::group);
         ops.absent("item_properties.creative_group", "", c, ItemMenuCategory::group);
-        ops.field("item_properties.hidden_in_commands", Codec.<Boolean>table(String::valueOf, Boolean::valueOf, Map.ofEntries(Map.entry("false", (byte) 2), Map.entry("true", (byte) 1))), c, ItemMenuCategory::hiddenInCommands, b::hiddenInCommands);
+        ops.field("item_properties.hidden_in_commands", Codec.table(Map.ofEntries(Map.entry("false", (byte) 2), Map.entry("true", (byte) 1))).xmap(Boolean::valueOf, String::valueOf), c, ItemMenuCategory::hiddenInCommands, b::hiddenInCommands);
         ops.unknown(ItemMenuCategory.NAME, c, x -> x.hiddenInCommands(), Set.of("false", "true"), true, "is_hidden_in_commands", " has no known wire value");
         return ops.build(c, b::build);
     }

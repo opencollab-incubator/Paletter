@@ -65,7 +65,7 @@ class SharedLeavesTest {
             Main.context(root))));
         assertTrue(wire.contains("ops.own(\"item_properties.max_stack_size\", Codec.INT, c, MaxStackSize::value, b::value);"), wire);
         assertTrue(wire.contains("ops.own(\"item_properties.allow_off_hand\", Codec.BOOL, c, AllowOffHand::value, b::value);"), wire);
-        assertTrue(wire.contains("ops.encoded(Ops.Share.UNOWNED, \"item_properties.max_stack_size\", Codec.<Wearable.Slot>table("), wire);
-        assertTrue(wire.contains("ops.encoded(Ops.Share.UNOWNED, \"item_properties.allow_off_hand\", Codec.<Wearable.Slot>table("), wire);
+        assertTrue(wire.contains("ops.encoded(Ops.Share.UNOWNED, \"item_properties.max_stack_size\", Codec.table(Map.ofEntries("), wire);
+        assertTrue(wire.contains("ops.encoded(Ops.Share.UNOWNED, \"item_properties.allow_off_hand\", Codec.table(Map.ofEntries("), wire);
     }
 }

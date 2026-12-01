@@ -332,7 +332,7 @@ class ComponentGeneratorTest {
         window(in.mappings(), "item:test:widget").getAsJsonObject("fields").getAsJsonObject("speed")
             .getAsJsonArray("rules").get(0).getAsJsonObject().addProperty("scale", 0.011111);
         String source = Encoders.item(ComponentGenerator.generate(in));
-        assertTrue(source.contains("v -> ((double) v / 90.0 + 0.0)"), source);
+        assertTrue(source.contains(".divide(90)"), source);
     }
 
     @Test
@@ -366,7 +366,7 @@ class ComponentGeneratorTest {
         assertFalse(widget.contains("class Mode"), widget);
         String wire = Encoders.item(files);
         // the hand-written enum's add-on string is its accessor's
-        assertTrue(wire.contains("Codec.<Speed>table(v -> v.id(), null, "), wire);
+        assertTrue(wire.contains(").<Speed>comap(v -> v.id())"), wire);
         // null is written as slow: the table's 1
         assertTrue(wire.matches("(?s).*ops\\.absent\\(\"[a-z:_.]+\", \\(byte\\) 1, c, Widget::mode\\);.*"), wire);
     }
@@ -413,12 +413,12 @@ class ComponentGeneratorTest {
         rule.addProperty("arithmetic", "float32");
         rule.addProperty("rounding", "truncate");
         String source = Encoders.item(ComponentGenerator.generate(in));
-        assertTrue(source.contains("Codec.<Float>number(\"int\", v -> (double) ((float) (double) v * 20.0f + 0.0f))"), source);
-        // a rounding other than truncation rounds before the conversion
+        assertTrue(source.contains("Codec.linear(\"int\").times(20).float32()"), source);
+        // a rounding other than truncation has no runtime codec (today's data has none): the generation names a hand codec
         rule.addProperty("arithmetic", "double");
         rule.addProperty("rounding", "half-even");
-        source = Encoders.item(ComponentGenerator.generate(in));
-        assertTrue(source.contains("Codec.<Float>number(\"int\", v -> Math.rint((20.0 * (double) v + 0.0)))"), source);
+        GenerationException e = assertThrows(GenerationException.class, () -> ComponentGenerator.generate(in));
+        assertTrue(e.getMessage().contains("linear") && e.getMessage().contains("name a hand codec"), e.getMessage());
     }
 
     @Test
