@@ -36,6 +36,7 @@ import static dev.opencollab.paletter.tools.generate.component.WireSource.WIRE_N
  */
 final class ComponentWire {
     private static final ClassName COMPONENT_INDEX = ClassName.get(WireSource.PKG, "ComponentIndex");
+    static final ClassName IO = ClassName.get(WireSource.PKG, "Io");
 
     private final Comp c;
     /** Whether the encoder is called from outside (a standalone type of the definition core, e.g. the menu category). */
@@ -54,7 +55,16 @@ final class ComponentWire {
 
     /** @return the encoder class of a component */
     static ClassName className(Comp c) {
-        return ClassName.get(WireSource.pkg(c.kind), c.className + "Wire");
+        return ClassName.get(WireSource.pkg(c.kind), c.className + (c.standalone ? "Wire" : "Codec"));
+    }
+
+    /** Whether the class is a codec ({@code describe(Io io, C c)}) rather than a write-only encoder (a standalone type). */
+    private boolean codec() {
+        return !exposed;
+    }
+
+    private String ctx() {
+        return codec() ? "io" : "ctx";
     }
 
     /** @return the encoder class of the component */
@@ -75,11 +85,16 @@ final class ComponentWire {
             }
         }
         TypeSpec.Builder type = TypeSpec.classBuilder(className(c)).addModifiers(Modifier.PUBLIC, Modifier.FINAL)
-            .addJavadoc("Encodes {@link $T} ({@code $L}) for each protocol window: the rules of\n"
+            .addJavadoc(codec() ? "Describes {@link $T} ({@code $L}) both ways, for each protocol window: the rules of\n"
+                + "{@code data/model/mappings.json}, hand codecs and transforms by name. Not API.\n"
+                : "Encodes {@link $T} ({@code $L}) for each protocol window: the rules of\n"
                 + "{@code data/model/mappings.json}, hand transforms by name. Not API.\n", ApiSource.className(c), c.name)
             .addAnnotation(AnnotationSpec.builder(SuppressWarnings.class).addMember("value", "{$S, $S, $S}", "unused", "deprecation", "removal").build())
             .addMethod(MethodSpec.constructorBuilder().addModifiers(Modifier.PRIVATE).build());
         if (windows.size() <= 1) {
+            if (codec()) {
+                return type.addMethod(write().addCode(builder()).addCode(bodies.getFirst()).addCode(result()).build()).build();
+            }
             return type.addMethod(write().addCode(bodies.getFirst()).build()).build();
         }
         // The windows must cover every protocol: the last is a plain else, so a gap would be a silent hole
@@ -91,7 +106,11 @@ final class ComponentWire {
                 throw new GenerationException(c.id + ": the protocol windows are not contiguous: " + windows);
             }
         }
-        CodeBlock.Builder dispatch = CodeBlock.builder().addStatement("int protocol = ctx.protocol()");
+        CodeBlock.Builder dispatch = CodeBlock.builder();
+        if (codec()) {
+            dispatch.add(builder());
+        }
+        dispatch.addStatement("int protocol = $N.protocol()", ctx());
         for (int i = 0; i < windows.size(); i++) {
             Window w = windows.get(i);
             if (i == 0) {
@@ -101,9 +120,16 @@ final class ComponentWire {
             } else {
                 dispatch.nextControlFlow("else");
             }
-            dispatch.addStatement("$N(c, ctx, out)", name(w));
+            if (codec()) {
+                dispatch.addStatement("$N(io, c, b)", name(w));
+            } else {
+                dispatch.addStatement("$N(c, ctx, out)", name(w));
+            }
         }
         dispatch.endControlFlow();
+        if (codec()) {
+            dispatch.add(result());
+        }
         type.addMethod(write().addCode(dispatch.build()).build());
         for (int i = 0; i < windows.size(); i++) {
             type.addMethod(window(windows.get(i)).addCode(bodies.get(i)).build());
@@ -122,7 +148,7 @@ final class ComponentWire {
         WindowWire without = new WindowWire(c, w, exposed, transformed, owners);
         CodeBlock base = w != null && w.gatedBy() != null
             // BDS takes it only with a toggle: say which
-            ? CodeBlock.builder().addStatement("ctx.drop($L, $S)", without.name(), "is not sent to clients without the experiment toggle "
+            ? CodeBlock.builder().addStatement("$N.drop($L, $S)", ctx(), without.name(), "is not sent to clients without the experiment toggle "
                 + w.gatedBy() + " (BDS: " + w.status() + ")").build()
             : without.body();
         if (w == null || w.experiments().isEmpty()) {
@@ -157,7 +183,7 @@ final class ComponentWire {
                         + merged.conflict() + "; what they do together was never captured, enable one of them").build()
                     : new WindowWire(c, new Window(w.since(), w.until(), merged.mapping()), exposed, transformed, owners).body();
             }
-            String condition = String.join(" && ", toggles.stream().map(toggle -> CodeBlock.of("ctx.experiment($S)", toggle).toString()).toList());
+            String condition = String.join(" && ", toggles.stream().map(toggle -> CodeBlock.of("$N.experiment($S)", ctx(), toggle).toString()).toList());
             if (branched) {
                 b.nextControlFlow("else if (" + condition + ")");
             } else {
@@ -188,8 +214,23 @@ final class ComponentWire {
         return all;
     }
 
+    /** The builder a codec reads into: {@code b}, set through the field's setters. */
+    private CodeBlock builder() {
+        ClassName component = ApiSource.className(c);
+        return CodeBlock.builder().addStatement("$T b = $T.builder()", component.nestedClass("Builder"), component).build();
+    }
+
+    private CodeBlock result() {
+        return CodeBlock.builder().addStatement("return io.result(c, b::build)").build();
+    }
+
     private MethodSpec.Builder write() {
         TypeName component = ApiSource.className(c);
+        if (codec()) {
+            return MethodSpec.methodBuilder("describe").addModifiers(Modifier.PUBLIC, Modifier.STATIC).returns(ApiSource.nullable(component))
+                .addJavadoc("Writes the component ({@code c}) or reads it ({@code c} null): {@link $T}.\n", IO)
+                .addParameter(ApiSource.nonNull(IO), "io").addParameter(ApiSource.nullable(component), "c");
+        }
         MethodSpec.Builder write = MethodSpec.methodBuilder("write").addModifiers(Modifier.PUBLIC, Modifier.STATIC);
         if (exposed) {
             write.addJavadoc("Writes the {@link $T} of a definition, or for null what BDS sends for a definition without one.\n", component)
@@ -201,7 +242,11 @@ final class ComponentWire {
     }
 
     private MethodSpec.Builder window(Window w) {
-        TypeName component = ApiSource.className(c);
+        ClassName component = ApiSource.className(c);
+        if (codec()) {
+            return MethodSpec.methodBuilder(name(w)).addModifiers(Modifier.PRIVATE, Modifier.STATIC)
+                .addParameter(IO, "io").addParameter(component, "c").addParameter(component.nestedClass("Builder"), "b");
+        }
         return MethodSpec.methodBuilder(name(w)).addModifiers(Modifier.PRIVATE, Modifier.STATIC)
             .addParameter(exposed ? ApiSource.nullable(component) : component, "c").addParameter(WIRE_CONTEXT, "ctx")
             .addParameter(WIRE_NODE, "out");

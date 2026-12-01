@@ -35,6 +35,8 @@ final class WireSource {
     static final ClassName WIRE_NODE = ClassName.get(PKG, "WireNode");
     static final ClassName WIRE_CONTEXT = ClassName.get(PKG, "WireContext");
     static final ClassName TRANSFORMS = ClassName.get(PKG, "Transforms");
+    static final ClassName WIRE_WRITER = ClassName.get(PKG, "WireWriter");
+    static final ClassName WIRE_READER = ClassName.get(PKG, "WireReader");
     static final ClassName NBT_MAP = ClassName.get("org.cloudburstmc.nbt", "NbtMap");
 
     private WireSource() {
@@ -81,7 +83,8 @@ final class WireSource {
             .addMethod(MethodSpec.constructorBuilder().addModifiers(Modifier.PRIVATE).build());
         CodeBlock.Builder dispatch = CodeBlock.builder().beginControlFlow("switch (component)");
         for (Comp c : members) {
-            dispatch.addStatement("case $T c -> $T.write(c, ctx, out)", ApiSource.className(c), ComponentWire.className(c));
+            dispatch.addStatement("case $T c -> $T.describe(new $T(ctx, out, $T.NAME), c)", ApiSource.className(c), ComponentWire.className(c),
+                WIRE_WRITER, ApiSource.className(c));
         }
         // A component that left the model (StandIns): every palette leaves its stand-in out, with a report warning
         for (Comp c : model.removedComponents.stream().filter(c -> c.kind == kind).toList()) {
@@ -100,6 +103,18 @@ final class WireSource {
                 + "trait its element of {@code traits}.\n")
             .addParameter(ApiSource.nonNull(iface), "component").addParameter(ApiSource.nonNull(WIRE_CONTEXT), "ctx")
             .addParameter(ApiSource.nonNull(WIRE_NODE), "out").addCode(dispatch.build()).build());
+        CodeBlock.Builder read = CodeBlock.builder().beginControlFlow("return switch (name)");
+        for (Comp c : members) {
+            read.addStatement("case $T.NAME -> $T.describe(io, null)", ApiSource.className(c), ComponentWire.className(c));
+        }
+        read.addStatement("default -> null");
+        read.endControlFlow("");
+        type.addMethod(MethodSpec.methodBuilder("read").addModifiers(Modifier.PUBLIC, Modifier.STATIC)
+            .addJavadoc("Reads a component back from what BDS sent ({@link $T}); null for a name without a codec or a value\n"
+                + "that does not build (the reader says why).\n", WIRE_READER)
+            .returns(ApiSource.nullable(iface))
+            .addParameter(ApiSource.nonNull(ClassName.get(String.class)), "name").addParameter(ApiSource.nonNull(WIRE_READER), "io")
+            .addCode(read.build()).build());
         if (kind == Kind.ITEM || kind == Kind.BLOCK) {
             type.addMethod(envelope(kind, model));
         }

@@ -60,11 +60,20 @@ final class WindowWire {
     /** The owning component of each leaf several components of the kind write ({@link SharedLeaves}). */
     private final Map<String, String> sharedOwners;
 
+    /**
+     * Whether the window is the body of a codec ({@code describe(Io io, C c)}, {@link CodecFields}): every top-level
+     * statement goes through {@code io}, the write-only code inside {@code io.derive} or {@code io.oneWay}.
+     */
+    final boolean codec;
+    /** The rules (as JSON) a codec writes through {@code io.field}: the write-only code leaves them out. */
+    final Set<String> suppressed = new java.util.HashSet<>();
+
     private CodeBlock.Builder b = CodeBlock.builder();
     private int vars;
 
     WindowWire(Comp c, Window window, boolean exposed, Set<String> transformed, Map<String, String> sharedOwners) {
         this.c = c;
+        this.codec = !exposed;
         this.window = window;
         this.exposed = exposed;
         this.transformed = transformed;
@@ -82,11 +91,11 @@ final class WindowWire {
             // BDS of these protocols does not send the component (server only, or it rejects it): leave it out, say so.
             // Server only in every protocol, it is no error to use: nothing to report
             if (w.absent()) {
-                b.addStatement("ctx.drop($L, $S)", name(), "does not exist in this Bedrock version");
+                b.addStatement("$L.drop($L, $S)", ctxVar(), name(), "does not exist in this Bedrock version");
             } else if (c.serverOnly != null && !c.serverOnly.bounded()) {
                 b.add("// server only: BDS sends nothing to clients\n");
             } else {
-                b.addStatement("ctx.drop($L, $S)", name(), "is not sent to clients (BDS: " + w.status() + ")");
+                b.addStatement("$L.drop($L, $S)", ctxVar(), name(), "is not sent to clients (BDS: " + w.status() + ")");
             }
             return b.build();
         }
@@ -97,19 +106,33 @@ final class WindowWire {
             for (Map.Entry<String, String> e : w.constants().entrySet()) {
                 String path = strip(e.getKey());
                 if (!path.contains("[]") && transformed.stream().noneMatch(leaf -> path.equals(leaf) || path.startsWith(leaf + "."))) {
-                    put("out", path, literal(e.getValue()));
+                    if (codec && shared("out", path) == null) {
+                        b.addStatement("io.constant($S, $L)", path, literal(e.getValue()));
+                    } else if (codec) {
+                        b.addStatement("io.derive((ctx, out) -> $L)", putCode("out", path, literal(e.getValue())));
+                    } else {
+                        put("out", path, literal(e.getValue()));
+                    }
                 }
             }
         }
         if (c.transform != null) {
-            transformCall(c.transform, "out", "c");
+            if (codec) {
+                CodecFields.transform(this, c.transform, "");
+            } else {
+                transformCall(c.transform, "out", "c");
+            }
             return b.build();
         }
         if (w == null) {
-            b.addStatement("ctx.drop($L, $S)", name(), "has no known wire mapping");
+            b.addStatement("$L.drop($L, $S)", ctxVar(), name(), "has no known wire mapping");
             return b.build();
         }
-        fields(c.root, "c", "out", "");
+        if (codec) {
+            CodecFields.fields(this, c.root);
+        } else {
+            fields(c.root, "c", "out", "");
+        }
         return b.build();
     }
 
@@ -149,8 +172,64 @@ final class WindowWire {
         return CodeBlock.of("$T.NAME", ApiSource.className(c));
     }
 
+    /** What a top-level report goes through: {@code io} in a codec. */
+    String ctxVar() {
+        return codec ? "io" : "ctx";
+    }
+
+    Window window() {
+        return window;
+    }
+
+    /** The code of one field as the write-only encoder has it, without {@link #suppressed}. */
+    CodeBlock fieldCode(Field f) {
+        CodeBlock.Builder all = b;
+        b = CodeBlock.builder();
+        field(f, "c", "out", "");
+        CodeBlock code = b.build();
+        b = all;
+        return code;
+    }
+
+    /** The code of the generic fields of the root's holder rules and transforms, as the write-only encoder has it. */
+    CodeBlock code(java.util.function.Consumer<CodeBlock.Builder> body) {
+        CodeBlock.Builder all = b;
+        b = CodeBlock.builder();
+        body.accept(b);
+        CodeBlock code = b.build();
+        b = all;
+        return code;
+    }
+
+    /** Whether the generic encoding skips the field at this level (a transform, a holder descriptor, or held leaves). */
+    boolean skipped(ObjType o, Field f) {
+        Set<String> held = new TreeSet<>();
+        for (Field x : o.fields) {
+            for (Rule r : rules(x)) {
+                if (r instanceof Descriptor d && d.writesHolder()) {
+                    d.leaves().forEach(leaf -> held.add(strip(leaf)));
+                }
+            }
+        }
+        return f.transform != null || WireRules.writesHolder(window, f) || writesOnly(f, held);
+    }
+
+    /** The holder descriptor rules of a field, written from the record that holds it. */
+    void holderRules(Field f) {
+        for (Rule r : rules(f)) {
+            if (r instanceof Descriptor d && d.writesHolder()) {
+                r.emit(new LeafEmitter(this, f, f.type, CodeBlock.of("$N", "c"), "out", relative(strip(r.wire), ""), false));
+            }
+        }
+    }
+
+    /** @return the owner of a leaf several components write, or null */
+    String sharedOwner(String path) {
+        return shared("out", path);
+    }
+
     /** A call of a hand transform; it checks the protocol itself where BDS builds differ. */
-    private void transformCall(String transform, String node, String value) {
+    void transformCall(String transform, String node, String value) {
         b.addStatement("$T.$N(ctx, $N, $N)", TRANSFORMS, transform, node, value);
     }
 
@@ -371,7 +450,9 @@ final class WindowWire {
                 continue;
             }
             mapped = true;
-            value(f, r, var, node, prefix, wire);
+            if (!suppressed.contains(r.toString())) {
+                value(f, r, var, node, prefix, wire);
+            }
         }
         if (f.type instanceof ObjRef r) {
             fields(r.wire(), var, node, prefix);

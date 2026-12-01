@@ -107,7 +107,7 @@ public final class Transforms {
      * The voxel shape names BDS 1.26.70.26 takes, as its content log states it for a name it rejects
      * ({@code data/bds/1.26.70.26/spec}: "expected string to match the ... regex").
      */
-    private static final Pattern VOXEL_SHAPE_NAME = Pattern.compile("^(?:minecraft:empty|minecraft:unit_cube|(?!minecraft:)[a-z0-9].*[a-z0-9])$");
+    static final Pattern VOXEL_SHAPE_NAME = Pattern.compile("^(?:minecraft:empty|minecraft:unit_cube|(?!minecraft:)[a-z0-9].*[a-z0-9])$");
 
     /**
      * The experiment toggles the output of the hand transforms depends on in a version, besides the experiment overlays of
@@ -152,87 +152,8 @@ public final class Transforms {
      * BDS sends it with the experiment.
      */
     public static void collisionBox(@NonNull WireContext ctx, @NonNull WireNode out, @NonNull CollisionBox c) {
-        boolean newer = ctx.protocol() >= ComponentIndex.V26_70;
-        boolean voxelShapes = newer && ctx.experiment(VOXEL_SHAPES);
-        if (c.shape() != null) {
-            if (!voxelShapes) {
-                ctx.drop(CollisionBox.NAME, "shape " + c.shape() + " needs the experiment " + VOXEL_SHAPES + " and Bedrock 26.70 (BDS rejects a voxel shape name without them)");
-                return;
-            }
-            if (!VOXEL_SHAPE_NAME.matcher(c.shape()).matches()) {
-                ctx.drop(CollisionBox.NAME, "shape " + c.shape() + " is no voxel shape name BDS takes (" + VOXEL_SHAPE_NAME.pattern() + ")");
-                return;
-            }
-            out.put("minecraft:collision_box.boxes", Wire.EMPTY_LIST);
-            out.put("minecraft:collision_box.enabled", (byte) 1);
-            out.put("minecraft:collision_box.shape", c.shape());
-            out.put("minecraft:collision_box.useVoxelShapes", (byte) 1);
-            return;
-        }
-        List<CollisionBox.Entry> corners = c.boxes().stream().filter(box -> box.min() != null || box.max() != null).toList();
-        if (!corners.isEmpty()) {
-            if (ctx.protocol() < ComponentIndex.V26_60) {
-                ctx.drop(CollisionBox.NAME, "boxes of min and max need Bedrock 26.60 (give origin and size)");
-                return;
-            }
-            if (!newer && !ctx.experiment(UPCOMING_CREATOR_FEATURES)) {
-                ctx.drop(CollisionBox.NAME, "boxes of min and max need the experiment " + UPCOMING_CREATOR_FEATURES + " in Bedrock 26.60 (BDS rejects them without it)");
-                return;
-            }
-            for (CollisionBox.Entry box : corners) {
-                for (Vector3f corner : new Vector3f[] {box.min(), box.max()}) {
-                    if (corner != null && !insideBoxLimit(corner)) {
-                        ctx.drop(CollisionBox.NAME, "box corner " + corner + " is outside (0, 0, 0) to " + BOX_LIMIT + " (BDS rejects it)");
-                        return;
-                    }
-                }
-            }
-        }
-        if (c.enabled() != null) {
-            out.put("minecraft:collision_box.boxes", Wire.EMPTY_LIST);
-            out.put("minecraft:collision_box.enabled", Wire.bool(c.enabled()));
-        } else {
-            boolean mirrorX = ctx.protocol() >= ComponentIndex.V26_60;
-            out.put("minecraft:collision_box.enabled", (byte) 1);
-            out.list("minecraft:collision_box.boxes");
-            for (CollisionBox.Entry box : c.boxes()) {
-                WireNode b = out.element("minecraft:collision_box.boxes");
-                float x1, x2, y1, y2, z1, z2;
-                if (box.min() != null || box.max() != null) {
-                    Vector3f min = box.min() == null ? BOX_MIN : box.min();
-                    Vector3f max = box.max() == null ? BOX_MAX : box.max();
-                    x1 = min.getX();
-                    x2 = max.getX();
-                    y1 = min.getY();
-                    y2 = max.getY();
-                    z1 = min.getZ();
-                    z2 = max.getZ();
-                } else {
-                    Vector3f origin = box.origin() == null ? BOX_ORIGIN : box.origin();
-                    Vector3f size = box.size() == null ? BOX_SIZE : box.size();
-                    x1 = mirrorX ? 8f - origin.getX() - size.getX() : 8f + origin.getX();
-                    x2 = x1 + size.getX();
-                    y1 = origin.getY();
-                    y2 = origin.getY() + size.getY();
-                    z1 = 8f + origin.getZ();
-                    z2 = z1 + size.getZ();
-                }
-                b.put("minX", Math.min(x1, x2)).put("maxX", Math.max(x1, x2));
-                b.put("minY", Math.min(y1, y2)).put("maxY", Math.max(y1, y2));
-                b.put("minZ", Math.min(z1, z2)).put("maxZ", Math.max(z1, z2));
-            }
-        }
-        if (newer) {
-            boolean emptyList = c.enabled() == null && c.boxes().isEmpty();
-            out.put("minecraft:collision_box.shape", "");
-            out.put("minecraft:collision_box.useVoxelShapes", (byte) (voxelShapes && !emptyList ? 1 : 0));
-        }
-    }
-
-    /** Whether a {@code min} or {@code max} is inside 0 to {@link #BOX_LIMIT} on every axis. */
-    private static boolean insideBoxLimit(@NonNull Vector3f corner) {
-        return corner.getX() >= 0 && corner.getY() >= 0 && corner.getZ() >= 0
-            && corner.getX() <= BOX_LIMIT.getX() && corner.getY() <= BOX_LIMIT.getY() && corner.getZ() <= BOX_LIMIT.getZ();
+        // Moved to its codec (HandCodecs#collisionBox); kept as the write-only entry of the tests
+        HandCodecs.collisionBox(new WireWriter(ctx, out, CollisionBox.NAME), c, CollisionBox.builder());
     }
 
     // ---- geometry ----------------------------------------------------------------------------------------------------
@@ -628,44 +549,8 @@ public final class Transforms {
      * Paletter, with a warning.
      */
     public static void itemDescriptorList(@NonNull WireContext ctx, @NonNull WireNode out, @NonNull Repairable c) {
-        boolean molangCompound = ctx.protocol() < ComponentIndex.V26_40;
-        out.list("minecraft:repairable.repair_items");
-        for (Repairable.RepairItems entry : c.repairItems()) {
-            List<String> items = entry.items() instanceof ItemsOrTags.Items list ? list.value() : List.of();
-            for (String item : items) {
-                if (!ctx.registry().itemExists(item)) {
-                    ctx.changed(Repairable.NAME, "repair item " + item + " is not an item of this version; sent anyway, as BDS does");
-                }
-            }
-            WireNode e = out.element("minecraft:repairable.repair_items");
-            e.list("items");
-            for (String item : items) {
-                e.element("items").put("name", item);
-            }
-            if (entry.items() instanceof ItemsOrTags.TagQuery tags) {
-                // The string form is a Molang tag query ({tags}), e.g. query.any_tag('minecraft:planks')
-                e.element("items").put("tags", tags.value());
-            }
-            switch (entry.repairAmount()) {
-                case null -> {
-                }
-                case RepairAmount.Fixed fixed -> e.put("repair_amount", fixed.value());
-                case RepairAmount.Expression expression when expression.value().version() != null
-                    && expression.value().version() > ComponentIndex.molangVersion(null) -> {
-                    ctx.changed(Repairable.NAME, "repair_amount " + expression.value().expression() + ": version " + expression.value().version()
-                        + " is past the newest Molang version " + ComponentIndex.molangVersion(null) + ", which BDS sends as the amount 0.0");
-                    e.put("repair_amount", 0.0f);
-                }
-                case RepairAmount.Expression expression when molangCompound -> {
-                    // version -1 for an empty expression (BDS 1.26.36.1: repair_amount "" and {"expression": "", "version": 1})
-                    Molang molang = expression.value();
-                    int version = molang.expression().isEmpty() ? -1 : molang.version() == null ? 0 : molang.version();
-                    e.child("repair_amount").put("expression", molang.expression()).put("version", (short) version);
-                }
-                case RepairAmount.Expression expression -> e.put("repair_amount", expression.value().expression());
-                default -> throw new IllegalArgumentException(entry.repairAmount().toString());
-            }
-        }
+        // Moved to its codec (HandCodecs#itemDescriptorList)
+        HandCodecs.itemDescriptorList(new WireWriter(ctx, out, Repairable.NAME), c, Repairable.builder());
     }
 
     // ---- formatting_code ---------------------------------------------------------------------------------------------
@@ -769,21 +654,8 @@ public final class Transforms {
      * fitting one field at a time gave conflicting count and table rules for {@code value}.
      */
     public static void destructibleByMining(@NonNull WireContext ctx, @NonNull WireNode out, @NonNull DestructibleByMining c) {
-        float value = Boolean.FALSE.equals(c.enabled()) ? -1f : Boolean.TRUE.equals(c.enabled()) ? 0f : c.secondsToDestroy();
-        out.put("minecraft:destructible_by_mining.value", value);
-        if (c.itemSpecificSpeeds() != null && !c.itemSpecificSpeeds().isEmpty()) {
-            out.list("minecraft:destructible_by_mining.item_specific_speeds");
-            for (DestructibleByMining.ItemSpecificSpeeds speed : c.itemSpecificSpeeds()) {
-                if (speed.item() == null || Wire.namespaced(speed.item()).startsWith("minecraft:") && !ctx.registry().itemExists(speed.item())) {
-                    // BDS keeps the list but drops an entry that names no item ("item": [] in add-on JSON) or a vanilla item
-                    // it does not have ("", "minecraft:paletter_unknown"); a custom item may be registered later
-                    continue;
-                }
-                WireNode e = out.element("minecraft:destructible_by_mining.item_specific_speeds");
-                e.put("destroy_speed", speed.destroySpeed());
-                e.put("item", NbtMap.builder().putString("Name", Wire.namespaced(speed.item())).putShort("Aux", (short) 32767).build());
-            }
-        }
+        // Moved to its codec (HandCodecs#destructibleByMining)
+        HandCodecs.destructibleByMining(new WireWriter(ctx, out, DestructibleByMining.NAME), c, DestructibleByMining.builder());
     }
 
 

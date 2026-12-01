@@ -18,6 +18,11 @@ import dev.opencollab.paletter.data.DataVersion;
 import dev.opencollab.paletter.internal.component.BlockCompiler;
 import dev.opencollab.paletter.internal.component.ItemCompiler;
 import dev.opencollab.paletter.internal.component.WireContext;
+import dev.opencollab.paletter.internal.component.WireReader;
+import dev.opencollab.paletter.internal.component.BlockWire;
+import dev.opencollab.paletter.internal.component.ItemWire;
+import dev.opencollab.paletter.block.component.BlockComponent;
+import dev.opencollab.paletter.item.component.ItemComponent;
 import dev.opencollab.paletter.internal.data.VanillaData;
 import dev.opencollab.paletter.item.CustomItem;
 import dev.opencollab.paletter.tools.model.Fixtures;
@@ -166,6 +171,7 @@ class ComponentConformanceTest {
         VanillaData data = (preview ? withPreviews() : Paletter.bundled()).vanillaData(version);
 
         List<Outcome> outcomes = new ArrayList<>();
+        List<RoundTrip> roundTrips = new ArrayList<>();
         Set<String> components = new TreeSet<>();
         Set<String> compared = new TreeSet<>();
         int rejected = 0;
@@ -194,7 +200,11 @@ class ComponentConformanceTest {
                 outcomes.add(new Outcome(identifier, component, "missing", "BDS neither sent it nor logged an error for it"));
                 continue;
             }
-            outcomes.add(check(identifier, component, block, definition(generator, entry, newerKeys), expected, data, protocol, Set.of()));
+            Outcome outcome = check(identifier, component, block, definition(generator, entry, newerKeys), expected, data, protocol, Set.of());
+            outcomes.add(outcome);
+            if (outcome.status().equals("pass")) {
+                roundTrips.add(roundTrip(identifier, component, block, definition(generator, entry, newerKeys), expected, data, protocol, Set.of()));
+            }
             // The control variant is accepted whatever the component is, so it says nothing of it; the base one sets the component
             String role = entry.has("role") ? entry.get("role").getAsString() : "";
             if (!role.endsWith("control")) {
@@ -231,6 +241,10 @@ class ComponentConformanceTest {
                     continue;
                 }
                 Outcome outcome = check(changed.getKey(), component, block, definition(generator, entry, newerKeys), expected, data, protocol, Set.of(run.getKey()));
+                if (outcome.status().equals("pass")) {
+                    RoundTrip trip = roundTrip(changed.getKey(), component, block, definition(generator, entry, newerKeys), expected, data, protocol, Set.of(run.getKey()));
+                    roundTrips.add(new RoundTrip(trip.identifier() + " (" + run.getKey() + ")", trip.component(), trip.status(), trip.detail()));
+                }
                 outcomes.add(new Outcome(outcome.identifier() + " (" + run.getKey() + ")", outcome.component(), outcome.status(), outcome.detail()));
                 experimentVariants++;
                 if (!entry.get("role").getAsString().endsWith("control")) {
@@ -279,6 +293,7 @@ class ComponentConformanceTest {
                 report.append("- `").append(o.identifier()).append("` ").append(o.status()).append(": ").append(o.detail()).append('\n');
             }
         }
+        writeRoundTrips(protocol, roundTrips);
         Path out = ROOT.resolve("tools/build/reports/component-conformance-" + protocol + ".md");
         Files.createDirectories(out.getParent());
         Files.writeString(out, report.toString(), StandardCharsets.UTF_8);
@@ -384,6 +399,80 @@ private static void checkRetirements(JsonObject mappings, Set<String> compared) 
             }
         }
         return definition;
+    }
+
+    /** A passing variant read back through its component's codec and written again: {@code symmetric}, {@code asymmetric} or {@code n/a}. */
+    record RoundTrip(String identifier, String component, String status, String detail) {
+    }
+
+    /**
+     * Wire -> value -> wire: the variant's component read from what BDS sent ({@code WireReader}), put in place of the bound
+     * one, compiled again and compared with what BDS sent. Components outside the item components and block components (traits,
+     * descriptions, permutations, states) are {@code n/a}.
+     */
+    private static RoundTrip roundTrip(String identifier, String componentId, boolean block, JsonObject definition, NbtMap expected,
+                                       VanillaData data, int protocol, Set<String> experiments) {
+        String id = componentId.contains("@") ? componentId.substring(0, componentId.indexOf('@')) : componentId;
+        String name = id.substring(id.indexOf(':') + 1);
+        PaletteReportBuilder report = new PaletteReportBuilder();
+        WireContext ctx = WireContext.of(data, report, "roundtrip").experiments(experiments);
+        WireReader reader;
+        NbtMap actual;
+        try {
+            if (block) {
+                CustomBlock custom = ApiBinder.block(definition, protocol);
+                if (custom.components().stream().noneMatch(c -> c.name().equals(name))) {
+                    return new RoundTrip(identifier, componentId, "n/a", "");
+                }
+                reader = new WireReader(ctx.subject(custom.identifier()), expected.getCompound("components"));
+                BlockComponent read = BlockWire.read(name, reader);
+                if (read == null) {
+                    return new RoundTrip(identifier, componentId, "asymmetric", "not read: " + reader.unrecoverable());
+                }
+                actual = withoutBlockId(BlockCompiler.propertyData(custom.toBuilder().component(read).build(), 10000, ctx));
+            } else {
+                CustomItem custom = ApiBinder.item(definition, protocol);
+                if (custom.components().stream().noneMatch(c -> c.name().equals(name))) {
+                    return new RoundTrip(identifier, componentId, "n/a", "");
+                }
+                reader = new WireReader(ctx.subject(custom.identifier()), expected);
+                ItemComponent read = ItemWire.read(name, reader);
+                if (read == null) {
+                    return new RoundTrip(identifier, componentId, "asymmetric", "not read: " + reader.unrecoverable());
+                }
+                List<ItemComponent> components = new ArrayList<>(custom.components());
+                components.replaceAll(c -> c.name().equals(name) ? read : c);
+                actual = ItemCompiler.componentData(custom.identifier(), 0, components, custom.menuCategory(), ctx).getCompound("components");
+            }
+        } catch (RuntimeException e) {
+            return new RoundTrip(identifier, componentId, "asymmetric", "threw " + e);
+        }
+        if (actual.equals(expected)) {
+            return new RoundTrip(identifier, componentId, "symmetric", "");
+        }
+        return new RoundTrip(identifier, componentId, "asymmetric", diff(expected, actual)
+            + (reader.unrecoverable().isEmpty() ? "" : " unrecoverable: " + reader.unrecoverable()));
+    }
+
+    /** The round trips of a capture, per component, to {@code build/reports/component-roundtrip-<protocol>.md}; not a failure (prototype). */
+    private static void writeRoundTrips(int protocol, List<RoundTrip> trips) throws IOException {
+        Map<String, int[]> per = new TreeMap<>();
+        for (RoundTrip t : trips) {
+            per.computeIfAbsent(t.component(), k -> new int[3])[List.of("symmetric", "asymmetric", "n/a").indexOf(t.status())]++;
+        }
+        StringBuilder report = new StringBuilder("# Component round trips (wire -> value -> wire), protocol " + protocol
+            + "\n\n| component | symmetric | asymmetric | n/a |\n|---|---|---|---|\n");
+        per.forEach((c, n) -> report.append("| `").append(c).append("` | ").append(n[0]).append(" | ").append(n[1]).append(" | ")
+            .append(n[2]).append(" |\n"));
+        report.append("\n## Asymmetric\n\n");
+        for (RoundTrip t : trips) {
+            if (t.status().equals("asymmetric")) {
+                report.append("- `").append(t.identifier()).append("` ").append(t.component()).append(": ").append(t.detail()).append("\n");
+            }
+        }
+        Path out = ROOT.resolve("tools/build/reports/component-roundtrip-" + protocol + ".md");
+        Files.createDirectories(out.getParent());
+        Files.writeString(out, report.toString(), StandardCharsets.UTF_8);
     }
 
     private static Outcome check(String identifier, String componentId, boolean block, JsonObject definition, NbtMap expected, VanillaData data,
