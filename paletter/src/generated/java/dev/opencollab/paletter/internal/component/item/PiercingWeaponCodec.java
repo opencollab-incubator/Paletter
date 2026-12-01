@@ -32,12 +32,8 @@ public final class PiercingWeaponCodec {
         ops.field("minecraft:piercing_weapon.creative_reach.max", Codec.FLOAT, creativeReach, PiercingWeapon.CreativeReach::max, creativeReachBuilder::max);
         ops.field("minecraft:piercing_weapon.creative_reach.min", Codec.FLOAT, creativeReach, PiercingWeapon.CreativeReach::min, creativeReachBuilder::min);
         ops.object(creativeReachMark, creativeReachBuilder::build, b::creativeReach);
-        ops.derived((ctx, out) -> {
-            if (c.creativeReach() == null) {
-                out.remove("minecraft:piercing_weapon.creative_reach.max");
-                out.remove("minecraft:piercing_weapon.creative_reach.min");
-            }
-        });
+        ops.absent("minecraft:piercing_weapon.creative_reach.max", null, c, PiercingWeapon::creativeReach);
+        ops.absent("minecraft:piercing_weapon.creative_reach.min", null, c, PiercingWeapon::creativeReach);
         ops.field("minecraft:piercing_weapon.hitbox_margin", Codec.FLOAT, c, PiercingWeapon::hitboxMargin, b::hitboxMargin);
         PiercingWeapon.Reach reach = c == null ? null : c.reach();
         PiercingWeapon.Reach.Builder reachBuilder = PiercingWeapon.Reach.builder();

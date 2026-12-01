@@ -8,8 +8,8 @@ import static dev.opencollab.paletter.internal.component.Condition.*;
 
 import dev.opencollab.paletter.internal.component.Codec;
 import dev.opencollab.paletter.internal.component.Ops;
-import dev.opencollab.paletter.internal.component.Wire;
 import dev.opencollab.paletter.item.component.Digger;
+import java.util.Objects;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
@@ -32,17 +32,11 @@ public final class DiggerCodec {
             Digger.Block c3 = x1 == null ? null : x1.block();
             Digger.Block.Builder b4 = Digger.Block.builder();
             int m5 = e0.mark();
+            e0.encoded("block.name", Codec.STRING, c3, x -> Objects.requireNonNullElse(x.name(), ""));
+            e0.encoded("block.states", Codec.BLOCK_STATES, c3, x -> x.states());
+            e0.encoded("block.tags", Codec.STRING, c3, x -> Objects.requireNonNullElse(x.tags(), ""));
+            e0.notDecoded("destroy_speeds[].block.states");
             e0.object(m5, b4::build, b2::block);
-            e0.encodeOnly("destroy_speeds[].block", (ctx, out) -> {
-                Digger.Block v6 = x1.block();
-                out.remove("block.states.candles");
-                out.remove("block.states.lever_direction");
-                out.remove("block.states.lit");
-                out.remove("block.states.minecraft:cardinal_direction");
-                out.remove("block.states.open_bit");
-                out.remove("block.states.pillar_axis");
-                Wire.blockDescriptor(ctx, out, "block", v6.name(), v6.states(), v6.tags());
-            });
             e0.field("speed", Codec.INT, x1, Digger.DestroySpeeds::speed, b2::speed);
             return e0.build(x1, b2::build);
         });

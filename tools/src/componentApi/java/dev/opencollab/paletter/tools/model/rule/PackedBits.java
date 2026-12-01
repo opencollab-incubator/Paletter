@@ -118,15 +118,6 @@ public final class PackedBits extends Rule {
     }
 
     @Override
-    public void emit(Emitter e) {
-        String bits = e.local("bits");
-        String written = e.local("n");
-        e.code().addStatement("int $N = $L instanceof $T $N ? $N.intValue() : $L", bits, e.leaf(), Number.class, written, written, base);
-        e.code().addStatement(inverted ? "$N = !$L ? $N | $L : $N & ~$L" : "$N = $L ? $N | $L : $N & ~$L", bits, e.value(), bits, mask, bits, mask);
-        e.put(e.fromNumber(nbt, CodeBlock.of("$N", bits)));
-    }
-
-    @Override
     String evaluate(JsonPrimitive p) {
         return p.isBoolean() ? typed(with(p.getAsBoolean()), nbt) : null;
     }

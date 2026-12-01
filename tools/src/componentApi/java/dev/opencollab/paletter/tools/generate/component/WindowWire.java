@@ -60,11 +60,6 @@ final class WindowWire {
     /** The owning component of each leaf several components of the kind write ({@link SharedLeaves}). */
     private final Map<String, String> sharedOwners;
 
-    /**
-     * Whether the window is the body of a codec ({@code describe(Ops ops, C c)}, {@link CodecFields}): every top-level
-     * statement goes through {@code ops}, the write-only code inside {@code ops.derived} or {@code ops.encodeOnly}.
-     */
-    final boolean codec;
     /** The rules (as JSON) a codec writes through {@code ops.field}: the write-only code leaves them out. */
     final Set<String> suppressed = new java.util.HashSet<>();
     /** The list fields a codec describes through {@code ops.list}: the write-only code leaves their elements out. */
@@ -100,7 +95,6 @@ final class WindowWire {
 
     WindowWire(Comp c, Window window, boolean exposed, Set<String> transformed, Map<String, String> sharedOwners) {
         this.c = c;
-        this.codec = !exposed;
         this.window = window;
         this.exposed = exposed;
         this.transformed = transformed;
@@ -111,67 +105,54 @@ final class WindowWire {
         }
     }
 
-    /** @return the code of the window's encoder; for a codec its {@link #units} too */
+    /** @return the code of the window's codec; its {@link #units} too */
     CodeBlock body() {
-        CodeBlock code = bodyCode();
-        if (!codec) {
-            return code;
-        }
+        bodyCode();
         cut();
         return CodeBlock.join(units.stream().map(Unit::code).toList(), "");
     }
 
-    private CodeBlock bodyCode() {
+    private void bodyCode() {
         Window w = window;
         if (w != null && !w.sent()) {
             // BDS of these protocols does not send the component (server only, or it rejects it): leave it out, say so.
             // Server only in every protocol, it is no error to use: nothing to report
             if (w.absent()) {
-                b.addStatement("$L.drop($L, $S)", ctxVar(), name(), "does not exist in this Bedrock version");
+                b.addStatement("ops.drop($L, $S)", name(), "does not exist in this Bedrock version");
             } else if (c.serverOnly != null && !c.serverOnly.bounded()) {
                 b.add("// server only: BDS sends nothing to clients\n");
             } else {
-                b.addStatement("$L.drop($L, $S)", ctxVar(), name(), "is not sent to clients (BDS: " + w.status() + ")");
+                b.addStatement("ops.drop($L, $S)", name(), "is not sent to clients (BDS: " + w.status() + ")");
             }
-            return b.build();
+            return;
         }
         if (exposed && w != null) {
             absentObject(w);
+            cut();
         }
         if (w != null) {
             for (Map.Entry<String, String> e : w.constants().entrySet()) {
                 String path = strip(e.getKey());
                 if (!path.contains("[]") && transformed.stream().noneMatch(leaf -> path.equals(leaf) || path.startsWith(leaf + "."))) {
-                    if (codec && shared("out", path) == null) {
+                    if (shared("out", path) == null) {
                         b.addStatement("ops.constant($S, $L)", path, literal(e.getValue()));
-                        cut();
-                    } else if (codec) {
-                        b.addStatement("ops.derived((ctx, out) -> $L)", putCode("out", path, literal(e.getValue())));
-                        cut();
                     } else {
-                        put("out", path, literal(e.getValue()));
+                        b.addStatement("ops.encoded($T.$N, $S, $T.constant($L), c, x -> x)", ComponentWire.IO.nestedClass("Share"),
+                            shared("out", path).equals(c.id) ? "OWN" : "UNOWNED", path, CodecFields.CODEC, literal(e.getValue()));
                     }
+                    cut();
                 }
             }
         }
         if (c.transform != null) {
-            if (codec) {
-                CodecFields.transform(this, c.transform, "");
-            } else {
-                transformCall(c.transform, "out", "c");
-            }
-            return b.build();
+            CodecFields.transform(this, c.transform);
+            return;
         }
         if (w == null) {
-            b.addStatement("$L.drop($L, $S)", ctxVar(), name(), "has no known wire mapping");
-            return b.build();
+            b.addStatement("ops.drop($L, $S)", name(), "has no known wire mapping");
+            return;
         }
-        if (codec) {
-            CodecFields.fields(this, c.root);
-        } else {
-            fields(c.root, "c", "out", "");
-        }
-        return b.build();
+        CodecFields.fields(this, c.root);
     }
 
     /**
@@ -193,15 +174,11 @@ final class WindowWire {
                 });
             }
         }
-        b.beginControlFlow("if (c == null)");
-        absent.forEach((path, value) -> {
-            if (value.equals("omitted")) {
-                b.addStatement("out.remove($S)", path);
-            } else {
-                put("out", path, literal(value));
-            }
-        });
-        b.addStatement("return");
+        // encoding a definition without it: what BDS sent then, and nothing more
+        b.beginControlFlow("if (ops.encoding() && c == null)");
+        absent.forEach((path, value) -> b.addStatement("ops.constant($S, $L)", path,
+            value.equals("omitted") ? CodeBlock.of("$T.REMOVE", CodecFields.CODEC) : literal(value)));
+        b.addStatement("return null");
         b.endControlFlow();
     }
 
@@ -210,28 +187,8 @@ final class WindowWire {
         return CodeBlock.of("$T.NAME", ApiSource.className(c));
     }
 
-    /** What a top-level report goes through: {@code ops} in a codec. */
-    String ctxVar() {
-        return codec ? "ops" : "ctx";
-    }
-
     Window window() {
         return window;
-    }
-
-    /** The code of one field as the write-only encoder has it, without {@link #suppressed}. */
-    CodeBlock fieldCode(Field f) {
-        return fieldCode(f, "c", "");
-    }
-
-    /** {@link #fieldCode(Field)} of a field of the record {@code value}, at the wire prefix of its node ({@code a.list[]}). */
-    CodeBlock fieldCode(Field f, String value, String prefix) {
-        CodeBlock.Builder all = b;
-        b = CodeBlock.builder();
-        field(f, value, "out", prefix);
-        CodeBlock code = b.build();
-        b = all;
-        return code;
     }
 
     /** The code of the generic fields of the root's holder rules and transforms, as the write-only encoder has it. */
@@ -257,49 +214,72 @@ final class WindowWire {
         return f.transform != null || WireRules.writesHolder(window, f) || writesOnly(f, held);
     }
 
-    /** The holder descriptor rules of a field, written from the record that holds it. */
-    void holderRules(Field f) {
-        holderRules(f, "c", "");
-    }
-
-    void holderRules(Field f, String value, String prefix) {
-        for (Rule r : rules(f)) {
-            if (r instanceof Descriptor d && d.writesHolder()) {
-                r.emit(new LeafEmitter(this, f, f.type, CodeBlock.of("$N", value), "out", relative(strip(r.wire), prefix), false));
-            }
-        }
-    }
-
     /** Whether the write-only code writes a constant rule of the field: what its presence switches on, where no field owns the leaf. */
     boolean presenceConstant(Field f, String wire, String prefix) {
         return (f.form != null || !owned.contains(wire)) && placeable(wire, prefix);
     }
 
-    /** The leaves BDS sends for a scalar field that is not set, relative to the prefix: the literal, or null to leave it out. */
+    /**
+     * The leaves BDS sends for a field that is not set, relative to the prefix: the literal, or null to leave it out. An
+     * object's are its own and its fields'; a leaf another field owns is that field's business.
+     */
     Map<String, CodeBlock> absentLeaves(Field f, String prefix) {
         Map<String, CodeBlock> leaves = new LinkedHashMap<>();
+        absentLeaves(f, f, prefix, leaves);
+        return leaves;
+    }
+
+    private void absentLeaves(Field subject, Field f, String prefix, Map<String, CodeBlock> leaves) {
         for (Map.Entry<String, String> e : WireRules.whenAbsent(window, f).entrySet()) {
             String wire = strip(e.getKey());
             Field owner = ownerOf.get(wire);
-            if (owner != null && !within(owner, f) || !placeable(wire, prefix) || leaves.containsKey(relative(wire, prefix))) {
+            if (owner != null && !within(owner, subject) || !placeable(wire, prefix) || leaves.containsKey(relative(wire, prefix))) {
                 continue;
             }
             leaves.put(relative(wire, prefix), e.getValue().equals("omitted") ? null : literal(e.getValue()));
         }
-        return leaves;
+        if (f.type instanceof ObjRef r) {
+            for (Field child : r.wire().fields) {
+                if (child.transform == null && !WireRules.writesHolder(window, child)) {
+                    absentLeaves(subject, child, prefix, leaves);
+                }
+            }
+        }
     }
 
-    /** Whether the field writes something when it is set: a value rule, a constant it switches on. */
-    boolean unmappedReported(Field f) {
+    /**
+     * When a set field has no leaf in this window, which is reported ({@code ops.drop}): a value other than its default, a
+     * non-empty list, or any value; null where the field writes something (a value rule, a constant it switches on, an
+     * object's fields, a list's elements) or BDS drops it without a word.
+     */
+    CodeBlock unmappedWhen(Field f) {
         List<Rule> rules = rules(f);
-        if (rules.stream().anyMatch(Rule::writesValue) || rules.stream().anyMatch(x -> x instanceof Constant)) {
-            return false;
+        boolean mapped = rules.stream().anyMatch(Rule::writesValue);
+        if (f.type instanceof ObjRef) {
+            return null;
+        }
+        if (f.type instanceof ListOf l && l.element() instanceof ObjRef r) {
+            return mapped || listed.contains(f.path) || listPath(r.wire(), "") != null ? null
+                : CodeBlock.of("x -> x.$N() != null && !x.$N().isEmpty()", f.java, f.java);
+        }
+        if (mapped || rules.stream().anyMatch(x -> x instanceof Constant)) {
+            return null;
         }
         JsonObject m = WireRules.mappingOf(window, f);
-        return m == null || !m.get("status").getAsString().equals("dropped");
+        if (m != null && m.get("status").getAsString().equals("dropped")) {
+            return null;
+        }
+        boolean nullable = ApiSource.nullable(f);
+        if (f.defaultValue != null) {
+            CodeBlock literal = ApiSource.literal(c, f.type, f.defaultValue);
+            CodeBlock differs = ApiSource.primitive(f) ? CodeBlock.of("x.$N() != $L", f.java, literal)
+                : CodeBlock.of("!$T.equals(x.$N(), $L)", Objects.class, f.java, literal);
+            return nullable ? CodeBlock.of("x -> x.$N() != null && $L", f.java, differs) : CodeBlock.of("x -> $L", differs);
+        }
+        return nullable ? CodeBlock.of("x -> x.$N() != null", f.java) : CodeBlock.of("x -> true");
     }
 
-    /** The report of {@link #unmapped}: {@code does not exist in this Bedrock version} or {@code has no known wire mapping}. */
+    /** The report of {@link #unmappedWhen}: {@code does not exist in this Bedrock version} or {@code has no known wire mapping}. */
     String unmappedMessage(Field f) {
         JsonObject mapping = WireRules.mappingOf(window, f);
         String json = f.json == null ? f.java : f.path;
@@ -311,11 +291,6 @@ final class WindowWire {
     /** @return the owner of a leaf several components write, or null */
     String sharedOwner(String path) {
         return shared("out", path);
-    }
-
-    /** A call of a hand transform; it checks the protocol itself where BDS builds differ. */
-    void transformCall(String transform, String node, String value) {
-        b.addStatement("$T.$N(ctx, $N, $N)", TRANSFORMS, transform, node, value);
     }
 
     /**
@@ -406,7 +381,7 @@ final class WindowWire {
         return c.id;
     }
 
-    /** The code being written; a {@link LeafEmitter} adds to it. */
+    /** The code being written. */
     CodeBlock.Builder code() {
         return b;
     }
@@ -418,194 +393,10 @@ final class WindowWire {
 
     // ---- Fields ------------------------------------------------------------------------------------------------------
 
-    /**
-     * @param value the Java expression of the record holding the fields
-     * @param node the node variable leaves are written to
-     * @param prefix the generic wire path of that node ("" or {@code ...list[]})
-     */
-    private void fields(ObjType o, String value, String node, String prefix) {
-        // The leaves a descriptor written from the holder writes: the fields that only write those need no code of their own
-        Set<String> held = new TreeSet<>();
-        for (Field f : o.fields) {
-            for (Rule r : rules(f)) {
-                if (r instanceof Descriptor d && d.writesHolder()) {
-                    d.leaves().forEach(leaf -> held.add(strip(leaf)));
-                }
-            }
-        }
-        for (Field f : o.fields) {
-            if (f.transform == null && !WireRules.writesHolder(window, f) && !writesOnly(f, held)) {
-                if (f.type instanceof ApiModel.UnionRef) {
-                    throw new GenerationException(c.id + " " + f.path + " takes several forms; name a hand transform for it in HandTransforms");
-                }
-                field(f, value, node, prefix);
-            }
-        }
-        // Written from the holder last, in field order: they see what the generic rules of their siblings wrote
-        Set<String> transformsCalled = new LinkedHashSet<>();
-        for (Field f : o.fields) {
-            // a hand codec of a codec is called by the codec (CodecFields), not by the write-only code
-            if (f.transform != null && !(codec && HandTransforms.CODECS.containsKey(f.transform)) && transformsCalled.add(f.transform)) {
-                transformCall(f.transform, node, value);
-            }
-            for (Rule r : rules(f)) {
-                if (r instanceof Descriptor d && d.writesHolder()) {
-                    r.emit(new LeafEmitter(this, f, f.type, CodeBlock.of("$N", value), node, relative(strip(r.wire), prefix), false));
-                }
-            }
-        }
-    }
-
     /** Whether the field's value rules write nothing but the leaves. */
     private boolean writesOnly(Field f, Set<String> leaves) {
         List<Rule> written = rules(f).stream().filter(Rule::writesValue).toList();
         return !written.isEmpty() && written.stream().allMatch(r -> leaves.contains(strip(r.wire)));
-    }
-
-    private void field(Field f, String owner, String node, String prefix) {
-        boolean nullable = ApiSource.nullable(f);
-        String read = owner + "." + f.java + "()";
-        CodeBlock.Builder all = b;
-        int start = vars;
-        String var = "v" + (vars++);
-        CodeBlock present = presentBlock(f, var, node, prefix);
-        // A read used once is written where it is used; one not used at all is not made
-        long uses = Pattern.compile("\\b" + var + "\\b").matcher(present.toString()).results().count();
-        boolean inline = uses == 0 || uses == 1 && !nullable;
-        if (inline) {
-            vars = start;
-            present = presentBlock(f, read, node, prefix);
-        }
-        b = CodeBlock.builder();
-        if (nullable && f.nullAs != null) {
-            nullAsLines(f, node, prefix);
-        } else if (nullable) {
-            absentLines(f, f, node, prefix, new TreeSet<>());
-        }
-        CodeBlock absent = b.build();
-        b = all;
-        if (present.isEmpty() && absent.isEmpty()) {
-            vars = start;
-            return; // the field writes nothing in this window
-        }
-        if (!inline) {
-            b.addStatement("$T $N = $L", ApiSource.typeName(c, f.type, nullable), var, read);
-        }
-        if (nullable && present.isEmpty()) {
-            b.beginControlFlow("if ($L == null)", read);
-            b.add(absent);
-            b.endControlFlow();
-            return;
-        }
-        if (nullable) {
-            b.beginControlFlow("if ($L != null)", inline ? read : var);
-        }
-        b.add(present);
-        if (nullable) {
-            if (!absent.isEmpty()) {
-                b.nextControlFlow("else");
-                b.add(absent);
-            }
-            b.endControlFlow();
-        }
-    }
-
-    private CodeBlock presentBlock(Field f, String var, String node, String prefix) {
-        CodeBlock.Builder all = b;
-        b = CodeBlock.builder();
-        present(f, var, node, prefix);
-        CodeBlock present = b.build();
-        b = all;
-        return present;
-    }
-
-    private void present(Field f, String var, String node, String prefix) {
-        List<Rule> rules = rules(f);
-        boolean form = f.form != null;
-        boolean mapped = false;
-        for (Rule r : rules) {
-            String wire = strip(r.wire);
-            if (r instanceof Constant) {
-                // what the field's presence switches on, where no other field owns the leaf
-                if ((form || !owned.contains(wire)) && placeable(wire, prefix)) {
-                    r.emit(new LeafEmitter(this, f, f.type, CodeBlock.of("$N", var), node, relative(wire, prefix), false));
-                }
-                continue;
-            }
-            if (!r.writesValue()) {
-                continue;
-            }
-            mapped = true;
-            value(f, r, var, node, prefix, wire);
-        }
-        if (f.type instanceof ObjRef r) {
-            fields(r.wire(), var, node, prefix);
-            return;
-        }
-        if (f.type instanceof ListOf l && l.element() instanceof ObjRef r) {
-            if (listed.contains(f.path)) {
-                return; // the codec's ops.list writes the elements
-            }
-            String list = listPath(r.wire(), prefix);
-            if (list == null) {
-                if (!mapped) {
-                    unmapped(f, var + ".isEmpty()", var, WireRules.mappingOf(window, f));
-                }
-                return;
-            }
-            String rel = relative(list, prefix);
-            String element = "e" + (vars++);
-            String elementNode = "n" + (vars++);
-            b.addStatement("$N.list($S)", node, rel);
-            b.beginControlFlow("for ($T $N : $N)", ApiSource.className(c).nestedClass(r.type().name), element, var);
-            b.addStatement("$T $N = $N.element($S)", WIRE_NODE, elementNode, node, rel);
-            String elementPrefix = list + "[]";
-            for (Map.Entry<String, String> e : window.constants().entrySet()) {
-                String path = strip(e.getKey());
-                if (path.startsWith(elementPrefix + ".") && !path.substring(elementPrefix.length() + 1).contains("[]")) {
-                    put(elementNode, path.substring(elementPrefix.length() + 1), literal(e.getValue()));
-                }
-            }
-            fields(r.wire(), element, elementNode, elementPrefix);
-            b.endControlFlow();
-            return;
-        }
-        if (!mapped && rules.stream().noneMatch(x -> x instanceof Constant)) {
-            JsonObject m = WireRules.mappingOf(window, f);
-            String status = m == null ? "none" : m.get("status").getAsString();
-            if (!status.equals("dropped")) {
-                unmapped(f, null, var, m);
-            }
-        }
-    }
-
-    /**
-     * The report of a field the window cannot send: always for a value without a default, else for a value other than the
-     * default (the default is what the record holds when nothing was set) or a non-empty list.
-     *
-     * @param var     the field's value (a local or the accessor call)
-     * @param mapping the field's mapping in the window, or null
-     */
-    private void unmapped(Field f, String emptyCheck, String var, JsonObject mapping) {
-        String json = f.json == null ? f.java : f.path;
-        // BDS of this window does not know the member (it rejects a definition with it), as opposed to no capture showing it
-        boolean unknown = mapping != null && "rejected".equals(mapping.get("status").getAsString()) && mapping.has("unknownToBds")
-            && mapping.get("unknownToBds").getAsBoolean();
-        String message = json + (unknown ? " does not exist in this Bedrock version" : " has no known wire mapping");
-        CodeBlock condition = null;
-        if (emptyCheck != null) {
-            condition = CodeBlock.of("!$L", emptyCheck);
-        } else if (f.defaultValue != null) {
-            CodeBlock literal = ApiSource.literal(c, f.type, f.defaultValue);
-            condition = ApiSource.primitive(f) ? CodeBlock.of("$L != $L", var, literal) : CodeBlock.of("!$T.equals($L, $L)", Objects.class, var, literal);
-        }
-        if (condition != null) {
-            b.beginControlFlow("if ($L)", condition);
-        }
-        b.addStatement("ctx.drop($L, $S)", name(), message);
-        if (condition != null) {
-            b.endControlFlow();
-        }
     }
 
     /** The wire list a list field's elements go to: the list part of any rule of a field inside the element. */
@@ -645,7 +436,7 @@ final class WindowWire {
         return wires;
     }
 
-    private static boolean placeable(String wire, String prefix) {
+    static boolean placeable(String wire, String prefix) {
         if (!prefix.isEmpty() && !wire.startsWith(prefix + ".")) {
             return false;
         }
@@ -655,86 +446,6 @@ final class WindowWire {
 
     static String relative(String wire, String prefix) {
         return prefix.isEmpty() ? wire : wire.equals(prefix) ? "" : wire.substring(prefix.length() + 1);
-    }
-
-    private void value(Field f, Rule r, String var, String node, String prefix, String wire) {
-        Type t = f.type;
-        CodeBlock expr = CodeBlock.of("$N", var);
-        // A rule of every element of a list leaf (wire ends with []) onto a list of scalars or a vector: the leaf is the list
-        if (r.wholeList() && wire.endsWith("[]") && (t instanceof ListOf l && !(l.element() instanceof ObjRef) || t instanceof Vec3)) {
-            String listWire = wire.substring(0, wire.length() - 2);
-            checkPlaceable(f, listWire, prefix);
-            emit(r, new LeafEmitter(this, f, t, expr, node, relative(listWire, prefix), true));
-            return;
-        }
-        // A list of scalars sent as a list of objects that hold each value under one key ({name})
-        int element = wire.lastIndexOf("[].");
-        if (t instanceof ListOf l && !(l.element() instanceof ObjRef) && r instanceof Identity && element > 0
-            && !wire.substring(element + 3).contains("[]") && !wire.substring(element + 3).contains(".")) {
-            String listWire = wire.substring(0, element);
-            checkPlaceable(f, listWire, prefix);
-            String x = "x" + (vars++);
-            b.addStatement("$N.list($S)", node, relative(listWire, prefix));
-            b.beginControlFlow("for ($T $N : $N)", ApiSource.typeName(c, l.element(), true), x, var);
-            b.addStatement("$N.element($S).put($S, $L)", node, relative(listWire, prefix), wire.substring(element + 3),
-                WireValues.convert(c.id + " " + f.path, l.element(), CodeBlock.of("$N", x), r.nbt));
-            b.endControlFlow();
-            return;
-        }
-        // A map whose keys reach the wire (wire ends with {}): one leaf per entry
-        if (t instanceof MapOf m && wire.endsWith("{}") && r.mapValue()) {
-            String mapWire = wire.substring(0, wire.length() - 2);
-            checkPlaceable(f, mapWire, prefix);
-            if (rules(f).stream().anyMatch(x -> x instanceof EmptyMap && strip(x.wire).equals(mapWire))) {
-                b.beginControlFlow("if ($N.isEmpty())", var);
-                put(node, relative(mapWire, prefix), CodeBlock.of("$T.EMPTY", NBT_MAP));
-                b.endControlFlow();
-            }
-            String e = "x" + (vars++);
-            b.beginControlFlow("for ($T<$T, $T> $N : $N.entrySet())", Map.Entry.class, String.class, ApiSource.typeName(c, m.value(), true), e, var);
-            CodeBlock entry = WireValues.convert(c.id + " " + f.path, m.value(), CodeBlock.of("$N.getValue()", e), r.nbt);
-            b.addStatement("$N.put($S + $N.getKey(), $L)", node, relative(mapWire, prefix) + ".", e,
-                r instanceof Molang ? CodeBlock.of("$T.molang($L)", WIRE, entry) : entry);
-            b.endControlFlow();
-            return;
-        }
-        checkPlaceable(f, wire, prefix);
-        boolean guarded = false;
-        if (r.element != null) {
-            int k = r.element;
-            if (t instanceof Vec3) {
-                expr = CodeBlock.of("$N.$N()", var, List.of("getX", "getY", "getZ").get(k));
-                t = new Scalar(ScalarKind.FLOAT);
-            } else if (t instanceof ListOf l) {
-                b.beginControlFlow("if ($N.size() > $L)", var, k);
-                guarded = true;
-                expr = CodeBlock.of("$N.get($L)", var, k);
-                t = l.element();
-            }
-        }
-        if (r.nbt == null) {
-            throw new GenerationException(c.id + " " + f.path + ": the rule for " + wire + " has no NBT type");
-        }
-        emit(r, new LeafEmitter(this, f, t, expr, node, relative(wire, prefix), false));
-        if (guarded) {
-            b.endControlFlow();
-        }
-    }
-
-    /** A rule's code; for a rule a codec encodes through {@code ops.field} only its checks ({@link Rule#emitChecks}). */
-    private void emit(Rule r, LeafEmitter e) {
-        if (suppressed.contains(r.toString())) {
-            r.emitChecks(e);
-        } else {
-            r.emit(e);
-        }
-    }
-
-    private void checkPlaceable(Field f, String wire, String prefix) {
-        if (!placeable(wire, prefix)) {
-            throw new GenerationException("list depth mismatch: " + c.id + " " + f.path + " writes " + wire + " from "
-                + (prefix.isEmpty() ? "the component" : prefix) + "; name a transform for it in HandTransforms");
-        }
     }
 
     // ---- Absent fields -----------------------------------------------------------------------------------------------
@@ -754,74 +465,6 @@ final class WindowWire {
             }
         }
         return false;
-    }
-
-    /** For null, what the documented value null stands for writes (api.json externalEnums nullAs). */
-    private void nullAsLines(Field f, String node, String prefix) {
-        for (Rule r : rules(f)) {
-            if (!r.writesValue()) {
-                continue;
-            }
-            String value = r.evaluate(new JsonPrimitive(f.nullAs));
-            if (value == null) {
-                throw new GenerationException(c.id + " " + f.path + ": the " + r.kind() + " rule writes nothing for " + f.nullAs);
-            }
-            String wire = strip(r.wire);
-            if (placeable(wire, prefix)) {
-                put(node, relative(wire, prefix), literal(value));
-            }
-        }
-    }
-
-    private void absentLines(Field subject, Field f, String node, String prefix, Set<String> decided) {
-        for (Map.Entry<String, String> e : WireRules.whenAbsent(window, f).entrySet()) {
-            String wire = strip(e.getKey());
-            // What BDS sends for another field's leaf when this one is omitted is that field's business
-            Field owner = ownerOf.get(wire);
-            if (owner != null && !within(owner, subject)) {
-                continue;
-            }
-            if (!placeable(wire, prefix) || !decided.add(wire)) {
-                continue;
-            }
-            String rel = relative(wire, prefix);
-            if (e.getValue().equals("omitted")) {
-                b.addStatement("$L", removeCode(node, rel));
-            } else {
-                put(node, rel, literal(e.getValue()));
-            }
-        }
-        ObjType child = f.type instanceof ObjRef r ? r.wire() : null;
-        if (child != null) {
-            for (Field cf : child.fields) {
-                if (cf.transform == null && !WireRules.writesHolder(window, cf)) {
-                    absentLines(subject, cf, node, prefix, decided);
-                }
-            }
-        }
-    }
-
-    void put(String node, String path, CodeBlock value) {
-        b.addStatement("$L", putCode(node, path, value));
-    }
-
-    /**
-     * The expression that writes a leaf: {@code own} or {@code putUnowned} for a leaf several components write
-     * ({@link SharedLeaves}), so the owner's value wins whatever the order of the components; else {@code put}.
-     */
-    CodeBlock putCode(String node, String path, CodeBlock value) {
-        String owner = shared(node, path);
-        String method = owner == null ? "put" : owner.equals(c.id) ? "own" : "putUnowned";
-        return CodeBlock.of("$N.$N($S, $L)", node, method, path, value);
-    }
-
-    /** The expression that removes a leaf; fails for a leaf several components write, whose removal has no owner rule. */
-    CodeBlock removeCode(String node, String path) {
-        if (shared(node, path) != null) {
-            throw new GenerationException(c.id + " removes " + path + ", a leaf several components write (SharedLeaves): which"
-                + " of them wins is open");
-        }
-        return CodeBlock.of("$N.remove($S)", node, path);
     }
 
     /** @return the owner of a leaf several components write, or null; leaves are shared only at the component's top node */

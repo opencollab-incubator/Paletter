@@ -10,7 +10,6 @@ import dev.opencollab.paletter.block.component.PlacementDirection;
 import dev.opencollab.paletter.internal.component.Codec;
 import dev.opencollab.paletter.internal.component.Ops;
 import dev.opencollab.paletter.internal.component.Wire;
-import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import org.checkerframework.checker.nullness.qual.NonNull;
@@ -38,88 +37,19 @@ public final class PlacementDirectionCodec {
         ops.constant("name", "minecraft:placement_direction");
         ops.when(until(V26_40).and(without("upcoming_creator_features")), () -> {
             ops.field("enabled_states.cardinal_direction", Codec.bits("byte", Map.ofEntries(Map.entry("minecraft:cardinal_direction", 1L), Map.entry("minecraft:corner_and_cardinal_direction", 0L), Map.entry("minecraft:facing_direction", 0L))).xmap(l -> l.stream().map(PlacementDirection.EnabledStates::of).toList(), l -> l.stream().map(PlacementDirection.EnabledStates::value).toList()), c, PlacementDirection::enabledStates, b::enabledStates);
-            ops.derived((ctx, out) -> {
-                List<PlacementDirection.EnabledStates> v0 = c.enabledStates();
-                for (PlacementDirection.EnabledStates x1 : v0) {
-                    if (!Set.of("minecraft:cardinal_direction", "minecraft:corner_and_cardinal_direction", "minecraft:facing_direction").contains(x1.value())) {
-                        ctx.drop(PlacementDirection.NAME, "enabled_states = " + x1.value() + " has no known wire value");
-                    }
-                }
-                int bits2 = 0;
-                for (PlacementDirection.EnabledStates x3 : v0) {
-                    bits2 |= switch (x3.value()) {
-                                case "minecraft:cardinal_direction" -> 0;
-                                case "minecraft:corner_and_cardinal_direction" -> 1;
-                                case "minecraft:facing_direction" -> 0;
-                                default -> 0;
-                            };
-                }
-                out.put("enabled_states.corner_and_cardinal_direction", Wire.toByte(bits2));
-                int bits4 = 0;
-                for (PlacementDirection.EnabledStates x5 : v0) {
-                    bits4 |= switch (x5.value()) {
-                                case "minecraft:cardinal_direction" -> 0;
-                                case "minecraft:corner_and_cardinal_direction" -> 0;
-                                case "minecraft:facing_direction" -> 1;
-                                default -> 0;
-                            };
-                }
-                out.put("enabled_states.facing_direction", Wire.toByte(bits4));
-            });
+            ops.encoded("enabled_states.corner_and_cardinal_direction", Codec.bits("byte", Map.ofEntries(Map.entry("minecraft:cardinal_direction", 0L), Map.entry("minecraft:corner_and_cardinal_direction", 1L), Map.entry("minecraft:facing_direction", 0L))).xmap(l -> l.stream().map(PlacementDirection.EnabledStates::of).toList(), l -> l.stream().map(PlacementDirection.EnabledStates::value).toList()), c, PlacementDirection::enabledStates);
+            ops.encoded("enabled_states.facing_direction", Codec.bits("byte", Map.ofEntries(Map.entry("minecraft:cardinal_direction", 0L), Map.entry("minecraft:corner_and_cardinal_direction", 0L), Map.entry("minecraft:facing_direction", 1L))).xmap(l -> l.stream().map(PlacementDirection.EnabledStates::of).toList(), l -> l.stream().map(PlacementDirection.EnabledStates::value).toList()), c, PlacementDirection::enabledStates);
+            ops.unknown(PlacementDirection.NAME, c, x -> x.enabledStates().stream().map(v -> v.value()).toList(), Set.of("minecraft:cardinal_direction", "minecraft:corner_and_cardinal_direction", "minecraft:facing_direction"), true, "enabled_states", " has no known wire value");
         });
         ops.when(since(V26_40).or(experiment("upcoming_creator_features")), () -> {
             ops.field("enabled_states.cardinal_direction", Codec.bits("byte", Map.ofEntries(Map.entry("minecraft:cardinal_direction", 1L), Map.entry("minecraft:corner_and_cardinal_direction", 0L), Map.entry("minecraft:facing_direction", 0L), Map.entry("minecraft:sixteen_way_rotation", 0L))).xmap(l -> l.stream().map(PlacementDirection.EnabledStates::of).toList(), l -> l.stream().map(PlacementDirection.EnabledStates::value).toList()), c, PlacementDirection::enabledStates, b::enabledStates);
-            ops.derived((ctx, out) -> {
-                List<PlacementDirection.EnabledStates> v0 = c.enabledStates();
-                for (PlacementDirection.EnabledStates x1 : v0) {
-                    if (!Set.of("minecraft:cardinal_direction", "minecraft:corner_and_cardinal_direction", "minecraft:facing_direction", "minecraft:sixteen_way_rotation").contains(x1.value())) {
-                        ctx.drop(PlacementDirection.NAME, "enabled_states = " + x1.value() + " has no known wire value");
-                    }
-                }
-                int bits2 = 0;
-                for (PlacementDirection.EnabledStates x3 : v0) {
-                    bits2 |= switch (x3.value()) {
-                                case "minecraft:cardinal_direction" -> 0;
-                                case "minecraft:corner_and_cardinal_direction" -> 1;
-                                case "minecraft:facing_direction" -> 0;
-                                case "minecraft:sixteen_way_rotation" -> 0;
-                                default -> 0;
-                            };
-                }
-                out.put("enabled_states.corner_and_cardinal_direction", Wire.toByte(bits2));
-                int bits4 = 0;
-                for (PlacementDirection.EnabledStates x5 : v0) {
-                    bits4 |= switch (x5.value()) {
-                                case "minecraft:cardinal_direction" -> 0;
-                                case "minecraft:corner_and_cardinal_direction" -> 0;
-                                case "minecraft:facing_direction" -> 1;
-                                case "minecraft:sixteen_way_rotation" -> 0;
-                                default -> 0;
-                            };
-                }
-                out.put("enabled_states.facing_direction", Wire.toByte(bits4));
-                int bits6 = 0;
-                for (PlacementDirection.EnabledStates x7 : v0) {
-                    bits6 |= switch (x7.value()) {
-                                case "minecraft:cardinal_direction" -> 0;
-                                case "minecraft:corner_and_cardinal_direction" -> 0;
-                                case "minecraft:facing_direction" -> 0;
-                                case "minecraft:sixteen_way_rotation" -> 1;
-                                default -> 0;
-                            };
-                }
-                out.put("enabled_states.sixteen_way_rotation", Wire.toByte(bits6));
-            });
+            ops.encoded("enabled_states.corner_and_cardinal_direction", Codec.bits("byte", Map.ofEntries(Map.entry("minecraft:cardinal_direction", 0L), Map.entry("minecraft:corner_and_cardinal_direction", 1L), Map.entry("minecraft:facing_direction", 0L), Map.entry("minecraft:sixteen_way_rotation", 0L))).xmap(l -> l.stream().map(PlacementDirection.EnabledStates::of).toList(), l -> l.stream().map(PlacementDirection.EnabledStates::value).toList()), c, PlacementDirection::enabledStates);
+            ops.encoded("enabled_states.facing_direction", Codec.bits("byte", Map.ofEntries(Map.entry("minecraft:cardinal_direction", 0L), Map.entry("minecraft:corner_and_cardinal_direction", 0L), Map.entry("minecraft:facing_direction", 1L), Map.entry("minecraft:sixteen_way_rotation", 0L))).xmap(l -> l.stream().map(PlacementDirection.EnabledStates::of).toList(), l -> l.stream().map(PlacementDirection.EnabledStates::value).toList()), c, PlacementDirection::enabledStates);
+            ops.encoded("enabled_states.sixteen_way_rotation", Codec.bits("byte", Map.ofEntries(Map.entry("minecraft:cardinal_direction", 0L), Map.entry("minecraft:corner_and_cardinal_direction", 0L), Map.entry("minecraft:facing_direction", 0L), Map.entry("minecraft:sixteen_way_rotation", 1L))).xmap(l -> l.stream().map(PlacementDirection.EnabledStates::of).toList(), l -> l.stream().map(PlacementDirection.EnabledStates::value).toList()), c, PlacementDirection::enabledStates);
+            ops.unknown(PlacementDirection.NAME, c, x -> x.enabledStates().stream().map(v -> v.value()).toList(), Set.of("minecraft:cardinal_direction", "minecraft:corner_and_cardinal_direction", "minecraft:facing_direction", "minecraft:sixteen_way_rotation"), true, "enabled_states", " has no known wire value");
         });
         ops.field("y_rotation_offset", Codec.FLOAT, c, PlacementDirection::yRotationOffset, b::yRotationOffset);
-        ops.encodeOnly("blocks_to_corner_with", (ctx, out) -> {
-            List<PlacementDirection.BlocksToCornerWith> v0 = c.blocksToCornerWith();
-            if (v0 != null) {
-                if (!v0.isEmpty()) {
-                    ctx.drop(PlacementDirection.NAME, "blocks_to_corner_with has no known wire mapping");
-                }
-            }
-        });
+        ops.drop(PlacementDirection.NAME, "blocks_to_corner_with has no known wire mapping", c, x -> x.blocksToCornerWith() != null && !x.blocksToCornerWith().isEmpty());
         return ops.build(c, b::build);
     }
 }

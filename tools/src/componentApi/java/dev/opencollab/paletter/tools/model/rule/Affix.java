@@ -67,11 +67,6 @@ public final class Affix extends Rule {
     }
 
     @Override
-    public void emit(Emitter e) {
-        e.put(CodeBlock.of("$S + $T.namespaced($L) + $S", prefix, Emitter.WIRE, e.string(), suffix));
-    }
-
-    @Override
     String evaluate(JsonPrimitive p) {
         String v = p.getAsString();
         return prefix + (v.contains(":") ? v : "minecraft:" + v) + suffix + " (string)";

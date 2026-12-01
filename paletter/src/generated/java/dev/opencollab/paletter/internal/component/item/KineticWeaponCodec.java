@@ -32,12 +32,8 @@ public final class KineticWeaponCodec {
         ops.field("minecraft:kinetic_weapon.minecraft:kinetic_weapon.creative_reach.max", Codec.FLOAT, creativeReach, KineticWeapon.CreativeReach::max, creativeReachBuilder::max);
         ops.field("minecraft:kinetic_weapon.minecraft:kinetic_weapon.creative_reach.min", Codec.FLOAT, creativeReach, KineticWeapon.CreativeReach::min, creativeReachBuilder::min);
         ops.object(creativeReachMark, creativeReachBuilder::build, b::creativeReach);
-        ops.derived((ctx, out) -> {
-            if (c.creativeReach() == null) {
-                out.remove("minecraft:kinetic_weapon.minecraft:kinetic_weapon.creative_reach.max");
-                out.remove("minecraft:kinetic_weapon.minecraft:kinetic_weapon.creative_reach.min");
-            }
-        });
+        ops.absent("minecraft:kinetic_weapon.minecraft:kinetic_weapon.creative_reach.max", null, c, KineticWeapon::creativeReach);
+        ops.absent("minecraft:kinetic_weapon.minecraft:kinetic_weapon.creative_reach.min", null, c, KineticWeapon::creativeReach);
         KineticWeapon.Conditions damageConditions = c == null ? null : c.damageConditions();
         KineticWeapon.Conditions.Builder damageConditionsBuilder = KineticWeapon.Conditions.builder();
         int damageConditionsMark = ops.mark();
@@ -45,13 +41,9 @@ public final class KineticWeaponCodec {
         ops.field("minecraft:kinetic_weapon.minecraft:kinetic_weapon.damage_conditions.min_relative_speed", Codec.FLOAT, damageConditions, KineticWeapon.Conditions::minRelativeSpeed, damageConditionsBuilder::minRelativeSpeed);
         ops.field("minecraft:kinetic_weapon.minecraft:kinetic_weapon.damage_conditions.min_speed", Codec.FLOAT, damageConditions, KineticWeapon.Conditions::minSpeed, damageConditionsBuilder::minSpeed);
         ops.object(damageConditionsMark, damageConditionsBuilder::build, b::damageConditions);
-        ops.derived((ctx, out) -> {
-            if (c.damageConditions() == null) {
-                out.remove("minecraft:kinetic_weapon.minecraft:kinetic_weapon.damage_conditions.max_duration");
-                out.remove("minecraft:kinetic_weapon.minecraft:kinetic_weapon.damage_conditions.min_relative_speed");
-                out.remove("minecraft:kinetic_weapon.minecraft:kinetic_weapon.damage_conditions.min_speed");
-            }
-        });
+        ops.absent("minecraft:kinetic_weapon.minecraft:kinetic_weapon.damage_conditions.max_duration", null, c, KineticWeapon::damageConditions);
+        ops.absent("minecraft:kinetic_weapon.minecraft:kinetic_weapon.damage_conditions.min_relative_speed", null, c, KineticWeapon::damageConditions);
+        ops.absent("minecraft:kinetic_weapon.minecraft:kinetic_weapon.damage_conditions.min_speed", null, c, KineticWeapon::damageConditions);
         ops.field("minecraft:kinetic_weapon.minecraft:kinetic_weapon.damage_modifier", Codec.FLOAT, c, KineticWeapon::damageModifier, b::damageModifier);
         ops.field("minecraft:kinetic_weapon.minecraft:kinetic_weapon.damage_multiplier", Codec.FLOAT, c, KineticWeapon::damageMultiplier, b::damageMultiplier);
         ops.field("minecraft:kinetic_weapon.minecraft:kinetic_weapon.delay", Codec.SHORT, c, KineticWeapon::delay, b::delay);
@@ -62,13 +54,9 @@ public final class KineticWeaponCodec {
         ops.field("minecraft:kinetic_weapon.minecraft:kinetic_weapon.dismount_conditions.min_relative_speed", Codec.FLOAT, dismountConditions, KineticWeapon.Conditions::minRelativeSpeed, dismountConditionsBuilder::minRelativeSpeed);
         ops.field("minecraft:kinetic_weapon.minecraft:kinetic_weapon.dismount_conditions.min_speed", Codec.FLOAT, dismountConditions, KineticWeapon.Conditions::minSpeed, dismountConditionsBuilder::minSpeed);
         ops.object(dismountConditionsMark, dismountConditionsBuilder::build, b::dismountConditions);
-        ops.derived((ctx, out) -> {
-            if (c.dismountConditions() == null) {
-                out.remove("minecraft:kinetic_weapon.minecraft:kinetic_weapon.dismount_conditions.max_duration");
-                out.remove("minecraft:kinetic_weapon.minecraft:kinetic_weapon.dismount_conditions.min_relative_speed");
-                out.remove("minecraft:kinetic_weapon.minecraft:kinetic_weapon.dismount_conditions.min_speed");
-            }
-        });
+        ops.absent("minecraft:kinetic_weapon.minecraft:kinetic_weapon.dismount_conditions.max_duration", null, c, KineticWeapon::dismountConditions);
+        ops.absent("minecraft:kinetic_weapon.minecraft:kinetic_weapon.dismount_conditions.min_relative_speed", null, c, KineticWeapon::dismountConditions);
+        ops.absent("minecraft:kinetic_weapon.minecraft:kinetic_weapon.dismount_conditions.min_speed", null, c, KineticWeapon::dismountConditions);
         ops.field("minecraft:kinetic_weapon.minecraft:kinetic_weapon.hitbox_margin", Codec.FLOAT, c, KineticWeapon::hitboxMargin, b::hitboxMargin);
         KineticWeapon.Conditions knockbackConditions = c == null ? null : c.knockbackConditions();
         KineticWeapon.Conditions.Builder knockbackConditionsBuilder = KineticWeapon.Conditions.builder();
@@ -77,13 +65,9 @@ public final class KineticWeaponCodec {
         ops.field("minecraft:kinetic_weapon.minecraft:kinetic_weapon.knockback_conditions.min_relative_speed", Codec.FLOAT, knockbackConditions, KineticWeapon.Conditions::minRelativeSpeed, knockbackConditionsBuilder::minRelativeSpeed);
         ops.field("minecraft:kinetic_weapon.minecraft:kinetic_weapon.knockback_conditions.min_speed", Codec.FLOAT, knockbackConditions, KineticWeapon.Conditions::minSpeed, knockbackConditionsBuilder::minSpeed);
         ops.object(knockbackConditionsMark, knockbackConditionsBuilder::build, b::knockbackConditions);
-        ops.derived((ctx, out) -> {
-            if (c.knockbackConditions() == null) {
-                out.remove("minecraft:kinetic_weapon.minecraft:kinetic_weapon.knockback_conditions.max_duration");
-                out.remove("minecraft:kinetic_weapon.minecraft:kinetic_weapon.knockback_conditions.min_relative_speed");
-                out.remove("minecraft:kinetic_weapon.minecraft:kinetic_weapon.knockback_conditions.min_speed");
-            }
-        });
+        ops.absent("minecraft:kinetic_weapon.minecraft:kinetic_weapon.knockback_conditions.max_duration", null, c, KineticWeapon::knockbackConditions);
+        ops.absent("minecraft:kinetic_weapon.minecraft:kinetic_weapon.knockback_conditions.min_relative_speed", null, c, KineticWeapon::knockbackConditions);
+        ops.absent("minecraft:kinetic_weapon.minecraft:kinetic_weapon.knockback_conditions.min_speed", null, c, KineticWeapon::knockbackConditions);
         KineticWeapon.Reach reach = c == null ? null : c.reach();
         KineticWeapon.Reach.Builder reachBuilder = KineticWeapon.Reach.builder();
         int reachMark = ops.mark();

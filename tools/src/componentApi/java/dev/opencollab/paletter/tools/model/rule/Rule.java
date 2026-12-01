@@ -11,11 +11,11 @@ import java.util.List;
 
 /**
  * One rule of {@code data/model/mappings.json}: how the JSON value of a field decides one wire leaf. Each kind is fitted
- * from what BDS sent for the variants of a spec capture ({@code fit} methods of the kinds), writes its part of the
- * generated encoder ({@link #emit}) and evaluates itself the way that encoder does ({@link #evaluate}).
+ * from what BDS sent for the variants of a spec capture ({@code fit} methods of the kinds), is described in the generated
+ * codecs by a {@code Codec} ({@code CodecFields}) and evaluates itself the way that codec encodes ({@link #evaluate}).
  * <p>
  * A new kind is a new subclass: its members ({@link #params}, {@link #of}), its fit (called by the inference's
- * {@code RuleFit}), its encoder and its evaluation.
+ * {@code RuleFit}), its codec in {@code CodecFields} and its evaluation.
  */
 public abstract sealed class Rule permits Identity, Linear, Table, Affix, Bitset, Count, OrderedSet, Constant, EmptyList, EmptyMap,
     Structure, CrossField, EnumTable, Union, Descriptor, PackedBits, Molang, HashOrderedSet {
@@ -55,7 +55,7 @@ public abstract sealed class Rule permits Identity, Linear, Table, Affix, Bitset
 
     /**
      * @return whether, onto a list leaf ({@code wire} ending in {@code []}) from a list of scalars or a vector, the rule is
-     *         of every element: it writes the whole list ({@link Emitter#convert} and {@link Emitter#strings} give the list)
+     *         of every element: it writes the whole list (the codec of the list)
      */
     public boolean wholeList() {
         return false;
@@ -74,7 +74,7 @@ public abstract sealed class Rule permits Identity, Linear, Table, Affix, Bitset
     /**
      * @param documented the values the docs list for the field, an open enum; null if they list none
      * @return the values the rule has a leaf for, when it switches over the field's value and leaves every other value
-     *         out ({@link Emitter#unknown}); null if it handles every value
+     *         out ({@code ops.unknown} reports it); null if it handles every value
      */
     public java.util.Set<String> knownValues(List<String> documented) {
         return null;
@@ -87,20 +87,6 @@ public abstract sealed class Rule permits Identity, Linear, Table, Affix, Bitset
 
     /** Writes the members of the kind. */
     void params(JsonObject out) {
-    }
-
-    /**
-     * Writes the encoder code that puts the leaf from the field's value. A rule that writes no value writes nothing: the
-     * encoder writes the constants a field's presence switches on itself, and the children of a structure write theirs.
-     */
-    public void emit(Emitter e) {
-    }
-
-    /**
-     * Writes only the reports of {@link #emit}, for a rule whose leaf a codec encodes ({@code ops.field}): the values it
-     * has no leaf for. None by default.
-     */
-    public void emitChecks(Emitter e) {
     }
 
     /**

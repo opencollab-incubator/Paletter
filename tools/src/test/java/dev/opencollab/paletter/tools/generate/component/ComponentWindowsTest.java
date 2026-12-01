@@ -451,15 +451,15 @@ class ComponentWindowsTest {
         api.add("standalonePaths", ComponentGeneratorTest.json("{\"item:description\": \"menu\"}"));
         Inputs in = new Inputs(components, base.fixtures(), base.feedback(), mappings, base.transforms(), api, base.since());
         String item = itemWire(in);
+        // encoding a definition without one writes what BDS sent then
         assertTrue(item.contains("""
-                public static void write(@Nullable Menu c, @NonNull WireContext ctx, @NonNull WireNode out) {
-                    if (c == null) {
-                        out.put("props.tab", 9);
-                        return;
+                    if (ops.encoding() && c == null) {
+                        ops.constant("props.tab", 9);
+                        return null;
                     }
             """), item);
-        assertTrue(item.contains("case \"blocks\" -> out.put(\"props.tab\", 1);"), item);
+        assertTrue(item.contains("Map.entry(\"blocks\", 1)"), item);
         // A report entry names the standalone type by its NAME, the key in the description
-        assertTrue(item.contains("default -> ctx.drop(Menu.NAME, "), item);
+        assertTrue(item.contains("ops.unknown(Menu.NAME, "), item);
     }
 }

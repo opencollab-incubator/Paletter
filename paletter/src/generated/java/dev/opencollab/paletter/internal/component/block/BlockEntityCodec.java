@@ -13,8 +13,8 @@ import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /**
- * Describes {@link BlockEntity} ({@code minecraft:block_entity}) both ways, for each protocol window: the rules of
- * {@code data/model/mappings.json}, hand codecs and transforms by name. Not API.
+ * Describes {@link BlockEntity} ({@code minecraft:block_entity}) both ways: the rules of {@code data/model/mappings.json}, each
+ * under the versions and experiments it holds for, hand codecs and transforms by name. Not API.
  */
 @SuppressWarnings({"unused", "deprecation", "removal"})
 public final class BlockEntityCodec {
@@ -26,89 +26,51 @@ public final class BlockEntityCodec {
      */
     public static @Nullable BlockEntity describe(@NonNull Ops ops, @Nullable BlockEntity c) {
         BlockEntity.Builder b = BlockEntity.builder();
-        ops.when(until(V26_50), () -> until26_50(ops, c, b))
-                .orWhen(until(V26_60), () -> from26_50Until26_60(ops, c, b))
-                .orWhen(until(V26_70), () -> from26_60Until26_70(ops, c, b))
-                .otherwise(() -> from26_70(ops, c, b));
-        return ops.build(c, b::build);
-    }
-
-    private static void until26_50(Ops ops, BlockEntity c, BlockEntity.Builder b) {
-        ops.drop(BlockEntity.NAME, "is not sent to clients (BDS: rejected)");
-    }
-
-    private static void from26_50Until26_60(Ops ops, BlockEntity c, BlockEntity.Builder b) {
-        ops.when(experiment("upcoming_creator_features"), () -> {
+        ops.when(since(V26_70), () -> {
             BlockEntity.Container container = c == null ? null : c.container();
             BlockEntity.Container.Builder containerBuilder = BlockEntity.Container.builder();
             int containerMark = ops.mark();
-            ops.field("minecraft:container.slot_count", Codec.BYTE, container, BlockEntity.Container::slotCount, containerBuilder::slotCount);
-            ops.object(containerMark, containerBuilder::build, b::container);
-            ops.derived((ctx, out) -> {
-                BlockEntity.Container v0 = c.container();
-                if (v0 != null) {
-                    if (v0.showUiOnInteraction() != true) {
-                        ctx.drop(BlockEntity.NAME, "container.show_ui_on_interaction does not exist in this Bedrock version");
-                    }
-                    if (v0.title() != null) {
-                        ctx.drop(BlockEntity.NAME, "container.title does not exist in this Bedrock version");
-                    }
-                } else {
-                    out.remove("minecraft:container.slot_count");
-                }
-            });
-            ops.drop(BlockEntity.NAME, "entity_storage has no known wire mapping", c, x -> x.entityStorage() != null);
-        }).otherwise(() -> {
-            ops.drop(BlockEntity.NAME, "is not sent to clients without the experiment toggle upcoming_creator_features (BDS: server-only)");
-        });
-    }
-
-    private static void from26_60Until26_70(Ops ops, BlockEntity c, BlockEntity.Builder b) {
-        ops.when(experiment("upcoming_creator_features"), () -> {
-            BlockEntity.Container container = c == null ? null : c.container();
-            BlockEntity.Container.Builder containerBuilder = BlockEntity.Container.builder();
-            int containerMark = ops.mark();
+            ops.field("minecraft:container.show_ui_on_interaction", Codec.BOOL, container, BlockEntity.Container::showUiOnInteraction, containerBuilder::showUiOnInteraction);
             ops.field("minecraft:container.slot_count", Codec.BYTE, container, BlockEntity.Container::slotCount, containerBuilder::slotCount);
             ops.field("minecraft:container.title", Codec.STRING, container, BlockEntity.Container::title, containerBuilder::title);
+            ops.absent("minecraft:container.title", null, container, BlockEntity.Container::title);
             ops.object(containerMark, containerBuilder::build, b::container);
-            ops.derived((ctx, out) -> {
-                BlockEntity.Container v0 = c.container();
-                if (v0 != null) {
-                    if (v0.showUiOnInteraction() != true) {
-                        ctx.drop(BlockEntity.NAME, "container.show_ui_on_interaction does not exist in this Bedrock version");
-                    }
-                    if (v0.title() == null) {
-                        out.remove("minecraft:container.title");
-                    }
-                } else {
-                    out.remove("minecraft:container.slot_count");
-                    out.remove("minecraft:container.title");
-                }
-            });
-        }).otherwise(() -> {
+            ops.absent("minecraft:container.show_ui_on_interaction", null, c, BlockEntity::container);
+            ops.absent("minecraft:container.slot_count", null, c, BlockEntity::container);
+            ops.absent("minecraft:container.title", null, c, BlockEntity::container);
+        });
+        ops.when(between(V26_60, V26_70).and(without("upcoming_creator_features")), () -> {
             ops.drop(BlockEntity.NAME, "is not sent to clients without the experiment toggle upcoming_creator_features (BDS: rejected)");
         });
-    }
-
-    private static void from26_70(Ops ops, BlockEntity c, BlockEntity.Builder b) {
-        BlockEntity.Container container = c == null ? null : c.container();
-        BlockEntity.Container.Builder containerBuilder = BlockEntity.Container.builder();
-        int containerMark = ops.mark();
-        ops.field("minecraft:container.show_ui_on_interaction", Codec.BOOL, container, BlockEntity.Container::showUiOnInteraction, containerBuilder::showUiOnInteraction);
-        ops.field("minecraft:container.slot_count", Codec.BYTE, container, BlockEntity.Container::slotCount, containerBuilder::slotCount);
-        ops.field("minecraft:container.title", Codec.STRING, container, BlockEntity.Container::title, containerBuilder::title);
-        ops.object(containerMark, containerBuilder::build, b::container);
-        ops.derived((ctx, out) -> {
-            BlockEntity.Container v0 = c.container();
-            if (v0 != null) {
-                if (v0.title() == null) {
-                    out.remove("minecraft:container.title");
-                }
-            } else {
-                out.remove("minecraft:container.show_ui_on_interaction");
-                out.remove("minecraft:container.slot_count");
-                out.remove("minecraft:container.title");
-            }
+        ops.when(between(V26_60, V26_70).and(experiment("upcoming_creator_features")), () -> {
+            BlockEntity.Container container = c == null ? null : c.container();
+            BlockEntity.Container.Builder containerBuilder = BlockEntity.Container.builder();
+            int containerMark = ops.mark();
+            ops.drop(BlockEntity.NAME, "container.show_ui_on_interaction does not exist in this Bedrock version", container, x -> x.showUiOnInteraction() != true);
+            ops.field("minecraft:container.slot_count", Codec.BYTE, container, BlockEntity.Container::slotCount, containerBuilder::slotCount);
+            ops.field("minecraft:container.title", Codec.STRING, container, BlockEntity.Container::title, containerBuilder::title);
+            ops.absent("minecraft:container.title", null, container, BlockEntity.Container::title);
+            ops.object(containerMark, containerBuilder::build, b::container);
+            ops.absent("minecraft:container.slot_count", null, c, BlockEntity::container);
+            ops.absent("minecraft:container.title", null, c, BlockEntity::container);
         });
+        ops.when(between(V26_50, V26_60).and(without("upcoming_creator_features")), () -> {
+            ops.drop(BlockEntity.NAME, "is not sent to clients without the experiment toggle upcoming_creator_features (BDS: server-only)");
+        });
+        ops.when(between(V26_50, V26_60).and(experiment("upcoming_creator_features")), () -> {
+            BlockEntity.Container container = c == null ? null : c.container();
+            BlockEntity.Container.Builder containerBuilder = BlockEntity.Container.builder();
+            int containerMark = ops.mark();
+            ops.drop(BlockEntity.NAME, "container.show_ui_on_interaction does not exist in this Bedrock version", container, x -> x.showUiOnInteraction() != true);
+            ops.field("minecraft:container.slot_count", Codec.BYTE, container, BlockEntity.Container::slotCount, containerBuilder::slotCount);
+            ops.drop(BlockEntity.NAME, "container.title does not exist in this Bedrock version", container, x -> x.title() != null);
+            ops.object(containerMark, containerBuilder::build, b::container);
+            ops.absent("minecraft:container.slot_count", null, c, BlockEntity::container);
+            ops.drop(BlockEntity.NAME, "entity_storage has no known wire mapping", c, x -> x.entityStorage() != null);
+        });
+        ops.when(until(V26_50), () -> {
+            ops.drop(BlockEntity.NAME, "is not sent to clients (BDS: rejected)");
+        });
+        return ops.build(c, b::build);
     }
 }

@@ -9,7 +9,6 @@ import static dev.opencollab.paletter.internal.component.Condition.*;
 import dev.opencollab.paletter.block.component.ConnectionRule;
 import dev.opencollab.paletter.internal.component.Codec;
 import dev.opencollab.paletter.internal.component.Ops;
-import dev.opencollab.paletter.internal.component.Wire;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
@@ -28,9 +27,7 @@ public final class ConnectionRuleCodec {
     public static @Nullable ConnectionRule describe(@NonNull Ops ops, @Nullable ConnectionRule c) {
         ConnectionRule.Builder b = ConnectionRule.builder();
         ops.field("minecraft:connection_rule.accepts_connections_from", Codec.STRING.xmap(ConnectionRule.AcceptsConnectionsFrom::of, ConnectionRule.AcceptsConnectionsFrom::value), c, ConnectionRule::acceptsConnectionsFrom, b::acceptsConnectionsFrom);
-        ops.encodeOnly("enabled_directions", (ctx, out) -> {
-            out.put("minecraft:connection_rule.enabled_directions", Wire.strings(c.enabledDirections().stream().map(x -> x.value()).toList()));
-        });
+        ops.field("minecraft:connection_rule.enabled_directions", Codec.STRINGS.xmap(l -> l.stream().map(ConnectionRule.EnabledDirections::of).toList(), l -> l.stream().map(ConnectionRule.EnabledDirections::value).toList()), c, ConnectionRule::enabledDirections, b::enabledDirections);
         return ops.build(c, b::build);
     }
 }

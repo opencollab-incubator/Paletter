@@ -58,7 +58,7 @@ public final class EncoderOps implements Ops {
             return;
         }
         // a value without a leaf keeps the leaf's default; Ops#unknown reports it
-        Object nbt = codec.resolve(this).encode(value);
+        Object nbt = codec.resolve(this).encode(value, out.get(path));
         if (nbt == null) {
             return;
         } else if (nbt == Codec.REMOVE) {
@@ -92,15 +92,8 @@ public final class EncoderOps implements Ops {
         if (value == null) {
             return null;
         }
-        Object nbt = codec.resolve(this).encode(value);
-        if (nbt == null) {
-            ctx.drop(component, path + " has no known wire value for " + value);
-        }
-        return nbt;
-    }
-
-    @Override
-    public <V> void decoded(@NonNull String path, @NonNull Codec<V> codec, @NonNull Consumer<? super V> set) {
+        // a value without a leaf keeps the leaf's default; Ops#unknown reports it
+        return codec.resolve(this).encode(value, out.get(path));
     }
 
     @Override
@@ -114,7 +107,11 @@ public final class EncoderOps implements Ops {
 
     @Override
     public void constant(@NonNull String path, @NonNull Object nbt) {
-        out.put(path, nbt);
+        if (nbt == Codec.REMOVE) {
+            out.remove(path);
+        } else {
+            out.put(path, nbt);
+        }
     }
 
     @Override

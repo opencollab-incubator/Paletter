@@ -8,7 +8,6 @@ import static dev.opencollab.paletter.internal.component.Condition.*;
 
 import dev.opencollab.paletter.internal.component.Codec;
 import dev.opencollab.paletter.internal.component.Ops;
-import dev.opencollab.paletter.internal.component.Wire;
 import dev.opencollab.paletter.item.component.Tags;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -28,9 +27,7 @@ public final class TagsCodec {
     public static @Nullable Tags describe(@NonNull Ops ops, @Nullable Tags c) {
         Tags.Builder b = Tags.builder();
         ops.field("minecraft:tags.tags", Codec.STRINGS, c, Tags::tags, b::tags);
-        ops.derived((ctx, out) -> {
-            out.put("item_tags", Wire.strings(c.tags().stream().distinct().toList()));
-        });
+        ops.encoded("item_tags", Codec.orderedSet(null), c, Tags::tags);
         return ops.build(c, b::build);
     }
 }

@@ -34,24 +34,18 @@ public final class PlacementFilterCodec {
         ops.list("minecraft:placement_filter.conditions", c, PlacementFilter::conditions, b::conditions, (e0, x1) -> {
             PlacementFilter.Conditions.Builder b2 = PlacementFilter.Conditions.builder();
             e0.field("allowed_faces", Codec.bits("byte", Map.ofEntries(Map.entry("down", 1L), Map.entry("east", 32L), Map.entry("north", 4L), Map.entry("south", 8L), Map.entry("up", 2L), Map.entry("west", 16L))).xmap(l -> l.stream().map(PlacementFilter.AllowedFaces::of).toList(), l -> l.stream().map(PlacementFilter.AllowedFaces::value).toList()), x1, PlacementFilter.Conditions::allowedFaces, b2::allowedFaces);
-            e0.derived((ctx, out) -> {
-                for (PlacementFilter.AllowedFaces x3 : x1.allowedFaces()) {
-                    if (!Set.of("down", "east", "north", "south", "up", "west").contains(x3.value())) {
-                        ctx.drop(PlacementFilter.NAME, "conditions[].allowed_faces = " + x3.value() + " has no known wire value");
-                    }
-                }
-                out.put("block_filter", Wire.EMPTY_LIST);
-            });
-            e0.list("block_filter", x1, PlacementFilter.Conditions::blockFilter, b2::blockFilter, (e4, x5) -> {
-                PlacementFilter.BlockFilter.Builder b6 = PlacementFilter.BlockFilter.builder();
-                e4.field("name", Codec.STRING, x5, PlacementFilter.BlockFilter::name, b6::name);
-                e4.absent("name", null, x5, PlacementFilter.BlockFilter::name);
-                e4.field("tags", Codec.STRING, x5, PlacementFilter.BlockFilter::tags, b6::tags);
-                e4.encoded("tags_version", Codec.constant(13), x5, PlacementFilter.BlockFilter::tags);
-                e4.absent("tags", null, x5, PlacementFilter.BlockFilter::tags);
-                e4.absent("tags_version", null, x5, PlacementFilter.BlockFilter::tags);
-                LookupCodecs.blockDescriptorStates(e4, x5, b6);
-                return e4.build(x5, b6::build);
+            e0.encoded("block_filter", Codec.constant(Wire.EMPTY_LIST), x1, PlacementFilter.Conditions::allowedFaces);
+            e0.unknown(PlacementFilter.NAME, x1, x -> x.allowedFaces().stream().map(v -> v.value()).toList(), Set.of("down", "east", "north", "south", "up", "west"), true, "conditions[].allowed_faces", " has no known wire value");
+            e0.list("block_filter", x1, PlacementFilter.Conditions::blockFilter, b2::blockFilter, (e3, x4) -> {
+                PlacementFilter.BlockFilter.Builder b5 = PlacementFilter.BlockFilter.builder();
+                e3.field("name", Codec.STRING, x4, PlacementFilter.BlockFilter::name, b5::name);
+                e3.absent("name", null, x4, PlacementFilter.BlockFilter::name);
+                e3.field("tags", Codec.STRING, x4, PlacementFilter.BlockFilter::tags, b5::tags);
+                e3.encoded("tags_version", Codec.constant(13), x4, PlacementFilter.BlockFilter::tags);
+                e3.absent("tags", null, x4, PlacementFilter.BlockFilter::tags);
+                e3.absent("tags_version", null, x4, PlacementFilter.BlockFilter::tags);
+                LookupCodecs.blockDescriptorStates(e3, x4, b5);
+                return e3.build(x4, b5::build);
             });
             return e0.build(x1, b2::build);
         });

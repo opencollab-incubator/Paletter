@@ -27,18 +27,10 @@ public final class StorageItemCodec {
     public static @Nullable StorageItem describe(@NonNull Ops ops, @Nullable StorageItem c) {
         StorageItem.Builder b = StorageItem.builder();
         ops.field("minecraft:storage_item.allow_nested_storage_items", Codec.BOOL, c, StorageItem::allowNestedStorageItems, b::allowNestedStorageItems);
-        ops.encodeOnly("allowed_items", (ctx, out) -> {
-            out.list("minecraft:storage_item.allowed_items");
-            for (String x0 : c.allowedItems()) {
-                out.element("minecraft:storage_item.allowed_items").put("name", x0);
-            }
-        });
-        ops.encodeOnly("banned_items", (ctx, out) -> {
-            out.list("minecraft:storage_item.banned_items");
-            for (String x0 : c.bannedItems()) {
-                out.element("minecraft:storage_item.banned_items").put("name", x0);
-            }
-        });
+        ops.encoded("minecraft:storage_item.allowed_items", Codec.keyed("name"), c, StorageItem::allowedItems);
+        ops.notDecoded("allowed_items");
+        ops.encoded("minecraft:storage_item.banned_items", Codec.keyed("name"), c, StorageItem::bannedItems);
+        ops.notDecoded("banned_items");
         ops.field("minecraft:storage_item.max_slots", Codec.INT, c, StorageItem::maxSlots, b::maxSlots);
         return ops.build(c, b::build);
     }

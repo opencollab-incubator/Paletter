@@ -9,8 +9,8 @@ import static dev.opencollab.paletter.internal.component.Condition.*;
 import dev.opencollab.paletter.internal.component.Codec;
 import dev.opencollab.paletter.internal.component.LookupCodecs;
 import dev.opencollab.paletter.internal.component.Ops;
-import dev.opencollab.paletter.internal.component.Wire;
 import dev.opencollab.paletter.item.component.BlockPlacer;
+import java.util.Objects;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
@@ -33,9 +33,10 @@ public final class BlockPlacerCodec {
         ops.field("minecraft:block_placer.alignedPlacement", Codec.BOOL, c, BlockPlacer::alignedPlacement, b::alignedPlacement);
         ops.list("minecraft:block_placer.use_on", c, BlockPlacer::useOn, b::useOn, (e0, x1) -> {
             BlockPlacer.UseOn.Builder b2 = BlockPlacer.UseOn.builder();
-            e0.encodeOnly("use_on[].states", (ctx, out) -> {
-                Wire.blockDescriptor(ctx, out, "", x1.name(), x1.states(), x1.tags());
-            });
+            e0.encoded("name", Codec.STRING, x1, x -> Objects.requireNonNullElse(x.name(), ""));
+            e0.encoded("states", Codec.BLOCK_STATES, x1, x -> x.states());
+            e0.encoded("tags", Codec.STRING, x1, x -> Objects.requireNonNullElse(x.tags(), ""));
+            e0.notDecoded("use_on[].states");
             return e0.build(x1, b2::build);
         });
         LookupCodecs.blockName(ops, c, b);

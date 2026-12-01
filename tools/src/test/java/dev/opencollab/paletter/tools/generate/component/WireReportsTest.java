@@ -32,7 +32,7 @@ class WireReportsTest {
         ComponentGeneratorTest.window(in.mappings(), "item:test:widget").getAsJsonObject("fields").add("tags", json(
             "{\"status\": \"inferred\", \"rules\": [{\"kind\": \"ordered-set\", \"order\": [\"b\", \"a\"], \"nbt\": \"string\", \"tags\": [], \"wire\": \"test:widget.tags[]\"}]}"));
         String wire = Encoders.item(ComponentGenerator.generate(in));
-        assertTrue(java.util.regex.Pattern.compile("ctx\\.drop\\(Widget\\.NAME, \"tags = \" \\+ x\\d*").matcher(wire).find(), wire);
+        assertTrue(wire.contains("Set.of(\"a\", \"b\"), true, \"tags\", \" has no known wire value\");"), wire);
         assertTrue(wire.contains("ops.field(\"test:widget.tags\", Codec.orderedSet(List.of(\"b\", \"a\")), c, Widget::tags, b::tags);"), wire);
     }
 

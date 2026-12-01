@@ -7,13 +7,13 @@ import dev.opencollab.paletter.block.BlockProperty;
 import dev.opencollab.paletter.block.CustomBlock;
 import dev.opencollab.paletter.block.component.BlockComponent;
 import dev.opencollab.paletter.block.component.BlockTrait;
-import dev.opencollab.paletter.internal.component.block.BlockMenuCategoryWire;
+import dev.opencollab.paletter.internal.component.block.BlockMenuCategoryCodec;
 
 /**
  * Compiles a custom block to the block property data of one protocol, in the shape BDS sends:
  * {@code {components, menu_category, molangVersion, vanilla_block_data, properties, traits, permutations, blockTags}}:
  * what BDS sends for every custom block ({@link BlockWire#envelope}), the description's menu category
- * ({@link BlockMenuCategoryWire}), the components through their generated encoders, the states and permutations.
+ * ({@link BlockMenuCategoryCodec}), the components through their generated encoders, the states and permutations.
  */
 public final class BlockCompiler {
     private BlockCompiler() {
@@ -40,7 +40,7 @@ public final class BlockCompiler {
             out.put("components", components.build());
         }
         BlockWire.envelope(ctx, out);
-        BlockMenuCategoryWire.write(block.menuCategory(), ctx, out);
+        BlockMenuCategoryCodec.describe(new EncoderOps(ctx, out, dev.opencollab.paletter.block.component.BlockMenuCategory.NAME), block.menuCategory());
         out.put("vanilla_block_data.block_id", blockId);
         if (!block.properties().isEmpty()) {
             out.list("properties");

@@ -35,13 +35,7 @@ public final class LiquidDetectionCodec {
             e0.field("canContainLiquid", Codec.BOOL, x1, LiquidDetection.DetectionRules::canContainLiquid, b2::canContainLiquid);
             e0.field("onLiquidTouches", Codec.STRING.xmap(LiquidDetection.OnLiquidTouches::of, LiquidDetection.OnLiquidTouches::value), x1, LiquidDetection.DetectionRules::onLiquidTouches, b2::onLiquidTouches);
             e0.field("stopsLiquidFromDirection", Codec.bits("byte", Map.ofEntries(Map.entry("down", 1L), Map.entry("east", 32L), Map.entry("north", 4L), Map.entry("south", 8L), Map.entry("up", 2L), Map.entry("west", 16L))).xmap(l -> l.stream().map(LiquidDetection.StopsLiquidFlowingFromDirection::of).toList(), l -> l.stream().map(LiquidDetection.StopsLiquidFlowingFromDirection::value).toList()), x1, LiquidDetection.DetectionRules::stopsLiquidFlowingFromDirection, b2::stopsLiquidFlowingFromDirection);
-            e0.derived((ctx, out) -> {
-                for (LiquidDetection.StopsLiquidFlowingFromDirection x3 : x1.stopsLiquidFlowingFromDirection()) {
-                    if (!Set.of("down", "east", "north", "south", "up", "west").contains(x3.value())) {
-                        ctx.drop(LiquidDetection.NAME, "detection_rules[].stops_liquid_flowing_from_direction = " + x3.value() + " has no known wire value");
-                    }
-                }
-            });
+            e0.unknown(LiquidDetection.NAME, x1, x -> x.stopsLiquidFlowingFromDirection().stream().map(v -> v.value()).toList(), Set.of("down", "east", "north", "south", "up", "west"), true, "detection_rules[].stops_liquid_flowing_from_direction", " has no known wire value");
             e0.field("use_liquid_clipping", Codec.BOOL, x1, LiquidDetection.DetectionRules::useLiquidClipping, b2::useLiquidClipping);
             return e0.build(x1, b2::build);
         });

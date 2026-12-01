@@ -8,7 +8,6 @@ import static dev.opencollab.paletter.internal.component.Condition.*;
 
 import dev.opencollab.paletter.internal.component.Codec;
 import dev.opencollab.paletter.internal.component.Ops;
-import dev.opencollab.paletter.internal.component.Wire;
 import dev.opencollab.paletter.item.component.UseModifiers;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -35,9 +34,7 @@ public final class UseModifiersCodec {
         ops.field("minecraft:use_modifiers.start_using", Codec.STRING.xmap(UseModifiers.StartUsing::of, UseModifiers.StartUsing::value), c, UseModifiers::startUsing, b::startUsing);
         ops.absent("minecraft:use_modifiers.start_using", "if_first", c, UseModifiers::startUsing);
         ops.field("minecraft:use_modifiers.use_duration", Codec.FLOAT, c, UseModifiers::useDuration, b::useDuration);
-        ops.derived((ctx, out) -> {
-            out.put("item_properties.use_duration", Wire.toInt((double) ((float) (double) c.useDuration() * 20.0f + 0.0f)));
-        });
+        ops.encoded("item_properties.use_duration", Codec.<Float>number("int", v -> (double) ((float) (double) v * 20.0f + 0.0f)), c, UseModifiers::useDuration);
         return ops.build(c, b::build);
     }
 }

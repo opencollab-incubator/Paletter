@@ -47,20 +47,18 @@ class PackedMolangHashEncoderTest {
     void packedBitsSetOrClearTheirBitInWhatTheLeafHolds() {
         String cube = cube();
         // the leaf's current value, or the base of the fields at their default; then the bit, whichever order the fields go in
-        assertTrue(cube.contains("out.get(\"test:cube.packed\") instanceof Number"), cube);
-        assertTrue(cube.contains("? n") && cube.contains(".intValue() : 5;"), cube);
-        assertTrue(cube.contains(" = c.dimming() ? bits") && cube.contains("| 1 : bits") && cube.contains("& ~1"), cube);
-        assertTrue(cube.contains("| 2 : bits") && cube.contains("& ~2"), cube);
+        // Codec.bit sets or clears its bit in what the leaf holds, the base where nothing wrote it yet
+        assertTrue(cube.contains("ops.field(\"test:cube.packed\", Codec.bit(1L, 5L, false, \"byte\"), c, Cube::dimming, b::dimming);"), cube);
+        assertTrue(cube.contains("ops.field(\"test:cube.packed\", Codec.bit(2L, 5L, false, \"byte\"), c, Cube::isotropic, b::isotropic);"), cube);
         // a bit that false sets
-        assertTrue(cube.contains(" = !c.culled() ? bits") && cube.contains("| 4 : bits") && cube.contains("& ~4"), cube);
-        assertTrue(cube.contains("out.put(\"test:cube.packed\", Wire.toByte(bits"), cube);
+        assertTrue(cube.contains("ops.field(\"test:cube.packed\", Codec.bit(4L, 5L, true, \"byte\"), c, Cube::culled, b::culled);"), cube);
     }
 
     @Test
     void molangSendsTheExpressionNormalisedForAFieldAndForEveryKeyOfAMap() {
         String cube = cube();
         assertTrue(cube.contains("ops.field(\"test:cube.visible\", Codec.MOLANG, c, Cube::visible, b::visible);"), cube);
-        assertTrue(cube.contains("out.put(\"test:cube.bones.\" + x") && cube.contains("Wire.molang(x") && cube.contains(".getValue())"), cube);
+        assertTrue(cube.contains("ops.encoded(\"test:cube.bones\", Codec.MOLANG.map(), c, "), cube);
     }
 
     @Test

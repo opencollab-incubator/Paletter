@@ -69,45 +69,4 @@ class RuleTest {
         assertNull(rule("{\"kind\": \"constant\", \"value\": \"1\", \"nbt\": \"int\"}").evaluate(half));
     }
 
-    @Test
-    void anEnumTableSwitchesOverTheValueWithADefaultForNewerValues() {
-        RecordingEmitter e = new RecordingEmitter();
-        rule("{\"kind\": \"enum-table\", \"table\": {\"eat\": \"1\", \"none\": \"0\", \"hide\": \"<not sent>\"}, \"nbt\": \"int\"}").emit(e);
-        assertEquals("""
-            switch (key.value()) {
-              case "eat" -> write("1 (int)");
-              case "hide" -> write("<not sent>");
-              case "none" -> write("0 (int)");
-              default -> ctx.drop(component, "path = " + key.value() + " has no known wire value");
-            }""", e.written());
-    }
-
-    @Test
-    void aUnionWritesTheRuleOfEachAlternative() {
-        RecordingEmitter e = new RecordingEmitter();
-        rule("{\"kind\": \"union\", \"by\": {\"number\": {\"kind\": \"linear\", \"scale\": 20.0, \"offset\": 0.0, \"nbt\": \"int\"}, \"string\": {\"kind\": \"identity\", \"nbt\": \"string\"}}, \"nbt\": \"int\"}").emit(e);
-        assertEquals("""
-            if (holds("number")) {
-              as("number");
-              put(int((20.0 * number + 0.0)));
-            }
-            if (holds("string")) {
-              as("string");
-              put(convert("string"));
-            }""", e.written());
-        JsonObject json = JsonParser.parseString("{\"kind\": \"union\", \"by\": {\"string\": {\"kind\": \"identity\", \"nbt\": \"string\"}}}").getAsJsonObject();
-        assertEquals(json.toString(), Rule.of(json).toJson().toString());
-    }
-
-    @Test
-    void aDescriptorCallsThePrimitiveOfItsKind() {
-        RecordingEmitter block = new RecordingEmitter();
-        rule("{\"kind\": \"descriptor\", \"of\": \"block\", \"nbt\": \"compound\"}").emit(block);
-        assertEquals("dev.opencollab.paletter.internal.component.Wire.blockDescriptor(ctx, out, \"leaf\", value.name(), value.states(), value.tags());", block.written());
-        RecordingEmitter item = new RecordingEmitter();
-        rule("{\"kind\": \"descriptor\", \"of\": \"item\", \"nbt\": \"compound\"}").emit(item);
-        assertEquals("dev.opencollab.paletter.internal.component.Wire.itemDescriptor(ctx, out, \"leaf\", component, \"path\", string);", item.written());
-        JsonObject json = JsonParser.parseString("{\"kind\": \"descriptor\", \"of\": \"item\"}").getAsJsonObject();
-        assertEquals(json.toString(), Rule.of(json).toJson().toString());
-    }
 }

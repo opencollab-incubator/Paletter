@@ -60,9 +60,6 @@ public interface Ops {
         }
     }
 
-    /** A field decoded from a leaf the write-only code encodes ({@link #derived}): a bit of a byte several fields share. */
-    <V> void decoded(@NonNull String path, @NonNull Codec<V> codec, @NonNull Consumer<? super V> set);
-
     /**
      * A leaf encoded from a field that another leaf decodes (a fan-out, a second leaf of the value): decoding skips it.
      * {@code share} is how the leaf is put: {@link Share#SET}, or for a leaf several components write {@link Share#OWN} or
@@ -88,14 +85,18 @@ public interface Ops {
      * ({@link WireContext#drop}) or sent through another leaf ({@link WireContext#changed}); the message is
      * {@code field + " = " + key + tail}.
      */
-    default <T> void unknown(@NonNull String component, @Nullable T c, @NonNull Function<T, String> key, java.util.@NonNull Set<String> known,
+    default <T> void unknown(@NonNull String component, @Nullable T c, @NonNull Function<T, ?> key, java.util.@NonNull Set<String> known,
                              boolean dropped, @NonNull String field, @NonNull String tail) {
-        String value = encoding() && c != null ? key.apply(c) : null;
-        if (value != null && !known.contains(value)) {
-            if (dropped) {
-                ctx().drop(component, field + " = " + value + tail);
-            } else {
-                ctx().changed(component, field + " = " + value + tail);
+        Object value = encoding() && c != null ? key.apply(c) : null;
+        // a list's values each
+        java.util.Collection<?> values = value instanceof java.util.Collection<?> list ? list : value == null ? List.of() : List.of(value);
+        for (Object each : values) {
+            if (!known.contains(String.valueOf(each))) {
+                if (dropped) {
+                    ctx().drop(component, field + " = " + each + tail);
+                } else {
+                    ctx().changed(component, field + " = " + each + tail);
+                }
             }
         }
     }
@@ -128,7 +129,7 @@ public interface Ops {
     /** The end of an object's fields: decoding sets the object if a field since the mark was decoded. */
     <T> void object(int mark, @NonNull Supplier<T> build, @NonNull Consumer<? super T> set);
 
-    /** A leaf BDS sends whatever the value: encoded, not decoded. */
+    /** A leaf BDS sends whatever the value ({@link Codec#REMOVE} to leave it out): encoded, not decoded. */
     void constant(@NonNull String path, @NonNull Object nbt);
 
     /** A list of objects: one compound per entry, each described by {@code element} (with a null entry when decoding). */

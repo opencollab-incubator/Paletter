@@ -10,6 +10,7 @@ import dev.opencollab.paletter.block.component.RedstoneProducer;
 import dev.opencollab.paletter.internal.component.Codec;
 import dev.opencollab.paletter.internal.component.Ops;
 import java.util.List;
+import java.util.Set;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
@@ -31,13 +32,7 @@ public final class RedstoneProducerCodec {
         ops.constant("minecraft:redstone_producer.allowPowerDown", (byte) 1);
         ops.constant("minecraft:redstone_producer.allowPowerUp", (byte) 0);
         ops.field("minecraft:redstone_producer.connected_faces", Codec.orderedSet(List.of("down", "up", "north", "south", "west", "east")).xmap(l -> l.stream().map(RedstoneProducer.ConnectedFaces::of).toList(), l -> l.stream().map(RedstoneProducer.ConnectedFaces::value).toList()), c, RedstoneProducer::connectedFaces, b::connectedFaces);
-        ops.derived((ctx, out) -> {
-            for (String x0 : c.connectedFaces().stream().map(x -> x.value()).toList()) {
-                if (!List.of("down", "up", "north", "south", "west", "east").contains(x0)) {
-                    ctx.drop(RedstoneProducer.NAME, "connected_faces = " + x0 + " has no known wire value");
-                }
-            }
-        });
+        ops.unknown(RedstoneProducer.NAME, c, x -> x.connectedFaces().stream().map(v -> v.value()).toList(), Set.of("down", "east", "north", "south", "up", "west"), true, "connected_faces", " has no known wire value");
         ops.field("minecraft:redstone_producer.power", Codec.BYTE, c, RedstoneProducer::power, b::power);
         ops.field("minecraft:redstone_producer.strongly_powered_face", Codec.STRING.xmap(RedstoneProducer.StronglyPoweredFace::of, RedstoneProducer.StronglyPoweredFace::value), c, RedstoneProducer::stronglyPoweredFace, b::stronglyPoweredFace);
         ops.absent("minecraft:redstone_producer.strongly_powered_face", null, c, RedstoneProducer::stronglyPoweredFace);

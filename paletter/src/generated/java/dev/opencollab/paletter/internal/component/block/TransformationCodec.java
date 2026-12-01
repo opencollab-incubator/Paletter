@@ -7,11 +7,10 @@ import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
 import static dev.opencollab.paletter.internal.component.Condition.*;
 
 import dev.opencollab.paletter.block.component.Transformation;
+import dev.opencollab.paletter.internal.component.Codec;
 import dev.opencollab.paletter.internal.component.Ops;
-import dev.opencollab.paletter.internal.component.Wire;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
-import org.cloudburstmc.math.vector.Vector3f;
 
 /**
  * Describes {@link Transformation} ({@code minecraft:transformation}) both ways: the rules of {@code data/model/mappings.json}, each
@@ -28,36 +27,26 @@ public final class TransformationCodec {
     public static @Nullable Transformation describe(@NonNull Ops ops, @Nullable Transformation c) {
         Transformation.Builder b = Transformation.builder();
         ops.constant("minecraft:transformation.hasJsonVersionBeforeValidation", (byte) 0);
-        ops.encodeOnly("rotation", (ctx, out) -> {
-            Vector3f v0 = c.rotation();
-            out.put("minecraft:transformation.RX", Wire.toInt(Math.floorMod(Math.round(((double) v0.getX() / 90.0 + 0.0)), 4L)));
-            out.put("minecraft:transformation.RY", Wire.toInt(Math.floorMod(Math.round(((double) v0.getY() / 90.0 + 0.0)), 4L)));
-            out.put("minecraft:transformation.RZ", Wire.toInt(Math.floorMod(Math.round(((double) v0.getZ() / 90.0 + 0.0)), 4L)));
-        });
-        ops.encodeOnly("rotation_pivot", (ctx, out) -> {
-            Vector3f v0 = c.rotationPivot();
-            out.put("minecraft:transformation.RXP", Wire.toFloat(v0.getX()));
-            out.put("minecraft:transformation.RYP", Wire.toFloat(v0.getY()));
-            out.put("minecraft:transformation.RZP", Wire.toFloat(v0.getZ()));
-        });
-        ops.encodeOnly("scale", (ctx, out) -> {
-            Vector3f v0 = c.scale();
-            out.put("minecraft:transformation.SX", Wire.toFloat(v0.getX()));
-            out.put("minecraft:transformation.SY", Wire.toFloat(v0.getY()));
-            out.put("minecraft:transformation.SZ", Wire.toFloat(v0.getZ()));
-        });
-        ops.encodeOnly("scale_pivot", (ctx, out) -> {
-            Vector3f v0 = c.scalePivot();
-            out.put("minecraft:transformation.SXP", Wire.toFloat(v0.getX()));
-            out.put("minecraft:transformation.SYP", Wire.toFloat(v0.getY()));
-            out.put("minecraft:transformation.SZP", Wire.toFloat(v0.getZ()));
-        });
-        ops.encodeOnly("translation", (ctx, out) -> {
-            Vector3f v0 = c.translation();
-            out.put("minecraft:transformation.TX", Wire.toFloat(v0.getX()));
-            out.put("minecraft:transformation.TY", Wire.toFloat(v0.getY()));
-            out.put("minecraft:transformation.TZ", Wire.toFloat(v0.getZ()));
-        });
+        ops.encoded("minecraft:transformation.RX", Codec.<Float>number("int", v -> Math.floorMod(Math.round(((double) v / 90.0 + 0.0)), 4L)), c, x -> x.rotation() == null ? null : x.rotation().getX());
+        ops.encoded("minecraft:transformation.RY", Codec.<Float>number("int", v -> Math.floorMod(Math.round(((double) v / 90.0 + 0.0)), 4L)), c, x -> x.rotation() == null ? null : x.rotation().getY());
+        ops.encoded("minecraft:transformation.RZ", Codec.<Float>number("int", v -> Math.floorMod(Math.round(((double) v / 90.0 + 0.0)), 4L)), c, x -> x.rotation() == null ? null : x.rotation().getZ());
+        ops.notDecoded("rotation");
+        ops.encoded("minecraft:transformation.RXP", Codec.FLOAT, c, x -> x.rotationPivot() == null ? null : x.rotationPivot().getX());
+        ops.encoded("minecraft:transformation.RYP", Codec.FLOAT, c, x -> x.rotationPivot() == null ? null : x.rotationPivot().getY());
+        ops.encoded("minecraft:transformation.RZP", Codec.FLOAT, c, x -> x.rotationPivot() == null ? null : x.rotationPivot().getZ());
+        ops.notDecoded("rotation_pivot");
+        ops.encoded("minecraft:transformation.SX", Codec.FLOAT, c, x -> x.scale() == null ? null : x.scale().getX());
+        ops.encoded("minecraft:transformation.SY", Codec.FLOAT, c, x -> x.scale() == null ? null : x.scale().getY());
+        ops.encoded("minecraft:transformation.SZ", Codec.FLOAT, c, x -> x.scale() == null ? null : x.scale().getZ());
+        ops.notDecoded("scale");
+        ops.encoded("minecraft:transformation.SXP", Codec.FLOAT, c, x -> x.scalePivot() == null ? null : x.scalePivot().getX());
+        ops.encoded("minecraft:transformation.SYP", Codec.FLOAT, c, x -> x.scalePivot() == null ? null : x.scalePivot().getY());
+        ops.encoded("minecraft:transformation.SZP", Codec.FLOAT, c, x -> x.scalePivot() == null ? null : x.scalePivot().getZ());
+        ops.notDecoded("scale_pivot");
+        ops.encoded("minecraft:transformation.TX", Codec.FLOAT, c, x -> x.translation() == null ? null : x.translation().getX());
+        ops.encoded("minecraft:transformation.TY", Codec.FLOAT, c, x -> x.translation() == null ? null : x.translation().getY());
+        ops.encoded("minecraft:transformation.TZ", Codec.FLOAT, c, x -> x.translation() == null ? null : x.translation().getZ());
+        ops.notDecoded("translation");
         return ops.build(c, b::build);
     }
 }

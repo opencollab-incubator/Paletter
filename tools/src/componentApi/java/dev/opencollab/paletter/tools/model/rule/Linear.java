@@ -321,23 +321,22 @@ public final class Linear extends Rule {
         return modulo == null ? v : Math.floorMod(Math.round(v), modulo);
     }
 
-    @Override
-    public void emit(Emitter e) {
+    /**
+     * The value of the leaf as Java over the value as a double ({@code number}): the line, its rounding or wrap; a scale of
+     * one over a whole number divides (90 * 0.011111 would truncate to 0 in an int leaf, 90 / 90.0 does not).
+     */
+    public CodeBlock expression(CodeBlock number) {
         if (rounding != null) {
             CodeBlock line = rounding.float32()
-                ? CodeBlock.of("(double) ((float) $L * $Lf + $Lf)", e.number(), decimal(scale), decimal(offset))
-                : CodeBlock.of("($L * $L + $L)", decimal(scale), e.number(), decimal(offset));
-            e.put(e.fromNumber(nbt, rounding.emit(line)));
-            return;
+                ? CodeBlock.of("(double) ((float) $L * $Lf + $Lf)", number, decimal(scale), decimal(offset))
+                : CodeBlock.of("($L * $L + $L)", decimal(scale), number, decimal(offset));
+            return rounding.emit(line);
         }
         Double divisor = divisor();
-        CodeBlock number = divisor != null
-            ? CodeBlock.of("($L / $L + $L)", e.number(), decimal(divisor), decimal(offset))
-            : CodeBlock.of("($L * $L + $L)", decimal(scale), e.number(), decimal(offset));
-        if (modulo != null) {
-            number = CodeBlock.of("$T.floorMod($T.round($L), $LL)", Math.class, Math.class, number, modulo);
-        }
-        e.put(e.fromNumber(nbt, number));
+        CodeBlock line = divisor != null
+            ? CodeBlock.of("($L / $L + $L)", number, decimal(divisor), decimal(offset))
+            : CodeBlock.of("($L * $L + $L)", decimal(scale), number, decimal(offset));
+        return modulo == null ? line : CodeBlock.of("$T.floorMod($T.round($L), $LL)", Math.class, Math.class, line, modulo);
     }
 
     static String decimal(double d) {
