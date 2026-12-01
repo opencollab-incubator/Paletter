@@ -8,7 +8,6 @@ import static dev.opencollab.paletter.internal.component.Condition.*;
 
 import dev.opencollab.paletter.internal.component.Codec;
 import dev.opencollab.paletter.internal.component.Ops;
-import dev.opencollab.paletter.internal.component.Wire;
 import dev.opencollab.paletter.item.component.Damage;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -28,9 +27,7 @@ public final class DamageCodec {
     public static @Nullable Damage describe(@NonNull Ops ops, @Nullable Damage c) {
         Damage.Builder b = Damage.builder();
         ops.field("item_properties.damage", Codec.INT, c, Damage::value, b::value);
-        ops.derived((ctx, out) -> {
-            out.put("minecraft:damage.value", Wire.toShort(c.value()));
-        });
+        ops.encoded("minecraft:damage.value", Codec.SHORT, c, Damage::value);
         return ops.build(c, b::build);
     }
 }

@@ -8,7 +8,6 @@ import static dev.opencollab.paletter.internal.component.Condition.*;
 
 import dev.opencollab.paletter.internal.component.Codec;
 import dev.opencollab.paletter.internal.component.Ops;
-import dev.opencollab.paletter.internal.component.Wire;
 import dev.opencollab.paletter.item.component.StackedByData;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -28,9 +27,7 @@ public final class StackedByDataCodec {
     public static @Nullable StackedByData describe(@NonNull Ops ops, @Nullable StackedByData c) {
         StackedByData.Builder b = StackedByData.builder();
         ops.field("item_properties.stacked_by_data", Codec.BOOL, c, StackedByData::value, b::value);
-        ops.derived((ctx, out) -> {
-            out.put("minecraft:stacked_by_data.value", Wire.bool(c.value()));
-        });
+        ops.encoded("minecraft:stacked_by_data.value", Codec.BOOL, c, StackedByData::value);
         return ops.build(c, b::build);
     }
 }

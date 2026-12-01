@@ -89,6 +89,20 @@ public final class DecoderOps implements Ops {
     }
 
     @Override
+    public <T, V> void encoded(@NonNull Share share, @NonNull String path, @NonNull Codec<V> codec, @Nullable T c,
+                               @NonNull Function<T, ? extends V> get) {
+    }
+
+    @Override
+    public <T> void absent(@NonNull String path, @Nullable Object nbt, @Nullable T c, @NonNull Function<T, ?> get) {
+    }
+
+    @Override
+    public void notDecoded(@NonNull String what) {
+        unrecoverable.add(what + " is not recoverable (encode only)");
+    }
+
+    @Override
     public int mark() {
         return decoded[0];
     }

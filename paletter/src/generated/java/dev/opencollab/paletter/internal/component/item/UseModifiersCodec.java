@@ -29,23 +29,11 @@ public final class UseModifiersCodec {
         UseModifiers.Builder b = UseModifiers.builder();
         ops.field("minecraft:use_modifiers.emit_vibrations", Codec.BOOL, c, UseModifiers::emitVibrations, b::emitVibrations);
         ops.field("minecraft:use_modifiers.movement_modifier", Codec.FLOAT, c, UseModifiers::movementModifier, b::movementModifier);
-        ops.derived((ctx, out) -> {
-            if (c.movementModifier() == null) {
-                out.remove("minecraft:use_modifiers.movement_modifier");
-            }
-        });
+        ops.absent("minecraft:use_modifiers.movement_modifier", null, c, UseModifiers::movementModifier);
         ops.field("minecraft:use_modifiers.start_sound", Codec.STRING, c, UseModifiers::startSound, b::startSound);
-        ops.derived((ctx, out) -> {
-            if (c.startSound() == null) {
-                out.remove("minecraft:use_modifiers.start_sound");
-            }
-        });
+        ops.absent("minecraft:use_modifiers.start_sound", null, c, UseModifiers::startSound);
         ops.field("minecraft:use_modifiers.start_using", Codec.STRING.xmap(UseModifiers.StartUsing::of, UseModifiers.StartUsing::value), c, UseModifiers::startUsing, b::startUsing);
-        ops.derived((ctx, out) -> {
-            if (c.startUsing() == null) {
-                out.put("minecraft:use_modifiers.start_using", "if_first");
-            }
-        });
+        ops.absent("minecraft:use_modifiers.start_using", "if_first", c, UseModifiers::startUsing);
         ops.field("minecraft:use_modifiers.use_duration", Codec.FLOAT, c, UseModifiers::useDuration, b::useDuration);
         ops.derived((ctx, out) -> {
             out.put("item_properties.use_duration", Wire.toInt((double) ((float) (double) c.useDuration() * 20.0f + 0.0f)));

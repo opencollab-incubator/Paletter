@@ -8,7 +8,6 @@ import static dev.opencollab.paletter.internal.component.Condition.*;
 
 import dev.opencollab.paletter.internal.component.Codec;
 import dev.opencollab.paletter.internal.component.Ops;
-import dev.opencollab.paletter.internal.component.Wire;
 import dev.opencollab.paletter.item.component.HandEquipped;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -28,9 +27,7 @@ public final class HandEquippedCodec {
     public static @Nullable HandEquipped describe(@NonNull Ops ops, @Nullable HandEquipped c) {
         HandEquipped.Builder b = HandEquipped.builder();
         ops.field("item_properties.hand_equipped", Codec.BOOL, c, HandEquipped::value, b::value);
-        ops.derived((ctx, out) -> {
-            out.put("minecraft:hand_equipped.value", Wire.bool(c.value()));
-        });
+        ops.encoded("minecraft:hand_equipped.value", Codec.BOOL, c, HandEquipped::value);
         return ops.build(c, b::build);
     }
 }

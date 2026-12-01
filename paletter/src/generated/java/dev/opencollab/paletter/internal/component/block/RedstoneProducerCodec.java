@@ -40,11 +40,7 @@ public final class RedstoneProducerCodec {
         });
         ops.field("minecraft:redstone_producer.power", Codec.BYTE, c, RedstoneProducer::power, b::power);
         ops.field("minecraft:redstone_producer.strongly_powered_face", Codec.STRING.xmap(RedstoneProducer.StronglyPoweredFace::of, RedstoneProducer.StronglyPoweredFace::value), c, RedstoneProducer::stronglyPoweredFace, b::stronglyPoweredFace);
-        ops.derived((ctx, out) -> {
-            if (c.stronglyPoweredFace() == null) {
-                out.remove("minecraft:redstone_producer.strongly_powered_face");
-            }
-        });
+        ops.absent("minecraft:redstone_producer.strongly_powered_face", null, c, RedstoneProducer::stronglyPoweredFace);
         ops.field("minecraft:redstone_producer.transform_relative", Codec.BOOL, c, RedstoneProducer::transformRelative, b::transformRelative);
         return ops.build(c, b::build);
     }

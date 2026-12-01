@@ -8,7 +8,6 @@ import static dev.opencollab.paletter.internal.component.Condition.*;
 
 import dev.opencollab.paletter.internal.component.Codec;
 import dev.opencollab.paletter.internal.component.Ops;
-import dev.opencollab.paletter.internal.component.Wire;
 import dev.opencollab.paletter.item.component.LiquidClipped;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -28,9 +27,7 @@ public final class LiquidClippedCodec {
     public static @Nullable LiquidClipped describe(@NonNull Ops ops, @Nullable LiquidClipped c) {
         LiquidClipped.Builder b = LiquidClipped.builder();
         ops.field("item_properties.liquid_clipped", Codec.BOOL, c, LiquidClipped::value, b::value);
-        ops.derived((ctx, out) -> {
-            out.put("minecraft:liquid_clipped.value", Wire.bool(c.value()));
-        });
+        ops.encoded("minecraft:liquid_clipped.value", Codec.BOOL, c, LiquidClipped::value);
         return ops.build(c, b::build);
     }
 }

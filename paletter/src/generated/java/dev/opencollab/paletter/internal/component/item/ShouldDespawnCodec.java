@@ -8,7 +8,6 @@ import static dev.opencollab.paletter.internal.component.Condition.*;
 
 import dev.opencollab.paletter.internal.component.Codec;
 import dev.opencollab.paletter.internal.component.Ops;
-import dev.opencollab.paletter.internal.component.Wire;
 import dev.opencollab.paletter.item.component.ShouldDespawn;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -28,9 +27,7 @@ public final class ShouldDespawnCodec {
     public static @Nullable ShouldDespawn describe(@NonNull Ops ops, @Nullable ShouldDespawn c) {
         ShouldDespawn.Builder b = ShouldDespawn.builder();
         ops.field("item_properties.should_despawn", Codec.BOOL, c, ShouldDespawn::value, b::value);
-        ops.derived((ctx, out) -> {
-            out.put("minecraft:should_despawn.value", Wire.bool(c.value()));
-        });
+        ops.encoded("minecraft:should_despawn.value", Codec.BOOL, c, ShouldDespawn::value);
         return ops.build(c, b::build);
     }
 }

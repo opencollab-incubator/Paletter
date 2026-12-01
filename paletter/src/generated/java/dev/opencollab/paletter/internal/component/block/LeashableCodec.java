@@ -7,12 +7,10 @@ import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
 import static dev.opencollab.paletter.internal.component.Condition.*;
 
 import dev.opencollab.paletter.block.component.Leashable;
+import dev.opencollab.paletter.internal.component.Codec;
 import dev.opencollab.paletter.internal.component.Ops;
-import dev.opencollab.paletter.internal.component.Wire;
-import java.util.List;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
-import org.cloudburstmc.math.vector.Vector3f;
 
 /**
  * Describes {@link Leashable} ({@code minecraft:leashable}) both ways: the rules of {@code data/model/mappings.json}, each
@@ -28,10 +26,7 @@ public final class LeashableCodec {
      */
     public static @Nullable Leashable describe(@NonNull Ops ops, @Nullable Leashable c) {
         Leashable.Builder b = Leashable.builder();
-        ops.encodeOnly("offset", (ctx, out) -> {
-            Vector3f v0 = c.offset();
-            out.put("minecraft:leashable.offset", Wire.floats(List.of(v0.getX(), v0.getY(), v0.getZ())));
-        });
+        ops.field("minecraft:leashable.offset", Codec.VEC3, c, Leashable::offset, b::offset);
         return ops.build(c, b::build);
     }
 }

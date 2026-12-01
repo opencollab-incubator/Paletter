@@ -331,7 +331,7 @@ class ComponentGeneratorTest {
         window(in.mappings(), "item:test:widget").getAsJsonObject("fields").getAsJsonObject("speed")
             .getAsJsonArray("rules").get(0).getAsJsonObject().addProperty("scale", 0.011111);
         String source = Encoders.item(ComponentGenerator.generate(in));
-        assertTrue(source.contains(" / 90.0 + 0.0)"), source);
+        assertTrue(source.contains("Codec.divided(90.0, 0.0, \"int\")"), source);
     }
 
     @Test
@@ -618,8 +618,8 @@ class ComponentGeneratorTest {
     void anOpenEnumSendsWhatBdsSentForUndocumentedValues() {
         // The table has "odd -> common" from an undocumented sample: every string the docs do not list is "common"
         String wire = Encoders.item(ComponentGenerator.generate(inputs()));
-        assertTrue(wire.contains("default -> out.put(\"test:widget.rarity\", \"common\")"), wire);
-        assertTrue(!wire.contains("case \"odd\""), "the undocumented sample is the default, not a case");
+        assertTrue(wire.contains("Map.ofEntries(Map.entry(\"common\", \"common\"), Map.entry(\"rare\", \"rare\")), \"common\")"), wire);
+        assertTrue(!wire.contains("Map.entry(\"odd\""), "the undocumented sample is the default, not an entry");
         String widget = ComponentGenerator.generate(inputs()).get("dev/opencollab/paletter/item/component/Widget.java");
         assertTrue(widget.contains("@Nullable String rarity"), widget);
         assertTrue(widget.contains("Documented values: {@code common}, {@code\n     * rare}; BDS takes other strings too."), widget);
@@ -632,9 +632,8 @@ class ComponentGeneratorTest {
         window(in.mappings(), "item:test:widget").getAsJsonObject("fields").getAsJsonObject("rarity")
             .getAsJsonArray("rules").get(0).getAsJsonObject().getAsJsonObject("table").addProperty("odd_too", "rare");
         String wire = Encoders.item(ComponentGenerator.generate(in));
-        assertTrue(wire.contains("case \"odd\" -> out.put(\"test:widget.rarity\", \"common\")"), wire);
-        assertTrue(wire.contains("case \"odd_too\" -> out.put(\"test:widget.rarity\", \"rare\")"), wire);
-        assertTrue(wire.matches("(?s).*default -> ctx\\.drop\\(Widget\\.NAME, \"rarity = \" \\+ v\\d+ \\+ \" has no known wire value\"\\).*"), wire);
+        assertTrue(wire.contains("Map.entry(\"odd\", \"common\")") && wire.contains("Map.entry(\"odd_too\", \"rare\")"), wire);
+        assertTrue(wire.contains("ops.unknown(Widget.NAME, c, x -> x.rarity(), Set.of(\"common\", \"odd\", \"odd_too\", \"rare\"), true, \"rarity\", \" has no known wire value\");"), wire);
     }
 
     @Test
@@ -642,7 +641,7 @@ class ComponentGeneratorTest {
         Inputs in = inputs();
         window(in.mappings(), "item:test:widget").getAsJsonObject("fields").getAsJsonObject("rarity")
             .getAsJsonArray("rules").get(0).getAsJsonObject().getAsJsonObject("table").remove("odd");
-        assertTrue(Encoders.item(ComponentGenerator.generate(in)).contains("default -> ctx.drop(Widget.NAME, \"rarity = \""));
+        assertTrue(Encoders.item(ComponentGenerator.generate(in)).contains("ops.unknown(Widget.NAME, c, x -> x.rarity(), Set.of(\"common\", \"rare\"), true, \"rarity\", "));
     }
 
     private static JsonObject widgetField(Inputs in, String field) {
@@ -662,14 +661,14 @@ class ComponentGeneratorTest {
              {"kind": "table", "table": {"fast": "2", "slow": "3"}, "nbt": "byte", "tags": [], "wire": "test:widget.mode_bits"},
              {"kind": "identity", "nbt": "string", "tags": [], "wire": "test:widget.mode_name"}]""").getAsJsonArray());
         String wire = Encoders.item(ComponentGenerator.generate(in));
-        assertEquals(1, count(wire, "\"mode = \""), wire);
-        assertTrue(wire.contains("ctx.changed(Widget.NAME, \"mode = \" + v0.value() + \" is sent as test:widget.mode_name, but "
-            + "test:widget.mode, test:widget.mode_bits have no known wire value for it and keep their default\")"), wire);
+        assertEquals(1, count(wire, "ops.unknown(Widget.NAME, c, x -> x.mode().value()"), wire);
+        assertTrue(wire.contains("ops.unknown(Widget.NAME, c, x -> x.mode().value(), Set.of(\"fast\", \"slow\"), false, \"mode\", \" is sent as test:widget.mode_name, but "
+            + "test:widget.mode, test:widget.mode_bits have no known wire value for it and keep their default\");"), wire);
         // Without the leaf that sends the value, the value is left out: still one warning
         widgetField(in, "mode").getAsJsonArray("rules").remove(2);
         wire = Encoders.item(ComponentGenerator.generate(in));
-        assertEquals(1, count(wire, "\"mode = \""), wire);
-        assertTrue(wire.contains("ctx.drop(Widget.NAME, \"mode = \" + v0.value() + \" has no known wire value\")"), wire);
+        assertEquals(1, count(wire, "ops.unknown(Widget.NAME, c, x -> x.mode().value()"), wire);
+        assertTrue(wire.contains("ops.unknown(Widget.NAME, c, x -> x.mode().value(), Set.of(\"fast\", \"slow\"), true, \"mode\", \" has no known wire value\");"), wire);
     }
 
     @Test

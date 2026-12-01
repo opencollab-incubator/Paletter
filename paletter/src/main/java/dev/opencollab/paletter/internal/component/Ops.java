@@ -63,6 +63,53 @@ public interface Ops {
     /** A field decoded from a leaf the write-only code encodes ({@link #derived}): a bit of a byte several fields share. */
     <V> void decoded(@NonNull String path, @NonNull Codec<V> codec, @NonNull Consumer<? super V> set);
 
+    /**
+     * A leaf encoded from a field that another leaf decodes (a fan-out, a second leaf of the value): decoding skips it.
+     * {@code share} is how the leaf is put: {@link Share#SET}, or for a leaf several components write {@link Share#OWN} or
+     * {@link Share#UNOWNED} ({@link WireNode#own}).
+     */
+    <T, V> void encoded(@NonNull Share share, @NonNull String path, @NonNull Codec<V> codec, @Nullable T c, @NonNull Function<T, ? extends V> get);
+
+    /** {@link #encoded} with {@link Share#SET}. */
+    default <T, V> void encoded(@NonNull String path, @NonNull Codec<V> codec, @Nullable T c, @NonNull Function<T, ? extends V> get) {
+        encoded(Share.SET, path, codec, c, get);
+    }
+
+    /** How a leaf is put into the node. */
+    enum Share {
+        SET, OWN, UNOWNED
+    }
+
+    /** What BDS sends for a field that is not set: {@code nbt}, or the leaf left out for null. Decoding skips it. */
+    <T> void absent(@NonNull String path, @Nullable Object nbt, @Nullable T c, @NonNull Function<T, ?> get);
+
+    /**
+     * The report of a value no table of a field has a leaf for, once for all the field's tables of the same values: dropped
+     * ({@link WireContext#drop}) or sent through another leaf ({@link WireContext#changed}); the message is
+     * {@code field + " = " + key + tail}.
+     */
+    default <T> void unknown(@NonNull String component, @Nullable T c, @NonNull Function<T, String> key, java.util.@NonNull Set<String> known,
+                             boolean dropped, @NonNull String field, @NonNull String tail) {
+        String value = encoding() && c != null ? key.apply(c) : null;
+        if (value != null && !known.contains(value)) {
+            if (dropped) {
+                ctx().drop(component, field + " = " + value + tail);
+            } else {
+                ctx().changed(component, field + " = " + value + tail);
+            }
+        }
+    }
+
+    /** A field that leaves encoded nothing decodes: decoding reports {@code what} as not recoverable when it is set. */
+    void notDecoded(@NonNull String what);
+
+    /** {@link #drop} where the value is set and {@code when} holds for it (a value this version cannot send). */
+    default <T> void drop(@NonNull String component, @NonNull String message, @Nullable T c, java.util.function.@NonNull Predicate<T> when) {
+        if (encoding() && c != null && when.test(c)) {
+            drop(component, message);
+        }
+    }
+
     /** {@link #field} on a leaf several components write, owned by this one ({@link WireNode#own}). */
     <T, V> void own(@NonNull String path, @NonNull Codec<V> codec, @Nullable T c, @NonNull Function<T, ? extends V> get,
                     @NonNull Consumer<? super V> set);

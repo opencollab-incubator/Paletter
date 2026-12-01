@@ -36,11 +36,7 @@ public final class EntityPlacerCodec {
             return e0.build(x1, b2::build);
         });
         ops.field("minecraft:entity_placer.entity", Codec.affix("", "<>"), c, EntityPlacer::entity, b::entity);
-        ops.derived((ctx, out) -> {
-            if (c.entity() == null) {
-                out.put("minecraft:entity_placer.entity", "minecraft:<>");
-            }
-        });
+        ops.absent("minecraft:entity_placer.entity", "minecraft:<>", c, EntityPlacer::entity);
         ops.list("minecraft:entity_placer.use_on", c, EntityPlacer::useOn, b::useOn, (e0, x1) -> {
             EntityPlacer.UseOn.Builder b2 = EntityPlacer.UseOn.builder();
             e0.encodeOnly("use_on[].states", (ctx, out) -> {

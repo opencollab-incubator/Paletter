@@ -9,7 +9,6 @@ import static dev.opencollab.paletter.internal.component.Condition.*;
 import dev.opencollab.paletter.block.component.CraftingTable;
 import dev.opencollab.paletter.internal.component.Codec;
 import dev.opencollab.paletter.internal.component.Ops;
-import dev.opencollab.paletter.internal.component.Wire;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
@@ -28,15 +27,9 @@ public final class CraftingTableCodec {
     public static @Nullable CraftingTable describe(@NonNull Ops ops, @Nullable CraftingTable c) {
         CraftingTable.Builder b = CraftingTable.builder();
         ops.constant("minecraft:crafting_table.grid_size", 3);
-        ops.encodeOnly("crafting_tags", (ctx, out) -> {
-            out.put("minecraft:crafting_table.crafting_tags", Wire.strings(c.craftingTags()));
-        });
+        ops.field("minecraft:crafting_table.crafting_tags", Codec.STRINGS, c, CraftingTable::craftingTags, b::craftingTags);
         ops.field("minecraft:crafting_table.table_name", Codec.STRING, c, CraftingTable::tableName, b::tableName);
-        ops.derived((ctx, out) -> {
-            if (c.tableName() == null) {
-                out.put("minecraft:crafting_table.table_name", "");
-            }
-        });
+        ops.absent("minecraft:crafting_table.table_name", "", c, CraftingTable::tableName);
         return ops.build(c, b::build);
     }
 }

@@ -8,7 +8,6 @@ import static dev.opencollab.paletter.internal.component.Condition.*;
 
 import dev.opencollab.paletter.internal.component.Codec;
 import dev.opencollab.paletter.internal.component.Ops;
-import dev.opencollab.paletter.internal.component.Wire;
 import dev.opencollab.paletter.item.component.CanDestroyInCreative;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -29,9 +28,7 @@ public final class CanDestroyInCreativeCodec {
             @Nullable CanDestroyInCreative c) {
         CanDestroyInCreative.Builder b = CanDestroyInCreative.builder();
         ops.field("item_properties.can_destroy_in_creative", Codec.BOOL, c, CanDestroyInCreative::value, b::value);
-        ops.derived((ctx, out) -> {
-            out.put("minecraft:can_destroy_in_creative.value", Wire.bool(c.value()));
-        });
+        ops.encoded("minecraft:can_destroy_in_creative.value", Codec.BOOL, c, CanDestroyInCreative::value);
         return ops.build(c, b::build);
     }
 }

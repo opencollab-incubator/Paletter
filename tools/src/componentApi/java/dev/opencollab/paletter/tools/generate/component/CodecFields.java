@@ -98,6 +98,203 @@ final class CodecFields {
 
     /** The field's write-only code that its {@code ops} calls leave: {@code derived} if they decode it, else {@code encodeOnly}. */
     private static void rest(WindowWire w, Field f, Scope s, boolean recoverable) {
+        if (f.type instanceof Scalar || f.type instanceof EnumRef) {
+            List<CodeBlock> statements = codecRest(w, f, s, recoverable);
+            if (statements != null) {
+                // at the method's scope each statement is a unit of its own: windows that differ in one fan-out share the others
+                boolean top = s.ops().equals("ops") && s.value().equals("c");
+                for (CodeBlock statement : statements) {
+                    w.code().add(statement);
+                    if (top) {
+                        w.cut();
+                    }
+                }
+                w.suppressed.clear();
+                return;
+            }
+        }
+        restWriteOnly(w, f, s, recoverable);
+    }
+
+    /**
+     * The rest of a scalar field as ops calls: each other rule as {@code ops.encoded} with its codec (a fan-out table, a
+     * second leaf, a constant its presence switches on), the leaves BDS sends when it is not set as {@code ops.absent}, a
+     * value the window cannot send as a guarded {@code ops.drop}.
+     *
+     * @return the statements, or null where a rule has no codec: the write-only code writes the field then
+     */
+    private static List<CodeBlock> codecRest(WindowWire w, Field f, Scope s, boolean recoverable) {
+        if (f.nullAs != null) {
+            return null;
+        }
+        List<CodeBlock> out = new java.util.ArrayList<>();
+        ClassName component = ApiSource.className(w.component());
+        boolean values = false;
+        for (Rule r : w.rules(f)) {
+            if (w.suppressed.contains(r.toString())) {
+                continue;
+            }
+            String wire = r.wire == null ? null : w.strip(r.wire);
+            if (r instanceof dev.opencollab.paletter.tools.model.rule.Constant constant) {
+                if (wire == null || !w.presenceConstant(f, wire, s.prefix())) {
+                    continue;
+                }
+                String value = constant.value;
+                if (value.equals(Rule.NOT_SENT)) {
+                    return null;
+                }
+                if (r.nbt == null) {
+                    continue;
+                }
+                String rel = WindowWire.relative(wire, s.prefix());
+                String owner = s.prefix().isEmpty() ? w.sharedOwner(rel) : null;
+                if (owner == null) {
+                    out.add(statement("$N.encoded($S, $T.constant($L), $N, $T::$N)", s.ops(), rel, CODEC, literal(value + " (" + r.nbt + ")"),
+                        s.value(), s.holder(), f.java));
+                } else {
+                    out.add(statement("$N.encoded($T.$N, $S, $T.constant($L), $N, $T::$N)", s.ops(), ComponentWire.IO.nestedClass("Share"),
+                        owner.equals(w.id()) ? "OWN" : "UNOWNED", rel, CODEC, literal(value + " (" + r.nbt + ")"), s.value(), s.holder(), f.java));
+                }
+                continue;
+            }
+            if (!r.writesValue()) {
+                continue;
+            }
+            if (wire == null || r.element != null || r.mapEntry || r.nbt == null || !s.prefix().isEmpty() && !wire.startsWith(s.prefix() + ".")) {
+                return null;
+            }
+            String rel = WindowWire.relative(wire, s.prefix());
+            if (rel.isEmpty() || rel.contains("[]") || rel.contains("{}")) {
+                return null;
+            }
+            CodeBlock codec = encodeCodec(w, f, r, rel);
+            if (codec == null) {
+                return null;
+            }
+            String owner = s.prefix().isEmpty() ? w.sharedOwner(rel) : null;
+            String share = owner == null ? "SET" : owner.equals(w.id()) ? "OWN" : "UNOWNED";
+            if (share.equals("SET")) {
+                out.add(statement("$N.encoded($S, $L, $N, $T::$N)", s.ops(), rel, codec, s.value(), s.holder(), f.java));
+            } else {
+                out.add(statement("$N.encoded($T.$N, $S, $L, $N, $T::$N)", s.ops(), ComponentWire.IO.nestedClass("Share"), share, rel, codec,
+                    s.value(), s.holder(), f.java));
+            }
+            values = true;
+        }
+        out.addAll(unknowns(w, f, s));
+        if (ApiSource.nullable(f)) {
+            for (Map.Entry<String, CodeBlock> absent : w.absentLeaves(f, s.prefix()).entrySet()) {
+                out.add(statement("$N.absent($S, $L, $N, $T::$N)", s.ops(), absent.getKey(), absent.getValue() == null ? "null" : absent.getValue(),
+                    s.value(), s.holder(), f.java));
+            }
+        }
+        if (w.unmappedReported(f)) {
+            CodeBlock when;
+            if (f.defaultValue != null) {
+                CodeBlock literal = ApiSource.literal(w.component(), f.type, f.defaultValue);
+                when = ApiSource.primitive(f) ? CodeBlock.of("x -> x.$N() != $L", f.java, literal)
+                    : CodeBlock.of("x -> !$T.equals(x.$N(), $L)", java.util.Objects.class, f.java, literal);
+            } else {
+                when = ApiSource.nullable(f) ? CodeBlock.of("x -> x.$N() != null", f.java) : CodeBlock.of("x -> true");
+            }
+            out.add(statement("$N.drop($L, $S, $N, $L)", s.ops(), w.name(), w.unmappedMessage(f), s.value(), when));
+        }
+        if (values && !recoverable) {
+            out.add(statement("$N.notDecoded($S)", s.ops(), f.path));
+        }
+        return out;
+    }
+
+    private static CodeBlock statement(String format, Object... args) {
+        return CodeBlock.builder().addStatement(format, args).build();
+    }
+
+    /**
+     * The reports of values the field's tables have no leaf for: one per set of known values, sent as the leaves of the
+     * field's other rules ({@code changed}) or not at all ({@code drop}).
+     */
+    private static List<CodeBlock> unknowns(WindowWire w, Field f, Scope s) {
+        List<Rule> all = w.rules(f).stream().filter(Rule::writesValue).toList();
+        List<String> sent = all.stream().filter(r -> r.knownValues(f.documentedValues) == null).map(r -> w.strip(r.wire)).distinct().toList();
+        Map<java.util.Set<String>, List<String>> groups = new java.util.LinkedHashMap<>();
+        for (Rule r : all) {
+            java.util.Set<String> known = r.knownValues(f.documentedValues);
+            if (known != null) {
+                groups.computeIfAbsent(known, k -> new java.util.ArrayList<>()).add(w.strip(r.wire));
+            }
+        }
+        CodeBlock key = f.type instanceof EnumRef e ? CodeBlock.of("x -> x.$N().$N()", f.java, e.type().accessor)
+            : f.type instanceof Scalar sc && sc.kind() == ScalarKind.STRING ? CodeBlock.of("x -> x.$N()", f.java)
+            : CodeBlock.of("x -> $T.valueOf(x.$N())", String.class, f.java);
+        List<CodeBlock> out = new java.util.ArrayList<>();
+        groups.forEach((known, leaves) -> {
+            List<String> derived = leaves.stream().distinct().toList();
+            String tail = sent.isEmpty() ? " has no known wire value"
+                : " is sent as " + String.join(", ", sent) + ", but " + String.join(", ", derived) + (derived.size() == 1 ? " has" : " have")
+                + " no known wire value for it and keep" + (derived.size() == 1 ? "s its" : " their") + " default";
+            CodeBlock values = CodeBlock.join(known.stream().map(v -> CodeBlock.of("$S", v)).toList(), ", ");
+            out.add(statement("$N.unknown($L, $N, $L, $T.of($L), $L, $S, $S)", s.ops(), w.name(), s.value(), key, java.util.Set.class, values,
+                sent.isEmpty(), f.path, tail));
+        });
+        return out;
+    }
+
+    /** The codec a rule encodes with, decoding or not: a reader's codec, a value table (fan-out), a linear map; null if none. */
+    private static CodeBlock encodeCodec(WindowWire w, Field f, Rule r, String rel) {
+        if (r instanceof dev.opencollab.paletter.tools.model.rule.Linear linear) {
+            if (linear.rounding != null || linear.modulo != null || !(f.type instanceof Scalar sc && sc.kind() == ScalarKind.FLOAT)) {
+                return null;
+            }
+            // one over a whole number divides, as the write-only code did: 90 * 0.011111 truncates to 0 in an int leaf, 90 / 90.0 does not
+            double divisor = 1 / linear.scale;
+            return Math.abs(linear.scale) < 1 && Math.abs(divisor - Math.rint(divisor)) < 1e-3
+                ? CodeBlock.of("$T.divided($L, $L, $S)", CODEC, Math.rint(divisor), linear.offset, r.nbt)
+                : CodeBlock.of("$T.linear($L, $L, $S)", CODEC, linear.scale, linear.offset, r.nbt);
+        }
+        Map<String, String> table = r instanceof EnumTable e ? e.table : r instanceof Table x ? x.table : null;
+        if (table != null) {
+            CodeBlock.Builder entries = CodeBlock.builder();
+            boolean first = true;
+            String fallback = null;
+            if (r instanceof Table x && f.documentedValues != null) {
+                java.util.Set<String> outputs = new java.util.TreeSet<>();
+                table.forEach((k, v) -> {
+                    if (!f.documentedValues.contains(k)) {
+                        outputs.add(v);
+                    }
+                });
+                fallback = outputs.size() == 1 ? outputs.iterator().next() : null;
+            }
+            for (Map.Entry<String, String> e : new TreeMap<>(table).entrySet()) {
+                if (fallback != null && !f.documentedValues.contains(e.getKey()) && e.getValue().equals(fallback)) {
+                    continue;
+                }
+                CodeBlock value = e.getValue().equals(Rule.NOT_SENT) ? CodeBlock.of("$T.REMOVE", CODEC) : literal(e.getValue() + " (" + r.nbt + ")");
+                entries.add(first ? "" : ", ").add("$T.entry($S, $L)", Map.class, e.getKey(), value);
+                first = false;
+            }
+            CodeBlock map = CodeBlock.of("$T.ofEntries($L)", Map.class, entries.build());
+            CodeBlock tail = fallback == null ? map : CodeBlock.of("$L, $L", map, literal(fallback + " (" + r.nbt + ")"));
+            if (f.type instanceof EnumRef e && e.type().external == null) {
+                ClassName type = enumClass(w, e);
+                return CodeBlock.of("$T.<$T>table($T::value, $T::of, $L)", CODEC, type, type, type, tail);
+            }
+            if (f.type instanceof Scalar s && s.kind() == ScalarKind.BOOL) {
+                return CodeBlock.of("$T.<$T>table($T::valueOf, $T::valueOf, $L)", CODEC, Boolean.class, String.class, Boolean.class, tail);
+            }
+            if (f.type instanceof Scalar s && s.kind() == ScalarKind.STRING) {
+                return CodeBlock.of("$T.<$T>table(x -> x, x -> x, $L)", CODEC, String.class, tail);
+            }
+            return null;
+        }
+        if (r instanceof Identity || r instanceof Affix || r instanceof Molang) {
+            String owner = w.sharedOwner(rel);
+            return leafIgnoringOwner(w, f, r, rel);
+        }
+        return null;
+    }
+
+    private static void restWriteOnly(WindowWire w, Field f, Scope s, boolean recoverable) {
         CodeBlock rest = w.fieldCode(f, s.value(), s.prefix());
         w.suppressed.clear();
         if (!rest.isEmpty()) {
@@ -239,12 +436,12 @@ final class CodecFields {
 
     private static Reader reader(WindowWire w, Field f, Rule r, String prefix) {
         String wire = r.wire == null ? null : w.strip(r.wire);
-        if (wire == null || r.element != null || r.mapEntry || wire.contains("{}") || !prefix.isEmpty() && !wire.startsWith(prefix + ".")) {
+        if (wire == null || r.mapEntry || wire.contains("{}") || !prefix.isEmpty() && !wire.startsWith(prefix + ".")) {
             return null;
         }
         wire = WindowWire.relative(wire, prefix);
-        // A rule of every element of a list onto a list leaf: the list itself
-        if (wire.endsWith("[]") && !wire.substring(0, wire.length() - 2).contains("[]")) {
+        // A rule of every element of a list onto a list leaf: the list itself (an element rule of a whole-list kind is too)
+        if (wire.endsWith("[]") && !wire.substring(0, wire.length() - 2).contains("[]") && (r.element == null || r.wholeList())) {
             CodeBlock list = switch (r) {
                 case Identity i -> list(f.type);
                 case OrderedSet o -> strings(w, f.type, o.order == null ? CodeBlock.of("$T.orderedSet(null)", CODEC)
@@ -254,7 +451,7 @@ final class CodecFields {
             };
             return list == null ? null : new Reader(wire.substring(0, wire.length() - 2), list);
         }
-        CodeBlock leaf = r.nbt == null || wire.contains("[]") || wire.isEmpty() ? null : leaf(w, f, r, wire);
+        CodeBlock leaf = r.nbt == null || r.element != null || wire.contains("[]") || wire.isEmpty() ? null : leaf(w, f, r, wire);
         return leaf == null ? null : new Reader(wire, leaf);
     }
 
@@ -298,6 +495,10 @@ final class CodecFields {
         if (owner != null && !owner.equals(w.id())) {
             return null;
         }
+        return leafIgnoringOwner(w, f, r, wire);
+    }
+
+    private static CodeBlock leafIgnoringOwner(WindowWire w, Field f, Rule r, String wire) {
         Type t = f.type;
         if (r instanceof Identity) {
             return identity(w, t, r.nbt);

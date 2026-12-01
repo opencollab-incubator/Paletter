@@ -45,20 +45,11 @@ public final class PlacementFilterCodec {
             e0.list("block_filter", x1, PlacementFilter.Conditions::blockFilter, b2::blockFilter, (e4, x5) -> {
                 PlacementFilter.BlockFilter.Builder b6 = PlacementFilter.BlockFilter.builder();
                 e4.field("name", Codec.STRING, x5, PlacementFilter.BlockFilter::name, b6::name);
-                e4.derived((ctx, out) -> {
-                    if (x5.name() == null) {
-                        out.remove("name");
-                    }
-                });
+                e4.absent("name", null, x5, PlacementFilter.BlockFilter::name);
                 e4.field("tags", Codec.STRING, x5, PlacementFilter.BlockFilter::tags, b6::tags);
-                e4.derived((ctx, out) -> {
-                    if (x5.tags() != null) {
-                        out.put("tags_version", 13);
-                    } else {
-                        out.remove("tags");
-                        out.remove("tags_version");
-                    }
-                });
+                e4.encoded("tags_version", Codec.constant(13), x5, PlacementFilter.BlockFilter::tags);
+                e4.absent("tags", null, x5, PlacementFilter.BlockFilter::tags);
+                e4.absent("tags_version", null, x5, PlacementFilter.BlockFilter::tags);
                 LookupCodecs.blockDescriptorStates(e4, x5, b6);
                 return e4.build(x5, b6::build);
             });

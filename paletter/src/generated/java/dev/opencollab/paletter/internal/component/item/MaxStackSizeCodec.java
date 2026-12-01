@@ -8,7 +8,6 @@ import static dev.opencollab.paletter.internal.component.Condition.*;
 
 import dev.opencollab.paletter.internal.component.Codec;
 import dev.opencollab.paletter.internal.component.Ops;
-import dev.opencollab.paletter.internal.component.Wire;
 import dev.opencollab.paletter.item.component.MaxStackSize;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -28,9 +27,7 @@ public final class MaxStackSizeCodec {
     public static @Nullable MaxStackSize describe(@NonNull Ops ops, @Nullable MaxStackSize c) {
         MaxStackSize.Builder b = MaxStackSize.builder();
         ops.own("item_properties.max_stack_size", Codec.INT, c, MaxStackSize::value, b::value);
-        ops.derived((ctx, out) -> {
-            out.put("minecraft:max_stack_size.value", Wire.toByte(c.value()));
-        });
+        ops.encoded("minecraft:max_stack_size.value", Codec.BYTE, c, MaxStackSize::value);
         return ops.build(c, b::build);
     }
 }

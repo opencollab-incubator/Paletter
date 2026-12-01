@@ -161,6 +161,39 @@ public interface Codec<V> {
         }, n -> n instanceof Number x ? ((x.longValue() & mask) != 0) != inverted : null);
     }
 
+    /** What a codec encodes to remove its leaf ({@code <not sent>} in a table of {@code mappings.json}). */
+    Object REMOVE = new Object() {
+        @Override
+        public String toString() {
+            return "<not sent>";
+        }
+    };
+
+    /** The same leaf for every value: a constant the field's presence switches on. Encode only. */
+    static <V> @NonNull Codec<V> constant(@NonNull Object nbt) {
+        return of(v -> nbt, n -> null);
+    }
+
+    /** {@code scale * value + offset} as a leaf of an NBT type ({@code linear} rules without rounding). */
+    static @NonNull Codec<Float> linear(double scale, double offset, @NonNull String nbt) {
+        return of(v -> number(nbt, scale * v.doubleValue() + offset), n -> n instanceof Number x ? (float) ((x.doubleValue() - offset) / scale) : null);
+    }
+
+    /** {@code value / divisor + offset} ({@code linear} rules whose scale is one over a whole number, which a product would round off). */
+    static @NonNull Codec<Float> divided(double divisor, double offset, @NonNull String nbt) {
+        return of(v -> number(nbt, v.doubleValue() / divisor + offset), n -> n instanceof Number x ? (float) ((x.doubleValue() - offset) * divisor) : null);
+    }
+
+    /**
+     * {@link #table} with the leaf of every key it does not list (an open enum's undocumented values, {@code table} rules
+     * with a fallback).
+     */
+    static <V> @NonNull Codec<V> table(@NonNull Function<V, String> key, @NonNull Function<String, V> value, @NonNull Map<String, Object> table,
+                                       @NonNull Object fallback) {
+        Codec<V> listed = table(key, value, table);
+        return of(v -> table.getOrDefault(key.apply(v), fallback), listed::decode);
+    }
+
     /** {@code then} where {@code condition} holds, else {@code otherwise}: a leaf whose shape changed between versions. */
     static <V> @NonNull Codec<V> versioned(@NonNull Condition condition, @NonNull Codec<V> then, @NonNull Codec<V> otherwise) {
         return new Codec<>() {

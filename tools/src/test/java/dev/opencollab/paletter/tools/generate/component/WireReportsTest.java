@@ -22,7 +22,7 @@ class WireReportsTest {
         JsonObject widget = ComponentGeneratorTest.window(in.mappings(), "item:test:widget");
         widget.getAsJsonObject("fields").add("count", json("{\"status\": \"rejected\", \"unknownToBds\": true}"));
         String wire = Encoders.item(ComponentGenerator.generate(in));
-        assertTrue(wire.contains("if (c.count() != 1) {\n                ctx.drop(Widget.NAME, \"count does not exist in this Bedrock version\");\n            }"), wire);
+        assertTrue(wire.contains("ops.drop(Widget.NAME, \"count does not exist in this Bedrock version\", c, x -> x.count() != 1);"), wire);
     }
 
     @Test

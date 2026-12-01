@@ -8,7 +8,6 @@ import static dev.opencollab.paletter.internal.component.Condition.*;
 
 import dev.opencollab.paletter.internal.component.Codec;
 import dev.opencollab.paletter.internal.component.Ops;
-import dev.opencollab.paletter.internal.component.Wire;
 import dev.opencollab.paletter.item.component.AllowOffHand;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -28,9 +27,7 @@ public final class AllowOffHandCodec {
     public static @Nullable AllowOffHand describe(@NonNull Ops ops, @Nullable AllowOffHand c) {
         AllowOffHand.Builder b = AllowOffHand.builder();
         ops.own("item_properties.allow_off_hand", Codec.BOOL, c, AllowOffHand::value, b::value);
-        ops.derived((ctx, out) -> {
-            out.put("minecraft:allow_off_hand.value", Wire.bool(c.value()));
-        });
+        ops.encoded("minecraft:allow_off_hand.value", Codec.BOOL, c, AllowOffHand::value);
         return ops.build(c, b::build);
     }
 }

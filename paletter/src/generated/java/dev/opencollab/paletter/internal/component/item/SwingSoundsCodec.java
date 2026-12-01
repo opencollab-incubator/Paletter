@@ -27,23 +27,11 @@ public final class SwingSoundsCodec {
     public static @Nullable SwingSounds describe(@NonNull Ops ops, @Nullable SwingSounds c) {
         SwingSounds.Builder b = SwingSounds.builder();
         ops.field("minecraft:swing_sounds.attack_critical_hit", Codec.STRING, c, SwingSounds::attackCriticalHit, b::attackCriticalHit);
-        ops.derived((ctx, out) -> {
-            if (c.attackCriticalHit() == null) {
-                out.remove("minecraft:swing_sounds.attack_critical_hit");
-            }
-        });
+        ops.absent("minecraft:swing_sounds.attack_critical_hit", null, c, SwingSounds::attackCriticalHit);
         ops.field("minecraft:swing_sounds.attack_hit", Codec.STRING, c, SwingSounds::attackHit, b::attackHit);
-        ops.derived((ctx, out) -> {
-            if (c.attackHit() == null) {
-                out.remove("minecraft:swing_sounds.attack_hit");
-            }
-        });
+        ops.absent("minecraft:swing_sounds.attack_hit", null, c, SwingSounds::attackHit);
         ops.field("minecraft:swing_sounds.attack_miss", Codec.STRING, c, SwingSounds::attackMiss, b::attackMiss);
-        ops.derived((ctx, out) -> {
-            if (c.attackMiss() == null) {
-                out.remove("minecraft:swing_sounds.attack_miss");
-            }
-        });
+        ops.absent("minecraft:swing_sounds.attack_miss", null, c, SwingSounds::attackMiss);
         return ops.build(c, b::build);
     }
 }

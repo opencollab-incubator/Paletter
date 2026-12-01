@@ -10,12 +10,13 @@ import dev.opencollab.paletter.block.component.MultiBlock;
 import dev.opencollab.paletter.internal.component.Codec;
 import dev.opencollab.paletter.internal.component.Ops;
 import java.util.Map;
+import java.util.Set;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /**
- * Describes {@link MultiBlock} ({@code minecraft:multi_block}) both ways: the rules of {@code data/model/mappings.json}, each
- * under the versions and experiments it holds for, hand codecs and transforms by name. Not API.
+ * Describes {@link MultiBlock} ({@code minecraft:multi_block}) both ways, for each protocol window: the rules of
+ * {@code data/model/mappings.json}, hand codecs and transforms by name. Not API.
  */
 @SuppressWarnings({"unused", "deprecation", "removal"})
 public final class MultiBlockCodec {
@@ -27,28 +28,50 @@ public final class MultiBlockCodec {
      */
     public static @Nullable MultiBlock describe(@NonNull Ops ops, @Nullable MultiBlock c) {
         MultiBlock.Builder b = MultiBlock.builder();
-        ops.when(until(V26_40).and(without("upcoming_creator_features")), () -> {
-            ops.drop(MultiBlock.NAME, "is not sent to clients without the experiment toggle upcoming_creator_features (BDS: rejected)");
-        });
-        ops.when(since(V26_40).or(experiment("upcoming_creator_features")), () -> {
+        ops.when(until(V26_40), () -> until26_40(ops, c, b))
+                .orWhen(until(V26_50), () -> from26_40Until26_50(ops, c, b))
+                .otherwise(() -> from26_50(ops, c, b));
+        return ops.build(c, b::build);
+    }
+
+    private static void until26_40(Ops ops, MultiBlock c, MultiBlock.Builder b) {
+        ops.when(experiment("upcoming_creator_features"), () -> {
             ops.constant("enabled_states.multi_block", (byte) 1);
             ops.constant("name", "minecraft:multi_block");
+            ops.field("part_count", Codec.BYTE, c, MultiBlock::parts, b::parts);
+            ops.encoded("direction", Codec.<MultiBlock.MultiBlockDirection>table(MultiBlock.MultiBlockDirection::value, MultiBlock.MultiBlockDirection::of, Map.ofEntries(Map.entry("down", (byte) 0), Map.entry("up", (byte) 1))), c, MultiBlock::direction);
+            ops.unknown(MultiBlock.NAME, c, x -> x.direction().value(), Set.of("down", "up"), true, "direction", " has no known wire value");
+            ops.notDecoded("direction");
+        }).otherwise(() -> {
+            ops.drop(MultiBlock.NAME, "is not sent to clients without the experiment toggle upcoming_creator_features (BDS: rejected)");
         });
-        ops.when(since(V26_40), () -> {
+    }
+
+    private static void from26_40Until26_50(Ops ops, MultiBlock c, MultiBlock.Builder b) {
+        ops.when(experiment("upcoming_creator_features"), () -> {
+            ops.constant("enabled_states.multi_block", (byte) 1);
+            ops.constant("name", "minecraft:multi_block");
             ops.constant("place_behavior", (byte) 0);
+            ops.field("part_count", Codec.BYTE, c, MultiBlock::parts, b::parts);
+            ops.field("direction", Codec.<MultiBlock.MultiBlockDirection>table(MultiBlock.MultiBlockDirection::value, MultiBlock.MultiBlockDirection::of, Map.ofEntries(Map.entry("down", (byte) 0), Map.entry("east", (byte) 5), Map.entry("north", (byte) 2), Map.entry("south", (byte) 3), Map.entry("up", (byte) 1), Map.entry("west", (byte) 4))), c, MultiBlock::direction, b::direction);
+            ops.unknown(MultiBlock.NAME, c, x -> x.direction().value(), Set.of("down", "east", "north", "south", "up", "west"), true, "direction", " has no known wire value");
+        }).otherwise(() -> {
+            ops.constant("enabled_states.multi_block", (byte) 1);
+            ops.constant("name", "minecraft:multi_block");
+            ops.constant("place_behavior", (byte) 0);
+            ops.field("part_count", Codec.BYTE, c, MultiBlock::parts, b::parts);
+            ops.encoded("direction", Codec.<MultiBlock.MultiBlockDirection>table(MultiBlock.MultiBlockDirection::value, MultiBlock.MultiBlockDirection::of, Map.ofEntries(Map.entry("down", (byte) 0), Map.entry("up", (byte) 1))), c, MultiBlock::direction);
+            ops.unknown(MultiBlock.NAME, c, x -> x.direction().value(), Set.of("down", "up"), true, "direction", " has no known wire value");
+            ops.notDecoded("direction");
         });
-        ops.field("part_count", Codec.BYTE, c, MultiBlock::parts, b::parts, since(V26_40).or(experiment("upcoming_creator_features")));
-        ops.field("direction", Codec.<MultiBlock.MultiBlockDirection>table(MultiBlock.MultiBlockDirection::value, MultiBlock.MultiBlockDirection::of, Map.ofEntries(Map.entry("down", (byte) 0), Map.entry("east", (byte) 5), Map.entry("north", (byte) 2), Map.entry("south", (byte) 3), Map.entry("up", (byte) 1), Map.entry("west", (byte) 4))), c, MultiBlock::direction, b::direction, since(V26_50).or(between(V26_40, V26_50).and(experiment("upcoming_creator_features"))));
-        ops.when(until(V26_40).and(experiment("upcoming_creator_features")).or(between(V26_40, V26_50).and(without("upcoming_creator_features"))), () -> {
-            ops.encodeOnly("direction", (ctx, out) -> {
-                MultiBlock.MultiBlockDirection v0 = c.direction();
-                switch (v0.value()) {
-                    case "down" -> out.put("direction", (byte) 0);
-                    case "up" -> out.put("direction", (byte) 1);
-                    default -> ctx.drop(MultiBlock.NAME, "direction = " + v0.value() + " has no known wire value");
-                }
-            });
-        });
-        return ops.build(c, b::build);
+    }
+
+    private static void from26_50(Ops ops, MultiBlock c, MultiBlock.Builder b) {
+        ops.constant("enabled_states.multi_block", (byte) 1);
+        ops.constant("name", "minecraft:multi_block");
+        ops.constant("place_behavior", (byte) 0);
+        ops.field("part_count", Codec.BYTE, c, MultiBlock::parts, b::parts);
+        ops.field("direction", Codec.<MultiBlock.MultiBlockDirection>table(MultiBlock.MultiBlockDirection::value, MultiBlock.MultiBlockDirection::of, Map.ofEntries(Map.entry("down", (byte) 0), Map.entry("east", (byte) 5), Map.entry("north", (byte) 2), Map.entry("south", (byte) 3), Map.entry("up", (byte) 1), Map.entry("west", (byte) 4))), c, MultiBlock::direction, b::direction);
+        ops.unknown(MultiBlock.NAME, c, x -> x.direction().value(), Set.of("down", "east", "north", "south", "up", "west"), true, "direction", " has no known wire value");
     }
 }

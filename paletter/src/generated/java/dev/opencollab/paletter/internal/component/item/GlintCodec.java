@@ -8,7 +8,6 @@ import static dev.opencollab.paletter.internal.component.Condition.*;
 
 import dev.opencollab.paletter.internal.component.Codec;
 import dev.opencollab.paletter.internal.component.Ops;
-import dev.opencollab.paletter.internal.component.Wire;
 import dev.opencollab.paletter.item.component.Glint;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -28,9 +27,7 @@ public final class GlintCodec {
     public static @Nullable Glint describe(@NonNull Ops ops, @Nullable Glint c) {
         Glint.Builder b = Glint.builder();
         ops.field("item_properties.foil", Codec.BOOL, c, Glint::value, b::value);
-        ops.derived((ctx, out) -> {
-            out.put("minecraft:glint.value", Wire.bool(c.value()));
-        });
+        ops.encoded("minecraft:glint.value", Codec.BOOL, c, Glint::value);
         return ops.build(c, b::build);
     }
 }

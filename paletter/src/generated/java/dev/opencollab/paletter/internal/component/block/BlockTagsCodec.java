@@ -7,8 +7,8 @@ import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
 import static dev.opencollab.paletter.internal.component.Condition.*;
 
 import dev.opencollab.paletter.block.component.BlockTags;
+import dev.opencollab.paletter.internal.component.Codec;
 import dev.opencollab.paletter.internal.component.Ops;
-import dev.opencollab.paletter.internal.component.Wire;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
@@ -26,9 +26,7 @@ public final class BlockTagsCodec {
      */
     public static @Nullable BlockTags describe(@NonNull Ops ops, @Nullable BlockTags c) {
         BlockTags.Builder b = BlockTags.builder();
-        ops.encodeOnly("", (ctx, out) -> {
-            out.put("blockTags", Wire.strings(c.tags()));
-        });
+        ops.field("blockTags", Codec.STRINGS, c, BlockTags::tags, b::tags);
         return ops.build(c, b::build);
     }
 }

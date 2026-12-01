@@ -57,11 +57,7 @@ public final class BlockEntityCodec {
                     out.remove("minecraft:container.slot_count");
                 }
             });
-            ops.derived((ctx, out) -> {
-                if (c.entityStorage() != null) {
-                    ctx.drop(BlockEntity.NAME, "entity_storage has no known wire mapping");
-                }
-            });
+            ops.drop(BlockEntity.NAME, "entity_storage has no known wire mapping", c, x -> x.entityStorage() != null);
         }).otherwise(() -> {
             ops.drop(BlockEntity.NAME, "is not sent to clients without the experiment toggle upcoming_creator_features (BDS: server-only)");
         });

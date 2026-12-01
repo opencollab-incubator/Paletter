@@ -270,6 +270,44 @@ final class WindowWire {
         }
     }
 
+    /** Whether the write-only code writes a constant rule of the field: what its presence switches on, where no field owns the leaf. */
+    boolean presenceConstant(Field f, String wire, String prefix) {
+        return (f.form != null || !owned.contains(wire)) && placeable(wire, prefix);
+    }
+
+    /** The leaves BDS sends for a scalar field that is not set, relative to the prefix: the literal, or null to leave it out. */
+    Map<String, CodeBlock> absentLeaves(Field f, String prefix) {
+        Map<String, CodeBlock> leaves = new LinkedHashMap<>();
+        for (Map.Entry<String, String> e : WireRules.whenAbsent(window, f).entrySet()) {
+            String wire = strip(e.getKey());
+            Field owner = ownerOf.get(wire);
+            if (owner != null && !within(owner, f) || !placeable(wire, prefix) || leaves.containsKey(relative(wire, prefix))) {
+                continue;
+            }
+            leaves.put(relative(wire, prefix), e.getValue().equals("omitted") ? null : literal(e.getValue()));
+        }
+        return leaves;
+    }
+
+    /** Whether the field writes something when it is set: a value rule, a constant it switches on. */
+    boolean unmappedReported(Field f) {
+        List<Rule> rules = rules(f);
+        if (rules.stream().anyMatch(Rule::writesValue) || rules.stream().anyMatch(x -> x instanceof Constant)) {
+            return false;
+        }
+        JsonObject m = WireRules.mappingOf(window, f);
+        return m == null || !m.get("status").getAsString().equals("dropped");
+    }
+
+    /** The report of {@link #unmapped}: {@code does not exist in this Bedrock version} or {@code has no known wire mapping}. */
+    String unmappedMessage(Field f) {
+        JsonObject mapping = WireRules.mappingOf(window, f);
+        String json = f.json == null ? f.java : f.path;
+        boolean unknown = mapping != null && "rejected".equals(mapping.get("status").getAsString()) && mapping.has("unknownToBds")
+            && mapping.get("unknownToBds").getAsBoolean();
+        return json + (unknown ? " does not exist in this Bedrock version" : " has no known wire mapping");
+    }
+
     /** @return the owner of a leaf several components write, or null */
     String sharedOwner(String path) {
         return shared("out", path);

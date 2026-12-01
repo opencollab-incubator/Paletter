@@ -8,8 +8,9 @@ import static dev.opencollab.paletter.internal.component.Condition.*;
 
 import dev.opencollab.paletter.internal.component.Codec;
 import dev.opencollab.paletter.internal.component.Ops;
-import dev.opencollab.paletter.internal.component.Wire;
 import dev.opencollab.paletter.item.component.Enchantable;
+import java.util.Map;
+import java.util.Set;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
@@ -28,41 +29,10 @@ public final class EnchantableCodec {
     public static @Nullable Enchantable describe(@NonNull Ops ops, @Nullable Enchantable c) {
         Enchantable.Builder b = Enchantable.builder();
         ops.field("minecraft:enchantable.slot", Codec.STRING, c, Enchantable::slot, b::slot);
-        ops.derived((ctx, out) -> {
-            String v0 = c.slot();
-            switch (v0) {
-                case "all" -> out.put("item_properties.enchantable_slot", "all");
-                case "armor_feet" -> out.put("item_properties.enchantable_slot", "armor_feet");
-                case "armor_head" -> out.put("item_properties.enchantable_slot", "armor_head");
-                case "armor_legs" -> out.put("item_properties.enchantable_slot", "armor_legs");
-                case "armor_torso" -> out.put("item_properties.enchantable_slot", "armor_torso");
-                case "axe" -> out.put("item_properties.enchantable_slot", "axe");
-                case "bow" -> out.put("item_properties.enchantable_slot", "bow");
-                case "carrot_stick" -> out.put("item_properties.enchantable_slot", "carrot_stick");
-                case "cosmetic_head" -> out.put("item_properties.enchantable_slot", "");
-                case "crossbow" -> out.put("item_properties.enchantable_slot", "crossbow");
-                case "elytra" -> out.put("item_properties.enchantable_slot", "elytra");
-                case "fishing_rod" -> out.put("item_properties.enchantable_slot", "fishing_rod");
-                case "flintsteel" -> out.put("item_properties.enchantable_slot", "flintsteel");
-                case "g_armor" -> out.put("item_properties.enchantable_slot", "g_armor");
-                case "g_digging" -> out.put("item_properties.enchantable_slot", "g_digging");
-                case "g_tool" -> out.put("item_properties.enchantable_slot", "g_tool");
-                case "hoe" -> out.put("item_properties.enchantable_slot", "hoe");
-                case "melee_spear" -> out.put("item_properties.enchantable_slot", "melee_spear");
-                case "none" -> out.put("item_properties.enchantable_slot", "none");
-                case "pickaxe" -> out.put("item_properties.enchantable_slot", "pickaxe");
-                case "shears" -> out.put("item_properties.enchantable_slot", "shears");
-                case "shield" -> out.put("item_properties.enchantable_slot", "shield");
-                case "shovel" -> out.put("item_properties.enchantable_slot", "shovel");
-                case "spear" -> out.put("item_properties.enchantable_slot", "spear");
-                case "sword" -> out.put("item_properties.enchantable_slot", "sword");
-                default -> ctx.changed(Enchantable.NAME, "slot = " + v0 + " is sent as minecraft:enchantable.slot, but item_properties.enchantable_slot has no known wire value for it and keeps its default");
-            }
-        });
+        ops.encoded("item_properties.enchantable_slot", Codec.<String>table(x -> x, x -> x, Map.ofEntries(Map.entry("all", "all"), Map.entry("armor_feet", "armor_feet"), Map.entry("armor_head", "armor_head"), Map.entry("armor_legs", "armor_legs"), Map.entry("armor_torso", "armor_torso"), Map.entry("axe", "axe"), Map.entry("bow", "bow"), Map.entry("carrot_stick", "carrot_stick"), Map.entry("cosmetic_head", ""), Map.entry("crossbow", "crossbow"), Map.entry("elytra", "elytra"), Map.entry("fishing_rod", "fishing_rod"), Map.entry("flintsteel", "flintsteel"), Map.entry("g_armor", "g_armor"), Map.entry("g_digging", "g_digging"), Map.entry("g_tool", "g_tool"), Map.entry("hoe", "hoe"), Map.entry("melee_spear", "melee_spear"), Map.entry("none", "none"), Map.entry("pickaxe", "pickaxe"), Map.entry("shears", "shears"), Map.entry("shield", "shield"), Map.entry("shovel", "shovel"), Map.entry("spear", "spear"), Map.entry("sword", "sword"))), c, Enchantable::slot);
+        ops.unknown(Enchantable.NAME, c, x -> x.slot(), Set.of("all", "armor_feet", "armor_head", "armor_legs", "armor_torso", "axe", "bow", "carrot_stick", "cosmetic_head", "crossbow", "elytra", "fishing_rod", "flintsteel", "g_armor", "g_digging", "g_tool", "hoe", "melee_spear", "none", "pickaxe", "shears", "shield", "shovel", "spear", "sword"), false, "slot", " is sent as minecraft:enchantable.slot, but item_properties.enchantable_slot has no known wire value for it and keeps its default");
         ops.field("item_properties.enchantable_value", Codec.INT, c, Enchantable::value, b::value);
-        ops.derived((ctx, out) -> {
-            out.put("minecraft:enchantable.value", Wire.toByte(c.value()));
-        });
+        ops.encoded("minecraft:enchantable.value", Codec.BYTE, c, Enchantable::value);
         return ops.build(c, b::build);
     }
 }

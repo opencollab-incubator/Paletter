@@ -6,8 +6,10 @@ package dev.opencollab.paletter.internal.component.item;
 import static dev.opencollab.paletter.internal.component.ComponentIndex.*;
 import static dev.opencollab.paletter.internal.component.Condition.*;
 
+import dev.opencollab.paletter.internal.component.Codec;
 import dev.opencollab.paletter.internal.component.Ops;
 import dev.opencollab.paletter.item.component.Rarity;
+import java.util.Map;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
@@ -25,15 +27,8 @@ public final class RarityCodec {
      */
     public static @Nullable Rarity describe(@NonNull Ops ops, @Nullable Rarity c) {
         Rarity.Builder b = Rarity.builder();
-        ops.encodeOnly("value", (ctx, out) -> {
-            switch (c.value().value()) {
-                case "common" -> out.put("minecraft:rarity.value", "common");
-                case "epic" -> out.put("minecraft:rarity.value", "epic");
-                case "rare" -> out.put("minecraft:rarity.value", "rare");
-                case "uncommon" -> out.put("minecraft:rarity.value", "uncommon");
-                default -> out.put("minecraft:rarity.value", "common");
-            }
-        });
+        ops.encoded("minecraft:rarity.value", Codec.<Rarity.Value>table(Rarity.Value::value, Rarity.Value::of, Map.ofEntries(Map.entry("common", "common"), Map.entry("epic", "epic"), Map.entry("rare", "rare"), Map.entry("uncommon", "uncommon")), "common"), c, Rarity::value);
+        ops.notDecoded("value");
         return ops.build(c, b::build);
     }
 }

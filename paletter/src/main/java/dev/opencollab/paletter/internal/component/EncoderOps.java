@@ -50,6 +50,43 @@ public final class EncoderOps implements Ops {
         }
     }
 
+    @Override
+    public <T, V> void encoded(@NonNull Share share, @NonNull String path, @NonNull Codec<V> codec, @Nullable T c,
+                               @NonNull Function<T, ? extends V> get) {
+        V value = c == null ? null : get.apply(c);
+        if (value == null) {
+            return;
+        }
+        // a value without a leaf keeps the leaf's default; Ops#unknown reports it
+        Object nbt = codec.resolve(this).encode(value);
+        if (nbt == null) {
+            return;
+        } else if (nbt == Codec.REMOVE) {
+            out.remove(path);
+        } else {
+            switch (share) {
+                case SET -> out.put(path, nbt);
+                case OWN -> out.own(path, nbt);
+                case UNOWNED -> out.putUnowned(path, nbt);
+            }
+        }
+    }
+
+    @Override
+    public <T> void absent(@NonNull String path, @Nullable Object nbt, @Nullable T c, @NonNull Function<T, ?> get) {
+        if (c != null && get.apply(c) == null) {
+            if (nbt == null) {
+                out.remove(path);
+            } else {
+                out.put(path, nbt);
+            }
+        }
+    }
+
+    @Override
+    public void notDecoded(@NonNull String what) {
+    }
+
     private <T, V> @Nullable Object encode(String path, Codec<V> codec, @Nullable T c, Function<T, ? extends V> get) {
         V value = c == null ? null : get.apply(c);
         if (value == null) {

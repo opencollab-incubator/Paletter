@@ -27,9 +27,9 @@ public final class TagsCodec {
      */
     public static @Nullable Tags describe(@NonNull Ops ops, @Nullable Tags c) {
         Tags.Builder b = Tags.builder();
-        ops.field("item_tags", Codec.orderedSet(null), c, Tags::tags, b::tags);
+        ops.field("minecraft:tags.tags", Codec.STRINGS, c, Tags::tags, b::tags);
         ops.derived((ctx, out) -> {
-            out.put("minecraft:tags.tags", Wire.strings(c.tags()));
+            out.put("item_tags", Wire.strings(c.tags().stream().distinct().toList()));
         });
         return ops.build(c, b::build);
     }
