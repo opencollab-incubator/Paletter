@@ -370,7 +370,8 @@ final class WindowWire {
         // Written from the holder last, in field order: they see what the generic rules of their siblings wrote
         Set<String> transformsCalled = new LinkedHashSet<>();
         for (Field f : o.fields) {
-            if (f.transform != null && transformsCalled.add(f.transform)) {
+            // a hand codec of a codec is called by the codec (CodecFields), not by the write-only code
+            if (f.transform != null && !(codec && HandTransforms.CODECS.containsKey(f.transform)) && transformsCalled.add(f.transform)) {
                 transformCall(f.transform, node, value);
             }
             for (Rule r : rules(f)) {

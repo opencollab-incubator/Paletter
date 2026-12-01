@@ -37,7 +37,10 @@ import static dev.opencollab.paletter.tools.generate.component.WireValues.litera
  */
 final class CodecFields {
     static final ClassName CODEC = ClassName.get(WireSource.PKG, "Codec");
-    static final ClassName HAND_CODECS = ClassName.get(WireSource.PKG, "HandCodecs");
+    /** @return the class of a hand codec ({@link HandTransforms#CODECS}) */
+    static ClassName handCodecs(String transform) {
+        return ClassName.get(WireSource.PKG, HandTransforms.CODECS.get(transform));
+    }
 
     private CodecFields() {
     }
@@ -67,8 +70,8 @@ final class CodecFields {
 
     /** A hand transform: its codec ({@link HandTransforms#CODECS}), else the write-only transform through {@code ops.encodeOnly}. */
     static void transform(WindowWire w, String transform, String path) {
-        if (HandTransforms.CODECS.contains(transform)) {
-            w.code().addStatement("$T.$N(ops, c, b)", HAND_CODECS, transform);
+        if (HandTransforms.CODECS.containsKey(transform)) {
+            w.code().addStatement("$T.$N(ops, c, b)", handCodecs(transform), transform);
             return;
         }
         w.code().addStatement("ops.encodeOnly($S, (ctx, out) -> $T.$N(ctx, out, c))", path.isEmpty() ? w.component().name : path,
@@ -113,7 +116,14 @@ final class CodecFields {
             w.code().addStatement("$T $N = $T.builder()", type.nestedClass("Builder"), b, type);
             w.code().addStatement("int $N = $N.mark()", m, s.ops());
             boolean all = true;
+            java.util.Set<String> called = new LinkedHashSet<>();
             for (Field child : r.wire().fields) {
+                if (child.transform != null && HandTransforms.CODECS.containsKey(child.transform)) {
+                    if (called.add(child.transform)) {
+                        w.code().addStatement("$T.$N($N, $N, $N)", handCodecs(child.transform), child.transform, s.ops(), c, b);
+                    }
+                    continue;
+                }
                 if (w.skipped(r.wire(), child) || child.type instanceof ApiModel.UnionRef) {
                     all = false;
                     continue;
@@ -187,7 +197,11 @@ final class CodecFields {
         Set<String> called = new LinkedHashSet<>();
         for (Field child : r.wire().fields) {
             if (child.transform != null && called.add(child.transform)) {
-                w.code().addStatement("$N.encodeOnly($S, (ctx, out) -> $T.$N(ctx, out, $N))", e, child.path, WireSource.TRANSFORMS, child.transform, x);
+                if (HandTransforms.CODECS.containsKey(child.transform)) {
+                    w.code().addStatement("$T.$N($N, $N, $N)", handCodecs(child.transform), child.transform, e, x, b);
+                } else {
+                    w.code().addStatement("$N.encodeOnly($S, (ctx, out) -> $T.$N(ctx, out, $N))", e, child.path, WireSource.TRANSFORMS, child.transform, x);
+                }
             }
             CodeBlock holder = w.code(code -> w.holderRules(child, x, elementPrefix));
             if (!holder.isEmpty()) {

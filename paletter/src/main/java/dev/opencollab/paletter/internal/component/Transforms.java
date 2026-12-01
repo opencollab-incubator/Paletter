@@ -168,13 +168,8 @@ public final class Transforms {
      * BDS 1.26.36.1 to 1.26.52.3 rejected the base of the component, so their shape is this one without it.
      */
     public static void geometry(@NonNull WireContext ctx, @NonNull WireNode out, @NonNull Geometry c) {
-        NbtMapBuilder geometry = geometry(c.identifier(), boneVisibility(ctx, Geometry.NAME, c.boneVisibility()), c.culling(), c.cullingLayer(),
-            c.cullingShape(), uvLock(ctx, Geometry.NAME, c.uvLock())).toBuilder();
-        Geometry.NWayVisualRotation rotation = c.nWayVisualRotation();
-        if (rotation != null && ctx.protocol() >= ComponentIndex.V26_60) {
-            geometry.putCompound("n_way_visual_rotation", rotation(rotation.x(), rotation.y(), rotation.z()));
-        }
-        out.put("minecraft:geometry", geometry.build());
+        // Moved to its codec (VisualCodecs)
+        VisualCodecs.geometry(new EncoderOps(ctx, out, Geometry.NAME), c, Geometry.builder());
     }
 
     /**
@@ -183,17 +178,8 @@ public final class Transforms {
      * bone visibility of {@link #boneVisibility}. The captures of BDS 1.26.36.1 to 1.26.70.26 bear it out.
      */
     public static void embeddedGeometry(@NonNull WireContext ctx, @NonNull WireNode out, @NonNull EmbeddedVisual c) {
-        EmbeddedVisual.VisualGeometry g = c.geometry();
-        NbtMapBuilder geometry = geometry(g.identifier(), boneVisibility(ctx, EmbeddedVisual.NAME, g.boneVisibility()), g.culling(),
-            g.cullingLayer(), g.cullingShape(), uvLock(ctx, EmbeddedVisual.NAME, g.uvLock())).toBuilder();
-        for (String flag : List.of("ignoreGeometryForIsSolid", "isV1Fullblock", "needsLegacyTopRotation", "useBlockTypeLightAbsorption")) {
-            geometry.remove(flag);
-        }
-        EmbeddedVisual.NWayVisualRotation rotation = g.nWayVisualRotation();
-        if (rotation != null && ctx.protocol() >= ComponentIndex.V26_60) {
-            geometry.putCompound("n_way_visual_rotation", rotation(rotation.x(), rotation.y(), rotation.z()));
-        }
-        out.put("minecraft:embedded_visual.geometry", geometry.build());
+        // Moved to its codec (VisualCodecs)
+        VisualCodecs.embeddedGeometry(new EncoderOps(ctx, out, EmbeddedVisual.NAME), c, EmbeddedVisual.builder());
     }
 
     /**
@@ -201,7 +187,8 @@ public final class Transforms {
      * JSON value fits (BDS parses the expression); the other geometry fields of {@code item_visual} have inferred rules.
      */
     public static void itemVisualBoneVisibility(@NonNull WireContext ctx, @NonNull WireNode out, ItemVisual.@NonNull VisualGeometry c) {
-        out.put("minecraft:item_visual.geometryDescription.bone_visibility", boneVisibility(ctx, ItemVisual.NAME, c.boneVisibility()));
+        // Moved to its codec (VisualCodecs)
+        VisualCodecs.itemVisualBoneVisibility(new EncoderOps(ctx, out, ItemVisual.NAME), c, ItemVisual.VisualGeometry.builder());
     }
 
     /**
@@ -270,7 +257,7 @@ public final class Transforms {
     }
 
     /** A query in a Molang expression: BDS sends an expression that has one as written. */
-    private static final Pattern MOLANG_QUERY = Pattern.compile("(?<![A-Za-z0-9_.])(q|query)\\.[a-z_]");
+    static final Pattern MOLANG_QUERY = Pattern.compile("(?<![A-Za-z0-9_.])(q|query)\\.[a-z_]");
 
     /** {@code n_way_visual_rotation}: every axis, an empty string for an axis that is not set. */
     private static NbtMap rotation(@Nullable String x, @Nullable String y, @Nullable String z) {
@@ -306,7 +293,8 @@ public final class Transforms {
      * {@code true} as 1, a list as its bones, and take both for the full block geometry too.
      */
     public static void itemVisualUvLock(@NonNull WireContext ctx, @NonNull WireNode out, ItemVisual.@NonNull VisualGeometry g) {
-        out.put("minecraft:item_visual.geometryDescription.uv_lock", uvLock(uvLock(ctx, ItemVisual.NAME, g.uvLock())));
+        // Moved to its codec (VisualCodecs)
+        VisualCodecs.itemVisualUvLock(new EncoderOps(ctx, out, ItemVisual.NAME), g, ItemVisual.VisualGeometry.builder());
     }
 
     /**
@@ -350,7 +338,8 @@ public final class Transforms {
      * into two compounds: the rules inferred per field describe neither.
      */
     public static void materialInstances(@NonNull WireContext ctx, @NonNull WireNode out, @NonNull MaterialInstances c) {
-        out.put("minecraft:material_instances", materials(c));
+        // Moved to its codec (VisualCodecs)
+        VisualCodecs.materialInstances(new EncoderOps(ctx, out, MaterialInstances.NAME), c, MaterialInstances.builder());
     }
 
     /**
@@ -358,7 +347,8 @@ public final class Transforms {
      * {@code minecraft:material_instances} shape (see {@link #materialInstances}).
      */
     public static void materialInstancesPacked(@NonNull WireContext ctx, @NonNull WireNode out, @NonNull ItemVisual c) {
-        out.put("minecraft:item_visual.materialInstancesDescription", materials(c.materialInstances()));
+        // Moved to its codec (VisualCodecs)
+        VisualCodecs.materialInstancesPacked(new EncoderOps(ctx, out, ItemVisual.NAME), c, ItemVisual.builder());
     }
 
     /**
@@ -369,23 +359,8 @@ public final class Transforms {
      * capture shows what BDS sends).
      */
     public static void materialInstancesInline(@NonNull WireContext ctx, @NonNull WireNode out, @NonNull EmbeddedVisual c) {
-        NbtMapBuilder faces = NbtMap.builder();
-        faces(c.materialInstances()).forEach((face, instance) -> {
-            if (Boolean.TRUE.equals(instance.alphaMaskedTint())) {
-                ctx.changed(EmbeddedVisual.NAME, "material instance " + face + " alpha_masked_tint is sent as 0; no capture shows BDS sending it");
-            }
-            faces.putCompound(face, NbtMap.builder()
-                .putString("texture", instance.texture() == null ? "" : instance.texture())
-                .putString("render_method", instance.renderMethod() == null ? "opaque" : instance.renderMethod().value())
-                .putString("tint_method", instance.tintMethod() == null ? "none" : instance.tintMethod())
-                .putFloat("ambient_occlusion", instance.ambientOcclusion() == null ? 1f : instance.ambientOcclusion())
-                .putByte("face_dimming", Wire.bool(instance.faceDimming() == null || instance.faceDimming()))
-                .putByte("isotropic", Wire.bool(instance.isotropic()))
-                .putByte("alpha_masked_tint", (byte) 0)
-                .build());
-        });
-        out.put("minecraft:embedded_visual.material_instances", faces.build());
-        // (an empty material_instances object is sent empty)
+        // Moved to its codec (VisualCodecs)
+        VisualCodecs.materialInstancesInline(new EncoderOps(ctx, out, EmbeddedVisual.NAME), c, EmbeddedVisual.builder());
     }
 
     static @NonNull NbtMap materials(@NonNull MaterialInstances c) {

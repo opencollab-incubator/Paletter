@@ -8,7 +8,7 @@ import static dev.opencollab.paletter.internal.component.Condition.*;
 
 import dev.opencollab.paletter.block.component.Geometry;
 import dev.opencollab.paletter.internal.component.Ops;
-import dev.opencollab.paletter.internal.component.Transforms;
+import dev.opencollab.paletter.internal.component.VisualCodecs;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
@@ -30,7 +30,7 @@ public final class GeometryCodec {
         ops.constant("minecraft:geometry.isV1Fullblock", (byte) 0);
         ops.constant("minecraft:geometry.needsLegacyTopRotation", (byte) 0);
         ops.constant("minecraft:geometry.useBlockTypeLightAbsorption", (byte) 0);
-        ops.encodeOnly("minecraft:geometry", (ctx, out) -> Transforms.geometry(ctx, out, c));
+        VisualCodecs.geometry(ops, c, b);
         return ops.build(c, b::build);
     }
 }

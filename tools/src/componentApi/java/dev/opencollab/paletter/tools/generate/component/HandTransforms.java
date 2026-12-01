@@ -61,7 +61,11 @@ public final class HandTransforms {
      * The transforms that are codecs ({@code HandCodecs}, both directions in one {@code name(Ops ops, C c, C.Builder b)}); the
      * others are write-only and go through {@code ops.encodeOnly}.
      */
-    public static final java.util.Set<String> CODECS = java.util.Set.of("collisionBox", "destructibleByMining", "itemDescriptorList");
+    public static final Map<String, String> CODECS = Map.ofEntries(
+        entry("collisionBox", "HandCodecs"), entry("destructibleByMining", "HandCodecs"), entry("itemDescriptorList", "HandCodecs"),
+        entry("geometry", "VisualCodecs"), entry("embeddedGeometry", "VisualCodecs"), entry("itemVisualBoneVisibility", "VisualCodecs"),
+        entry("itemVisualUvLock", "VisualCodecs"), entry("materialInstances", "VisualCodecs"), entry("materialInstancesPacked", "VisualCodecs"),
+        entry("materialInstancesInline", "VisualCodecs"));
 
     private HandTransforms() {
     }

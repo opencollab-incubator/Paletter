@@ -8,7 +8,7 @@ import static dev.opencollab.paletter.internal.component.Condition.*;
 
 import dev.opencollab.paletter.block.component.MaterialInstances;
 import dev.opencollab.paletter.internal.component.Ops;
-import dev.opencollab.paletter.internal.component.Transforms;
+import dev.opencollab.paletter.internal.component.VisualCodecs;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
@@ -27,7 +27,7 @@ public final class MaterialInstancesCodec {
     public static @Nullable MaterialInstances describe(@NonNull Ops ops,
             @Nullable MaterialInstances c) {
         MaterialInstances.Builder b = MaterialInstances.builder();
-        ops.encodeOnly("minecraft:material_instances", (ctx, out) -> Transforms.materialInstances(ctx, out, c));
+        VisualCodecs.materialInstances(ops, c, b);
         return ops.build(c, b::build);
     }
 }

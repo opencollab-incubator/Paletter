@@ -8,7 +8,7 @@ import static dev.opencollab.paletter.internal.component.Condition.*;
 
 import dev.opencollab.paletter.block.component.EmbeddedVisual;
 import dev.opencollab.paletter.internal.component.Ops;
-import dev.opencollab.paletter.internal.component.Transforms;
+import dev.opencollab.paletter.internal.component.VisualCodecs;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
@@ -26,8 +26,8 @@ public final class EmbeddedVisualCodec {
      */
     public static @Nullable EmbeddedVisual describe(@NonNull Ops ops, @Nullable EmbeddedVisual c) {
         EmbeddedVisual.Builder b = EmbeddedVisual.builder();
-        ops.encodeOnly("geometry", (ctx, out) -> Transforms.embeddedGeometry(ctx, out, c));
-        ops.encodeOnly("material_instances", (ctx, out) -> Transforms.materialInstancesInline(ctx, out, c));
+        VisualCodecs.embeddedGeometry(ops, c, b);
+        VisualCodecs.materialInstancesInline(ops, c, b);
         return ops.build(c, b::build);
     }
 }
