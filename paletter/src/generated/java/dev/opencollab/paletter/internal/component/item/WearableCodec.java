@@ -11,7 +11,6 @@ import dev.opencollab.paletter.internal.component.Ops;
 import dev.opencollab.paletter.item.component.Wearable;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
@@ -21,6 +20,10 @@ import org.checkerframework.checker.nullness.qual.Nullable;
  */
 @SuppressWarnings({"unused", "deprecation", "removal"})
 public final class WearableCodec {
+    private static final Map<String, Object> ALLOW_OFF_HAND = Map.of("slot.armor.body", (byte) 0, "slot.armor.chest", (byte) 0, "slot.armor.feet", (byte) 0, "slot.armor.head", (byte) 0, "slot.armor.legs", (byte) 0, "slot.weapon.mainhand", (byte) 0, "slot.weapon.offhand", (byte) 1);
+
+    private static final Map<String, Object> MAX_STACK_SIZE = Map.of("slot.armor.body", 1, "slot.armor.chest", 1, "slot.armor.feet", 1, "slot.armor.head", 1, "slot.armor.legs", 1, "slot.weapon.mainhand", 64, "slot.weapon.offhand", 64);
+
     private WearableCodec() {
     }
 
@@ -33,14 +36,14 @@ public final class WearableCodec {
         ops.field("minecraft:wearable.protection", Codec.INT, c, Wearable::protection, b::protection);
         ops.field("minecraft:wearable.slot", Codec.STRING.xmap(Wearable.Slot::of, Wearable.Slot::value), c, Wearable::slot, b::slot);
         ops.when(until(V26_70).or(without("offhand_parity")), () -> {
-            ops.field("item_properties.allow_off_hand", Codec.table(Map.ofEntries(Map.entry("slot.armor.body", (byte) 0), Map.entry("slot.armor.chest", (byte) 0), Map.entry("slot.armor.feet", (byte) 0), Map.entry("slot.armor.head", (byte) 0), Map.entry("slot.armor.legs", (byte) 0), Map.entry("slot.weapon.mainhand", (byte) 0), Map.entry("slot.weapon.offhand", (byte) 1))).xmap(Wearable.Slot::of, Wearable.Slot::value), c, Wearable::slot);
+            ops.field("item_properties.allow_off_hand", Codec.table(ALLOW_OFF_HAND).xmap(Wearable.Slot::of, Wearable.Slot::value), c, Wearable::slot);
         });
-        ops.field("item_properties.max_stack_size", Codec.table(Map.ofEntries(Map.entry("slot.armor.body", 1), Map.entry("slot.armor.chest", 1), Map.entry("slot.armor.feet", 1), Map.entry("slot.armor.head", 1), Map.entry("slot.armor.legs", 1), Map.entry("slot.weapon.mainhand", 64), Map.entry("slot.weapon.offhand", 64))).xmap(Wearable.Slot::of, Wearable.Slot::value), c, Wearable::slot);
+        ops.field("item_properties.max_stack_size", Codec.table(MAX_STACK_SIZE).xmap(Wearable.Slot::of, Wearable.Slot::value), c, Wearable::slot);
         ops.when(since(V26_70).and(experiment("offhand_parity")), () -> {
-            ops.unknown("slot", c, x -> x.slot().value(), Set.of("slot.armor.body", "slot.armor.chest", "slot.armor.feet", "slot.armor.head", "slot.armor.legs", "slot.weapon.mainhand", "slot.weapon.offhand"), List.of("minecraft:wearable.slot"), List.of("item_properties.max_stack_size"));
+            ops.unknown("slot", c, x -> x.slot().value(), ALLOW_OFF_HAND.keySet(), List.of("minecraft:wearable.slot"), List.of("item_properties.max_stack_size"));
         });
         ops.when(until(V26_70).or(without("offhand_parity")), () -> {
-            ops.unknown("slot", c, x -> x.slot().value(), Set.of("slot.armor.body", "slot.armor.chest", "slot.armor.feet", "slot.armor.head", "slot.armor.legs", "slot.weapon.mainhand", "slot.weapon.offhand"), List.of("minecraft:wearable.slot"), List.of("item_properties.allow_off_hand", "item_properties.max_stack_size"));
+            ops.unknown("slot", c, x -> x.slot().value(), ALLOW_OFF_HAND.keySet(), List.of("minecraft:wearable.slot"), List.of("item_properties.allow_off_hand", "item_properties.max_stack_size"));
         });
         return ops.build(c, b::build);
     }

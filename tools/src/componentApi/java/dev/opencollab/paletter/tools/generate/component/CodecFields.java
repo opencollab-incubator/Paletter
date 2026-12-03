@@ -423,8 +423,7 @@ final class CodecFields {
             : CodeBlock.of("x -> x.$N()", f.java);
         List<CodeBlock> out = new ArrayList<>();
         groups.forEach((known, leaves) -> {
-            CodeBlock values = CodeBlock.join(known.stream().map(v -> CodeBlock.of("$S", v)).toList(), ", ");
-            out.add(statement("$N.unknown($S, $N, $L, $T.of($L), $L, $L)", s.ops(), f.path, s.value(), key, Set.class, values, listOf(sent),
+            out.add(statement("$N.unknown($S, $N, $L, $L, $L, $L)", s.ops(), f.path, s.value(), key, w.constants.values(f.path, known), listOf(sent),
                 listOf(leaves.stream().distinct().toList())));
         });
         return out;
@@ -572,9 +571,9 @@ final class CodecFields {
             }
             case Molang m -> throw handCodec(w, f, r);
             case Bitset bitset -> {
-                CodeBlock entries = CodeBlock.join(new TreeMap<>(bitset.bits).entrySet().stream()
-                    .map(e -> CodeBlock.of("$T.entry($S, $LL)", Map.class, e.getKey(), e.getValue())).toList(), ", ");
-                yield strings(w, t, CodeBlock.of("$T.bits($S, $T.ofEntries($L))", CODEC, r.nbt, Map.class, entries));
+                Map<String, CodeBlock> bits = new LinkedHashMap<>();
+                new TreeMap<>(bitset.bits).forEach((k, v) -> bits.put(k, CodeBlock.of("$LL", v)));
+                yield strings(w, t, CodeBlock.of("$T.bits($S, $N)", CODEC, r.nbt, w.constants.map(w.strip(r.wire), CodecConstants.BITS, bits)));
             }
             case PackedBits p -> throw handCodec(w, f, r);
             // Codec.linear("int").divide(90).wrap(4): the rule's data; a boolean or a rounding other than truncation has none
@@ -601,18 +600,16 @@ final class CodecFields {
             });
             fallback = outputs.size() == 1 ? outputs.iterator().next() : null;
         }
-        CodeBlock.Builder entries = CodeBlock.builder();
-        boolean first = true;
+        Map<String, CodeBlock> entries = new LinkedHashMap<>();
         for (Map.Entry<String, String> e : new TreeMap<>(table).entrySet()) {
             if (fallback != null && !documented.contains(e.getKey()) && e.getValue().equals(fallback)) {
                 continue;
             }
-            CodeBlock value = e.getValue().equals(Rule.NOT_SENT) ? CodeBlock.of("$T.REMOVE", CODEC) : literal(e.getValue() + " (" + r.nbt + ")");
-            entries.add(first ? "" : ", ").add("$T.entry($S, $L)", Map.class, e.getKey(), value);
-            first = false;
+            entries.put(e.getKey(), e.getValue().equals(Rule.NOT_SENT) ? CodeBlock.of("$T.REMOVE", CODEC) : literal(e.getValue() + " (" + r.nbt + ")"));
         }
-        CodeBlock map = CodeBlock.of("$T.ofEntries($L)", Map.class, entries.build());
-        CodeBlock tail = fallback == null ? map : CodeBlock.of("$L, $L", map, fallback.equals(Rule.NOT_SENT) ? CodeBlock.of("$T.REMOVE", CODEC)
+        // the table is a constant of the class, named after its leaf
+        String map = w.constants.map(w.strip(r.wire), CodecConstants.TABLE, entries);
+        CodeBlock tail = fallback == null ? CodeBlock.of("$N", map) : CodeBlock.of("$N, $L", map, fallback.equals(Rule.NOT_SENT) ? CodeBlock.of("$T.REMOVE", CODEC)
             : literal(fallback + " (" + r.nbt + ")"));
         CodeBlock codec = CodeBlock.of("$T.table($L)", CODEC, tail);
         if (t instanceof EnumRef e && e.type().external == null) {

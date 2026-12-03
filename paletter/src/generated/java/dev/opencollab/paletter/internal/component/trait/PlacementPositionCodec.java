@@ -11,7 +11,6 @@ import dev.opencollab.paletter.internal.component.Codec;
 import dev.opencollab.paletter.internal.component.Ops;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
@@ -21,6 +20,10 @@ import org.checkerframework.checker.nullness.qual.Nullable;
  */
 @SuppressWarnings({"unused", "deprecation", "removal"})
 public final class PlacementPositionCodec {
+    private static final Map<String, Long> BLOCK_FACE = Map.of("minecraft:block_face", 1L, "minecraft:vertical_half", 0L);
+
+    private static final Map<String, Long> VERTICAL_HALF = Map.of("minecraft:block_face", 0L, "minecraft:vertical_half", 1L);
+
     private PlacementPositionCodec() {
     }
 
@@ -31,9 +34,9 @@ public final class PlacementPositionCodec {
             @Nullable PlacementPosition c) {
         PlacementPosition.Builder b = PlacementPosition.builder();
         ops.constant("name", "minecraft:placement_position");
-        ops.field("enabled_states.block_face", Codec.bits("byte", Map.ofEntries(Map.entry("minecraft:block_face", 1L), Map.entry("minecraft:vertical_half", 0L))).xmapEach(PlacementPosition.EnabledStates::of, PlacementPosition.EnabledStates::value), c, PlacementPosition::enabledStates, b::enabledStates);
-        ops.field("enabled_states.vertical_half", Codec.bits("byte", Map.ofEntries(Map.entry("minecraft:block_face", 0L), Map.entry("minecraft:vertical_half", 1L))).xmapEach(PlacementPosition.EnabledStates::of, PlacementPosition.EnabledStates::value), c, PlacementPosition::enabledStates);
-        ops.unknown("enabled_states", c, x -> x.enabledStates().stream().map(v -> v.value()).toList(), Set.of("minecraft:block_face", "minecraft:vertical_half"), List.of(), List.of("enabled_states.block_face", "enabled_states.vertical_half"));
+        ops.field("enabled_states.block_face", Codec.bits("byte", BLOCK_FACE).xmapEach(PlacementPosition.EnabledStates::of, PlacementPosition.EnabledStates::value), c, PlacementPosition::enabledStates, b::enabledStates);
+        ops.field("enabled_states.vertical_half", Codec.bits("byte", VERTICAL_HALF).xmapEach(PlacementPosition.EnabledStates::of, PlacementPosition.EnabledStates::value), c, PlacementPosition::enabledStates);
+        ops.unknown("enabled_states", c, x -> x.enabledStates().stream().map(v -> v.value()).toList(), BLOCK_FACE.keySet(), List.of(), List.of("enabled_states.block_face", "enabled_states.vertical_half"));
         return ops.build(c, b::build);
     }
 }

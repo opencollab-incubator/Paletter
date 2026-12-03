@@ -11,7 +11,6 @@ import dev.opencollab.paletter.internal.component.Codec;
 import dev.opencollab.paletter.internal.component.Ops;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
@@ -21,6 +20,10 @@ import org.checkerframework.checker.nullness.qual.Nullable;
  */
 @SuppressWarnings({"unused", "deprecation", "removal"})
 public final class MultiBlockCodec {
+    private static final Map<String, Object> DIRECTION = Map.of("down", (byte) 0, "up", (byte) 1);
+
+    private static final Map<String, Object> DIRECTION_2 = Map.of("down", (byte) 0, "east", (byte) 5, "north", (byte) 2, "south", (byte) 3, "up", (byte) 1, "west", (byte) 4);
+
     private MultiBlockCodec() {
     }
 
@@ -43,12 +46,12 @@ public final class MultiBlockCodec {
             ops.field("part_count", Codec.BYTE, c, MultiBlock::parts, b::parts);
         });
         ops.when(since(V26_50).or(between(V26_40, V26_50).and(experiment("upcoming_creator_features"))), () -> {
-            ops.field("direction", Codec.table(Map.ofEntries(Map.entry("down", (byte) 0), Map.entry("east", (byte) 5), Map.entry("north", (byte) 2), Map.entry("south", (byte) 3), Map.entry("up", (byte) 1), Map.entry("west", (byte) 4))).xmap(MultiBlock.MultiBlockDirection::of, MultiBlock.MultiBlockDirection::value), c, MultiBlock::direction, b::direction);
-            ops.unknown("direction", c, x -> x.direction().value(), Set.of("down", "east", "north", "south", "up", "west"), List.of(), List.of("direction"));
+            ops.field("direction", Codec.table(DIRECTION_2).xmap(MultiBlock.MultiBlockDirection::of, MultiBlock.MultiBlockDirection::value), c, MultiBlock::direction, b::direction);
+            ops.unknown("direction", c, x -> x.direction().value(), DIRECTION_2.keySet(), List.of(), List.of("direction"));
         });
         ops.when(until(V26_40).and(experiment("upcoming_creator_features")).or(between(V26_40, V26_50).and(without("upcoming_creator_features"))), () -> {
-            ops.field("direction", Codec.table(Map.ofEntries(Map.entry("down", (byte) 0), Map.entry("up", (byte) 1))).xmap(MultiBlock.MultiBlockDirection::of, MultiBlock.MultiBlockDirection::value), c, MultiBlock::direction);
-            ops.unknown("direction", c, x -> x.direction().value(), Set.of("down", "up"), List.of(), List.of("direction"));
+            ops.field("direction", Codec.table(DIRECTION).xmap(MultiBlock.MultiBlockDirection::of, MultiBlock.MultiBlockDirection::value), c, MultiBlock::direction);
+            ops.unknown("direction", c, x -> x.direction().value(), DIRECTION.keySet(), List.of(), List.of("direction"));
             ops.notDecoded("direction");
         });
         return ops.build(c, b::build);

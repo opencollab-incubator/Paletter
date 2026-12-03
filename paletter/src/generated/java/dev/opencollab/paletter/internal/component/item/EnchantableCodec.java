@@ -11,7 +11,6 @@ import dev.opencollab.paletter.internal.component.Ops;
 import dev.opencollab.paletter.item.component.Enchantable;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
@@ -21,6 +20,8 @@ import org.checkerframework.checker.nullness.qual.Nullable;
  */
 @SuppressWarnings({"unused", "deprecation", "removal"})
 public final class EnchantableCodec {
+    private static final Map<String, Object> ENCHANTABLE_SLOT = Map.ofEntries(Map.entry("all", "all"), Map.entry("armor_feet", "armor_feet"), Map.entry("armor_head", "armor_head"), Map.entry("armor_legs", "armor_legs"), Map.entry("armor_torso", "armor_torso"), Map.entry("axe", "axe"), Map.entry("bow", "bow"), Map.entry("carrot_stick", "carrot_stick"), Map.entry("cosmetic_head", ""), Map.entry("crossbow", "crossbow"), Map.entry("elytra", "elytra"), Map.entry("fishing_rod", "fishing_rod"), Map.entry("flintsteel", "flintsteel"), Map.entry("g_armor", "g_armor"), Map.entry("g_digging", "g_digging"), Map.entry("g_tool", "g_tool"), Map.entry("hoe", "hoe"), Map.entry("melee_spear", "melee_spear"), Map.entry("none", "none"), Map.entry("pickaxe", "pickaxe"), Map.entry("shears", "shears"), Map.entry("shield", "shield"), Map.entry("shovel", "shovel"), Map.entry("spear", "spear"), Map.entry("sword", "sword"));
+
     private EnchantableCodec() {
     }
 
@@ -30,8 +31,8 @@ public final class EnchantableCodec {
     public static @Nullable Enchantable describe(@NonNull Ops ops, @Nullable Enchantable c) {
         Enchantable.Builder b = Enchantable.builder();
         ops.field("minecraft:enchantable.slot", Codec.STRING, c, Enchantable::slot, b::slot);
-        ops.field("item_properties.enchantable_slot", Codec.table(Map.ofEntries(Map.entry("all", "all"), Map.entry("armor_feet", "armor_feet"), Map.entry("armor_head", "armor_head"), Map.entry("armor_legs", "armor_legs"), Map.entry("armor_torso", "armor_torso"), Map.entry("axe", "axe"), Map.entry("bow", "bow"), Map.entry("carrot_stick", "carrot_stick"), Map.entry("cosmetic_head", ""), Map.entry("crossbow", "crossbow"), Map.entry("elytra", "elytra"), Map.entry("fishing_rod", "fishing_rod"), Map.entry("flintsteel", "flintsteel"), Map.entry("g_armor", "g_armor"), Map.entry("g_digging", "g_digging"), Map.entry("g_tool", "g_tool"), Map.entry("hoe", "hoe"), Map.entry("melee_spear", "melee_spear"), Map.entry("none", "none"), Map.entry("pickaxe", "pickaxe"), Map.entry("shears", "shears"), Map.entry("shield", "shield"), Map.entry("shovel", "shovel"), Map.entry("spear", "spear"), Map.entry("sword", "sword"))), c, Enchantable::slot);
-        ops.unknown("slot", c, x -> x.slot(), Set.of("all", "armor_feet", "armor_head", "armor_legs", "armor_torso", "axe", "bow", "carrot_stick", "cosmetic_head", "crossbow", "elytra", "fishing_rod", "flintsteel", "g_armor", "g_digging", "g_tool", "hoe", "melee_spear", "none", "pickaxe", "shears", "shield", "shovel", "spear", "sword"), List.of("minecraft:enchantable.slot"), List.of("item_properties.enchantable_slot"));
+        ops.field("item_properties.enchantable_slot", Codec.table(ENCHANTABLE_SLOT), c, Enchantable::slot);
+        ops.unknown("slot", c, x -> x.slot(), ENCHANTABLE_SLOT.keySet(), List.of("minecraft:enchantable.slot"), List.of("item_properties.enchantable_slot"));
         ops.field("item_properties.enchantable_value", Codec.INT, c, Enchantable::value, b::value);
         ops.field("minecraft:enchantable.value", Codec.BYTE, c, Enchantable::value);
         return ops.build(c, b::build);

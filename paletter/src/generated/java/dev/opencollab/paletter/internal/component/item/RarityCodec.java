@@ -19,6 +19,8 @@ import org.checkerframework.checker.nullness.qual.Nullable;
  */
 @SuppressWarnings({"unused", "deprecation", "removal"})
 public final class RarityCodec {
+    private static final Map<String, Object> VALUE = Map.of("common", "common", "epic", "epic", "rare", "rare", "uncommon", "uncommon");
+
     private RarityCodec() {
     }
 
@@ -27,7 +29,7 @@ public final class RarityCodec {
      */
     public static @Nullable Rarity describe(@NonNull Ops ops, @Nullable Rarity c) {
         Rarity.Builder b = Rarity.builder();
-        ops.field("minecraft:rarity.value", Codec.table(Map.ofEntries(Map.entry("common", "common"), Map.entry("epic", "epic"), Map.entry("rare", "rare"), Map.entry("uncommon", "uncommon")), "common").xmap(Rarity.Value::of, Rarity.Value::value), c, Rarity::value);
+        ops.field("minecraft:rarity.value", Codec.table(VALUE, "common").xmap(Rarity.Value::of, Rarity.Value::value), c, Rarity::value);
         ops.notDecoded("value");
         return ops.build(c, b::build);
     }

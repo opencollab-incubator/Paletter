@@ -458,7 +458,7 @@ class ComponentWindowsTest {
                         return null;
                     }
             """), item);
-        assertTrue(item.contains("Map.entry(\"blocks\", 1)"), item);
+        assertTrue(item.contains("TAB = Map.of(\"blocks\", 1, \"none\", 9);"), item);
         // A report entry names the component of the ops: ItemCompiler gives the standalone type its NAME, the key in the description
         assertTrue(item.contains("ops.unknown(\""), item);
     }

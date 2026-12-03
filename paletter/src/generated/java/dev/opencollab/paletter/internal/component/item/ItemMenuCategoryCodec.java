@@ -9,7 +9,6 @@ import dev.opencollab.paletter.internal.component.Ops;
 import dev.opencollab.paletter.item.component.ItemMenuCategory;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
@@ -19,6 +18,10 @@ import org.checkerframework.checker.nullness.qual.Nullable;
  */
 @SuppressWarnings({"unused", "deprecation", "removal"})
 public final class ItemMenuCategoryCodec {
+    private static final Map<String, Object> CREATIVE_CATEGORY = Map.of("construction", 1, "equipment", 3, "items", 4, "nature", 2, "none", 5);
+
+    private static final Map<String, Object> HIDDEN_IN_COMMANDS = Map.of("false", (byte) 2, "true", (byte) 1);
+
     private ItemMenuCategoryCodec() {
     }
 
@@ -34,11 +37,11 @@ public final class ItemMenuCategoryCodec {
             ops.constant("item_properties.hidden_in_commands", (byte) 2);
             return null;
         }
-        ops.field("item_properties.creative_category", Codec.table(Map.ofEntries(Map.entry("construction", 1), Map.entry("equipment", 3), Map.entry("items", 4), Map.entry("nature", 2), Map.entry("none", 5))).<CreativeCategory>comap(v -> v.bedrockName()).unset(5), c, ItemMenuCategory::category, b::category);
-        ops.unknown("category", c, x -> x.category() == null ? null : x.category().bedrockName(), Set.of("construction", "equipment", "items", "nature", "none"), List.of(), List.of("item_properties.creative_category"));
+        ops.field("item_properties.creative_category", Codec.table(CREATIVE_CATEGORY).<CreativeCategory>comap(v -> v.bedrockName()).unset(5), c, ItemMenuCategory::category, b::category);
+        ops.unknown("category", c, x -> x.category() == null ? null : x.category().bedrockName(), CREATIVE_CATEGORY.keySet(), List.of(), List.of("item_properties.creative_category"));
         ops.field("item_properties.creative_group", Codec.STRING.unset(""), c, ItemMenuCategory::group, b::group);
-        ops.field("item_properties.hidden_in_commands", Codec.table(Map.ofEntries(Map.entry("false", (byte) 2), Map.entry("true", (byte) 1))).xmap(Boolean::valueOf, String::valueOf), c, ItemMenuCategory::hiddenInCommands, b::hiddenInCommands);
-        ops.unknown("is_hidden_in_commands", c, x -> x.hiddenInCommands(), Set.of("false", "true"), List.of(), List.of("item_properties.hidden_in_commands"));
+        ops.field("item_properties.hidden_in_commands", Codec.table(HIDDEN_IN_COMMANDS).xmap(Boolean::valueOf, String::valueOf), c, ItemMenuCategory::hiddenInCommands, b::hiddenInCommands);
+        ops.unknown("is_hidden_in_commands", c, x -> x.hiddenInCommands(), HIDDEN_IN_COMMANDS.keySet(), List.of(), List.of("item_properties.hidden_in_commands"));
         return ops.build(c, b::build);
     }
 }

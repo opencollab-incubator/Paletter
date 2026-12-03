@@ -617,8 +617,8 @@ class ComponentGeneratorTest {
     void anOpenEnumSendsWhatBdsSentForUndocumentedValues() {
         // The table has "odd -> common" from an undocumented sample: every string the docs do not list is "common"
         String wire = Encoders.item(ComponentGenerator.generate(inputs()));
-        assertTrue(wire.contains("Map.ofEntries(Map.entry(\"common\", \"common\"), Map.entry(\"rare\", \"rare\")), \"common\")"), wire);
-        assertTrue(!wire.contains("Map.entry(\"odd\""), "the undocumented sample is the default, not an entry");
+        assertTrue(wire.contains("RARITY = Map.of(\"common\", \"common\", \"rare\", \"rare\");") && wire.contains("Codec.table(RARITY, \"common\")"), wire);
+        assertTrue(!wire.contains("\"odd\", \"common\""), "the undocumented sample is the default, not an entry");
         String widget = ComponentGenerator.generate(inputs()).get("dev/opencollab/paletter/item/component/Widget.java");
         assertTrue(widget.contains("@Nullable String rarity"), widget);
         assertTrue(widget.contains("Documented values: {@code common}, {@code\n     * rare}; BDS takes other strings too."), widget);
@@ -631,8 +631,8 @@ class ComponentGeneratorTest {
         window(in.mappings(), "item:test:widget").getAsJsonObject("fields").getAsJsonObject("rarity")
             .getAsJsonArray("rules").get(0).getAsJsonObject().getAsJsonObject("table").addProperty("odd_too", "rare");
         String wire = Encoders.item(ComponentGenerator.generate(in));
-        assertTrue(wire.contains("Map.entry(\"odd\", \"common\")") && wire.contains("Map.entry(\"odd_too\", \"rare\")"), wire);
-        assertTrue(wire.contains("ops.unknown(\"rarity\", c, x -> x.rarity(), Set.of(\"common\", \"odd\", \"odd_too\", \"rare\"), List.of(), List.of("), wire);
+        assertTrue(wire.contains("\"odd\", \"common\"") && wire.contains("\"odd_too\", \"rare\""), wire);
+        assertTrue(wire.contains("ops.unknown(\"rarity\", c, x -> x.rarity(), RARITY.keySet(), List.of(), List.of("), wire);
     }
 
     @Test
@@ -640,7 +640,7 @@ class ComponentGeneratorTest {
         Inputs in = inputs();
         window(in.mappings(), "item:test:widget").getAsJsonObject("fields").getAsJsonObject("rarity")
             .getAsJsonArray("rules").get(0).getAsJsonObject().getAsJsonObject("table").remove("odd");
-        assertTrue(Encoders.item(ComponentGenerator.generate(in)).contains("ops.unknown(\"rarity\", c, x -> x.rarity(), Set.of(\"common\", \"rare\"), List.of(), List.of("));
+        assertTrue(Encoders.item(ComponentGenerator.generate(in)).contains("ops.unknown(\"rarity\", c, x -> x.rarity(), RARITY.keySet(), List.of(), List.of("));
     }
 
     private static JsonObject widgetField(Inputs in, String field) {
@@ -661,13 +661,13 @@ class ComponentGeneratorTest {
              {"kind": "identity", "nbt": "string", "tags": [], "wire": "test:widget.mode_name"}]""").getAsJsonArray());
         String wire = Encoders.item(ComponentGenerator.generate(in));
         assertEquals(1, count(wire, "ops.unknown(\"mode\", c, x -> x.mode().value()"), wire);
-        assertTrue(wire.contains("ops.unknown(\"mode\", c, x -> x.mode().value(), Set.of(\"fast\", \"slow\"), List.of(\"test:widget.mode_name\"), "
+        assertTrue(wire.contains("ops.unknown(\"mode\", c, x -> x.mode().value(), MODE.keySet(), List.of(\"test:widget.mode_name\"), "
             + "List.of(\"test:widget.mode\", \"test:widget.mode_bits\"));"), wire);
         // Without the leaf that sends the value, the value is left out: still one warning
         widgetField(in, "mode").getAsJsonArray("rules").remove(2);
         wire = Encoders.item(ComponentGenerator.generate(in));
         assertEquals(1, count(wire, "ops.unknown(\"mode\", c, x -> x.mode().value()"), wire);
-        assertTrue(wire.contains("ops.unknown(\"mode\", c, x -> x.mode().value(), Set.of(\"fast\", \"slow\"), List.of(), "
+        assertTrue(wire.contains("ops.unknown(\"mode\", c, x -> x.mode().value(), MODE.keySet(), List.of(), "
             + "List.of(\"test:widget.mode\", \"test:widget.mode_bits\"));"), wire);
     }
 
@@ -704,7 +704,7 @@ class ComponentGeneratorTest {
         assertTrue(wire.contains("ops.field(\"test:widget.low\", Codec.bits(\"int\", "), wire);
         assertTrue(wire.contains("ops.field(\"test:widget.high\", Codec.bits(\"int\", "), wire);
         assertEquals(1, count(wire, "ops.unknown(\"tags\", c, x -> x.tags()"), wire);
-        assertTrue(wire.contains("Set.of(\"a\", \"b\"), List.of(), List.of(\"test:widget.low\", \"test:widget.high\"));"), wire);
+        assertTrue(wire.contains("LOW.keySet(), List.of(), List.of(\"test:widget.low\", \"test:widget.high\"));"), wire);
     }
 
     @Test

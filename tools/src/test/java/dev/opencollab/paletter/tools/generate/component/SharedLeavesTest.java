@@ -67,8 +67,8 @@ class SharedLeavesTest {
         // one field verb: EncoderOps puts an owned leaf by ComponentIndex.OWNERS
         assertTrue(wire.contains("ops.field(\"item_properties.max_stack_size\", Codec.INT, c, MaxStackSize::value, b::value);"), wire);
         assertTrue(wire.contains("ops.field(\"item_properties.allow_off_hand\", Codec.BOOL, c, AllowOffHand::value, b::value);"), wire);
-        assertTrue(wire.contains("ops.field(\"item_properties.max_stack_size\", Codec.table(Map.ofEntries("), wire);
-        assertTrue(wire.contains("ops.field(\"item_properties.allow_off_hand\", Codec.table(Map.ofEntries("), wire);
+        assertTrue(wire.contains("ops.field(\"item_properties.max_stack_size\", Codec.table(MAX_STACK_SIZE).xmap("), wire);
+        assertTrue(wire.contains("ops.field(\"item_properties.allow_off_hand\", Codec.table(ALLOW_OFF_HAND).xmap("), wire);
         String index = files.get("dev/opencollab/paletter/internal/component/ComponentIndex.java");
         assertTrue(index.contains("OWNERS = Map.ofEntries(Map.entry(\"item_properties.allow_off_hand\", \"minecraft:allow_off_hand\"), "
             + "Map.entry(\"item_properties.max_stack_size\", \"minecraft:max_stack_size\"));"), index);

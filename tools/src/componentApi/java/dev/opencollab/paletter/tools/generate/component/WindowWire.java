@@ -59,6 +59,8 @@ final class WindowWire {
     private final Map<String, Field> ownerOf = new LinkedHashMap<>();
     /** The owning component of each leaf several components of the kind write ({@link SharedLeaves}). */
     private final Map<String, String> sharedOwners;
+    /** The tables and value sets of the codec class, as constants ({@link CodecConstants}). */
+    final CodecConstants constants;
 
     /** The rules (as JSON) a codec writes through {@code ops.field}: the write-only code leaves them out. */
     final Set<String> suppressed = new java.util.HashSet<>();
@@ -88,7 +90,8 @@ final class WindowWire {
         vars = 0;
     }
 
-    WindowWire(Comp c, Window window, boolean exposed, Set<String> transformed, Map<String, String> sharedOwners) {
+    WindowWire(Comp c, Window window, boolean exposed, Set<String> transformed, Map<String, String> sharedOwners, CodecConstants constants) {
+        this.constants = constants;
         this.c = c;
         this.window = window;
         this.exposed = exposed;

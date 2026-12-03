@@ -46,6 +46,8 @@ final class ComponentWire {
     private final Map<String, String> owners;
     /** The data version of each window protocol: it names the window encoders and the bounds of the dispatch. */
     private final Map<Integer, String> versions;
+    /** The tables and value sets of the class, named once ({@link CodecConstants}). */
+    private final CodecConstants constants = new CodecConstants();
 
     ComponentWire(Comp c, boolean exposed, Map<String, String> owners, Map<Integer, String> versions) {
         this.c = c;
@@ -130,12 +132,13 @@ final class ComponentWire {
             }
             k = end;
         }
-        return header().addMethod(write().addCode(body.build()).addCode(result()).build()).build();
+        CodeBlock code = body.build();
+        return header().addFields(constants.fields(code.toString())).addMethod(write().addCode(code).addCode(result()).build()).build();
     }
 
     /** The variants of a window: without overlays one; else one per combination of the toggles that change it, and the window without them. */
     private List<Variant> variants(int i, Window w, Set<String> transformed) {
-        WindowWire without = new WindowWire(c, w, exposed, transformed, owners);
+        WindowWire without = new WindowWire(c, w, exposed, transformed, owners, constants);
         List<WindowWire.Unit> base;
         if (w != null && w.gatedBy() != null) {
             base = List.of(new WindowWire.Unit(CodeBlock.builder().addStatement("ops.drop($S)",
@@ -151,7 +154,7 @@ final class ComponentWire {
         Map<String, Window> branching = new TreeMap<>();
         Map<String, List<WindowWire.Unit>> overlays = new TreeMap<>();
         for (Map.Entry<String, Window> overlay : w.experiments().entrySet()) {
-            WindowWire with = new WindowWire(c, overlay.getValue(), exposed, transformed, owners);
+            WindowWire with = new WindowWire(c, overlay.getValue(), exposed, transformed, owners, constants);
             CodeBlock body = with.body();
             if (body.toString().equals(baseText) || !overlay.getValue().status().equals("sent") && !w.status().equals("sent")) {
                 continue;
@@ -176,7 +179,7 @@ final class ComponentWire {
                     units = List.of(new WindowWire.Unit(CodeBlock.builder().addStatement("throw new $T($S)", IllegalStateException.class, c.id
                         + ": the experiments " + result.conflict() + "; what they do together was never captured, enable one of them").build()));
                 } else {
-                    WindowWire both = new WindowWire(c, new Window(w.since(), w.until(), result.mapping()), exposed, transformed, owners);
+                    WindowWire both = new WindowWire(c, new Window(w.since(), w.until(), result.mapping()), exposed, transformed, owners, constants);
                     both.body();
                     units = both.units;
                 }

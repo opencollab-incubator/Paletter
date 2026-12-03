@@ -20,6 +20,8 @@ import org.checkerframework.checker.nullness.qual.Nullable;
  */
 @SuppressWarnings({"unused", "deprecation", "removal"})
 public final class RedstoneProducerCodec {
+    private static final Set<String> CONNECTED_FACES_VALUES = Set.of("down", "east", "north", "south", "up", "west");
+
     private RedstoneProducerCodec() {
     }
 
@@ -32,7 +34,7 @@ public final class RedstoneProducerCodec {
         ops.constant("minecraft:redstone_producer.allowPowerDown", (byte) 1);
         ops.constant("minecraft:redstone_producer.allowPowerUp", (byte) 0);
         ops.field("minecraft:redstone_producer.connected_faces", Codec.orderedSet(List.of("down", "up", "north", "south", "west", "east")).xmapEach(RedstoneProducer.ConnectedFaces::of, RedstoneProducer.ConnectedFaces::value), c, RedstoneProducer::connectedFaces, b::connectedFaces);
-        ops.unknown("connected_faces", c, x -> x.connectedFaces().stream().map(v -> v.value()).toList(), Set.of("down", "east", "north", "south", "up", "west"), List.of(), List.of("minecraft:redstone_producer.connected_faces[]"));
+        ops.unknown("connected_faces", c, x -> x.connectedFaces().stream().map(v -> v.value()).toList(), CONNECTED_FACES_VALUES, List.of(), List.of("minecraft:redstone_producer.connected_faces[]"));
         ops.field("minecraft:redstone_producer.power", Codec.BYTE, c, RedstoneProducer::power, b::power);
         ops.field("minecraft:redstone_producer.strongly_powered_face", Codec.STRING.xmap(RedstoneProducer.StronglyPoweredFace::of, RedstoneProducer.StronglyPoweredFace::value).unset(Codec.REMOVE), c, RedstoneProducer::stronglyPoweredFace, b::stronglyPoweredFace);
         ops.field("minecraft:redstone_producer.transform_relative", Codec.BOOL, c, RedstoneProducer::transformRelative, b::transformRelative);

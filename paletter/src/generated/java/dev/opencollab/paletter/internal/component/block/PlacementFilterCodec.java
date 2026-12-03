@@ -13,7 +13,6 @@ import dev.opencollab.paletter.internal.component.Ops;
 import dev.opencollab.paletter.internal.component.Wire;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
@@ -23,6 +22,8 @@ import org.checkerframework.checker.nullness.qual.Nullable;
  */
 @SuppressWarnings({"unused", "deprecation", "removal"})
 public final class PlacementFilterCodec {
+    private static final Map<String, Long> ALLOWED_FACES = Map.of("down", 1L, "east", 32L, "north", 4L, "south", 8L, "up", 2L, "west", 16L);
+
     private PlacementFilterCodec() {
     }
 
@@ -34,9 +35,9 @@ public final class PlacementFilterCodec {
         PlacementFilter.Builder b = PlacementFilter.builder();
         ops.list("minecraft:placement_filter.conditions", c, PlacementFilter::conditions, b::conditions, (e0, x1) -> {
             PlacementFilter.Conditions.Builder b2 = PlacementFilter.Conditions.builder();
-            e0.field("allowed_faces", Codec.bits("byte", Map.ofEntries(Map.entry("down", 1L), Map.entry("east", 32L), Map.entry("north", 4L), Map.entry("south", 8L), Map.entry("up", 2L), Map.entry("west", 16L))).xmapEach(PlacementFilter.AllowedFaces::of, PlacementFilter.AllowedFaces::value), x1, PlacementFilter.Conditions::allowedFaces, b2::allowedFaces);
+            e0.field("allowed_faces", Codec.bits("byte", ALLOWED_FACES).xmapEach(PlacementFilter.AllowedFaces::of, PlacementFilter.AllowedFaces::value), x1, PlacementFilter.Conditions::allowedFaces, b2::allowedFaces);
             e0.field("block_filter", Codec.constant(Wire.EMPTY_LIST), x1, PlacementFilter.Conditions::allowedFaces);
-            e0.unknown("conditions[].allowed_faces", x1, x -> x.allowedFaces().stream().map(v -> v.value()).toList(), Set.of("down", "east", "north", "south", "up", "west"), List.of(), List.of("minecraft:placement_filter.conditions[].allowed_faces"));
+            e0.unknown("conditions[].allowed_faces", x1, x -> x.allowedFaces().stream().map(v -> v.value()).toList(), ALLOWED_FACES.keySet(), List.of(), List.of("minecraft:placement_filter.conditions[].allowed_faces"));
             e0.list("block_filter", x1, PlacementFilter.Conditions::blockFilter, b2::blockFilter, (e3, x4) -> {
                 PlacementFilter.BlockFilter.Builder b5 = PlacementFilter.BlockFilter.builder();
                 e3.field("name", Codec.STRING.unset(Codec.REMOVE), x4, PlacementFilter.BlockFilter::name, b5::name);
