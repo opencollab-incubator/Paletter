@@ -68,8 +68,8 @@ class MemoryBaselineTest {
      */
     private static final long MAX_BEHAVIOUR_STORE_BYTES = 2_200_000;
     /**
-     * What a Paletter keeps of them ({@code VanillaBehaviour#retain}): serving all but the oldest version, measured 1.85 MB
-     * (1,852,688 bytes); serving the newest only, 1.17 MB (1,173,712 bytes).
+     * What the Paletters of the same versions share of them, softly ({@code VanillaBehaviour#retain}): serving all but the
+     * oldest version, measured 1.63 MB (1,633,448 bytes); serving the newest only, 1.03 MB (1,025,488 bytes).
      */
     private static final long MAX_BEHAVIOUR_ALL_BUT_OLDEST_BYTES = 2_000_000;
     private static final long MAX_BEHAVIOUR_NEWEST_BYTES = 1_300_000;
@@ -78,6 +78,12 @@ class MemoryBaselineTest {
      * bytes); 2.4 MB (2,356,032) before.
      */
     private static final long MAX_BEHAVIOUR_COLUMNS_BYTES = 2_400_000;
+    /**
+     * What behaviour adds to what the newest palette holds itself (its graph with behaviour on, every group, minus off):
+     * the columns only, the vanilla values are shared and held softly. Measured 2,330,680 bytes; 3,157,672 bytes
+     * when each palette held the values of its versions too.
+     */
+    private static final long MAX_BEHAVIOUR_HELD_BYTES = 2_600_000;
     /**
      * What loading the generated behaviour classes and building the values adds to the metaspace, which stays for the life
      * of the class loader and is not on the heap (JOL does not count it). Measured 1.7 MB (1,715,872 bytes).
@@ -204,6 +210,12 @@ class MemoryBaselineTest {
                 System.out.println(metaspace() - before);
                 return;
             }
+            if (args[0].equals("behaviourHeld")) {
+                // The newest palette with its behaviour columns, alone: what it holds itself
+                Paletter paletter = Paletter.builder().versions(MemoryBaselineTest::newestRelease).build();
+                System.out.println(GraphLayout.parseInstance(paletter.palette(paletter.latest().protocolVersion())).totalSize());
+                return;
+            }
             if (args[0].equals("withBehaviour")) {
                 // The newest palette with its behaviour columns, and the bundled values (counted once, as in "behaviour")
                 Paletter paletter = Paletter.builder().versions(MemoryBaselineTest::newestRelease).build();
@@ -272,8 +284,10 @@ class MemoryBaselineTest {
         assertOnce("the behaviour store of all but the oldest version", MAX_BEHAVIOUR_ALL_BUT_OLDEST_BYTES, vanillaBytes("behaviourServed"));
         assertOnce("the behaviour store of the newest version", MAX_BEHAVIOUR_NEWEST_BYTES, vanillaBytes("behaviourServedNewest"));
         // The newest palette with behaviour on reaches the store too: the columns are the rest of the difference
-        long columns = vanillaBytes("withBehaviour") - vanillaBytes("true") - store;
+        long palette = vanillaBytes("true");
+        long columns = vanillaBytes("withBehaviour") - palette - store;
         assertOnce("the behaviour columns of the newest palette", MAX_BEHAVIOUR_COLUMNS_BYTES, columns);
+        assertOnce("what behaviour adds to the newest palette", MAX_BEHAVIOUR_HELD_BYTES, vanillaBytes("behaviourHeld") - palette);
         assertOnce("the metaspace of the generated behaviour classes", MAX_BEHAVIOUR_METASPACE_BYTES, vanillaBytes("metaspace"));
     }
 

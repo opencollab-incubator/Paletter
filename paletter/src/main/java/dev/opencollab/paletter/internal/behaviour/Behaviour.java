@@ -21,6 +21,7 @@ import org.cloudburstmc.nbt.NbtMap;
 
 import java.util.EnumSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.function.Supplier;
@@ -54,15 +55,19 @@ public final class Behaviour {
     private final BlockRegistry blocks;
     /**
      * The vanilla values, asked for only when a column or a provenance is built: a resolution and its handle need none.
-     * A {@code Paletter} built with {@code behaviour(false)} gives a supplier that throws, so nothing loads or keeps them
-     * (the generated classes are not even loaded).
+     * Never kept here: the supplier gives the values shared by the Paletters of the same versions, held softly, so once the
+     * columns are built a palette holds no second copy of them (a provenance asks again, and they are loaded again if
+     * the garbage collector cleared them). A {@code Paletter} built with {@code behaviour(false)} gives a supplier that
+     * throws, so nothing loads them (the generated classes are not even loaded).
      */
     private final Supplier<VanillaBehaviour> data;
     /** The groups whose keys have values: the others throw, and are never built. */
     private final Set<BehaviourGroup> groups;
-    /** The vanilla values of the palette's version, found on first use: a {@link VanillaVersion} or {@link #NONE}. */
-    private volatile @Nullable Object version;
-    private static final Object NONE = new Object();
+    /**
+     * The BDS defaults of custom content ({@link VanillaBehaviour#customDefault}), a few entries kept from the first time
+     * they are read, and shared with the extensions: an extension of custom content only never reads the vanilla values.
+     */
+    private volatile @Nullable Map<BehaviourKey<?>, VanillaBehaviour.Default> defaults;
     /** The behaviour of the palette this one extends, whose states come first here; null if there is none. */
     private final @Nullable Behaviour parent;
     /** The behaviour of the palette this one extends, whose items this one shares by instance; null if there is none. */
@@ -87,6 +92,7 @@ public final class Behaviour {
         this.palette = palette;
         this.data = data;
         this.groups = groups;
+        this.defaults = parent == null ? null : parent.defaults;
         this.blocks = palette.blocks();
         boolean extending = parent != null && blocks.extendsStatesOf(parent.blocks);
         this.parent = extending ? parent : null;
@@ -204,7 +210,6 @@ public final class Behaviour {
      * {@code behaviour(false)}).
      */
     public void loadAll() {
-        data.get();
         for (BehaviourKey<?> key : BlockBehaviour.keys()) {
             if (groups.contains(key.group())) {
                 blockColumn(key);
@@ -234,13 +239,13 @@ public final class Behaviour {
 
     private synchronized Column buildBlocks(BehaviourKey<?> key) {
         require(key, BehaviourKey.Owner.BLOCK);
-        data.get();
         Column column = blockColumns[key.ordinal()];
         if (column == null) {
             BlockRegistry registry = blocks;
             Object[] values = new Object[registry.size() - base];
+            Lookup lookup = new Lookup();
             for (int i = 0; i < values.length; i++) {
-                values[i] = value(registry.byIndex(base + i), key);
+                values[i] = value(registry.byIndex(base + i), key, lookup);
             }
             blockColumns[key.ordinal()] = column = Column.of(key.type(), values);
         }
@@ -258,12 +263,12 @@ public final class Behaviour {
 
     private synchronized Column buildItems(BehaviourKey<?> key) {
         require(key, BehaviourKey.Owner.ITEM);
-        data.get();
         Column column = itemColumns[key.ordinal()];
         if (column == null) {
             Object[] values = new Object[items.size()];
+            Lookup lookup = new Lookup();
             for (int i = 0; i < values.length; i++) {
-                values[i] = value(items.get(i), key);
+                values[i] = value(items.get(i), key, lookup);
             }
             itemColumns[key.ordinal()] = column = Column.of(key.type(), values);
         }
@@ -351,24 +356,49 @@ public final class Behaviour {
 
     public @Nullable Value resolve(@NonNull RegisteredBlockState state, @NonNull BehaviourKey<?> key) {
         require(key, BehaviourKey.Owner.BLOCK);
-        data.get();
-        return state.isCustom() ? customBlock(state, key) : vanilla(state, key);
+        Lookup lookup = new Lookup();
+        return state.isCustom() ? customBlock(state, key, lookup) : vanilla(state, key, lookup);
     }
 
     public @Nullable Value resolve(@NonNull RegisteredItem item, @NonNull BehaviourKey<?> key) {
         require(key, BehaviourKey.Owner.ITEM);
-        data.get();
-        return item.isCustom() || !item.components().isEmpty() ? customItem(item, key) : vanilla(item, key);
+        Lookup lookup = new Lookup();
+        return item.isCustom() || !item.components().isEmpty() ? customItem(item, key, lookup) : vanilla(item, key, lookup);
     }
 
-    /** @return the bundled values of the palette's version (of the newest older one), or null if there are none */
-    private @Nullable VanillaVersion values() {
-        Object found = version;
-        if (found == null) {
-            VanillaVersion values = data.get().version(palette.version());
-            version = found = values == null ? NONE : values;
+    /**
+     * The vanilla values one column build or one resolution reads, asked for the first time a vanilla state or item needs
+     * them and then the same instance throughout (the marks of a provenance belong to the instance its values came from).
+     */
+    private final class Lookup {
+        private @Nullable VanillaBehaviour all;
+        private @Nullable VanillaVersion values;
+        private boolean found;
+
+        VanillaBehaviour all() {
+            if (all == null) {
+                all = data.get();
+            }
+            return all;
         }
-        return found == NONE ? null : (VanillaVersion) found;
+
+        /** @return the bundled values of the palette's version (of the newest older one), or null if there are none */
+        @Nullable VanillaVersion values() {
+            if (!found) {
+                values = all().version(palette.version());
+                found = true;
+            }
+            return values;
+        }
+    }
+
+    /** @return the BDS defaults of custom content, read once */
+    private Map<BehaviourKey<?>, VanillaBehaviour.Default> defaults(Lookup lookup) {
+        Map<BehaviourKey<?>, VanillaBehaviour.Default> found = defaults;
+        if (found == null) {
+            defaults = found = lookup.all().customDefaults();
+        }
+        return found;
     }
 
     /**
@@ -383,8 +413,8 @@ public final class Behaviour {
     }
 
     /** @return the bundled value of a vanilla block state, or null if there is none */
-    private @Nullable Hit blockHit(RegisteredBlockState state, BehaviourKey<?> key) {
-        VanillaVersion values = values();
+    private @Nullable Hit blockHit(RegisteredBlockState state, BehaviourKey<?> key, Lookup lookup) {
+        VanillaVersion values = lookup.values();
         VanillaVersion.BlockEntry entry = values == null ? null : values.block(state.identifier());
         if (entry == null || !entry.covers(state.states())) {
             return null;
@@ -394,49 +424,49 @@ public final class Behaviour {
     }
 
     /** @return the bundled value of a vanilla item, or null if there is none */
-    private @Nullable Hit itemHit(RegisteredItem item, BehaviourKey<?> key) {
-        VanillaVersion values = values();
+    private @Nullable Hit itemHit(RegisteredItem item, BehaviourKey<?> key, Lookup lookup) {
+        VanillaVersion values = lookup.values();
         Object value = values == null ? null : values.item(item.getIdentifier(), key);
         return value == null ? null : new Hit(value, values, key, item.getIdentifier(), NbtMap.EMPTY, true);
     }
 
-    private @Nullable Value vanilla(RegisteredBlockState state, BehaviourKey<?> key) {
+    private @Nullable Value vanilla(RegisteredBlockState state, BehaviourKey<?> key, Lookup lookup) {
         RegisteredBlock block = blocks.block(state.identifier());
         Value wire = block == null ? null : vanillaWire(key, block.properties(state));
-        return choose(blockHit(state, key), wire);
+        return choose(blockHit(state, key, lookup), wire, lookup);
     }
 
-    private @Nullable Value vanilla(RegisteredItem item, BehaviourKey<?> key) {
-        return choose(itemHit(item, key), vanillaWire(key, item.properties()));
+    private @Nullable Value vanilla(RegisteredItem item, BehaviourKey<?> key, Lookup lookup) {
+        return choose(itemHit(item, key, lookup), vanillaWire(key, item.properties()), lookup);
     }
 
-    private @Nullable Value customBlock(RegisteredBlockState state, BehaviourKey<?> key) {
+    private @Nullable Value customBlock(RegisteredBlockState state, BehaviourKey<?> key, Lookup lookup) {
         RegisteredBlock block = blocks.block(state.identifier());
         if (block == null) {
             return null;
         }
         return custom(key, block.properties(state), block.components(state).stream().map(c -> c.name()).toList(),
-            block.origin().layer());
+            block.origin().layer(), lookup);
     }
 
-    private @Nullable Value customItem(RegisteredItem item, BehaviourKey<?> key) {
+    private @Nullable Value customItem(RegisteredItem item, BehaviourKey<?> key, Lookup lookup) {
         List<String> names = item.components().stream().map(c -> c.name()).toList();
         if (item.isCustom()) {
-            return custom(key, item.properties(), names, item.origin().layer());
+            return custom(key, item.properties(), names, item.origin().layer(), lookup);
         }
         // A vanilla item a layer overrides: the components the layer set win over every vanilla value
         Value value = userSet(key, item.properties(), names, item.origin().layer());
-        return value != null ? value : vanilla(item, key);
+        return value != null ? value : vanilla(item, key, lookup);
     }
 
     /**
      * Direct evidence of the version beats a third-party dump and a capture of an older version; among direct sources
      * of the version the stronger kind decides ({@link Provenance.Source}: captures before the wire).
      */
-    private @Nullable Value choose(@Nullable Hit stored, @Nullable Value wire) {
+    private @Nullable Value choose(@Nullable Hit stored, @Nullable Value wire, Lookup lookup) {
         return switch (choice(stored, wire != null)) {
             case NONE -> null;
-            case STORED -> captured(stored);
+            case STORED -> captured(stored, lookup);
             case WIRE -> wire;
         };
     }
@@ -489,7 +519,7 @@ public final class Behaviour {
      * A custom block or item: the user's component, else what Paletter sends for it anyway, else BDS's default for the
      * key, else unknown.
      */
-    private Value custom(BehaviourKey<?> key, Properties properties, List<String> components, @Nullable String layer) {
+    private Value custom(BehaviourKey<?> key, Properties properties, List<String> components, @Nullable String layer, Lookup lookup) {
         Value user = userSet(key, properties, components, layer);
         if (user != null) {
             return user;
@@ -500,7 +530,7 @@ public final class Behaviour {
             return new Value(sent, new Provenance(Provenance.Source.WIRE, "component data Paletter sends, not set by the user",
                 version, version));
         }
-        VanillaBehaviour.Default fallback = data.get().customDefault(key);
+        VanillaBehaviour.Default fallback = defaults(lookup).get(key);
         if (fallback == null) {
             return new Value(null, Provenance.unknownDefault(version));
         }
@@ -508,9 +538,9 @@ public final class Behaviour {
             fallback.source() + " " + fallback.reference(), version, version));
     }
 
-    private Value captured(Hit hit) {
+    private Value captured(Hit hit, Lookup lookup) {
         Capture capture = hit.capture();
-        VanillaBehaviour all = data.get();
+        VanillaBehaviour all = lookup.all();
         List<Provenance.Alternative> alternatives = all.disputes(hit.values(), capture, hit.key(), hit.identifier(), hit.states()).stream()
             .map(d -> new Provenance.Alternative(d.capture().source(), d.capture().reference(), d.capture().version(), d.value()))
             .toList();
@@ -521,32 +551,32 @@ public final class Behaviour {
     // ---- Values only: what the columns are built from. The decisions of the methods above without the provenance, which
     // costs more than the value and is not needed for a column. BehaviourTest.theHandlesHoldTheValuesOfTheProvenancePath holds the two to the same values. ----
 
-    private @Nullable Object value(RegisteredBlockState state, BehaviourKey<?> key) {
+    private @Nullable Object value(RegisteredBlockState state, BehaviourKey<?> key, Lookup lookup) {
         RegisteredBlock block = blocks.block(state.identifier());
         if (state.isCustom()) {
             return block == null ? null
-                : customValue(key, block.properties(state), block.components(state).stream().map(c -> c.name()).toList());
+                : customValue(key, block.properties(state), block.components(state).stream().map(c -> c.name()).toList(), lookup);
         }
-        return chooseValue(blockHit(state, key), block == null ? null : WireRules.value(key, block.properties(state)));
+        return chooseValue(blockHit(state, key, lookup), block == null ? null : WireRules.value(key, block.properties(state)));
     }
 
-    private @Nullable Object value(RegisteredItem item, BehaviourKey<?> key) {
+    private @Nullable Object value(RegisteredItem item, BehaviourKey<?> key, Lookup lookup) {
         if (!item.isCustom() && item.components().isEmpty()) {
-            return vanillaValue(item, key);
+            return vanillaValue(item, key, lookup);
         }
         List<String> names = item.components().stream().map(c -> c.name()).toList();
         if (item.isCustom()) {
-            return customValue(key, item.properties(), names);
+            return customValue(key, item.properties(), names, lookup);
         }
         Object user = userValue(key, item.properties(), names);
-        return user != null ? user : vanillaValue(item, key);
+        return user != null ? user : vanillaValue(item, key, lookup);
     }
 
-    private @Nullable Object vanillaValue(RegisteredItem item, BehaviourKey<?> key) {
-        return chooseValue(itemHit(item, key), WireRules.value(key, item.properties()));
+    private @Nullable Object vanillaValue(RegisteredItem item, BehaviourKey<?> key, Lookup lookup) {
+        return chooseValue(itemHit(item, key, lookup), WireRules.value(key, item.properties()));
     }
 
-    private @Nullable Object customValue(BehaviourKey<?> key, Properties properties, List<String> components) {
+    private @Nullable Object customValue(BehaviourKey<?> key, Properties properties, List<String> components, Lookup lookup) {
         Object user = userValue(key, properties, components);
         if (user != null) {
             return user;
@@ -555,7 +585,7 @@ public final class Behaviour {
         if (sent != null) {
             return sent;
         }
-        VanillaBehaviour.Default fallback = data.get().customDefault(key);
+        VanillaBehaviour.Default fallback = defaults(lookup).get(key);
         return fallback == null ? null : fallback.value();
     }
 

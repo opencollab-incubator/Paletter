@@ -90,23 +90,13 @@ public final class VanillaBehaviour {
 
     /**
      * @param served the data versions to keep the values of
-     * @return the bundled values of those versions only ({@link #retain}), loaded on the first call and then kept; the
-     * same instance for every supplier of the same versions
+     * @return the bundled values of those versions only ({@link #retain}), the same instance for every supplier of the
+     * same versions; the supplier holds none of it: a palette reads the values while it builds its columns and for a
+     * provenance, and they are loaded again if the garbage collector cleared them in between
      */
     public static @NonNull Supplier<VanillaBehaviour> bundled(@NonNull List<DataVersion> served) {
         List<DataVersion> versions = List.copyOf(served);
-        return new Supplier<>() {
-            private volatile @Nullable VanillaBehaviour retained;
-
-            @Override
-            public VanillaBehaviour get() {
-                VanillaBehaviour data = retained;
-                if (data == null) {
-                    retained = data = retained(versions);
-                }
-                return data;
-            }
-        };
+        return () -> retained(versions);
     }
 
     /** @return the shared values of the versions ({@link #RETAINED}), trimmed again once the garbage collector cleared them */
@@ -259,6 +249,11 @@ public final class VanillaBehaviour {
     /** @return the BDS default of a key for custom content without the component, or null if it is not known */
     public @Nullable Default customDefault(@NonNull BehaviourKey<?> key) {
         return defaults.get(key);
+    }
+
+    /** @return the BDS defaults of custom content by key ({@link #customDefault}): a few entries, the same for every version */
+    @NonNull Map<BehaviourKey<?>, Default> customDefaults() {
+        return defaults;
     }
 
     public static @NonNull Builder builder() {
