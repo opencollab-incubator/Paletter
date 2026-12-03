@@ -64,7 +64,7 @@ public final class BehaviourStage {
      */
     public void behaviour(BdsDistribution distribution, Path server, Path work, Runs runs) {
         String build = distribution.version();
-        ctx.report.header.put("Optional probes", String.join(", ", new java.util.TreeSet<>(OPTIONAL)) + (ctx.preview ? ", Behaviour dump (a preview)" : "")
+        ctx.report.header.put("Optional probes", String.join(", ", new java.util.TreeSet<>(OPTIONAL))
             + " (a failure is a skipped row, the committed file stays)");
         try {
             step("Behaviour dump", () -> dump(build, server, work, runs));
@@ -100,15 +100,6 @@ public final class BehaviourStage {
         }
     }
 
-    /**
-     * The behaviour dump of a preview is optional too: BDS 1.26.70.24 and 1.26.70.26 exit without a word in its world sample (after
-     * about 1840 of 2144 samples, ten seconds in, around minecraft:straw_bed; the cause is unverified), and the bundled preview has
-     * no behaviour dump to lose. TODO: find what ends BDS there and drop this exception.
-     */
-    private boolean optional(String name) {
-        return OPTIONAL.contains(name) || (ctx.preview && name.equals("Behaviour dump"));
-    }
-
     /** The start of an error message: what went wrong, without the progress line and the log path that follow it. */
     private static String reason(Exception error) {
         String message = String.valueOf(error.getMessage());
@@ -120,7 +111,7 @@ public final class BehaviourStage {
     }
 
     private void skipped(String name, Exception error) {
-        if (optional(name)) {
+        if (OPTIONAL.contains(name)) {
             ctx.report.check(Report.Status.SKIP, name, "failed (optional), the committed data stays: " + reason(error));
         } else {
             ctx.report.fail(name, error);

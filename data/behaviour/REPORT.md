@@ -131,14 +131,13 @@ In application order (per version the weakest source first; the strongest decide
 | 26.60 | CLOUDBURST_DATA | `CloudburstMC/Data@0021592b1a4253528bad1e1d8b537e306e097557` | 2026-10-28 | blocks.json, same block states |
 | 26.60 | BDS_PROBE | `Paletter data/bds/1.26.70.26/behaviour-probe/capture.json (doors)` |  | BDS 1.26.70.26, Build ID 53625368 |
 | 26.60 | BDS_PROBE | `Paletter data/bds/1.26.70.26/behaviour-probe/capture.json (climbing)` |  | BDS 1.26.70.26, Build ID 53625368 |
-| 26.60 | SCRIPT_API | `Paletter data/bds/1.26.63.1/behaviour-dump.json.gz (solid, liquid_flow_directions, movement_type, sticky_type, accumulates_snow, snow_loggable, obstructs_rain, dampens_vibrations, occludes_vibrations)` |  | BDS 1.26.63.1 |
-| 26.60 | SCRIPT_API | `Paletter data/bds/1.26.63.1/behaviour-dump.json.gz (can_contain_liquid, liquid_blocking, destroyed_by_liquid, liquid_spread_causes_spawn)` |  | BDS 1.26.63.1 |
-| 26.60 | SCRIPT_API | `Paletter data/bds/1.26.63.1/behaviour-dump.json.gz (map_color)` |  | BDS 1.26.63.1 |
-| 26.60 | SCRIPT_API | `Paletter data/bds/1.26.63.1/behaviour-dump.json.gz (tint_method)` |  | BDS 1.26.63.1 |
-| 26.60 | SCRIPT_API | `Paletter data/bds/1.26.63.1/behaviour-dump.json.gz (max_stack_size, max_damage, weight)` |  | BDS 1.26.63.1 |
-| 26.60 | SCRIPT_API | `Paletter data/bds/1.26.63.1/behaviour-dump.json.gz (nutrition, saturation_modifier, can_always_eat)` |  | BDS 1.26.63.1 |
-| 26.60 | SCRIPT_API | `Paletter data/bds/1.26.63.1/behaviour-dump.json.gz (cooldown_category, cooldown_ticks)` |  | BDS 1.26.63.1 |
-| 26.60 | SCRIPT_API | `Paletter data/bds/1.26.63.1/behaviour-dump.json.gz (compost_chance)` |  | BDS 1.26.63.1 |
+| 26.60 | SCRIPT_API | `Paletter data/bds/1.26.70.26/behaviour-dump.json.gz (solid, liquid_flow_directions, tint_method, movement_type, sticky_type, accumulates_snow, snow_loggable, obstructs_rain, dampens_vibrations, occludes_vibrations)` |  | BDS 1.26.70.26 |
+| 26.60 | SCRIPT_API | `Paletter data/bds/1.26.70.26/behaviour-dump.json.gz (can_contain_liquid, liquid_blocking, destroyed_by_liquid, liquid_spread_causes_spawn)` |  | BDS 1.26.70.26 |
+| 26.60 | SCRIPT_API | `Paletter data/bds/1.26.70.26/behaviour-dump.json.gz (map_color)` |  | BDS 1.26.70.26 |
+| 26.60 | SCRIPT_API | `Paletter data/bds/1.26.70.26/behaviour-dump.json.gz (max_stack_size, max_damage, weight)` |  | BDS 1.26.70.26 |
+| 26.60 | SCRIPT_API | `Paletter data/bds/1.26.70.26/behaviour-dump.json.gz (nutrition, saturation_modifier, can_always_eat)` |  | BDS 1.26.70.26 |
+| 26.60 | SCRIPT_API | `Paletter data/bds/1.26.70.26/behaviour-dump.json.gz (cooldown_category, cooldown_ticks)` |  | BDS 1.26.70.26 |
+| 26.60 | SCRIPT_API | `Paletter data/bds/1.26.70.26/behaviour-dump.json.gz (compost_chance)` |  | BDS 1.26.70.26 |
 
 ## Coverage
 
@@ -149,41 +148,41 @@ Per key and version: who decides the values of the version's block states / item
 | `block:destroy_time` | CLOUDBURST_DATA 16913<br> | CLOUDBURST_DATA 17499<br> | CLOUDBURST_DATA 22091<br> | CLOUDBURST_DATA 23960<br> |
 | `block:explosion_resistance` | CLOUDBURST_DATA 16913<br> | CLOUDBURST_DATA 17499<br> | CLOUDBURST_DATA 22091<br> | CLOUDBURST_DATA 23960<br> |
 | `block:friction` | CLOUDBURST_DATA 16913<br> | CLOUDBURST_DATA 17499<br> | CLOUDBURST_DATA 22091<br> | CLOUDBURST_DATA 23960<br> |
-| `block:solid` | CLOUDBURST_DATA 249<br>SCRIPT_API 16664<br> | CLOUDBURST_DATA 257<br>SCRIPT_API 17242<br> | CLOUDBURST_DATA 4456<br>SCRIPT_API 17635<br> | CLOUDBURST_DATA 6215<br>SCRIPT_API 17745<br> |
+| `block:solid` | CLOUDBURST_DATA 249<br>SCRIPT_API 16664<br> | CLOUDBURST_DATA 257<br>SCRIPT_API 17242<br> | CLOUDBURST_DATA 4456<br>SCRIPT_API 17635<br> | CLOUDBURST_DATA 6220<br>SCRIPT_API 17740<br> |
 | `block:collision_shape` | BDS_PROBE 672<br>CLOUDBURST_DATA 16241<br> | BDS_PROBE 704<br>CLOUDBURST_DATA 16795<br> | BDS_PROBE 704<br>CLOUDBURST_DATA 21387<br> | BDS_PROBE 704<br>CLOUDBURST_DATA 23256<br> |
 | `block:outline_shape` | CLOUDBURST_DATA 16913<br> | CLOUDBURST_DATA 17499<br> | CLOUDBURST_DATA 22091<br> | CLOUDBURST_DATA 23960<br> |
 | `block:light_emission` | CLOUDBURST_DATA 16913<br> | CLOUDBURST_DATA 17499<br> | CLOUDBURST_DATA 22091<br> | CLOUDBURST_DATA 23960<br> |
 | `block:light_dampening` | CLOUDBURST_DATA 16913<br> | CLOUDBURST_DATA 17499<br> | CLOUDBURST_DATA 22091<br> | CLOUDBURST_DATA 23960<br> |
-| `block:can_contain_liquid` | CLOUDBURST_DATA 12<br>SCRIPT_API 16901<br> | CLOUDBURST_DATA 12<br>SCRIPT_API 17487<br> | CLOUDBURST_DATA 12<br>SCRIPT_API 22079<br> | CLOUDBURST_DATA 12<br>SCRIPT_API 23948<br> |
-| `block:liquid_blocking` | CLOUDBURST_DATA 12<br>SCRIPT_API 16901<br> | CLOUDBURST_DATA 12<br>SCRIPT_API 17487<br> | CLOUDBURST_DATA 12<br>SCRIPT_API 22079<br> | CLOUDBURST_DATA 12<br>SCRIPT_API 23948<br> |
-| `block:destroyed_by_liquid` | CLOUDBURST_DATA 12<br>SCRIPT_API 16901<br> | CLOUDBURST_DATA 12<br>SCRIPT_API 17487<br> | CLOUDBURST_DATA 12<br>SCRIPT_API 22079<br> | CLOUDBURST_DATA 12<br>SCRIPT_API 23948<br> |
-| `block:liquid_spread_causes_spawn` | CLOUDBURST_DATA 12<br>SCRIPT_API 16901<br> | CLOUDBURST_DATA 12<br>SCRIPT_API 17487<br> | CLOUDBURST_DATA 12<br>SCRIPT_API 22079<br> | CLOUDBURST_DATA 12<br>SCRIPT_API 23948<br> |
-| `block:liquid_flow_directions` | SCRIPT_API 16664<br>none 249<br> | SCRIPT_API 17242<br>none 257<br> | SCRIPT_API 17635<br>none 4456<br> | SCRIPT_API 17745<br>none 6215<br> |
+| `block:can_contain_liquid` | CLOUDBURST_DATA 12<br>SCRIPT_API 16901<br> | CLOUDBURST_DATA 12<br>SCRIPT_API 17487<br> | CLOUDBURST_DATA 12<br>SCRIPT_API 22079<br> | CLOUDBURST_DATA 16<br>SCRIPT_API 23944<br> |
+| `block:liquid_blocking` | CLOUDBURST_DATA 12<br>SCRIPT_API 16901<br> | CLOUDBURST_DATA 12<br>SCRIPT_API 17487<br> | CLOUDBURST_DATA 12<br>SCRIPT_API 22079<br> | CLOUDBURST_DATA 16<br>SCRIPT_API 23944<br> |
+| `block:destroyed_by_liquid` | CLOUDBURST_DATA 12<br>SCRIPT_API 16901<br> | CLOUDBURST_DATA 12<br>SCRIPT_API 17487<br> | CLOUDBURST_DATA 12<br>SCRIPT_API 22079<br> | CLOUDBURST_DATA 16<br>SCRIPT_API 23944<br> |
+| `block:liquid_spread_causes_spawn` | CLOUDBURST_DATA 12<br>SCRIPT_API 16901<br> | CLOUDBURST_DATA 12<br>SCRIPT_API 17487<br> | CLOUDBURST_DATA 12<br>SCRIPT_API 22079<br> | CLOUDBURST_DATA 16<br>SCRIPT_API 23944<br> |
+| `block:liquid_flow_directions` | SCRIPT_API 16664<br>none 249<br> | SCRIPT_API 17242<br>none 257<br> | SCRIPT_API 17635<br>none 4456<br> | SCRIPT_API 17740<br>inherited from 26.50 SCRIPT_API 1<br>none 6219<br> |
 | `block:requires_correct_tool` | CLOUDBURST_DATA 16913<br> | CLOUDBURST_DATA 17499<br> | CLOUDBURST_DATA 22091<br> | CLOUDBURST_DATA 23960<br> |
-| `block:map_color` | CLOUDBURST_DATA 367<br>SCRIPT_API 16546<br> | CLOUDBURST_DATA 375<br>SCRIPT_API 17124<br> | CLOUDBURST_DATA 4574<br>SCRIPT_API 17517<br> | CLOUDBURST_DATA 6333<br>SCRIPT_API 17627<br> |
-| `block:tint_method` | CLOUDBURST_DATA 16778<br>SCRIPT_API 135<br> | CLOUDBURST_DATA 17364<br>SCRIPT_API 135<br> | CLOUDBURST_DATA 21563<br>SCRIPT_API 528<br> | CLOUDBURST_DATA 23432<br>SCRIPT_API 528<br> |
+| `block:map_color` | CLOUDBURST_DATA 367<br>SCRIPT_API 16546<br> | CLOUDBURST_DATA 375<br>SCRIPT_API 17124<br> | CLOUDBURST_DATA 4574<br>SCRIPT_API 17517<br> | CLOUDBURST_DATA 6338<br>SCRIPT_API 17622<br> |
+| `block:tint_method` | CLOUDBURST_DATA 16778<br>SCRIPT_API 135<br> | CLOUDBURST_DATA 17364<br>SCRIPT_API 135<br> | CLOUDBURST_DATA 21563<br>SCRIPT_API 528<br> | CLOUDBURST_DATA 6220<br>SCRIPT_API 17740<br> |
 | `block:flame_odds` | CLOUDBURST_DATA 16913<br> | CLOUDBURST_DATA 17499<br> | CLOUDBURST_DATA 22091<br> | CLOUDBURST_DATA 23960<br> |
 | `block:burn_odds` | CLOUDBURST_DATA 16913<br> | CLOUDBURST_DATA 17499<br> | CLOUDBURST_DATA 22091<br> | CLOUDBURST_DATA 23960<br> |
 | `block:translucency` | CLOUDBURST_DATA 16913<br> | CLOUDBURST_DATA 17499<br> | CLOUDBURST_DATA 22091<br> | CLOUDBURST_DATA 23960<br> |
 | `block:thickness` | CLOUDBURST_DATA 16913<br> | CLOUDBURST_DATA 17499<br> | CLOUDBURST_DATA 22091<br> | CLOUDBURST_DATA 23960<br> |
 | `block:climbable` | BDS_PROBE 16912<br>none 1<br> | BDS_PROBE 17498<br>none 1<br> | BDS_PROBE 22090<br>none 1<br> | BDS_PROBE 23955<br>none 5<br> |
-| `block:movement_type` | SCRIPT_API 16664<br>none 249<br> | SCRIPT_API 17242<br>none 257<br> | SCRIPT_API 17635<br>none 4456<br> | SCRIPT_API 17745<br>none 6215<br> |
-| `block:sticky_type` | SCRIPT_API 16664<br>none 249<br> | SCRIPT_API 17242<br>none 257<br> | SCRIPT_API 17635<br>none 4456<br> | SCRIPT_API 17745<br>none 6215<br> |
-| `block:accumulates_snow` | SCRIPT_API 16664<br>none 249<br> | SCRIPT_API 17242<br>none 257<br> | SCRIPT_API 17635<br>none 4456<br> | SCRIPT_API 17745<br>none 6215<br> |
-| `block:snow_loggable` | SCRIPT_API 16664<br>none 249<br> | SCRIPT_API 17242<br>none 257<br> | SCRIPT_API 17635<br>none 4456<br> | SCRIPT_API 17745<br>none 6215<br> |
-| `block:obstructs_rain` | SCRIPT_API 16664<br>none 249<br> | SCRIPT_API 17242<br>none 257<br> | SCRIPT_API 17635<br>none 4456<br> | SCRIPT_API 17745<br>none 6215<br> |
-| `block:dampens_vibrations` | none 16913<br> | none 17499<br> | none 22091<br> | SCRIPT_API 17745<br>none 6215<br> |
-| `block:occludes_vibrations` | none 16913<br> | none 17499<br> | none 22091<br> | SCRIPT_API 17745<br>none 6215<br> |
-| `item:max_stack_size` | SCRIPT_API 1518<br>none 415<br> | SCRIPT_API 1518<br>none 458<br> | SCRIPT_API 1623<br>none 453<br> | SCRIPT_API 1623<br>none 457<br> |
-| `item:max_damage` | SCRIPT_API 1518<br>none 415<br> | SCRIPT_API 1518<br>none 458<br> | SCRIPT_API 1623<br>none 453<br> | SCRIPT_API 1623<br>none 457<br> |
+| `block:movement_type` | SCRIPT_API 16664<br>none 249<br> | SCRIPT_API 17242<br>none 257<br> | SCRIPT_API 17635<br>none 4456<br> | SCRIPT_API 17740<br>inherited from 26.50 SCRIPT_API 1<br>none 6219<br> |
+| `block:sticky_type` | SCRIPT_API 16664<br>none 249<br> | SCRIPT_API 17242<br>none 257<br> | SCRIPT_API 17635<br>none 4456<br> | SCRIPT_API 17740<br>inherited from 26.50 SCRIPT_API 1<br>none 6219<br> |
+| `block:accumulates_snow` | SCRIPT_API 16664<br>none 249<br> | SCRIPT_API 17242<br>none 257<br> | SCRIPT_API 17635<br>none 4456<br> | SCRIPT_API 17740<br>inherited from 26.50 SCRIPT_API 1<br>none 6219<br> |
+| `block:snow_loggable` | SCRIPT_API 16664<br>none 249<br> | SCRIPT_API 17242<br>none 257<br> | SCRIPT_API 17635<br>none 4456<br> | SCRIPT_API 17740<br>inherited from 26.50 SCRIPT_API 1<br>none 6219<br> |
+| `block:obstructs_rain` | SCRIPT_API 16664<br>none 249<br> | SCRIPT_API 17242<br>none 257<br> | SCRIPT_API 17635<br>none 4456<br> | SCRIPT_API 17740<br>inherited from 26.50 SCRIPT_API 1<br>none 6219<br> |
+| `block:dampens_vibrations` | none 16913<br> | none 17499<br> | none 22091<br> | SCRIPT_API 17740<br>none 6220<br> |
+| `block:occludes_vibrations` | none 16913<br> | none 17499<br> | none 22091<br> | SCRIPT_API 17740<br>none 6220<br> |
+| `item:max_stack_size` | SCRIPT_API 1518<br>none 415<br> | SCRIPT_API 1518<br>none 458<br> | SCRIPT_API 1623<br>none 453<br> | SCRIPT_API 1813<br>none 267<br> |
+| `item:max_damage` | SCRIPT_API 1518<br>none 415<br> | SCRIPT_API 1518<br>none 458<br> | SCRIPT_API 1623<br>none 453<br> | SCRIPT_API 1813<br>none 267<br> |
 | `item:use_duration` | none 1933<br> | none 1976<br> | none 2076<br> | none 2080<br> |
 | `item:use_animation` | none 1933<br> | none 1976<br> | none 2076<br> | none 2080<br> |
-| `item:weight` | SCRIPT_API 1518<br>none 415<br> | SCRIPT_API 1518<br>none 458<br> | SCRIPT_API 1623<br>none 453<br> | SCRIPT_API 1623<br>none 457<br> |
+| `item:weight` | SCRIPT_API 1518<br>none 415<br> | SCRIPT_API 1518<br>none 458<br> | SCRIPT_API 1623<br>none 453<br> | SCRIPT_API 1813<br>none 267<br> |
 | `item:nutrition` | SCRIPT_API 1<br>none 1932<br> | SCRIPT_API 1<br>none 1975<br> | SCRIPT_API 1<br>none 2075<br> | SCRIPT_API 1<br>none 2079<br> |
 | `item:saturation_modifier` | SCRIPT_API 1<br>none 1932<br> | SCRIPT_API 1<br>none 1975<br> | SCRIPT_API 1<br>none 2075<br> | SCRIPT_API 1<br>none 2079<br> |
 | `item:can_always_eat` | SCRIPT_API 1<br>none 1932<br> | SCRIPT_API 1<br>none 1975<br> | SCRIPT_API 1<br>none 2075<br> | SCRIPT_API 1<br>none 2079<br> |
-| `item:cooldown_category` | SCRIPT_API 12<br>none 1921<br> | SCRIPT_API 12<br>none 1964<br> | SCRIPT_API 12<br>none 2064<br> | SCRIPT_API 12<br>none 2068<br> |
-| `item:cooldown_ticks` | SCRIPT_API 12<br>none 1921<br> | SCRIPT_API 12<br>none 1964<br> | SCRIPT_API 12<br>none 2064<br> | SCRIPT_API 12<br>none 2068<br> |
+| `item:cooldown_category` | SCRIPT_API 12<br>none 1921<br> | SCRIPT_API 12<br>none 1964<br> | SCRIPT_API 12<br>none 2064<br> | SCRIPT_API 13<br>none 2067<br> |
+| `item:cooldown_ticks` | SCRIPT_API 12<br>none 1921<br> | SCRIPT_API 12<br>none 1964<br> | SCRIPT_API 12<br>none 2064<br> | SCRIPT_API 13<br>none 2067<br> |
 | `item:compost_chance` | SCRIPT_API 116<br>none 1817<br> | SCRIPT_API 116<br>none 1860<br> | SCRIPT_API 123<br>none 1953<br> | SCRIPT_API 123<br>none 1957<br> |
 
 Keys no dump has:
@@ -341,13 +340,13 @@ Every pair of captures of the same version, on the ids both cover. The stronger 
 
 | Key | Compared | Different | Examples (CLOUDBURST_DATA / SCRIPT_API) |
 |---|---|---|---|
-| `block:map_color` | 17627 | 544 | cyan_wool_double_slab[vertical_half=bottom] (3587257529): 0 / 379362559<br>cyan_wool_double_slab[vertical_half=top] (510444478): 0 / 379362559<br>light_blue_wool_double_slab[vertical_half=bottom] (3166760601): 0 / 984865535<br>in acacia_leaves 4, bed 16, birch_leaves 4, black_concrete_double_slab 2, black_concrete_slab 2, black_concrete_stairs 8, black_wool_double_slab 2, black_wool_slab 2, black_wool_stairs 8, blue_concrete_double_slab 2, blue_concrete_slab 2, blue_concrete_stairs 8, blue_wool_double_slab 2, blue_wool_slab 2, blue_wool_stairs 8, brain_coral 1, brain_coral_fan 2, brain_coral_wall_fan 4, brown_concrete_double_slab 2, brown_concrete_slab 2, brown_concrete_stairs 8, brown_wool_double_slab 2, brown_wool_slab 2, brown_wool_stairs 8, bubble_coral 1, bubble_coral_fan 2, bubble_coral_wall_fan 4, cyan_concrete_double_slab 2, cyan_concrete_slab 2, cyan_concrete_stairs 8, cyan_wool_double_slab 2, cyan_wool_slab 2, cyan_wool_stairs 8, dark_oak_leaves 4, dead_brain_coral 1, dead_brain_coral_fan 2, dead_brain_coral_wall_fan 4, dead_bubble_coral 1, dead_bubble_coral_fan 2, dead_bubble_coral_wall_fan 4, ... (143 in all) |
+| `block:tint_method` | 17740 | 265 | leaf_litter[growth=0,cardinal_direction=south] (2202755068): DryFoliage / None<br>leaf_litter[growth=1,cardinal_direction=south] (2705939541): DryFoliage / None<br>leaf_litter[growth=2,cardinal_direction=south] (1466627666): DryFoliage / None<br>in brain_coral 1, brain_coral_fan 2, brain_coral_wall_fan 4, bubble_coral 1, bubble_coral_fan 2, bubble_coral_wall_fan 4, bush 1, fire_coral 1, fire_coral_fan 2, fire_coral_wall_fan 4, horn_coral 1, horn_coral_fan 2, horn_coral_wall_fan 4, large_fern 2, leaf_litter 32, melon_stem 48, pumpkin_stem 48, redstone_wire 81, reeds 16, tall_grass 2, tube_coral 1, tube_coral_fan 2, tube_coral_wall_fan 4 |
 
 ### 26.60: CLOUDBURST_DATA vs SCRIPT_API
 
 | Key | Compared | Different | Examples (CLOUDBURST_DATA / SCRIPT_API) |
 |---|---|---|---|
-| `block:tint_method` | 528 | 35 | bubble_coral_fan[coral_fan_direction=0] (363691816): None / Grass<br>bubble_coral_fan[coral_fan_direction=1] (302216993): None / Grass<br>tube_coral_fan[coral_fan_direction=0] (1658024058): None / Grass<br>in brain_coral 1, brain_coral_fan 2, brain_coral_wall_fan 4, bubble_coral 1, bubble_coral_fan 2, bubble_coral_wall_fan 4, fire_coral 1, fire_coral_fan 2, fire_coral_wall_fan 4, horn_coral 1, horn_coral_fan 2, horn_coral_wall_fan 4, tube_coral 1, tube_coral_fan 2, tube_coral_wall_fan 4 |
+| `block:map_color` | 17622 | 650 | cyan_wool_double_slab[vertical_half=bottom] (3587257529): 0 / 379362559<br>cyan_wool_double_slab[vertical_half=top] (510444478): 0 / 379362559<br>light_blue_wool_double_slab[vertical_half=bottom] (3166760601): 0 / 984865535<br>in acacia_leaves 4, bed 16, birch_leaves 4, black_concrete_double_slab 2, black_concrete_slab 2, black_concrete_stairs 8, black_wool_double_slab 2, black_wool_slab 2, black_wool_stairs 8, blue_concrete_double_slab 2, blue_concrete_slab 2, blue_concrete_stairs 8, blue_wool_double_slab 2, blue_wool_slab 2, blue_wool_stairs 8, brain_coral 1, brain_coral_fan 2, brain_coral_wall_fan 4, brown_concrete_double_slab 2, brown_concrete_slab 2, brown_concrete_stairs 8, brown_wool_double_slab 2, brown_wool_slab 2, brown_wool_stairs 8, bubble_coral 1, bubble_coral_fan 2, bubble_coral_wall_fan 4, cyan_concrete_double_slab 2, cyan_concrete_slab 2, cyan_concrete_stairs 8, cyan_wool_double_slab 2, cyan_wool_slab 2, cyan_wool_stairs 8, dark_oak_leaves 4, dead_brain_coral 1, dead_brain_coral_fan 2, dead_brain_coral_wall_fan 4, dead_bubble_coral 1, dead_bubble_coral_fan 2, dead_bubble_coral_wall_fan 4, ... (152 in all) |
 
 ## Unmapped source fields
 
@@ -364,8 +363,9 @@ None.
 - SCRIPT_API 1.26.45.1: 118 colours of [Block.getMapColor] are no whole bytes (BDS keeps colours as floats; Education Edition elements): not stored, rounding would be a guess
 - SCRIPT_API 1.26.52.3: 12 palette states the Script API did not list: [minecraft:chalkboard{direction=10}, minecraft:chalkboard{direction=11}, minecraft:chalkboard{direction=12}, minecraft:chalkboard{direction=13}, minecraft:chalkboard{direction=14}, minecraft:chalkboard{direction=15}, minecraft:chalkboard{direction=4}, minecraft:chalkboard{direction=5}, minecraft:chalkboard{direction=6}, minecraft:chalkboard{direction=7}, minecraft:chalkboard{direction=8}, minecraft:chalkboard{direction=9}]
 - SCRIPT_API 1.26.52.3: 118 colours of [Block.getMapColor] are no whole bytes (BDS keeps colours as floats; Education Edition elements): not stored, rounding would be a guess
-- SCRIPT_API 1.26.63.1: 12 palette states the Script API did not list: [minecraft:chalkboard{direction=10}, minecraft:chalkboard{direction=11}, minecraft:chalkboard{direction=12}, minecraft:chalkboard{direction=13}, minecraft:chalkboard{direction=14}, minecraft:chalkboard{direction=15}, minecraft:chalkboard{direction=4}, minecraft:chalkboard{direction=5}, minecraft:chalkboard{direction=6}, minecraft:chalkboard{direction=7}, minecraft:chalkboard{direction=8}, minecraft:chalkboard{direction=9}]
-- SCRIPT_API 1.26.63.1: 118 colours of [Block.getMapColor] are no whole bytes (BDS keeps colours as floats; Education Edition elements): not stored, rounding would be a guess
+- SCRIPT_API 1.26.70.26: 1043 Script API states are no state of the palette (blocks it does not have)
+- SCRIPT_API 1.26.70.26: 16 palette states the Script API did not list: [minecraft:chalkboard{direction=10}, minecraft:chalkboard{direction=11}, minecraft:chalkboard{direction=12}, minecraft:chalkboard{direction=13}, minecraft:chalkboard{direction=14}, minecraft:chalkboard{direction=15}, minecraft:chalkboard{direction=4}, minecraft:chalkboard{direction=5}, minecraft:chalkboard{direction=6}, minecraft:chalkboard{direction=7}, minecraft:chalkboard{direction=8}, minecraft:chalkboard{direction=9}, minecraft:disc_press{minecraft:cardinal_direction=east}, minecraft:disc_press{minecraft:cardinal_direction=north}, minecraft:disc_press{minecraft:cardinal_direction=south}, minecraft:disc_press{minecraft:cardinal_direction=west}]
+- SCRIPT_API 1.26.70.26: 236 colours of [Block.getMapColor, BlockMapColorComponent.color] are no whole bytes (BDS keeps colours as floats; Education Edition elements): not stored, rounding would be a guess
 - CLOUDBURST_DATA 0021592b1 2026-10-28 (More 26.60 data): 26.60, blocks.json, same block states
 - CLOUDBURST_DATA 88a2436a2 2026-10-20 (Restructure block geometry data and include native position samples): 26.50, blocks.json, same block states
 - CLOUDBURST_DATA 659ce1e2e 2026-09-28 (Fix bad data dump): 26.50, older than the commit used

@@ -233,12 +233,12 @@ final class BehaviourTablesPart2 {
     /**
      * Used by:
      * - minecraft:acacia_fence solid (captures)
+     * - minecraft:acacia_fence tint_method (captures)
      * - minecraft:bamboo_fence solid (captures)
+     * - minecraft:bamboo_fence tint_method (captures)
      * - minecraft:birch_fence solid (captures)
-     * - minecraft:black_stained_glass_pane solid (captures)
-     * - minecraft:blue_stained_glass_pane solid (captures)
-     * - minecraft:brown_stained_glass_pane solid (captures)
-     * - and 51 more
+     * - minecraft:birch_fence tint_method (captures)
+     * - and 108 more
      */
     static final Cell SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_6BD02E = Cell.table(new String[] {"minecraft:connection_east", "minecraft:connection_north", "minecraft:connection_south", "minecraft:connection_west"},
     new Object[][] {{false, true}, {false, true}, {false, true}, {false, true}},
@@ -268,7 +268,53 @@ final class BehaviourTablesPart2 {
 
     /**
      * Used by:
+     * - minecraft:campfire solid (captures)
+     * - minecraft:campfire tint_method (captures)
+     */
+    static final Cell SOURCES_EXTINGUISHED_CARDINAL_DIRECTION_FBE2B5 = Cell.table(new String[] {"extinguished", "minecraft:cardinal_direction"},
+    new Object[][] {{false, true}, {"east", "north", "south", "west"}},
+    SCRIPT_API_26_60_SOLID, SCRIPT_API_26_60_SOLID, SCRIPT_API_26_60_SOLID, CLOUDBURST_DATA_26_60,
+            SCRIPT_API_26_60_SOLID, SCRIPT_API_26_60_SOLID, SCRIPT_API_26_60_SOLID,
+            SCRIPT_API_26_60_SOLID);
+
+    /**
+     * Used by:
+     * - minecraft:campfire liquid_flow_directions (captures)
+     * - minecraft:campfire movement_type (captures)
+     * - minecraft:campfire sticky_type (captures)
+     * - minecraft:campfire accumulates_snow (captures)
+     * - minecraft:campfire snow_loggable (captures)
+     * - minecraft:campfire obstructs_rain (captures)
+     */
+    static final Cell SOURCES_EXTINGUISHED_CARDINAL_DIRECTION_AECFD8 = Cell.table(new String[] {"extinguished", "minecraft:cardinal_direction"},
+    new Object[][] {{false, true}, {"east", "north", "south", "west"}},
+    SCRIPT_API_26_60_SOLID, SCRIPT_API_26_60_SOLID, SCRIPT_API_26_60_SOLID, SCRIPT_API_26_50_SOLID,
+            SCRIPT_API_26_60_SOLID, SCRIPT_API_26_60_SOLID, SCRIPT_API_26_60_SOLID,
+            SCRIPT_API_26_60_SOLID);
+
+    /**
+     * Used by:
+     * - minecraft:campfire map_color (captures)
+     */
+    static final Cell SOURCES_EXTINGUISHED_CARDINAL_DIRECTION_1F7F43 = Cell.table(new String[] {"extinguished", "minecraft:cardinal_direction"},
+    new Object[][] {{false, true}, {"east", "north", "south", "west"}},
+    SCRIPT_API_26_60_MAP_COLOR, SCRIPT_API_26_60_MAP_COLOR, SCRIPT_API_26_60_MAP_COLOR,
+            CLOUDBURST_DATA_26_60, SCRIPT_API_26_60_MAP_COLOR, SCRIPT_API_26_60_MAP_COLOR,
+            SCRIPT_API_26_60_MAP_COLOR, SCRIPT_API_26_60_MAP_COLOR);
+
+    /**
+     * Used by:
+     * - minecraft:campfire dampens_vibrations
+     * - minecraft:campfire occludes_vibrations
+     */
+    static final Cell TABLE_EXTINGUISHED_CARDINAL_DIRECTION_393B8A = Cell.table(new String[] {"extinguished", "minecraft:cardinal_direction"},
+    new Object[][] {{false, true}, {"east", "north", "south", "west"}},
+    false, false, false, null, false, false, false, false);
+
+    /**
+     * Used by:
      * - minecraft:chorus_plant solid (captures)
+     * - minecraft:chorus_plant tint_method (captures)
      */
     static final Cell SOURCES_CONNECTION_DOWN_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_UP_CONNECTION_WEST_19560D = Cell.table(new String[] {"minecraft:connection_down", "minecraft:connection_east", "minecraft:connection_north", "minecraft:connection_south", "minecraft:connection_up", "minecraft:connection_west"},
     new Object[][] {{false, true}, {false, true}, {false, true}, {false, true}, {false, true}, {false, true}},
@@ -412,6 +458,7 @@ final class BehaviourTablesPart2 {
     /**
      * Used by:
      * - minecraft:fire solid (captures)
+     * - minecraft:fire tint_method (captures)
      */
     static final Cell SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_UP_CONNECTION_WEST_66DB22 = Cell.table(new String[] {"minecraft:connection_east", "minecraft:connection_north", "minecraft:connection_south", "minecraft:connection_up", "minecraft:connection_west"},
     new Object[][] {{false, true}, {false, true}, {false, true}, {false, true}, {false, true}},
@@ -488,18 +535,6 @@ final class BehaviourTablesPart2 {
     false, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null,
             null, null, null, null, null, null, null, null, null, null, null, null, null, null,
             null, null);
-
-    /**
-     * Used by:
-     * - minecraft:icicle outline_shape
-     */
-    static final Cell TABLE_ATTACHED_BIT_DRIPSTONE_THICKNESS_HANGING_E3889B = Cell.table(new String[] {"attached_bit", "dripstone_thickness", "hanging"},
-    new Object[][] {{false, true}, {"base", "frustum", "merge", "middle", "tip"}, {false, true}},
-    BOX_2_0_2_14_16_14, BOX_2_0_2_14_16_14, BOX_4_0_4_12_16_12, BOX_4_0_4_12_16_12,
-            BOX_5_0_5_11_16_11, BOX_5_0_5_11_16_11, BOX_3_0_3_13_16_13, BOX_3_0_3_13_16_13,
-            BOX_5_0_5_11_11_11, BOX_5_5_5_11_16_11, BlockShape.FULL_CUBE, BlockShape.FULL_CUBE,
-            BlockShape.FULL_CUBE, BlockShape.FULL_CUBE, BlockShape.FULL_CUBE, BlockShape.FULL_CUBE,
-            BlockShape.FULL_CUBE, BlockShape.FULL_CUBE, BOX_0_0_0_16_11_16, BOX_0_5_0_16_16_16);
 
     private BehaviourTablesPart2() {
     }

@@ -2,6 +2,8 @@
 // and the bundled palettes. Do not edit; see docs/data-pipeline.md.
 package dev.opencollab.paletter.internal.behaviour.vanilla;
 
+import static dev.opencollab.paletter.internal.behaviour.vanilla.BehaviourTables.*;
+
 /**
  * What changed in 26.60 against 26.50, each change with the capture that decided it and the captures of the version that confirm it. SOURCE ONLY: no direct BDS capture decided the change, only a third-party dump; first coverage: nothing was known before; a block that is new or has other states says where its values come from. data/behaviour/REPORT.md lists what to check. (continued)
  */
@@ -10,12 +12,298 @@ final class BehaviourChanges26_60Part2 {
     }
 
     static void part8(Changes v) {
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, dampens_vibrations per state (25 of 26 states): BDS Script API dump 1.26.70.26
+        // first coverage, occludes_vibrations per state (25 of 26 states): BDS Script API dump 1.26.70.26
+        v.change("minecraft:weeping_vines")
+                .dampensVibrations("weeping_vines_age", 0, null, 1, false, 2, false, 3, false,
+                        4, false, 5, false, 6, false, 7, false, 8, false, 9, false, 10, false,
+                        11, false, 12, false, 13, false, 14, false, 15, false, 16, false, 17, false,
+                        18, false, 19, false, 20, false, 21, false, 22, false, 23, false, 24, false,
+                        25, false)
+                .occludesVibrations("weeping_vines_age", 0, null, 1, false, 2, false, 3, false,
+                        4, false, 5, false, 6, false, 7, false, 8, false, 9, false, 10, false,
+                        11, false, 12, false, 13, false, 14, false, 15, false, 16, false, 17, false,
+                        18, false, 19, false, 20, false, 21, false, 22, false, 23, false, 24, false,
+                        25, false);
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.70.26
+        v.change("minecraft:white_carpet").dampensVibrations(true);
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        v.change("minecraft:white_concrete_stairs")
+                .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
+                        "none", false, "outer_left", null, "outer_right", null)
+                .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
+                        "none", false, "outer_left", null, "outer_right", null);
+        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
+        v.change("minecraft:white_stained_glass_pane")
+                .dampensVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
+                .occludesVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959);
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.70.26
+        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.70.26
+        v.change("minecraft:white_wool").dampensVibrations(true).occludesVibrations(true);
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.70.26
+        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.70.26
+        v.change("minecraft:white_wool_double_slab").dampensVibrations(true).occludesVibrations(true);
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.70.26
+        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.70.26
+        v.change("minecraft:white_wool_slab").dampensVibrations(true).occludesVibrations(true);
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        v.change("minecraft:white_wool_stairs")
+                .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
+                        "none", true, "outer_left", null, "outer_right", null)
+                .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
+                        "none", true, "outer_left", null, "outer_right", null);
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.70.26
+        v.change("minecraft:yellow_carpet").dampensVibrations(true);
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        v.change("minecraft:yellow_concrete_stairs")
+                .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
+                        "none", false, "outer_left", null, "outer_right", null)
+                .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
+                        "none", false, "outer_left", null, "outer_right", null);
+        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
+        v.change("minecraft:yellow_stained_glass_pane")
+                .dampensVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
+                .occludesVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959);
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.70.26
+        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.70.26
+        v.change("minecraft:yellow_wool").dampensVibrations(true).occludesVibrations(true);
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.70.26
+        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.70.26
+        v.change("minecraft:yellow_wool_double_slab").dampensVibrations(true).occludesVibrations(true);
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.70.26
+        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.70.26
+        v.change("minecraft:yellow_wool_slab").dampensVibrations(true).occludesVibrations(true);
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
         v.change("minecraft:yellow_wool_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", true, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", true, "outer_left", null, "outer_right", null);
+        v.item("minecraft:balloon");
+        v.item("minecraft:bleach");
+        // first coverage, max_stack_size = 16: BDS Script API dump 1.26.70.26
+        // first coverage, weight = 4: BDS Script API dump 1.26.70.26
+        v.item("minecraft:board").maxStackSize(16).weight(4);
+        v.item("minecraft:chemical_heat");
+        v.item("minecraft:client_request_placeholder_block");
+        v.item("minecraft:colored_torch_blue");
+        v.item("minecraft:colored_torch_green");
+        v.item("minecraft:colored_torch_purple");
+        v.item("minecraft:colored_torch_red");
+        v.item("minecraft:compound");
+        v.item("minecraft:compound_creator");
+        v.item("minecraft:daylight_detector_inverted");
+        v.item("minecraft:deprecated_anvil");
+        v.item("minecraft:deprecated_purpur_block_1");
+        v.item("minecraft:deprecated_purpur_block_2");
+        v.item("minecraft:element_0");
+        v.item("minecraft:element_1");
+        v.item("minecraft:element_10");
+        v.item("minecraft:element_100");
+        v.item("minecraft:element_101");
+        v.item("minecraft:element_102");
+        v.item("minecraft:element_103");
+        v.item("minecraft:element_104");
+        v.item("minecraft:element_105");
+        v.item("minecraft:element_106");
+        v.item("minecraft:element_107");
+        v.item("minecraft:element_108");
+        v.item("minecraft:element_109");
+        v.item("minecraft:element_11");
+        v.item("minecraft:element_110");
+        v.item("minecraft:element_111");
+        v.item("minecraft:element_112");
+        v.item("minecraft:element_113");
+        v.item("minecraft:element_114");
+        v.item("minecraft:element_115");
+        v.item("minecraft:element_116");
+        v.item("minecraft:element_117");
+        v.item("minecraft:element_118");
+        v.item("minecraft:element_12");
+        v.item("minecraft:element_13");
+        v.item("minecraft:element_14");
+        v.item("minecraft:element_15");
+        v.item("minecraft:element_16");
+        v.item("minecraft:element_17");
+        v.item("minecraft:element_18");
+    }
+
+    static void part9(Changes v) {
+        v.item("minecraft:element_19");
+        v.item("minecraft:element_2");
+        v.item("minecraft:element_20");
+        v.item("minecraft:element_21");
+        v.item("minecraft:element_22");
+        v.item("minecraft:element_23");
+        v.item("minecraft:element_24");
+        v.item("minecraft:element_25");
+        v.item("minecraft:element_26");
+        v.item("minecraft:element_27");
+        v.item("minecraft:element_28");
+        v.item("minecraft:element_29");
+        v.item("minecraft:element_3");
+        v.item("minecraft:element_30");
+        v.item("minecraft:element_31");
+        v.item("minecraft:element_32");
+        v.item("minecraft:element_33");
+        v.item("minecraft:element_34");
+        v.item("minecraft:element_35");
+        v.item("minecraft:element_36");
+        v.item("minecraft:element_37");
+        v.item("minecraft:element_38");
+        v.item("minecraft:element_39");
+        v.item("minecraft:element_4");
+        v.item("minecraft:element_40");
+        v.item("minecraft:element_41");
+        v.item("minecraft:element_42");
+        v.item("minecraft:element_43");
+        v.item("minecraft:element_44");
+        v.item("minecraft:element_45");
+        v.item("minecraft:element_46");
+        v.item("minecraft:element_47");
+        v.item("minecraft:element_48");
+        v.item("minecraft:element_49");
+        v.item("minecraft:element_5");
+        v.item("minecraft:element_50");
+        v.item("minecraft:element_51");
+        v.item("minecraft:element_52");
+        v.item("minecraft:element_53");
+        v.item("minecraft:element_54");
+        v.item("minecraft:element_55");
+        v.item("minecraft:element_56");
+        v.item("minecraft:element_57");
+        v.item("minecraft:element_58");
+        v.item("minecraft:element_59");
+        v.item("minecraft:element_6");
+        v.item("minecraft:element_60");
+        v.item("minecraft:element_61");
+        v.item("minecraft:element_62");
+        v.item("minecraft:element_63");
+        v.item("minecraft:element_64");
+        v.item("minecraft:element_65");
+        v.item("minecraft:element_66");
+        v.item("minecraft:element_67");
+        v.item("minecraft:element_68");
+        v.item("minecraft:element_69");
+        v.item("minecraft:element_7");
+        v.item("minecraft:element_70");
+        v.item("minecraft:element_71");
+        v.item("minecraft:element_72");
+    }
+
+    static void part10(Changes v) {
+        v.item("minecraft:element_73");
+        v.item("minecraft:element_74");
+        v.item("minecraft:element_75");
+        v.item("minecraft:element_76");
+        v.item("minecraft:element_77");
+        v.item("minecraft:element_78");
+        v.item("minecraft:element_79");
+        v.item("minecraft:element_8");
+        v.item("minecraft:element_80");
+        v.item("minecraft:element_81");
+        v.item("minecraft:element_82");
+        v.item("minecraft:element_83");
+        v.item("minecraft:element_84");
+        v.item("minecraft:element_85");
+        v.item("minecraft:element_86");
+        v.item("minecraft:element_87");
+        v.item("minecraft:element_88");
+        v.item("minecraft:element_89");
+        v.item("minecraft:element_9");
+        v.item("minecraft:element_90");
+        v.item("minecraft:element_91");
+        v.item("minecraft:element_92");
+        v.item("minecraft:element_93");
+        v.item("minecraft:element_94");
+        v.item("minecraft:element_95");
+        v.item("minecraft:element_96");
+        v.item("minecraft:element_97");
+        v.item("minecraft:element_98");
+        v.item("minecraft:element_99");
+        v.item("minecraft:element_constructor");
+        // new in 26.60: values from BDS Script API dump 1.26.70.26
+        v.item("minecraft:frostbite_spawn_egg");
+        // first coverage, max_stack_size = 1: BDS Script API dump 1.26.70.26
+        // first coverage, max_damage = 100: BDS Script API dump 1.26.70.26
+        // first coverage, weight = 64: BDS Script API dump 1.26.70.26
+        v.item("minecraft:glow_stick").maxStackSize(1).maxDamage(100).weight(64);
+        v.item("minecraft:glowingobsidian");
+        v.item("minecraft:hard_black_stained_glass");
+        v.item("minecraft:hard_black_stained_glass_pane");
+        v.item("minecraft:hard_blue_stained_glass");
+        v.item("minecraft:hard_blue_stained_glass_pane");
+        v.item("minecraft:hard_brown_stained_glass");
+        v.item("minecraft:hard_brown_stained_glass_pane");
+        v.item("minecraft:hard_cyan_stained_glass");
+        v.item("minecraft:hard_cyan_stained_glass_pane");
+        v.item("minecraft:hard_glass");
+        v.item("minecraft:hard_glass_pane");
+        v.item("minecraft:hard_gray_stained_glass");
+        v.item("minecraft:hard_gray_stained_glass_pane");
+        v.item("minecraft:hard_green_stained_glass");
+        v.item("minecraft:hard_green_stained_glass_pane");
+        v.item("minecraft:hard_light_blue_stained_glass");
+        v.item("minecraft:hard_light_blue_stained_glass_pane");
+        v.item("minecraft:hard_light_gray_stained_glass");
+        v.item("minecraft:hard_light_gray_stained_glass_pane");
+        v.item("minecraft:hard_lime_stained_glass");
+        v.item("minecraft:hard_lime_stained_glass_pane");
+        v.item("minecraft:hard_magenta_stained_glass");
+        v.item("minecraft:hard_magenta_stained_glass_pane");
+        v.item("minecraft:hard_orange_stained_glass");
+        v.item("minecraft:hard_orange_stained_glass_pane");
+        v.item("minecraft:hard_pink_stained_glass");
+        v.item("minecraft:hard_pink_stained_glass_pane");
+        v.item("minecraft:hard_purple_stained_glass");
+    }
+
+    static void part11(Changes v) {
+        v.item("minecraft:hard_purple_stained_glass_pane");
+        v.item("minecraft:hard_red_stained_glass");
+        v.item("minecraft:hard_red_stained_glass_pane");
+        v.item("minecraft:hard_white_stained_glass");
+        v.item("minecraft:hard_white_stained_glass_pane");
+        v.item("minecraft:hard_yellow_stained_glass");
+        v.item("minecraft:hard_yellow_stained_glass_pane");
+        // first coverage, max_stack_size = 16: BDS Script API dump 1.26.70.26
+        // first coverage, weight = 4: BDS Script API dump 1.26.70.26
+        // first coverage, cooldown_category = "minecraft:ice_bomb": BDS Script API dump 1.26.70.26
+        // first coverage, cooldown_ticks = 10: BDS Script API dump 1.26.70.26
+        v.item("minecraft:ice_bomb")
+                .maxStackSize(16)
+                .weight(4)
+                .cooldownCategory("minecraft:ice_bomb")
+                .cooldownTicks(10);
+        // new in 26.60: values from BDS Script API dump 1.26.70.26
+        v.item("minecraft:ice_crystal");
+        // new in 26.60: values from BDS Script API dump 1.26.70.26
+        v.item("minecraft:icicle");
+        v.item("minecraft:info_update");
+        v.item("minecraft:info_update2");
+        v.item("minecraft:invisible_bedrock");
+        v.item("minecraft:item.camera");
+        v.item("minecraft:lab_table");
+        v.item("minecraft:material_reducer");
+        // first coverage, max_stack_size = 1: BDS Script API dump 1.26.70.26
+        // first coverage, weight = 64: BDS Script API dump 1.26.70.26
+        v.item("minecraft:medicine").maxStackSize(1).weight(64);
+        v.item("minecraft:netherreactor");
+        v.item("minecraft:rapid_fertilizer");
+        v.item("minecraft:reserved6");
+        // first coverage, max_stack_size = 1: BDS Script API dump 1.26.70.26
+        // first coverage, max_damage = 100: BDS Script API dump 1.26.70.26
+        // first coverage, weight = 64: BDS Script API dump 1.26.70.26
+        v.item("minecraft:sparkler").maxStackSize(1).maxDamage(100).weight(64);
+        v.item("minecraft:stonecutter");
+        v.item("minecraft:underwater_tnt");
+        v.item("minecraft:underwater_torch");
+        v.item("minecraft:unknown");
     }
 }

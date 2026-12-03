@@ -230,6 +230,8 @@ public final class BehaviourKeys {
         "SAPI:BlockFluidContainerComponent.getFluidType", "the contents of the block entity (cauldron)",
         "SAPI:BlockPistonComponent.isMoving", "the state of the block entity (piston)",
         "SAPI:BlockPistonComponent.state", "the state of the block entity (piston)",
+        "SAPI:BlockClimbablePropertiesComponent.canClimb", "new in BDS 1.26.70.26 (preview): not yet compared with the climbing probe behind the climbable key (TODO)",
+        "SAPI:BlockClimbablePropertiesComponent.canHoldPositionWhileSneaking", "new in BDS 1.26.70.26 (preview): holding position on a climbable block while sneaking, not modelled",
         "SAPI:BlockRecipeCraftingComponent.players", "the players using the block entity (crafter)",
         "SAPI:BlockRecipeProcessingComponent.inputSlotCount", "the slots of a processing block entity: not modelled",
         "SAPI:BlockSignComponent.isWaxed", "the state of the block entity (sign)",

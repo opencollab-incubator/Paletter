@@ -6,6 +6,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import dev.opencollab.paletter.tools.Layout;
 import dev.opencollab.paletter.tools.acquire.BdsDistribution;
+import dev.opencollab.paletter.tools.acquire.BuildNumber;
 import dev.opencollab.paletter.tools.capture.bds.BdsDump;
 import dev.opencollab.paletter.tools.capture.bds.ScriptApiDump;
 import dev.opencollab.paletter.tools.acquire.BdsRunner;
@@ -120,7 +121,8 @@ public final class BehaviourDump {
      */
     public static Path write(Path root, Path console) throws IOException {
         Rendered rendered = render(console);
-        Path file = root.resolve(Layout.BDS).resolve(rendered.version()).resolve(FILE);
+        // the build's directory: a preview reports itself as 1.26.70-beta26, its build is 1.26.70.26
+        Path file = root.resolve(Layout.BDS).resolve(BuildNumber.parseReported(rendered.version()).toString()).resolve(FILE);
         Files.createDirectories(file.getParent());
         Files.write(file, rendered.gzip());
         System.out.println("Wrote " + file + ": " + rendered.summary());

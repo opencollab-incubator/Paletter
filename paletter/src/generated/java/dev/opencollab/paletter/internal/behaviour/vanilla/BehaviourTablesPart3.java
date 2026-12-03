@@ -3,7 +3,10 @@
 package dev.opencollab.paletter.internal.behaviour.vanilla;
 
 import static dev.opencollab.paletter.internal.behaviour.vanilla.BehaviourCaptures.*;
+import static dev.opencollab.paletter.internal.behaviour.vanilla.BehaviourShapes.*;
+import static dev.opencollab.paletter.internal.behaviour.vanilla.BehaviourShapesPart2.*;
 
+import dev.opencollab.paletter.behaviour.BlockShape;
 import dev.opencollab.paletter.internal.behaviour.Cell;
 
 /**
@@ -12,7 +15,20 @@ import dev.opencollab.paletter.internal.behaviour.Cell;
 final class BehaviourTablesPart3 {
     /**
      * Used by:
+     * - minecraft:icicle outline_shape
+     */
+    static final Cell TABLE_ATTACHED_BIT_DRIPSTONE_THICKNESS_HANGING_E3889B = Cell.table(new String[] {"attached_bit", "dripstone_thickness", "hanging"},
+    new Object[][] {{false, true}, {"base", "frustum", "merge", "middle", "tip"}, {false, true}},
+    BOX_2_0_2_14_16_14, BOX_2_0_2_14_16_14, BOX_4_0_4_12_16_12, BOX_4_0_4_12_16_12,
+            BOX_5_0_5_11_16_11, BOX_5_0_5_11_16_11, BOX_3_0_3_13_16_13, BOX_3_0_3_13_16_13,
+            BOX_5_0_5_11_11_11, BOX_5_5_5_11_16_11, BlockShape.FULL_CUBE, BlockShape.FULL_CUBE,
+            BlockShape.FULL_CUBE, BlockShape.FULL_CUBE, BlockShape.FULL_CUBE, BlockShape.FULL_CUBE,
+            BlockShape.FULL_CUBE, BlockShape.FULL_CUBE, BOX_0_0_0_16_11_16, BOX_0_5_0_16_16_16);
+
+    /**
+     * Used by:
      * - minecraft:trip_wire solid (captures)
+     * - minecraft:trip_wire tint_method (captures)
      */
     static final Cell SOURCES_ATTACHED_BIT_DISARMED_BIT_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_POWERED_BIT_SUSPENDED_BIT_B49162 = Cell.table(new String[] {"attached_bit", "disarmed_bit", "minecraft:connection_east", "minecraft:connection_north", "minecraft:connection_south", "minecraft:connection_west", "powered_bit", "suspended_bit"},
     new Object[][] {{false, true}, {false, true}, {false, true}, {false, true}, {false, true}, {false, true}, {false, true}, {false, true}},
@@ -197,6 +213,7 @@ final class BehaviourTablesPart3 {
     /**
      * Used by:
      * - minecraft:tripwire_hook solid (captures)
+     * - minecraft:tripwire_hook tint_method (captures)
      */
     static final Cell SOURCES_ATTACHED_BIT_POWERED_BIT_B6AE5A = Cell.table(new String[] {"attached_bit", "powered_bit"},
     new Object[][] {{false, true}, {false, true}},

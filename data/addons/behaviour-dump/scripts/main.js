@@ -90,7 +90,8 @@ const MEMBERS = {
         getParts: "skip: other blocks of a multi-block structure (world)",
         canPlace: "skip: needs a block to place", matches: "skip: a comparison",
         hasScheduledNamedTick: "skip: needs an event name", scheduleNamedTick: "skip: changes the world",
-        removeScheduledNamedTick: "skip: changes the world", setPermutation: "skip: changes the world", setType: "skip: changes the world",
+        getAllScheduledNamedTicks: "skip: the world's scheduled ticks", getScheduledNamedTickCount: "skip: the world's scheduled ticks",
+        removeScheduledNamedTick: "skip: changes the world", removeScheduledNamedTicks: "skip: changes the world", setPermutation: "skip: changes the world", setType: "skip: changes the world",
         setWaterlogged: "skip: changes the world", trySetPermutation: "skip: changes the world",
     },
     BlockComponent: { block: "skip: the block itself" },
@@ -104,6 +105,10 @@ const MEMBERS = {
     },
     BlockPistonComponent: { getAttachedBlocks: "skip: other blocks (world)", getAttachedBlocksLocations: "skip: other blocks (world)" },
     BlockInventoryComponent: { container: "skip: the block entity's contents" },
+    BlockItemFrameComponent: {
+        getFramedItem: "skip: the block entity's contents", getRotation: "skip: the block entity's state",
+        dropFramedItem: "skip: changes the world", setFramedItem: "skip: changes the world", setRotation: "skip: changes the world",
+    },
     BlockSignComponent: {
         getRawText: "skip: the block entity's text", getText: "skip: the block entity's text", getTextDyeColor: "skip: the block entity's text",
         setText: "skip: changes the world", setTextDyeColor: "skip: changes the world", setWaxed: "skip: changes the world",
@@ -471,13 +476,11 @@ function* dumpBlocks(out, cells) {
     const dependent = {};
     const changed = {};
     for (const [n, i] of sample.entries()) {
-        // Every sample, with its state: BDS 1.26.70.24 (preview) went silent within world samples 1800 to 1849 (from
-        // minecraft:spruce_pressure_plate to minecraft:stripped_jungle_log), a hang the base placement of the same
-        // states did not have, so the line names the state a hang is in
+        // Every sample, with its state: the line names the state BDS stopped in
         progress("world sample", n, sample.length, 1, JSON.stringify(out.states[i]));
         let reference;
         try {
-            const block = cells.base.place(states[i]);
+            const block = cells.sampleBase.place(states[i]);
             if (!sameState(block, states[i])) continue;
             reference = readPlaced(block);
         } catch {
@@ -605,14 +608,20 @@ async function setup() {
         "gamerule randomtickspeed 0"]) {
         overworld.runCommand(command);
     }
+    const onStone = [[0, -1, 0, "minecraft:stone"], ...SIDES.map((d) => [...d, "minecraft:air"])];
     const cells = {
-        base: setting(overworld, { x: 2, y: 200, z: 2 }, 16, [[0, -1, 0, "minecraft:stone"], ...SIDES.map((d) => [...d, "minecraft:air"])]),
+        base: setting(overworld, { x: 2, y: 200, z: 2 }, 16, onStone),
+        // The base setting again, in a grid of its own: placing the world sample in the grid every state was placed in crashes
+        // BDS 1.26.70.24 and 1.26.70.26 (preview, an access violation about 1840 samples in; what the states left around the
+        // cells is not cleared). Placing the sample alone, or after half of the states, or here, does not.
+        sampleBase: setting(overworld, { x: 2, y: 200, z: 128 }, 16, onStone),
         others: {
             nether: setting(nether, { x: 2, y: 64, z: 2 }, 8, [[0, -1, 0, "minecraft:glowstone"], ...SIDES.map((d) => [...d, "minecraft:glowstone"])]),
             water: setting(overworld, { x: 64, y: 200, z: 2 }, 8, [[0, -1, 0, "minecraft:stone"], ...SIDES.map((d) => [...d, "minecraft:water"])]),
         },
     };
     await loaded(overworld, cells.base, "behaviour_base");
+    await loaded(overworld, cells.sampleBase, "behaviour_sample");
     await loaded(overworld, cells.others.water, "behaviour_water");
     await loaded(nether, cells.others.nether, "behaviour_nether");
     return cells;
