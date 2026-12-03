@@ -368,7 +368,7 @@ class ComponentGeneratorTest {
         // the hand-written enum's add-on string is its accessor's
         assertTrue(wire.contains(").<Speed>comap(v -> v.id())"), wire);
         // null is written as slow: the table's 1
-        assertTrue(wire.matches("(?s).*ops\\.absent\\(\"[a-z:_.]+\", \\(byte\\) 1, c, Widget::mode\\);.*"), wire);
+        assertTrue(wire.contains(".unset((byte) 1), c, Widget::mode, b::mode);"), wire);
     }
 
     @Test
@@ -478,11 +478,11 @@ class ComponentGeneratorTest {
         String wire = Encoders.component(ComponentGenerator.generate(lamp()), "block/LampCodec.java");
         String lamp = wire.substring(wire.indexOf("public static @Nullable Lamp describe("));
         lamp = lamp.substring(0, lamp.indexOf("\n    }\n") + 1);
-        // The sibling keeps its inferred rule and its absent value, although the transformed field's variants touched its leaf
-        assertTrue(lamp.contains("ops.field(\"test:lamp.geo.id\", Codec.STRING, geo, Lamp.Geo::id, geoBuilder::id);"), lamp);
-        assertTrue(lamp.contains("ops.absent(\"test:lamp.geo.id\", \"none\", geo, Lamp.Geo::id);"), lamp);
+        // The sibling keeps its inferred rule and its absent value (its codec's unset), although the transformed field's
+        // variants touched its leaf
+        assertTrue(lamp.contains("o0.field(\"test:lamp.geo.id\", Codec.STRING.unset(\"none\"), x1, Lamp.Geo::id, b2::id);"), lamp);
         // The transform is called with the object that holds the field, after the generic rules
-        assertTrue(lamp.indexOf("LookupCodecs.iconTextures(ops, geo, geoBuilder);") > lamp.indexOf("ops.field(\"test:lamp.geo.id\""), lamp);
+        assertTrue(lamp.indexOf("LookupCodecs.iconTextures(o0, x1, b2);") > lamp.indexOf("o0.field(\"test:lamp.geo.id\""), lamp);
         // What the transform writes is not written as a constant first; a constant nothing else writes still is
         assertFalse(lamp.contains("\"test:lamp.geo.bones\""), lamp);
         assertTrue(lamp.contains("ops.constant(\"test:lamp.geo.solid\", (byte) 0);"), lamp);
@@ -669,6 +669,28 @@ class ComponentGeneratorTest {
         assertEquals(1, count(wire, "ops.unknown(\"mode\", c, x -> x.mode().value()"), wire);
         assertTrue(wire.contains("ops.unknown(\"mode\", c, x -> x.mode().value(), Set.of(\"fast\", \"slow\"), List.of(), "
             + "List.of(\"test:widget.mode\", \"test:widget.mode_bits\"));"), wire);
+    }
+
+    @Test
+    void whatBdsSendsForALeafUnsetIsItsCodecsUnset() {
+        Inputs in = inputs();
+        widgetField(in, "fuel").add("whenAbsent", json("{\"test:widget.fuel\": \"none (string)\"}"));
+        String wire = Encoders.item(ComponentGenerator.generate(in));
+        assertTrue(wire.contains("ops.field(\"test:widget.fuel\", Codec.STRING.unset(\"none\"), c, Widget::fuel, b::fuel);"), wire);
+    }
+
+    @Test
+    void anUnsetLeafACodecCannotSayFailsTheGeneration() {
+        // a default on a leaf the field does not write
+        Inputs elsewhere = inputs();
+        widgetField(elsewhere, "fuel").add("whenAbsent", json("{\"test:widget.elsewhere\": \"none (string)\"}"));
+        String message = assertThrows(GenerationException.class, () -> ComponentGenerator.generate(elsewhere)).getMessage();
+        assertTrue(message.contains("Codec.unset cannot say it"), message);
+        // an object's default for a leaf that can be null and has none of its own: the encoder would write it for a null leaf too
+        Inputs object = inputs();
+        widgetField(object, "shape").add("whenAbsent", json("{\"test:widget.shape.id\": \"omitted\"}"));
+        message = assertThrows(GenerationException.class, () -> ComponentGenerator.generate(object)).getMessage();
+        assertTrue(message.contains("Codec.unset says one value"), message);
     }
 
     @Test

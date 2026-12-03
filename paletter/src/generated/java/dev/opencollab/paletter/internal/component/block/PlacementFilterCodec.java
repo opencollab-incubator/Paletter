@@ -39,12 +39,9 @@ public final class PlacementFilterCodec {
             e0.unknown("conditions[].allowed_faces", x1, x -> x.allowedFaces().stream().map(v -> v.value()).toList(), Set.of("down", "east", "north", "south", "up", "west"), List.of(), List.of("minecraft:placement_filter.conditions[].allowed_faces"));
             e0.list("block_filter", x1, PlacementFilter.Conditions::blockFilter, b2::blockFilter, (e3, x4) -> {
                 PlacementFilter.BlockFilter.Builder b5 = PlacementFilter.BlockFilter.builder();
-                e3.field("name", Codec.STRING, x4, PlacementFilter.BlockFilter::name, b5::name);
-                e3.absent("name", null, x4, PlacementFilter.BlockFilter::name);
-                e3.field("tags", Codec.STRING, x4, PlacementFilter.BlockFilter::tags, b5::tags);
-                e3.field("tags_version", Codec.constant(13), x4, PlacementFilter.BlockFilter::tags);
-                e3.absent("tags", null, x4, PlacementFilter.BlockFilter::tags);
-                e3.absent("tags_version", null, x4, PlacementFilter.BlockFilter::tags);
+                e3.field("name", Codec.STRING.unset(Codec.REMOVE), x4, PlacementFilter.BlockFilter::name, b5::name);
+                e3.field("tags", Codec.STRING.unset(Codec.REMOVE), x4, PlacementFilter.BlockFilter::tags, b5::tags);
+                e3.field("tags_version", Codec.constant(13).unset(Codec.REMOVE), x4, PlacementFilter.BlockFilter::tags);
                 LookupCodecs.blockDescriptorStates(e3, x4, b5);
                 return e3.build(x4, b5::build);
             });

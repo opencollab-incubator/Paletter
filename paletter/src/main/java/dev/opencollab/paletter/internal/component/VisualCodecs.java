@@ -56,19 +56,19 @@ public final class VisualCodecs {
     /** The geometry of {@code minecraft:embedded_visual} ({@link Transforms#embeddedGeometry}): {@link #geometry} without its flags. */
     public static void embeddedGeometry(@NonNull Ops ops, @Nullable EmbeddedVisual c, EmbeddedVisual.@NonNull Builder b) {
         String g = "minecraft:embedded_visual.geometry.";
-        EmbeddedVisual.VisualGeometry geometry = c == null ? null : c.geometry();
-        EmbeddedVisual.VisualGeometry.Builder gb = EmbeddedVisual.VisualGeometry.builder();
-        int mark = ops.mark();
-        ops.field(g + "identifier", Codec.STRING, geometry, EmbeddedVisual.VisualGeometry::identifier, gb::identifier);
-        ops.field(g + "bone_visibility", boneVisibility(EmbeddedVisual.NAME), geometry, x -> orEmpty(x.boneVisibility()), gb::boneVisibility);
-        ops.field(g + "culling", Codec.STRING, geometry, x -> x.culling() == null ? "" : x.culling(), v -> gb.culling(v.isEmpty() ? null : v));
-        ops.field(g + "culling_layer", Codec.STRING, geometry, x -> x.cullingLayer() == null ? DEFAULT_CULLING_LAYER : x.cullingLayer(), gb::cullingLayer);
-        ops.field(g + "culling_shape", Codec.STRING, geometry, x -> cullingShape(x.cullingShape()), v -> gb.cullingShape(v.isEmpty() ? null : v));
-        ops.field(g + "uv_lock", uvLock(EmbeddedVisual.NAME), geometry, x -> x.uvLock() == null ? new UvLock.Flag(false) : x.uvLock(), gb::uvLock);
-        ops.when(ROTATION, () -> ops.field(g + "n_way_visual_rotation", ROTATION_CODEC, geometry,
-            x -> x.nWayVisualRotation() == null ? null : new String[] {x.nWayVisualRotation().x(), x.nWayVisualRotation().y(), x.nWayVisualRotation().z()},
-            v -> gb.nWayVisualRotation(EmbeddedVisual.NWayVisualRotation.builder().x(v[0]).y(v[1]).z(v[2]).build())));
-        ops.object(mark, gb::build, b::geometry);
+        ops.object(c, EmbeddedVisual::geometry, b::geometry, (o, geometry) -> {
+            EmbeddedVisual.VisualGeometry.Builder gb = EmbeddedVisual.VisualGeometry.builder();
+            o.field(g + "identifier", Codec.STRING, geometry, EmbeddedVisual.VisualGeometry::identifier, gb::identifier);
+            o.field(g + "bone_visibility", boneVisibility(EmbeddedVisual.NAME), geometry, x -> orEmpty(x.boneVisibility()), gb::boneVisibility);
+            o.field(g + "culling", Codec.STRING, geometry, x -> x.culling() == null ? "" : x.culling(), v -> gb.culling(v.isEmpty() ? null : v));
+            o.field(g + "culling_layer", Codec.STRING, geometry, x -> x.cullingLayer() == null ? DEFAULT_CULLING_LAYER : x.cullingLayer(), gb::cullingLayer);
+            o.field(g + "culling_shape", Codec.STRING, geometry, x -> cullingShape(x.cullingShape()), v -> gb.cullingShape(v.isEmpty() ? null : v));
+            o.field(g + "uv_lock", uvLock(EmbeddedVisual.NAME), geometry, x -> x.uvLock() == null ? new UvLock.Flag(false) : x.uvLock(), gb::uvLock);
+            o.when(ROTATION, () -> o.field(g + "n_way_visual_rotation", ROTATION_CODEC, geometry,
+                x -> x.nWayVisualRotation() == null ? null : new String[] {x.nWayVisualRotation().x(), x.nWayVisualRotation().y(), x.nWayVisualRotation().z()},
+                v -> gb.nWayVisualRotation(EmbeddedVisual.NWayVisualRotation.builder().x(v[0]).y(v[1]).z(v[2]).build())));
+            return o.build(geometry, gb::build);
+        });
     }
 
     /** {@code item_visual.geometry.bone_visibility} ({@link Transforms#itemVisualBoneVisibility}). */

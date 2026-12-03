@@ -54,6 +54,9 @@ public final class EncoderOps implements Ops {
         if (value != null) {
             // a value without a leaf keeps the leaf's default; Ops#unknown reports it
             put(path, codec.resolve(this).encode(value));
+        } else if (codec instanceof Codec.Unset<V> unset) {
+            // the field, or an object it is in, is not set
+            put(path, unset.nbt());
         }
     }
 
@@ -80,27 +83,12 @@ public final class EncoderOps implements Ops {
     }
 
     @Override
-    public <T> void absent(@NonNull String path, @Nullable Object nbt, @Nullable T c, @NonNull Function<T, ?> get) {
-        if (c != null && get.apply(c) == null) {
-            if (nbt == null) {
-                out.remove(path);
-            } else {
-                out.put(path, nbt);
-            }
-        }
-    }
-
-    @Override
     public void notDecoded(@NonNull String what) {
     }
 
     @Override
-    public int mark() {
-        return 0;
-    }
-
-    @Override
-    public <T> void object(int mark, @NonNull Supplier<T> build, @NonNull Consumer<? super T> set) {
+    public <T, X> void object(@Nullable T c, @NonNull Function<T, X> get, @NonNull Consumer<? super X> set, @NonNull BiFunction<Ops, X, X> body) {
+        body.apply(this, c == null ? null : get.apply(c));
     }
 
     @Override

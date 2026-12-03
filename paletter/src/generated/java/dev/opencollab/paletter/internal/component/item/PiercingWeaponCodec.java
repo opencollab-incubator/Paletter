@@ -26,21 +26,19 @@ public final class PiercingWeaponCodec {
      */
     public static @Nullable PiercingWeapon describe(@NonNull Ops ops, @Nullable PiercingWeapon c) {
         PiercingWeapon.Builder b = PiercingWeapon.builder();
-        PiercingWeapon.CreativeReach creativeReach = c == null ? null : c.creativeReach();
-        PiercingWeapon.CreativeReach.Builder creativeReachBuilder = PiercingWeapon.CreativeReach.builder();
-        int creativeReachMark = ops.mark();
-        ops.field("minecraft:piercing_weapon.creative_reach.max", Codec.FLOAT, creativeReach, PiercingWeapon.CreativeReach::max, creativeReachBuilder::max);
-        ops.field("minecraft:piercing_weapon.creative_reach.min", Codec.FLOAT, creativeReach, PiercingWeapon.CreativeReach::min, creativeReachBuilder::min);
-        ops.object(creativeReachMark, creativeReachBuilder::build, b::creativeReach);
-        ops.absent("minecraft:piercing_weapon.creative_reach.max", null, c, PiercingWeapon::creativeReach);
-        ops.absent("minecraft:piercing_weapon.creative_reach.min", null, c, PiercingWeapon::creativeReach);
+        ops.object(c, PiercingWeapon::creativeReach, b::creativeReach, (o0, x1) -> {
+            PiercingWeapon.CreativeReach.Builder b2 = PiercingWeapon.CreativeReach.builder();
+            o0.field("minecraft:piercing_weapon.creative_reach.max", Codec.FLOAT.unset(Codec.REMOVE), x1, PiercingWeapon.CreativeReach::max, b2::max);
+            o0.field("minecraft:piercing_weapon.creative_reach.min", Codec.FLOAT.unset(Codec.REMOVE), x1, PiercingWeapon.CreativeReach::min, b2::min);
+            return o0.build(x1, b2::build);
+        });
         ops.field("minecraft:piercing_weapon.hitbox_margin", Codec.FLOAT, c, PiercingWeapon::hitboxMargin, b::hitboxMargin);
-        PiercingWeapon.Reach reach = c == null ? null : c.reach();
-        PiercingWeapon.Reach.Builder reachBuilder = PiercingWeapon.Reach.builder();
-        int reachMark = ops.mark();
-        ops.field("minecraft:piercing_weapon.reach.max", Codec.FLOAT, reach, PiercingWeapon.Reach::max, reachBuilder::max);
-        ops.field("minecraft:piercing_weapon.reach.min", Codec.FLOAT, reach, PiercingWeapon.Reach::min, reachBuilder::min);
-        ops.object(reachMark, reachBuilder::build, b::reach);
+        ops.object(c, PiercingWeapon::reach, b::reach, (o0, x1) -> {
+            PiercingWeapon.Reach.Builder b2 = PiercingWeapon.Reach.builder();
+            o0.field("minecraft:piercing_weapon.reach.max", Codec.FLOAT, x1, PiercingWeapon.Reach::max, b2::max);
+            o0.field("minecraft:piercing_weapon.reach.min", Codec.FLOAT, x1, PiercingWeapon.Reach::min, b2::min);
+            return o0.build(x1, b2::build);
+        });
         return ops.build(c, b::build);
     }
 }

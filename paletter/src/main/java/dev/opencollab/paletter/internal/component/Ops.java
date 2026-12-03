@@ -30,7 +30,7 @@ public interface Ops {
      * A field on one leaf.
      *
      * @param c   the value being encoded, null when decoding (or when an enclosing object is not set)
-     * @param get the field of the value; a null field encodes nothing (its absent leaves are {@link #absent})
+     * @param get the field of the value; a null field encodes what BDS sends unset ({@link Codec#unset}), else nothing
      * @param set the field of the builder, given what the leaf decodes to
      */
     <T, V> void field(@NonNull String path, @NonNull Codec<V> codec, @Nullable T c, @NonNull Function<T, ? extends V> get,
@@ -40,9 +40,6 @@ public interface Ops {
      * A leaf encoded from a field that another leaf decodes (a fan-out, a second leaf of the value): decoding skips it.
      */
     <T, V> void field(@NonNull String path, @NonNull Codec<V> codec, @Nullable T c, @NonNull Function<T, ? extends V> get);
-
-    /** What BDS sends for a field that is not set: {@code nbt}, or the leaf left out for null. Decoding skips it. */
-    <T> void absent(@NonNull String path, @Nullable Object nbt, @Nullable T c, @NonNull Function<T, ?> get);
 
     /**
      * The report of a value of {@code field} ({@code key}, each of a list) that no table of the field has a leaf for, once for
@@ -63,11 +60,12 @@ public interface Ops {
         }
     }
 
-    /** @return a mark before the fields of an object ({@link #object}) */
-    int mark();
-
-    /** The end of an object's fields: decoding sets the object if a field since the mark was decoded. */
-    <T> void object(int mark, @NonNull Supplier<T> build, @NonNull Consumer<? super T> set);
+    /**
+     * A nested value: {@code body} describes its fields against {@code x}, the value of {@code get} (null where it is not set,
+     * so the {@link Codec#unset} of its leaves apply), and returns {@code o.build(x, builder::build)}. Decoding sets it if a
+     * field below it decoded.
+     */
+    <T, X> void object(@Nullable T c, @NonNull Function<T, X> get, @NonNull Consumer<? super X> set, @NonNull BiFunction<Ops, X, X> body);
 
     /** A leaf BDS sends whatever the value ({@link Codec#REMOVE} to leave it out): encoded, not decoded. */
     void constant(@NonNull String path, @NonNull Object nbt);

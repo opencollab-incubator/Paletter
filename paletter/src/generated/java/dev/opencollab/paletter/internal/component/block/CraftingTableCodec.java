@@ -28,8 +28,7 @@ public final class CraftingTableCodec {
         CraftingTable.Builder b = CraftingTable.builder();
         ops.constant("minecraft:crafting_table.grid_size", 3);
         ops.field("minecraft:crafting_table.crafting_tags", Codec.STRINGS, c, CraftingTable::craftingTags, b::craftingTags);
-        ops.field("minecraft:crafting_table.table_name", Codec.STRING, c, CraftingTable::tableName, b::tableName);
-        ops.absent("minecraft:crafting_table.table_name", "", c, CraftingTable::tableName);
+        ops.field("minecraft:crafting_table.table_name", Codec.STRING.unset(""), c, CraftingTable::tableName, b::tableName);
         return ops.build(c, b::build);
     }
 }

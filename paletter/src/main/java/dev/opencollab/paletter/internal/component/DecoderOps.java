@@ -20,18 +20,21 @@ public final class DecoderOps implements Ops {
     private final WireContext ctx;
     private final NbtMap in;
     private final List<String> unrecoverable;
-    /** The fields decoded so far, by this decoder and the decoders of its elements ({@link #mark}). */
+    /** The fields decoded so far, by this decoder and the decoders of its objects and elements. */
     private final int[] decoded;
+    /** For the decoder of an object: the fields decoded before it, so it builds only if one below it decoded; else -1. */
+    private final int since;
 
     public DecoderOps(@NonNull WireContext ctx, @NonNull NbtMap in) {
-        this(ctx, in, new ArrayList<>(), new int[1]);
+        this(ctx, in, new ArrayList<>(), new int[1], -1);
     }
 
-    private DecoderOps(WireContext ctx, NbtMap in, List<String> unrecoverable, int[] decoded) {
+    private DecoderOps(WireContext ctx, NbtMap in, List<String> unrecoverable, int[] decoded, int since) {
         this.ctx = ctx;
         this.in = in;
         this.unrecoverable = unrecoverable;
         this.decoded = decoded;
+        this.since = since;
     }
 
     /** @return what decoding could not give back, with why */
@@ -82,26 +85,16 @@ public final class DecoderOps implements Ops {
     }
 
     @Override
-    public <T> void absent(@NonNull String path, @Nullable Object nbt, @Nullable T c, @NonNull Function<T, ?> get) {
-    }
-
-    @Override
     public void notDecoded(@NonNull String what) {
         unrecoverable.add(what + " is not recoverable (encode only)");
     }
 
     @Override
-    public int mark() {
-        return decoded[0];
-    }
-
-    @Override
-    public <T> void object(int mark, @NonNull Supplier<T> build, @NonNull Consumer<? super T> set) {
-        if (decoded[0] > mark) {
-            T value = build(null, build);
-            if (value != null) {
-                set.accept(value);
-            }
+    public <T, X> void object(@Nullable T c, @NonNull Function<T, X> get, @NonNull Consumer<? super X> set, @NonNull BiFunction<Ops, X, X> body) {
+        // the object's own decoder builds it only if a field below it decoded
+        X value = body.apply(new DecoderOps(ctx, in, unrecoverable, decoded, decoded[0]), null);
+        if (value != null) {
+            set.accept(value);
         }
     }
 
@@ -117,7 +110,7 @@ public final class DecoderOps implements Ops {
         }
         List<E> out = new ArrayList<>();
         for (Object e : list) {
-            E value = e instanceof NbtMap map ? element.apply(new DecoderOps(ctx, map, unrecoverable, decoded), null) : null;
+            E value = e instanceof NbtMap map ? element.apply(new DecoderOps(ctx, map, unrecoverable, decoded, -1), null) : null;
             if (value == null) {
                 unrecoverable.add(path + " has an element that decodes to no value");
                 return;
@@ -139,6 +132,9 @@ public final class DecoderOps implements Ops {
 
     @Override
     public <T> @Nullable T build(@Nullable T c, @NonNull Supplier<T> build) {
+        if (decoded[0] <= since) {
+            return null; // an object none of whose fields decoded is not set
+        }
         try {
             return build.get();
         } catch (RuntimeException e) {

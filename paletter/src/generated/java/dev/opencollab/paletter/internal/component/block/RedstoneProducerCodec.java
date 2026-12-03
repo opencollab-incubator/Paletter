@@ -34,8 +34,7 @@ public final class RedstoneProducerCodec {
         ops.field("minecraft:redstone_producer.connected_faces", Codec.orderedSet(List.of("down", "up", "north", "south", "west", "east")).xmapEach(RedstoneProducer.ConnectedFaces::of, RedstoneProducer.ConnectedFaces::value), c, RedstoneProducer::connectedFaces, b::connectedFaces);
         ops.unknown("connected_faces", c, x -> x.connectedFaces().stream().map(v -> v.value()).toList(), Set.of("down", "east", "north", "south", "up", "west"), List.of(), List.of("minecraft:redstone_producer.connected_faces[]"));
         ops.field("minecraft:redstone_producer.power", Codec.BYTE, c, RedstoneProducer::power, b::power);
-        ops.field("minecraft:redstone_producer.strongly_powered_face", Codec.STRING.xmap(RedstoneProducer.StronglyPoweredFace::of, RedstoneProducer.StronglyPoweredFace::value), c, RedstoneProducer::stronglyPoweredFace, b::stronglyPoweredFace);
-        ops.absent("minecraft:redstone_producer.strongly_powered_face", null, c, RedstoneProducer::stronglyPoweredFace);
+        ops.field("minecraft:redstone_producer.strongly_powered_face", Codec.STRING.xmap(RedstoneProducer.StronglyPoweredFace::of, RedstoneProducer.StronglyPoweredFace::value).unset(Codec.REMOVE), c, RedstoneProducer::stronglyPoweredFace, b::stronglyPoweredFace);
         ops.field("minecraft:redstone_producer.transform_relative", Codec.BOOL, c, RedstoneProducer::transformRelative, b::transformRelative);
         return ops.build(c, b::build);
     }

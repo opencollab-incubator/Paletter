@@ -29,14 +29,14 @@ public final class DiggerCodec {
         Digger.Builder b = Digger.builder();
         ops.list("minecraft:digger.destroy_speeds", c, Digger::destroySpeeds, b::destroySpeeds, (e0, x1) -> {
             Digger.DestroySpeeds.Builder b2 = Digger.DestroySpeeds.builder();
-            Digger.Block c3 = x1 == null ? null : x1.block();
-            Digger.Block.Builder b4 = Digger.Block.builder();
-            int m5 = e0.mark();
-            e0.field("block.name", Codec.STRING, c3, x -> Objects.requireNonNullElse(x.name(), ""));
-            e0.field("block.states", Codec.BLOCK_STATES, c3, x -> x.states());
-            e0.field("block.tags", Codec.STRING, c3, x -> Objects.requireNonNullElse(x.tags(), ""));
-            e0.notDecoded("destroy_speeds[].block.states");
-            e0.object(m5, b4::build, b2::block);
+            e0.object(x1, Digger.DestroySpeeds::block, b2::block, (o3, x4) -> {
+                Digger.Block.Builder b5 = Digger.Block.builder();
+                o3.field("block.name", Codec.STRING, x4, x -> Objects.requireNonNullElse(x.name(), ""));
+                o3.field("block.states", Codec.BLOCK_STATES, x4, x -> x.states());
+                o3.field("block.tags", Codec.STRING, x4, x -> Objects.requireNonNullElse(x.tags(), ""));
+                o3.notDecoded("destroy_speeds[].block.states");
+                return o3.build(x4, b5::build);
+            });
             e0.field("speed", Codec.INT, x1, Digger.DestroySpeeds::speed, b2::speed);
             return e0.build(x1, b2::build);
         });

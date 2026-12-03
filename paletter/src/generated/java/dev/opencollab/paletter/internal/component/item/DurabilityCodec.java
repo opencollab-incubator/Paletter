@@ -26,12 +26,12 @@ public final class DurabilityCodec {
      */
     public static @Nullable Durability describe(@NonNull Ops ops, @Nullable Durability c) {
         Durability.Builder b = Durability.builder();
-        Durability.DamageChance damageChance = c == null ? null : c.damageChance();
-        Durability.DamageChance.Builder damageChanceBuilder = Durability.DamageChance.builder();
-        int damageChanceMark = ops.mark();
-        ops.field("minecraft:durability.damage_chance.max", Codec.INT, damageChance, Durability.DamageChance::max, damageChanceBuilder::max);
-        ops.field("minecraft:durability.damage_chance.min", Codec.INT, damageChance, Durability.DamageChance::min, damageChanceBuilder::min);
-        ops.object(damageChanceMark, damageChanceBuilder::build, b::damageChance);
+        ops.object(c, Durability::damageChance, b::damageChance, (o0, x1) -> {
+            Durability.DamageChance.Builder b2 = Durability.DamageChance.builder();
+            o0.field("minecraft:durability.damage_chance.max", Codec.INT, x1, Durability.DamageChance::max, b2::max);
+            o0.field("minecraft:durability.damage_chance.min", Codec.INT, x1, Durability.DamageChance::min, b2::min);
+            return o0.build(x1, b2::build);
+        });
         ops.field("minecraft:durability.max_durability", Codec.INT, c, Durability::maxDurability, b::maxDurability);
         return ops.build(c, b::build);
     }

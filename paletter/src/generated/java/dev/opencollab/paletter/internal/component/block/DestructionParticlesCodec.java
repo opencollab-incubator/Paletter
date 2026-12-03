@@ -28,8 +28,7 @@ public final class DestructionParticlesCodec {
             @Nullable DestructionParticles c) {
         DestructionParticles.Builder b = DestructionParticles.builder();
         ops.field("minecraft:destruction_particles.particle_count", Codec.INT, c, DestructionParticles::particleCount, b::particleCount);
-        ops.field("minecraft:destruction_particles.texture", Codec.STRING, c, DestructionParticles::texture, b::texture);
-        ops.absent("minecraft:destruction_particles.texture", "", c, DestructionParticles::texture);
+        ops.field("minecraft:destruction_particles.texture", Codec.STRING.unset(""), c, DestructionParticles::texture, b::texture);
         ops.field("minecraft:destruction_particles.tint_method", Codec.STRING.xmap(DestructionParticles.TintMethod::of, DestructionParticles.TintMethod::value), c, DestructionParticles::tintMethod, b::tintMethod);
         return ops.build(c, b::build);
     }

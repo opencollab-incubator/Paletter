@@ -246,6 +246,32 @@ public interface Codec<V> {
     Codec<Map<String, Object>> BLOCK_STATES = resolved(ops -> of(states -> Wire.states(ops.ctx(), states),
         nbt -> nbt instanceof org.cloudburstmc.nbt.NbtMap m ? new java.util.LinkedHashMap<>(m) : null));
 
+    /**
+     * This codec with the leaf BDS sends where the value is not set ({@code whenAbsent}): the encoder writes {@code nbt}
+     * where the field is null or an enclosing object is ({@link #REMOVE} leaves the leaf out).
+     */
+    default @NonNull Codec<V> unset(@NonNull Object nbt) {
+        return new Unset<>(this, nbt);
+    }
+
+    /** A codec and its leaf where the value is not set ({@link #unset}). */
+    record Unset<V>(@NonNull Codec<V> codec, @NonNull Object nbt) implements Codec<V> {
+        @Override
+        public @Nullable Object encode(@NonNull V value) {
+            return codec.encode(value);
+        }
+
+        @Override
+        public @Nullable V decode(@NonNull Object leaf) {
+            return codec.decode(leaf);
+        }
+
+        @Override
+        public @NonNull Codec<V> resolve(@NonNull Ops ops) {
+            return codec.resolve(ops);
+        }
+    }
+
     /** What a codec encodes to remove its leaf ({@code <not sent>} in a table of {@code mappings.json}). */
     Object REMOVE = new Object() {
         @Override

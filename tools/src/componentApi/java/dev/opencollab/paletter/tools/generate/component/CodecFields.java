@@ -53,7 +53,7 @@ import static dev.opencollab.paletter.tools.generate.component.WireValues.litera
  *   by field with a builder of its own, a list of objects element by element);</li>
  *   <li>its other rules as {@code ops.field} without a setter, with their codec (a fan-out table, a second leaf, a number function, a
  *   constant its presence switches on);</li>
- *   <li>what BDS sends for it unset as {@code ops.absent}, a value the window cannot send as a guarded {@code ops.drop}, a
+ *   <li>what BDS sends for it unset as its codec's {@code unset} ({@link Unsets}), a value the window cannot send as a guarded {@code ops.drop}, a
  *   value no table has a leaf for as {@code ops.unknown}, and a field nothing decodes as {@code ops.notDecoded}.</li>
  * </ul>
  * A rule no codec describes fails the generation: name a hand codec for it ({@link HandTransforms}).
@@ -73,7 +73,7 @@ final class CodecFields {
      * Where a field is described: the ops variable, the record holding the field and its builder, the holder's class, and
      * the wire prefix of the node ({@code ""} for the component, {@code a.list[]} in an element of a list).
      */
-    private record Scope(String ops, String value, String builder, ClassName holder, String prefix) {
+    private record Scope(String ops, String value, String builder, ClassName holder, String prefix, List<Unsets> levels) {
         /** Whether this is the describe method's own scope: each statement may be a unit of its own. */
         boolean top() {
             return ops.equals("ops") && value.equals("c");
@@ -81,7 +81,7 @@ final class CodecFields {
     }
 
     static void fields(WindowWire w, ObjType root) {
-        Scope top = new Scope("ops", "c", "b", ApiSource.className(w.component()), "");
+        Scope top = new Scope("ops", "c", "b", ApiSource.className(w.component()), "", List.of());
         for (Field f : root.fields) {
             if (w.skipped(root, f)) {
                 continue;
@@ -89,12 +89,13 @@ final class CodecFields {
             if (f.type instanceof ApiModel.UnionRef) {
                 throw new GenerationException(w.id() + " " + f.path + " takes several forms; name a hand transform for it in HandTransforms");
             }
-            boolean recoverable = describe(w, f, top);
+            Unsets own = own(w, f, top);
+            boolean recoverable = describe(w, f, top, own);
             // an object's locals are the object unit's: its other statements stay in that unit
             if (!(f.type instanceof ObjRef)) {
                 w.cut();
             }
-            for (CodeBlock statement : rest(w, f, top, recoverable)) {
+            for (CodeBlock statement : rest(w, f, top, recoverable, own)) {
                 w.code().add(statement);
                 if (!(f.type instanceof ObjRef)) {
                     w.cut();
@@ -135,7 +136,7 @@ final class CodecFields {
 
     /** A component-level transform. */
     static void transform(WindowWire w, String transform) {
-        transform(w, transform, "", new Scope("ops", "c", "b", ApiSource.className(w.component()), ""));
+        transform(w, transform, "", new Scope("ops", "c", "b", ApiSource.className(w.component()), "", List.of()));
     }
 
     /**
@@ -161,24 +162,26 @@ final class CodecFields {
 
     /**
      * The {@code ops} calls of a field that decode it: a value through the rule that decodes, an object field by field with
-     * a builder of its own ({@code ops.mark} and {@code ops.object}), a list of objects element by element ({@code ops.list}).
+     * a builder of its own ({@code ops.object(c, C::object, b::object, (o, x) -> { ...; return o.build(x, xb::build); })}),
+     * a list of objects element by element ({@code ops.list}).
      *
      * @return whether decoding gives the field back: a decoding rule, or no rule that writes the value
      */
-    private static boolean describe(WindowWire w, Field f, Scope s) {
+    private static boolean describe(WindowWire w, Field f, Scope s, Unsets own) {
         if (f.type instanceof ObjRef r) {
             ClassName type = ApiSource.className(w.component()).nestedClass(r.type().name);
-            // At the method's own scope an object's locals are named by its path (damageChance, damageChanceBuilder): the
-            // same in every window, so the windows' units compare equal and conditioned ones do not clash
-            boolean method = s.ops().equals("ops") && s.prefix().isEmpty();
-            String base = s.value().equals("c") ? f.java : s.value() + Character.toUpperCase(f.java.charAt(0)) + f.java.substring(1);
-            String c = method ? base : w.local("c");
-            String b = method ? base + "Builder" : w.local("b");
-            String m = method ? base + "Mark" : w.local("m");
-            w.code().addStatement("$T $N = $N == null ? null : $N.$N()", type, c, s.value(), s.value(), f.java);
+            String o = w.local("o");
+            String x = w.local("x");
+            String b = w.local("b");
+            w.code().add("$N.object($N, $T::$N, $N::$N, ($N, $N) -> {\n$>", s.ops(), s.value(), s.holder(), f.java, s.builder(), f.java, o, x);
             w.code().addStatement("$T $N = $T.builder()", type.nestedClass("Builder"), b, type);
-            w.code().addStatement("int $N = $N.mark()", m, s.ops());
-            Scope inner = new Scope(s.ops(), c, b, type, s.prefix());
+            // what BDS sends for the leaves of an object that is not set: each leaf's codec says it (an object that cannot be
+            // null has none)
+            List<Unsets> levels = new ArrayList<>(s.levels());
+            if (ApiSource.nullable(f)) {
+                levels.add(own);
+            }
+            Scope inner = new Scope(o, x, b, type, s.prefix(), levels);
             boolean all = true;
             for (Field child : r.wire().fields) {
                 if (w.skipped(r.wire(), child)) {
@@ -188,12 +191,15 @@ final class CodecFields {
                 if (child.type instanceof ApiModel.UnionRef) {
                     throw new GenerationException(w.id() + " " + child.path + " takes several forms; name a hand transform for it in HandTransforms");
                 }
-                boolean recoverable = describe(w, child, inner);
+                Unsets childOwn = own(w, child, inner);
+                boolean recoverable = describe(w, child, inner, childOwn);
                 all &= recoverable;
-                rest(w, child, inner, recoverable).forEach(w.code()::add);
+                rest(w, child, inner, recoverable, childOwn).forEach(w.code()::add);
             }
             holders(w, r.wire(), inner);
-            w.code().addStatement("$N.object($N, $N::build, $N::$N)", s.ops(), m, b, s.builder(), f.java);
+            w.code().addStatement("return $N.build($N, $N::build)", o, x, b);
+            w.code().add("$<});\n");
+            own.check(w);
             return all;
         }
         if (f.type instanceof ListOf l && l.element() instanceof ObjRef r) {
@@ -206,14 +212,81 @@ final class CodecFields {
         for (Rule rule : byPreference) {
             Reader reader = rule.writesValue() || rule instanceof PackedBits ? reader(w, f, rule, s.prefix()) : null;
             if (reader != null) {
-                w.code().addStatement("$N.field($S, $L, $N, $T::$N, $N::$N)", s.ops(), reader.path(), reader.codec(), s.value(), s.holder(), f.java,
-                    s.builder(), f.java);
+                w.code().addStatement("$N.field($S, $L, $N, $T::$N, $N::$N)", s.ops(), reader.path(), unset(w, f, s, own, reader.path(), reader.codec()),
+                    s.value(), s.holder(), f.java, s.builder(), f.java);
                 w.suppressed.add(rule.toString());
                 return true;
             }
         }
         // Nothing decodes it: a value rule no codec inverts, or a map or vector whose leaves are encoded per entry or axis
         return rules.stream().noneMatch(Rule::writesValue) && (f.type instanceof Scalar || f.type instanceof EnumRef);
+    }
+
+    /**
+     * What BDS sends for leaves that are not set ({@code whenAbsent}; for null, what {@code nullAs} stands for), of a field or
+     * of all the leaves of an object ({@code what}): leaf -> literal ({@code Codec.REMOVE} to leave it out), and the leaves
+     * whose codec took it as its {@code unset}.
+     */
+    private record Unsets(String what, Map<String, CodeBlock> leaves, Set<String> used) {
+        /** Fails where a default is on no leaf that the field, or a field of the object, writes through its own getter. */
+        void check(WindowWire w) {
+            Set<String> left = new TreeSet<>(leaves.keySet());
+            left.removeAll(used);
+            if (!left.isEmpty()) {
+                throw new GenerationException(w.id() + " " + what + ": what BDS sends unset for " + left + " is on no leaf its own field"
+                    + " writes; Codec.unset cannot say it");
+            }
+        }
+    }
+
+    /** The defaults of a field where it is not set ({@link Unsets}); none for a field that cannot be null. */
+    private static Unsets own(WindowWire w, Field f, Scope s) {
+        Map<String, CodeBlock> leaves = new LinkedHashMap<>();
+        if (ApiSource.nullable(f) && f.nullAs != null) {
+            // for null, what the documented value null stands for writes
+            for (Rule r : w.rules(f)) {
+                if (!r.writesValue()) {
+                    continue;
+                }
+                String value = r.evaluate(new JsonPrimitive(f.nullAs));
+                if (value == null) {
+                    throw new GenerationException(w.id() + " " + f.path + ": the " + r.kind() + " rule writes nothing for " + f.nullAs);
+                }
+                String wire = w.strip(r.wire);
+                if (WindowWire.placeable(wire, s.prefix())) {
+                    leaves.put(WindowWire.relative(wire, s.prefix()), literal(value));
+                }
+            }
+        } else if (ApiSource.nullable(f)) {
+            w.absentLeaves(f, s.prefix()).forEach((leaf, value) -> leaves.put(leaf, value == null ? CodeBlock.of("$T.REMOVE", CODEC) : value));
+        }
+        return new Unsets(f.path, leaves, new HashSet<>());
+    }
+
+    /**
+     * A codec with what BDS sends for its leaf where the value is not set ({@code .unset(nbt)}). The encoder writes it where
+     * the field is null or an enclosing object is, so the data must say the same: the field's own default (none for a field
+     * that cannot be null) and that of every enclosing object that can be null are one value; else the generation fails.
+     */
+    private static CodeBlock unset(WindowWire w, Field f, Scope s, Unsets own, String path, CodeBlock codec) {
+        List<Unsets> sources = new ArrayList<>(s.levels());
+        if (ApiSource.nullable(f)) {
+            sources.add(own);
+        }
+        if (sources.stream().noneMatch(u -> u.leaves().containsKey(path))) {
+            return codec;
+        }
+        CodeBlock value = null;
+        for (Unsets u : sources) {
+            CodeBlock v = u.leaves().get(path);
+            if (v == null || value != null && !v.toString().equals(value.toString())) {
+                throw new GenerationException(w.id() + " " + f.path + ": " + path + " is " + (v == null ? "sent as it was" : v) + " where "
+                    + u.what() + " is not set, and " + (value == null ? "set otherwise" : value) + " elsewhere; Codec.unset says one value");
+            }
+            u.used().add(path);
+            value = v;
+        }
+        return CodeBlock.of("$L.unset($L)", codec, value);
     }
 
     /**
@@ -239,7 +312,7 @@ final class CodecFields {
                 w.code().addStatement("$N.constant($S, $L)", e, path.substring(elementPrefix.length() + 1), literal(constant.getValue()));
             }
         }
-        Scope element = new Scope(e, x, b, type, elementPrefix);
+        Scope element = new Scope(e, x, b, type, elementPrefix, List.of());
         for (Field child : r.wire().fields) {
             if (w.skipped(r.wire(), child)) {
                 continue;
@@ -247,8 +320,9 @@ final class CodecFields {
             if (child.type instanceof ApiModel.UnionRef) {
                 throw new GenerationException(w.id() + " " + child.path + " takes several forms; name a hand transform for it in HandTransforms");
             }
-            boolean recoverable = describe(w, child, element);
-            rest(w, child, element, recoverable).forEach(w.code()::add);
+            Unsets own = own(w, child, element);
+            boolean recoverable = describe(w, child, element, own);
+            rest(w, child, element, recoverable, own).forEach(w.code()::add);
         }
         holders(w, r.wire(), element);
         w.code().addStatement("return $N.build($N, $N::build)", e, x, b);
@@ -264,10 +338,10 @@ final class CodecFields {
     }
 
     /**
-     * The statements of a field besides those that decode it ({@link #describe}): its other rules, its leaves when unset or
-     * null ({@code nullAs}), the report of a value the window cannot send or a table has no leaf for.
+     * The statements of a field besides those that decode it ({@link #describe}): its other rules (each with what BDS sends for its leaf
+     * unset), the report of a value the window cannot send or a table has no leaf for.
      */
-    private static List<CodeBlock> rest(WindowWire w, Field f, Scope s, boolean recoverable) {
+    private static List<CodeBlock> rest(WindowWire w, Field f, Scope s, boolean recoverable, Unsets own) {
         List<CodeBlock> out = new ArrayList<>();
         CodeBlock get = CodeBlock.of("$T::$N", s.holder(), f.java);
         boolean values = false;
@@ -282,7 +356,8 @@ final class CodecFields {
                         continue;
                     }
                     CodeBlock nbt = constant.value.equals(Rule.NOT_SENT) ? CodeBlock.of("$T.REMOVE", CODEC) : literal(constant.value + " (" + r.nbt + ")");
-                    out.add(encoded(s, WindowWire.relative(wire, s.prefix()), CodeBlock.of("$T.constant($L)", CODEC, nbt), get));
+                    String path = WindowWire.relative(wire, s.prefix());
+                    out.add(encoded(s, path, unset(w, f, s, own, path, CodeBlock.of("$T.constant($L)", CODEC, nbt)), get));
                     continue;
                 }
                 if (!r.writesValue() && !(r instanceof PackedBits)) {
@@ -293,32 +368,14 @@ final class CodecFields {
                     throw new GenerationException(w.id() + " " + f.path + ": no codec for the " + r.kind() + " rule onto " + r.wire
                         + "; name a hand codec for it in HandTransforms");
                 }
-                out.add(encoded(s, leaf.path(), leaf.codec(), leaf.get() == null ? get : leaf.get()));
+                out.add(encoded(s, leaf.path(), leaf.get() == null ? unset(w, f, s, own, leaf.path(), leaf.codec()) : leaf.codec(),
+                    leaf.get() == null ? get : leaf.get()));
                 values = true;
             }
             out.addAll(unknowns(w, f, s));
         }
-        if (ApiSource.nullable(f) && f.nullAs != null) {
-            // for null, what the documented value null stands for writes
-            for (Rule r : w.rules(f)) {
-                if (!r.writesValue()) {
-                    continue;
-                }
-                String value = r.evaluate(new JsonPrimitive(f.nullAs));
-                if (value == null) {
-                    throw new GenerationException(w.id() + " " + f.path + ": the " + r.kind() + " rule writes nothing for " + f.nullAs);
-                }
-                String wire = w.strip(r.wire);
-                if (WindowWire.placeable(wire, s.prefix())) {
-                    out.add(statement("$N.absent($S, $L, $N, $L)", s.ops(), WindowWire.relative(wire, s.prefix()), literal(value), s.value(), get));
-                }
-            }
-        } else if (ApiSource.nullable(f)) {
-            for (Map.Entry<String, CodeBlock> absent : w.absentLeaves(f, s.prefix()).entrySet()) {
-                out.add(statement("$N.absent($S, $L, $N, $L)", s.ops(), absent.getKey(), absent.getValue() == null ? "null" : absent.getValue(),
-                    s.value(), get));
-            }
-        }
+        // what BDS sends for it unset is on its leaves' codecs (Codec.unset)
+        own.check(w);
         CodeBlock unmapped = w.unmappedWhen(f);
         if (unmapped != null) {
             out.add(statement("$N.drop($S, $N, $L)", s.ops(), w.unmappedMessage(f), s.value(), unmapped));
