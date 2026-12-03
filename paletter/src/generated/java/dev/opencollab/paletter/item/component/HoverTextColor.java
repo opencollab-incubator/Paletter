@@ -31,7 +31,7 @@ public final class HoverTextColor implements ItemComponent {
 
     /**
      * The color of the item hover text. Add-on JSON {@code value}. Optional (null: not set). Compiled by the hand
-     * transform {@code Transforms.formattingCode}.
+     * codec {@code LookupCodecs.formattingCode}.
      *
      * @return the value
      */

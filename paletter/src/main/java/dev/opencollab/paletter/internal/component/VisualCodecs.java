@@ -14,6 +14,7 @@ import org.cloudburstmc.nbt.NbtMapBuilder;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.regex.Pattern;
 
 import static dev.opencollab.paletter.internal.component.ComponentIndex.V26_40;
 import static dev.opencollab.paletter.internal.component.ComponentIndex.V26_60;
@@ -21,8 +22,8 @@ import static dev.opencollab.paletter.internal.component.Condition.since;
 
 /**
  * The hand codecs of geometry and material instances ({@code minecraft:geometry}, {@code material_instances},
- * {@code embedded_visual}, {@code item_visual}), both ways. {@link Transforms} keeps the Javadoc with the evidence of each
- * shape; this class says what decoding gives back. Not API.
+ * {@code embedded_visual}, {@code item_visual}), both ways. Each method's Javadoc says why no inferred rule explains its
+ * field, what evidence its output rests on, and what decoding gives back. Not API.
  */
 public final class VisualCodecs {
     private VisualCodecs() {
@@ -38,7 +39,15 @@ public final class VisualCodecs {
 
     // ---- geometry ----------------------------------------------------------------------------------------------------
 
-    /** {@code minecraft:geometry} ({@link Transforms#geometry}). */
+    /**
+     * {@code minecraft:geometry}, in the shape every BDS 1.26.63.1 capture shows: the description fields plus four flags
+     * BDS always sends as 0 ({@code ignoreGeometryForIsSolid}, {@code isV1Fullblock}, {@code needsLegacyTopRotation},
+     * {@code useBlockTypeLightAbsorption}), unset fields as BDS sends them ({@code culling} "", {@code culling_layer}
+     * undefined), and the bone visibility of {@link #boneVisibility}.
+     * <p>
+     * BDS sends {@code n_way_visual_rotation} from 1.26.63.1 on, every axis, "" for an axis not set. The captures of
+     * BDS 1.26.36.1 to 1.26.52.3 rejected the base of the component, so their shape is this one without it.
+     */
     public static void geometry(@NonNull Ops ops, @Nullable Geometry c, Geometry.@NonNull Builder b) {
         String g = "minecraft:geometry.";
         ops.field(g + "identifier", Codec.STRING, c, Geometry::identifier, b::identifier);
@@ -53,7 +62,11 @@ public final class VisualCodecs {
             v -> b.nWayVisualRotation(Geometry.NWayVisualRotation.builder().x(v[0]).y(v[1]).z(v[2]).build())));
     }
 
-    /** The geometry of {@code minecraft:embedded_visual} ({@link Transforms#embeddedGeometry}): {@link #geometry} without its flags. */
+    /**
+     * The geometry of {@code minecraft:embedded_visual}: the shape of {@link #geometry} without its four flags, inline,
+     * with {@code n_way_visual_rotation} from BDS 1.26.63.1 on, the {@code uv_lock} of {@link #uvLock} and the bone
+     * visibility of {@link #boneVisibility}. The captures of BDS 1.26.36.1 to 1.26.70.26 bear it out.
+     */
     public static void embeddedGeometry(@NonNull Ops ops, @Nullable EmbeddedVisual c, EmbeddedVisual.@NonNull Builder b) {
         String g = "minecraft:embedded_visual.geometry.";
         ops.object(c, EmbeddedVisual::geometry, b::geometry, (o, geometry) -> {
@@ -71,13 +84,22 @@ public final class VisualCodecs {
         });
     }
 
-    /** {@code item_visual.geometry.bone_visibility} ({@link Transforms#itemVisualBoneVisibility}). */
+    /**
+     * {@code item_visual.geometry.bone_visibility}: the bone visibility every geometry sends ({@link #boneVisibility}), which
+     * no rule over the JSON value fits (BDS parses the expression); the other geometry fields of {@code item_visual} have
+     * inferred rules.
+     */
     public static void itemVisualBoneVisibility(@NonNull Ops ops, ItemVisual.@Nullable VisualGeometry c, ItemVisual.VisualGeometry.@NonNull Builder b) {
         ops.field("minecraft:item_visual.geometryDescription.bone_visibility", boneVisibility(ItemVisual.NAME), c, x -> orEmpty(x.boneVisibility()),
             b::boneVisibility);
     }
 
-    /** {@code item_visual.geometry.uv_lock} ({@link Transforms#itemVisualUvLock}). */
+    /**
+     * {@code geometry.uv_lock} of {@code minecraft:item_visual}: the value {@code minecraft:geometry} sends for its
+     * {@code uv_lock}. The bones are sent in the order of {@link Wire#byNameHash}, which depends on the hash of each name: a
+     * rule fitted to the captured names would only order those. The captures of BDS 1.26.36.1 to 1.26.70.26 send
+     * {@code true} as 1, a list as its bones, and take both for the full block geometry too.
+     */
     public static void itemVisualUvLock(@NonNull Ops ops, ItemVisual.@Nullable VisualGeometry c, ItemVisual.VisualGeometry.@NonNull Builder b) {
         ops.field("minecraft:item_visual.geometryDescription.uv_lock", uvLock(ItemVisual.NAME), c, x -> x.uvLock() == null ? new UvLock.Flag(false) : x.uvLock(), b::uvLock);
     }
@@ -102,15 +124,43 @@ public final class VisualCodecs {
     }
 
     /**
-     * {@code uv_lock} ({@link Transforms#uvLock(UvLock)}): a byte, or the bones in BDS's hash order; decoding gives the flag or
-     * the bones in that order. A list past {@link Transforms#MAX_UV_LOCK_BONES} is left out with a report, as unset.
+     * The most {@code uv_lock} bones of a geometry: the BDS of Bedrock 26.60 rejects the whole block above it, counting
+     * duplicates. Only that build was tried, so the limit is a palette's, not the component's: a palette leaves a longer list
+     * out ({@code uv_lock} unset) with a report warning, instead of the block refusing to build.
+     */
+    static final int MAX_UV_LOCK_BONES = 64;
+
+    /**
+     * {@code uv_lock} as BDS sends it for every geometry ({@code minecraft:geometry} and the geometry of {@code item_visual}
+     * and {@code embedded_visual}, BDS 1.26.36.1 to 1.26.70.26): a byte for the boolean form, 0 when it is not set; for the
+     * list form the bones as strings in {@link Wire#byNameHash BDS's order}, an empty list without element type. Decoding
+     * gives the flag or the bones in that order. A list past {@link #MAX_UV_LOCK_BONES} is left out with a report, as unset.
      */
     private static Codec<UvLock> uvLock(String component) {
-        return Codec.resolved(ops -> Codec.of(v -> Transforms.uvLock(Transforms.uvLock(ops.ctx(), component, v)), nbt -> switch (nbt) {
+        return Codec.resolved(ops -> Codec.of(v -> uvLockValue(limitBones(ops.ctx(), component, v)), nbt -> switch (nbt) {
             case Number n -> new UvLock.Flag(n.byteValue() != 0);
             case List<?> l when l.stream().allMatch(String.class::isInstance) -> new UvLock.Bones(l.stream().map(String.class::cast).toList());
             default -> null;
         }));
+    }
+
+    /** The {@code uv_lock} a palette sends: a bone list longer than {@link #MAX_UV_LOCK_BONES} is left out and reported. */
+    private static @Nullable UvLock limitBones(@NonNull WireContext ctx, @NonNull String component, @Nullable UvLock uvLock) {
+        if (uvLock instanceof UvLock.Bones bones && bones.value().size() > MAX_UV_LOCK_BONES) {
+            ctx.drop(component, "uv_lock lists " + bones.value().size() + " bones, more than the " + MAX_UV_LOCK_BONES
+                + " BDS 26.60 allows (it rejects the block)");
+            return null;
+        }
+        return uvLock;
+    }
+
+    private static @NonNull Object uvLockValue(@Nullable UvLock uvLock) {
+        return switch (uvLock) {
+            case null -> Wire.bool(false);
+            case UvLock.Flag flag -> Wire.bool(flag.value());
+            case UvLock.Bones bones -> Wire.strings(Wire.byNameHash(bones.value()));
+            default -> throw new IllegalArgumentException(uvLock.toString());
+        };
     }
 
     /**
@@ -172,6 +222,9 @@ public final class VisualCodecs {
         });
     }
 
+    /** A query in a Molang expression: BDS sends an expression that has one as written. */
+    static final Pattern MOLANG_QUERY = Pattern.compile("(?<![A-Za-z0-9_.])(q|query)\\.[a-z_]");
+
     private static NbtMap encodeBones(Ops ops, String component, Map<String, Molang> bones, boolean compound, short blockVersion) {
         WireContext ctx = ops.ctx();
         NbtMapBuilder visibility = NbtMap.builder();
@@ -186,7 +239,7 @@ public final class VisualCodecs {
             String expression = constant;
             if (expression == null) {
                 expression = value;
-                if (!ops.decoding() && !Transforms.MOLANG_QUERY.matcher(value).find()) {
+                if (!ops.decoding() && !MOLANG_QUERY.matcher(value).find()) {
                     ctx.changed(component, "bone_visibility " + bone.getKey() + ": " + value + " is sent as written; BDS computes an "
                         + "expression without a query where it can, which Paletter does not");
                 }
@@ -203,19 +256,52 @@ public final class VisualCodecs {
 
     // ---- material_instances ------------------------------------------------------------------------------------------
 
-    /** {@code minecraft:material_instances} ({@link Transforms#materialInstances}). */
+    // The bits of a material instance's packed_bools, in the order of Mojang's BlockMaterialInstancePackedBools
+    // (names from LeviLamina's headers; BDS 1.26.63.1 reads and writes the low five bits).
+
+    /** {@code mFaceDimming}: JSON {@code face_dimming}, set by default. */
+    static final int FACE_DIMMING_BIT = 1;
+    /** {@code mRandomizeUVRotation}: JSON {@code isotropic}. */
+    static final int RANDOMIZE_UV_ROTATION_BIT = 1 << 1;
+    /**
+     * {@code mSupportsTextureVariations}. BDS sets it on every material instance of a block whose JSON
+     * {@code format_version} is 1.21.110 or newer, and clears it below. The BDS 1.26.63.1 binary does this in
+     * {@code handleVersionBasedInitialization} of {@code BlockMaterialInstancesDescription}, {@code BlockItemVisualDescription}
+     * and {@code BlockEmbeddedVisualDescription}, by comparing the format version with a static 1.21.110. The captures of
+     * BDS 1.26.36.1 to 1.26.63.1 agree, and there the bit does not depend on the texture, the render method or the face.
+     * Paletter models current-format blocks, so it is always set.
+     */
+    static final int SUPPORTS_TEXTURE_VARIATIONS_BIT = 1 << 2;
+    /** {@code mAlphaMaskedTint}: JSON {@code alpha_masked_tint}. */
+    static final int ALPHA_MASKED_TINT_BIT = 1 << 3;
+    /** {@code mDithering}: BDS never sends it (it rejects or ignores JSON {@code dithering}), so Paletter does not either. */
+    static final int DITHERING_BIT = 1 << 4;
+
+    /**
+     * {@code minecraft:material_instances}: face aliases to {@code mappings}, faces to {@code materials}, face dimming,
+     * isotropic and alpha_masked_tint packed into {@code packed_bools} (bits 0, 1 and 3; bit 2,
+     * {@link #SUPPORTS_TEXTURE_VARIATIONS_BIT}, always set), defaults as BDS sends them. The flags share one byte, so each
+     * field's value table only fits with the others at their default, and the faces and aliases of one JSON object split
+     * into two compounds: the rules inferred per field describe neither.
+     */
     public static void materialInstances(@NonNull Ops ops, @Nullable MaterialInstances c, MaterialInstances.@NonNull Builder b) {
         ops.field("minecraft:material_instances", MATERIALS, c, x -> x, m -> copy(m, b));
     }
 
-    /** {@code item_visual}'s material instances ({@link Transforms#materialInstancesPacked}). */
+    /**
+     * {@code minecraft:item_visual}'s material instances, sent as {@code materialInstancesDescription} in the
+     * {@code minecraft:material_instances} shape (see {@link #materialInstances}).
+     */
     public static void materialInstancesPacked(@NonNull Ops ops, @Nullable ItemVisual c, ItemVisual.@NonNull Builder b) {
         ops.field("minecraft:item_visual.materialInstancesDescription", MATERIALS, c, ItemVisual::materialInstances, b::materialInstances);
     }
 
     /**
-     * {@code embedded_visual}'s material instances ({@link Transforms#materialInstancesInline}): inline per face, flags as
-     * bytes, aliases not sent, {@code alpha_masked_tint} sent as 0 (reported when set).
+     * {@code minecraft:embedded_visual}'s material instances: a whole {@code minecraft:material_instances} object, inline
+     * per face with its flags as bytes, aliases not sent. Setting it also fills in the sibling geometry's defaults, so
+     * correlating one field at a time cannot separate the two. The captures of BDS 1.26.36.1 to 1.26.70.26 bear out three
+     * accepted variants, none of which sets {@code alpha_masked_tint}: it is sent as 0, and a caller who sets it is told
+     * (unverified until a capture shows what BDS sends).
      */
     public static void materialInstancesInline(@NonNull Ops ops, @Nullable EmbeddedVisual c, EmbeddedVisual.@NonNull Builder b) {
         if (!ops.decoding()) {
@@ -276,7 +362,7 @@ public final class VisualCodecs {
         return b.instances(others).build();
     }
 
-    /** {@code {mappings: {face: {value}}, materials: {face: {..., packed_bools}}}} with the bits of {@link Transforms}. */
+    /** {@code {mappings: {face: {value}}, materials: {face: {..., packed_bools}}}} with the {@code packed_bools} bits above. */
     static final Codec<MaterialInstances> MATERIALS = Codec.of(c -> {
         NbtMapBuilder mappings = NbtMap.builder();
         NbtMapBuilder materials = NbtMap.builder();
@@ -285,10 +371,10 @@ public final class VisualCodecs {
                 case MaterialInstances.InstanceOrAlias.Alias alias -> mappings.putCompound(face, NbtMap.builder().putString("value", alias.value()).build());
                 case MaterialInstances.InstanceOrAlias.Define define -> {
                     MaterialInstances.Instance instance = define.value();
-                    int packed = Transforms.SUPPORTS_TEXTURE_VARIATIONS_BIT
-                        | (instance.faceDimming() == null || instance.faceDimming() ? Transforms.FACE_DIMMING_BIT : 0)
-                        | (instance.isotropic() ? Transforms.RANDOMIZE_UV_ROTATION_BIT : 0)
-                        | (Boolean.TRUE.equals(instance.alphaMaskedTint()) ? Transforms.ALPHA_MASKED_TINT_BIT : 0);
+                    int packed = SUPPORTS_TEXTURE_VARIATIONS_BIT
+                        | (instance.faceDimming() == null || instance.faceDimming() ? FACE_DIMMING_BIT : 0)
+                        | (instance.isotropic() ? RANDOMIZE_UV_ROTATION_BIT : 0)
+                        | (Boolean.TRUE.equals(instance.alphaMaskedTint()) ? ALPHA_MASKED_TINT_BIT : 0);
                     materials.putCompound(face, NbtMap.builder()
                         .putFloat("ambient_occlusion", instance.ambientOcclusion() == null ? 1f : instance.ambientOcclusion())
                         .putByte("packed_bools", (byte) packed)
@@ -312,13 +398,13 @@ public final class VisualCodecs {
             NbtMap material = (NbtMap) value;
             int packed = material.getByte("packed_bools");
             entries.put(face, new MaterialInstances.InstanceOrAlias.Define(instance(material,
-                (packed & Transforms.FACE_DIMMING_BIT) != 0, (packed & Transforms.RANDOMIZE_UV_ROTATION_BIT) != 0,
-                (packed & Transforms.ALPHA_MASKED_TINT_BIT) != 0)));
+                (packed & FACE_DIMMING_BIT) != 0, (packed & RANDOMIZE_UV_ROTATION_BIT) != 0,
+                (packed & ALPHA_MASKED_TINT_BIT) != 0)));
         });
         return of(entries);
     });
 
-    /** Inline per face, flags as bytes ({@link Transforms#materialInstancesInline}). */
+    /** Inline per face, flags as bytes ({@link #materialInstancesInline}). */
     static final Codec<MaterialInstances> INLINE = Codec.of(c -> {
         NbtMapBuilder faces = NbtMap.builder();
         faces(c).forEach((face, instance) -> faces.putCompound(face, NbtMap.builder()

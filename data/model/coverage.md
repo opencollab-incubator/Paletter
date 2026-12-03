@@ -322,7 +322,7 @@ together and capture again); `rejected`: every variant setting it was rejected;
 
 ## Constants no capture reaches
 
-Wire values of `Transforms` that no accepted variant sends, so the conformance suite does not check them (each one's Javadoc says where it comes from): `Transforms.FORMATTING`, `Transforms.USE_ANIMATIONS`.
+Wire values of `LookupCodecs` that no accepted variant sends, so the conformance suite does not check them (each one's Javadoc says where it comes from): `LookupCodecs.FORMATTING`, `LookupCodecs.USE_ANIMATIONS`.
 
 ## Hand transforms not verified by BDS
 

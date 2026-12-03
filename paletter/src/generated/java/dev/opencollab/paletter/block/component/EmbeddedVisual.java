@@ -43,7 +43,7 @@ public final class EmbeddedVisual implements BlockComponent {
 
     /**
      * The "minecraft:geometry" component that will be used when rendered inside of another block. Add-on JSON {@code
-     * geometry}. Required. Compiled by the hand transform {@code Transforms.embeddedGeometry}.
+     * geometry}. Required. Compiled by the hand codec {@code VisualCodecs.embeddedGeometry}.
      *
      * @return the value
      */
@@ -53,8 +53,8 @@ public final class EmbeddedVisual implements BlockComponent {
 
     /**
      * The "minecraft:material_instances" component that will be used when rendered inside of another block. Value
-     * must have at most 64 items. Add-on JSON {@code material_instances}. Required. Compiled by the hand transform
-     * {@code Transforms.materialInstancesInline}.
+     * must have at most 64 items. Add-on JSON {@code material_instances}. Required. Compiled by the hand codec
+     * {@code VisualCodecs.materialInstancesInline}.
      *
      * @return the value
      */

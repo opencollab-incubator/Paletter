@@ -522,7 +522,8 @@ private static void checkRetirements(JsonObject mappings, Set<String> compared) 
     /**
      * Whether the block differs from BDS only in {@code enabled_states} flags the generated trait state table marks unsupported in
      * the protocol, each reported as left out: BDS 1.26.36.1 accepts {@code minecraft:sixteen_way_rotation} but lists its state with
-     * duplicate values, so Paletter does not send it in 26.30 (docs/wire-notes.md). Decided by the data, not a list of variants.
+     * duplicate values, so Paletter does not send it in 26.30 (the evidence is in the generated {@code TraitStateTable}). Decided by
+     * the data, not a list of variants.
      */
     static boolean onlyUnsupportedTraitStates(String diff, NbtMap expected, int protocol, PaletteReportBuilder report) {
         List<NbtMap> traits = expected.getList("traits", NbtType.COMPOUND, List.of());

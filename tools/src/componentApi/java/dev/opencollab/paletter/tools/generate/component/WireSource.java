@@ -27,14 +27,13 @@ import java.util.Map;
  * order. A set field writes its value rules (identity, linear, table, affix, bitset, count) and the constants its presence
  * switches on (only for leaves no field owns: the others follow their owner); an unset field writes its {@code whenAbsent}
  * leaves (its own and its children's, never another field's). A field named in {@link HandTransforms} calls its hand
- * transform instead, with the record that holds it, after the generic fields of that record.
+ * codec instead, with the record that holds it, after the generic fields of that record.
  */
 final class WireSource {
     static final String PKG = "dev.opencollab.paletter.internal.component";
     static final ClassName WIRE = ClassName.get(PKG, "Wire");
     static final ClassName WIRE_NODE = ClassName.get(PKG, "WireNode");
     static final ClassName WIRE_CONTEXT = ClassName.get(PKG, "WireContext");
-    static final ClassName TRANSFORMS = ClassName.get(PKG, "Transforms");
     static final ClassName WIRE_WRITER = ClassName.get(PKG, "EncoderOps");
     static final ClassName WIRE_READER = ClassName.get(PKG, "DecoderOps");
     static final ClassName NBT_MAP = ClassName.get("org.cloudburstmc.nbt", "NbtMap");

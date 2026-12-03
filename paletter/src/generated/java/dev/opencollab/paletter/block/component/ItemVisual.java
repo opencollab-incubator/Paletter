@@ -51,7 +51,7 @@ public final class ItemVisual implements BlockComponent {
 
     /**
      * The "minecraft:material_instances" component of the item. Value must have at most 64 items. Add-on JSON {@code
-     * material_instances}. Required. Compiled by the hand transform {@code Transforms.materialInstancesPacked}.
+     * material_instances}. Required. Compiled by the hand codec {@code VisualCodecs.materialInstancesPacked}.
      *
      * @return the value
      */
@@ -360,7 +360,7 @@ public final class ItemVisual implements BlockComponent {
          * "permutations" section, you must also have a default version of the geometry component with "bone_visibility"
          * in the "components" section. Value must have at most 64 items. Add-on JSON {@code bone_visibility}. Default:
          * <code>&#123;&#125;</code>. Empty while {@code identifier} is {@code minecraft:geometry.full_block} (Bedrock
-         * 26.60). Compiled by the hand transform {@code Transforms.itemVisualBoneVisibility}.
+         * 26.60). Compiled by the hand codec {@code VisualCodecs.itemVisualBoneVisibility}.
          *
          * @return the value
          */
@@ -436,7 +436,7 @@ public final class ItemVisual implements BlockComponent {
          * A field that is either a Boolean or an array of strings, max size 64 strings. This field locks UV orientation
          * for all/some bones in the geometry, regardless of how the block is rotated using "minecraft:transformation"
          * component. For performance reasons it's recommended to use the Boolean. Add-on JSON {@code uv_lock}. Default:
-         * <code>false</code>. Compiled by the hand transform {@code Transforms.itemVisualUvLock}.
+         * <code>false</code>. Compiled by the hand codec {@code VisualCodecs.itemVisualUvLock}.
          *
          * @return the value
          */

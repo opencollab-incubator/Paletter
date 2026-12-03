@@ -13,6 +13,7 @@ import org.cloudburstmc.nbt.NbtMap;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.regex.Pattern;
 
 import static dev.opencollab.paletter.internal.component.ComponentIndex.V26_40;
 import static dev.opencollab.paletter.internal.component.ComponentIndex.V26_60;
@@ -20,27 +21,52 @@ import static dev.opencollab.paletter.internal.component.ComponentIndex.V26_70;
 import static dev.opencollab.paletter.internal.component.Condition.experiment;
 import static dev.opencollab.paletter.internal.component.Condition.since;
 import static dev.opencollab.paletter.internal.component.Condition.until;
-import static dev.opencollab.paletter.internal.component.Transforms.BOX_LIMIT;
-import static dev.opencollab.paletter.internal.component.Transforms.BOX_MAX;
-import static dev.opencollab.paletter.internal.component.Transforms.BOX_MIN;
-import static dev.opencollab.paletter.internal.component.Transforms.BOX_ORIGIN;
-import static dev.opencollab.paletter.internal.component.Transforms.BOX_SIZE;
-import static dev.opencollab.paletter.internal.component.Transforms.UPCOMING_CREATOR_FEATURES;
-import static dev.opencollab.paletter.internal.component.Transforms.VOXEL_SHAPES;
-import static dev.opencollab.paletter.internal.component.Transforms.VOXEL_SHAPE_NAME;
 
 /**
- * The hand codecs: the hand transforms whose logic is not per field, written both ways in one method each
- ({@code name(Ops ops, C c, C.Builder b)}, called by the generated codecs by name, {@code HandTransforms.CODECS}). Each
- * keeps the evidence of the transform it replaces ({@link Transforms} has the Javadoc). Versions and experiments are
- * {@link Condition}s; what only one direction has is marked: {@code !ops.decoding()} for a check that leaves the value out
- * or a report, a {@code field} without a setter for a leaf another leaf decodes.
+ * The hand codecs: the fields no rule inferred from the BDS captures explains, whose logic is not per field, written both
+ * ways in one method each ({@code name(Ops ops, C c, C.Builder b)}, called by the generated codecs by name, as the tools'
+ * {@code HandTransforms.CODECS} names them, so a name the table gives and the class lacks does not compile). Each method's
+ * Javadoc says why no inferred rule explains its field and what evidence its output rests on ({@link VisualCodecs} and
+ * {@link LookupCodecs} hold the others). Versions and experiments are {@link Condition}s; what only one direction has is
+ * marked: {@code !ops.decoding()} for a check that leaves the value out or a report, a {@code field} without a setter for a
+ * leaf another leaf decodes.
  */
 public final class HandCodecs {
     private HandCodecs() {
     }
 
     // ---- collision_box -----------------------------------------------------------------------------------------------
+
+    /** The experiment toggle under which BDS takes {@code collision_box} in its 1.26.70 form ({@link #collisionBox}). */
+    public static final String VOXEL_SHAPES = "voxel_shapes";
+    /** The experiment toggle without which BDS 1.26.63.1 rejects boxes of {@code min} and {@code max} ({@link #collisionBox}). */
+    public static final String UPCOMING_CREATOR_FEATURES = "upcoming_creator_features";
+    /** The {@code origin} of a box of {@code origin} and {@code size} when it is not set: BDS's schema default, which every captured build sends. */
+    public static final Vector3f BOX_ORIGIN = Vector3f.from(-8, 0, -8);
+    /** The {@code size} of a box of {@code origin} and {@code size} when it is not set: BDS's schema default, which every captured build sends. */
+    public static final Vector3f BOX_SIZE = Vector3f.from(16, 16, 16);
+    /**
+     * The {@code min} of a box of {@code min} and {@code max} when it is not set: BDS 1.26.63.1 (with
+     * {@link #UPCOMING_CREATOR_FEATURES}) and 1.26.70.26 send (0, 0, 0) then.
+     */
+    public static final Vector3f BOX_MIN = Vector3f.ZERO;
+    /**
+     * The {@code max} of a box of {@code min} and {@code max} when it is not set: BDS 1.26.63.1 (with
+     * {@link #UPCOMING_CREATOR_FEATURES}) and 1.26.70.26 send (16, 16, 16) then.
+     */
+    public static final Vector3f BOX_MAX = Vector3f.from(16, 16, 16);
+    /**
+     * The highest {@code min} and {@code max} per axis, x, y and z; the lowest is 0 on every axis. BDS 1.26.63.1 and 1.26.70.26
+     * take (16, 24, 16) and reject 17, 25 and 17 on one axis, and -1 on each, for both ("Expected [x, y, z]"; {@code spec} and
+     * {@code spec-experiments/upcoming_creator_features}); their schema says the same ("The area covered by all boxes must
+     * be within Vec3(0,0,0) to Vec3(16,24,16)").
+     */
+    static final Vector3f BOX_LIMIT = Vector3f.from(16, 24, 16);
+    /**
+     * The voxel shape names BDS 1.26.70.26 takes, as its content log states it for a name it rejects
+     * ({@code data/bds/1.26.70.26/spec}: "expected string to match the ... regex").
+     */
+    static final Pattern VOXEL_SHAPE_NAME = Pattern.compile("^(?:minecraft:empty|minecraft:unit_cube|(?!minecraft:)[a-z0-9].*[a-z0-9])$");
 
     private static final String BOX = "minecraft:collision_box.";
     private static final String[] BOUNDS = {"minX", "maxX", "minY", "maxY", "minZ", "maxZ"};
@@ -51,10 +77,36 @@ public final class HandCodecs {
     private static final Condition WITH_VOXEL_SHAPES = VOXEL_FORM.and(experiment(VOXEL_SHAPES));
 
     /**
-     * {@code minecraft:collision_box} ({@link Transforms#collisionBox} has the forms and the evidence). The boxes are six
-     * bounds each, an affine map of origin and size that BDS mirrors on x from 26.60 on ({@link #bounds}); reading gives
-     * origin and size back, which a box of min and max writes alike from 26.60 on. The form is the wire's: a shape, the
-     * boolean (no boxes), or the boxes.
+     * {@code minecraft:collision_box}, every form: no inferred rule fits, as each box leaf depends on two fields of a box (and
+     * BDS orders min and max per axis), and the forms follow experiments rather than values.
+     * <ul>
+     *   <li>Boolean: {@code enabled}, no boxes.</li>
+     *   <li>Boxes of {@code origin} and {@code size}: y is {@code origin.y} to {@code origin.y + size.y}, z {@code 8 + origin.z}
+     *   to that plus {@code size.z}. x runs like z in the captures of BDS 1.26.36.1 to 1.26.52.3; from 1.26.63.1 BDS mirrors
+     *   it: {@code minX = 8 - origin.x - size.x}, {@code maxX = 8 - origin.x}. Unset, origin is {@link #BOX_ORIGIN} and size
+     *   {@link #BOX_SIZE}. An empty list is {@code enabled} 1 without boxes (every captured build takes it).</li>
+     *   <li>Boxes of {@code min} and {@code max}: BDS sends them on the same leaves, the lower of the two per axis as the
+     *   minimum, with the defaults {@link #BOX_MIN} and {@link #BOX_MAX}, each inside 0 to {@link #BOX_LIMIT} (a palette leaves
+     *   the component out past it). BDS 1.26.36.1 to 1.26.52.3 have no such keys at any format; 1.26.63.1 takes them at format
+     *   1.26.60 only with {@link #UPCOMING_CREATOR_FEATURES} ("Upcoming Creator Features experiment is required to use
+     *   "min"/"max""; {@code data/bds/1.26.63.1/spec-experiments/upcoming_creator_features}); 1.26.70.26 at format 1.26.70
+     *   without experiments. A palette without them leaves the component out. One box has one of the two forms (BDS
+     *   1.26.63.1: "origin"/"size" cannot be combined with "min"/"max"; the generated Entry checks it); boxes of both forms in
+     *   one list are each written as the leaves they are.</li>
+     *   <li>A voxel shape name (format 1.26.70): {@code shape} is the name, no boxes, {@code enabled} 1. BDS 1.26.70.26 rejects it
+     *   without the experiment ("Voxel Shapes experiment is required to use voxel shape identifiers"), and a name its regex
+     *   does not match ({@link #VOXEL_SHAPE_NAME}); the component is left out then.</li>
+     * </ul>
+     * From 1.26.70 BDS also sends {@code shape} ("" without a name) and {@code useVoxelShapes}: 0 without the experiment; with
+     * it, 1 for every value written in the 1.26.70 form ({@code data/bds/1.26.70.26/spec-experiments/voxel_shapes}), and 0 for
+     * the older form of the add-on's own format. A palette that enables {@code voxel_shapes} gets the 1.26.70 form for every
+     * value the form can write: a box of origin and size is the same leaves there, as the capture of both forms shows. An
+     * empty list it cannot (BDS 1.26.70.26: "Expected collision box to not be empty"), so that one keeps the older form, as
+     * BDS sends it with the experiment.
+     * <p>
+     * The boxes are six bounds each, an affine map of origin and size that BDS mirrors on x from 26.60 on ({@link #bounds});
+     * reading gives origin and size back, which a box of min and max writes alike from 26.60 on. The form is the wire's: a
+     * shape, the boolean (no boxes), or the boxes.
      */
     public static void collisionBox(@NonNull Ops ops, @Nullable CollisionBox c, CollisionBox.@NonNull Builder b) {
         boolean voxelShapes = WITH_VOXEL_SHAPES.test(ops);
@@ -172,8 +224,12 @@ public final class HandCodecs {
     // ---- destructible_by_mining --------------------------------------------------------------------------------------
 
     /**
-     * {@code minecraft:destructible_by_mining} ({@link Transforms} history: seconds_to_destroy, -1 for the false form; the
-     * item speeds as legacy {@code {Name, Aux}} descriptors). The add-on key is {@code seconds_to_destroy} at format 1.26.60 and
+     * {@code minecraft:destructible_by_mining}: {@code value} is seconds_to_destroy (0 by default, -1 for the false form);
+     * item specific speeds in the legacy {@code {Name, Aux}} item descriptor shape, only when the list is not empty (a list
+     * of entries without item is sent empty, as BDS does for {@code "item": []}). The captures rejected the base, and
+     * fitting one field at a time gave conflicting count and table rules for {@code value}.
+     * <p>
+     * The add-on key is {@code seconds_to_destroy} at format 1.26.60 and
      * {@code base_time_to_destroy} at 1.26.70 (api.json {@code newerFormatKeys}): both are the API's field, the wire does
      * not see the rename. Writing leaves out an entry without an item BDS knows, so reading gives the kept entries.
      */
@@ -213,9 +269,15 @@ public final class HandCodecs {
     }
 
     /**
-     * {@code minecraft:repairable} ({@link Transforms} history: names as written, one {@code {tags}} query, the repair
-     * amount a float or Molang). Unknown items are reported and sent, as BDS does. The Molang of the amount is the shape
-     * change of BDS 1.26.36.1 (a compound {@code {expression, version}}) to 1.26.45.1 (a string): {@link #repairAmount}.
+     * {@code minecraft:repairable} {@code repair_items}: items as {@code [{name}]} (names as written, not namespaced; or one
+     * {@code {tags}} Molang query). The repair amount is a float for a number and Molang for a string: the two JSON types
+     * land on the same leaf with different NBT types, which no single rule fits. BDS 1.26.36.1 sends the Molang as a compound
+     * {@code {expression, version}}, 1.26.45.1 and later as a string ({@link #repairAmount}). The version is 0 for an
+     * expression without one (the JSON string), the expression's own ({@link Molang#of(String, int)}, the JSON object)
+     * otherwise, and {@code -1} for an empty expression whatever its version. An expression whose version is past the newest
+     * Molang version ({@link ComponentIndex#molangVersion} of the newest engine: 13; tried with 14 to 100) is sent as the
+     * fixed amount 0.0 in every captured build (1.26.36.1 to 1.26.70.26), without a log line; so does Paletter, with a
+     * warning ({@link #tooNew}). Unknown items are reported and sent, as BDS does.
      */
     public static void itemDescriptorList(@NonNull Ops ops, @Nullable Repairable c, Repairable.@NonNull Builder b) {
         if (!ops.decoding()) {

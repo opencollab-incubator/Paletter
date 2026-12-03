@@ -13,16 +13,17 @@ import java.util.TreeMap;
 import static java.util.Map.entry;
 
 /**
- * The fields no inferred rule explains, and the method of {@code dev.opencollab.paletter.internal.component.Transforms}
- * that encodes each one instead. The generated encoders call that method with the record that holds the field (the
- * component itself for a whole component transform). Why a field needs one, and which captures or BDS behaviour back
+ * The fields no inferred rule explains, and the hand codec method of {@code dev.opencollab.paletter.internal.component}
+ * that encodes and decodes each one instead (its class in {@link #CODECS}; the permutations are
+ * {@code BlockCompiler.permutationComponents}). The generated codecs call that method with the record that holds the field
+ * (the component itself for a whole component transform). Why a field needs one, and which captures or BDS behaviour back
  * it, is the Javadoc of the method; protocol differences are checks inside it.
  * <p>
  * Keys are {@code <component>:<path>}; an empty path is the whole component, {@code []} its list form. A key covers its
  * path and everything below it. A field the inference does explain does not belong here.
  */
 public final class HandTransforms {
-    /** {@code <component>:<path>} -> {@code Transforms} method, sorted by key (the outputs list them in this order). */
+    /** {@code <component>:<path>} -> hand codec method, sorted by key (the outputs list them in this order). */
     public static final SortedMap<String, String> BY_PATH = Collections.unmodifiableSortedMap(new TreeMap<>(Map.ofEntries(
         // blocks
         // every form: the boxes of two formats (origin and size, min and max) and the voxel shape name of 1.26.70, which take

@@ -64,12 +64,34 @@ public final class BlockCompiler {
             }
         }
         for (CustomBlock.Permutation permutation : block.permutations()) {
-            Transforms.permutationComponents(ctx, out, permutation);
+            permutationComponents(ctx, out, permutation);
         }
         if (!tags.isEmpty()) {
             out.put("blockTags", Wire.strings(tags));
         }
         return out.build();
+    }
+
+    /**
+     * One entry of {@code permutations}: its components compiled with each component's own rules; a permutation without
+     * components is not sent at all, which takes its condition leaf with it. The condition is sent as BDS sends it
+     * ({@link Wire#molang}): {@code true} and a number constant as a Molang number with six decimals, anything else as
+     * written. BDS 1.26.36.1 to 1.26.70.26 send {@code "true"} and {@code "1"} as {@code "1.000000"}, {@code "0"} as
+     * {@code "0.000000"}; {@code "false"} and the other number shapes are unverified as conditions.
+     *
+     * @param out the block property data
+     */
+    static void permutationComponents(@NonNull WireContext ctx, @NonNull WireNode out, CustomBlock.@NonNull Permutation p) {
+        if (p.components().isEmpty()) {
+            return;
+        }
+        WireNode components = new WireNode();
+        for (BlockComponent component : WireOnlyWire.rawLast(p.components())) {
+            BlockWire.write(component, ctx, components);
+        }
+        WireNode entry = out.element("permutations");
+        entry.put("components", components.build());
+        entry.put("condition", Wire.molang(p.condition()));
     }
 
     private static Object values(BlockProperty<?> property) {

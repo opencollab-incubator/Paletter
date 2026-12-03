@@ -76,9 +76,9 @@ diff, then `./gradlew build`. New components show up as gaps in `data/model/cove
 2. Capture and infer: `capture spec`, then `./gradlew :tools:inferMappings`.
 3. Regenerate: `./gradlew :tools:generateComponentApi` and review the diff of `paletter/src/generated`; the generator tests
    assert on fragments and compile their synthetic output.
-4. Only when no inferred rule can describe the wire shape: add a public static method to
-   `internal.component.Transforms`, with the reason and evidence in its Javadoc, and name it in the tools'
-   `HandTransforms`.
+4. Only when no inferred rule can describe the wire shape: add a hand codec method
+   (`name(Ops ops, C c, C.Builder b)`) to `internal.component.HandCodecs`, `VisualCodecs` or `LookupCodecs`, with the
+   reason and evidence in its Javadoc, and name it in the tools' `HandTransforms` (`BY_PATH` and `CODECS`).
 
 **Adding a layer feature.** Add the builder method, accessor, Javadoc and `@since` to `PaletteLayer` (or to
 `Paletter.Builder` for a policy). Apply it in the matching stage of `PaletteCompiler`, record changes in `PaletteReport`,

@@ -15,7 +15,7 @@ import org.cloudburstmc.math.vector.Vector3f;
  * selectable by the player's cursor. If this component is omitted, default values are used.
  * <p>
  * Add-on JSON: {@code "minecraft:selection_box"}.
- * Compiled by the hand transform {@code Transforms.selectionBox}.
+ * Compiled by the hand codec {@code LookupCodecs.selectionBox}.
  *
  * @see <a href="https://learn.microsoft.com/en-us/minecraft/creator/reference/content/blockreference/examples/blockcomponents/minecraftblock_selection_box?view=minecraft-bedrock-stable">Microsoft Learn: minecraft:selection_box</a>
  * @since 1.0.0

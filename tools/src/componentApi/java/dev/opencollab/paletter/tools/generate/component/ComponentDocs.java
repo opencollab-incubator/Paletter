@@ -62,7 +62,7 @@ final class ComponentDocs {
                 }
             }
             if (c.transform != null) {
-                doc.append("Compiled by the hand transform {@code Transforms.").append(c.transform).append("}.\n");
+                doc.append("Compiled by the hand codec {@code ").append(handCodec(c.transform)).append("}.\n");
             }
         }
         doc.append('\n');
@@ -220,8 +220,13 @@ final class ComponentDocs {
                 .append("; BDS takes other strings too.");
         }
         if (f.transform != null) {
-            s.append(" Compiled by the hand transform {@code Transforms.").append(f.transform).append("}.");
+            s.append(" Compiled by the hand codec {@code ").append(handCodec(f.transform)).append("}.");
         }
         return s.toString();
+    }
+
+    /** {@code Class.method} of a hand transform's codec ({@link HandTransforms#CODECS}). */
+    private static String handCodec(String transform) {
+        return HandTransforms.CODECS.get(transform) + "." + transform;
     }
 }

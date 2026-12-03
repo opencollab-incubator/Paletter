@@ -13,7 +13,7 @@ import dev.opencollab.paletter.block.component.BlockTrait;
 import dev.opencollab.paletter.block.component.CollisionBox;
 import dev.opencollab.paletter.block.component.ScriptHooks;
 import dev.opencollab.paletter.internal.component.ComponentIndex;
-import dev.opencollab.paletter.internal.component.Transforms;
+import dev.opencollab.paletter.internal.component.HandCodecs;
 import dev.opencollab.paletter.item.CustomItem;
 import dev.opencollab.paletter.item.component.ItemComponent;
 import dev.opencollab.paletter.item.component.UseOnHook;
@@ -362,10 +362,10 @@ public final class ApiBinder {
                 if (base == null && builder instanceof CollisionBox.Entry.Builder) {
                     // the fields of a box have no default in the API: an unset one is the hand transform's, BDS's default
                     base = switch (java) {
-                        case "max" -> Transforms.BOX_MAX;
-                        case "min" -> Transforms.BOX_MIN;
-                        case "origin" -> Transforms.BOX_ORIGIN;
-                        default -> Transforms.BOX_SIZE;
+                        case "max" -> HandCodecs.BOX_MAX;
+                        case "min" -> HandCodecs.BOX_MIN;
+                        case "origin" -> HandCodecs.BOX_ORIGIN;
+                        default -> HandCodecs.BOX_SIZE;
                     };
                 }
                 float[] xyz = new float[3];

@@ -248,8 +248,8 @@ public final class Shooter implements ItemComponent {
         }
 
         /**
-         * Ammunition item description identifier. Add-on JSON {@code item}. Required. Compiled by the hand transform
-         * {@code Transforms.ammunitionItemDescriptor}.
+         * Ammunition item description identifier. Add-on JSON {@code item}. Required. Compiled by the hand codec {@code
+         * LookupCodecs.ammunitionItemDescriptor}.
          *
          * @return the value
          */

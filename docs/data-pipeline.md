@@ -655,7 +655,7 @@ generated); `capture behaviour-dump` reads that file, and a build without it fai
 read as `@minecraft/server/<version>` or `@minecraft/server_<version>` and is unverified against a real tree (none is committed): a run that
 finds no version fails and says what it found. No build has the file yet ([Recapture to-do](#recapture-to-do)).
 
-**Probes.** Values that no docs text or BDS message lists, but that a hand table of `Transforms` holds, are tried too: `fixtures.json`
+**Probes.** Values that no docs text or BDS message lists, but that a hand table of `LookupCodecs` holds, are tried too: `fixtures.json`
 `probeValues` gives a field further strings (the formatting colour names of `hover_text_color`, which no schema enum lists), and `descriptorValues` gives every block descriptor field real vanilla blocks with enum, boolean and string
 state values. They are probes, not facts: only what BDS accepts and sends is evidence. `capture spec` also keeps the ERROR and WARN lines of the content log
 in the order BDS wrote them (`content-log.raw.txt`) beside the sorted `content-log.txt`, so that a line can later be attributed

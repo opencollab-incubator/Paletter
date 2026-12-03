@@ -7,7 +7,7 @@ plugins {
 // the code generators. One command line (dev.opencollab.paletter.tools.cli.Cli): ./gradlew :tools:run --args="<command> ..."
 // See docs/data-pipeline.md.
 
-// The component API generator has its own source set: it reads only data/model (and the Transforms source), so it
+// The component API generator has its own source set: it reads only data/model, so it
 // runs without compiling paletter, whose generated sources it writes.
 val componentApi: SourceSet = sourceSets.create("componentApi")
 

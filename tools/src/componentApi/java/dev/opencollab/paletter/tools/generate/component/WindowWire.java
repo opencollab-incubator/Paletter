@@ -36,7 +36,6 @@ import java.util.TreeSet;
 import java.util.regex.Pattern;
 
 import static dev.opencollab.paletter.tools.generate.component.WireSource.NBT_MAP;
-import static dev.opencollab.paletter.tools.generate.component.WireSource.TRANSFORMS;
 import static dev.opencollab.paletter.tools.generate.component.WireSource.WIRE;
 import static dev.opencollab.paletter.tools.generate.component.WireSource.WIRE_NODE;
 import static dev.opencollab.paletter.tools.generate.component.WireValues.literal;

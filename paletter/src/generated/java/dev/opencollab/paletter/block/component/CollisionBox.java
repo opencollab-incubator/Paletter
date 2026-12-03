@@ -22,7 +22,7 @@ import org.cloudburstmc.math.vector.Vector3f;
  * BDS rejects it even with the experiments on in 26.30, 26.40, 26.50, 26.60, 1.26.70.26.
  * Not {@code @BedrockExperiment}: every bundled version takes it without the experiment.
  * Unverified: the creator docs name experiment "Holiday Creator Features", which is in no capture.
- * Compiled by the hand transform {@code Transforms.collisionBox}.
+ * Compiled by the hand codec {@code HandCodecs.collisionBox}.
  *
  * @see <a href="https://learn.microsoft.com/en-us/minecraft/creator/reference/content/blockreference/examples/blockcomponents/minecraftblock_collision_box?view=minecraft-bedrock-stable">Microsoft Learn: minecraft:collision_box</a>
  * @since 1.0.0

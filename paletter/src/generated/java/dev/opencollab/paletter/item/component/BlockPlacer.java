@@ -60,8 +60,8 @@ public final class BlockPlacer implements ItemComponent {
     }
 
     /**
-     * Defines the block that will be placed. Add-on JSON {@code block}. Required. Compiled by the hand transform
-     * {@code Transforms.blockName}.
+     * Defines the block that will be placed. Add-on JSON {@code block}. Required. Compiled by the hand codec {@code
+     * LookupCodecs.blockName}.
      *
      * @return the value
      */
@@ -73,7 +73,7 @@ public final class BlockPlacer implements ItemComponent {
      * If true, the item will be registered as the item for this block. This item will be returned by default when
      * the block is broken/picked. Note: the identifier for this item must match the block's identifier for this
      * field to be valid. Defaults to false. Add-on JSON {@code replace_block_item}. Default: <code>false</code>.
-     * Compiled by the hand transform {@code Transforms.replaceBlockItem}.
+     * Compiled by the hand codec {@code LookupCodecs.replaceBlockItem}.
      *
      * @return the value
      */

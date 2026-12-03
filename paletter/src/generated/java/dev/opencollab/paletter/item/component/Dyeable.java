@@ -35,8 +35,8 @@ public final class Dyeable implements ItemComponent {
     }
 
     /**
-     * Add-on JSON {@code default_color}. Default: <code>[255,255,255]</code>. Compiled by the hand transform {@code
-     * Transforms.rgbColor}.
+     * Add-on JSON {@code default_color}. Default: <code>[255,255,255]</code>. Compiled by the hand codec {@code
+     * LookupCodecs.rgbColor}.
      *
      * @return the value
      */
