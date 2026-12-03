@@ -83,8 +83,15 @@ public final class VanillaBehaviour {
     }
 
     /**
+     * The values {@linkplain #retain retained} for a list of served versions, one instance for every {@code Paletter} that
+     * serves them, kept softly. Guarded by itself.
+     */
+    private static final Map<List<DataVersion>, SoftReference<VanillaBehaviour>> RETAINED = new HashMap<>();
+
+    /**
      * @param served the data versions to keep the values of
-     * @return the bundled values of those versions only ({@link #retain}), loaded on the first call and then kept
+     * @return the bundled values of those versions only ({@link #retain}), loaded on the first call and then kept; the
+     * same instance for every supplier of the same versions
      */
     public static @NonNull Supplier<VanillaBehaviour> bundled(@NonNull List<DataVersion> served) {
         List<DataVersion> versions = List.copyOf(served);
@@ -95,12 +102,33 @@ public final class VanillaBehaviour {
             public VanillaBehaviour get() {
                 VanillaBehaviour data = retained;
                 if (data == null) {
-                    // Two threads may both trim on the first call: equal values, one is kept
-                    retained = data = bundled().retain(versions);
+                    retained = data = retained(versions);
                 }
                 return data;
             }
         };
+    }
+
+    /** @return the shared values of the versions ({@link #RETAINED}), trimmed again once the garbage collector cleared them */
+    static @NonNull VanillaBehaviour retained(@NonNull List<DataVersion> versions) {
+        synchronized (RETAINED) {
+            SoftReference<VanillaBehaviour> kept = RETAINED.get(versions);
+            VanillaBehaviour data = kept == null ? null : kept.get();
+            if (data == null) {
+                RETAINED.values().removeIf(reference -> reference.get() == null);
+                data = bundled().retain(versions);
+                RETAINED.put(versions, new SoftReference<>(data));
+            }
+            return data;
+        }
+    }
+
+    /** For tests: drops the bundled and retained values, as the garbage collector may. */
+    static void clear() {
+        synchronized (RETAINED) {
+            RETAINED.clear();
+            bundled = new SoftReference<>(null);
+        }
     }
 
     /**
