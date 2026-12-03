@@ -3,6 +3,7 @@ package dev.opencollab.paletter;
 import dev.opencollab.paletter.annotation.Internal;
 import dev.opencollab.paletter.internal.PaletteReportBuilder;
 import dev.opencollab.paletter.internal.block.BlockInterner;
+import dev.opencollab.paletter.behaviour.BehaviourGroup;
 import dev.opencollab.paletter.internal.behaviour.Behaviour;
 import dev.opencollab.paletter.internal.behaviour.VanillaBehaviour;
 import dev.opencollab.paletter.internal.Canonicals;
@@ -126,6 +127,8 @@ public final class Palette {
      */
     private final Map<PaletteLayer, Object> extensions = new WeakHashMap<>();
     private final Supplier<VanillaBehaviour> behaviourData;
+    /** The behaviour groups the Paletter that compiled this palette loads. */
+    private final Set<BehaviourGroup> behaviourGroups;
     private final Shapes shapes;
     private volatile Behaviour behaviour;
     /**
@@ -154,12 +157,14 @@ public final class Palette {
 
     Palette(VanillaData data, List<PaletteLayer> layers, BlockRegistry blocks, ItemRegistry items,
             CreativeLayout creativeLayout, CreativeContent creative, PaletteReportBuilder report, CreativeOrdering ordering,
-            VanillaContent.ExperimentGating gating, Supplier<VanillaBehaviour> behaviourData, Shapes shapes, @Nullable Palette parent) {
+            VanillaContent.ExperimentGating gating, Supplier<VanillaBehaviour> behaviourData, Set<BehaviourGroup> behaviourGroups, Shapes shapes,
+            @Nullable Palette parent) {
         this.parent = parent;
         this.newestVersion = blocks.canonical().root().version().equals(data.version().toString());
         this.parentCanonicalSize = parent == null ? 0 : parent.blocks.canonical().size();
         this.parentSize = parent == null ? 0 : parent.blocks.size();
         this.behaviourData = behaviourData;
+        this.behaviourGroups = behaviourGroups;
         this.shapes = shapes;
         this.gating = gating;
         this.data = data;
@@ -216,6 +221,10 @@ public final class Palette {
         return behaviourData;
     }
 
+    Set<BehaviourGroup> behaviourGroups() {
+        return behaviourGroups;
+    }
+
     /**
      * @return true if a stack of this palette's creative layout, or the icon of a group, is an item or a block state with one
      *         of these identifiers
@@ -269,7 +278,7 @@ public final class Palette {
     private synchronized Behaviour buildBehaviour() {
         Behaviour result = behaviour;
         if (result == null) {
-            behaviour = result = Behaviour.of(this, behaviourData, parent == null ? null : parent.behaviour());
+            behaviour = result = Behaviour.of(this, behaviourData, behaviourGroups, parent == null ? null : parent.behaviour());
         }
         return result;
     }
@@ -1317,6 +1326,10 @@ public final class Palette {
         }
         try {
             Palette extended = PaletteCompiler.extend(this, layer);
+            if (!behaviourGroups.isEmpty()) {
+                // The values of the states and items the layer adds, of the groups the Paletter loads: none is built on a lookup
+                extended.behaviour().loadAll();
+            }
             synchronized (extensions) {
                 extensions.put(layer, new WeakReference<>(extended));
             }

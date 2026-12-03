@@ -391,8 +391,10 @@ String why = palette.resolve(state).behaviour().explain(BlockBehaviour.FRICTION)
 - Custom blocks and items answer from their components (`Friction`, `LightEmission`, `CollisionBox`, `MaxStackSize`, ...);
   a key without its component gets the BDS default measured by the behaviour probe.
 - Shapes are those of one state; shapes that depend on neighbours or position (plant offsets) are up to you.
-- `behaviour(false)` on the builder switches values off: nothing is loaded, resolutions work, `get`, `getOrElse`, `has`
-  and `explain` throw `IllegalStateException`.
+- `behaviour(BehaviourGroup...)` on the builder loads only those groups of keys (`SHAPES`, `MOVEMENT`, `MINING`, ...; every
+  group by default), built when a palette compiles: a key of another group throws `IllegalStateException` naming the
+  group. `behaviour(false)` switches values off: nothing is loaded, resolutions work, `get`, `getOrElse`, `has` and
+  `explain` throw `IllegalStateException`.
 - The vanilla values are generated code in the library, not part of the `PaletteDataSource`: a custom data source gets
   the bundled values of the same version (by name, else the newest older one by protocol) and cannot bring its own. A
   state of such a palette gets a bundled block's values when it has the same properties and each value is one the bundled

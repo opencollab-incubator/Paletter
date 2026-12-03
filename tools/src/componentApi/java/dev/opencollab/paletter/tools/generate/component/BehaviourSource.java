@@ -13,6 +13,7 @@ import com.palantir.javapoet.TypeName;
 import com.palantir.javapoet.TypeSpec;
 import com.palantir.javapoet.TypeVariableName;
 import com.palantir.javapoet.WildcardTypeName;
+import dev.opencollab.paletter.tools.generate.component.BehaviourKeys.Group;
 import dev.opencollab.paletter.tools.generate.component.BehaviourKeys.Hand;
 import dev.opencollab.paletter.tools.generate.component.BehaviourKeys.Key;
 import dev.opencollab.paletter.tools.generate.component.BehaviourKeys.Leaf;
@@ -28,8 +29,8 @@ import java.util.Map;
 import java.util.TreeMap;
 
 /**
- * Writes the behaviour keys of {@link BehaviourKeys}: the public constants ({@code BlockBehaviour}, {@code ItemBehaviour})
- * and the internal {@code WireRules}, which read a key's value from the component data of a block state or item.
+ * Writes the behaviour keys of {@link BehaviourKeys}: the public constants ({@code BlockBehaviour}, {@code ItemBehaviour}),
+ * their groups ({@code BehaviourGroup}: the groups that have keys, in the order of {@link Group}) and the internal {@code WireRules}, which read a key's value from the component data of a block state or item.
  * <p>
  * A {@link Leaf} key is read from its wire leaf by the rule {@code mappings.json} inferred from the add-on field onto
  * that leaf, in every protocol window (the windows must agree: the reader has no protocol). Generation fails when the
@@ -55,6 +56,7 @@ final class BehaviourSource {
     static final double PROBE_TOLERANCE = 0.002;
 
     private static final ClassName BEHAVIOUR_KEY = ClassName.get(API_PKG, "BehaviourKey");
+    private static final ClassName BEHAVIOUR_GROUP = ClassName.get(API_PKG, "BehaviourGroup");
     private static final ClassName PROPERTIES = ClassName.get("dev.opencollab.paletter.property", "Properties");
     private static final ClassName NBT_MAP = ClassName.get("org.cloudburstmc.nbt", "NbtMap");
     private static final ClassName SHAPE_RULES = ClassName.get(INTERNAL_PKG, "ShapeRules");
@@ -95,6 +97,7 @@ final class BehaviourSource {
             String name = constantsClass(owner);
             files.put(API_PKG.replace('.', '/') + "/" + name + ".java", file(API_PKG, constants(owner, keys)));
         }
+        files.put(API_PKG.replace('.', '/') + "/BehaviourGroup.java", file(API_PKG, groups(keys)));
         files.put(INTERNAL_PKG.replace('.', '/') + "/WireRules.java", file(INTERNAL_PKG, wireRules(keys, mappings, probe, probeReference)));
         return files;
     }
@@ -143,9 +146,10 @@ final class BehaviourSource {
         for (Key key : keys) {
             // the ordinal is the position among every key, block and item ones alike
             CodeBlock initializer = key.type().equals("Float") || key.type().equals("Integer") || key.type().equals("Boolean")
-                ? CodeBlock.of("new $T<>($S, $T.Owner.$L, $L)", keyClass(key), key.name(), BEHAVIOUR_KEY, owner.name(), all.indexOf(key))
-                : CodeBlock.of("new $T<>($S, $T.Owner.$L, $L, $T.class)", ClassName.get(API_PKG, "ObjectKey"), key.name(), BEHAVIOUR_KEY,
-                    owner.name(), all.indexOf(key), type(key));
+                ? CodeBlock.of("new $T<>($S, $T.Owner.$L, $L, $T.$L)", keyClass(key), key.name(), BEHAVIOUR_KEY, owner.name(), all.indexOf(key),
+                    BEHAVIOUR_GROUP, key.group().name())
+                : CodeBlock.of("new $T<>($S, $T.Owner.$L, $L, $T.$L, $T.class)", ClassName.get(API_PKG, "ObjectKey"), key.name(), BEHAVIOUR_KEY,
+                    owner.name(), all.indexOf(key), BEHAVIOUR_GROUP, key.group().name(), type(key));
             FieldSpec.Builder field = FieldSpec.builder(keyType(key, owner), constant(key), Modifier.PUBLIC, Modifier.STATIC, Modifier.FINAL)
                 .initializer(initializer);
             String doc = doc(key);
@@ -171,6 +175,35 @@ final class BehaviourSource {
             .beginControlFlow("if (key.name().equals(name))").addStatement("return key").endControlFlow()
             .endControlFlow()
             .addStatement("return null").build());
+        return type.build();
+    }
+
+    // ---- BehaviourGroup ------------------------------------------------------------------------------------------------
+
+    private static TypeSpec groups(List<Key> keys) {
+        TypeSpec.Builder type = TypeSpec.enumBuilder("BehaviourGroup").addModifiers(Modifier.PUBLIC)
+            .addJavadoc("""
+                The groups of behaviour keys a {@code Paletter} loads: {@code Paletter.Builder#behaviour(BehaviourGroup...)} names them,
+                and every group by default. A Paletter builds the values of the groups it loads when it compiles a palette, and only
+                those: reading a key of another group throws {@link IllegalStateException}. Each key is in one group
+                ({@link BehaviourKey#group()}).
+
+                @since 1.0.0
+                """);
+        for (Group group : Group.values()) {
+            List<Key> members = keys.stream().filter(k -> k.group() == group).toList();
+            if (members.isEmpty()) {
+                continue;
+            }
+            CodeBlock.Builder doc = CodeBlock.builder().add("$L\n<p>\nKeys: ", group.doc);
+            for (int i = 0; i < members.size(); i++) {
+                Key key = members.get(i);
+                // One key per line: javapoet does not prefix the lines it wraps inside Javadoc
+                doc.add(i == 0 ? "" : i == members.size() - 1 ? "\nand " : ",\n")
+                    .add("{@link $T#$L}", ClassName.get(API_PKG, constantsClass(key.owner())), constant(key));
+            }
+            type.addEnumConstant(group.name(), TypeSpec.anonymousClassBuilder("").addJavadoc(doc.add(".\n").build()).build());
+        }
         return type.build();
     }
 

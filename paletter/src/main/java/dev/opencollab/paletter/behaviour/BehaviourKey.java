@@ -33,12 +33,14 @@ public abstract sealed class BehaviourKey<T> permits FloatKey, IntKey, BooleanKe
     private final Owner owner;
     private final Class<T> type;
     private final int ordinal;
+    private final BehaviourGroup group;
 
-    BehaviourKey(String name, Owner owner, Class<T> type, int ordinal) {
+    BehaviourKey(String name, Owner owner, Class<T> type, int ordinal, BehaviourGroup group) {
         this.name = Objects.requireNonNull(name);
         this.owner = Objects.requireNonNull(owner);
         this.type = Objects.requireNonNull(type);
         this.ordinal = ordinal;
+        this.group = Objects.requireNonNull(group);
     }
 
     /**
@@ -69,6 +71,16 @@ public abstract sealed class BehaviourKey<T> permits FloatKey, IntKey, BooleanKe
      */
     public @NonNull Class<T> type() {
         return type;
+    }
+
+    /**
+     * The group the key is loaded with ({@code Paletter.Builder#behaviour(BehaviourGroup...)}).
+     *
+     * @return the group of the key
+     * @since 1.0.0
+     */
+    public @NonNull BehaviourGroup group() {
+        return group;
     }
 
     /**

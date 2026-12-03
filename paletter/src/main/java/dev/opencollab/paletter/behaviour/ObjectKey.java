@@ -9,7 +9,7 @@ package dev.opencollab.paletter.behaviour;
  * @since 1.0.0
  */
 public final class ObjectKey<O, T> extends BehaviourKey<T> {
-    ObjectKey(String name, Owner owner, int ordinal, Class<T> type) {
-        super(name, owner, type, ordinal);
+    ObjectKey(String name, Owner owner, int ordinal, BehaviourGroup group, Class<T> type) {
+        super(name, owner, type, ordinal, group);
     }
 }

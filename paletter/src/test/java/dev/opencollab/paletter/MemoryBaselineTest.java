@@ -38,8 +38,13 @@ import static org.junit.jupiter.api.Assertions.fail;
  * The limits are above the measured values, which are noted beside them; raise one only for a reason, and say so in the commit.
  */
 class MemoryBaselineTest {
-    /** A session layer of two blocks and three properties: no creative placement, so the creative content is the parent's. Measured 53,056 bytes (50,984 before build() compiled the palettes with everything loaded), the same in every run. */
-    private static final long MAX_EXTEND_BYTES = 56_000;
+    /**
+     * A session layer of two blocks and three properties: no creative placement, so the creative content is the parent's.
+     * Measured 57,048 bytes since extend() builds the behaviour columns of the layer's own states and items (53,024 before,
+     * when they were built on the first lookup; 50,984 before build() compiled the palettes with everything loaded), the
+     * same in every run.
+     */
+    private static final long MAX_EXTEND_BYTES = 62_000;
     /** A layer with an item and a block in creative: the creative content is compiled again. Measured 300,656 bytes (299,208 before), the same in every run. */
     private static final long MAX_EXTEND_WITH_CREATIVE_BYTES = 330_000;
     /**

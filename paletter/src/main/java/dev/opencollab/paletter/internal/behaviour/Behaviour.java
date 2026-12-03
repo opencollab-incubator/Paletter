@@ -4,6 +4,7 @@ import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import dev.opencollab.paletter.Palette;
 import dev.opencollab.paletter.annotation.Internal;
+import dev.opencollab.paletter.behaviour.BehaviourGroup;
 import dev.opencollab.paletter.behaviour.BehaviourKey;
 import dev.opencollab.paletter.behaviour.BlockBehaviour;
 import dev.opencollab.paletter.behaviour.BlockValues;
@@ -18,8 +19,10 @@ import dev.opencollab.paletter.item.RegisteredItem;
 import dev.opencollab.paletter.property.Properties;
 import org.cloudburstmc.nbt.NbtMap;
 
+import java.util.EnumSet;
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 import java.util.function.Supplier;
 
 /**
@@ -37,8 +40,9 @@ import java.util.function.Supplier;
  * 0.6, {@code minecraft:collision_box} in pixels is a {@code BlockShape} in blocks. A custom block or item without the
  * component gets BDS's default for the key, if it is known; else there is no value ({@link Provenance#unknownDefault()}).
  * <p>
- * Values are kept in dense columns, one per key ({@link BehaviourKey#ordinal()}), built the first time a key is asked
- * for. The handles ({@link BlockValues}, {@link ItemValues}) are a behaviour and a position in its columns. A palette
+ * Values are kept in dense columns, one per key ({@link BehaviourKey#ordinal()}), of the {@link BehaviourGroup groups} the
+ * {@code Paletter} loads only: {@link #loadAll} builds them when a palette is compiled (else the first time a key is asked
+ * for), and a key of another group throws. The handles ({@link BlockValues}, {@link ItemValues}) are a behaviour and a position in its columns. A palette
  * that extends another one ({@link Palette#extend}) has the other one's states first: their handles and columns are the
  * other palette's (their values are the same), and only the states the layers added have columns here. A {@link Provenance} is only built by {@link #provenance} and {@link #explain}.
  */
@@ -54,6 +58,8 @@ public final class Behaviour {
      * (the generated classes are not even loaded).
      */
     private final Supplier<VanillaBehaviour> data;
+    /** The groups whose keys have values: the others throw, and are never built. */
+    private final Set<BehaviourGroup> groups;
     /** The vanilla values of the palette's version, found on first use: a {@link VanillaVersion} or {@link #NONE}. */
     private volatile @Nullable Object version;
     private static final Object NONE = new Object();
@@ -77,9 +83,10 @@ public final class Behaviour {
     private final @Nullable ItemValues[] itemHandles;
     private final @Nullable Column[] itemColumns = new Column[KEYS];
 
-    private Behaviour(Palette palette, Supplier<VanillaBehaviour> data, @Nullable Behaviour parent) {
+    private Behaviour(Palette palette, Supplier<VanillaBehaviour> data, Set<BehaviourGroup> groups, @Nullable Behaviour parent) {
         this.palette = palette;
         this.data = data;
+        this.groups = groups;
         this.blocks = palette.blocks();
         boolean extending = parent != null && blocks.extendsStatesOf(parent.blocks);
         this.parent = extending ? parent : null;
@@ -98,15 +105,17 @@ public final class Behaviour {
      */
     public static @NonNull Behaviour of(@NonNull Palette palette, @NonNull VanillaBehaviour data, @Nullable Behaviour parent) {
         Objects.requireNonNull(data);
-        return of(palette, () -> data, parent);
+        return of(palette, () -> data, EnumSet.allOf(BehaviourGroup.class), parent);
     }
 
     /**
      * @param data the vanilla values, asked for the first time a column or a provenance needs them
+     * @param groups the groups whose keys have values
      * @param parent the behaviour of the palette this one extends (its block states come first in this one), or null
      */
-    public static @NonNull Behaviour of(@NonNull Palette palette, @NonNull Supplier<VanillaBehaviour> data, @Nullable Behaviour parent) {
-        return new Behaviour(Objects.requireNonNull(palette), Objects.requireNonNull(data), parent);
+    public static @NonNull Behaviour of(@NonNull Palette palette, @NonNull Supplier<VanillaBehaviour> data, @NonNull Set<BehaviourGroup> groups,
+                                        @Nullable Behaviour parent) {
+        return new Behaviour(Objects.requireNonNull(palette), Objects.requireNonNull(data), Set.copyOf(groups), parent);
     }
 
     // ---- Handles and columns ----
@@ -190,28 +199,33 @@ public final class Behaviour {
     }
 
     /**
-     * Reads the vanilla values and builds every block and item column now, instead of on the first lookup of each key.
-     * Called for the palettes a {@code Paletter} compiles (not with {@code behaviour(false)}).
+     * Reads the vanilla values and builds the block and item column of every key of the loaded groups now, instead of on
+     * the first lookup of each key. Called for the palettes a {@code Paletter} compiles and their extensions (not with
+     * {@code behaviour(false)}).
      */
     public void loadAll() {
         data.get();
         for (BehaviourKey<?> key : BlockBehaviour.keys()) {
-            blockColumn(key);
+            if (groups.contains(key.group())) {
+                blockColumn(key);
+            }
         }
         for (BehaviourKey<?> key : ItemBehaviour.keys()) {
-            itemColumn(key);
+            if (groups.contains(key.group())) {
+                itemColumn(key);
+            }
         }
     }
 
-    /** For tests: whether every column is built. */
+    /** For tests: whether the column of every key of the loaded groups is built, and no other. */
     public boolean loaded() {
         for (BehaviourKey<?> key : BlockBehaviour.keys()) {
-            if (blockColumns[key.ordinal()] == null) {
+            if ((blockColumns[key.ordinal()] != null) != groups.contains(key.group())) {
                 return false;
             }
         }
         for (BehaviourKey<?> key : ItemBehaviour.keys()) {
-            if (itemColumns[key.ordinal()] == null) {
+            if ((itemColumns[key.ordinal()] != null) != groups.contains(key.group())) {
                 return false;
             }
         }
@@ -220,7 +234,6 @@ public final class Behaviour {
 
     private synchronized Column buildBlocks(BehaviourKey<?> key) {
         require(key, BehaviourKey.Owner.BLOCK);
-        // Throws here, for every key alike, when the Paletter has no behaviour values (Builder#behaviour(false))
         data.get();
         Column column = blockColumns[key.ordinal()];
         if (column == null) {
@@ -555,9 +568,20 @@ public final class Behaviour {
         };
     }
 
-    private static void require(BehaviourKey<?> key, BehaviourKey.Owner owner) {
+    /**
+     * @throws IllegalArgumentException if the key is not one of the owner
+     * @throws IllegalStateException if the key's group is not loaded: nothing is read or built for it
+     */
+    private void require(BehaviourKey<?> key, BehaviourKey.Owner owner) {
         if (key.owner() != owner) {
             throw new IllegalArgumentException(key + " is not a " + owner.name().toLowerCase(java.util.Locale.ROOT) + " key");
+        }
+        if (groups.isEmpty()) {
+            throw new IllegalStateException("Behaviour values are switched off for this Paletter (Paletter.Builder#behaviour(false))");
+        }
+        if (!groups.contains(key.group())) {
+            throw new IllegalStateException(key + " is in the behaviour group " + key.group() + ", which this Paletter does not load (it loads "
+                + groups.stream().sorted().toList() + "): add " + key.group() + " to Paletter.Builder#behaviour(BehaviourGroup...)");
         }
     }
 }

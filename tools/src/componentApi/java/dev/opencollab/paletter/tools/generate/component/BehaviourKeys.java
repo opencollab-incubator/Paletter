@@ -34,6 +34,29 @@ public final class BehaviourKeys {
         ITEM
     }
 
+    /**
+     * The groups a consumer loads keys by ({@code Paletter.Builder#behaviour(BehaviourGroup...)}): each key is in one, and a
+     * Paletter builds the values of the groups it loads only. Generated as the enum {@code BehaviourGroup}, in this order.
+     */
+    public enum Group {
+        SHAPES("The collision and outline shapes of block states."),
+        MOVEMENT("How entities and liquids move through blocks: friction, solidity, climbing and the water flags."),
+        MINING("Breaking blocks: destroy time, explosion resistance and whether the correct tool is needed for drops."),
+        LIGHT("The light blocks emit, dampen and let through."),
+        MAP("The map colour of block states and its biome tint."),
+        ITEM("The basic properties of item types: stack size, durability and bundle weight."),
+        FOOD("What eating food items does."),
+        ITEM_USE("Using items: use duration and animation, and cooldowns."),
+        MISC("Everything else: fire, pistons, snow and rain, vibrations and composting.");
+
+        /** The Javadoc of the constant. */
+        public final String doc;
+
+        Group(String doc) {
+            this.doc = doc;
+        }
+    }
+
     /** How a key's value is made from its sources' values. */
     public enum Conversion {
         /** The value as BDS gives it (the first source with a value). */
@@ -59,8 +82,9 @@ public final class BehaviourKeys {
      * @param doc the Javadoc of the constant, or empty
      * @param sources the BDS properties the key is, strongest first (see the class)
      * @param wire how custom content sets the key, or null if no component does
+     * @param group the group a consumer loads the key with
      */
-    public record Key(Owner owner, String name, String type, String doc, List<String> sources, Conversion conversion, Wire wire) {
+    public record Key(Owner owner, String name, String type, String doc, List<String> sources, Conversion conversion, Wire wire, Group group) {
         /** @return the sources with the prefix (e.g. {@code SAPI:}), without it, strongest first */
         public List<String> sources(String prefix) {
             return sources.stream().filter(source -> source.startsWith(prefix)).map(source -> source.substring(prefix.length())).toList();
@@ -114,79 +138,79 @@ public final class BehaviourKeys {
 
     /** Every key, in the order of {@code keys()}. */
     public static final List<Key> KEYS = List.of(
-        block("destroy_time", "Float", "Destroy time (\"hardness\") in seconds with bare hands before tool and effect factors; -1 for unbreakable blocks.",
+        block(Group.MINING, "destroy_time", "Float", "Destroy time (\"hardness\") in seconds with bare hands before tool and effect factors; -1 for unbreakable blocks.",
             List.of("NATIVE:BlockComponentDirectData.mDestroySpeed"),
             new Leaf("minecraft:destructible_by_mining", "seconds_to_destroy")),
-        block("explosion_resistance", "Float", "", List.of("NATIVE:BlockComponentDirectData.mExplosionResistance"), null),
-        block("friction", "Float", "Friction of an entity standing on the block: 0.6 for most blocks, 0.98 ice, 0.989 blue ice.",
+        block(Group.MINING, "explosion_resistance", "Float", "", List.of("NATIVE:BlockComponentDirectData.mExplosionResistance"), null),
+        block(Group.MOVEMENT, "friction", "Float", "Friction of an entity standing on the block: 0.6 for most blocks, 0.98 ice, 0.989 blue ice.",
             List.of("NATIVE:BlockComponentDirectData.mFriction"), new Leaf("minecraft:friction", "")),
-        block("solid", "Boolean", "Whether the block is solid and impassable ({@code Block.isSolid}: BDS's cached {@code Block::_isSolid()}).",
+        block(Group.MOVEMENT, "solid", "Boolean", "Whether the block is solid and impassable ({@code Block.isSolid}: BDS's cached {@code Block::_isSolid()}).",
             List.of("SAPI:Block.isSolid"), null),
-        block("collision_shape", "BlockShape", "The boxes entities collide with, without neighbours or position offsets (see {@link BlockShape}).",
+        block(Group.SHAPES, "collision_shape", "BlockShape", "The boxes entities collide with, without neighbours or position offsets (see {@link BlockShape}).",
             List.of("PROBE:doors", "NATIVE:BlockType.getCollisionShape"),
             new Hand("collisionShape", List.of("minecraft:collision_box", "minecraft:transformation"))),
-        block("outline_shape", "BlockShape", "The selection outline, one box, without the random offset some plants have.",
+        block(Group.SHAPES, "outline_shape", "BlockShape", "The selection outline, one box, without the random offset some plants have.",
             List.of("NATIVE:BlockType.getOutline"), new Hand("outlineShape", List.of("minecraft:selection_box", "minecraft:transformation"))),
-        block("light_emission", "Integer", "", List.of("NATIVE:BlockComponentDirectData.mLightEmission"),
+        block(Group.LIGHT, "light_emission", "Integer", "", List.of("NATIVE:BlockComponentDirectData.mLightEmission"),
             new Leaf("minecraft:light_emission", "")),
-        block("light_dampening", "Integer", "", List.of("NATIVE:BlockComponentDirectData.mLight"),
+        block(Group.LIGHT, "light_dampening", "Integer", "", List.of("NATIVE:BlockComponentDirectData.mLight"),
             new Leaf("minecraft:light_dampening", "")),
-        block("can_contain_liquid", "Boolean", "Whether water can share the block (waterlogging).",
+        block(Group.MOVEMENT, "can_contain_liquid", "Boolean", "Whether water can share the block (waterlogging).",
             List.of("SAPI:BlockPermutation.canContainLiquid(Water)"), null),
-        block("liquid_blocking", "Boolean", "Whether the block stops flowing water.",
+        block(Group.MOVEMENT, "liquid_blocking", "Boolean", "Whether the block stops flowing water.",
             List.of("SAPI:BlockPermutation.isLiquidBlocking(Water)"), null),
-        block("destroyed_by_liquid", "Boolean", "Whether flowing water destroys the block (without dropping it).",
+        block(Group.MOVEMENT, "destroyed_by_liquid", "Boolean", "Whether flowing water destroys the block (without dropping it).",
             List.of("SAPI:BlockPermutation.canBeDestroyedByLiquidSpread(Water)"), null),
-        block("liquid_spread_causes_spawn", "Boolean", "Whether flowing water breaks the block and it drops as an item.",
+        block(Group.MOVEMENT, "liquid_spread_causes_spawn", "Boolean", "Whether flowing water breaks the block and it drops as an item.",
             List.of("SAPI:BlockPermutation.liquidSpreadCausesSpawn(Water)"), null),
-        block("liquid_flow_directions", "Integer", "The directions water can flow into the block from: bit 0 down, 1 up, 2 north, 3 south, "
+        block(Group.MOVEMENT, "liquid_flow_directions", "Integer", "The directions water can flow into the block from: bit 0 down, 1 up, 2 north, 3 south, "
             + "4 west, 5 east.", List.of("SAPI:Block.liquidCanFlowFromDirection(Water,{direction})"), Conversion.DIRECTION_BITS, null),
-        block("requires_correct_tool", "Boolean", "", List.of("NATIVE:BlockType.mRequiresCorrectToolForDrops"), null),
-        block("map_color", "Integer", "The base map colour as {@code 0xRRGGBBAA}, before any biome tint ({@link #TINT_METHOD}); the tinted colour "
+        block(Group.MINING, "requires_correct_tool", "Boolean", "", List.of("NATIVE:BlockType.mRequiresCorrectToolForDrops"), null),
+        block(Group.MAP, "map_color", "Integer", "The base map colour as {@code 0xRRGGBBAA}, before any biome tint ({@link #TINT_METHOD}); the tinted colour "
             + "depends on the biome and is no property of the state.",
             List.of("SAPI:BlockMapColorComponent.color", "SAPI:Block.getMapColor"), Conversion.RGBA, null),
-        block("tint_method", "String", "Biome tint of the map colour and texture, e.g. {@code None}, {@code Grass}, {@code DefaultFoliage}.",
+        block(Group.MAP, "tint_method", "String", "Biome tint of the map colour and texture, e.g. {@code None}, {@code Grass}, {@code DefaultFoliage}.",
             List.of("SAPI:BlockMapColorComponent.tintMethod"), null),
-        block("flame_odds", "Integer", "Chance modifier of catching fire.", List.of("NATIVE:BlockComponentDirectData.mFlameOdds"), null),
-        block("burn_odds", "Integer", "Chance modifier of burning away.", List.of("NATIVE:BlockComponentDirectData.mBurnOdds"), null),
-        block("translucency", "Float", "", List.of("NATIVE:BlockType.mTranslucency"), null),
-        block("thickness", "Float", "", List.of("NATIVE:BlockType.mThickness"), null),
-        block("climbable", "Boolean", "Whether an entity that can climb ({@code minecraft:can_climb}) climbs in the block, like in a ladder: "
+        block(Group.MISC, "flame_odds", "Integer", "Chance modifier of catching fire.", List.of("NATIVE:BlockComponentDirectData.mFlameOdds"), null),
+        block(Group.MISC, "burn_odds", "Integer", "Chance modifier of burning away.", List.of("NATIVE:BlockComponentDirectData.mBurnOdds"), null),
+        block(Group.LIGHT, "translucency", "Float", "", List.of("NATIVE:BlockType.mTranslucency"), null),
+        block(Group.MISC, "thickness", "Float", "", List.of("NATIVE:BlockType.mThickness"), null),
+        block(Group.MOVEMENT, "climbable", "Boolean", "Whether an entity that can climb ({@code minecraft:can_climb}) climbs in the block, like in a ladder: "
             + "{@code BlockProperty::Climbable} of the block type, measured with {@code Entity.isClimbing}. No add-on component sets it.",
             List.of("PROBE:climbing", "NATIVE:BlockType.mProperties.Climbable"), null),
-        block("movement_type", "String", "What a piston does with the block: {@code Push}, {@code PushPull}, {@code Popped} or {@code Immovable}.",
+        block(Group.MISC, "movement_type", "String", "What a piston does with the block: {@code Push}, {@code PushPull}, {@code Popped} or {@code Immovable}.",
             List.of("SAPI:BlockMovableComponent.movementType"), null),
-        block("sticky_type", "String", "Whether the block pulls its neighbours along when moved ({@code Same}, as slime and honey) or not ({@code None}).",
+        block(Group.MISC, "sticky_type", "String", "Whether the block pulls its neighbours along when moved ({@code Same}, as slime and honey) or not ({@code None}).",
             List.of("SAPI:BlockMovableComponent.stickyType"), null),
-        block("accumulates_snow", "Boolean", "", List.of("SAPI:BlockPrecipitationInteractionsComponent.accumulatesSnow"), null),
-        block("snow_loggable", "Boolean", "Whether snow can share the block.", List.of("SAPI:BlockPrecipitationInteractionsComponent.isSnowLoggable"), null),
-        block("obstructs_rain", "Boolean", "", List.of("SAPI:BlockPrecipitationInteractionsComponent.obstructsRain"), null),
-        block("dampens_vibrations", "Boolean", "Whether the block dampens vibrations (wool).",
+        block(Group.MISC, "accumulates_snow", "Boolean", "", List.of("SAPI:BlockPrecipitationInteractionsComponent.accumulatesSnow"), null),
+        block(Group.MISC, "snow_loggable", "Boolean", "Whether snow can share the block.", List.of("SAPI:BlockPrecipitationInteractionsComponent.isSnowLoggable"), null),
+        block(Group.MISC, "obstructs_rain", "Boolean", "", List.of("SAPI:BlockPrecipitationInteractionsComponent.obstructsRain"), null),
+        block(Group.MISC, "dampens_vibrations", "Boolean", "Whether the block dampens vibrations (wool).",
             List.of("SAPI:BlockVibrationPropertiesComponent.getCanDampenVibrations"), null),
-        block("occludes_vibrations", "Boolean", "Whether the block stops vibrations passing through it.",
+        block(Group.MISC, "occludes_vibrations", "Boolean", "Whether the block stops vibrations passing through it.",
             List.of("SAPI:BlockVibrationPropertiesComponent.getCanOccludeVibrations"), null),
 
-        item("max_stack_size", "Integer", "", List.of("SAPI:ItemStack.maxAmount"),
+        item(Group.ITEM, "max_stack_size", "Integer", "", List.of("SAPI:ItemStack.maxAmount"),
             new Leaf("minecraft:max_stack_size", "value", "item_properties.max_stack_size")),
-        item("max_damage", "Integer", "Durability; 0 for items that take no damage.",
+        item(Group.ITEM, "max_damage", "Integer", "Durability; 0 for items that take no damage.",
             List.of("SAPI:ItemDurabilityComponent.maxDurability"), Conversion.ABSENT_ZERO,
             new Leaf("minecraft:durability", "max_durability")),
-        item("use_duration", "Integer", "Ticks of using the item (eating, drinking, ...). Known for component based items (from what BDS sends); null for\n"
+        item(Group.ITEM_USE, "use_duration", "Integer", "Ticks of using the item (eating, drinking, ...). Known for component based items (from what BDS sends); null for\n"
             + "items whose use is native code (bow, trident, potion) until the native capture exists.",
             List.of("NATIVE:Item.mMaxUseDuration"), new Leaf("minecraft:use_modifiers", "use_duration", "item_properties.use_duration")),
-        item("use_animation", "Integer", "The use animation id BDS sends ({@code item_properties.use_animation}: 1 eat, 2 drink, 6 spear, ...).",
+        item(Group.ITEM_USE, "use_animation", "Integer", "The use animation id BDS sends ({@code item_properties.use_animation}: 1 eat, 2 drink, 6 spear, ...).",
             List.of("NATIVE:Item.mUseAnim"), new Leaf("minecraft:use_animation", "value", "item_properties.use_animation")),
-        item("weight", "Integer", "How much of a bundle one item fills, in 64ths.", List.of("SAPI:ItemStack.weight"), null),
-        item("nutrition", "Integer", "Hunger points eating the item restores. The Script API has it only for component based food.",
+        item(Group.ITEM, "weight", "Integer", "How much of a bundle one item fills, in 64ths.", List.of("SAPI:ItemStack.weight"), null),
+        item(Group.FOOD, "nutrition", "Integer", "Hunger points eating the item restores. The Script API has it only for component based food.",
             List.of("SAPI:ItemFoodComponent.nutrition"), null),
-        item("saturation_modifier", "Float", "The saturation modifier of food. The Script API has it only for component based food.",
+        item(Group.FOOD, "saturation_modifier", "Float", "The saturation modifier of food. The Script API has it only for component based food.",
             List.of("SAPI:ItemFoodComponent.saturationModifier"), null),
-        item("can_always_eat", "Boolean", "Whether the food can be eaten when not hungry. The Script API has it only for component based food.",
+        item(Group.FOOD, "can_always_eat", "Boolean", "Whether the food can be eaten when not hungry. The Script API has it only for component based food.",
             List.of("SAPI:ItemFoodComponent.canAlwaysEat"), null),
-        item("cooldown_category", "String", "The cooldown category the item shares its cooldown with, e.g. {@code minecraft:ender_pearl}.",
+        item(Group.ITEM_USE, "cooldown_category", "String", "The cooldown category the item shares its cooldown with, e.g. {@code minecraft:ender_pearl}.",
             List.of("SAPI:ItemCooldownComponent.cooldownCategory"), null),
-        item("cooldown_ticks", "Integer", "Ticks of cooldown after using the item.", List.of("SAPI:ItemCooldownComponent.cooldownTicks"), null),
-        item("compost_chance", "Integer", "Chance in percent that the item adds a layer to a composter; null if it cannot be composted.",
+        item(Group.ITEM_USE, "cooldown_ticks", "Integer", "Ticks of cooldown after using the item.", List.of("SAPI:ItemCooldownComponent.cooldownTicks"), null),
+        item(Group.MISC, "compost_chance", "Integer", "Chance in percent that the item adds a layer to a composter; null if it cannot be composted.",
             List.of("SAPI:ItemCompostableComponent.compostingChance"), null));
 
     /**
@@ -234,20 +258,20 @@ public final class BehaviourKeys {
         return DIRECTIONS.stream().map(direction -> property.replace("{direction}", direction)).toList();
     }
 
-    private static Key block(String name, String type, String doc, List<String> sources, Wire wire) {
-        return new Key(Owner.BLOCK, name, type, doc, sources, Conversion.NONE, wire);
+    private static Key block(Group group, String name, String type, String doc, List<String> sources, Wire wire) {
+        return new Key(Owner.BLOCK, name, type, doc, sources, Conversion.NONE, wire, group);
     }
 
-    private static Key block(String name, String type, String doc, List<String> sources, Conversion conversion, Wire wire) {
-        return new Key(Owner.BLOCK, name, type, doc, sources, conversion, wire);
+    private static Key block(Group group, String name, String type, String doc, List<String> sources, Conversion conversion, Wire wire) {
+        return new Key(Owner.BLOCK, name, type, doc, sources, conversion, wire, group);
     }
 
-    private static Key item(String name, String type, String doc, List<String> sources, Wire wire) {
-        return new Key(Owner.ITEM, name, type, doc, sources, Conversion.NONE, wire);
+    private static Key item(Group group, String name, String type, String doc, List<String> sources, Wire wire) {
+        return new Key(Owner.ITEM, name, type, doc, sources, Conversion.NONE, wire, group);
     }
 
-    private static Key item(String name, String type, String doc, List<String> sources, Conversion conversion, Wire wire) {
-        return new Key(Owner.ITEM, name, type, doc, sources, conversion, wire);
+    private static Key item(Group group, String name, String type, String doc, List<String> sources, Conversion conversion, Wire wire) {
+        return new Key(Owner.ITEM, name, type, doc, sources, conversion, wire, group);
     }
 
     private static Map<String, String> ignored(String... pairs) {

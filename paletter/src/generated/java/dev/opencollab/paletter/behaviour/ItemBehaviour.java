@@ -19,7 +19,7 @@ public final class ItemBehaviour {
      * <p>
      * Custom items set it with {@code minecraft:max_stack_size}.
      */
-    public static final IntKey<ItemValues> MAX_STACK_SIZE = new IntKey<>("max_stack_size", BehaviourKey.Owner.ITEM, 28);
+    public static final IntKey<ItemValues> MAX_STACK_SIZE = new IntKey<>("max_stack_size", BehaviourKey.Owner.ITEM, 28, BehaviourGroup.ITEM);
 
     /**
      * Durability; 0 for items that take no damage.
@@ -28,7 +28,7 @@ public final class ItemBehaviour {
      * <p>
      * Custom items set it with {@code minecraft:durability}.
      */
-    public static final IntKey<ItemValues> MAX_DAMAGE = new IntKey<>("max_damage", BehaviourKey.Owner.ITEM, 29);
+    public static final IntKey<ItemValues> MAX_DAMAGE = new IntKey<>("max_damage", BehaviourKey.Owner.ITEM, 29, BehaviourGroup.ITEM);
 
     /**
      * Ticks of using the item (eating, drinking, ...). Known for component based items (from what BDS sends); null for
@@ -38,7 +38,7 @@ public final class ItemBehaviour {
      * <p>
      * Custom items set it with {@code minecraft:use_modifiers}.
      */
-    public static final IntKey<ItemValues> USE_DURATION = new IntKey<>("use_duration", BehaviourKey.Owner.ITEM, 30);
+    public static final IntKey<ItemValues> USE_DURATION = new IntKey<>("use_duration", BehaviourKey.Owner.ITEM, 30, BehaviourGroup.ITEM_USE);
 
     /**
      * The use animation id BDS sends ({@code item_properties.use_animation}: 1 eat, 2 drink, 6 spear, ...).
@@ -47,56 +47,56 @@ public final class ItemBehaviour {
      * <p>
      * Custom items set it with {@code minecraft:use_animation}.
      */
-    public static final IntKey<ItemValues> USE_ANIMATION = new IntKey<>("use_animation", BehaviourKey.Owner.ITEM, 31);
+    public static final IntKey<ItemValues> USE_ANIMATION = new IntKey<>("use_animation", BehaviourKey.Owner.ITEM, 31, BehaviourGroup.ITEM_USE);
 
     /**
      * How much of a bundle one item fills, in 64ths.
      * <p>
      * BDS: the Script API's {@code ItemStack.weight}.
      */
-    public static final IntKey<ItemValues> WEIGHT = new IntKey<>("weight", BehaviourKey.Owner.ITEM, 32);
+    public static final IntKey<ItemValues> WEIGHT = new IntKey<>("weight", BehaviourKey.Owner.ITEM, 32, BehaviourGroup.ITEM);
 
     /**
      * Hunger points eating the item restores. The Script API has it only for component based food.
      * <p>
      * BDS: the Script API's {@code ItemFoodComponent.nutrition}.
      */
-    public static final IntKey<ItemValues> NUTRITION = new IntKey<>("nutrition", BehaviourKey.Owner.ITEM, 33);
+    public static final IntKey<ItemValues> NUTRITION = new IntKey<>("nutrition", BehaviourKey.Owner.ITEM, 33, BehaviourGroup.FOOD);
 
     /**
      * The saturation modifier of food. The Script API has it only for component based food.
      * <p>
      * BDS: the Script API's {@code ItemFoodComponent.saturationModifier}.
      */
-    public static final FloatKey<ItemValues> SATURATION_MODIFIER = new FloatKey<>("saturation_modifier", BehaviourKey.Owner.ITEM, 34);
+    public static final FloatKey<ItemValues> SATURATION_MODIFIER = new FloatKey<>("saturation_modifier", BehaviourKey.Owner.ITEM, 34, BehaviourGroup.FOOD);
 
     /**
      * Whether the food can be eaten when not hungry. The Script API has it only for component based food.
      * <p>
      * BDS: the Script API's {@code ItemFoodComponent.canAlwaysEat}.
      */
-    public static final BooleanKey<ItemValues> CAN_ALWAYS_EAT = new BooleanKey<>("can_always_eat", BehaviourKey.Owner.ITEM, 35);
+    public static final BooleanKey<ItemValues> CAN_ALWAYS_EAT = new BooleanKey<>("can_always_eat", BehaviourKey.Owner.ITEM, 35, BehaviourGroup.FOOD);
 
     /**
      * The cooldown category the item shares its cooldown with, e.g. {@code minecraft:ender_pearl}.
      * <p>
      * BDS: the Script API's {@code ItemCooldownComponent.cooldownCategory}.
      */
-    public static final ObjectKey<ItemValues, String> COOLDOWN_CATEGORY = new ObjectKey<>("cooldown_category", BehaviourKey.Owner.ITEM, 36, String.class);
+    public static final ObjectKey<ItemValues, String> COOLDOWN_CATEGORY = new ObjectKey<>("cooldown_category", BehaviourKey.Owner.ITEM, 36, BehaviourGroup.ITEM_USE, String.class);
 
     /**
      * Ticks of cooldown after using the item.
      * <p>
      * BDS: the Script API's {@code ItemCooldownComponent.cooldownTicks}.
      */
-    public static final IntKey<ItemValues> COOLDOWN_TICKS = new IntKey<>("cooldown_ticks", BehaviourKey.Owner.ITEM, 37);
+    public static final IntKey<ItemValues> COOLDOWN_TICKS = new IntKey<>("cooldown_ticks", BehaviourKey.Owner.ITEM, 37, BehaviourGroup.ITEM_USE);
 
     /**
      * Chance in percent that the item adds a layer to a composter; null if it cannot be composted.
      * <p>
      * BDS: the Script API's {@code ItemCompostableComponent.compostingChance}.
      */
-    public static final IntKey<ItemValues> COMPOST_CHANCE = new IntKey<>("compost_chance", BehaviourKey.Owner.ITEM, 38);
+    public static final IntKey<ItemValues> COMPOST_CHANCE = new IntKey<>("compost_chance", BehaviourKey.Owner.ITEM, 38, BehaviourGroup.MISC);
 
     private static final List<BehaviourKey<?>> KEYS = List.of(MAX_STACK_SIZE, MAX_DAMAGE,
             USE_DURATION, USE_ANIMATION, WEIGHT, NUTRITION, SATURATION_MODIFIER, CAN_ALWAYS_EAT,

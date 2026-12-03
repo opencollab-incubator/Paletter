@@ -8,7 +8,7 @@ package dev.opencollab.paletter.behaviour;
  * @since 1.0.0
  */
 public final class IntKey<O> extends BehaviourKey<Integer> {
-    IntKey(String name, Owner owner, int ordinal) {
-        super(name, owner, Integer.class, ordinal);
+    IntKey(String name, Owner owner, int ordinal, BehaviourGroup group) {
+        super(name, owner, Integer.class, ordinal, group);
     }
 }

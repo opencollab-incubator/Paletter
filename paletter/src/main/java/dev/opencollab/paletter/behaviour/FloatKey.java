@@ -8,7 +8,7 @@ package dev.opencollab.paletter.behaviour;
  * @since 1.0.0
  */
 public final class FloatKey<O> extends BehaviourKey<Float> {
-    FloatKey(String name, Owner owner, int ordinal) {
-        super(name, owner, Float.class, ordinal);
+    FloatKey(String name, Owner owner, int ordinal, BehaviourGroup group) {
+        super(name, owner, Float.class, ordinal, group);
     }
 }

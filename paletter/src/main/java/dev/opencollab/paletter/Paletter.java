@@ -21,6 +21,7 @@ import dev.opencollab.paletter.internal.data.VanillaData;
 import dev.opencollab.paletter.internal.data.DataLoader;
 import dev.opencollab.paletter.internal.data.VanillaItem;
 import dev.opencollab.paletter.internal.CanonicalItems;
+import dev.opencollab.paletter.behaviour.BehaviourGroup;
 import dev.opencollab.paletter.internal.behaviour.VanillaBehaviour;
 import dev.opencollab.paletter.property.Properties;
 import dev.opencollab.paletter.vanilla.BedrockBlockType;
@@ -29,6 +30,8 @@ import dev.opencollab.paletter.vanilla.BedrockItemType;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -83,8 +86,8 @@ public final class Paletter {
     /** The loading contract of {@link #source}. */
     private final DataLoader sourceData;
     private final boolean previews;
-    /** {@link Builder#behaviour(boolean)}. */
-    private final boolean behaviour;
+    /** The behaviour groups the palettes load ({@link Builder#behaviour(BehaviourGroup...)}); empty with {@code behaviour(false)}. */
+    private final Set<BehaviourGroup> behaviourGroups;
     private final List<DataVersion> versions;
     private final Fallbacks fallbacks;
     private final VanillaContent vanillaContent;
@@ -122,7 +125,7 @@ public final class Paletter {
         this.source = builder.source;
         this.sourceData = PaletteDataSource.loader(source);
         this.previews = builder.previews;
-        this.behaviour = builder.behaviour;
+        this.behaviourGroups = Collections.unmodifiableSet(EnumSet.copyOf(builder.behaviour));
         this.versions = source.versions().stream().filter(this::available).filter(builder.versions).toList();
         if (versions.isEmpty()) {
             throw new IllegalArgumentException("The versions predicate matches no data version of " + available());
@@ -139,7 +142,7 @@ public final class Paletter {
         this.reports = builder.reports;
         this.failOn = builder.failOn;
         this.globalLayers = List.copyOf(builder.layers);
-        this.behaviourData = behaviour ? VanillaBehaviour.bundled(versions) : Paletter::noBehaviour;
+        this.behaviourData = behaviourGroups.isEmpty() ? Paletter::noBehaviour : VanillaBehaviour.bundled(versions);
     }
 
     /**
@@ -507,7 +510,7 @@ public final class Paletter {
     private Palette vanillaPalette(DataVersion version) {
         return vanilla.computeIfAbsent(version,
             key -> PaletteCompiler.vanilla(vanillaData(key), sourceData.experimentStatuses(key), canonicalBlocks(), canonicalItems(),
-                blockInterner, fallbacks, vanillaContent, creativeOrdering, behaviourData, sourceData.voxelShapes()));
+                blockInterner, fallbacks, vanillaContent, creativeOrdering, behaviourData, behaviourGroups, sourceData.voxelShapes()));
     }
 
     /**
@@ -714,7 +717,7 @@ public final class Paletter {
                 result = PaletteCompiler.extend(result, layer);
             }
             // Everything a lookup on it would otherwise build on first use, here on the compiling thread
-            result.loadEagerly(behaviour);
+            result.loadEagerly(!behaviourGroups.isEmpty());
             return result;
         });
         return new Compiled(palette, created[0]);
@@ -807,7 +810,7 @@ public final class Paletter {
         private PaletteDataSource source = PaletteDataSource.bundled();
         private Predicate<DataVersion> versions = version -> true;
         private boolean previews;
-        private boolean behaviour = true;
+        private EnumSet<BehaviourGroup> behaviour = EnumSet.allOf(BehaviourGroup.class);
         /** For tests: compile the versions one after another, on the calling thread. */
         boolean sequential;
         /** For tests: false leaves every palette to compile on its first {@code palette(...)}, the way it was before build() compiled. */
@@ -1017,16 +1020,35 @@ public final class Paletter {
 
         /**
          * Loads the behaviour values ({@link Palette#resolve(dev.opencollab.paletter.vanilla.BedrockBlockState)}{@code .behaviour()},
-         * {@code ResolvedItem#behaviour()}) with the palettes, or not. Off, the behaviour data is never read or kept, and asking
-         * for a behaviour value throws {@link IllegalStateException}; resolutions and everything else work as before. For
-         * consumers that never read behaviour values (a proxy that only translates).
+         * {@code ResolvedItem#behaviour()}) of every group with the palettes, or none. Off, the behaviour data is never read or
+         * kept, and asking for a behaviour value throws {@link IllegalStateException}; resolutions and everything else work as
+         * before. For consumers that never read behaviour values (a proxy that only translates).
          *
-         * @param behaviour whether behaviour values are loaded; default {@code true}
+         * @param behaviour whether behaviour values are loaded; default {@code true}, every group
          * @return this builder
+         * @see #behaviour(BehaviourGroup...)
          * @since 1.0.0
          */
         public @NonNull Builder behaviour(boolean behaviour) {
-            this.behaviour = behaviour;
+            this.behaviour = behaviour ? EnumSet.allOf(BehaviourGroup.class) : EnumSet.noneOf(BehaviourGroup.class);
+            return this;
+        }
+
+        /**
+         * Loads the behaviour values of these groups only: each palette builds their values when it is compiled, and the other
+         * groups are never built. Reading a key of another group throws {@link IllegalStateException}, which names the group.
+         * The default is every group; no group is {@link #behaviour(boolean) behaviour(false)}.
+         *
+         * @param groups the groups to load
+         * @return this builder
+         * @since 1.0.0
+         */
+        public @NonNull Builder behaviour(@NonNull BehaviourGroup @NonNull ... groups) {
+            EnumSet<BehaviourGroup> chosen = EnumSet.noneOf(BehaviourGroup.class);
+            for (BehaviourGroup group : groups) {
+                chosen.add(Objects.requireNonNull(group));
+            }
+            this.behaviour = chosen;
             return this;
         }
 
