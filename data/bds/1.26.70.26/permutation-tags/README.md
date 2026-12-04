@@ -1,0 +1,25 @@
+# Permutation tags probe
+
+BDS 1.26.70.26 (preview, protocol 2259, Windows), flat creative world, `addon/` as the only behaviour pack. Captured
+once, by hand:
+
+```
+./gradlew :tools:run --args="capture creative-probe --version 1.26.70.26 --channel preview --addon <abs path>/addon --out <dir> --starts 1"
+```
+
+`custom_block_properties.nbt` (gzip, `{blocks: [{name, properties}]}`, with `.snbt` beside it), `content-log.txt` and
+`capture.json` are the files of that run. The world's experiments are those `capture.json` lists.
+
+Every block has the state `paletter:flag` and one permutation on `query.block_state('paletter:flag') == true`:
+
+| Block | Format | Top level | Permutation | Sent |
+|---|---|---|---|---|
+| `pt_control` | 1.26.60 | | `minecraft:light_emission` | the permutation's `components` |
+| `pt_tags` | 1.26.60 | | `minecraft:tags: [paletter_a]` | the permutation's `blockTags: [paletter_a]`, no `components` |
+| `pt_tags_both` | 1.26.60 | `minecraft:tags: [paletter_a]` | `minecraft:tags: [paletter_b]` | top level `blockTags: [paletter_a]`, permutation `blockTags: [paletter_b]` |
+| `pt_tag_key` | 1.26.60 | | `tag:paletter:tag_a: {}` | rejected (content log: not in the schema) |
+| `pt_tag_key_old` | 1.20.80 | `tag:paletter:tag_a: {}` | `tag:paletter:tag_b: {}` | `blockTags` at both levels, like `minecraft:tags` |
+
+`tag:` components never reach the wire as components: an old format turns them into `blockTags`, the current one rejects
+them. Tags next to other components in one permutation were not probed. `PermutationTagsTest` checks Paletter against the
+first three blocks.

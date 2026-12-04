@@ -1,0 +1,1 @@
+[2026-12-04 11:36:56:539 ERROR] [Blocks] block_definitions | behavior_packs/paletter_creative_probe | blocks/pt_tag_key.json |  -> permutations[0] -> components -> tag:paletter:tag_a: this component was found in the input, but is not present in the Schema

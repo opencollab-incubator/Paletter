@@ -6,6 +6,7 @@ import dev.opencollab.paletter.block.component.OnPlayerPlacing;
 import dev.opencollab.paletter.block.component.RawBlockComponent;
 import dev.opencollab.paletter.block.component.ScriptHooks;
 import dev.opencollab.paletter.block.component.WireOnlyBlockComponent;
+import dev.opencollab.paletter.item.component.BlockPlacerIcon;
 import dev.opencollab.paletter.item.component.FrameCount;
 import dev.opencollab.paletter.item.component.MiningSpeed;
 import dev.opencollab.paletter.item.component.RawItemComponent;
@@ -45,6 +46,11 @@ public final class WireOnlyWire {
      * ({@code WireOnlyWindowsTest} checks it), so this starts at the oldest.
      */
     public static final int USE_ON_HOOK_FROM = ComponentIndex.OLDEST_CAPTURED_PROTOCOL;
+    /**
+     * Every spec capture already has the {@code minecraft:block_placer.canUseBlockAsIcon} leaf, through the placers
+     * ({@code WireOnlyWindowsTest} checks it), so this starts at the oldest.
+     */
+    public static final int BLOCK_PLACER_ICON_FROM = ComponentIndex.OLDEST_CAPTURED_PROTOCOL;
 
     private WireOnlyWire() {
     }
@@ -70,6 +76,16 @@ public final class WireOnlyWire {
             case UseOnHook c -> {
                 if (check(ctx, USE_ON_HOOK_FROM, c.name())) {
                     out.put("minecraft:publisher_on_use_on.autoSucceedOnClient", Wire.bool(c.autoSucceedOnClient()));
+                }
+            }
+            case BlockPlacerIcon c -> {
+                // Written after BlockPlacer (see late): it replaces the byte the placer wrote, and needs the placer
+                if (check(ctx, BLOCK_PLACER_ICON_FROM, c.name())) {
+                    if (out.get("minecraft:block_placer") instanceof WireNode) {
+                        out.put(BlockPlacerIcon.NAME, Wire.bool(c.canUseBlockAsIcon()));
+                    } else {
+                        ctx.drop(c.name(), "needs minecraft:block_placer");
+                    }
                 }
             }
             default -> throw new IllegalArgumentException(component.toString());
@@ -101,20 +117,24 @@ public final class WireOnlyWire {
     }
 
     /**
-     * The components in the order they are written: the raw ones last, so that they merge over what the others wrote
-     * ({@link RawItemComponent}, {@link RawBlockComponent}).
+     * The components in the order they are written: the ones that change what others wrote last
+     * ({@link BlockPlacerIcon}, then {@link RawItemComponent} and {@link RawBlockComponent}, which merge over everything).
      */
     public static <C> @NonNull List<C> rawLast(@NonNull List<C> components) {
-        if (components.stream().noneMatch(WireOnlyWire::raw)) {
+        if (components.stream().allMatch(c -> late(c) == 0)) {
             return components;
         }
-        List<C> ordered = new java.util.ArrayList<>(components.stream().filter(c -> !raw(c)).toList());
-        components.stream().filter(WireOnlyWire::raw).forEach(ordered::add);
+        List<C> ordered = new java.util.ArrayList<>(components);
+        // Stable: the order of the components is kept within each group
+        ordered.sort(java.util.Comparator.comparingInt(WireOnlyWire::late));
         return ordered;
     }
 
-    private static boolean raw(Object component) {
-        return component instanceof RawItemComponent || component instanceof RawBlockComponent;
+    private static int late(Object component) {
+        if (component instanceof RawItemComponent || component instanceof RawBlockComponent) {
+            return 2;
+        }
+        return component instanceof BlockPlacerIcon ? 1 : 0;
     }
 
     private static boolean check(WireContext ctx, int from, String name) {

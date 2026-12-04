@@ -639,13 +639,7 @@ public final class ItemRegistry implements DefinitionRegistry<ItemDefinition> {
         if (resolved == null) {
             return ItemData.AIR;
         }
-        RegisteredBlockState block = resolved.block();
-        if (stack.blockState() != null && !resolved.fallback() && block != null) {
-            RegisteredBlockState own = ownBlock(stack.blockState());
-            if (own != null) {
-                block = own;
-            }
-        }
+        RegisteredBlockState block = block(resolved, stack.blockState());
         // The stack's own aux names no variant (see BedrockItemStack#aux): it goes with the item, not with a fallback
         int aux = !resolved.fallback() && stack.aux() != stack.variant().aux() ? stack.aux() : resolved.aux();
         ItemData.Builder data = ItemData.builder()
@@ -663,6 +657,43 @@ public final class ItemRegistry implements DefinitionRegistry<ItemDefinition> {
             data.canBreak(stack.canBreak().toArray(String[]::new));
         }
         return data.build();
+    }
+
+    /**
+     * What {@link #encode(BedrockItemStack)} gives for a stack of a variant with only a count and a block state, without
+     * building the stack.
+     *
+     * @param variant the variant
+     * @param count the stack size
+     * @param blockState the block state of the stack, or null
+     * @return the item data, or {@link ItemData#AIR} as {@link #encode(BedrockItemStack)}
+     */
+    public @NonNull ItemData encode(@NonNull BedrockItemVariant variant, int count, @Nullable BedrockBlockState blockState) {
+        ResolvedItem resolved = resolve(variant);
+        if (resolved == null) {
+            return ItemData.AIR;
+        }
+        return ItemData.builder()
+            .definition(resolved.definition())
+            .damage(resolved.aux())
+            .count(count)
+            .blockDefinition(block(resolved, blockState))
+            .build();
+    }
+
+    /**
+     * The block a stack of a resolved item places: its own block state if it has one and the item places blocks here,
+     * else the default block of the item sent.
+     */
+    private @Nullable RegisteredBlockState block(ResolvedItem resolved, @Nullable BedrockBlockState blockState) {
+        RegisteredBlockState block = resolved.block();
+        if (blockState != null && !resolved.fallback() && block != null) {
+            RegisteredBlockState own = ownBlock(blockState);
+            if (own != null) {
+                block = own;
+            }
+        }
+        return block;
     }
 
     /**

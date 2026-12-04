@@ -276,14 +276,15 @@ format sweep of `update` (`spec-format/`) puts each rejected component at every 
 | item `minecraft:use_duration` | `use_modifiers` | kept | BDS upgrades it from format 1.20.20 on |
 | item `minecraft:weapon` | `damage`, `cooldown`, `durability` | retired | accepted at formats 1.20.30 and 1.20.40, nothing sent |
 
-`MiningSpeed`, `FrameCount`, `RenderOffsets` and `OnPlayerPlacing` are hand-written wire fields Geyser needs, with no
-add-on JSON form and so no BDS capture to verify them against (`RenderOffsets` and `OnPlayerPlacing` are retired from the
-add-on format). `ScriptHooks` (block `custom_components`) and `UseOnHook` (item `publisher_on_use_on`) are hand-written
-because the add-on JSON names components that never reach the wire. All four are `@Experimental`.
+`MiningSpeed`, `FrameCount`, `BlockPlacerIcon` (`block_placer.canUseBlockAsIcon`, which BDS always sends as 1),
+`RenderOffsets` and `OnPlayerPlacing` are hand-written wire fields Geyser needs, with no add-on JSON form and so no BDS
+capture of a value other than the default (`RenderOffsets` and `OnPlayerPlacing` are retired from the add-on format). All
+five are `@Experimental`. `ScriptHooks` (block `custom_components`) and `UseOnHook` (item `publisher_on_use_on`) are
+hand-written because the add-on JSON names components that never reach the wire.
 
 For a wire field Paletter does not model, `RawItemComponent.of(key, nbt)` and `RawBlockComponent.of(key, nbt)`
 (`@Experimental`) merge NBT into the component data after every other component, so their keys win:
-`RawItemComponent.of("minecraft:block_placer", {canUseBlockAsIcon: 0b})`. Nothing checks raw NBT against a version.
+`RawItemComponent.of("item_properties", {new_field: 1b})`. Nothing checks raw NBT against a version.
 
 ## The creative inventory
 

@@ -34,6 +34,19 @@ class WireOnlyWindowsTest {
     }
 
     @Test
+    void everySpecCaptureHasThePlacerIconLeafTheBlockPlacerIconStartsAt() throws IOException {
+        java.util.List<java.nio.file.Path> captures = ComponentConformanceTest.captures();
+        int oldest = ComponentConformanceTest.protocolOf(captures.getFirst());
+        assertTrue(WireOnlyWire.BLOCK_PLACER_ICON_FROM <= oldest, "BlockPlacerIcon's window starts after the oldest capture, " + oldest);
+        for (java.nio.file.Path capture : captures) {
+            boolean has = ComponentConformanceTest.read(capture.resolve("custom_item_registry.nbt")).getList("items", org.cloudburstmc.nbt.NbtType.COMPOUND)
+                .stream().anyMatch(item -> item.getCompound("data").getCompound("components").getCompound("minecraft:block_placer")
+                    .containsKey("canUseBlockAsIcon"));
+            assertTrue(has, capture + " has no item with minecraft:block_placer.canUseBlockAsIcon");
+        }
+    }
+
+    @Test
     void theItemPropertiesOfWireOnlyComponentsAreInEveryEnvelopeWindow() throws IOException {
         JsonObject mappings = JsonParser.parseString(Files.readString(ComponentConformanceTest.MODEL.resolve("mappings.json"),
             StandardCharsets.UTF_8)).getAsJsonObject();

@@ -10,10 +10,11 @@ package dev.opencollab.paletter.item.component;
  *     <li>{@link MiningSpeed}: {@code item_properties.mining_speed}</li>
  *     <li>{@link FrameCount}: {@code item_properties.frame_count}</li>
  *     <li>{@link UseOnHook}: {@code minecraft:publisher_on_use_on}, sent for script custom components with {@code onUseOn}</li>
+ *     <li>{@link BlockPlacerIcon}: {@code minecraft:block_placer.canUseBlockAsIcon}</li>
  * </ul>
  *
  * @since 1.0.0
  */
 public sealed interface WireOnlyItemComponent extends ItemComponent permits RawItemComponent, RenderOffsets, MiningSpeed, FrameCount, UseOnHook,
-    FutureWireOnlyItemComponent {
+    BlockPlacerIcon, FutureWireOnlyItemComponent {
 }

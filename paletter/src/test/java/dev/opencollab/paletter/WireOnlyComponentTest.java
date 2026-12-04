@@ -10,6 +10,8 @@ import dev.opencollab.paletter.block.component.OnPlayerPlacing;
 import dev.opencollab.paletter.block.component.ScriptHooks;
 import dev.opencollab.paletter.item.CustomItem;
 import dev.opencollab.paletter.item.RegisteredItem;
+import dev.opencollab.paletter.item.component.BlockPlacer;
+import dev.opencollab.paletter.item.component.BlockPlacerIcon;
 import dev.opencollab.paletter.item.component.FrameCount;
 import dev.opencollab.paletter.item.component.Icon;
 import dev.opencollab.paletter.item.component.MaxStackSize;
@@ -261,6 +263,33 @@ class WireOnlyComponentTest {
             assertFalse(components(base().build(), version).containsKey("minecraft:publisher_on_use_on"));
         }
         assertEquals("minecraft:publisher_on_use_on", UseOnHook.of(false).name());
+    }
+
+    @Test
+    void blockPlacerIconReplacesThePlacersByteInEitherOrder() {
+        BlockPlacer placer = BlockPlacer.of("minecraft:stone");
+        for (DataVersion version : PALETTER.versions()) {
+            NbtMap sent = components(base().component(placer).build(), version).getCompound("minecraft:block_placer");
+            assertEquals((byte) 1, sent.getByte("canUseBlockAsIcon"), version.toString());
+            for (boolean iconFirst : new boolean[] {false, true}) {
+                CustomItem.Builder item = base();
+                if (iconFirst) {
+                    item.component(BlockPlacerIcon.of(false)).component(placer);
+                } else {
+                    item.component(placer).component(BlockPlacerIcon.of(false));
+                }
+                NbtMap changed = components(item.build(), version).getCompound("minecraft:block_placer");
+                // Only the byte changes
+                assertEquals(sent.toBuilder().putByte("canUseBlockAsIcon", (byte) 0).build(), changed, version.toString());
+            }
+            // Without a placer nothing is sent, and the report says so
+            Palette palette = Palettes.palette(version.protocolVersion(), PaletteLayer.builder("wire-only")
+                .item(base().component(BlockPlacerIcon.of(false)).build()).build());
+            assertFalse(palette.items().getDefinition("example:wand").getComponentData().getCompound("components")
+                .containsKey("minecraft:block_placer"), version.toString());
+            assertFalse(palette.report().warnings().isEmpty(), version.toString());
+        }
+        assertEquals("minecraft:block_placer.canUseBlockAsIcon", BlockPlacerIcon.of(true).name());
     }
 
     @Test

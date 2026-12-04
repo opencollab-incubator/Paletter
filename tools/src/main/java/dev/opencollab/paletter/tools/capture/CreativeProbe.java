@@ -109,7 +109,10 @@ public final class CreativeProbe {
             try (BdsServer bds = new BdsServer(server, false)) {
                 bds.start(out.resolve("bds-start-" + start + ".log"));
                 bds.awaitStarted(options.bds().timeout());
-                Capture.capture(address, protocol, reference, distribution.version(), run, run.resolve("custom"), 90);
+                // RakNet, or NetherNet where the build only offers that (the 1.26.70 previews)
+                Capture.Reachable reachable = Capture.reachable(bds, address, 20);
+                Capture.capture(address, protocol, reference, distribution.version(), run, run.resolve("custom"), 90,
+                    reachable != null && reachable.netherNet());
                 List<String> log = bds.lines(line -> line.matches(".*(ERROR|WARN)\\] \\[.*") && !line.contains("TRANSPORT"));
                 Files.write(run.resolve("content-log.txt"), log);
             }

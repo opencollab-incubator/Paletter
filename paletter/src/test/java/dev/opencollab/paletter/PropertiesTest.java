@@ -48,12 +48,12 @@ class PropertiesTest {
     }
 
     @Test
-    void permutationsAreValuesAndRefuseTags() {
+    void permutationsAreValues() {
         CustomBlock.Permutation lit = CustomBlock.Permutation.of("q.block_state('example:on')", LightEmission.of(15), MaxLight.DAMPENING);
         assertEquals(lit, CustomBlock.Permutation.of("q.block_state('example:on')", List.of(MaxLight.DAMPENING, LightEmission.of(15))),
             "components are one per name: their order does not matter");
-        assertThrows(IllegalArgumentException.class, () -> CustomBlock.Permutation.of("q.block_state('example:on')",
-            BlockTags.builder().tags(List.of("example:tag")).build()));
+        // BDS takes tags in a permutation (data/bds/1.26.70.26/permutation-tags; PermutationTagsTest compares the wire)
+        CustomBlock.Permutation.of("q.block_state('example:on')", BlockTags.builder().tags(List.of("example:tag")).build());
     }
 
     private static final class MaxLight {

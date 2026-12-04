@@ -78,6 +78,10 @@ public final class BlockCompiler {
      * ({@link Wire#molang}): {@code true} and a number constant as a Molang number with six decimals, anything else as
      * written. BDS 1.26.36.1 to 1.26.70.26 send {@code "true"} and {@code "1"} as {@code "1.000000"}, {@code "0"} as
      * {@code "0.000000"}; {@code "false"} and the other number shapes are unverified as conditions.
+     * <p>
+     * {@code minecraft:tags} is the entry's own {@code blockTags}, as at the top level, and an entry with only tags has no
+     * {@code components} (BDS 1.26.70.26, data/bds/1.26.70.26/permutation-tags). Tags next to other components were not
+     * captured: both keys are written.
      *
      * @param out the block property data
      */
@@ -86,11 +90,21 @@ public final class BlockCompiler {
             return;
         }
         WireNode components = new WireNode();
+        java.util.List<String> tags = new java.util.ArrayList<>();
         for (BlockComponent component : WireOnlyWire.rawLast(p.components())) {
+            if (component instanceof dev.opencollab.paletter.block.component.BlockTags blockTags) {
+                tags.addAll(blockTags.tags());
+                continue;
+            }
             BlockWire.write(component, ctx, components);
         }
         WireNode entry = out.element("permutations");
-        entry.put("components", components.build());
+        if (!components.isEmpty() || tags.isEmpty()) {
+            entry.put("components", components.build());
+        }
+        if (!tags.isEmpty()) {
+            entry.put("blockTags", Wire.strings(tags));
+        }
         entry.put("condition", Wire.molang(p.condition()));
     }
 
