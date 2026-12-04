@@ -22,7 +22,7 @@ class ExportTest {
 
     private static Palette palette() {
         Paletter paletter = Paletter.bundled();
-        return paletter.vanilla(paletter.latest());
+        return paletter.vanilla(paletter.newest());
     }
 
     @Test
@@ -67,7 +67,7 @@ class ExportTest {
     @Test
     void bundledRoundTrip() throws Exception {
         Paletter paletter = Paletter.bundled();
-        Palette palette = paletter.vanilla(paletter.latest());
+        Palette palette = paletter.vanilla(paletter.newest());
         Path export = Files.createDirectory(directory.resolve("export"));
         Export.write(palette, export);
         Diff diff = Diff.source(export, palette.version().name(), paletter.vanillaData(palette.version()), "bundled");

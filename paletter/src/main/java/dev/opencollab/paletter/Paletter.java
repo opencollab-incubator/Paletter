@@ -135,7 +135,8 @@ public final class Paletter {
         this.sourceData = PaletteDataSource.loader(source);
         this.previews = builder.previews;
         this.behaviourGroups = Collections.unmodifiableSet(EnumSet.copyOf(builder.behaviour));
-        this.versions = source.versions().stream().filter(this::available).filter(builder.versions).toList();
+        this.versions = builder.protocols != null ? versionsOf(builder.protocols)
+            : source.versions().stream().filter(this::available).filter(builder.versions).toList();
         if (versions.isEmpty()) {
             throw new IllegalArgumentException("The versions predicate matches no data version of " + available());
         }
@@ -192,6 +193,17 @@ public final class Paletter {
     }
 
     /**
+     * Returns the newest release data version bundled in the library, without compiling a palette: the version the
+     * generated constants are linked to.
+     *
+     * @return the last of {@link #bundledVersions()}
+     * @since 1.0.0
+     */
+    public static @NonNull DataVersion bundledNewest() {
+        return bundledVersions().getLast();
+    }
+
+    /**
      * Finds the bundled release data version serving a protocol version, without compiling a palette.
      *
      * @param protocolVersion a Bedrock protocol version number
@@ -219,7 +231,7 @@ public final class Paletter {
      * @return the newest of {@link #versions()}
      * @since 1.0.0
      */
-    public @NonNull DataVersion latest() {
+    public @NonNull DataVersion newest() {
         return versions.getLast();
     }
 
@@ -252,6 +264,19 @@ public final class Paletter {
         return sourceData.experimentStatuses(Objects.requireNonNull(version, "version"));
     }
 
+    /** The data versions that serve protocols, oldest first, for {@link Builder#protocols(int...)}. */
+    private List<DataVersion> versionsOf(int[] protocols) {
+        Set<DataVersion> needed = new HashSet<>();
+        for (int protocol : protocols) {
+            DataVersion version = dataVersion(protocol);
+            if (version == null) {
+                throw new IllegalArgumentException("No Bedrock data for protocol " + protocol + "; oldest is " + available().getFirst());
+            }
+            needed.add(version);
+        }
+        return available().stream().filter(needed::contains).toList();
+    }
+
     /** Whether the data of a version is there for this instance: a preview's only with previews. */
     private boolean available(DataVersion version) {
         return previews || !version.isPreview();
@@ -278,7 +303,7 @@ public final class Paletter {
     }
 
     /** The newest version of the data, whether served or not: canonical ids are defined by it. */
-    private DataVersion newest() {
+    private DataVersion newestData() {
         return available().getLast();
     }
 
@@ -352,6 +377,7 @@ public final class Paletter {
      * @param version a data version of this instance's data source
      * @return the vanilla data
      * @throws java.io.UncheckedIOException if the data cannot be read
+     * @hidden
      */
     @Internal
     public @NonNull VanillaData vanillaData(@NonNull DataVersion version) {
@@ -454,6 +480,7 @@ public final class Paletter {
      * The canonical block ids.
      *
      * @return canonical block ids: every state of the newest version, in its vanilla palette order
+     * @hidden
      */
     @Internal
     public @NonNull CanonicalBlocks canonicalBlocks() {
@@ -463,7 +490,7 @@ public final class Paletter {
                 blocks = canonicalBlocks;
                 if (blocks == null) {
                     canonicalBlocks = blocks = sharedCanonicals() != null ? sharedCanonicals().canonicalBlocks()
-                        : CanonicalBlocks.of(vanillaData(newest()), sourceData.renames());
+                        : CanonicalBlocks.of(vanillaData(newestData()), sourceData.renames());
                 }
             }
         }
@@ -474,6 +501,7 @@ public final class Paletter {
      * The canonical item ids.
      *
      * @return canonical item ids: every item of the newest version, then its other creative variants
+     * @hidden
      */
     @Internal
     public @NonNull CanonicalItems canonicalItems() {
@@ -483,7 +511,7 @@ public final class Paletter {
                 items = canonicalItems;
                 if (items == null) {
                     canonicalItems = items = sharedCanonicals() != null ? sharedCanonicals().canonicalItems()
-                        : CanonicalItems.of(vanillaData(newest()), sourceData.renames());
+                        : CanonicalItems.of(vanillaData(newestData()), sourceData.renames());
                 }
             }
         }
@@ -494,6 +522,7 @@ public final class Paletter {
      * The block interner.
      *
      * @return what hashed palettes of this instance share between versions
+     * @hidden
      */
     @Internal
     public @NonNull BlockInterner blockInterner() {
@@ -533,7 +562,7 @@ public final class Paletter {
 
     /**
      * Finds the key of a vanilla item type in the newest data this instance serves, as
-     * {@code vanilla(latest()).itemType(identifier, lookup)}. Content of this instance's layers is not found: use the
+     * {@code vanilla(newest()).itemType(identifier, lookup)}. Content of this instance's layers is not found: use the
      * {@code type()} of the custom item.
      *
      * @param identifier an item identifier
@@ -544,12 +573,12 @@ public final class Paletter {
      * @since 1.0.0
      */
     public @Nullable BedrockItemType itemType(@NonNull String identifier, @NonNull Lookup lookup) {
-        return vanilla(latest()).itemType(Objects.requireNonNull(identifier), Objects.requireNonNull(lookup));
+        return vanilla(newest()).itemType(Objects.requireNonNull(identifier), Objects.requireNonNull(lookup));
     }
 
     /**
      * Finds the key of a vanilla block type in the newest data this instance serves, as
-     * {@code vanilla(latest()).blockType(identifier, lookup)}. Content of this instance's layers is not found: use the
+     * {@code vanilla(newest()).blockType(identifier, lookup)}. Content of this instance's layers is not found: use the
      * {@code type()} of the custom block.
      *
      * @param identifier a block identifier
@@ -560,7 +589,7 @@ public final class Paletter {
      * @since 1.0.0
      */
     public @Nullable BedrockBlockType blockType(@NonNull String identifier, @NonNull Lookup lookup) {
-        return vanilla(latest()).blockType(Objects.requireNonNull(identifier), Objects.requireNonNull(lookup));
+        return vanilla(newest()).blockType(Objects.requireNonNull(identifier), Objects.requireNonNull(lookup));
     }
 
     /**
@@ -580,7 +609,7 @@ public final class Paletter {
     public @NonNull Palette palette(int protocolVersion) {
         DataVersion version = version(protocolVersion);
         Palette palette = compiled(version);
-        if (protocolVersion > version.protocolVersion() && version.equals(latest()) && newerThanDataNoted.compareAndSet(false, true)) {
+        if (protocolVersion > version.protocolVersion() && version.equals(newest()) && newerThanDataNoted.compareAndSet(false, true)) {
             // Newer than all data: the latest data is used, and content the client has may be missing. The palette is the
             // same as for the latest protocol, so sessions of both share its extensions: the note goes to the consumer only
             PaletteReportBuilder note = new PaletteReportBuilder();
@@ -914,6 +943,7 @@ public final class Paletter {
      * palette, so the vanilla constants link to its data without compiling {@link #bundled()}.
      *
      * @return the loader of the bundled data, without previews
+     * @hidden
      */
     @Internal
     public static @NonNull Paletter bundledLoader() {
@@ -949,6 +979,7 @@ public final class Paletter {
     public static final class Builder {
         private PaletteDataSource source = PaletteDataSource.bundled();
         private Predicate<DataVersion> versions = version -> true;
+        private int @Nullable [] protocols;
         private boolean previews;
         private EnumSet<BehaviourGroup> behaviour = EnumSet.allOf(BehaviourGroup.class);
         /** For tests: compile the versions one after another, on the calling thread. */
@@ -990,6 +1021,26 @@ public final class Paletter {
          */
         public @NonNull Builder versions(@NonNull Predicate<DataVersion> versions) {
             this.versions = Objects.requireNonNull(versions);
+            this.protocols = null;
+            return this;
+        }
+
+        /**
+         * Serves exactly the data versions these protocols need, instead of {@link #versions(Predicate)} (the later call
+         * wins). Each protocol gets the newest data version not newer than it, as {@link Paletter#version(int)} finds it;
+         * a protocol newer than all data gets the newest.
+         *
+         * @param protocolVersions the Bedrock protocol versions to serve, at least one
+         * @return this builder
+         * @throws IllegalArgumentException if none is given; {@link #build()} throws it for a protocol older than all
+         *                                  data
+         * @since 1.0.0
+         */
+        public @NonNull Builder protocols(int @NonNull ... protocolVersions) {
+            if (protocolVersions.length == 0) {
+                throw new IllegalArgumentException("No protocol versions given");
+            }
+            this.protocols = protocolVersions.clone();
             return this;
         }
 
@@ -1221,8 +1272,9 @@ public final class Paletter {
          * versions with {@link #versions(Predicate)} to compile fewer.
          *
          * @return the Paletter
-         * @throws IllegalArgumentException if {@link #versions(Predicate)} accepts no data version, or experiments are
-         *                                  enabled for a version it does not accept
+         * @throws IllegalArgumentException if {@link #versions(Predicate)} accepts no data version, a protocol of
+         *                                  {@link #protocols(int...)} is older than all data, or experiments are
+         *                                  enabled for a version that is not served
          * @throws PaletteException if a report has an entry {@link #failOn(Predicate)} accepts
          * @throws PaletteException if a layer cannot be compiled: the first version's failure, after the palettes that
          *                          compiled were reported. With {@link #onInvalidContent(Consumer)}, only if the problem is

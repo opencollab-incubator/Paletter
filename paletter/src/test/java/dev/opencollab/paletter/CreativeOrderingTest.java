@@ -57,7 +57,7 @@ class CreativeOrderingTest {
             .item(item("test:sword_a", CreativeCategory.EQUIPMENT, "itemGroup.name.sword"))
             .build();
         Palette palette = Palettes.palette(LATEST, layer);
-        CreativeGroup swords = palette.creativeLayout().group("itemGroup.name.sword").orElseThrow();
+        CreativeGroup swords = palette.creativeLayout().group("itemGroup.name.sword");
         List<BedrockItemStack> stacks = swords.stacks();
         assertEquals("test:sword_c", stacks.get(stacks.size() - 2).type().identifier());
         assertEquals("test:sword_a", stacks.getLast().type().identifier());
@@ -91,7 +91,7 @@ class CreativeOrderingTest {
         Palette palette = Palettes.palette(LATEST, layer);
         String group = palette.creativeLayout().groupOf(ItemMatcher.id("minecraft:hopper_minecart"));
         assertEquals(group, palette.creativeLayout().groupOf(ItemMatcher.id("test:after_hopper")));
-        List<String> ids = palette.creativeLayout().group(group).orElseThrow().stacks().stream().map(stack -> stack.type().identifier()).toList();
+        List<String> ids = palette.creativeLayout().group(group).stacks().stream().map(stack -> stack.type().identifier()).toList();
         assertEquals(ids.indexOf("minecraft:hopper_minecart") + 1, ids.indexOf("test:after_hopper"));
     }
 

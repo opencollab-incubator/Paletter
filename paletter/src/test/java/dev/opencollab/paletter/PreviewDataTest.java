@@ -34,7 +34,7 @@ class PreviewDataTest {
     @Test
     void previewsAreServedOnRequest() {
         DataVersion preview = preview();
-        assertEquals(preview, withPreviews.latest());
+        assertEquals(preview, withPreviews.newest());
         assertEquals(preview, withPreviews.palette(preview.protocolVersion()).version());
         assertEquals(releases.versions(), withPreviews.versions().stream().filter(version -> !version.isPreview()).toList());
     }
@@ -47,8 +47,8 @@ class PreviewDataTest {
         Paletter second = Paletter.builder().previews(false).build();
         assertEquals(preview, first.palette(preview.protocolVersion()).version());
         assertNotEquals(preview, second.palette(preview.protocolVersion()).version());
-        assertEquals(preview, first.latest());
-        assertNotEquals(preview, second.latest());
+        assertEquals(preview, first.newest());
+        assertNotEquals(preview, second.newest());
     }
 
     @Test

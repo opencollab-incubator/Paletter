@@ -44,7 +44,7 @@ public final class TranslatorExample {
         Paletter paletter = Paletter.builder().layer(translator).build();
 
         // Java block state id -> Bedrock block handle, once (0 air, 1 stone, 2 lamp). Handles are the same in every version
-        Palette shared = paletter.palette(paletter.latest().protocolVersion());
+        Palette shared = paletter.palette(paletter.newest().protocolVersion());
         BedrockBlockState[] javaToBedrock = {
             BedrockBlocks.AIR.defaultState(),
             BedrockBlocks.STONE.defaultState(),
@@ -52,7 +52,7 @@ public final class TranslatorExample {
         };
 
         // Per client version: chunk translation is one array lookup per block. With HASHED ids the vanilla entries are equal
-        for (int protocol : new int[]{paletter.versions().getFirst().protocolVersion(), paletter.latest().protocolVersion()}) {
+        for (int protocol : new int[]{paletter.versions().getFirst().protocolVersion(), paletter.newest().protocolVersion()}) {
             Palette palette = paletter.palette(protocol);
             int[] javaToRuntime = Arrays.stream(javaToBedrock).mapToInt(palette::runtimeId).toArray();
             System.out.println(protocol + ": java -> runtime ids " + Arrays.toString(javaToRuntime));

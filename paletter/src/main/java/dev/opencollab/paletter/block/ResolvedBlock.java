@@ -28,6 +28,7 @@ public final class ResolvedBlock {
      * @param definition the block to send
      * @param kind how the state was resolved, see {@link #kind()}
      * @param behaviour the behaviour values of {@code definition}
+     * @hidden
      */
     @Internal
     public ResolvedBlock(@NonNull RegisteredBlockState definition, @NonNull ResolutionKind kind, @NonNull BlockValues behaviour) {

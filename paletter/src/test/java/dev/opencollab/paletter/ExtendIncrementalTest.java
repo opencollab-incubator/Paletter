@@ -50,7 +50,7 @@ class ExtendIncrementalTest {
     private static final CustomBlock MISSING = CustomBlock.builder("minecraft:not_a_block").build();
 
     private static List<DataVersion> versions() {
-        return List.of(PALETTER.latest(), PALETTER.versions().getFirst());
+        return List.of(PALETTER.newest(), PALETTER.versions().getFirst());
     }
 
     /**
@@ -70,7 +70,7 @@ class ExtendIncrementalTest {
     }
 
     private static void assertChain(Paletter paletter, List<Supplier<PaletteLayer.Builder>> layers) {
-        for (DataVersion version : List.of(paletter.latest(), paletter.versions().getFirst())) {
+        for (DataVersion version : List.of(paletter.newest(), paletter.versions().getFirst())) {
             Palette root = paletter.vanilla(version);
             assertSamePalette(chain(root, true, layers), chain(root, false, layers), version.toString());
         }

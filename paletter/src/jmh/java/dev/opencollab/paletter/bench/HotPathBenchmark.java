@@ -76,7 +76,7 @@ public class HotPathBenchmark {
     @Setup
     public void setUp() {
         Paletter paletter = Paletter.builder().layer(layer("server", 0, 8)).build();
-        compiled = paletter.palette(paletter.latest().protocolVersion());
+        compiled = paletter.palette(paletter.newest().protocolVersion());
         palette = compiled
             .extend(layer("session", 8, 8))
             .extend(layer("session-2", 16, 8));

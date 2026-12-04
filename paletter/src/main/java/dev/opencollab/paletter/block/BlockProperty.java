@@ -49,6 +49,7 @@ public final class BlockProperty<T> {
      * @param type the value type
      * @param values the values, in their stored types
      * @return the property
+     * @hidden
      */
     @Internal
     public static BlockProperty<?> of(String name, Type type, List<?> values) {

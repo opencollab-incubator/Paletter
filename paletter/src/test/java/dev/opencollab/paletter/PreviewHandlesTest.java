@@ -36,8 +36,8 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 /** In a Paletter with previews, content only the preview has is reached by the public lookups like any other. */
 class PreviewHandlesTest {
     private final Paletter paletter = Paletter.builder().previews(true).build();
-    private final Palette palette = paletter.vanilla(paletter.latest());
-    private final VanillaData data = paletter.vanillaData(paletter.latest());
+    private final Palette palette = paletter.vanilla(paletter.newest());
+    private final VanillaData data = paletter.vanillaData(paletter.newest());
 
     @Test
     void everyBlockStateOfThePreviewHasAHandle() {
@@ -124,7 +124,7 @@ class PreviewHandlesTest {
     @Test
     void previewItemConstantsResolvePerPalette() throws IllegalAccessException {
         Paletter releases = Paletter.builder().build();
-        Palette release = releases.vanilla(releases.latest());
+        Palette release = releases.vanilla(releases.newest());
         int checked = 0;
         for (Field field : BedrockItems.class.getFields()) {
             if (!field.isAnnotationPresent(SincePreview.class)) {
@@ -143,17 +143,17 @@ class PreviewHandlesTest {
     @Test
     void aReleasePaletteSendsThePolicyFallbackOfAPreviewItem() {
         Paletter withEntry = Paletter.builder().fallbacks(Fallbacks.builder().itemType(BedrockItems.BRITTLE_ICE, BedrockItems.ICE).build()).build();
-        ResolvedItem ice = withEntry.vanilla(withEntry.latest()).items().resolve(BedrockItems.BRITTLE_ICE.base());
+        ResolvedItem ice = withEntry.vanilla(withEntry.newest()).items().resolve(BedrockItems.BRITTLE_ICE.base());
         assertEquals("minecraft:ice", ice.definition().getIdentifier());
         assertTrue(ice.fallback());
 
         Paletter withoutEntry = Paletter.builder().build();
-        ResolvedItem unknown = withoutEntry.vanilla(withoutEntry.latest()).items().resolve(BedrockItems.BRITTLE_ICE.base());
+        ResolvedItem unknown = withoutEntry.vanilla(withoutEntry.newest()).items().resolve(BedrockItems.BRITTLE_ICE.base());
         assertEquals("minecraft:unknown", unknown.definition().getIdentifier());
         assertTrue(unknown.fallback());
 
         Paletter none = Paletter.builder().fallbacks(Fallbacks.NONE).build();
-        assertNull(none.vanilla(none.latest()).items().resolve(BedrockItems.BRITTLE_ICE.base()));
+        assertNull(none.vanilla(none.newest()).items().resolve(BedrockItems.BRITTLE_ICE.base()));
     }
 
     /** With previews, a release that lacks a preview item sends what the fallback policy gives for it. */
@@ -161,9 +161,9 @@ class PreviewHandlesTest {
     void anOlderVersionSendsThePolicyFallbackOfAPreviewItem() {
         Paletter previews = Paletter.builder().previews(true)
             .fallbacks(Fallbacks.builder().itemType(BedrockItems.BRITTLE_ICE, BedrockItems.ICE).build()).build();
-        Palette newestRelease = previews.vanilla(Paletter.builder().build().latest());
+        Palette newestRelease = previews.vanilla(Paletter.builder().build().newest());
         assertEquals("minecraft:ice", newestRelease.items().resolve(BedrockItems.BRITTLE_ICE.base()).definition().getIdentifier());
-        assertEquals("minecraft:brittle_ice", previews.vanilla(previews.latest()).items().resolve(BedrockItems.BRITTLE_ICE.base())
+        assertEquals("minecraft:brittle_ice", previews.vanilla(previews.newest()).items().resolve(BedrockItems.BRITTLE_ICE.base())
             .definition().getIdentifier());
     }
 
@@ -177,7 +177,7 @@ class PreviewHandlesTest {
         }
         Paletter releases = Paletter.builder().build();
         Set<String> release = new HashSet<>();
-        releases.vanillaData(releases.latest()).blockStates().forEach(state -> release.add(state.getString("name")));
+        releases.vanillaData(releases.newest()).blockStates().forEach(state -> release.add(state.getString("name")));
         Set<String> previewOnly = new TreeSet<>();
         data.blockStates().forEach(state -> previewOnly.add(state.getString("name")));
         previewOnly.removeAll(release);
@@ -229,10 +229,10 @@ class PreviewHandlesTest {
     @Test
     void aReleasePaletteSendsThePolicyFallbackOfEveryPreviewBlockState() throws IllegalAccessException {
         Paletter withEntry = Paletter.builder().fallbacks(Fallbacks.builder().block(BedrockBlocks.BRITTLE_ICE, BedrockBlocks.ICE).build()).build();
-        Palette entry = withEntry.vanilla(withEntry.latest());
-        Palette unknown = Paletter.builder().build().vanilla(withEntry.latest());
+        Palette entry = withEntry.vanilla(withEntry.newest());
+        Palette unknown = Paletter.builder().build().vanilla(withEntry.newest());
         Paletter none = Paletter.builder().fallbacks(Fallbacks.NONE).build();
-        Palette air = none.vanilla(none.latest());
+        Palette air = none.vanilla(none.newest());
         int checked = 0;
         for (BedrockBlockType constant : previewBlockConstants()) {
             String expected = constant == BedrockBlocks.BRITTLE_ICE ? "minecraft:ice" : "minecraft:unknown";
@@ -260,18 +260,18 @@ class PreviewHandlesTest {
     void anOlderVersionSendsThePolicyFallbackOfAPreviewBlock() {
         Paletter previews = Paletter.builder().previews(true)
             .fallbacks(Fallbacks.builder().block(BedrockBlocks.BRITTLE_ICE, BedrockBlocks.ICE).build()).build();
-        Palette newestRelease = previews.vanilla(Paletter.builder().build().latest());
+        Palette newestRelease = previews.vanilla(Paletter.builder().build().newest());
         BedrockBlockState state = BedrockBlocks.BRITTLE_ICE.defaultState();
         assertEquals("minecraft:ice", newestRelease.resolve(state).definition().getState().getString("name"));
         assertTrue(newestRelease.resolve(state).fallback());
-        assertEquals("minecraft:brittle_ice", previews.vanilla(previews.latest()).resolve(state).definition().getState().getString("name"));
+        assertEquals("minecraft:brittle_ice", previews.vanilla(previews.newest()).resolve(state).definition().getState().getString("name"));
     }
 
     /** The resolution of a preview item constant a palette lacks is made once per palette, like those of its own items. */
     @Test
     void aReleasePaletteResolvesAPreviewItemOnce() {
         Paletter withEntry = Paletter.builder().fallbacks(Fallbacks.builder().itemType(BedrockItems.BRITTLE_ICE, BedrockItems.ICE).build()).build();
-        Palette release = withEntry.vanilla(withEntry.latest());
+        Palette release = withEntry.vanilla(withEntry.newest());
         ResolvedItem first = release.items().resolve(BedrockItems.BRITTLE_ICE.base());
         assertSame(first, release.items().resolve(BedrockItems.BRITTLE_ICE.base()));
         assertSame(first, release.items().resolve(BedrockItems.BRITTLE_ICE.base()));

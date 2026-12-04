@@ -28,7 +28,7 @@ class ExtendReuseTest {
         .build();
 
     private static Palette parent() {
-        return PALETTER.palette(PALETTER.latest().protocolVersion());
+        return PALETTER.palette(PALETTER.newest().protocolVersion());
     }
 
     private static void assertSameCanonicalItems(Palette parent, Palette child) {
@@ -104,7 +104,7 @@ class ExtendReuseTest {
 
     @Test
     void concurrentCallsCompileALayerOnce() throws Exception {
-        Palette base = Paletter.bundled().palette(Paletter.bundled().latest());
+        Palette base = Paletter.bundled().palette(Paletter.bundled().newest());
         java.util.concurrent.atomic.AtomicInteger compilations = new java.util.concurrent.atomic.AtomicInteger();
         java.util.concurrent.CountDownLatch inside = new java.util.concurrent.CountDownLatch(1);
         PaletteLayer layer = PaletteLayer.builder("once").creative(editor -> {

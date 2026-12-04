@@ -565,6 +565,7 @@ public final class CustomBlock {
      *
      * @param protocol the protocol
      * @return the state properties
+     * @hidden
      */
     @Internal
     public List<BlockProperty<?>> stateProperties(int protocol) {
@@ -581,6 +582,7 @@ public final class CustomBlock {
      *
      * @param protocol the protocol
      * @return the states
+     * @hidden
      */
     @Internal
     public List<NbtMap> states(int protocol) {
@@ -592,6 +594,7 @@ public final class CustomBlock {
      *
      * @param protocol the protocol
      * @return the default state
+     * @hidden
      */
     @Internal
     public NbtMap defaultState(int protocol) {

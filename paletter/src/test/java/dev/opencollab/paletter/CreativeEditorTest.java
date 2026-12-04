@@ -54,7 +54,7 @@ class CreativeEditorTest {
     void insertAfterAnAnchorStaysInItsGroup() {
         CreativeEditor editor = layout().edit();
         assertTrue(editor.insert(NEW).after(ItemMatcher.id("test:a")));
-        CreativeGroup g1 = editor.build().group("g1").orElseThrow();
+        CreativeGroup g1 = editor.build().group("g1");
         assertEquals(List.of(A, NEW, B), g1.stacks());
     }
 
@@ -76,7 +76,7 @@ class CreativeEditorTest {
         assertTrue(insertion.after(ItemMatcher.id("test:missing")) || insertion.intoGroup("g2"));
         // A placed insertion does nothing more
         assertFalse(insertion.loose(CreativeCategory.NATURE));
-        assertEquals(List.of(C, NEW), editor.build().group("g2").orElseThrow().stacks());
+        assertEquals(List.of(C, NEW), editor.build().group("g2").stacks());
     }
 
     @Test
@@ -84,8 +84,8 @@ class CreativeEditorTest {
         CreativeEditor editor = layout().edit();
         assertTrue(editor.move(ItemMatcher.id("test:a")).after(ItemMatcher.id("test:c")));
         CreativeLayout result = editor.build();
-        assertEquals(List.of(B), result.group("g1").orElseThrow().stacks());
-        assertEquals(List.of(C, A), result.group("g2").orElseThrow().stacks());
+        assertEquals(List.of(B), result.group("g1").stacks());
+        assertEquals(List.of(C, A), result.group("g2").stacks());
     }
 
     @Test
@@ -93,7 +93,7 @@ class CreativeEditorTest {
         CreativeEditor editor = layout().edit();
         assertFalse(editor.move(ItemMatcher.id("test:a")).after(ItemMatcher.id("test:a")));
         // Nothing was removed
-        assertEquals(List.of(A, B), editor.build().group("g1").orElseThrow().stacks());
+        assertEquals(List.of(A, B), editor.build().group("g1").stacks());
     }
 
     @Test
@@ -108,7 +108,7 @@ class CreativeEditorTest {
     @Test
     void groupPlacementByItemAnchor() {
         CreativeEditor editor = layout().edit();
-        assertTrue(editor.group("g2").orElseThrow().placeBefore(ItemMatcher.id("test:b")));
+        assertTrue(editor.group("g2").placeBefore(ItemMatcher.id("test:b")));
         // Placed before the group containing b
         assertEquals("g2", ((CreativeGroup) editor.view(CreativeCategory.ITEMS).getFirst()).name());
     }
@@ -117,7 +117,7 @@ class CreativeEditorTest {
     void removingAnIconResetsItToTheDefault() {
         CreativeEditor editor = layout().edit();
         assertEquals(1, editor.remove(ItemMatcher.id("test:c")));
-        assertNull(editor.build().group("g2").orElseThrow().icon());
+        assertNull(editor.build().group("g2").icon());
     }
 
     @Test
@@ -130,9 +130,9 @@ class CreativeEditorTest {
     @Test
     void sortAndReplace() {
         CreativeEditor editor = layout().edit();
-        editor.group("g1").orElseThrow().sort(Comparator.comparing((BedrockItemStack stack) -> stack.type().identifier()).reversed());
+        editor.group("g1").sort(Comparator.comparing((BedrockItemStack stack) -> stack.type().identifier()).reversed());
         assertEquals(1, editor.replace(ItemMatcher.id("test:b"), stack -> stack.withVariant(stack.type().variant(3))));
-        assertEquals(List.of(B.withVariant(B.type().variant(3)), A), editor.build().group("g1").orElseThrow().stacks());
+        assertEquals(List.of(B.withVariant(B.type().variant(3)), A), editor.build().group("g1").stacks());
     }
 
     @Test
@@ -145,11 +145,11 @@ class CreativeEditorTest {
     void placementPrefersAnchorThenGroupThenLoose() {
         CreativeEditor editor = layout().edit();
         Placements.apply(CreativePlacement.after(ItemMatcher.id("test:c")), editor, NEW, CreativeCategory.ITEMS, "g1", CreativeOrdering.APPEND);
-        assertEquals(List.of(C, NEW), editor.build().group("g2").orElseThrow().stacks());
+        assertEquals(List.of(C, NEW), editor.build().group("g2").stacks());
 
         BedrockItemStack other = stack("test:other");
         assertFalse(Placements.apply(CreativePlacement.after(ItemMatcher.id("test:missing")), editor, other, CreativeCategory.NATURE, "new_group", CreativeOrdering.APPEND), "a missing anchor is told");
-        assertEquals(List.of(other), editor.build().group("new_group").orElseThrow().stacks());
+        assertEquals(List.of(other), editor.build().group("new_group").stacks());
 
         BedrockItemStack third = stack("test:third");
         assertTrue(Placements.apply(CreativePlacement.DEFAULT, editor, third, CreativeCategory.ITEMS, null, CreativeOrdering.APPEND));
@@ -161,7 +161,7 @@ class CreativeEditorTest {
         CreativeLayout original = layout();
         CreativeEditor editor = original.edit();
         editor.remove(ItemMatcher.id("test:a"));
-        assertEquals(List.of(A, B), original.group("g1").orElseThrow().stacks());
+        assertEquals(List.of(A, B), original.group("g1").stacks());
     }
 
     @Test

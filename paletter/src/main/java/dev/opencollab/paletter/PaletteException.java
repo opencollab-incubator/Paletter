@@ -2,6 +2,7 @@ package dev.opencollab.paletter;
 
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
+import dev.opencollab.paletter.annotation.Internal;
 import dev.opencollab.paletter.data.DataVersion;
 
 /**
@@ -9,7 +10,7 @@ import dev.opencollab.paletter.data.DataVersion;
  * hash collision, a callback that throws), or data of the data source that cannot be (no vanilla voxel shapes for a
  * version). Never caused by a client. {@link #version()}, {@link #layer()} and {@link #identifier()} name where the problem
  * comes from. A configuration that is wrong in itself, such as a version that is not served, is an
- * {@link IllegalArgumentException} instead.
+ * {@link IllegalArgumentException} instead. Only Paletter creates it.
  *
  * @since 1.0.0
  */
@@ -35,7 +36,9 @@ public final class PaletteException extends RuntimeException {
      *
      * @param message what could not be compiled, and why
      * @since 1.0.0
+     * @hidden
      */
+    @Internal
     public PaletteException(@NonNull String message) {
         this(message, null, null, null, null);
     }
@@ -48,7 +51,9 @@ public final class PaletteException extends RuntimeException {
      * @param identifier the identifier of the content the problem is about, or null if it is not about one
      * @param cause the underlying failure, or null
      * @since 1.0.0
+     * @hidden
      */
+    @Internal
     public PaletteException(@NonNull String message, @Nullable String layer, @Nullable String identifier, @Nullable Throwable cause) {
         this(message, null, layer, identifier, cause);
     }
@@ -62,7 +67,9 @@ public final class PaletteException extends RuntimeException {
      * @param identifier the identifier of the content the problem is about, or null if it is not about one
      * @param cause the underlying failure, or null
      * @since 1.0.0
+     * @hidden
      */
+    @Internal
     public PaletteException(@NonNull String message, @Nullable DataVersion version, @Nullable String layer,
                             @Nullable String identifier, @Nullable Throwable cause) {
         this(message, version, layer, identifier, cause, null);

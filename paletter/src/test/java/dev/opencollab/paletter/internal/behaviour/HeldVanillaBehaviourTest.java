@@ -60,7 +60,7 @@ class HeldVanillaBehaviourTest {
     @Test
     void explainReadsTheSharedValuesAgainOnceTheyWereCleared() {
         Paletter paletter = newest();
-        Palette palette = paletter.palette(paletter.latest().protocolVersion());
+        Palette palette = paletter.palette(paletter.newest().protocolVersion());
         List<String> before = explanations(palette);
         VanillaBehaviour shared = VanillaBehaviour.bundled(paletter.versions()).get();
 
@@ -72,7 +72,7 @@ class HeldVanillaBehaviourTest {
     @Test
     void neitherAPaletteNorItsExtensionHoldsVanillaValues() {
         Paletter paletter = newest();
-        Palette base = paletter.palette(paletter.latest().protocolVersion());
+        Palette base = paletter.palette(paletter.newest().protocolVersion());
         Palette extended = base.extend(PaletteLayer.builder("session")
             .block(CustomBlock.builder("held:slippery").component(Friction.of(0.1f)).build()).build());
 

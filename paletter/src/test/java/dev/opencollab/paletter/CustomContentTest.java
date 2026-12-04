@@ -89,7 +89,7 @@ class CustomContentTest {
      */
     @Test
     void itemsGetTheCustomItemPropertiesAndTheirComponents() {
-        Palette palette = Palettes.palette(PALETTER.latest().protocolVersion(), PaletteLayer.builder("content").item(ruby()).build());
+        Palette palette = Palettes.palette(PALETTER.newest().protocolVersion(), PaletteLayer.builder("content").item(ruby()).build());
         RegisteredItem ruby = palette.items().getDefinition("example:ruby");
         NbtMap components = ruby.getComponentData().getCompound("components");
         NbtMap properties = components.getCompound("item_properties");
@@ -119,7 +119,7 @@ class CustomContentTest {
         CustomBlock lamp = lamp();
         assertEquals(8, lamp.states().size(), "2 lit values x 4 cardinal directions of the trait");
         assertEquals("south", lamp.defaultState().getCompound("states").getString("minecraft:cardinal_direction"));
-        Palette palette = Palettes.palette(PALETTER.latest().protocolVersion(), PaletteLayer.builder("content").block(lamp).build());
+        Palette palette = Palettes.palette(PALETTER.newest().protocolVersion(), PaletteLayer.builder("content").block(lamp).build());
         assertEquals(8, palette.blocks().states("example:lamp").size());
         BlockPropertyData data = palette.blocks().blockProperties().stream().filter(b -> b.getName().equals("example:lamp")).findFirst().orElseThrow();
         NbtMap p = data.getProperties();
@@ -137,8 +137,8 @@ class CustomContentTest {
 
     @Test
     void overridesWriteOverTheOriginalComponentData() {
-        Palette vanilla = PALETTER.vanilla(PALETTER.latest());
-        Palette palette = Palettes.palette(PALETTER.latest().protocolVersion(), PaletteLayer.builder("fixes")
+        Palette vanilla = PALETTER.vanilla(PALETTER.newest());
+        Palette palette = Palettes.palette(PALETTER.newest().protocolVersion(), PaletteLayer.builder("fixes")
             .overrideItem("minecraft:apple", item -> item.modifyComponents(MaxStackSize.of(8))).build());
         NbtMap before = vanilla.items().getDefinition("minecraft:apple").getComponentData().getCompound("components");
         NbtMap after = palette.items().getDefinition("minecraft:apple").getComponentData().getCompound("components");
@@ -166,7 +166,7 @@ class CustomContentTest {
         CustomItem bowl = CustomItem.builder("example:bowl").component(Icon.of("bowl")).build();
         for (PaletteLayer layer : List.of(PaletteLayer.builder("stew-first").item(stew).item(bowl).build(),
             PaletteLayer.builder("bowl-first").item(bowl).item(stew).build())) {
-            Palette palette = Palettes.palette(PALETTER.latest().protocolVersion(), layer);
+            Palette palette = Palettes.palette(PALETTER.newest().protocolVersion(), layer);
             NbtMap food = palette.items().getDefinition("example:stew").getComponentData().getCompound("components")
                 .getCompound("minecraft:food");
             assertEquals("example:bowl", food.getCompound("using_converts_to").getString("name"), layer.id());
@@ -260,7 +260,7 @@ class CustomContentTest {
         CustomBlock embedded = CustomBlock.builder("example:embedded").component(EmbeddedVisual.builder()
             .geometry(EmbeddedVisual.VisualGeometry.builder().identifier("geometry.lamp").uvLock(Collections.nCopies(65, "lid")).build())
             .materialInstances(materials).build()).build();
-        Palette palette = Palettes.palette(PALETTER.latest().protocolVersion(),
+        Palette palette = Palettes.palette(PALETTER.newest().protocolVersion(),
             PaletteLayer.builder("bones").block(fine).block(lamp).block(embedded).build());
         List<String> warnings = palette.report().warnings().stream().map(e -> e.message()).filter(m -> m.contains("uv_lock")).toList();
         assertEquals(4, warnings.size(), warnings.toString());
@@ -274,7 +274,7 @@ class CustomContentTest {
     void theItemOfABlockIsNumberedByItsBlock() {
         CustomBlock lamp = lamp();
         PaletteLayer layer = PaletteLayer.builder("ordered").item(ruby()).block(lamp).build();
-        Palette palette = Palettes.palette(PALETTER.latest().protocolVersion(), layer);
+        Palette palette = Palettes.palette(PALETTER.newest().protocolVersion(), layer);
         RegisteredItem ruby = palette.items().getDefinition("example:ruby");
         RegisteredItem item = palette.items().getDefinition(lamp.identifier());
         // The plain block item is numbered by its block, not after the custom items
@@ -292,7 +292,7 @@ class CustomContentTest {
             .component(DestroyTime.of(true))
             .build();
         Palette first = Paletter.builder().layer(PaletteLayer.builder("first").block(fence).build()).build()
-            .palette(PALETTER.latest().protocolVersion());
+            .palette(PALETTER.newest().protocolVersion());
         assertFalse(first.report().warnings().isEmpty());
         Palette second = first.extend(PaletteLayer.builder("second").block(lamp()).build());
         assertEquals(first.report().warnings(), second.report().warnings());
@@ -333,7 +333,7 @@ class CustomContentTest {
     @Test
     void thePropertyListFollowsTheBlockIds() {
         // Upper case compares '_' after letters: b_x has the lower block id, as BDS numbers the files
-        Palette palette = Palettes.palette(PALETTER.latest().protocolVersion(), PaletteLayer.builder("order")
+        Palette palette = Palettes.palette(PALETTER.newest().protocolVersion(), PaletteLayer.builder("order")
             .block(CustomBlock.builder("example:block_x").build()).block(CustomBlock.builder("example:b_x").build()).build());
         List<String> names = palette.blocks().blockProperties().stream().map(BlockPropertyData::getName)
             .filter(name -> name.startsWith("example:")).toList();
@@ -363,6 +363,6 @@ class CustomContentTest {
         assertTrue(warned.test(Palettes.palette(oldest.protocolVersion(), layer)));
         assertFalse(warned.test(Paletter.builder().versions(oldest::equals).experiments(oldest, "upcoming_creator_features").layer(layer).build()
             .palette(oldest.protocolVersion())));
-        assertFalse(warned.test(Palettes.palette(PALETTER.latest().protocolVersion(), layer)), "taken without it in newer versions");
+        assertFalse(warned.test(Palettes.palette(PALETTER.newest().protocolVersion(), layer)), "taken without it in newer versions");
     }
 }

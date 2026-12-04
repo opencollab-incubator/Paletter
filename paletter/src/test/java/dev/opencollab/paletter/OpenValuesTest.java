@@ -45,7 +45,7 @@ class OpenValuesTest {
         CustomItem item = CustomItem.builder("example:tail").component(Icon.of("tail"))
             .component(Wearable.builder().slot(Wearable.Slot.of("slot.armor.tail")).build())
             .menuCategory(CreativeCategory.EQUIPMENT).build();
-        Palette palette = Palettes.palette(Paletter.bundled().latest().protocolVersion(), PaletteLayer.builder("open").item(item).build());
+        Palette palette = Palettes.palette(Paletter.bundled().newest().protocolVersion(), PaletteLayer.builder("open").item(item).build());
         NbtMap components = palette.items().getDefinition("example:tail").getComponentData().getCompound("components");
         assertEquals("slot.armor.tail", components.getCompound("minecraft:wearable").getString("slot"));
         assertTrue(palette.report().warnings().stream().anyMatch(w -> w.toString().contains("slot.armor.tail")), palette.report().warnings().toString());

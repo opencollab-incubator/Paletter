@@ -74,7 +74,7 @@ class CustomHandleIdentityTest {
         CustomItem sapphire = ruby("example:sapphire");
         CustomBlock lantern = lamp("example:lantern");
         BedrockItemVariant given = ruby.type().variant(5);
-        Palette base = Palettes.palette(PALETTER.latest().protocolVersion(), PaletteLayer.builder("global").item(ruby).block(lamp).build());
+        Palette base = Palettes.palette(PALETTER.newest().protocolVersion(), PaletteLayer.builder("global").item(ruby).block(lamp).build());
         Palette session = base.extend(PaletteLayer.builder("session").item(sapphire).block(lantern)
             // A variant of an item of the layer below
             .variant(given).build());
@@ -99,7 +99,7 @@ class CustomHandleIdentityTest {
     void anOverriddenCustomItemKeepsItsOwnedKey() {
         CustomItem ruby = ruby("example:ruby");
         CustomBlock lamp = lamp("example:lamp");
-        Palette base = PALETTER.palette(PALETTER.latest().protocolVersion())
+        Palette base = PALETTER.palette(PALETTER.newest().protocolVersion())
             .extend(PaletteLayer.builder("content").item(ruby).block(lamp).build());
         Palette overridden = base.extend(PaletteLayer.builder("fixes")
             .overrideItem(ruby.type(), item -> item.modifyComponents(MaxStackSize.of(1))).build());
@@ -115,7 +115,7 @@ class CustomHandleIdentityTest {
             .fallbacks(Fallbacks.builder().itemType(BedrockItems.DIAMOND_SWORD, ItemFallback.of(ruby.type().base()).forced()).build())
             .layer(PaletteLayer.builder("content").item(ruby).build())
             .build();
-        Palette palette = paletter.palette(paletter.latest().protocolVersion());
+        Palette palette = paletter.palette(paletter.newest().protocolVersion());
         ResolvedItem resolved = palette.resolve(BedrockItems.DIAMOND_SWORD.base());
         assertNotNull(resolved);
         assertTrue(resolved.fallback());
@@ -127,7 +127,7 @@ class CustomHandleIdentityTest {
     @Test
     void aBlockItemIsTheBlocksOwnItemType() {
         CustomBlock none = CustomBlock.builder("example:none").item(CustomBlock.BlockItem.NONE).build();
-        Palette blockOnly = PALETTER.palette(PALETTER.latest().protocolVersion())
+        Palette blockOnly = PALETTER.palette(PALETTER.newest().protocolVersion())
             .extend(PaletteLayer.builder("blocks").block(none).build());
         assertNull(blockOnly.itemVariant("example:none", 0, Lookup.RENAMED));
         assertNull(blockOnly.itemOf(none.type()));
@@ -152,7 +152,7 @@ class CustomHandleIdentityTest {
         CustomBlock secondLamp = lamp("example:lamp");
         assertEquals(first, second);
         assertEquals(firstLamp, secondLamp);
-        Palette vanilla = PALETTER.palette(PALETTER.latest().protocolVersion());
+        Palette vanilla = PALETTER.palette(PALETTER.newest().protocolVersion());
         Palette a = vanilla.extend(PaletteLayer.builder("a").item(first).block(firstLamp).build());
         Palette b = vanilla.extend(PaletteLayer.builder("b").item(second).block(secondLamp).build());
         assertOwned(a, first, firstLamp);
@@ -175,7 +175,7 @@ class CustomHandleIdentityTest {
     void handlesSurviveGarbageCollection() {
         CustomItem ruby = ruby("example:ruby");
         CustomBlock lamp = lamp("example:lamp");
-        Palette palette = PALETTER.palette(PALETTER.latest().protocolVersion())
+        Palette palette = PALETTER.palette(PALETTER.newest().protocolVersion())
             .extend(PaletteLayer.builder("gc").item(ruby).block(lamp).build());
         BedrockBlockState state = palette.blockState(lamp.type().defaultState().toNbt(), Lookup.RENAMED);
         BedrockItemVariant variant = palette.itemVariant("example:ruby", 0, Lookup.RENAMED);

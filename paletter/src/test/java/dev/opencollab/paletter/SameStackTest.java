@@ -26,7 +26,7 @@ class SameStackTest {
     private static final NbtMap RENAMED = NbtMap.builder().putString("name", "sword").build();
 
     private static Palette latest() {
-        return HASHED.palette(HASHED.latest().protocolVersion());
+        return HASHED.palette(HASHED.newest().protocolVersion());
     }
 
     private static BedrockItemStack sword(int count, NbtMap nbt) {
@@ -93,7 +93,7 @@ class SameStackTest {
     void theBlockOfTheStackCounts() {
         Palette palette = latest();
         BedrockItemStack log = BedrockItemStack.of(BedrockItems.OAK_LOG.base());
-        BedrockBlockState sideways = Paletter.bundled().vanilla(Paletter.bundled().latest()).blockState(dev.opencollab.paletter.internal.block.BlockStates.of("minecraft:oak_log",
+        BedrockBlockState sideways = Paletter.bundled().vanilla(Paletter.bundled().newest()).blockState(dev.opencollab.paletter.internal.block.BlockStates.of("minecraft:oak_log",
             java.util.Map.of("pillar_axis", "x")), Lookup.RENAMED);
         assertNotNull(sideways);
         ItemData plain = palette.encode(log);

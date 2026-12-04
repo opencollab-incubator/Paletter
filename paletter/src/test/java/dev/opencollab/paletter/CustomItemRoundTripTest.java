@@ -27,7 +27,7 @@ class CustomItemRoundTripTest {
             .fallbacks(Fallbacks.builder().itemType(BedrockItems.POPLAR_BOAT, BedrockItems.OAK_BOAT).build())
             .layer(PaletteLayer.builder("server").item(ruby).build())
             .build();
-        Palette palette = paletter.palette(paletter.latest().protocolVersion());
+        Palette palette = paletter.palette(paletter.newest().protocolVersion());
 
         NbtMap tag = NbtMap.builder().putString("custom", "value").build();
         BedrockItemStack stack = BedrockItemStack.builder(ruby.type().base()).count(3).nbt(tag).build();

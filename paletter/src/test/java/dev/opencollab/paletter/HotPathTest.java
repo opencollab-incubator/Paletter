@@ -40,7 +40,7 @@ class HotPathTest {
 
     /** The newest version with custom blocks in three layers, the way a server with session layers has it. */
     private static Palette layered() {
-        return PALETTER.palette(PALETTER.latest().protocolVersion())
+        return PALETTER.palette(PALETTER.newest().protocolVersion())
             .extend(layer("first", 0))
             .extend(layer("second", 3))
             .extend(layer("third", 6));
@@ -98,7 +98,7 @@ class HotPathTest {
     @Test
     void encodeAllocatesOnlyTheItemData() {
         Sizes sizes = Sizes.measure();
-        for (DataVersion version : List.of(PALETTER.latest(), PALETTER.versions().getFirst())) {
+        for (DataVersion version : List.of(PALETTER.newest(), PALETTER.versions().getFirst())) {
             Palette palette = PALETTER.vanilla(version);
             BedrockItemStack[] stacks = palette.itemVariants().stream().map(BedrockItemStack::of).toArray(BedrockItemStack[]::new);
             ItemData[] encoded = new ItemData[stacks.length];
@@ -201,7 +201,7 @@ class HotPathTest {
     @Test
     void vanillaStatesOfOtherVersionsAreNotInAPalette() {
         // Both palettes come from one Paletter, so they share the interned vanilla definitions
-        Palette latest = PALETTER.palette(PALETTER.latest().protocolVersion());
+        Palette latest = PALETTER.palette(PALETTER.newest().protocolVersion());
         Palette oldest = PALETTER.vanilla(PALETTER.versions().getFirst());
         int newer = 0;
         for (int i = 0; i < latest.blocks().size(); i++) {
@@ -286,7 +286,7 @@ class HotPathTest {
     /** Six layers: the lookups of the canonical table are merged past four maps, and give what the base gives for vanilla items. */
     @Test
     void resolveVariantStaysCorrectAndAllocationFreeAtDepthSix() {
-        Palette base = PALETTER.palette(PALETTER.latest().protocolVersion());
+        Palette base = PALETTER.palette(PALETTER.newest().protocolVersion());
         Palette deep = base;
         for (int i = 0; i < 6; i++) {
             deep = deep.extend(PaletteLayer.builder("deep:" + i)
@@ -330,7 +330,7 @@ class HotPathTest {
 
     @Test
     void anExtendedPaletteSharesTheResolutionsOfItsParent() {
-        Palette parent = PALETTER.palette(PALETTER.latest().protocolVersion()).extend(layer("parent", 0));
+        Palette parent = PALETTER.palette(PALETTER.newest().protocolVersion()).extend(layer("parent", 0));
         Palette child = parent.extend(layer("child", 3));
         int shared = 0;
         for (int i = 0; i < parent.blocks().size(); i++) {

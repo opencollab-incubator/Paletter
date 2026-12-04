@@ -12,7 +12,6 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
-import java.util.Optional;
 import java.util.function.UnaryOperator;
 
 /**
@@ -86,12 +85,12 @@ public final class CreativeEditor {
      * Finds a group by name, in any category.
      *
      * @param name the group name
-     * @return an editor of the first group of that name, or empty if there is none
+     * @return an editor of the first group of that name, or null if there is none
      * @since 1.0.0
      */
-    public @NonNull Optional<GroupEditor> group(@NonNull String name) {
+    public @Nullable GroupEditor group(@NonNull String name) {
         MutableGroup group = findGroup(name);
-        return group == null ? Optional.empty() : Optional.of(new GroupEditor(group));
+        return group == null ? null : new GroupEditor(group);
     }
 
     /**

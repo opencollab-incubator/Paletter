@@ -55,7 +55,7 @@ class CustomKeysLeakTest {
 
     @Test
     void manyDistinctCustomKeysDoNotGrowAnyStaticStructure() throws ReflectiveOperationException {
-        Palette palette = PALETTER.palette(PALETTER.latest().protocolVersion());
+        Palette palette = PALETTER.palette(PALETTER.newest().protocolVersion());
         // Touch everything once, so lazily built structures are not counted as growth
         BedrockItemType.fromIdentifier("warmup:item");
         BedrockBlockType.fromIdentifier("warmup:block");

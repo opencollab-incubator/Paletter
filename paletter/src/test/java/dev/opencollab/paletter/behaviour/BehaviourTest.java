@@ -46,7 +46,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class BehaviourTest {
     private static final Paletter PALETTER = Paletter.builder().build();
-    private static final DataVersion LATEST = PALETTER.latest();
+    private static final DataVersion LATEST = PALETTER.newest();
 
     private static Palette latest() {
         return PALETTER.vanilla(LATEST);

@@ -73,6 +73,7 @@ public sealed interface PaletteDataSource permits FileDataSource, LoaderDataSour
      *
      * @param source a source
      * @return its loader
+     * @hidden
      */
     @Internal
     static @NonNull DataLoader loader(@NonNull PaletteDataSource source) {
@@ -87,6 +88,7 @@ public sealed interface PaletteDataSource permits FileDataSource, LoaderDataSour
      *
      * @param loader the loader
      * @return the source
+     * @hidden
      */
     @Internal
     static @NonNull PaletteDataSource of(@NonNull DataLoader loader) {

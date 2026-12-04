@@ -43,7 +43,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  */
 class ResilienceTest {
     private static final Paletter PALETTER = Palettes.paletter();
-    private static final DataVersion LATEST = PALETTER.latest();
+    private static final DataVersion LATEST = PALETTER.newest();
 
     private static CustomBlock block(String identifier) {
         return CustomBlock.builder(identifier).property(BlockProperty.bool("example:on")).build();

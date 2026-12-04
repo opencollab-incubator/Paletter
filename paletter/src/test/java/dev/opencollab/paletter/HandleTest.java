@@ -43,37 +43,37 @@ class HandleTest {
 
     @Test
     void blocksResolveToInternedHandles() {
-        BedrockBlockState stone = PALETTER.vanilla(PALETTER.latest()).blockState(BlockStates.of("minecraft:stone"), Lookup.RENAMED);
+        BedrockBlockState stone = PALETTER.vanilla(PALETTER.newest()).blockState(BlockStates.of("minecraft:stone"), Lookup.RENAMED);
         assertSame(BedrockBlocks.STONE.defaultState(), stone);
-        assertSame(stone, PALETTER.vanilla(PALETTER.latest()).blockState(BlockStates.of("minecraft:stone", Map.of()), Lookup.RENAMED));
-        assertNull(PALETTER.vanilla(PALETTER.latest()).blockState(BlockStates.of("minecraft:not_a_block"), Lookup.RENAMED));
-        assertNotNull(PALETTER.vanilla(PALETTER.latest()).explainUnknown(BlockStates.of("minecraft:not_a_block"), Lookup.RENAMED));
-        Palette palette = PALETTER.palette(PALETTER.latest().protocolVersion());
+        assertSame(stone, PALETTER.vanilla(PALETTER.newest()).blockState(BlockStates.of("minecraft:stone", Map.of()), Lookup.RENAMED));
+        assertNull(PALETTER.vanilla(PALETTER.newest()).blockState(BlockStates.of("minecraft:not_a_block"), Lookup.RENAMED));
+        assertNotNull(PALETTER.vanilla(PALETTER.newest()).explainUnknown(BlockStates.of("minecraft:not_a_block"), Lookup.RENAMED));
+        Palette palette = PALETTER.palette(PALETTER.newest().protocolVersion());
         assertSame(stone, palette.blockState(BlockStates.of("minecraft:stone"), Lookup.RENAMED));
         assertEquals(palette.blockDefinition(stone).getRuntimeId(), palette.runtimeId(stone));
     }
 
     @Test
     void itemsResolveToHandles() {
-        BedrockItemVariant apple = PALETTER.vanilla(PALETTER.latest()).itemVariant("minecraft:apple", 0, Lookup.RENAMED);
+        BedrockItemVariant apple = PALETTER.vanilla(PALETTER.newest()).itemVariant("minecraft:apple", 0, Lookup.RENAMED);
         assertSame(BedrockItems.APPLE.base(), apple);
-        BedrockItemVariant potion = PALETTER.vanilla(PALETTER.latest()).itemVariant("minecraft:potion", 5, Lookup.RENAMED);
+        BedrockItemVariant potion = PALETTER.vanilla(PALETTER.newest()).itemVariant("minecraft:potion", 5, Lookup.RENAMED);
         assertSame(BedrockItems.POTION.variant(5), potion);
-        assertNull(PALETTER.vanilla(PALETTER.latest()).itemVariant("minecraft:potion", 9999, Lookup.RENAMED));
-        assertNotNull(PALETTER.vanilla(PALETTER.latest()).explainUnknown("minecraft:potion", 9999, Lookup.RENAMED));
-        assertNull(PALETTER.vanilla(PALETTER.latest()).itemVariant("minecraft:not_an_item", 0, Lookup.RENAMED));
+        assertNull(PALETTER.vanilla(PALETTER.newest()).itemVariant("minecraft:potion", 9999, Lookup.RENAMED));
+        assertNotNull(PALETTER.vanilla(PALETTER.newest()).explainUnknown("minecraft:potion", 9999, Lookup.RENAMED));
+        assertNull(PALETTER.vanilla(PALETTER.newest()).itemVariant("minecraft:not_an_item", 0, Lookup.RENAMED));
     }
 
     @Test
     void customContentHasHandlesInItsPalette() {
         CustomBlock lamp = lamp();
         CustomItem ruby = ruby();
-        Palette palette = Palettes.palette(PALETTER.latest().protocolVersion(), PaletteLayer.builder("content").block(lamp).item(ruby).build());
+        Palette palette = Palettes.palette(PALETTER.newest().protocolVersion(), PaletteLayer.builder("content").block(lamp).item(ruby).build());
         BedrockBlockType type = lamp.type();
         for (BedrockBlockState state : type.states()) {
             assertSame(state, palette.blockState(state.toNbt(), Lookup.RENAMED));
         }
-        assertNull(PALETTER.vanilla(PALETTER.latest()).blockState(type.defaultState().toNbt(), Lookup.RENAMED));
+        assertNull(PALETTER.vanilla(PALETTER.newest()).blockState(type.defaultState().toNbt(), Lookup.RENAMED));
         BedrockItemVariant handle = palette.itemVariant("example:ruby", 0, Lookup.RENAMED);
         assertNotNull(handle);
         assertSame(ruby.type().base(), handle, "the palette hands back the item's own handle");
@@ -81,12 +81,12 @@ class HandleTest {
         assertNotNull(palette.itemDefinition(handle.type().identifier()));
         assertTrue(palette.itemVariants().contains(handle));
         assertTrue(palette.itemVariants().contains(BedrockItems.APPLE.base()));
-        assertNull(PALETTER.vanilla(PALETTER.latest()).itemVariant("example:ruby", 0, Lookup.RENAMED));
+        assertNull(PALETTER.vanilla(PALETTER.newest()).itemVariant("example:ruby", 0, Lookup.RENAMED));
     }
 
     @Test
     void decodeReturnsTheStack() {
-        Palette palette = PALETTER.palette(PALETTER.latest().protocolVersion());
+        Palette palette = PALETTER.palette(PALETTER.newest().protocolVersion());
         var apple = palette.encode(BedrockItemStack.of(BedrockItems.APPLE.base(), 3));
         BedrockItemStack decoded = palette.decode(apple);
         assertNotNull(decoded);
@@ -98,7 +98,7 @@ class HandleTest {
     /** The hot path of translators: a handle to its runtime id is a field read and an array load. */
     @Test
     void handleToRuntimeIdDoesNotAllocate() {
-        Palette palette = Palettes.palette(PALETTER.latest().protocolVersion(), PaletteLayer.builder("content").block(lamp()).build());
+        Palette palette = Palettes.palette(PALETTER.newest().protocolVersion(), PaletteLayer.builder("content").block(lamp()).build());
         List<BedrockBlockState> states = new java.util.ArrayList<>(BedrockBlockType.vanillaTypes().stream()
             .flatMap(type -> type.states().stream()).toList());
         states.addAll(lamp().type().states());
@@ -142,7 +142,7 @@ class HandleTest {
 
     @Test
     void resolveOfVanillaVariantsDoesNotAllocate() {
-        Palette palette = PALETTER.palette(PALETTER.latest().protocolVersion());
+        Palette palette = PALETTER.palette(PALETTER.newest().protocolVersion());
         BedrockItemVariant[] variants = palette.itemVariants().toArray(BedrockItemVariant[]::new);
         long sum = 0;
         for (int warmup = 0; warmup < 30; warmup++) {

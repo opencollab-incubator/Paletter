@@ -19,7 +19,7 @@ class BlockKeyTest {
 
     @Test
     void everyStateOfTheNewestVersionIsItsOwnKey() {
-        BlockRegistry blocks = PALETTER.vanilla(PALETTER.latest()).blocks();
+        BlockRegistry blocks = PALETTER.vanilla(PALETTER.newest()).blocks();
         for (RegisteredBlock block : blocks.blocks()) {
             for (RegisteredBlockState state : block.states()) {
                 BedrockBlockState key = blocks.key(state);
@@ -49,7 +49,7 @@ class BlockKeyTest {
 
     @Test
     void aStateOfAnotherRegistryHasNoKey() {
-        BlockRegistry newest = PALETTER.vanilla(PALETTER.latest()).blocks();
+        BlockRegistry newest = PALETTER.vanilla(PALETTER.newest()).blocks();
         RegisteredBlockState stranger = new RegisteredBlockState(1234567, newest.air().getState(), false);
         assertNull(newest.key(stranger));
     }

@@ -162,7 +162,7 @@ class CreativeBlockStatesTest {
 
     @Test
     void aDoorIsSentWithoutABlockAndPlanksWithOne() {
-        Palette palette = PALETTER.palette(PALETTER.latest().protocolVersion());
+        Palette palette = PALETTER.palette(PALETTER.newest().protocolVersion());
         assertNull(palette.blockOf(BedrockItems.WOODEN_DOOR.base()));
         assertNull(palette.encode(BedrockItemStack.of(BedrockItems.WOODEN_DOOR.base())).getBlockDefinition());
         assertTrue(palette.encode(BedrockItemStack.of(BedrockItems.OAK_PLANKS.base())).getBlockDefinition() instanceof RegisteredBlockState block

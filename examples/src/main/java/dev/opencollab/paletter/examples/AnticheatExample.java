@@ -73,7 +73,7 @@ public final class AnticheatExample {
         CustomBlock slippery = CustomBlock.builder("example:slippery").component(Friction.of(0.02f)).build();
         Paletter paletter = Paletter.builder().layer(PaletteLayer.builder("server").block(slippery).build()).build();
         // The palette of the client's protocol version; here the newest bundled one
-        Palette palette = paletter.palette(paletter.latest().protocolVersion());
+        Palette palette = paletter.palette(paletter.newest().protocolVersion());
         AnticheatExample check = new AnticheatExample(palette);
 
         check.world.put(List.of(0, 63, 0), palette.runtimeId(BedrockBlocks.BLUE_ICE.defaultState()));

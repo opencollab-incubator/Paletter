@@ -155,6 +155,7 @@ public final class PaletteLayer {
      * The item variants this layer gives canonical ids to.
      *
      * @return item variants this layer gives canonical ids to, besides its custom items
+     * @hidden
      */
     @Internal
     public @NonNull List<ItemVariant> variants() {
@@ -389,6 +390,7 @@ public final class PaletteLayer {
          *
          * @param variants the variants
          * @return this builder
+         * @hidden
          */
         @Internal
         public @NonNull Builder variants(@NonNull Collection<ItemVariant> variants) {

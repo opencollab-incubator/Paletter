@@ -41,7 +41,7 @@ class EncodeBlockStateTest {
     }
 
     private static BedrockBlockState state(String identifier, Map<String, Object> states) {
-        BedrockBlockState state = PALETTER.vanilla(PALETTER.latest()).blockState(BlockStates.of(identifier, states), Lookup.RENAMED);
+        BedrockBlockState state = PALETTER.vanilla(PALETTER.newest()).blockState(BlockStates.of(identifier, states), Lookup.RENAMED);
         assertNotNull(state, identifier);
         return state;
     }
@@ -53,7 +53,7 @@ class EncodeBlockStateTest {
 
     @Test
     void vanillaBlockStatesEncodeLikeTheirResolvedNbt() {
-        Palette palette = PALETTER.palette(PALETTER.latest().protocolVersion());
+        Palette palette = PALETTER.palette(PALETTER.newest().protocolVersion());
         assertSameAsResolve(palette, "minecraft:oak_planks", state("minecraft:oak_planks", Map.of()));
         assertSameAsResolve(palette, "minecraft:oak_log", state("minecraft:oak_log", Map.of("pillar_axis", "x")));
         assertSameAsResolve(palette, "minecraft:oak_log", state("minecraft:oak_log", Map.of("pillar_axis", "z")));
@@ -63,7 +63,7 @@ class EncodeBlockStateTest {
 
     @Test
     void theBlockOfTheStateIsSent() {
-        Palette palette = PALETTER.palette(PALETTER.latest().protocolVersion());
+        Palette palette = PALETTER.palette(PALETTER.newest().protocolVersion());
         BedrockBlockState sideways = state("minecraft:oak_log", Map.of("pillar_axis", "x"));
         BedrockItemStack stack = BedrockItemStack.builder(BedrockItemVariant.fromIdentifier("minecraft:oak_log", 0)).blockState(sideways).build();
         assertEquals(palette.runtimeId(sideways), palette.encode(stack).getBlockDefinition().getRuntimeId());
@@ -78,7 +78,7 @@ class EncodeBlockStateTest {
 
         // A canonical state this version has no block for: the table would say the default fallback, the NBT says none
         NbtMap missing = blocks.missingCanonical().getFirst();
-        BedrockBlockState missingState = PALETTER.vanilla(PALETTER.latest()).blockState(missing, Lookup.RENAMED);
+        BedrockBlockState missingState = PALETTER.vanilla(PALETTER.newest()).blockState(missing, Lookup.RENAMED);
         assertNotNull(missingState);
         assertTrue(blocks.isMissing(missingState.canonicalIn(blocks.canonical())));
         assertSameAsResolve(palette, "minecraft:oak_planks", missingState);
@@ -90,13 +90,13 @@ class EncodeBlockStateTest {
             adapted = !blocks.isMissing(id) && blocks.exact(state) == null ? state : null;
         }
         assertNotNull(adapted, "the oldest version resolves some states of the newest");
-        assertSameAsResolve(palette, "minecraft:oak_planks", PALETTER.vanilla(PALETTER.latest()).blockState(adapted, Lookup.RENAMED));
+        assertSameAsResolve(palette, "minecraft:oak_planks", PALETTER.vanilla(PALETTER.newest()).blockState(adapted, Lookup.RENAMED));
     }
 
     @Test
     void customBlockStatesEncodeLikeTheirResolvedNbt() {
         PaletteLayer layer = PaletteLayer.builder("session").block(LAMP).build();
-        Palette base = PALETTER.palette(PALETTER.latest().protocolVersion());
+        Palette base = PALETTER.palette(PALETTER.newest().protocolVersion());
         Palette session = base.extend(layer);
         BedrockBlockState lit = LAMP.type().states().getLast();
         BedrockItemVariant lamp = BedrockItemVariant.fromIdentifier(LAMP.identifier(), 0);

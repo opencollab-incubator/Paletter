@@ -30,6 +30,7 @@ public final class ItemValues {
      *
      * @param behaviour the palette's behaviour values
      * @param index the position of the item in them
+     * @hidden
      */
     @Internal
     public ItemValues(@NonNull Behaviour behaviour, int index) {

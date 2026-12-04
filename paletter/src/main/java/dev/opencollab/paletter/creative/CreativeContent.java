@@ -49,6 +49,7 @@ public final class CreativeContent {
      * @param items the item registry of the palette
      * @param report where left out stacks and groups are reported
      * @return the compiled content
+     * @hidden
      */
     @Internal
     public static @NonNull CreativeContent compile(@NonNull CreativeLayout layout, @NonNull ItemRegistry items, @NonNull PaletteReportBuilder report) {
@@ -121,6 +122,7 @@ public final class CreativeContent {
      * Builds the packet.
      *
      * @return a new packet with the groups and items
+     * @hidden
      */
     @Internal
     public @NonNull CreativeContentPacket toPacket() {

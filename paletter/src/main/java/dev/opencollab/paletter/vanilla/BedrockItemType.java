@@ -87,6 +87,7 @@ public class BedrockItemType {
      *
      * @param identifier an item identifier
      * @return the type of the identifier
+     * @hidden
      */
     @Internal
     public static @NonNull BedrockItemType fromIdentifier(@NonNull String identifier) {
@@ -126,6 +127,7 @@ public class BedrockItemType {
      *
      * @param identifier the item identifier
      * @return a new custom type of an identifier, with its base variant. Loads no data
+     * @hidden
      */
     @Internal
     public static @NonNull BedrockItemType custom(@NonNull String identifier) {
@@ -366,6 +368,7 @@ public class BedrockItemType {
      * The base variant as an {@link ItemVariant}.
      *
      * @return the base variant as an {@link ItemVariant} (of the {@link #resolved()} type)
+     * @hidden
      */
     @Internal
     public @NonNull ItemVariant toItemVariant() {
@@ -377,6 +380,7 @@ public class BedrockItemType {
      *
      * @param canonical the canonical items of a palette
      * @return the canonical id of the base variant in a palette's canonical items, or -1
+     * @hidden
      */
     @Internal
     public int canonicalIn(@NonNull CanonicalItems canonical) {

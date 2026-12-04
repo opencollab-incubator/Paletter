@@ -43,7 +43,7 @@ class BehaviourGroupsTest {
     @Test
     void onlyTheLoadedGroupsAreBuiltAndAnotherGroupThrows() {
         Paletter paletter = newest(BehaviourGroup.SHAPES, BehaviourGroup.MINING);
-        Palette palette = paletter.palette(paletter.latest().protocolVersion());
+        Palette palette = paletter.palette(paletter.newest().protocolVersion());
         // built when compiled, and only those groups (loaded() also checks that the other columns are not built)
         assertTrue(palette.loadedEagerly(true));
 
@@ -66,7 +66,7 @@ class BehaviourGroupsTest {
     @Test
     void anExtensionBuildsTheLoadedGroupsOfItsOwnStatesWhenItIsMade() {
         Paletter paletter = newest(BehaviourGroup.MOVEMENT);
-        Palette base = paletter.palette(paletter.latest().protocolVersion());
+        Palette base = paletter.palette(paletter.newest().protocolVersion());
         Palette extended = base.extend(PaletteLayer.builder("session")
             .block(CustomBlock.builder("groups:slippery").component(Friction.of(0.1f)).build()).build());
         assertTrue(extended.behaviour().loaded(), "the extension's own columns of MOVEMENT, and no other");
@@ -79,7 +79,7 @@ class BehaviourGroupsTest {
     @Test
     void noGroupIsBehaviourOff() {
         Paletter paletter = newest();
-        Palette palette = paletter.palette(paletter.latest().protocolVersion());
+        Palette palette = paletter.palette(paletter.newest().protocolVersion());
         IllegalStateException off = assertThrows(IllegalStateException.class,
             () -> palette.resolve(BedrockBlocks.STONE.defaultState()).behaviour().get(BlockBehaviour.FRICTION));
         assertTrue(off.getMessage().contains("switched off"), off.getMessage());

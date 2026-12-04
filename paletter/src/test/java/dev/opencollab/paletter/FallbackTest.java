@@ -172,7 +172,7 @@ class FallbackTest {
         Paletter paletter = with(Fallbacks.builder()
             .itemType(BedrockItems.POTION, ItemFallback.of(BedrockItems.APPLE.base()).forced())
             .item(five, ItemFallback.of(BedrockItems.STICK.base()).forced()));
-        DataVersion latest = paletter.latest();
+        DataVersion latest = paletter.newest();
         Palette palette = paletter.palette(latest.protocolVersion());
         assertEquals(BedrockItems.STICK.base(), palette.resolve(five).variant());
         assertEquals(ResolutionKind.FALLBACK, palette.resolve(five).kind());
@@ -191,7 +191,7 @@ class FallbackTest {
     @Test
     void blockAndItemReplacesBothOfOneIdentifier() {
         Fallbacks fallbacks = Fallbacks.builder().blockAndItem(BedrockBlocks.ICICLE, BedrockBlocks.STONE).build();
-        DataVersion version = PALETTER.latest();
+        DataVersion version = PALETTER.newest();
         assertEquals(BlockFallback.of(BedrockBlocks.STONE), fallbacks.blocks(version).get(BedrockBlocks.ICICLE.identifier()));
         assertEquals(ItemFallback.of(BedrockItems.STONE.base()), fallbacks.items(version).get(BedrockItems.ICICLE.identifier()));
 
@@ -263,7 +263,7 @@ class FallbackTest {
 
     @Test
     void aBlockItemResolvesTheSameSpelledWithItsDefaultBlockState() {
-        Palette latest = PALETTER.palette(PALETTER.latest().protocolVersion());
+        Palette latest = PALETTER.palette(PALETTER.newest().protocolVersion());
         Palette vanilla = PALETTER.palette(OLDEST);
         // A block item the oldest version lacks, as the newest creative inventory spells it (with a block state)
         var stack = latest.creativeLayout().stacks()
@@ -281,7 +281,7 @@ class FallbackTest {
     @Test
     void theNewestVersionNeedsNoFallback() {
         // With the experiments on: the newest version has content behind y_2026_drop_4
-        Palette latest = Palettes.palette(PALETTER.latest().protocolVersion());
+        Palette latest = Palettes.palette(PALETTER.newest().protocolVersion());
         assertTrue(latest.blocks().missingCanonical().isEmpty());
         assertTrue(latest.items().missingCanonical().isEmpty());
         NbtMap unknown = BlockStates.of("minecraft:unknown");

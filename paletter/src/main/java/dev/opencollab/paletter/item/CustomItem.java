@@ -177,6 +177,7 @@ public final class CustomItem {
      * The internal variant of the item, for its identifier.
      *
      * @return the internal variant with aux value 0 and no block state
+     * @hidden
      */
     @Internal
     public @NonNull ItemVariant variant() {

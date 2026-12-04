@@ -42,7 +42,7 @@ class HashCollisionTest {
 
     @Test
     void theBlockBdsNumbersFirstKeepsTheHashTheOtherGetsTheNextId() {
-        int protocol = PALETTER.latest().protocolVersion();
+        int protocol = PALETTER.newest().protocolVersion();
         // Whatever order they are registered in
         for (PaletteLayer layer : List.of(PaletteLayer.builder("ab").block(A).block(B).build(), PaletteLayer.builder("ba").block(B).block(A).build())) {
             BlockRegistry blocks = Palettes.palette(protocol, layer).blocks();
@@ -59,7 +59,7 @@ class HashCollisionTest {
 
     @Test
     void layersInBdsOrderGiveTheSameIds() {
-        int protocol = PALETTER.latest().protocolVersion();
+        int protocol = PALETTER.newest().protocolVersion();
         Palette stacked = Palettes.palette(protocol).extend(PaletteLayer.builder("first").block(A).build())
             .extend(PaletteLayer.builder("second").block(B).build());
         assertEquals(HASH, stacked.blocks().defaultState(FIRST).getRuntimeId());
@@ -69,7 +69,7 @@ class HashCollisionTest {
     @Test
     void aLaterLayerThatBdsNumbersFirstThrows() {
         // BDS would give the hash to the later layer's block, which changes the id of the earlier one: Paletter does not
-        int protocol = PALETTER.latest().protocolVersion();
+        int protocol = PALETTER.newest().protocolVersion();
         Palette first = Palettes.palette(protocol).extend(PaletteLayer.builder("second").block(B).build());
         assertEquals(HASH, first.blocks().defaultState(SECOND).getRuntimeId());
         PaletteException thrown = assertThrows(PaletteException.class, () -> first.extend(PaletteLayer.builder("first").block(A).build()));

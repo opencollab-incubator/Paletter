@@ -34,6 +34,7 @@ public final class PaletteReport {
      * @param entries the entries, in the order they happened
      * @param unknownBlocks see {@link #unknownBlocks()}
      * @param unknownItems see {@link #unknownItems()}
+     * @hidden
      */
     @Internal
     public PaletteReport(@NonNull DataVersion version, @NonNull List<Entry> entries, @NonNull Set<BedrockBlockType> unknownBlocks,
@@ -185,6 +186,7 @@ public final class PaletteReport {
          * @param subject see {@link #subject()}
          * @param message the description
          * @return the entry
+         * @hidden
          */
         @Internal
         public static @NonNull Entry of(@NonNull Level level, @NonNull String source, @NonNull String code,

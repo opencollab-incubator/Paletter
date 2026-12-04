@@ -30,6 +30,7 @@ public final class BlockValues {
      *
      * @param behaviour the palette's behaviour values
      * @param index the position of the state in them
+     * @hidden
      */
     @Internal
     public BlockValues(@NonNull Behaviour behaviour, int index) {

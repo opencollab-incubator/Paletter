@@ -38,7 +38,7 @@ class ItemPatchTest {
 
     @Test
     void sessionLayerIsAPatchOverTheBase() {
-        Palette base = PALETTER.vanilla(PALETTER.latest());
+        Palette base = PALETTER.vanilla(PALETTER.newest());
         Palette session = base.extend(ruby());
         ItemRegistry items = session.items();
 
@@ -74,7 +74,7 @@ class ItemPatchTest {
 
     @Test
     void reusedCanonicalTableResolvesLikeTheBase() {
-        Palette base = PALETTER.vanilla(PALETTER.latest());
+        Palette base = PALETTER.vanilla(PALETTER.newest());
         Palette session = base.extend(ruby());
         int baseSize = Ids.itemCount(base);
         assertEquals(baseSize + 1, Ids.itemCount(session));
@@ -93,7 +93,7 @@ class ItemPatchTest {
 
     @Test
     void overrideShadowsTheBaseOnlyInThePatch() {
-        Palette base = PALETTER.vanilla(PALETTER.latest());
+        Palette base = PALETTER.vanilla(PALETTER.newest());
         Palette session = base.extend(PaletteLayer.builder("override")
             .overrideItem("minecraft:cake", item -> item.modifyComponents(MaxStackSize.of(1)))
             .build());

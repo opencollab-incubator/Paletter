@@ -81,7 +81,7 @@ class ItemVariantsTest {
             BedrockItemVariant previewDamaged = BedrockItems.BRITTLE_ICE.variant(3);
 
             Paletter paletter = Paletter.bundled();
-            dev.opencollab.paletter.Palette palette = paletter.palette(paletter.latest().protocolVersion());
+            dev.opencollab.paletter.Palette palette = paletter.palette(paletter.newest().protocolVersion());
             check(bed == BedrockItems.BED.white(), "BED.base() is BED.white()");
             check(bed == BedrockItems.BED.base(), "BED.variant() is stable");
             check(potion == BedrockItems.POTION.withEffect(BedrockPotionTypes.WATER_BREATHING), "POTION.variant(19) is the named variant");
@@ -146,7 +146,7 @@ class ItemVariantsTest {
         assertEquals(BedrockItems.POTION, BedrockItems.POTION.base().type());
         assertSame(BedrockItems.POTION.base(), BedrockItems.POTION.variant(0));
         Paletter paletter = Paletter.bundled();
-        dev.opencollab.paletter.Palette palette = paletter.palette(paletter.latest().protocolVersion());
+        dev.opencollab.paletter.Palette palette = paletter.palette(paletter.newest().protocolVersion());
         assertSame(palette.resolve(BedrockItems.POTION.base()), palette.resolve(BedrockItems.POTION.base()));
         assertEquals(dev.opencollab.paletter.item.BedrockItemStack.of(BedrockItems.POTION.base()), dev.opencollab.paletter.item.BedrockItemStack.of(BedrockItems.POTION.base()));
     }

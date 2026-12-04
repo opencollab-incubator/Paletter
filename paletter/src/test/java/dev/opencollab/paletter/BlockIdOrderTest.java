@@ -32,7 +32,7 @@ class BlockIdOrderTest {
         for (String identifier : new String[] {"a:bx", "a:by", "a:b_x"}) {
             layer.block(CustomBlock.builder(identifier).menuCategory(CreativeCategory.CONSTRUCTION).build());
         }
-        Palette palette = Palettes.palette(PALETTER.latest().protocolVersion(), layer.build());
+        Palette palette = Palettes.palette(PALETTER.newest().protocolVersion(), layer.build());
 
         assertEquals(10000, blockId(palette, "a:b_x"));
         assertEquals(10001, blockId(palette, "a:by"));

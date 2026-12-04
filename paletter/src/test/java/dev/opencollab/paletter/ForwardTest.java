@@ -33,7 +33,7 @@ class ForwardTest {
     @Test
     void everyStateOfEveryVersionHasACanonicalId() {
         Set<NbtMap> newest = new HashSet<>();
-        paletter.vanillaData(paletter.latest()).blockStates().forEach(state -> newest.add(BlockStates.normalize(state)));
+        paletter.vanillaData(paletter.newest()).blockStates().forEach(state -> newest.add(BlockStates.normalize(state)));
         int adapted = 0;
         for (DataVersion version : paletter.versions()) {
             for (NbtMap state : paletter.vanillaData(version).blockStates()) {
@@ -57,7 +57,7 @@ class ForwardTest {
         // A state of the previous version the newest one lacks keeps every value the newest block still has
         DataVersion previous = paletter.versions().get(paletter.versions().size() - 2);
         Set<NbtMap> newest = new HashSet<>();
-        paletter.vanillaData(paletter.latest()).blockStates().forEach(state -> newest.add(BlockStates.normalize(state)));
+        paletter.vanillaData(paletter.newest()).blockStates().forEach(state -> newest.add(BlockStates.normalize(state)));
         List<NbtMap> only = paletter.vanillaData(previous).blockStates().stream()
             .filter(state -> !newest.contains(BlockStates.normalize(state))).toList();
         assertTrue(!only.isEmpty(), "states of " + previous + " that the newest version lacks");
@@ -80,9 +80,9 @@ class ForwardTest {
         assertEquals(-1, Ids.block(paletter, gone));
         assertEquals(Forwarding.Kind.UNKNOWN, forwarding.kind());
         assertTrue(forwarding.detail().contains("minecraft:removed_in_a_later_version"));
-        assertTrue(paletter.vanilla(paletter.latest()).explainUnknown(gone, Lookup.RENAMED).contains(forwarding.detail()));
-        assertNull(paletter.vanilla(paletter.latest()).explainUnknown(BlockStates.of("minecraft:air"), Lookup.RENAMED));
-        assertNotNull(paletter.vanilla(paletter.latest()).explainUnknown("minecraft:removed_in_a_later_version", 0, Lookup.RENAMED));
+        assertTrue(paletter.vanilla(paletter.newest()).explainUnknown(gone, Lookup.RENAMED).contains(forwarding.detail()));
+        assertNull(paletter.vanilla(paletter.newest()).explainUnknown(BlockStates.of("minecraft:air"), Lookup.RENAMED));
+        assertNotNull(paletter.vanilla(paletter.newest()).explainUnknown("minecraft:removed_in_a_later_version", 0, Lookup.RENAMED));
     }
 
     @Test
@@ -95,7 +95,7 @@ class ForwardTest {
                 int id = Ids.item(paletter, variant);
                 if (id == -1) {
                     // only variants of the newest version are allowed to be unknown (creative changed): say why
-                    assertNotNull(paletter.vanilla(paletter.latest()).explainUnknown(variant.identifier(), variant.damage(), Lookup.RENAMED), variant.toString());
+                    assertNotNull(paletter.vanilla(paletter.newest()).explainUnknown(variant.identifier(), variant.damage(), Lookup.RENAMED), variant.toString());
                 }
             });
         }
@@ -137,7 +137,7 @@ class ForwardTest {
 
     @Test
     void paletteForwardsLikePaletter() {
-        Palette palette = paletter.vanilla(paletter.latest());
+        Palette palette = paletter.vanilla(paletter.newest());
         NbtMap state = paletter.vanillaData(paletter.versions().getFirst()).blockStates().stream()
             .filter(s -> Ids.forwardBlock(paletter, s).kind() == Forwarding.Kind.ADAPTED).findFirst().orElseThrow();
         assertEquals(Ids.block(paletter, state), Ids.block(palette, state));

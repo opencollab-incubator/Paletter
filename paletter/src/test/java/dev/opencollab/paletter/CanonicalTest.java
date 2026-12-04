@@ -60,7 +60,7 @@ class CanonicalTest {
 
     @Test
     void canonicalBlocksFollowTheNewestVanillaPalette() {
-        Palette latest = PALETTER.vanilla(PALETTER.latest());
+        Palette latest = PALETTER.vanilla(PALETTER.newest());
         assertEquals(latest.blocks().size(), Ids.blockCount(PALETTER));
         assertEquals(Ids.blockCount(PALETTER), Ids.blockCount(latest));
         for (int i = 0; i < Ids.blockCount(latest); i++) {
@@ -198,7 +198,7 @@ class CanonicalTest {
                         assertSame(item.block(), other.block(), Ids.canonicalItems(palette).variant(i) + " vs " + Ids.canonicalItems(palette).variant(matched));
                     }
                 }
-                if (version.equals(PALETTER.latest())) {
+                if (version.equals(PALETTER.newest())) {
                     assertEquals(0, mismatches + missing, "every variant of the newest version is its own stack");
                 }
                 System.out.println(version + ": " + Ids.itemCount(palette) + " canonical items, "
@@ -209,7 +209,7 @@ class CanonicalTest {
 
     @Test
     void blockItemsMatchByDefinitionAndNormalizeTheirDefaultState() {
-        Palette palette = Palettes.paletter().vanilla(PALETTER.latest());
+        Palette palette = Palettes.paletter().vanilla(PALETTER.newest());
         int planks = Ids.item(PALETTER, ItemVariant.of("minecraft:oak_planks"));
         ResolvedItem resolved = Ids.itemAt(palette, planks);
         assertEquals("minecraft:oak_planks", resolved.block().identifier());
@@ -222,7 +222,7 @@ class CanonicalTest {
 
     @Test
     void layersAddCanonicalVariants() {
-        Palette latest = PALETTER.vanilla(PALETTER.latest());
+        Palette latest = PALETTER.vanilla(PALETTER.newest());
         ItemVariant apple3 = ItemVariant.of("minecraft:apple", 3);
         assertEquals(-1, Ids.item(PALETTER, apple3));
         // A block state is not part of a variant: stacks of one block item are one variant
@@ -255,7 +255,7 @@ class CanonicalTest {
     void missingCanonicalContentIsReported() {
         Palette oldest = Palettes.paletter().vanilla(PALETTER.version(OLDEST));
         // No fallbacks are bundled: every state of a block the oldest version lacks is without a block there
-        long lacking = PALETTER.vanillaData(PALETTER.latest()).blockStates().stream()
+        long lacking = PALETTER.vanillaData(PALETTER.newest()).blockStates().stream()
             .filter(state -> !oldest.blocks().contains(BlockStates.name(state))).count();
         assertTrue(lacking > 0);
         assertTrue(oldest.blocks().missingCanonical().size() >= lacking, oldest.blocks().missingCanonical().size() + " vs " + lacking);
@@ -269,7 +269,7 @@ class CanonicalTest {
         Palette layered = Palettes.palette(OLDEST, PaletteLayer.builder("empty").build());
         assertEquals(oldest.report().entries().size(), layered.report().entries().size());
         // The newest version has everything
-        assertTrue(Palettes.paletter().vanilla(PALETTER.latest()).report().entries().stream()
+        assertTrue(Palettes.paletter().vanilla(PALETTER.newest()).report().entries().stream()
             .noneMatch(entry -> entry.source().equals("canonical")));
     }
 
@@ -277,7 +277,7 @@ class CanonicalTest {
     void hashedPalettesShareVanillaBlocksAndTablesAcrossVersions() {
         Paletter paletter = Palettes.paletter(PaletteLayer.builder("lamp").block(lamp()).build());
         Palette oldest = paletter.vanilla(PALETTER.version(OLDEST));
-        Palette latest = paletter.vanilla(PALETTER.latest());
+        Palette latest = paletter.vanilla(PALETTER.newest());
         Palette withBlocks = paletter.palette(LATEST);
         int air = Ids.block(PALETTER, BlockStates.of("minecraft:air"));
         assertSame(Ids.blockAt(latest, air), Ids.blockAt(oldest, air));

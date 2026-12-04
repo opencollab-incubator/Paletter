@@ -39,7 +39,7 @@ class ResolvedBehaviourTest {
         .build()).build();
 
     private static Palette latest() {
-        return PALETTER.vanilla(PALETTER.latest());
+        return PALETTER.vanilla(PALETTER.newest());
     }
 
     @Test
@@ -73,7 +73,7 @@ class ResolvedBehaviourTest {
 
     @Test
     void aFallbackStateHasTheValuesOfTheBlockSentForIt() {
-        Palette palette = FORCED.vanilla(FORCED.latest());
+        Palette palette = FORCED.vanilla(FORCED.newest());
         ResolvedBlock dirt = palette.resolve(BedrockBlocks.DIRT.defaultState());
         assertTrue(dirt.fallback());
         assertSame(palette.blockDefinition(BedrockBlocks.ICE.defaultState()), dirt.definition());
@@ -188,7 +188,7 @@ class ResolvedBehaviourTest {
 
     @Test
     void anItemResolvedAsAFallbackHasTheFallbacksValues() {
-        Palette palette = FORCED.vanilla(FORCED.latest());
+        Palette palette = FORCED.vanilla(FORCED.newest());
         ResolvedItem pearl = Objects.requireNonNull(palette.resolve(BedrockItems.ENDER_PEARL.base()));
         assertTrue(pearl.fallback());
         ItemValues values = pearl.behaviour();
@@ -202,7 +202,7 @@ class ResolvedBehaviourTest {
 
     @Test
     void hasTellsWhetherGetWouldAnswer() {
-        BlockValues stone = Paletter.bundled().palette(Paletter.bundled().latest()).resolve(BedrockBlocks.STONE.defaultState()).behaviour();
+        BlockValues stone = Paletter.bundled().palette(Paletter.bundled().newest()).resolve(BedrockBlocks.STONE.defaultState()).behaviour();
         assertTrue(stone.has(BlockBehaviour.FRICTION));
         assertEquals(stone.get(BlockBehaviour.FRICTION), stone.getOrElse(BlockBehaviour.FRICTION, -1f));
         assertThrows(IllegalArgumentException.class, () -> stone.has(ItemBehaviour.MAX_STACK_SIZE));

@@ -62,10 +62,10 @@ class InternReleaseTest {
             Paletter.Builder wideBuilder = Paletter.builder();
             wideBuilder.compileOnBuild = false;
             Paletter wide = wideBuilder.build();
-            Paletter.Builder narrowBuilder = Paletter.builder().versions(version -> version.equals(wide.latest()));
+            Paletter.Builder narrowBuilder = Paletter.builder().versions(version -> version.equals(wide.newest()));
             narrowBuilder.compileOnBuild = false;
             Paletter narrow = narrowBuilder.build();
-            narrow.palette(narrow.latest());
+            narrow.palette(narrow.newest());
             boolean afterNarrow = narrow.internReleased();
             for (DataVersion version : wide.versions()) {
                 wide.palette(version);

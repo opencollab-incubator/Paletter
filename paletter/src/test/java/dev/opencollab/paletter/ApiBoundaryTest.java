@@ -197,6 +197,35 @@ class ApiBoundaryTest {
         assertTrue(missing.isEmpty(), "Public members without @since in their javadoc:\n  " + String.join("\n  ", missing));
     }
 
+    /** A Javadoc comment, then annotations that include {@code @Internal}. */
+    private static final Pattern INTERNAL = Pattern.compile("/\\*\\*((?:(?!\\*/).)*)\\*/\\s*(?:@[\\w.]+(?:\\([^)]*\\))?\\s*)*?@Internal\\b",
+        Pattern.DOTALL);
+
+    /**
+     * Every {@link Internal} declaration of the hand-written API packages is left out of the published Javadoc with the
+     * standard {@code @hidden} tag, so it needs a Javadoc comment that has it.
+     */
+    @Test
+    void everyInternalDeclarationIsHiddenFromTheJavadoc() throws IOException {
+        Path root = Path.of("src/main/java").resolve(ROOT.replace('.', '/'));
+        List<String> missing = new ArrayList<>();
+        try (Stream<Path> files = Files.walk(root)) {
+            for (Path file : files.filter(f -> f.toString().endsWith(".java")).toList()) {
+                String relative = root.relativize(file).toString().replace('\\', '/');
+                if (relative.startsWith("internal/") || relative.equals("annotation/Internal.java")) {
+                    continue;
+                }
+                String text = Files.readString(file, StandardCharsets.UTF_8);
+                long annotated = Pattern.compile("^\\s*@Internal\\s*$", Pattern.MULTILINE).matcher(text).results().count();
+                long hidden = INTERNAL.matcher(text).results().filter(m -> m.group(1).contains("@hidden")).count();
+                if (annotated != hidden) {
+                    missing.add(relative + ": " + (annotated - hidden) + " of " + annotated);
+                }
+            }
+        }
+        assertTrue(missing.isEmpty(), "@Internal declarations without @hidden in their javadoc:\n  " + String.join("\n  ", missing));
+    }
+
     private static int indexOfDeclaration(String text, String simpleName) {
         Matcher matcher = Pattern.compile("^public .*\\b(class|interface|record|enum|@interface) " + Pattern.quote(simpleName) + "\\b",
             Pattern.MULTILINE).matcher(text);

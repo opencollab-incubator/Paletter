@@ -87,6 +87,7 @@ public abstract sealed class BehaviourKey<T> permits FloatKey, IntKey, BooleanKe
      * The position of the key, which is where its values are kept.
      *
      * @return the position of the key among every block and item key, {@code 0} to their count - 1
+     * @hidden
      */
     @Internal
     public int ordinal() {
