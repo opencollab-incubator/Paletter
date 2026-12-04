@@ -9,7 +9,7 @@ import java.util.Objects;
 /**
  * An escape hatch: NBT written as is into the item's component data, merged over what the other components of the
  * item wrote, for a wire field Paletter does not model (yet) or models with a fixed
- * value (e.g. {@code of("minecraft:block_placer", NbtMap.builder().putByte("canUseBlockAsIcon", (byte) 0).build())}: Paletter sends 1, as BDS does). Nothing
+ * value (e.g. {@code of("item_properties", NbtMap.builder().putByte("new_field", (byte) 1).build())}). Nothing
  * checks it against a version: every palette sends it as given, and a value a client does not expect is the caller's problem.
  * <p>
  * The {@link #key()} is a path in the item's {@code components} compound ({@code .} separates

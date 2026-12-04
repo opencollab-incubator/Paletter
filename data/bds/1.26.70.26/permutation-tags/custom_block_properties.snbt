@@ -1,0 +1,116 @@
+# paletter:pt_tag_key_old
+{
+  "blockTags": ["paletter:tag_a"],
+  "components": {
+    "minecraft:redstone_conductivity": {
+      "allowsWireToStepDown": 1b,
+      "redstoneConductor": 1b
+    }
+  },
+  "menu_category": {
+    "category": "construction",
+    "group": "",
+    "is_hidden_in_commands": 0b
+  },
+  "molangVersion": 13,
+  "permutations": [
+    {
+      "blockTags": ["paletter:tag_b"],
+      "condition": "query.block_state('paletter:flag') == true"
+    }
+  ],
+  "properties": [
+    {
+      "enum": [0b, 1b],
+      "name": "paletter:flag"
+    }
+  ],
+  "vanilla_block_data": {
+    "block_id": 10000,
+    "material": "dirt"
+  }
+}
+
+# paletter:pt_tags_both
+{
+  "blockTags": ["paletter_a"],
+  "menu_category": {
+    "category": "construction",
+    "group": "",
+    "is_hidden_in_commands": 0b
+  },
+  "molangVersion": 13,
+  "permutations": [
+    {
+      "blockTags": ["paletter_b"],
+      "condition": "query.block_state('paletter:flag') == true"
+    }
+  ],
+  "properties": [
+    {
+      "enum": [0b, 1b],
+      "name": "paletter:flag"
+    }
+  ],
+  "vanilla_block_data": {
+    "block_id": 10001,
+    "material": "dirt"
+  }
+}
+
+# paletter:pt_tags
+{
+  "menu_category": {
+    "category": "construction",
+    "group": "",
+    "is_hidden_in_commands": 0b
+  },
+  "molangVersion": 13,
+  "permutations": [
+    {
+      "blockTags": ["paletter_a"],
+      "condition": "query.block_state('paletter:flag') == true"
+    }
+  ],
+  "properties": [
+    {
+      "enum": [0b, 1b],
+      "name": "paletter:flag"
+    }
+  ],
+  "vanilla_block_data": {
+    "block_id": 10002,
+    "material": "dirt"
+  }
+}
+
+# paletter:pt_control
+{
+  "menu_category": {
+    "category": "construction",
+    "group": "",
+    "is_hidden_in_commands": 0b
+  },
+  "molangVersion": 13,
+  "permutations": [
+    {
+      "components": {
+        "minecraft:light_emission": {
+          "emission": 15b
+        }
+      },
+      "condition": "query.block_state('paletter:flag') == true"
+    }
+  ],
+  "properties": [
+    {
+      "enum": [0b, 1b],
+      "name": "paletter:flag"
+    }
+  ],
+  "vanilla_block_data": {
+    "block_id": 10003,
+    "material": "dirt"
+  }
+}
+

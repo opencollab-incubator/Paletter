@@ -837,6 +837,10 @@ public final class Transforms {
      * One entry of {@code permutations}: its components compiled with each component's own rules; a permutation without
      * components is not sent at all, which takes its condition leaf with it. The condition is sent as BDS sends it
      * ({@link #condition}: a number constant with six decimals).
+     * <p>
+     * {@code minecraft:tags} is the entry's own {@code blockTags}, as at the top level, and an entry with only tags has no
+     * {@code components} (BDS 1.26.70.26, data/bds/1.26.70.26/permutation-tags). Tags next to other components were not
+     * captured: both keys are written.
      *
      * @param out the block property data
      */
@@ -845,11 +849,21 @@ public final class Transforms {
             return;
         }
         WireNode components = new WireNode();
+        java.util.List<String> tags = new java.util.ArrayList<>();
         for (BlockComponent component : WireOnlyWire.rawLast(p.components())) {
+            if (component instanceof dev.opencollab.paletter.block.component.BlockTags blockTags) {
+                tags.addAll(blockTags.tags());
+                continue;
+            }
             BlockWire.write(component, ctx, components);
         }
         WireNode entry = out.element("permutations");
-        entry.put("components", components.build());
+        if (!components.isEmpty() || tags.isEmpty()) {
+            entry.put("components", components.build());
+        }
+        if (!tags.isEmpty()) {
+            entry.put("blockTags", Wire.strings(tags));
+        }
         entry.put("condition", condition(p.condition()));
     }
 }

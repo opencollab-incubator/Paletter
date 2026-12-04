@@ -274,8 +274,10 @@ public final class CustomBlock {
     }
 
     /**
-     * An entry of {@code permutations}: components applied when a Molang condition on the state holds. A final class, not a
-     * record, so that it can grow with Bedrock (docs/api.md, "Evolution").
+     * An entry of {@code permutations}: components applied when a Molang condition on the state holds. A {@link BlockTags}
+     * component adds tags while the condition holds, sent as the permutation's {@code blockTags}, as BDS sends them
+     * (data/bds/1.26.70.26/permutation-tags). A final class, not a record, so that it can grow with Bedrock (docs/api.md,
+     * "Evolution").
      *
      * @since 1.0.0
      */
@@ -287,13 +289,6 @@ public final class CustomBlock {
             this.condition = Objects.requireNonNull(condition, "condition");
             this.components = List.copyOf(components);
             checkUnique("permutation '" + condition + "'", this.components);
-            for (BlockComponent component : this.components) {
-                if (component instanceof BlockTags) {
-                    // BDS sends minecraft:tags as the block's top level blockTags; a permutation has no such field
-                    throw new IllegalArgumentException("permutation '" + condition + "' has minecraft:tags: block tags belong"
-                        + " to the block, not to a permutation");
-                }
-            }
         }
 
         /**
@@ -303,7 +298,7 @@ public final class CustomBlock {
          * @param components the components applied when it holds, one per component name
          * @return the permutation
          * @throws NullPointerException if an argument or a component is null
-         * @throws IllegalArgumentException if two components have the same name, or one is {@code minecraft:tags}
+         * @throws IllegalArgumentException if two components have the same name
          * @since 1.0.0
          */
         public static @NonNull Permutation of(@NonNull String condition, @NonNull List<? extends BlockComponent> components) {
@@ -318,7 +313,7 @@ public final class CustomBlock {
          * @param rest the other components, one per component name
          * @return the permutation
          * @throws NullPointerException if an argument or a component is null
-         * @throws IllegalArgumentException if two components have the same name, or one is {@code minecraft:tags}
+         * @throws IllegalArgumentException if two components have the same name
          * @since 1.0.0
          */
         public static @NonNull Permutation of(@NonNull String condition, @NonNull BlockComponent first, @NonNull BlockComponent... rest) {
@@ -811,13 +806,13 @@ public final class CustomBlock {
         }
 
         /**
-         * Adds a permutation: components applied when a Molang condition on the state holds.
+         * Adds a permutation: components applied when a Molang condition on the state holds (block tags too, see {@link Permutation}).
          *
          * @param condition a Molang condition, e.g. {@code q.block_state('example:lit') == 1}
          * @param first the first component applied when it holds
          * @param rest the other components
          * @return this builder
-         * @throws IllegalArgumentException if two components have the same name, or one is {@code minecraft:tags}
+         * @throws IllegalArgumentException if two components have the same name
          * @since 1.0.0
          */
         public @NonNull Builder permutation(@NonNull String condition, @NonNull BlockComponent first, @NonNull BlockComponent @NonNull ... rest) {
