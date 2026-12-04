@@ -19,7 +19,10 @@ Every block has the state `paletter:flag` and one permutation on `query.block_st
 | `pt_tags_both` | 1.26.60 | `minecraft:tags: [paletter_a]` | `minecraft:tags: [paletter_b]` | top level `blockTags: [paletter_a]`, permutation `blockTags: [paletter_b]` |
 | `pt_tag_key` | 1.26.60 | | `tag:paletter:tag_a: {}` | rejected (content log: not in the schema) |
 | `pt_tag_key_old` | 1.20.80 | `tag:paletter:tag_a: {}` | `tag:paletter:tag_b: {}` | `blockTags` at both levels, like `minecraft:tags` |
+| `pt_dotted` | 1.26.60 | | `minecraft:tags: [paletter.dotted_tag]` | the permutation's `blockTags: [paletter.dotted_tag]`, no `components` |
+| `pt_dotted_top` | 1.26.60 | `minecraft:tags: [paletter.dotted_tag]` | `minecraft:light_emission` | top level `blockTags: [paletter.dotted_tag]`, the permutation's `components` |
 
 `tag:` components never reach the wire as components: an old format turns them into `blockTags`, the current one rejects
-them. Tags next to other components in one permutation were not probed. `PermutationTagsTest` checks Paletter against the
-first three blocks.
+them. A tag with a `.` is accepted at both levels (no content log entry) and sent as written. Tags next to other
+components in one permutation were not probed. `PermutationTagsTest` checks Paletter against every block but the
+`tag:` ones.

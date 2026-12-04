@@ -20,7 +20,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
  * Block tags in a permutation against what BDS 1.26.70.26 sent for the probe add-on of data/bds/1.26.70.26/permutation-tags:
- * the permutation's own {@code blockTags}, no {@code components} when it has only tags.
+ * the permutation's own {@code blockTags}, no {@code components} when it has only tags; a tag with a '.' as any other.
  */
 class PermutationTagsTest {
     private static final Paletter PALETTER = Paletter.bundled();
@@ -35,7 +35,10 @@ class PermutationTagsTest {
         List<CustomBlock> blocks = List.of(
             block("pt_control").permutation(CONDITION, LightEmission.of(15)).build(),
             block("pt_tags").permutation(CONDITION, BlockTags.builder().tags(List.of("paletter_a")).build()).build(),
-            block("pt_tags_both").tags("paletter_a").permutation(CONDITION, BlockTags.builder().tags(List.of("paletter_b")).build()).build());
+            block("pt_tags_both").tags("paletter_a").permutation(CONDITION, BlockTags.builder().tags(List.of("paletter_b")).build()).build(),
+            // BDS accepts a tag with a '.' at both levels and sends it as written
+            block("pt_dotted").permutation(CONDITION, BlockTags.builder().tags(List.of("paletter.dotted_tag")).build()).build(),
+            block("pt_dotted_top").tags("paletter.dotted_tag").permutation(CONDITION, LightEmission.of(15)).build());
         PaletteLayer.Builder layer = PaletteLayer.builder("permutation-tags");
         blocks.forEach(layer::block);
         Palette palette = Palettes.palette(PALETTER.newest().protocolVersion(), layer.build());
