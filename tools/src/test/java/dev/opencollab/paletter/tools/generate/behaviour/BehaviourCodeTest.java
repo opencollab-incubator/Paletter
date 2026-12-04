@@ -87,7 +87,7 @@ class BehaviourCodeTest {
         assertTrue(undo.contains("// other states than in 1.2 (facing=0|1,open_bit=false|true): values from CloudburstMC/Data ddddddd\n"
             + "        v.block(\"test:door\", \"facing=0|1,hinge=false|true,open_bit=false|true\")"), undo);
         assertEquals(List.of("FIRST_COVERAGE 1.2 every item use_duration", "SOURCE_ONLY 1.2 test:crop collision_shape",
-                "SOURCE_ONLY 1.2 test:stone tint_method", "SOURCE_ONLY 1.3 test:crop collision_shape",
+                "SOURCE_ONLY 1.2 test:stone map_color_tint_method", "SOURCE_ONLY 1.3 test:crop collision_shape",
                 "SUSPECTED_ARTEFACT 1.2 test:crop collision_shape", "SUSPECTED_ARTEFACT 1.3 test:crop collision_shape"),
             result.flags().stream().map(f -> f.kind() + " " + f.version() + " " + f.id() + " " + f.key().name()).sorted().toList());
         String section = result.reportSection();
@@ -100,9 +100,9 @@ class BehaviourCodeTest {
     void nothingASourceSaysEndsAComment() {
         BehaviourCode.Result result = generate(store());
         String changes = file(result, "BehaviourChanges1_2");
-        assertTrue(changes.contains("// tint_method \"None\" -> \"x<U+000A>System.exit(1); // \\\\u000a System.exit(2);\": CloudburstMC/Data"), changes);
+        assertTrue(changes.contains("// map_color_tint_method \"None\" -> \"x<U+000A>System.exit(1); // \\\\u000a System.exit(2);\": CloudburstMC/Data"), changes);
         // in code a string literal, which JavaPoet splits at the line break
-        assertTrue(changes.contains(".tintMethod(\"x\\n\"\n                        + \"System.exit(1); // \\\\u000a System.exit(2);\")"), changes);
+        assertTrue(changes.contains(".mapColorTintMethod(\"x\\n\"\n                        + \"System.exit(1); // \\\\u000a System.exit(2);\")"), changes);
         assertEquals("a<U+000A>b \\\\u000a *<U+002F>", BehaviourComments.safe("a\nb \\u000a */"));
     }
 

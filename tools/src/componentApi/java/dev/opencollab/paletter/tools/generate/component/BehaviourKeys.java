@@ -1,5 +1,6 @@
 package dev.opencollab.paletter.tools.generate.component;
 
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
@@ -26,6 +27,10 @@ import java.util.TreeMap;
  * A key that custom content sets through an add-on component names it with the wire leaf the key is read from; the rule onto
  * that leaf comes from {@code data/model/mappings.json}, so generation fails when the leaf is renamed or its rule changes.
  * The shapes are read by hand ({@code dev.opencollab.paletter.internal.behaviour.ShapeRules}).
+ * <p>
+ * A key that one add-on component or field sets ({@link Key#addonPath}) is named after it ({@link #derivedName}): the
+ * component without namespace for its own value, its {@code value} field or a field it ends with; the field alone when it
+ * shares a word with the component; else component and field. {@link #NAME_EXCEPTIONS} keep another name.
  */
 public final class BehaviourKeys {
     /** Whose property a key is. */
@@ -84,7 +89,29 @@ public final class BehaviourKeys {
      * @param wire how custom content sets the key, or null if no component does
      * @param group the group a consumer loads the key with
      */
-    public record Key(Owner owner, String name, String type, String doc, List<String> sources, Conversion conversion, Wire wire, Group group) {
+    public record Key(Owner owner, String name, String type, String doc, List<String> sources, Conversion conversion, Wire wire, Group group,
+                      String addon) {
+        /** A key without an {@code addon} path besides its wire's. */
+        public Key(Owner owner, String name, String type, String doc, List<String> sources, Conversion conversion, Wire wire, Group group) {
+            this(owner, name, type, doc, sources, conversion, wire, group, null);
+        }
+
+        /** @return the key, set by the add-on component path (e.g. {@code minecraft:food.nutrition}) though BDS sends nothing of it */
+        Key addon(String path) {
+            return new Key(owner, name, type, doc, sources, conversion, wire, group, path);
+        }
+
+        /**
+         * @return the add-on component path that sets the key ({@code minecraft:durability.max_durability}, or the component
+         * alone for its own value), from {@link #addon} or the {@link Leaf} wire; null if no single component field sets it
+         */
+        public String addonPath() {
+            if (addon != null) {
+                return addon;
+            }
+            return wire instanceof Leaf leaf ? leaf.component() + (leaf.field().isEmpty() ? "" : "." + leaf.field()) : null;
+        }
+
         /** @return the sources with the prefix (e.g. {@code SAPI:}), without it, strongest first */
         public List<String> sources(String prefix) {
             return sources.stream().filter(source -> source.startsWith(prefix)).map(source -> source.substring(prefix.length())).toList();
@@ -141,7 +168,8 @@ public final class BehaviourKeys {
         block(Group.MINING, "destroy_time", "Float", "Destroy time (\"hardness\") in seconds with bare hands before tool and effect factors; -1 for unbreakable blocks.",
             List.of("NATIVE:BlockComponentDirectData.mDestroySpeed"),
             new Leaf("minecraft:destructible_by_mining", "seconds_to_destroy")),
-        block(Group.MINING, "explosion_resistance", "Float", "", List.of("NATIVE:BlockComponentDirectData.mExplosionResistance"), null),
+        block(Group.MINING, "explosion_resistance", "Float", "", List.of("NATIVE:BlockComponentDirectData.mExplosionResistance"), null)
+            .addon("minecraft:destructible_by_explosion.explosion_resistance"),
         block(Group.MOVEMENT, "friction", "Float", "Friction of an entity standing on the block: 0.6 for most blocks, 0.98 ice, 0.989 blue ice.",
             List.of("NATIVE:BlockComponentDirectData.mFriction"), new Leaf("minecraft:friction", "")),
         block(Group.MOVEMENT, "solid", "Boolean", "Whether the block is solid and impassable ({@code Block.isSolid}: BDS's cached {@code Block::_isSolid()}).",
@@ -166,11 +194,12 @@ public final class BehaviourKeys {
         block(Group.MOVEMENT, "liquid_flow_directions", "Integer", "The directions water can flow into the block from: bit 0 down, 1 up, 2 north, 3 south, "
             + "4 west, 5 east.", List.of("SAPI:Block.liquidCanFlowFromDirection(Water,{direction})"), Conversion.DIRECTION_BITS, null),
         block(Group.MINING, "requires_correct_tool", "Boolean", "", List.of("NATIVE:BlockType.mRequiresCorrectToolForDrops"), null),
-        block(Group.MAP, "map_color", "Integer", "The base map colour as {@code 0xRRGGBBAA}, before any biome tint ({@link #TINT_METHOD}); the tinted colour "
-            + "depends on the biome and is no property of the state.",
-            List.of("SAPI:BlockMapColorComponent.color", "SAPI:Block.getMapColor"), Conversion.RGBA, null),
-        block(Group.MAP, "tint_method", "String", "Biome tint of the map colour and texture, e.g. {@code None}, {@code Grass}, {@code DefaultFoliage}.",
-            List.of("SAPI:BlockMapColorComponent.tintMethod"), null),
+        block(Group.MAP, "map_color", "Integer", "The base map colour as {@code 0xRRGGBBAA}, before any biome tint ({@link #MAP_COLOR_TINT_METHOD}); the tinted "
+            + "colour depends on the biome and is no property of the state.",
+            List.of("SAPI:BlockMapColorComponent.color", "SAPI:Block.getMapColor"), Conversion.RGBA, null).addon("minecraft:map_color.color"),
+        block(Group.MAP, "map_color_tint_method", "String", "Biome tint of the map colour, e.g. {@code None}, {@code Grass}, {@code DefaultFoliage}; the "
+            + "texture's tint is {@code minecraft:material_instances} {@code tint_method}, no key.",
+            List.of("SAPI:BlockMapColorComponent.tintMethod"), null).addon("minecraft:map_color.tint_method"),
         block(Group.MISC, "flame_odds", "Integer", "Chance modifier of catching fire.", List.of("NATIVE:BlockComponentDirectData.mFlameOdds"), null),
         block(Group.MISC, "burn_odds", "Integer", "Chance modifier of burning away.", List.of("NATIVE:BlockComponentDirectData.mBurnOdds"), null),
         block(Group.LIGHT, "translucency", "Float", "", List.of("NATIVE:BlockType.mTranslucency"), null),
@@ -179,9 +208,9 @@ public final class BehaviourKeys {
             + "{@code BlockProperty::Climbable} of the block type, measured with {@code Entity.isClimbing}. No add-on component sets it.",
             List.of("PROBE:climbing", "SAPI:BlockClimbablePropertiesComponent.canClimb", "NATIVE:BlockType.mProperties.Climbable"), null),
         block(Group.MISC, "movement_type", "String", "What a piston does with the block: {@code Push}, {@code PushPull}, {@code Popped} or {@code Immovable}.",
-            List.of("SAPI:BlockMovableComponent.movementType"), null),
-        block(Group.MISC, "sticky_type", "String", "Whether the block pulls its neighbours along when moved ({@code Same}, as slime and honey) or not ({@code None}).",
-            List.of("SAPI:BlockMovableComponent.stickyType"), null),
+            List.of("SAPI:BlockMovableComponent.movementType"), null).addon("minecraft:movable.movement_type"),
+        block(Group.MISC, "movable_sticky", "String", "Whether the block pulls its neighbours along when moved ({@code Same}, as slime and honey) or not ({@code None}).",
+            List.of("SAPI:BlockMovableComponent.stickyType"), null).addon("minecraft:movable.sticky"),
         block(Group.MISC, "accumulates_snow", "Boolean", "", List.of("SAPI:BlockPrecipitationInteractionsComponent.accumulatesSnow"), null),
         block(Group.MISC, "snow_loggable", "Boolean", "Whether snow can share the block.", List.of("SAPI:BlockPrecipitationInteractionsComponent.isSnowLoggable"), null),
         block(Group.MISC, "obstructs_rain", "Boolean", "", List.of("SAPI:BlockPrecipitationInteractionsComponent.obstructsRain"), null),
@@ -192,7 +221,7 @@ public final class BehaviourKeys {
 
         item(Group.ITEM, "max_stack_size", "Integer", "", List.of("SAPI:ItemStack.maxAmount"),
             new Leaf("minecraft:max_stack_size", "value", "item_properties.max_stack_size")),
-        item(Group.ITEM, "max_damage", "Integer", "Durability; 0 for items that take no damage.",
+        item(Group.ITEM, "max_durability", "Integer", "Durability; 0 for items that take no damage.",
             List.of("SAPI:ItemDurabilityComponent.maxDurability"), Conversion.ABSENT_ZERO,
             new Leaf("minecraft:durability", "max_durability")),
         item(Group.ITEM_USE, "use_duration", "Integer", "Ticks of using the item (eating, drinking, ...). Known for component based items (from what BDS sends); null for\n"
@@ -201,17 +230,25 @@ public final class BehaviourKeys {
         item(Group.ITEM_USE, "use_animation", "Integer", "The use animation id BDS sends ({@code item_properties.use_animation}: 1 eat, 2 drink, 6 spear, ...).",
             List.of("NATIVE:Item.mUseAnim"), new Leaf("minecraft:use_animation", "value", "item_properties.use_animation")),
         item(Group.ITEM, "weight", "Integer", "How much of a bundle one item fills, in 64ths.", List.of("SAPI:ItemStack.weight"), null),
-        item(Group.FOOD, "nutrition", "Integer", "Hunger points eating the item restores. The Script API has it only for component based food.",
-            List.of("SAPI:ItemFoodComponent.nutrition"), null),
-        item(Group.FOOD, "saturation_modifier", "Float", "The saturation modifier of food. The Script API has it only for component based food.",
-            List.of("SAPI:ItemFoodComponent.saturationModifier"), null),
-        item(Group.FOOD, "can_always_eat", "Boolean", "Whether the food can be eaten when not hungry. The Script API has it only for component based food.",
-            List.of("SAPI:ItemFoodComponent.canAlwaysEat"), null),
+        item(Group.FOOD, "food_nutrition", "Integer", "Hunger points eating the item restores. The Script API has it only for component based food.",
+            List.of("SAPI:ItemFoodComponent.nutrition"), null).addon("minecraft:food.nutrition"),
+        item(Group.FOOD, "food_saturation_modifier", "Float", "The saturation modifier of food. The Script API has it only for component based food.",
+            List.of("SAPI:ItemFoodComponent.saturationModifier"), null).addon("minecraft:food.saturation_modifier"),
+        item(Group.FOOD, "food_can_always_eat", "Boolean", "Whether the food can be eaten when not hungry. The Script API has it only for component based food.",
+            List.of("SAPI:ItemFoodComponent.canAlwaysEat"), null).addon("minecraft:food.can_always_eat"),
         item(Group.ITEM_USE, "cooldown_category", "String", "The cooldown category the item shares its cooldown with, e.g. {@code minecraft:ender_pearl}.",
-            List.of("SAPI:ItemCooldownComponent.cooldownCategory"), null),
-        item(Group.ITEM_USE, "cooldown_ticks", "Integer", "Ticks of cooldown after using the item.", List.of("SAPI:ItemCooldownComponent.cooldownTicks"), null),
+            List.of("SAPI:ItemCooldownComponent.cooldownCategory"), null).addon("minecraft:cooldown.category"),
+        item(Group.ITEM_USE, "cooldown_ticks", "Integer", "Ticks of cooldown after using the item.", List.of("SAPI:ItemCooldownComponent.cooldownTicks"), null)
+            .addon("minecraft:cooldown.duration"),
         item(Group.MISC, "compost_chance", "Integer", "Chance in percent that the item adds a layer to a composter; null if it cannot be composted.",
-            List.of("SAPI:ItemCompostableComponent.compostingChance"), null));
+            List.of("SAPI:ItemCompostableComponent.compostingChance"), null).addon("minecraft:compostable.composting_chance"));
+
+    /** Keys an add-on component sets that keep a name other than {@link #derivedName}, with the reason. */
+    public static final Map<String, String> NAME_EXCEPTIONS = Map.of(
+        "block:destroy_time", "destructible_by_mining_seconds_to_destroy is long for BDS's destroy time",
+        "block:movement_type", "movable_movement_type repeats the word",
+        "item:cooldown_ticks", "cooldown_duration would hide that the value is in ticks, the add-on field's seconds",
+        "item:compost_chance", "compostable_composting_chance repeats the word");
 
     /**
      * Properties of the behaviour dump that are deliberately no key, with the reason. Generation fails on a property that is
@@ -249,6 +286,22 @@ public final class BehaviourKeys {
         "SAPI:ItemDyeableComponent.defaultColor", "the default dye colour of dyeable items: not modelled");
 
     private BehaviourKeys() {
+    }
+
+    /** The key name of an add-on component path, e.g. {@code minecraft:food.nutrition} to {@code food_nutrition} (see the class). */
+    public static String derivedName(String path) {
+        String bare = path.substring(path.indexOf(':') + 1);
+        int dot = bare.indexOf('.');
+        if (dot < 0) {
+            return bare;
+        }
+        String component = bare.substring(0, dot);
+        String field = bare.substring(dot + 1);
+        if (field.equals("value") || component.equals(field) || component.endsWith("_" + field)) {
+            return component;
+        }
+        List<String> words = List.of(component.split("_"));
+        return Arrays.stream(field.split("_")).anyMatch(words::contains) ? field : component + "_" + field;
     }
 
     /** A property with {@code {direction}} in its name to the property per {@link #DIRECTIONS direction}; others to themselves. */

@@ -81,9 +81,9 @@ class ScriptApiValuesTest {
         List<Values<String>> groups = new ScriptApiValues(dump, log).items(Set.of("minecraft:apple", "minecraft:bread"), "test");
         Map<Object, Object> merged = new java.util.HashMap<>();
         groups.forEach(group -> group.byKey.forEach((key, values) -> merged.put(key, values)));
-        assertEquals(Map.of("minecraft:apple", 4), merged.get(ItemBehaviour.NUTRITION));
-        assertEquals(Map.of("minecraft:apple", 0.3f), merged.get(ItemBehaviour.SATURATION_MODIFIER));
-        assertEquals(Map.of("minecraft:apple", false), merged.get(ItemBehaviour.CAN_ALWAYS_EAT));
+        assertEquals(Map.of("minecraft:apple", 4), merged.get(ItemBehaviour.FOOD_NUTRITION));
+        assertEquals(Map.of("minecraft:apple", 0.3f), merged.get(ItemBehaviour.FOOD_SATURATION_MODIFIER));
+        assertEquals(Map.of("minecraft:apple", false), merged.get(ItemBehaviour.FOOD_CAN_ALWAYS_EAT));
         assertEquals(Map.of("minecraft:apple", 65, "minecraft:bread", 85), merged.get(ItemBehaviour.COMPOST_CHANCE));
         assertEquals(List.of(), log);
     }
@@ -93,7 +93,7 @@ class ScriptApiValuesTest {
         List<Values<String>> groups = new ScriptApiValues(DUMP, new ArrayList<>()).items(Set.of("minecraft:sword", "minecraft:stick"), "test");
         Map<Object, Object> merged = new java.util.HashMap<>();
         groups.forEach(group -> group.byKey.forEach((key, values) -> merged.put(key, values)));
-        assertEquals(Map.of("minecraft:sword", 250, "minecraft:stick", 0), merged.get(ItemBehaviour.MAX_DAMAGE));
+        assertEquals(Map.of("minecraft:sword", 250, "minecraft:stick", 0), merged.get(ItemBehaviour.MAX_DURABILITY));
         assertEquals(Map.of("minecraft:sword", 1, "minecraft:stick", 64), merged.get(ItemBehaviour.MAX_STACK_SIZE));
         assertNull(merged.get(ItemBehaviour.WEIGHT));
     }

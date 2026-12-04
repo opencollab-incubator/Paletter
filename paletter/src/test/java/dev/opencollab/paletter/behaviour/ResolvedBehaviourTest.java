@@ -193,7 +193,7 @@ class ResolvedBehaviourTest {
         assertTrue(pearl.fallback());
         ItemValues values = pearl.behaviour();
         assertSame(palette.itemDefinition(BedrockItems.DIAMOND_SWORD.identifier()), values.item());
-        assertEquals(1561, values.get(ItemBehaviour.MAX_DAMAGE));
+        assertEquals(1561, values.get(ItemBehaviour.MAX_DURABILITY));
         assertEquals(16, latest().resolve(BedrockItems.ENDER_PEARL.base()).behaviour().get(ItemBehaviour.MAX_STACK_SIZE));
         ResolvedItem direct = Objects.requireNonNull(palette.resolve(BedrockItems.DIAMOND_SWORD.base()));
         assertFalse(direct.fallback());

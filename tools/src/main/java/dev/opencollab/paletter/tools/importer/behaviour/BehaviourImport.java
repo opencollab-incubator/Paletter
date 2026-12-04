@@ -434,7 +434,7 @@ public final class BehaviourImport {
                 for (Map.Entry<String, JsonElement> item : all.entrySet()) {
                     JsonObject fields = item.getValue().getAsJsonObject();
                     items.put(ItemBehaviour.MAX_STACK_SIZE, item.getKey(), fields.get("max_stack").getAsInt());
-                    items.put(ItemBehaviour.MAX_DAMAGE, item.getKey(), fields.has("max_durability") ? fields.get("max_durability").getAsInt() : 0);
+                    items.put(ItemBehaviour.MAX_DURABILITY, item.getKey(), fields.has("max_durability") ? fields.get("max_durability").getAsInt() : 0);
                 }
             } catch (IOException e) {
                 throw new UncheckedIOException(e);

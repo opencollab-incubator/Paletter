@@ -91,7 +91,7 @@ public final class BehaviourFixture {
         builder.blocks(BlockBehaviour.FRICTION, cb1, all(0.6f, ids));
         builder.blocks(BlockBehaviour.COLLISION_SHAPE, cb1, Map.of(1, BlockShape.EMPTY, 2, BlockShape.EMPTY, 3, BlockShape.EMPTY,
             11, PANEL, 12, SLAB, 13, BlockShape.FULL_CUBE, 14, BlockShape.EMPTY, 21, BlockShape.FULL_CUBE));
-        builder.blocks(BlockBehaviour.TINT_METHOD, cb1, all("None", ids));
+        builder.blocks(BlockBehaviour.MAP_COLOR_TINT_METHOD, cb1, all("None", ids));
         builder.postProcessed(BlockBehaviour.COLLISION_SHAPE, cb1, List.of(11, 12, 13, 14), "shapeSource: corrected");
         int sapi1 = builder.capture(V1, Source.SCRIPT_API, "Paletter data/bds/1.1.0/behaviour-dump.json.gz (destroy_time)", states, List.of());
         builder.blocks(BlockBehaviour.DESTROY_TIME, sapi1, Map.of(1, 0f, 2, 0.5f, 3, 1f, 11, 3f, 12, 3f, 13, 3f, 14, 3f, 21, 1.5f));
@@ -104,7 +104,7 @@ public final class BehaviourFixture {
             11, PANEL, 12, SLAB, 13, BlockShape.FULL_CUBE, 14, BlockShape.EMPTY, 21, BlockShape.FULL_CUBE));
         Map<Integer, String> tint = all("None", ids);
         tint.put(21, HOSTILE);
-        builder.blocks(BlockBehaviour.TINT_METHOD, cb2, tint);
+        builder.blocks(BlockBehaviour.MAP_COLOR_TINT_METHOD, cb2, tint);
         builder.items(ItemBehaviour.USE_DURATION, cb2, Map.of("test:sword", 8));
         int sapi2 = builder.capture(V2, Source.SCRIPT_API, "Paletter data/bds/1.2.0/behaviour-dump.json.gz (friction)", states, List.of());
         Map<Integer, Float> measured = all(0.6f, ids);

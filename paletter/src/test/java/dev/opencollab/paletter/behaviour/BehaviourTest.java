@@ -125,8 +125,8 @@ class BehaviourTest {
         Capture script = new Capture(Provenance.Source.SCRIPT_API, "script", LATEST);
         VanillaBehaviour.Builder store = VanillaBehaviour.builder();
         Changes old = new Changes(store.version(older));
-        old.item(sword).maxDamage(7);
-        old.itemSources(sword).maxDamage(allay);
+        old.item(sword).maxDurability(7);
+        old.itemSources(sword).maxDurability(allay);
         Changes latest = new Changes(store.version(LATEST));
         latest.block(stone, "").friction(0.6f);
         latest.blockSources(stone).friction(data);
@@ -147,7 +147,7 @@ class BehaviourTest {
 
         // No capture of the newest version: the value is inherited from an older one
         RegisteredItem sword = Objects.requireNonNull(palette.itemDefinition(BedrockItems.DIAMOND_SWORD.identifier()));
-        Provenance item = behaviour.provenance(sword, ItemBehaviour.MAX_DAMAGE);
+        Provenance item = behaviour.provenance(sword, ItemBehaviour.MAX_DURABILITY);
         assertEquals(Provenance.Source.CLOUDBURST_DATA, item.source());
         assertTrue(item.inherited());
         assertEquals(LATEST, item.version());
@@ -184,7 +184,7 @@ class BehaviourTest {
         assertEquals("0.6 from CloudburstMC/Data@0123456 (CLOUDBURST_DATA, third party), " + LATEST.name(), stone);
 
         RegisteredItem diamondSword = Objects.requireNonNull(palette.itemDefinition(BedrockItems.DIAMOND_SWORD.identifier()));
-        String sword = behaviour.explain(diamondSword, ItemBehaviour.MAX_DAMAGE);
+        String sword = behaviour.explain(diamondSword, ItemBehaviour.MAX_DURABILITY);
         assertTrue(sword.contains("(CLOUDBURST_DATA, third party)") && sword.endsWith("inherited by " + LATEST.name()), sword);
 
         // the probe measured the collision of a door in every version, and composed the box; the outline stays CloudburstMC/Data's
@@ -204,7 +204,7 @@ class BehaviourTest {
     void vanillaItemValues() {
         Palette palette = latest();
         assertEquals(16, palette.resolve(BedrockItems.ENDER_PEARL.base()).behaviour().get(ItemBehaviour.MAX_STACK_SIZE));
-        assertEquals(1561, palette.resolve(BedrockItems.DIAMOND_SWORD.base()).behaviour().get(ItemBehaviour.MAX_DAMAGE));
+        assertEquals(1561, palette.resolve(BedrockItems.DIAMOND_SWORD.base()).behaviour().get(ItemBehaviour.MAX_DURABILITY));
         assertEquals(32, palette.resolve(BedrockItems.APPLE.base()).behaviour().get(ItemBehaviour.USE_DURATION), "from the component data");
         RegisteredItem apple = Objects.requireNonNull(palette.itemDefinition(BedrockItems.APPLE.identifier()));
         assertEquals(Provenance.Source.WIRE, palette.behaviour().provenance(apple, ItemBehaviour.USE_DURATION).source());

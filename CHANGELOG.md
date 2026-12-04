@@ -13,6 +13,9 @@ Breaking changes since `main`:
   that is not loaded throws.
 - The item behaviour keys `ATTACK_DAMAGE`, `ARMOR_VALUE`, `TOUGHNESS`, `ENCHANT_VALUE`, `FURNACE_BURN_DURATION` and
   `FURNACE_XP_MULTIPLIER` are removed.
+- Behaviour keys an add-on component sets are named after it: `TINT_METHOD` is `MAP_COLOR_TINT_METHOD`, `STICKY_TYPE`
+  `MOVABLE_STICKY`, `MAX_DAMAGE` `MAX_DURABILITY`, `NUTRITION` `FOOD_NUTRITION`, `SATURATION_MODIFIER`
+  `FOOD_SATURATION_MODIFIER` and `CAN_ALWAYS_EAT` `FOOD_CAN_ALWAYS_EAT` (key names likewise).
 - `CustomBlock.Permutation` accepts `BlockTags` (sent as the permutation's own `blockTags`, as BDS does).
 - `Palette#encode` sends a stack's block state as `Palette#blockDefinition` does (configured `Fallbacks` applied), not
   the item's default block, where the version lacks the state.
