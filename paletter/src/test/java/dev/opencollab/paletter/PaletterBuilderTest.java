@@ -52,7 +52,7 @@ class PaletterBuilderTest {
     @Test
     void theServedVersionsAreComputedOnce() {
         assertSame(PALETTER.versions(), PALETTER.versions());
-        assertSame(PALETTER.versions().getLast(), PALETTER.latest());
+        assertSame(PALETTER.versions().getLast(), PALETTER.newest());
     }
 
     @Test
@@ -87,12 +87,12 @@ class PaletterBuilderTest {
         PaletteDataSource source = PaletteDataSource.directory(directory);
         assertEquals(PALETTER.versions(), source.versions().stream().filter(version -> !version.isPreview()).toList());
         Paletter paletter = Paletter.builder().data(source).build();
-        Palette expected = PALETTER.palette(PALETTER.latest().protocolVersion());
-        Palette actual = paletter.palette(PALETTER.latest().protocolVersion());
+        Palette expected = PALETTER.palette(PALETTER.newest().protocolVersion());
+        Palette actual = paletter.palette(PALETTER.newest().protocolVersion());
         assertEquals(expected.blocks().size(), actual.blocks().size());
         assertEquals(stacks(expected), stacks(actual));
         assertEquals(expected.voxelShapesPacket(), actual.voxelShapesPacket());
-        assertEquals(PALETTER.vanillaData(PALETTER.latest()).blockStates(), paletter.vanillaData(PALETTER.latest()).blockStates());
+        assertEquals(PALETTER.vanillaData(PALETTER.newest()).blockStates(), paletter.vanillaData(PALETTER.newest()).blockStates());
         // Without block states and shapes of its own, the generated ones of its versions
         for (DataVersion version : PALETTER.versions()) {
             Files.delete(directory.resolve(version.name() + ".nbt"));
@@ -100,8 +100,8 @@ class PaletterBuilderTest {
         }
         Files.delete(directory.resolve("voxel_shapes.nbt"));
         Paletter slim = Paletter.builder().data(PaletteDataSource.directory(directory)).build();
-        assertEquals(expected.voxelShapesPacket(), slim.palette(PALETTER.latest().protocolVersion()).voxelShapesPacket());
-        assertEquals(PALETTER.vanillaData(PALETTER.latest()).blockStates(), slim.vanillaData(PALETTER.latest()).blockStates());
+        assertEquals(expected.voxelShapesPacket(), slim.palette(PALETTER.newest().protocolVersion()).voxelShapesPacket());
+        assertEquals(PALETTER.vanillaData(PALETTER.newest()).blockStates(), slim.vanillaData(PALETTER.newest()).blockStates());
         assertThrows(java.io.UncheckedIOException.class,
             () -> Paletter.builder().data(PaletteDataSource.directory(directory.resolve("missing"))).build().versions());
     }
@@ -115,7 +115,7 @@ class PaletterBuilderTest {
     @Test
     void paletteIsCompiledOncePerVersion() {
         Paletter built = Paletter.builder().build();
-        int protocol = PALETTER.latest().protocolVersion();
+        int protocol = PALETTER.newest().protocolVersion();
         assertSame(built.palette(protocol), built.palette(protocol));
         assertSame(PALETTER.palette(OLDEST), PALETTER.palette(OLDEST));
     }
@@ -140,20 +140,20 @@ class PaletterBuilderTest {
     @Test
     void fallbacksApplyPerVersion() {
         DataVersion oldest = PALETTER.version(OLDEST);
-        DataVersion newest = PALETTER.latest();
+        DataVersion newest = PALETTER.newest();
         Fallbacks fallbacks = Fallbacks.builder()
             .itemType(oldest, BedrockItems.POPLAR_BOAT, ItemFallback.of(BedrockItems.STICK.base()).forced())
             .itemType(newest, BedrockItems.POPLAR_BOAT, ItemFallback.of(BedrockItems.APPLE.base()).forced())
             .build();
         assertEquals(Map.of("minecraft:poplar_boat", ItemFallback.of(BedrockItems.STICK.base()).forced()), fallbacks.items(PALETTER.version(OLDEST)));
-        assertEquals(Map.of("minecraft:poplar_boat", ItemFallback.of(BedrockItems.APPLE.base()).forced()), fallbacks.items(PALETTER.latest()));
+        assertEquals(Map.of("minecraft:poplar_boat", ItemFallback.of(BedrockItems.APPLE.base()).forced()), fallbacks.items(PALETTER.newest()));
         assertEquals(ItemFallback.UNKNOWN, fallbacks.defaultItem());
         assertNull(Fallbacks.NONE.defaultItem());
         assertNull(Fallbacks.NONE.defaultBlock());
 
         Paletter paletter = Paletter.builder().fallbacks(fallbacks).build();
         assertEquals("minecraft:stick", paletter.palette(OLDEST).items().resolve(ItemVariant.of("minecraft:poplar_boat")).definition().getIdentifier());
-        assertEquals("minecraft:apple", paletter.palette(PALETTER.latest().protocolVersion()).items().resolve(ItemVariant.of("minecraft:poplar_boat")).definition().getIdentifier());
+        assertEquals("minecraft:apple", paletter.palette(PALETTER.newest().protocolVersion()).items().resolve(ItemVariant.of("minecraft:poplar_boat")).definition().getIdentifier());
     }
 
     @Test
@@ -300,16 +300,16 @@ class PaletterBuilderTest {
         assertEquals(paletter.versions().size(), reports.get());
         paletter.palette(OLDEST);
         paletter.palette(OLDEST);
-        paletter.palette(PALETTER.latest().protocolVersion());
+        paletter.palette(PALETTER.newest().protocolVersion());
         assertEquals(paletter.versions().size(), reports.get());
     }
 
     @Test
     void versionsCanBeFiltered() {
-        DataVersion newest = PALETTER.latest();
+        DataVersion newest = PALETTER.newest();
         Paletter paletter = Paletter.builder().versions(version -> version.equals(newest)).build();
         assertEquals(List.of(newest), paletter.versions());
-        assertEquals(newest, paletter.latest());
+        assertEquals(newest, paletter.newest());
         assertThrows(IllegalArgumentException.class, () -> paletter.palette(OLDEST));
         assertEquals(newest, paletter.palette(newest.protocolVersion()).version());
     }
@@ -319,12 +319,28 @@ class PaletterBuilderTest {
         PaletteLayer layer = PaletteLayer.builder("blocks").block(CustomBlock.builder("test:block_menu_only").menuCategory(
             dev.opencollab.paletter.block.component.BlockMenuCategory.builder()
                 .category(CreativeCategory.CONSTRUCTION).build()).build()).build();
-        int protocol = PALETTER.latest().protocolVersion();
+        int protocol = PALETTER.newest().protocolVersion();
         Palette bds = Paletter.builder().layer(layer).build().palette(protocol);
         Palette append = Paletter.builder().creativeOrdering(CreativeOrdering.APPEND).layer(layer).build()
             .palette(protocol);
         assertTrue(stacks(bds).contains("test:block_menu_only:0"));
         // The ordering decides the order, never presence
         assertTrue(stacks(append).contains("test:block_menu_only:0"));
+    }
+
+    @Test
+    void protocolsServeExactlyTheirVersions() {
+        List<DataVersion> bundled = Paletter.bundledVersions();
+        DataVersion older = bundled.get(bundled.size() - 3);
+        DataVersion newest = Paletter.bundledNewest();
+        assertEquals(bundled.getLast(), newest);
+        // The second protocol of a version and one newer than all data
+        Paletter.Builder builder = Paletter.builder().behaviour(false).protocols(older.protocolVersion() + 1, newest.protocolVersion() + 5);
+        builder.compileOnBuild = false;
+        Paletter paletter = builder.build();
+        assertEquals(List.of(older, newest), paletter.versions());
+        assertEquals(newest, paletter.newest());
+        assertThrows(IllegalArgumentException.class, () -> Paletter.builder().protocols(bundled.getFirst().protocolVersion() - 1).build());
+        assertThrows(IllegalArgumentException.class, () -> Paletter.builder().protocols());
     }
 }

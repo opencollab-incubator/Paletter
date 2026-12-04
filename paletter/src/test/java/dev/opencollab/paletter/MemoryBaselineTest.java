@@ -117,7 +117,7 @@ class MemoryBaselineTest {
      */
     private static long extendBytes(Function<String, PaletteLayer> layer) {
         Paletter paletter = Paletter.builder().versions(MemoryBaselineTest::newestRelease).build();
-        Palette base = paletter.palette(paletter.latest().protocolVersion());
+        Palette base = paletter.palette(paletter.newest().protocolVersion());
         base.extend(layer.apply("warmup"));
         System.gc();
         long before = GraphLayout.parseInstance(base).totalSize();
@@ -213,13 +213,13 @@ class MemoryBaselineTest {
             if (args[0].equals("behaviourHeld")) {
                 // The newest palette with its behaviour columns, alone: what it holds itself
                 Paletter paletter = Paletter.builder().versions(MemoryBaselineTest::newestRelease).build();
-                System.out.println(GraphLayout.parseInstance(paletter.palette(paletter.latest().protocolVersion())).totalSize());
+                System.out.println(GraphLayout.parseInstance(paletter.palette(paletter.newest().protocolVersion())).totalSize());
                 return;
             }
             if (args[0].equals("withBehaviour")) {
                 // The newest palette with its behaviour columns, and the bundled values (counted once, as in "behaviour")
                 Paletter paletter = Paletter.builder().versions(MemoryBaselineTest::newestRelease).build();
-                System.out.println(GraphLayout.parseInstance(paletter.palette(paletter.latest().protocolVersion()),
+                System.out.println(GraphLayout.parseInstance(paletter.palette(paletter.newest().protocolVersion()),
                     dev.opencollab.paletter.internal.behaviour.VanillaBehaviour.bundled()).totalSize());
                 return;
             }

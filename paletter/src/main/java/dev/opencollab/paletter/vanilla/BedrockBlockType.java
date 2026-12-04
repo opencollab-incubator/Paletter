@@ -103,6 +103,7 @@ public final class BedrockBlockType {
      * @param properties the state properties, in declaration order ({@link CustomBlock#stateProperties()})
      * @param defaultStates the values of the default state; properties not listed use their first value
      * @return a new custom type. Loads no data
+     * @hidden
      */
     @Internal
     public static @NonNull BedrockBlockType custom(@NonNull String identifier, @NonNull List<BlockProperty<?>> properties,
@@ -119,6 +120,7 @@ public final class BedrockBlockType {
      *
      * @param identifier a block identifier
      * @return the type of the identifier
+     * @hidden
      */
     @Internal
     public static @NonNull BedrockBlockType fromIdentifier(@NonNull String identifier) {
@@ -157,6 +159,7 @@ public final class BedrockBlockType {
      *
      * @param identifier the block identifier
      * @return the vanilla type of the newest bundled data with an identifier, or null
+     * @hidden
      */
     @Internal
     public static @Nullable BedrockBlockType vanillaType(@NonNull String identifier) {

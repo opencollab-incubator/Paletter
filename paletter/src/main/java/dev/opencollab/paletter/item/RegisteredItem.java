@@ -51,6 +51,7 @@ public final class RegisteredItem implements ItemDefinition {
      * @param components the components of a custom or overridden item
      * @param customItem the custom item, or null
      * @param key the type a custom item or block owns, or null for the type of the identifier
+     * @hidden
      */
     @Internal
     public RegisteredItem(String identifier, int runtimeId, ItemVersion version, boolean componentBased, @Nullable NbtMap componentData,

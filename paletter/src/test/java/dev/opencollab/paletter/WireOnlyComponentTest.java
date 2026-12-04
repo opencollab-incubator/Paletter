@@ -117,7 +117,7 @@ class WireOnlyComponentTest {
                     .scale(Vector3f.from(7, 8, 9)).build())
                 .thirdPerson(RenderOffsets.Offset.builder().build()).build())
             .offHand(RenderOffsets.Hand.builder().build()).build();
-        NbtMap node = components(base().component(offsets).build(), PALETTER.latest()).getCompound("minecraft:render_offsets");
+        NbtMap node = components(base().component(offsets).build(), PALETTER.newest()).getCompound("minecraft:render_offsets");
         NbtMap expected = NbtMap.builder().putCompound("main_hand", NbtMap.builder().putCompound("first_person", NbtMap.builder()
             .putList("position", NbtType.FLOAT, List.of(1f, 2f, 3f))
             .putList("rotation", NbtType.FLOAT, List.of(4f, 5f, 6f))
@@ -125,14 +125,14 @@ class WireOnlyComponentTest {
         assertEquals(expected, node);
         assertFalse(node.containsKey("off_hand"));
 
-        NbtMap empty = components(base().component(RenderOffsets.builder().build()).build(), PALETTER.latest());
+        NbtMap empty = components(base().component(RenderOffsets.builder().build()).build(), PALETTER.newest());
         assertTrue(empty.getCompound("minecraft:render_offsets").isEmpty());
         assertTrue(empty.containsKey("minecraft:render_offsets"));
     }
 
     @Test
     void notWrittenWithoutTheComponent() {
-        NbtMap components = components(base().build(), PALETTER.latest());
+        NbtMap components = components(base().build(), PALETTER.newest());
         assertFalse(components.containsKey("minecraft:render_offsets"));
     }
 
@@ -141,8 +141,8 @@ class WireOnlyComponentTest {
         CustomItem plain = base().component(MaxStackSize.of(16)).build();
         CustomItem both = base().component(MaxStackSize.of(16)).component(MiningSpeed.of(3f)).component(FrameCount.of(4))
             .component(RenderOffsets.builder().mainHand(scaledFirstPerson()).build()).build();
-        NbtMap before = components(plain, PALETTER.latest());
-        NbtMap after = components(both, PALETTER.latest());
+        NbtMap before = components(plain, PALETTER.newest());
+        NbtMap after = components(both, PALETTER.newest());
         // only the three wire-only keys differ; the generated component's keys are untouched
         for (String key : before.keySet()) {
             if (!key.equals("item_properties")) {
@@ -162,7 +162,7 @@ class WireOnlyComponentTest {
         // order does not matter
         CustomItem reversed = base().component(RenderOffsets.builder().mainHand(scaledFirstPerson()).build())
             .component(FrameCount.of(4)).component(MiningSpeed.of(3f)).component(MaxStackSize.of(16)).build();
-        assertEquals(after, components(reversed, PALETTER.latest()));
+        assertEquals(after, components(reversed, PALETTER.newest()));
     }
 
     @Test
@@ -175,7 +175,7 @@ class WireOnlyComponentTest {
 
     @Test
     void overridesOfVanillaItemsWriteThem() {
-        Palette palette = Palettes.palette(PALETTER.latest().protocolVersion(), PaletteLayer.builder("fixes")
+        Palette palette = Palettes.palette(PALETTER.newest().protocolVersion(), PaletteLayer.builder("fixes")
             .overrideItem("minecraft:bow", item -> item.modifyComponents(FrameCount.of(10), MiningSpeed.of(0.5f))).build());
         NbtMap properties = palette.items().getDefinition("minecraft:bow").getComponentData().getCompound("components")
             .getCompound("item_properties");

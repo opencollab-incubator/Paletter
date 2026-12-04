@@ -27,7 +27,7 @@ class PaletteLookupTest {
 
     @Test
     void aStateThatIsNotInThePaletteThrowsOrGivesNullOrTheDefault() {
-        Palette base = HASHED.palette(HASHED.latest().protocolVersion());
+        Palette base = HASHED.palette(HASHED.newest().protocolVersion());
         BedrockBlockState lamp = LAMP.type().defaultState();
         assertThrows(IllegalArgumentException.class, () -> base.runtimeId(lamp));
         assertThrows(IllegalArgumentException.class, () -> base.blockDefinition(lamp));
@@ -53,7 +53,7 @@ class PaletteLookupTest {
 
     @Test
     void aStateInThePaletteGivesTheSameAsTheThrowingVariants() {
-        Palette base = HASHED.palette(HASHED.latest().protocolVersion());
+        Palette base = HASHED.palette(HASHED.newest().protocolVersion());
         Palette session = base.extend(PaletteLayer.builder("session").block(LAMP).build());
         BedrockBlockState lamp = LAMP.type().defaultState();
         assertEquals(session.runtimeId(lamp), session.runtimeId(lamp, -1));
@@ -67,7 +67,7 @@ class PaletteLookupTest {
 
     @Test
     void blockStateLooksUpADefinitionOfAnotherPaletteByRuntimeId() {
-        Palette base = HASHED.palette(HASHED.latest().protocolVersion());
+        Palette base = HASHED.palette(HASHED.newest().protocolVersion());
         Palette session = base.extend(PaletteLayer.builder("session").block(LAMP).build());
         BedrockBlockState lamp = LAMP.type().defaultState();
         RegisteredBlockState lampBlock = session.blockDefinition(lamp);

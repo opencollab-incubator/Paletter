@@ -14,7 +14,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /** Runtime id lookups on {@link Palette}: for ids a server stores itself. */
 class RuntimeIdLookupTest {
     private static final Paletter PALETTER = Paletter.bundled();
-    private static final Palette PALETTE = Palettes.palette(PALETTER.latest().protocolVersion(),
+    private static final Palette PALETTE = Palettes.palette(PALETTER.newest().protocolVersion(),
         PaletteLayer.builder("content").item(CustomContentTest.ruby()).block(CustomContentTest.lamp()).build());
 
     private static void assertBlockRoundTrip(RegisteredBlockState block) {

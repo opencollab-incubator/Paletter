@@ -18,7 +18,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /** BDS gives the plain item of a custom block the runtime id 255 - block_id, so it follows the block's numbering. */
 class BlockItemIdTest {
     private static final Paletter PALETTER = Paletter.bundled();
-    private static final int PROTOCOL = PALETTER.latest().protocolVersion();
+    private static final int PROTOCOL = PALETTER.newest().protocolVersion();
 
     private static CustomBlock block(String identifier) {
         return CustomBlock.builder(identifier).menuCategory(CreativeCategory.CONSTRUCTION).build();

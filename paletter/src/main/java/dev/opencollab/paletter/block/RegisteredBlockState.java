@@ -27,6 +27,7 @@ public final class RegisteredBlockState implements BlockDefinition {
      * @param runtimeId the runtime id, the hash of the state or the next free id after it
      * @param state the state as {@code {name, states}}
      * @param custom whether the state belongs to a custom block added by a layer
+     * @hidden
      */
     @Internal
     public RegisteredBlockState(int runtimeId, NbtMap state, boolean custom) {

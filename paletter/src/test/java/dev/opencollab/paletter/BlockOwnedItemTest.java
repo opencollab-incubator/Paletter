@@ -29,7 +29,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /** A custom block owns its item, and where it goes in the creative inventory. */
 class BlockOwnedItemTest {
     private static final Paletter PALETTER = Paletter.bundled();
-    private static final int PROTOCOL = PALETTER.latest().protocolVersion();
+    private static final int PROTOCOL = PALETTER.newest().protocolVersion();
 
     private static List<BedrockItemStack> stacksOf(Palette palette, String identifier) {
         return palette.creativeLayout().stacks().filter(stack -> stack.type().identifier().equals(identifier)).toList();
@@ -246,7 +246,7 @@ class BlockOwnedItemTest {
         assertEquals("minecraft:acacia_sign", palette.itemOf(BedrockBlocks.ACACIA_STANDING_SIGN).identifier());
         // The Script API relation gives the double slab the slab item
         assertEquals("minecraft:acacia_slab", palette.itemOf(BedrockBlocks.ACACIA_DOUBLE_SLAB).identifier());
-        assertNull(PALETTER.vanilla(PALETTER.latest()).itemOf(lamp.type()));
+        assertNull(PALETTER.vanilla(PALETTER.newest()).itemOf(lamp.type()));
     }
 
     @Test

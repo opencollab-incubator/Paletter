@@ -95,7 +95,8 @@ import java.util.function.Supplier;
  * Sending it to a client:
  * <pre>{@code
  * palette.applyTo(session.getCodecHelper());     // item and block definitions for the codec
- * palette.applyTo(startGamePacket);              // block properties and the block network id mode
+ * palette.applyTo(startGamePacket);              // block properties, the block network id mode and the experiments
+ * palette.applyTo(resourcePackStackPacket);      // the experiments again: the client reads them from both packets
  * session.sendPacket(palette.voxelShapesPacket());   // always, before start game
  * session.sendPacket(palette.itemComponentPacket());
  * session.sendPacket(palette.creativeContentPacket());
@@ -267,6 +268,7 @@ public final class Palette {
      * {@link ResolvedItem#behaviour()}. Built on first use.
      *
      * @return the behaviour values
+     * @hidden
      */
     @Internal
     public @NonNull Behaviour behaviour() {
@@ -483,6 +485,7 @@ public final class Palette {
      * Returns the bundled vanilla data of this palette's version.
      *
      * @return the vanilla data
+     * @hidden
      */
     @Internal
     public @NonNull VanillaData vanillaData() {
@@ -504,6 +507,7 @@ public final class Palette {
      * {@link #blockState(BlockDefinition)} and the other methods of this class.
      *
      * @return the block registry
+     * @hidden
      */
     @Internal
     public @NonNull BlockRegistry blocks() {
@@ -515,6 +519,7 @@ public final class Palette {
      * and the other methods of this class.
      *
      * @return the item registry
+     * @hidden
      */
     @Internal
     public @NonNull ItemRegistry items() {
@@ -1374,7 +1379,8 @@ public final class Palette {
     /**
      * Adds the block properties (vanilla data driven and custom blocks) to a start game packet, sets
      * {@code blockNetworkIdsHashed} (block runtime ids are always hashed) and adds the experiments of
-     * {@link #sentExperiments()}. The packet keeps one entry per block name: an
+     * {@link #sentExperiments()}: one call is all a start game packet needs. The resource pack stack packet needs the
+     * experiments too: {@link #applyTo(ResourcePackStackPacket)}. The packet keeps one entry per block name: an
      * entry it already has for a block of this palette (from another palette, say) is replaced by this palette's, in
      * place. Applying a palette again to the same packet changes nothing.
      *

@@ -74,7 +74,7 @@ class HashedPatchTest {
 
     @Test
     void canonicalTablesReuseTheParentsPages() {
-        DataVersion latest = PALETTER.latest();
+        DataVersion latest = PALETTER.newest();
         Palette base = HASHED.palette(latest.protocolVersion());
         BlockRegistry vanilla = base.blocks();
         BlockRegistry blocks = base.extend(PaletteLayer.builder("content").block(LAMP).build()).blocks();
@@ -122,7 +122,7 @@ class HashedPatchTest {
 
     @Test
     void collisionsThrowAndLeaveTheBaseUnchanged() {
-        int protocol = PALETTER.latest().protocolVersion();
+        int protocol = PALETTER.newest().protocolVersion();
         Palette base = HASHED.palette(protocol);
         Palette first = base.extend(PaletteLayer.builder("a").block(LAMP).build());
         PaletteException twice = assertThrows(PaletteException.class, () -> first.extend(PaletteLayer.builder("b").block(LAMP).build()));

@@ -14,7 +14,7 @@ class EncoderOpsTest {
     private static List<String> reports(java.util.function.Consumer<Ops> describe) {
         Paletter paletter = Paletter.bundled();
         PaletteReportBuilder report = new PaletteReportBuilder();
-        WireContext ctx = WireContext.of(paletter.vanillaData(paletter.latest()), report, "pack").subject("test:thing");
+        WireContext ctx = WireContext.of(paletter.vanillaData(paletter.newest()), report, "pack").subject("test:thing");
         describe.accept(new EncoderOps(ctx, new WireNode(), "minecraft:wearable"));
         return report.warnings().stream().map(e -> e.message().replace(" in " + ctx.version(), "")).toList();
     }

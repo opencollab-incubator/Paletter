@@ -109,7 +109,7 @@ class CompileDataReleaseTest {
     @Test
     void theDataSourceReadsThePropertiesAgain() {
         Paletter paletter = lazy(Paletter.builder().versions(version -> !version.equals(OLDEST)));
-        DataVersion latest = paletter.latest();
+        DataVersion latest = paletter.newest();
         // The vanilla palette alone does not release anything
         Palette vanilla = paletter.vanilla(latest);
         Map<BedrockItemType, Properties> items = new HashMap<>();

@@ -8,6 +8,7 @@ import dev.opencollab.paletter.item.BedrockItemStack;
 /**
  * Puts the stack of an item or block item in the creative inventory, where its {@link CreativePlacement} says within the
  * category and group of its menu category.
+ * @hidden
  */
 @Internal
 public final class Placements {
@@ -26,6 +27,7 @@ public final class Placements {
      * @param group the group of the {@code menu_category}, or null
      * @param ordering the creative ordering of the palette
      * @return false if an anchor was set but matched nothing, so the default position was used
+     * @hidden
      */
     @Internal
     public static boolean apply(@NonNull CreativePlacement placement, @NonNull CreativeEditor editor, @NonNull BedrockItemStack stack,

@@ -63,10 +63,10 @@ class PropertiesTest {
     @Test
     void aVanillaItemsPropertiesAreVersioned() {
         // red_shrub only exists from 26.50 on: its components are in the store for those versions only
-        BedrockItemType shrub = PALETTER.vanilla(PALETTER.latest()).itemType("minecraft:red_shrub", Lookup.EXACT);
+        BedrockItemType shrub = PALETTER.vanilla(PALETTER.newest()).itemType("minecraft:red_shrub", Lookup.EXACT);
         assertNotNull(shrub);
         DataVersion older = PALETTER.versions().getFirst();
-        DataVersion newer = PALETTER.latest();
+        DataVersion newer = PALETTER.newest();
         assertNotEquals(older, newer);
         assertTrue(PALETTER.properties(shrub, older).isEmpty());
         Properties current = PALETTER.properties(shrub, newer);
@@ -79,7 +79,7 @@ class PropertiesTest {
 
     @Test
     void paletterAndPaletteAgree() {
-        DataVersion version = PALETTER.latest();
+        DataVersion version = PALETTER.newest();
         var palette = PALETTER.vanilla(version);
         int checked = 0;
         for (RegisteredItem item : palette.items().definitions()) {
@@ -97,16 +97,16 @@ class PropertiesTest {
 
     @Test
     void customItemsCarryTheirComponents() {
-        Palette palette = PALETTER.vanilla(PALETTER.latest()).extend(PaletteLayer.builder("server").item(ruby()).build());
+        Palette palette = PALETTER.vanilla(PALETTER.newest()).extend(PaletteLayer.builder("server").item(ruby()).build());
         RegisteredItem item = palette.items().getDefinition("server:ruby");
         assertNotNull(item);
         assertTrue(item.properties().get(PropertyKind.COMPONENT, "minecraft:max_stack_size") != null);
-        assertEquals(Properties.EMPTY, PALETTER.properties(BedrockItemType.fromIdentifier("server:ruby"), PALETTER.latest()));
+        assertEquals(Properties.EMPTY, PALETTER.properties(BedrockItemType.fromIdentifier("server:ruby"), PALETTER.newest()));
     }
 
     @Test
     void overridesEditCustomItemsOfEarlierLayers() {
-        Palette base = PALETTER.vanilla(PALETTER.latest()).extend(PaletteLayer.builder("server").item(ruby()).build());
+        Palette base = PALETTER.vanilla(PALETTER.newest()).extend(PaletteLayer.builder("server").item(ruby()).build());
         RegisteredItem before = base.items().getDefinition("server:ruby");
         Palette session = base.extend(PaletteLayer.builder("override")
             .overrideItem("server:ruby", item -> item.modifyComponents(MaxStackSize.of(1))).build());
@@ -119,7 +119,7 @@ class PropertiesTest {
 
     @Test
     void overridesEditVanillaItemsTheSame() {
-        Palette base = PALETTER.vanilla(PALETTER.latest());
+        Palette base = PALETTER.vanilla(PALETTER.newest());
         Palette session = base.extend(PaletteLayer.builder("override")
             .overrideItem("minecraft:cake", item -> item.modifyComponents(MaxStackSize.of(3))).build());
         assertEquals((byte) 3, session.items().getDefinition("minecraft:cake").properties().component("minecraft:max_stack_size").getByte("value"));
@@ -133,11 +133,11 @@ class PropertiesTest {
             .component(LightEmission.of(3))
             .permutation("q.block_state('example:on')", LightEmission.of(15))
             .build();
-        Palette palette = Palettes.palette(PALETTER.latest().protocolVersion(), PaletteLayer.builder("x").block(block).build());
+        Palette palette = Palettes.palette(PALETTER.newest().protocolVersion(), PaletteLayer.builder("x").block(block).build());
         RegisteredBlock registered = palette.blocks().block("example:glow");
         assertNotNull(registered);
         assertNotNull(registered.properties().component("minecraft:light_emission"));
-        assertEquals(Properties.EMPTY, PALETTER.properties(block.type(), PALETTER.latest()));
+        assertEquals(Properties.EMPTY, PALETTER.properties(block.type(), PALETTER.newest()));
         for (RegisteredBlockState state : registered.states()) {
             NbtMap emission = registered.properties(state).component("minecraft:light_emission");
             assertNotNull(emission);

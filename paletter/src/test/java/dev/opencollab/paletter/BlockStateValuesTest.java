@@ -30,7 +30,7 @@ class BlockStateValuesTest {
 
     @Test
     void everyStateOfTheNewestPaletteRoundTrips() {
-        Palette palette = PALETTER.vanilla(PALETTER.latest());
+        Palette palette = PALETTER.vanilla(PALETTER.newest());
         int states = 0;
         for (BedrockBlockType type : BedrockBlockType.vanillaTypes()) {
             for (BedrockBlockState state : type.states()) {
@@ -43,7 +43,7 @@ class BlockStateValuesTest {
 
     @Test
     void valuesAreUnmodifiableBooleansIntsAndStringsInStateOrder() {
-        BedrockBlockState state = PALETTER.vanilla(PALETTER.latest())
+        BedrockBlockState state = PALETTER.vanilla(PALETTER.newest())
             .blockState(BlockStates.of("minecraft:wheat", Map.of("growth", 3)), Lookup.EXACT);
         assertEquals(Map.of("growth", 3), state.values());
         assertThrows(UnsupportedOperationException.class, () -> state.values().put("growth", 4));
@@ -71,7 +71,7 @@ class BlockStateValuesTest {
 
     @Test
     void renamedBlocksAndUnknownStatesFollowTheLookup() {
-        Palette palette = PALETTER.vanilla(PALETTER.latest());
+        Palette palette = PALETTER.vanilla(PALETTER.newest());
         Map<String, Object> wrong = Map.of("growth", 99);
         assertNull(palette.blockState("minecraft:wheat", wrong, Lookup.EXACT));
         // RENAMED adapts a value the block does not have, like the NBT overload
@@ -82,7 +82,7 @@ class BlockStateValuesTest {
 
     @Test
     void aWrongValueTypeIsNoMatch() {
-        Palette palette = PALETTER.vanilla(PALETTER.latest());
+        Palette palette = PALETTER.vanilla(PALETTER.newest());
         assertNotNull(palette.blockState("minecraft:wheat", Map.of("growth", 3), Lookup.EXACT));
         assertNull(palette.blockState("minecraft:wheat", Map.of("growth", "3"), Lookup.EXACT));
         assertNull(palette.blockState("minecraft:wheat", Map.of("growth", (byte) 3), Lookup.EXACT));

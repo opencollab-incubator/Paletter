@@ -25,7 +25,7 @@ class CustomOrderTest {
         for (String identifier : identifiers) {
             layer.block(block(identifier));
         }
-        return Palettes.palette(PALETTER.latest().protocolVersion(), layer.build());
+        return Palettes.palette(PALETTER.newest().protocolVersion(), layer.build());
     }
 
     @Test
@@ -75,7 +75,7 @@ class CustomOrderTest {
             }
             layer.item(item.build());
         }
-        Palette palette = Palettes.palette(PALETTER.latest().protocolVersion(), layer.build());
+        Palette palette = Palettes.palette(PALETTER.newest().protocolVersion(), layer.build());
         int a = palette.items().getDefinition("order:a").getRuntimeId();
         assertEquals(a + 1, palette.items().getDefinition("order:plain").getRuntimeId());
         assertEquals(a + 2, palette.items().getDefinition("order:b").getRuntimeId());

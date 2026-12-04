@@ -66,6 +66,7 @@ public enum CreativeOrdering {
      * @param vanillaDataDrivenBlocks the identifiers of the version's vanilla data driven blocks
      * @return {@code customBlocks} in placement order
      * @since 1.0.0
+     * @hidden
      */
     @Internal
     public @NonNull List<String> blockOrder(@NonNull List<String> customBlocks, @NonNull Collection<String> vanillaDataDrivenBlocks) {

@@ -39,6 +39,7 @@ public final class VoxelShapes {
      * @param shapes the shapes; the position of a shape is its id
      * @param names name to id, in the order Bedrock sends the names
      * @param customShapeCount how many shapes the palette has more than vanilla
+     * @hidden
      */
     @Internal
     public VoxelShapes(@NonNull List<VoxelGrid> shapes, @NonNull Map<String, Integer> names, int customShapeCount) {
@@ -89,6 +90,7 @@ public final class VoxelShapes {
      * Builds the packet of these shapes.
      *
      * @return the packet to send a client before start game, identical to the one BDS sends for the same content
+     * @hidden
      */
     @Internal
     public @NonNull VoxelShapesPacket toPacket() {

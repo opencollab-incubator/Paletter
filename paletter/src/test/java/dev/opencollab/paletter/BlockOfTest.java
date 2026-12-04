@@ -54,10 +54,10 @@ class BlockOfTest {
 
     @Test
     void aBlockStateOfTheStackWins() {
-        Palette palette = paletter.vanilla(paletter.latest());
+        Palette palette = paletter.vanilla(paletter.newest());
         RegisteredBlockState log = palette.resolve(BedrockItemVariant.fromIdentifier("minecraft:oak_log", 0)).block();
         assertNotNull(log);
-        BedrockBlockState sideways = paletter.vanilla(paletter.latest()).blockState(BlockStates.of("minecraft:oak_log", Map.of("pillar_axis", "x")), Lookup.RENAMED);
+        BedrockBlockState sideways = paletter.vanilla(paletter.newest()).blockState(BlockStates.of("minecraft:oak_log", Map.of("pillar_axis", "x")), Lookup.RENAMED);
         ItemData data = palette.encode(BedrockItemStack.of(BedrockItemVariant.fromIdentifier("minecraft:oak_log", 0)).withBlockState(sideways));
         assertNotNull(data.getBlockDefinition());
         assertEquals("x", palette.blocks().byRuntimeId(data.getBlockDefinition().getRuntimeId()).states().getString("pillar_axis"));
@@ -65,14 +65,14 @@ class BlockOfTest {
 
     @Test
     void blockOfIsVersionIndependent() {
-        BedrockBlockState block = paletter.vanilla(paletter.latest()).blockOf(BedrockItemVariant.fromIdentifier("minecraft:acacia_slab", 0));
+        BedrockBlockState block = paletter.vanilla(paletter.newest()).blockOf(BedrockItemVariant.fromIdentifier("minecraft:acacia_slab", 0));
         assertNotNull(block);
         assertEquals("minecraft:acacia_slab", block.type().identifier());
         for (DataVersion version : paletter.versions()) {
             assertEquals(block.type().identifier(), block(paletter.vanilla(version), "minecraft:acacia_slab"), version.toString());
         }
-        assertNull(paletter.vanilla(paletter.latest()).blockOf(BedrockItemVariant.fromIdentifier("minecraft:acacia_sign", 0)));
-        assertNull(paletter.vanilla(paletter.latest()).blockOf(BedrockItemVariant.fromIdentifier("minecraft:stick", 0)));
+        assertNull(paletter.vanilla(paletter.newest()).blockOf(BedrockItemVariant.fromIdentifier("minecraft:acacia_sign", 0)));
+        assertNull(paletter.vanilla(paletter.newest()).blockOf(BedrockItemVariant.fromIdentifier("minecraft:stick", 0)));
     }
 
     /**

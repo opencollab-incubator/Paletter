@@ -79,7 +79,7 @@ final class VanillaIndex {
         // The constants of a preview are not in the data of the release: they carry their states (see VanillaTypes.blockWithStates)
         // The loader, not Paletter.bundled(): that compiles every version, which links these constants
         Paletter paletter = Paletter.bundledLoader();
-        VanillaData latest = paletter.vanillaData(paletter.latest());
+        VanillaData latest = paletter.vanillaData(paletter.newest());
         this.blocks = paletter.canonicalBlocks();
         this.items = paletter.canonicalItems();
 

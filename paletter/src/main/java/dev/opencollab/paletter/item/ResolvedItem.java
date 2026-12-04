@@ -35,6 +35,7 @@ public final class ResolvedItem {
      * @param block the block, or null
      * @param kind how the variant was resolved
      * @param registry the item registry of the palette
+     * @hidden
      */
     @Internal
     public ResolvedItem(@NonNull RegisteredItem definition, int aux, @Nullable RegisteredBlockState block, @NonNull ResolutionKind kind,
@@ -122,6 +123,7 @@ public final class ResolvedItem {
      *
      * @param other the other resolution
      * @return whether the parts are the same
+     * @hidden
      */
     @Internal
     public boolean sameAs(ResolvedItem other) {

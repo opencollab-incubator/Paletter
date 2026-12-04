@@ -173,6 +173,7 @@ public final class VoxelShape {
      * The grid this shape wraps.
      *
      * @return the grid
+     * @hidden
      */
     @Internal
     public @NonNull VoxelGrid grid() {

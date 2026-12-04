@@ -9,7 +9,6 @@ import java.util.Collections;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 import java.util.function.Consumer;
 import java.util.stream.Stream;
 
@@ -71,18 +70,18 @@ public final class CreativeLayout {
      * Finds a group by name, in any category.
      *
      * @param name the group name
-     * @return the first group of that name, or empty if there is none
+     * @return the first group of that name, or null if there is none
      * @since 1.0.0
      */
-    public @NonNull Optional<CreativeGroup> group(@NonNull String name) {
+    public @Nullable CreativeGroup group(@NonNull String name) {
         for (List<CreativeNode> nodes : categories.values()) {
             for (CreativeNode node : nodes) {
                 if (node instanceof CreativeGroup group && group.name().equals(name)) {
-                    return Optional.of(group);
+                    return group;
                 }
             }
         }
-        return Optional.empty();
+        return null;
     }
 
     /**

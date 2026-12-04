@@ -43,6 +43,6 @@ class VerifiedBuildsTest {
                 return PaletteDataSource.loader(PaletteDataSource.bundled()).load(version);
             }
         });
-        assertTrue(source.verifiedBuilds(Paletter.bundled().latest()).isEmpty());
+        assertTrue(source.verifiedBuilds(Paletter.bundled().newest()).isEmpty());
     }
 }

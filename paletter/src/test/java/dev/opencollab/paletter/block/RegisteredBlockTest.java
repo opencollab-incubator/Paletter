@@ -38,12 +38,12 @@ class RegisteredBlockTest {
     }
 
     private static Palette palette() {
-        return Palettes.palette(PALETTER.latest().protocolVersion(), PaletteLayer.builder("content").block(lamp()).build());
+        return Palettes.palette(PALETTER.newest().protocolVersion(), PaletteLayer.builder("content").block(lamp()).build());
     }
 
     @Test
     void vanillaBlocksDeriveTheirProperties() {
-        BlockRegistry blocks = PALETTER.vanilla(PALETTER.latest()).blocks();
+        BlockRegistry blocks = PALETTER.vanilla(PALETTER.newest()).blocks();
         RegisteredBlock wheat = blocks.block("minecraft:wheat");
         assertNotNull(wheat);
         assertEquals("minecraft:wheat", wheat.identifier());
@@ -69,7 +69,7 @@ class RegisteredBlockTest {
     @Test
     void everyStateBelongsToABlockOfTheRegistry() {
         {
-            BlockRegistry blocks = Palettes.palette(PALETTER.latest().protocolVersion()).blocks();
+            BlockRegistry blocks = Palettes.palette(PALETTER.newest().protocolVersion()).blocks();
             int states = 0;
             for (RegisteredBlock block : blocks.blocks()) {
                 assertSame(block, blocks.block(block.identifier()));
@@ -82,7 +82,7 @@ class RegisteredBlockTest {
 
     @Test
     void propertyDataIsThereForDataDrivenBlocksOnly() {
-        BlockRegistry blocks = PALETTER.vanilla(PALETTER.latest()).blocks();
+        BlockRegistry blocks = PALETTER.vanilla(PALETTER.newest()).blocks();
         Set<String> dataDriven = new HashSet<>();
         for (BlockPropertyData data : blocks.blockProperties()) {
             dataDriven.add(data.getName());
@@ -128,7 +128,7 @@ class RegisteredBlockTest {
             .component(LightEmission.of(3))
             .permutation("q.block_state('example:on')", LightEmission.of(15))
             .build();
-        Palette palette = Palettes.palette(PALETTER.latest().protocolVersion(), PaletteLayer.builder("x").block(block).build());
+        Palette palette = Palettes.palette(PALETTER.newest().protocolVersion(), PaletteLayer.builder("x").block(block).build());
         RegisteredBlock glow = palette.blocks().block("example:glow");
         for (RegisteredBlockState state : glow.states()) {
             assertEquals(1, glow.components(state).size());
@@ -150,7 +150,7 @@ class RegisteredBlockTest {
             }
         }
         BlockRegistry oldest = paletter.palette(paletter.versions().getFirst().protocolVersion()).blocks();
-        BlockRegistry latest = paletter.palette(paletter.latest().protocolVersion()).blocks();
+        BlockRegistry latest = paletter.palette(paletter.newest().protocolVersion()).blocks();
         int shared = 0;
         for (RegisteredBlockState state : oldest.block("minecraft:stone").states()) {
             RegisteredBlockState same = latest.exact(state.getState());
@@ -173,7 +173,7 @@ class RegisteredBlockTest {
     @Test
     void aPatchesBlocksCarryTheirOwnPropertyDataBecauseTheBlockIdsShift() {
         CustomBlock zebra = CustomBlock.builder("example:zebra").property(BlockProperty.bool("example:on")).build();
-        Palette base = Palettes.palette(PALETTER.latest().protocolVersion(),
+        Palette base = Palettes.palette(PALETTER.newest().protocolVersion(),
             PaletteLayer.builder("content").block(lamp()).build());
         // Block ids follow the identifiers in descending order: zebra comes before the lamp, so the lamp's id moves
         Palette patched = base.extend(PaletteLayer.builder("session").block(zebra).build());

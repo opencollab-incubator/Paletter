@@ -51,6 +51,7 @@ public final class ExperimentStatuses {
      * @param retired the toggles that do nothing
      * @return the statuses
      * @throws IllegalArgumentException if a toggle is in two of the lists
+     * @hidden
      */
     @Internal
     public static @NonNull ExperimentStatuses of(@NonNull Collection<String> alwaysOn, @NonNull Collection<String> current,

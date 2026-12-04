@@ -57,7 +57,7 @@ class VanillaPaletteTest {
 
     @Test
     void definitionsAreRegisteredByIdentity() {
-        Palette palette = PALETTER.vanilla(PALETTER.latest());
+        Palette palette = PALETTER.vanilla(PALETTER.newest());
         RegisteredItem apple = palette.items().getDefinition("minecraft:apple");
         assertNotNull(apple);
         assertSame(apple, palette.items().getDefinition(apple.getRuntimeId()));
@@ -67,7 +67,7 @@ class VanillaPaletteTest {
 
     @Test
     void compiledCreativeContentFollowsProtocolRules() {
-        CreativeContent content = PALETTER.vanilla(PALETTER.latest()).creative();
+        CreativeContent content = PALETTER.vanilla(PALETTER.newest()).creative();
         List<CreativeItemGroup> groups = content.groups();
 
         // Categories appear in client order, each in one contiguous run
@@ -97,7 +97,7 @@ class VanillaPaletteTest {
 
     @Test
     void creativeEntriesMapBackToTheirStacks() {
-        Palette palette = PALETTER.vanilla(PALETTER.latest());
+        Palette palette = PALETTER.vanilla(PALETTER.newest());
         CreativeContent content = palette.creative();
         CreativeEntry entry = content.entry(1);
         assertNotNull(entry);
@@ -109,7 +109,7 @@ class VanillaPaletteTest {
 
     @Test
     void blockItemsKnowTheirBlock() {
-        Palette palette = PALETTER.vanilla(PALETTER.latest());
+        Palette palette = PALETTER.vanilla(PALETTER.newest());
         RegisteredItem planks = palette.items().getDefinition("minecraft:oak_planks");
         RegisteredItem apple = palette.items().getDefinition("minecraft:apple");
         assertNotNull(planks);
@@ -126,7 +126,7 @@ class VanillaPaletteTest {
 
     @Test
     void exactBlockLookupIgnoresDumpOnlyKeys() {
-        Palette palette = PALETTER.vanilla(PALETTER.latest());
+        Palette palette = PALETTER.vanilla(PALETTER.newest());
         NbtMap withExtras = BlockStates.of("minecraft:air").toBuilder().putInt("version", 1).putInt("network_id", 5).build();
         assertSame(palette.blocks().air(), palette.blocks().exact(withExtras));
     }
@@ -139,7 +139,7 @@ class VanillaPaletteTest {
     @Test
     void dataCodecRoundTrips() throws Exception {
         // The item components are not in the version files: the property store has them (PropertyStoreTest)
-        VanillaData data = PALETTER.vanillaData(PALETTER.latest());
+        VanillaData data = PALETTER.vanillaData(PALETTER.newest());
         ByteArrayOutputStream out = new ByteArrayOutputStream();
         PaletteDataCodec.write(data, out);
         VanillaData read = PaletteDataCodec.read(new ByteArrayInputStream(out.toByteArray()));
@@ -153,7 +153,7 @@ class VanillaPaletteTest {
 
     @Test
     void experimentMarksRoundTripAndAreOptional() throws Exception {
-        VanillaData data = PALETTER.vanillaData(PALETTER.latest());
+        VanillaData data = PALETTER.vanillaData(PALETTER.newest());
         ByteArrayOutputStream plain = new ByteArrayOutputStream();
         PaletteDataCodec.write(data.withExperiments(java.util.Map.of()), plain);
         ByteArrayOutputStream again = new ByteArrayOutputStream();
@@ -188,7 +188,7 @@ class VanillaPaletteTest {
     @Test
     void aProtocolNewerThanTheDataGetsTheNewestPalette() {
         Paletter paletter = Paletter.bundled();
-        int latest = paletter.latest().protocolVersion();
+        int latest = paletter.newest().protocolVersion();
         Palette newer = paletter.palette(latest + 1000);
         // The same palette, so sessions of both protocols share its extensions; the note goes to the reports consumer
         assertSame(paletter.palette(latest), newer);

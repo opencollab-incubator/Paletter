@@ -46,10 +46,10 @@ class VanillaConstantsTest {
     @Test
     void everyStateRoundTrips() {
         CanonicalBlocks canonical = Ids.canonicalBlocks(PALETTER);
-        Palette palette = PALETTER.palette(PALETTER.latest().protocolVersion());
+        Palette palette = PALETTER.palette(PALETTER.newest().protocolVersion());
         for (int id = 0; id < canonical.vanillaSize(); id++) {
             NbtMap nbt = canonical.state(id);
-            BedrockBlockType type = PALETTER.vanilla(PALETTER.latest()).blockState(nbt, Lookup.EXACT).type();
+            BedrockBlockType type = PALETTER.vanilla(PALETTER.newest()).blockState(nbt, Lookup.EXACT).type();
             assertNotNull(type, nbt.toString());
             // Build it from the default state with typed values
             BedrockBlockType.StateBuilder builder = type.state();
@@ -60,7 +60,7 @@ class VanillaConstantsTest {
             assertEquals(id, Ids.block(PALETTER, state), nbt.toString());
             assertEquals(nbt, state.toNbt());
             assertSame(state, Ids.canonicalBlocks(PALETTER).handle(id));
-            assertSame(state, PALETTER.vanilla(PALETTER.latest()).blockState(nbt, Lookup.EXACT));
+            assertSame(state, PALETTER.vanilla(PALETTER.newest()).blockState(nbt, Lookup.EXACT));
             assertEquals(id, Ids.block(palette, state));
             assertEquals(Ids.runtimeId(palette, id), palette.runtimeId(state));
             assertEquals(nbt, BlockStates.normalize(palette.blockDefinition(state).getState()));
@@ -120,7 +120,7 @@ class VanillaConstantsTest {
         assertEquals(List.of(0, 1, 2, 3, 4, 5), BedrockStates.FACING_DIRECTION.values());
         assertSame(BedrockStates.AGE, BedrockStates.byName("age"));
         assertTrue(BedrockBlocks.STONE.isAvailable());
-        assertSame(BedrockBlocks.STONE, PALETTER.vanilla(PALETTER.latest()).blockState(BlockStates.of("minecraft:stone"), Lookup.EXACT).type());
+        assertSame(BedrockBlocks.STONE, PALETTER.vanilla(PALETTER.newest()).blockState(BlockStates.of("minecraft:stone"), Lookup.EXACT).type());
         assertSame(BedrockBlocks.STONE, BedrockBlocks.STONE.defaultState().type());
     }
 
@@ -170,9 +170,9 @@ class VanillaConstantsTest {
         assertFalse(BedrockItems.POTION.hasVariant(9999));
         assertEquals(-1, Ids.item(PALETTER, BedrockItems.POTION.variant(9999)));
         assertTrue(BedrockItems.POTION.variants().size() > 40);
-        assertSame(BedrockItems.APPLE, PALETTER.vanilla(PALETTER.latest()).itemType("minecraft:apple", Lookup.EXACT));
+        assertSame(BedrockItems.APPLE, PALETTER.vanilla(PALETTER.newest()).itemType("minecraft:apple", Lookup.EXACT));
 
-        Palette palette = PALETTER.palette(PALETTER.latest().protocolVersion());
+        Palette palette = PALETTER.palette(PALETTER.newest().protocolVersion());
         assertEquals("minecraft:apple", palette.itemDefinition(BedrockItems.APPLE.identifier()).getIdentifier());
         assertEquals(5, palette.encode(BedrockItemStack.of(BedrockItems.POTION.variant(5))).getDamage());
         // Any aux value encodes; only variants with an id are recognized when decoding
@@ -249,12 +249,12 @@ class VanillaConstantsTest {
         assertEquals(List.of(), removed.properties());
         assertFalse(own.equals(BedrockBlocks.UNKNOWN.defaultState()));
         // No canonical id of its own: the palette resolves it by identifier, to the default fallback
-        Palette palette = PALETTER.vanilla(PALETTER.latest());
+        Palette palette = PALETTER.vanilla(PALETTER.newest());
         assertEquals(-1, own.canonicalIn(palette.blocks().canonical()));
         assertTrue(palette.resolve(own).fallback());
         assertEquals("minecraft:unknown", palette.blockDefinition(own).getState().getString("name"));
         Paletter withEntry = Paletter.builder().fallbacks(Fallbacks.builder().block(removed, BedrockBlocks.STONE).build()).build();
-        assertEquals("minecraft:stone", withEntry.vanilla(withEntry.latest()).blockDefinition(own).getState().getString("name"));
+        assertEquals("minecraft:stone", withEntry.vanilla(withEntry.newest()).blockDefinition(own).getState().getString("name"));
 
         // A preview block constant has the preview's properties, generated into it, and states of its own
         BedrockBlockType preview = BedrockBlocks.BRITTLE_ICE;
@@ -268,7 +268,7 @@ class VanillaConstantsTest {
         assertFalse(removedItem.isAvailable());
         // No canonical id of its own: the palette resolves it by identifier, to the default fallback
         assertEquals(-1, Ids.item(PALETTER, removedItem));
-        ResolvedItem resolved = PALETTER.vanilla(PALETTER.latest()).items().resolve(removedItem.base());
+        ResolvedItem resolved = PALETTER.vanilla(PALETTER.newest()).items().resolve(removedItem.base());
         assertTrue(resolved.fallback());
         assertEquals("minecraft:unknown", resolved.definition().getIdentifier());
     }
@@ -286,7 +286,7 @@ class VanillaConstantsTest {
         PaletteLayer layer = PaletteLayer.builder("custom").block(lamp).item(ruby)
             .overrideItem(BedrockItems.CAKE, item -> { })
             .build();
-        Palette palette = Palettes.palette(PALETTER.latest().protocolVersion(), layer);
+        Palette palette = Palettes.palette(PALETTER.newest().protocolVersion(), layer);
 
         BedrockBlockType type = lamp.type();
         assertTrue(type.isCustom());
@@ -307,7 +307,7 @@ class VanillaConstantsTest {
         assertEquals(lamp.type(), type);
 
         // Not in a palette without the layer
-        Palette vanilla = PALETTER.palette(PALETTER.latest().protocolVersion());
+        Palette vanilla = PALETTER.palette(PALETTER.newest().protocolVersion());
         assertEquals(-1, Ids.block(vanilla, east));
         assertThrows(IllegalArgumentException.class, () -> vanilla.runtimeId(east));
 
@@ -344,6 +344,6 @@ class VanillaConstantsTest {
         boolean[] ruby = new boolean[1];
         palette.creativeLayout().forEachStack(stack -> ruby[0] |= stack.type().identifier().equals("example:ruby"));
         assertTrue(ruby[0]);
-        assertEquals(Ids.block(PALETTER, PALETTER.vanilla(PALETTER.latest()).blockState(BlockStates.of("minecraft:stone"), Lookup.EXACT)), Ids.block(PALETTER, BlockStates.of("minecraft:stone")));
+        assertEquals(Ids.block(PALETTER, PALETTER.vanilla(PALETTER.newest()).blockState(BlockStates.of("minecraft:stone"), Lookup.EXACT)), Ids.block(PALETTER, BlockStates.of("minecraft:stone")));
     }
 }

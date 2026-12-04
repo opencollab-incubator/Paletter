@@ -51,6 +51,7 @@ public final class BedrockBlockState {
      * @param canonical the canonical blocks of a palette
      * @param id the canonical id
      * @return the state of a canonical id of any palette lineage, or null if there is no such id
+     * @hidden
      */
     @Internal
     public static @Nullable BedrockBlockState fromCanonical(@NonNull CanonicalBlocks canonical, int id) {
@@ -229,6 +230,7 @@ public final class BedrockBlockState {
      *
      * @param canonical the canonical blocks of a palette
      * @return the canonical id, or -1 if the state is not in it
+     * @hidden
      */
     @Internal
     public int canonicalIn(@NonNull CanonicalBlocks canonical) {

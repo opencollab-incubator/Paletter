@@ -109,7 +109,7 @@ final class PaletteCompiler {
             return extendLayer(parent, layer, report, source);
         } catch (PaletteException e) {
             throw new PaletteException("Unable to compile layer " + source + " for " + data.version() + ": " + e.getMessage(),
-                data.version(), source, e.identifier(), e);
+                data.version(), source, e.identifier(), e, e.entry());
         } catch (RuntimeException e) {
             // A component encoder or a consumer callback (override modifier, creative edit) failed
             throw new PaletteException("Unable to compile layer " + source + " for " + data.version() + ": "
@@ -122,18 +122,26 @@ final class PaletteCompiler {
         VanillaData data = parent.vanillaData();
         // Blocks first: items need to know which blocks exist, and custom blocks re-number all states.
         // Without custom blocks or block fallbacks the parent's block palette (and its canonical table) is shared
-        BlockRegistry blocks = parent.blocks()
-            .withCustomBlocks(data, layer, layer.blocks(), report, source, layer.minEngineVersion(), parent.experiments());
+        BlockRegistry blocks;
+        try {
+            blocks = parent.blocks().withCustomBlocks(data, layer, layer.blocks(), report, source, layer.minEngineVersion(), parent.experiments());
+        } catch (PaletteException e) {
+            throw e.about(PaletteException.Entry.BLOCK);
+        }
 
         dev.opencollab.paletter.internal.component.ExperimentChecks.report(layer.blocks(), items(layer), data.version().protocolVersion(),
             parent.experiments(), report, source);
 
         // Items of the layer that replace the item of one of its blocks: they are the blocks' items
         Map<String, CustomItem> replacements = new LinkedHashMap<>();
-        for (CustomItem item : items(layer)) {
-            if (replacesBlockItem(item, blocks, layer, report, source)) {
-                replacements.put(item.identifier(), item);
+        try {
+            for (CustomItem item : items(layer)) {
+                if (replacesBlockItem(item, blocks, layer, report, source)) {
+                    replacements.put(item.identifier(), item);
+                }
             }
+        } catch (PaletteException e) {
+            throw e.about(PaletteException.Entry.ITEM);
         }
 
         NewItems newItems = newItems(parent, layer, blocks, replacements);
@@ -145,7 +153,13 @@ final class PaletteCompiler {
                 report.info(source, PaletteReport.OVERRIDE_SKIPPED, override.identifier(), "Not overriding " + override.identifier() + ": the item does not exist in " + data.version());
             }
         }
-        List<Placed> placed = registerItems(layer, blocks, replacements, items, report, source);
+        List<Placed> placed;
+        try {
+            placed = registerItems(layer, blocks, replacements, items, report, source);
+        } catch (PaletteException e) {
+            // The item of a block too: an item the layer does not list is its block's
+            throw e.about(PaletteException.Entry.ITEM);
+        }
         layer.tags().forEach(items::tag);
 
         // Without placements and edits the layout is the parent's, and so is what is compiled from it unless the layer

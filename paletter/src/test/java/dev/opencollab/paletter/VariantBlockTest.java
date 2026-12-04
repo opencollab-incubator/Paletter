@@ -28,7 +28,7 @@ class VariantBlockTest {
             BedrockItemVariant stone = BedrockItems.STONE.base();
             RegisteredBlockState block = palette.resolve(stone).block();
             assertNotNull(block, version.toString());
-            assertSame(PALETTER.vanilla(PALETTER.latest()).blockOf(stone), palette.blocks().key(block), version.toString());
+            assertSame(PALETTER.vanilla(PALETTER.newest()).blockOf(stone), palette.blocks().key(block), version.toString());
         }
     }
 
@@ -36,7 +36,7 @@ class VariantBlockTest {
     void aVariantRegisteredThroughTheLayerHasTheBlockOfItsItem() {
         BedrockItemVariant extra = BedrockItems.OAK_PLANKS.variant(7);
         PaletteLayer layer = PaletteLayer.builder("test:variants").variant(extra).build();
-        Palette palette = Palettes.palette(PALETTER.latest().protocolVersion(), layer);
+        Palette palette = Palettes.palette(PALETTER.newest().protocolVersion(), layer);
         RegisteredBlockState block = palette.resolve(extra).block();
         assertNotNull(block);
         assertEquals(palette.resolve(BedrockItems.OAK_PLANKS.base()).block(), block);
@@ -47,7 +47,7 @@ class VariantBlockTest {
 
     @Test
     void aVariantNobodyRegisteredStillGetsTheBlockOfItsItem() {
-        Palette palette = PALETTER.palette(PALETTER.latest().protocolVersion());
+        Palette palette = PALETTER.palette(PALETTER.newest().protocolVersion());
         BedrockItemVariant unknown = BedrockItems.OAK_PLANKS.variant(1234);
         assertEquals(palette.resolve(BedrockItems.OAK_PLANKS.base()).block(), palette.resolve(unknown).block());
         assertNull(palette.resolve(BedrockItems.STICK.variant(1234)).block());
@@ -58,7 +58,7 @@ class VariantBlockTest {
         CustomBlock lamp = CustomBlock.builder("variant:lamp")
             .menuCategory(CreativeCategory.CONSTRUCTION).build();
         PaletteLayer layer = PaletteLayer.builder("test:custom").block(lamp).build();
-        Palette palette = Palettes.palette(PALETTER.latest().protocolVersion(), layer);
+        Palette palette = Palettes.palette(PALETTER.newest().protocolVersion(), layer);
         BedrockItemVariant item = BedrockItemType.fromIdentifier("variant:lamp").base();
         RegisteredBlockState block = palette.resolve(item).block();
         assertNotNull(block);
@@ -73,8 +73,8 @@ class VariantBlockTest {
     void aFallbackItemIsSentWithTheBlockOfItsFallback() {
         Palette palette = PALETTER.palette(2168);
         BedrockItemVariant missing = null;
-        for (BedrockItemVariant variant : PALETTER.palette(PALETTER.latest().protocolVersion()).itemVariants()) {
-            if (palette.resolve(variant).fallback() && PALETTER.vanilla(PALETTER.latest()).blockOf(variant) != null) {
+        for (BedrockItemVariant variant : PALETTER.palette(PALETTER.newest().protocolVersion()).itemVariants()) {
+            if (palette.resolve(variant).fallback() && PALETTER.vanilla(PALETTER.newest()).blockOf(variant) != null) {
                 missing = variant;
                 break;
             }
@@ -94,17 +94,17 @@ class VariantBlockTest {
             BedrockBlockState key = palette.blockOf(planks);
             assertNotNull(key, version.toString());
             // The same key Paletter gives without a palette, and the palette's runtime id of it
-            assertSame(PALETTER.vanilla(PALETTER.latest()).blockOf(planks), key, version.toString());
+            assertSame(PALETTER.vanilla(PALETTER.newest()).blockOf(planks), key, version.toString());
             assertEquals(palette.resolve(planks).block().getRuntimeId(), palette.runtimeId(key), version.toString());
         }
-        assertNull(PALETTER.palette(PALETTER.latest().protocolVersion()).blockOf(BedrockItems.STICK.base()));
+        assertNull(PALETTER.palette(PALETTER.newest().protocolVersion()).blockOf(BedrockItems.STICK.base()));
 
         // A fallback: the key of the block its fallback is sent with, where Paletter#blockOf knows the real block
         Palette oldest = PALETTER.palette(2168);
-        for (BedrockItemVariant variant : PALETTER.palette(PALETTER.latest().protocolVersion()).itemVariants()) {
-            if (oldest.resolve(variant).fallback() && PALETTER.vanilla(PALETTER.latest()).blockOf(variant) != null) {
+        for (BedrockItemVariant variant : PALETTER.palette(PALETTER.newest().protocolVersion()).itemVariants()) {
+            if (oldest.resolve(variant).fallback() && PALETTER.vanilla(PALETTER.newest()).blockOf(variant) != null) {
                 assertEquals(BedrockBlocks.UNKNOWN, oldest.blockOf(variant).type());
-                assertNotNull(PALETTER.vanilla(PALETTER.latest()).blockOf(variant));
+                assertNotNull(PALETTER.vanilla(PALETTER.newest()).blockOf(variant));
                 break;
             }
         }
@@ -114,7 +114,7 @@ class VariantBlockTest {
     void theBlockKeyOfACustomBlockItemIsTheCustomState() {
         CustomBlock lamp = CustomBlock.builder("variant:keyed")
             .menuCategory(CreativeCategory.CONSTRUCTION).build();
-        Palette palette = Palettes.palette(PALETTER.latest().protocolVersion(), PaletteLayer.builder("test:keyed").block(lamp).build());
+        Palette palette = Palettes.palette(PALETTER.newest().protocolVersion(), PaletteLayer.builder("test:keyed").block(lamp).build());
         BedrockItemVariant item = BedrockItemType.fromIdentifier("variant:keyed").base();
         BedrockBlockState key = palette.blockOf(item);
         assertNotNull(key);

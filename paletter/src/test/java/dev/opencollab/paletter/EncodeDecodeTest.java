@@ -29,7 +29,7 @@ class EncodeDecodeTest {
     private static final Paletter PALETTER = Paletter.bundled();
 
     private static Palette latest() {
-        return PALETTER.palette(PALETTER.latest().protocolVersion());
+        return PALETTER.palette(PALETTER.newest().protocolVersion());
     }
 
     @Test
@@ -79,7 +79,7 @@ class EncodeDecodeTest {
     @Test
     void customStacksRoundTrip() {
         CustomItem ruby = CustomItem.builder("example:ruby").menuCategory(CreativeCategory.ITEMS).build();
-        Palette palette = Palettes.palette(PALETTER.latest().protocolVersion(), PaletteLayer.builder("content").item(ruby).build());
+        Palette palette = Palettes.palette(PALETTER.newest().protocolVersion(), PaletteLayer.builder("content").item(ruby).build());
         BedrockItemStack stack = BedrockItemStack.of(ruby.type().base(), 7);
         ItemData data = palette.encode(stack);
         assertEquals("example:ruby", data.getDefinition().getIdentifier());
@@ -97,7 +97,7 @@ class EncodeDecodeTest {
         assertNotNull(plainData.getBlockDefinition());
         assertNull(palette.decode(plainData).blockState(), "the default block is not a block state of the stack");
 
-        BedrockBlockState sideways = PALETTER.vanilla(PALETTER.latest()).blockState(BlockStates.of("minecraft:oak_log", Map.of("pillar_axis", "x")), Lookup.RENAMED);
+        BedrockBlockState sideways = PALETTER.vanilla(PALETTER.newest()).blockState(BlockStates.of("minecraft:oak_log", Map.of("pillar_axis", "x")), Lookup.RENAMED);
         assertNotNull(sideways);
         ItemData data = palette.encode(plain.withBlockState(sideways));
         assertEquals(sideways.canonicalIn(palette.blocks().canonical()), palette.blocks().canonical(data.getBlockDefinition()));
@@ -121,7 +121,7 @@ class EncodeDecodeTest {
         assertEquals("minecraft:stick", data.getDefinition().getIdentifier());
         assertEquals(2, data.getCount());
         // Newer versions have the boat itself
-        assertEquals("minecraft:poplar_boat", paletter.palette(PALETTER.latest().protocolVersion()).encode(boat).getDefinition().getIdentifier());
+        assertEquals("minecraft:poplar_boat", paletter.palette(PALETTER.newest().protocolVersion()).encode(boat).getDefinition().getIdentifier());
     }
 
     @Test

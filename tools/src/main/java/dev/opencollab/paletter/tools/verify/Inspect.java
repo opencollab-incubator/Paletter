@@ -34,7 +34,7 @@ public final class Inspect {
         for (DataVersion v : versions) {
             Palette palette = paletter.vanilla(v);
             out.println("== " + v.name() + " (protocol " + v.protocolVersion() + ")");
-            out.println(block != null ? palette.explain(parseBlock(paletter.vanilla(paletter.latest()), block))
+            out.println(block != null ? palette.explain(parseBlock(paletter.vanilla(paletter.newest()), block))
                 : explain(palette, parseItem(item)));
         }
     }

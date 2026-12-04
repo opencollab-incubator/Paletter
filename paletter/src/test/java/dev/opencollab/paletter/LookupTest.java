@@ -26,7 +26,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class LookupTest {
     private static final Paletter PALETTER = Paletter.bundled();
-    private static final Palette LATEST = PALETTER.vanilla(PALETTER.latest());
+    private static final Palette LATEST = PALETTER.vanilla(PALETTER.newest());
     private static final Palette OLDEST = PALETTER.vanilla(PALETTER.versions().getFirst());
 
     @Test
@@ -41,7 +41,7 @@ class LookupTest {
     void renamedAcceptsWhatThePalettesVersionChanged() {
         // A state of an older version that the newest does not have as is
         Set<NbtMap> newest = new HashSet<>();
-        PALETTER.vanillaData(PALETTER.latest()).blockStates().forEach(state -> newest.add(BlockStates.normalize(state)));
+        PALETTER.vanillaData(PALETTER.newest()).blockStates().forEach(state -> newest.add(BlockStates.normalize(state)));
         DataVersion older = null;
         NbtMap changed = null;
         for (DataVersion version : PALETTER.versions()) {
@@ -83,7 +83,7 @@ class LookupTest {
         DataVersion oldest = PALETTER.versions().getFirst();
         Set<NbtMap> old = new HashSet<>();
         PALETTER.vanillaData(oldest).blockStates().forEach(state -> old.add(BlockStates.normalize(state)));
-        NbtMap added = PALETTER.vanillaData(PALETTER.latest()).blockStates().stream()
+        NbtMap added = PALETTER.vanillaData(PALETTER.newest()).blockStates().stream()
             .filter(state -> !old.contains(BlockStates.normalize(state))).findFirst().orElseThrow();
 
         assertNull(OLDEST.blockState(added, Lookup.EXACT));
@@ -92,7 +92,7 @@ class LookupTest {
 
         Set<String> oldItems = new HashSet<>();
         PALETTER.vanillaData(oldest).items().forEach(item -> oldItems.add(item.identifier()));
-        String addedItem = PALETTER.vanillaData(PALETTER.latest()).items().stream().map(item -> item.identifier())
+        String addedItem = PALETTER.vanillaData(PALETTER.newest()).items().stream().map(item -> item.identifier())
             .filter(identifier -> !oldItems.contains(identifier)).findFirst().orElseThrow();
         assertNull(OLDEST.itemVariant(addedItem, 0, Lookup.RENAMED));
         assertNotNull(LATEST.itemVariant(addedItem, 0, Lookup.EXACT));
@@ -107,7 +107,7 @@ class LookupTest {
         DataVersion oldest = PALETTER.versions().getFirst();
         Set<NbtMap> old = new HashSet<>();
         PALETTER.vanillaData(oldest).blockStates().forEach(state -> old.add(BlockStates.normalize(state)));
-        NbtMap added = PALETTER.vanillaData(PALETTER.latest()).blockStates().stream()
+        NbtMap added = PALETTER.vanillaData(PALETTER.newest()).blockStates().stream()
             .filter(state -> !old.contains(BlockStates.normalize(state))).findFirst().orElseThrow();
         // The newest version has it, the oldest palette refuses it: the message says which data it asked
         assertNull(LATEST.explainUnknown(added, Lookup.RENAMED));

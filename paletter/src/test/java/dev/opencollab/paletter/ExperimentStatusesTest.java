@@ -144,7 +144,7 @@ class ExperimentStatusesTest {
                 return bundled.voxelShapes();
             }
         })).build();
-        Palette palette = paletter.palette(paletter.latest().protocolVersion());
+        Palette palette = paletter.palette(paletter.newest().protocolVersion());
         assertNull(paletter.experimentStatuses(palette.version()));
         assertNull(palette.experimentStatuses());
         assertThrows(IllegalStateException.class, palette::sentExperiments);

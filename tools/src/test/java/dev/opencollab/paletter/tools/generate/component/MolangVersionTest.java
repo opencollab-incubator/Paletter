@@ -73,7 +73,7 @@ class MolangVersionTest {
     @Test
     void aLayerSendsTheVersionOfItsEngine() {
         Paletter paletter = Paletter.bundled();
-        int protocol = paletter.latest().protocolVersion();
+        int protocol = paletter.newest().protocolVersion();
         for (String engine : new String[] {"1.16.100", "1.19.40", null}) {
             PaletteLayer.Builder layer = PaletteLayer.builder("engine").block(CustomBlock.builder("test:block").build());
             if (engine != null) {

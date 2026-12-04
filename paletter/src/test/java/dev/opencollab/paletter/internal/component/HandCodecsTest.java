@@ -51,7 +51,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  */
 class HandCodecsTest {
     private static final Paletter PALETTER = Paletter.bundled();
-    private static final VanillaData DATA = PALETTER.vanillaData(PALETTER.latest());
+    private static final VanillaData DATA = PALETTER.vanillaData(PALETTER.newest());
 
     private final PaletteReportBuilder report = new PaletteReportBuilder();
     private final WireContext ctx = WireContext.of(DATA, report, "test").subject("test:thing");

@@ -134,7 +134,7 @@ class ExperimentGatingTest {
         assertTrue(unknown.getMessage().contains(other.toString()), unknown.getMessage());
         // A version the predicate leaves out is not served either
         Paletter.Builder narrowed = Paletter.builder().versions(version -> version.equals(first));
-        assertThrows(IllegalArgumentException.class, () -> narrowed.experiments(Paletter.builder().build().latest(), TOGGLE).build());
+        assertThrows(IllegalArgumentException.class, () -> narrowed.experiments(Paletter.builder().build().newest(), TOGGLE).build());
     }
 
     @Test

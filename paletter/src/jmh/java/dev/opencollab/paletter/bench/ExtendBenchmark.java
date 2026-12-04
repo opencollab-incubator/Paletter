@@ -30,7 +30,7 @@ public class ExtendBenchmark {
     @Setup
     public void setUp() {
         Paletter paletter = Paletter.bundled();
-        palette = paletter.palette(paletter.latest().protocolVersion());
+        palette = paletter.palette(paletter.newest().protocolVersion());
         block = CustomBlock.builder("bench:session_block").property(BlockProperty.bool("bench:lit")).build();
         PaletteLayer.Builder many = PaletteLayer.builder("many");
         for (int i = 0; i < 20; i++) {

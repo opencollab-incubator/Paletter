@@ -22,6 +22,10 @@ import dev.opencollab.paletter.internal.data.DataLoader;
 import dev.opencollab.paletter.internal.data.VanillaItem;
 import dev.opencollab.paletter.internal.CanonicalItems;
 import dev.opencollab.paletter.behaviour.BehaviourGroup;
+import dev.opencollab.paletter.block.CustomBlock;
+import dev.opencollab.paletter.internal.component.Wire;
+import dev.opencollab.paletter.item.CustomItem;
+import dev.opencollab.paletter.item.component.BlockPlacer;
 import dev.opencollab.paletter.internal.behaviour.VanillaBehaviour;
 import dev.opencollab.paletter.property.Properties;
 import dev.opencollab.paletter.vanilla.BedrockBlockType;
@@ -93,7 +97,12 @@ public final class Paletter {
     private final VanillaContent vanillaContent;
     private final CreativeOrdering creativeOrdering;
     private final Consumer<PaletteReport> reports;
-    private final List<PaletteLayer> globalLayers;
+    /** The layers every palette gets: those of the builder, less the content {@link #drop} dropped. */
+    private volatile List<PaletteLayer> globalLayers;
+    /** Where content that cannot be compiled goes when it is dropped, or null to fail ({@link Builder#onInvalidContent}). */
+    private final @Nullable Consumer<PaletteException> invalidContent;
+    /** What {@link #drop} dropped and was not yet passed to {@link #invalidContent}; guards {@link #globalLayers} changes. */
+    private final List<PaletteException> dropped = new ArrayList<>();
     private final Map<DataVersion, Palette> compiled = new ConcurrentHashMap<>();
     private final Map<DataVersion, VanillaData> data = new ConcurrentHashMap<>();
     private final Map<DataVersion, Palette> vanilla = new ConcurrentHashMap<>();
@@ -126,7 +135,8 @@ public final class Paletter {
         this.sourceData = PaletteDataSource.loader(source);
         this.previews = builder.previews;
         this.behaviourGroups = Collections.unmodifiableSet(EnumSet.copyOf(builder.behaviour));
-        this.versions = source.versions().stream().filter(this::available).filter(builder.versions).toList();
+        this.versions = builder.protocols != null ? versionsOf(builder.protocols)
+            : source.versions().stream().filter(this::available).filter(builder.versions).toList();
         if (versions.isEmpty()) {
             throw new IllegalArgumentException("The versions predicate matches no data version of " + available());
         }
@@ -142,6 +152,7 @@ public final class Paletter {
         this.reports = builder.reports;
         this.failOn = builder.failOn;
         this.globalLayers = List.copyOf(builder.layers);
+        this.invalidContent = builder.invalidContent;
         this.behaviourData = behaviourGroups.isEmpty() ? Paletter::noBehaviour : VanillaBehaviour.bundled(versions);
     }
 
@@ -182,6 +193,17 @@ public final class Paletter {
     }
 
     /**
+     * Returns the newest release data version bundled in the library, without compiling a palette: the version the
+     * generated constants are linked to.
+     *
+     * @return the last of {@link #bundledVersions()}
+     * @since 1.0.0
+     */
+    public static @NonNull DataVersion bundledNewest() {
+        return bundledVersions().getLast();
+    }
+
+    /**
      * Finds the bundled release data version serving a protocol version, without compiling a palette.
      *
      * @param protocolVersion a Bedrock protocol version number
@@ -209,7 +231,7 @@ public final class Paletter {
      * @return the newest of {@link #versions()}
      * @since 1.0.0
      */
-    public @NonNull DataVersion latest() {
+    public @NonNull DataVersion newest() {
         return versions.getLast();
     }
 
@@ -242,6 +264,19 @@ public final class Paletter {
         return sourceData.experimentStatuses(Objects.requireNonNull(version, "version"));
     }
 
+    /** The data versions that serve protocols, oldest first, for {@link Builder#protocols(int...)}. */
+    private List<DataVersion> versionsOf(int[] protocols) {
+        Set<DataVersion> needed = new HashSet<>();
+        for (int protocol : protocols) {
+            DataVersion version = dataVersion(protocol);
+            if (version == null) {
+                throw new IllegalArgumentException("No Bedrock data for protocol " + protocol + "; oldest is " + available().getFirst());
+            }
+            needed.add(version);
+        }
+        return available().stream().filter(needed::contains).toList();
+    }
+
     /** Whether the data of a version is there for this instance: a preview's only with previews. */
     private boolean available(DataVersion version) {
         return previews || !version.isPreview();
@@ -268,7 +303,7 @@ public final class Paletter {
     }
 
     /** The newest version of the data, whether served or not: canonical ids are defined by it. */
-    private DataVersion newest() {
+    private DataVersion newestData() {
         return available().getLast();
     }
 
@@ -342,6 +377,7 @@ public final class Paletter {
      * @param version a data version of this instance's data source
      * @return the vanilla data
      * @throws java.io.UncheckedIOException if the data cannot be read
+     * @hidden
      */
     @Internal
     public @NonNull VanillaData vanillaData(@NonNull DataVersion version) {
@@ -444,6 +480,7 @@ public final class Paletter {
      * The canonical block ids.
      *
      * @return canonical block ids: every state of the newest version, in its vanilla palette order
+     * @hidden
      */
     @Internal
     public @NonNull CanonicalBlocks canonicalBlocks() {
@@ -453,7 +490,7 @@ public final class Paletter {
                 blocks = canonicalBlocks;
                 if (blocks == null) {
                     canonicalBlocks = blocks = sharedCanonicals() != null ? sharedCanonicals().canonicalBlocks()
-                        : CanonicalBlocks.of(vanillaData(newest()), sourceData.renames());
+                        : CanonicalBlocks.of(vanillaData(newestData()), sourceData.renames());
                 }
             }
         }
@@ -464,6 +501,7 @@ public final class Paletter {
      * The canonical item ids.
      *
      * @return canonical item ids: every item of the newest version, then its other creative variants
+     * @hidden
      */
     @Internal
     public @NonNull CanonicalItems canonicalItems() {
@@ -473,7 +511,7 @@ public final class Paletter {
                 items = canonicalItems;
                 if (items == null) {
                     canonicalItems = items = sharedCanonicals() != null ? sharedCanonicals().canonicalItems()
-                        : CanonicalItems.of(vanillaData(newest()), sourceData.renames());
+                        : CanonicalItems.of(vanillaData(newestData()), sourceData.renames());
                 }
             }
         }
@@ -484,6 +522,7 @@ public final class Paletter {
      * The block interner.
      *
      * @return what hashed palettes of this instance share between versions
+     * @hidden
      */
     @Internal
     public @NonNull BlockInterner blockInterner() {
@@ -523,7 +562,7 @@ public final class Paletter {
 
     /**
      * Finds the key of a vanilla item type in the newest data this instance serves, as
-     * {@code vanilla(latest()).itemType(identifier, lookup)}. Content of this instance's layers is not found: use the
+     * {@code vanilla(newest()).itemType(identifier, lookup)}. Content of this instance's layers is not found: use the
      * {@code type()} of the custom item.
      *
      * @param identifier an item identifier
@@ -534,12 +573,12 @@ public final class Paletter {
      * @since 1.0.0
      */
     public @Nullable BedrockItemType itemType(@NonNull String identifier, @NonNull Lookup lookup) {
-        return vanilla(latest()).itemType(Objects.requireNonNull(identifier), Objects.requireNonNull(lookup));
+        return vanilla(newest()).itemType(Objects.requireNonNull(identifier), Objects.requireNonNull(lookup));
     }
 
     /**
      * Finds the key of a vanilla block type in the newest data this instance serves, as
-     * {@code vanilla(latest()).blockType(identifier, lookup)}. Content of this instance's layers is not found: use the
+     * {@code vanilla(newest()).blockType(identifier, lookup)}. Content of this instance's layers is not found: use the
      * {@code type()} of the custom block.
      *
      * @param identifier a block identifier
@@ -550,7 +589,7 @@ public final class Paletter {
      * @since 1.0.0
      */
     public @Nullable BedrockBlockType blockType(@NonNull String identifier, @NonNull Lookup lookup) {
-        return vanilla(latest()).blockType(Objects.requireNonNull(identifier), Objects.requireNonNull(lookup));
+        return vanilla(newest()).blockType(Objects.requireNonNull(identifier), Objects.requireNonNull(lookup));
     }
 
     /**
@@ -570,7 +609,7 @@ public final class Paletter {
     public @NonNull Palette palette(int protocolVersion) {
         DataVersion version = version(protocolVersion);
         Palette palette = compiled(version);
-        if (protocolVersion > version.protocolVersion() && version.equals(latest()) && newerThanDataNoted.compareAndSet(false, true)) {
+        if (protocolVersion > version.protocolVersion() && version.equals(newest()) && newerThanDataNoted.compareAndSet(false, true)) {
             // Newer than all data: the latest data is used, and content the client has may be missing. The palette is the
             // same as for the latest protocol, so sessions of both share its extensions: the note goes to the consumer only
             PaletteReportBuilder note = new PaletteReportBuilder();
@@ -633,12 +672,58 @@ public final class Paletter {
             source.verifiedBuilds(versions.getFirst());
         }
         List<DataVersion> pending = versions.stream().filter(version -> !compiled.containsKey(version)).toList();
+        Map<DataVersion, RuntimeException> failures = compileEach(pending, sequential);
+        // A version compiled before another one dropped content still has it: compile those again, until none drops more
+        List<DataVersion> stale = stale(pending);
+        while (failures.isEmpty() && !stale.isEmpty()) {
+            stale.forEach(compiled::remove);
+            failures = compileEach(stale, sequential);
+            stale = stale(pending);
+        }
+        passDropped();
+        // In version order: every palette that compiled is reported, also after a version failed
+        RuntimeException failure = null;
+        for (DataVersion version : pending) {
+            Palette palette = compiled.get(version);
+            if (palette != null) {
+                reported(palette);
+            } else if (failure == null) {
+                failure = failures.get(version);
+            }
+        }
+        if (failure != null) {
+            throw failure;
+        }
+    }
+
+    /** The versions of the list compiled with layers that content was dropped from since. */
+    private List<DataVersion> stale(List<DataVersion> versions) {
+        List<PaletteLayer> layers = globalLayers;
+        return versions.stream().filter(version -> {
+            Palette palette = compiled.get(version);
+            return palette != null && !palette.layers().equals(layers);
+        }).toList();
+    }
+
+    /**
+     * Compiles the palettes of versions, unreported, at the same time on a few threads of their own (at most one per
+     * processor) unless {@code sequential}.
+     *
+     * @return the failure of each version that failed; sequentially the first one only, the rest is not compiled
+     */
+    private Map<DataVersion, RuntimeException> compileEach(List<DataVersion> pending, boolean sequential) {
+        Map<DataVersion, RuntimeException> failures = new HashMap<>();
         int threads = sequential ? 1 : Math.min(pending.size(), Runtime.getRuntime().availableProcessors());
         if (threads <= 1) {
             for (DataVersion version : pending) {
-                compiled(version);
+                try {
+                    compiledUnreported(version);
+                } catch (RuntimeException e) {
+                    failures.put(version, e);
+                    break;
+                }
             }
-            return;
+            return failures;
         }
         // The versions share only what is thread safe: the maps of this instance, the interners (their maps are
         // concurrent or locked, and equal content gives the same instance whichever version comes first) and the
@@ -654,16 +739,11 @@ public final class Paletter {
             for (DataVersion version : pending) {
                 futures.add(pool.submit(() -> compiledUnreported(version)));
             }
-            RuntimeException failure = null;
             boolean interrupted = false;
-            // In version order: every palette that compiled is reported, also after a version failed
-            for (Future<Compiled> future : futures) {
+            for (int i = 0; i < futures.size(); i++) {
                 while (true) {
                     try {
-                        Compiled result = future.get();
-                        if (result.created()) {
-                            reported(result.palette());
-                        }
+                        futures.get(i).get();
                         break;
                     } catch (InterruptedException e) {
                         // The compilations finish anyway: wait for them, and keep the interrupt for the caller
@@ -672,9 +752,7 @@ public final class Paletter {
                         if (e.getCause() instanceof Error error) {
                             throw error;
                         }
-                        if (failure == null) {
-                            failure = (RuntimeException) e.getCause();
-                        }
+                        failures.put(pending.get(i), (RuntimeException) e.getCause());
                         break;
                     }
                 }
@@ -682,9 +760,7 @@ public final class Paletter {
             if (interrupted) {
                 Thread.currentThread().interrupt();
             }
-            if (failure != null) {
-                throw failure;
-            }
+            return failures;
         } finally {
             pool.shutdown();
         }
@@ -702,6 +778,7 @@ public final class Paletter {
 
     private Palette compiledReported(DataVersion version) {
         Compiled result = compiledUnreported(version);
+        passDropped();
         if (result.created()) {
             reported(result.palette());
         }
@@ -712,15 +789,107 @@ public final class Paletter {
         boolean[] created = {false};
         Palette palette = compiled.computeIfAbsent(version, v -> {
             created[0] = true;
-            Palette result = vanillaPalette(v);
-            for (PaletteLayer layer : globalLayers) {
-                result = PaletteCompiler.extend(result, layer);
-            }
+            Palette result = withLayers(vanillaPalette(v));
             // Everything a lookup on it would otherwise build on first use, here on the compiling thread
             result.loadEagerly(!behaviourGroups.isEmpty());
             return result;
         });
         return new Compiled(palette, created[0]);
+    }
+
+    /** A vanilla palette with the global layers; with {@link Builder#onInvalidContent}, less what cannot be compiled. */
+    private Palette withLayers(Palette vanilla) {
+        while (true) {
+            List<PaletteLayer> layers = globalLayers;
+            Palette result = vanilla;
+            int index = 0;
+            try {
+                for (; index < layers.size(); index++) {
+                    result = PaletteCompiler.extend(result, layers.get(index));
+                }
+                return result;
+            } catch (PaletteException e) {
+                if (invalidContent == null || !drop(layers, index, e)) {
+                    throw e;
+                }
+            }
+        }
+    }
+
+    /**
+     * Drops the custom item or block a failure of a global layer is about from the global layers, with the items of that
+     * layer and the later ones that place a dropped block.
+     *
+     * @param layers the global layers the failure is in
+     * @param index the index of the failing layer
+     * @return false if the failure is not about one item or block of the layer, so nothing can be dropped
+     */
+    private boolean drop(List<PaletteLayer> layers, int index, PaletteException failure) {
+        synchronized (dropped) {
+            if (globalLayers != layers) {
+                // Another version dropped content meanwhile: try again with what is left
+                return true;
+            }
+            PaletteException.Entry entry = failure.entry();
+            String identifier = failure.identifier();
+            if (entry == null || identifier == null) {
+                return false;
+            }
+            PaletteLayer layer = layers.get(index);
+            // An item's problem may be with the item its block owns or gets
+            CustomItem item = entry == PaletteException.Entry.ITEM ? last(layer.items(), CustomItem::identifier, identifier) : null;
+            CustomBlock block = item == null ? last(layer.blocks(), CustomBlock::identifier, identifier) : null;
+            if (item == null && block == null) {
+                return false;
+            }
+            List<PaletteLayer> next = new ArrayList<>(layers);
+            next.set(index, layer.without(item == null ? List.of() : List.of(item), block == null ? List.of() : List.of(block)));
+            dropped.add(failure);
+            if (block != null) {
+                // An item that places the dropped block, its replacing item among them, would place nothing
+                String placed = Wire.namespaced(block.identifier());
+                for (int i = index; i < next.size(); i++) {
+                    PaletteLayer each = next.get(i);
+                    List<CustomItem> placing = each.items().stream().filter(custom -> {
+                        BlockPlacer placer = custom.component(BlockPlacer.class);
+                        return placer != null && placer.block() != null && Wire.namespaced(placer.block()).equals(placed);
+                    }).toList();
+                    if (!placing.isEmpty()) {
+                        next.set(i, each.without(placing, List.of()));
+                        for (CustomItem custom : placing) {
+                            dropped.add(new PaletteException("Dropped the item " + custom.identifier() + " of layer " + each.id()
+                                + ": it places the block " + block.identifier() + ", which was dropped", failure.version(), each.id(),
+                                custom.identifier(), failure));
+                        }
+                    }
+                }
+            }
+            globalLayers = List.copyOf(next);
+            return true;
+        }
+    }
+
+    /** The last entry of a list with an identifier: of two with the same, the second is the one that fails. */
+    private static <T> @Nullable T last(List<T> entries, java.util.function.Function<T, String> identifier, String wanted) {
+        for (int i = entries.size() - 1; i >= 0; i--) {
+            if (identifier.apply(entries.get(i)).equals(wanted)) {
+                return entries.get(i);
+            }
+        }
+        return null;
+    }
+
+    /** Passes what was dropped so far to {@link #invalidContent}, on the calling thread. */
+    private void passDropped() {
+        if (invalidContent == null) {
+            return;
+        }
+        List<PaletteException> drained;
+        synchronized (dropped) {
+            drained = List.copyOf(dropped);
+            dropped.clear();
+        }
+        drained.forEach(invalidContent);
     }
 
     /** Outside computeIfAbsent: a consumer that asks for another palette would update the map recursively. */
@@ -774,6 +943,7 @@ public final class Paletter {
      * palette, so the vanilla constants link to its data without compiling {@link #bundled()}.
      *
      * @return the loader of the bundled data, without previews
+     * @hidden
      */
     @Internal
     public static @NonNull Paletter bundledLoader() {
@@ -809,6 +979,7 @@ public final class Paletter {
     public static final class Builder {
         private PaletteDataSource source = PaletteDataSource.bundled();
         private Predicate<DataVersion> versions = version -> true;
+        private int @Nullable [] protocols;
         private boolean previews;
         private EnumSet<BehaviourGroup> behaviour = EnumSet.allOf(BehaviourGroup.class);
         /** For tests: compile the versions one after another, on the calling thread. */
@@ -821,6 +992,7 @@ public final class Paletter {
         private Consumer<PaletteReport> reports = Builder::log;
         private Predicate<PaletteReport.Entry> failOn = entry -> false;
         private final List<PaletteLayer> layers = new ArrayList<>();
+        private @Nullable Consumer<PaletteException> invalidContent;
 
         private Builder() {
         }
@@ -849,6 +1021,26 @@ public final class Paletter {
          */
         public @NonNull Builder versions(@NonNull Predicate<DataVersion> versions) {
             this.versions = Objects.requireNonNull(versions);
+            this.protocols = null;
+            return this;
+        }
+
+        /**
+         * Serves exactly the data versions these protocols need, instead of {@link #versions(Predicate)} (the later call
+         * wins). Each protocol gets the newest data version not newer than it, as {@link Paletter#version(int)} finds it;
+         * a protocol newer than all data gets the newest.
+         *
+         * @param protocolVersions the Bedrock protocol versions to serve, at least one
+         * @return this builder
+         * @throws IllegalArgumentException if none is given; {@link #build()} throws it for a protocol older than all
+         *                                  data
+         * @since 1.0.0
+         */
+        public @NonNull Builder protocols(int @NonNull ... protocolVersions) {
+            if (protocolVersions.length == 0) {
+                throw new IllegalArgumentException("No protocol versions given");
+            }
+            this.protocols = protocolVersions.clone();
             return this;
         }
 
@@ -994,6 +1186,25 @@ public final class Paletter {
             return this;
         }
 
+        /**
+         * Drops the custom items and blocks of the {@link #layer(PaletteLayer) layers} that cannot be compiled, instead of
+         * failing {@link #build()} at the first one. Each dropped entry is passed to the consumer, as the
+         * {@link PaletteException} that names its version, layer and identifier; all of them in one build, on the
+         * calling thread, before the {@link #reports(Consumer) reports}. An entry is dropped from every version, also if
+         * only one version cannot compile it. An item that places a dropped block (its replacing item among them) is
+         * dropped too, with its own exception, whose cause is the block's. A problem that is not about one item or block
+         * (a callback that throws, a voxel shape defined twice) still fails the build. {@link Palette#extend} is not
+         * affected.
+         *
+         * @param invalidContent receives what was dropped; default none: {@link #build()} throws
+         * @return this builder
+         * @since 1.0.0
+         */
+        public @NonNull Builder onInvalidContent(@NonNull Consumer<PaletteException> invalidContent) {
+            this.invalidContent = Objects.requireNonNull(invalidContent);
+            return this;
+        }
+
         /** The default reports consumer. */
         private static void log(PaletteReport report) {
             System.Logger logger = System.getLogger("dev.opencollab.paletter");
@@ -1061,11 +1272,13 @@ public final class Paletter {
          * versions with {@link #versions(Predicate)} to compile fewer.
          *
          * @return the Paletter
-         * @throws IllegalArgumentException if {@link #versions(Predicate)} accepts no data version, or experiments are
-         *                                  enabled for a version it does not accept
+         * @throws IllegalArgumentException if {@link #versions(Predicate)} accepts no data version, a protocol of
+         *                                  {@link #protocols(int...)} is older than all data, or experiments are
+         *                                  enabled for a version that is not served
          * @throws PaletteException if a report has an entry {@link #failOn(Predicate)} accepts
          * @throws PaletteException if a layer cannot be compiled: the first version's failure, after the palettes that
-         *                          compiled were reported
+         *                          compiled were reported. With {@link #onInvalidContent(Consumer)}, only if the problem is
+         *                          not about one custom item or block
          * @throws java.io.UncheckedIOException if the data source cannot be read
          * @since 1.0.0
          */

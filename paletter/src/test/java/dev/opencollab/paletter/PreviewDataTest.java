@@ -35,7 +35,7 @@ class PreviewDataTest {
     @Test
     void previewsAreServedOnRequest() {
         DataVersion preview = preview();
-        assertEquals(preview, withPreviews.latest());
+        assertEquals(preview, withPreviews.newest());
         assertEquals(preview, withPreviews.palette(preview.protocolVersion()).version());
         assertEquals(releases.versions(), withPreviews.versions().stream().filter(version -> !version.isPreview()).toList());
     }
@@ -48,8 +48,8 @@ class PreviewDataTest {
         Paletter second = Paletter.builder().previews(false).build();
         assertEquals(preview, first.palette(preview.protocolVersion()).version());
         assertNotEquals(preview, second.palette(preview.protocolVersion()).version());
-        assertEquals(preview, first.latest());
-        assertNotEquals(preview, second.latest());
+        assertEquals(preview, first.newest());
+        assertNotEquals(preview, second.newest());
     }
 
     @Test
@@ -60,7 +60,7 @@ class PreviewDataTest {
         assertEquals(0x876B62FF, withPreviews.palette(preview.protocolVersion()).resolve(rod).behaviour().get(BlockBehaviour.MAP_COLOR));
         assertEquals(0xD87F33FF, releases.palette(preview.protocolVersion()).resolve(rod).behaviour().get(BlockBehaviour.MAP_COLOR),
             "the preview's protocol without previews: the release's palette and values");
-        assertEquals(0xD87F33FF, withPreviews.vanilla(releases.latest()).resolve(rod).behaviour().get(BlockBehaviour.MAP_COLOR),
+        assertEquals(0xD87F33FF, withPreviews.vanilla(releases.newest()).resolve(rod).behaviour().get(BlockBehaviour.MAP_COLOR),
             "the release in a Paletter that serves previews too");
     }
 

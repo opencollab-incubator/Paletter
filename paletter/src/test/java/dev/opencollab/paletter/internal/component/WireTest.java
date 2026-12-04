@@ -17,7 +17,7 @@ class WireTest {
     private static final Paletter PALETTER = Paletter.bundled();
 
     private final PaletteReportBuilder report = new PaletteReportBuilder();
-    private final WireContext ctx = WireContext.of(PALETTER.vanillaData(PALETTER.latest()), report, "test").subject("test:thing");
+    private final WireContext ctx = WireContext.of(PALETTER.vanillaData(PALETTER.newest()), report, "test").subject("test:thing");
 
     @Test
     void aMolangNumberIsTheFloatInSixDecimals() {

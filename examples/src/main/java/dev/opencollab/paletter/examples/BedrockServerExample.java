@@ -40,7 +40,7 @@ public final class BedrockServerExample {
 
         // One palette per client version, compiled once and shared by all its players; here the newest bundled version
         // (a server takes the protocol version, or the codec, of the client's connection)
-        Palette palette = paletter.palette(paletter.latest().protocolVersion());
+        Palette palette = paletter.palette(paletter.newest().protocolVersion());
 
         // Login: the definition registries go into the codec helper of the connection (session.getPeer().getCodecHelper()).
         // Without a connection here, a helper of a codec of the protocol library stands in: applyTo only sets the registries
@@ -71,7 +71,7 @@ public final class BedrockServerExample {
         RegisteredItem registered = palette.itemDefinition(ruby.type().identifier());
         System.out.println("ruby properties: " + registered.properties().all().size() + ", origin " + registered.origin());
         System.out.println("properties of an apple in the newest version, no palette needed: "
-            + paletter.properties(BedrockItems.APPLE, paletter.latest()).all().size());
+            + paletter.properties(BedrockItems.APPLE, paletter.newest()).all().size());
 
         // Debugging: why does this id look the way it does?
         System.out.println(palette.explain(BedrockBlocks.STONE.defaultState().toNbt()));

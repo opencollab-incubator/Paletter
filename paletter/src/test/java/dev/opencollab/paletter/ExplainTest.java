@@ -19,7 +19,7 @@ class ExplainTest {
 
     @Test
     void exactBlock() {
-        Palette palette = Palettes.paletter().vanilla(PALETTER.latest());
+        Palette palette = Palettes.paletter().vanilla(PALETTER.newest());
         BlockExplanation explanation = palette.explain(BlockStates.of("minecraft:stone"));
         int canonical = Ids.block(PALETTER, BlockStates.of("minecraft:stone"));
         assertNotNull(explanation.handle());
@@ -35,7 +35,7 @@ class ExplainTest {
     @Test
     void oldVersionShowsFallbackChain() {
         Palette oldest = PALETTER.vanilla(PALETTER.versions().getFirst());
-        Palette newest = Palettes.paletter().vanilla(PALETTER.latest());
+        Palette newest = Palettes.paletter().vanilla(PALETTER.newest());
         boolean found = false;
         for (int i = 0; i < Ids.blockCount(newest) && !found; i++) {
             BlockExplanation explanation = oldest.explain(Ids.canonicalBlocks(newest).state(i));
@@ -56,7 +56,7 @@ class ExplainTest {
 
     @Test
     void items() {
-        Palette palette = Palettes.paletter().vanilla(PALETTER.latest());
+        Palette palette = Palettes.paletter().vanilla(PALETTER.newest());
         ItemExplanation apple = palette.explain("minecraft:apple", 0, null);
         assertNotNull(apple.handle());
         assertEquals(ResolutionKind.EXACT, apple.kind());

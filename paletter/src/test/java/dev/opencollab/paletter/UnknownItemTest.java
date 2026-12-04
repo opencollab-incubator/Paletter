@@ -30,7 +30,7 @@ class UnknownItemTest {
     private static final Paletter PALETTER = Paletter.bundled();
 
     private static Palette latest() {
-        return PALETTER.palette(PALETTER.latest().protocolVersion());
+        return PALETTER.palette(PALETTER.newest().protocolVersion());
     }
 
     /** A canonical item of the newest version that the oldest lacks. */

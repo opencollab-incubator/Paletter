@@ -14,7 +14,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 class OpsObjectTest {
     private static WireContext context() {
         Paletter paletter = Paletter.bundled();
-        return WireContext.of(paletter.vanillaData(paletter.latest()), new PaletteReportBuilder(), "pack").subject("test:thing");
+        return WireContext.of(paletter.vanillaData(paletter.newest()), new PaletteReportBuilder(), "pack").subject("test:thing");
     }
 
     @Test

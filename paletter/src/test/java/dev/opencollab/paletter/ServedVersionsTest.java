@@ -34,7 +34,7 @@ class ServedVersionsTest {
 
     /** An instance of the bundled data that does not serve its newest version. */
     private static Paletter withoutNewest() {
-        DataVersion newest = BUNDLED.latest();
+        DataVersion newest = BUNDLED.newest();
         return Paletter.builder().versions(version -> !version.equals(newest)).build();
     }
 
@@ -69,10 +69,10 @@ class ServedVersionsTest {
     void blockHandlesRoundTripTheirCanonicalIds() {
         for (Paletter paletter : List.of(BUNDLED, withoutNewest(), olderData())) {
             CanonicalBlocks canonical = paletter.canonicalBlocks();
-            Palette palette = paletter.palette(paletter.latest().protocolVersion());
+            Palette palette = paletter.palette(paletter.newest().protocolVersion());
             for (int id = 0; id < canonical.size(); id++) {
                 BedrockBlockState handle = canonical.handle(id);
-                String where = paletter.latest() + " " + canonical.state(id);
+                String where = paletter.newest() + " " + canonical.state(id);
                 if (handle == null) {
                     // A state of this version that the bundled newest does not have has no constant
                     assertEquals(-1, canonical.vanillaIdsIn(BUNDLED.canonicalBlocks())[id], where);
@@ -91,7 +91,7 @@ class ServedVersionsTest {
             CanonicalItems canonical = paletter.canonicalItems();
             for (int id = 0; id < canonical.size(); id++) {
                 BedrockItemVariant handle = canonical.handle(id);
-                String where = paletter.latest() + " " + canonical.variant(id);
+                String where = paletter.newest() + " " + canonical.variant(id);
                 assertNotNull(handle, where);
                 assertEquals(canonical.variant(id), handle.toItemVariant(), where);
                 assertEquals(id, handle.canonicalIn(canonical), where);
@@ -102,8 +102,8 @@ class ServedVersionsTest {
     @Test
     void lookupsGiveTheKeysOfTheConstants() {
         for (Paletter paletter : List.of(withoutNewest(), olderData())) {
-            String where = paletter.latest().toString();
-            Palette palette = paletter.palette(paletter.latest().protocolVersion());
+            String where = paletter.newest().toString();
+            Palette palette = paletter.palette(paletter.newest().protocolVersion());
             assertSame(BedrockBlocks.STONE.defaultState(), palette.blockState(BlockStates.of("minecraft:stone"), Lookup.RENAMED), where);
             assertSame(BedrockItems.POTION.variant(5), palette.itemVariant("minecraft:potion", 5, Lookup.RENAMED), where);
         }

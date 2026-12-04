@@ -144,7 +144,7 @@ class PaletteIdentityTest {
 
     @Test
     void stackedExtensionsKeepReusing() {
-        int protocol = PALETTER.latest().protocolVersion();
+        int protocol = PALETTER.newest().protocolVersion();
         Palette base = HASHED.palette(protocol);
         Palette first = base.extend(PaletteLayer.builder("first").item(RUBY).build());
         Palette second = first.extend(PaletteLayer.builder("second").block(LAMP).build());

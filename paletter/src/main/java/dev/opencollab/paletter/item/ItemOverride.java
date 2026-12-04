@@ -53,6 +53,7 @@ public final class ItemOverride {
      * An override of an item, which a layer's callback edits.
      *
      * @param original the item overridden
+     * @hidden
      */
     @Internal
     public ItemOverride(RegisteredItem original) {
@@ -177,6 +178,7 @@ public final class ItemOverride {
      * Whether the callback changed the item's definition.
      *
      * @return whether it changed
+     * @hidden
      */
     @Internal
     public boolean changesDefinition() {
@@ -187,6 +189,7 @@ public final class ItemOverride {
      * Whether the callback set or cleared the item's block.
      *
      * @return whether it did
+     * @hidden
      */
     @Internal
     public boolean setsBlock() {
@@ -197,6 +200,7 @@ public final class ItemOverride {
      * The block state the callback set.
      *
      * @return the block state, or null for none
+     * @hidden
      */
     @Internal
     public @Nullable NbtMap block() {
@@ -223,6 +227,7 @@ public final class ItemOverride {
      *
      * @param context the wire context of the palette
      * @return the item with the changes
+     * @hidden
      */
     @Internal
     public RegisteredItem apply(WireContext context) {

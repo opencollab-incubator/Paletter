@@ -59,7 +59,7 @@ public class ContentionBenchmark {
     @Setup
     public void setUp() {
         Paletter paletter = Paletter.bundled();
-        palette = paletter.palette(paletter.latest().protocolVersion());
+        palette = paletter.palette(paletter.newest().protocolVersion());
         Random random = new Random(42);
         List<BedrockItemVariant> variantList = new ArrayList<>(palette.itemVariants());
         Collections.shuffle(variantList, random);
@@ -74,7 +74,7 @@ public class ContentionBenchmark {
         block = CustomBlock.builder("bench:session_block").property(BlockProperty.bool("bench:lit")).build();
 
         Paletter previews = Paletter.builder().previews(true).versions(DataVersion::isPreview).behaviour(false).build();
-        preview = previews.palette(previews.latest().protocolVersion());
+        preview = previews.palette(previews.newest().protocolVersion());
         List<Integer> ids = new ArrayList<>();
         for (int i = 0; i < preview.blocks().size(); i++) {
             ids.add(preview.blocks().byIndex(i).getRuntimeId());

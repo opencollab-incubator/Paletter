@@ -44,7 +44,8 @@ Paletter paletter = Paletter.builder()
 // One palette per protocol version, compiled by build() and shared by every session on that version
 Palette palette = paletter.palette(session.getCodec());
 palette.applyTo(session.getPeer().getCodecHelper());   // item and block definitions
-palette.applyTo(startGamePacket);                      // block properties, hashed block ids
+palette.applyTo(startGamePacket);                      // block properties, hashed block ids, experiments
+palette.applyTo(resourcePackStackPacket);              // the same experiments, which the client reads here too
 
 session.sendPacket(palette.voxelShapesPacket());       // always, before start game
 session.sendPacket(startGamePacket);

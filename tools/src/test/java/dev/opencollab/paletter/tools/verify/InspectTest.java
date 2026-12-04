@@ -30,8 +30,8 @@ class InspectTest {
 
     @Test
     void itemForOneVersion() {
-        String out = run(PALETTER.latest().name(), null, "minecraft:potion:5");
-        assertTrue(out.contains("== " + PALETTER.latest().name()), out);
+        String out = run(PALETTER.newest().name(), null, "minecraft:potion:5");
+        assertTrue(out.contains("== " + PALETTER.newest().name()), out);
         assertTrue(out.contains("item minecraft:potion:5"), out);
         assertTrue(out.contains("creative:"), out);
     }
@@ -45,7 +45,7 @@ class InspectTest {
 
     @Test
     void parsesStateTypes() {
-        var newest = PALETTER.vanilla(PALETTER.latest());
+        var newest = PALETTER.vanilla(PALETTER.newest());
         var state = Inspect.parseBlock(newest, "oak_stairs[upside_down_bit=true,weirdo_direction=2]");
         assertEquals((byte) 1, state.getCompound("states").get("upside_down_bit"));
         assertEquals(2, state.getCompound("states").get("weirdo_direction"));

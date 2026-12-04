@@ -41,6 +41,7 @@ public final class BedrockItemVariant {
      * @param canonical the canonical items of a palette lineage
      * @param id a canonical id
      * @return the variant of a canonical id (not null for an id in range)
+     * @hidden
      */
     @Internal
     public static @NonNull BedrockItemVariant fromCanonical(@NonNull CanonicalItems canonical, int id) {
@@ -82,6 +83,7 @@ public final class BedrockItemVariant {
      * @param identifier an item identifier
      * @param aux the aux value
      * @return the variant, a plain value if Paletter does not know the identifier
+     * @hidden
      */
     @Internal
     public static @NonNull BedrockItemVariant fromIdentifier(@NonNull String identifier, int aux) {
@@ -116,6 +118,7 @@ public final class BedrockItemVariant {
      * The variant as an {@link ItemVariant}.
      *
      * @return the identifier and aux value of this variant
+     * @hidden
      */
     @Internal
     public @NonNull ItemVariant toItemVariant() {
@@ -135,6 +138,7 @@ public final class BedrockItemVariant {
      *
      * @param canonical the canonical items of a palette
      * @return the canonical id of this variant in a palette's canonical items, or -1
+     * @hidden
      */
     @Internal
     public int canonicalIn(@NonNull CanonicalItems canonical) {

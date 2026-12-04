@@ -2,6 +2,7 @@ package dev.opencollab.paletter;
 
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
+import dev.opencollab.paletter.annotation.Internal;
 import dev.opencollab.paletter.data.DataVersion;
 
 /**
@@ -9,7 +10,7 @@ import dev.opencollab.paletter.data.DataVersion;
  * hash collision, a callback that throws), or data of the data source that cannot be (no vanilla voxel shapes for a
  * version). Never caused by a client. {@link #version()}, {@link #layer()} and {@link #identifier()} name where the problem
  * comes from. A configuration that is wrong in itself, such as a version that is not served, is an
- * {@link IllegalArgumentException} instead.
+ * {@link IllegalArgumentException} instead. Only Paletter creates it.
  *
  * @since 1.0.0
  */
@@ -21,13 +22,23 @@ public final class PaletteException extends RuntimeException {
     private final String layer;
     /** The identifier of the content, or null. */
     private final String identifier;
+    /** What kind of entry of the layer {@link #identifier} names, or null if the problem is not one entry's; not serialized. */
+    private final transient @Nullable Entry entry;
+
+    /** The kinds of layer entries a problem can be about, so {@link Paletter.Builder#onInvalidContent} can drop it. */
+    enum Entry {
+        BLOCK,
+        ITEM
+    }
 
     /**
      * Creates the exception.
      *
      * @param message what could not be compiled, and why
      * @since 1.0.0
+     * @hidden
      */
+    @Internal
     public PaletteException(@NonNull String message) {
         this(message, null, null, null, null);
     }
@@ -40,7 +51,9 @@ public final class PaletteException extends RuntimeException {
      * @param identifier the identifier of the content the problem is about, or null if it is not about one
      * @param cause the underlying failure, or null
      * @since 1.0.0
+     * @hidden
      */
+    @Internal
     public PaletteException(@NonNull String message, @Nullable String layer, @Nullable String identifier, @Nullable Throwable cause) {
         this(message, null, layer, identifier, cause);
     }
@@ -54,13 +67,33 @@ public final class PaletteException extends RuntimeException {
      * @param identifier the identifier of the content the problem is about, or null if it is not about one
      * @param cause the underlying failure, or null
      * @since 1.0.0
+     * @hidden
      */
+    @Internal
     public PaletteException(@NonNull String message, @Nullable DataVersion version, @Nullable String layer,
                             @Nullable String identifier, @Nullable Throwable cause) {
+        this(message, version, layer, identifier, cause, null);
+    }
+
+    PaletteException(String message, @Nullable DataVersion version, @Nullable String layer, @Nullable String identifier,
+                     @Nullable Throwable cause, @Nullable Entry entry) {
         super(message, cause);
         this.version = version;
         this.layer = layer;
         this.identifier = identifier;
+        this.entry = entry;
+    }
+
+    /** This exception, marked as about an entry of the given kind (named by {@link #identifier()}). */
+    PaletteException about(Entry entry) {
+        PaletteException marked = new PaletteException(getMessage(), version, layer, identifier, getCause(), entry);
+        marked.setStackTrace(getStackTrace());
+        return marked;
+    }
+
+    /** The kind of layer entry {@link #identifier()} names, or null if the problem is not one entry's. */
+    @Nullable Entry entry() {
+        return entry;
     }
 
     /**

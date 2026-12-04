@@ -72,7 +72,7 @@ class KeysTest {
     void renamesForward() {
         Renames renames = Renames.parse(List.of("item test:old_apple minecraft:apple"));
         assertEquals("minecraft:apple", renames.item("test:old_apple"));
-        CanonicalItems items = CanonicalItems.of(PALETTER.vanillaData(PALETTER.latest()), renames);
+        CanonicalItems items = CanonicalItems.of(PALETTER.vanillaData(PALETTER.newest()), renames);
         Forwarding forwarding = items.forward(item("test:old_apple", 0));
         assertEquals(Forwarding.Kind.RENAMED, forwarding.kind());
         assertEquals(BedrockItems.APPLE.base().canonicalIn(items), forwarding.canonical());
@@ -86,7 +86,7 @@ class KeysTest {
         assertNull(renames.split("minecraft:apple", 4));
         assertNull(renames.item("minecraft:apple"));
 
-        CanonicalItems items = CanonicalItems.of(PALETTER.vanillaData(PALETTER.latest()), renames);
+        CanonicalItems items = CanonicalItems.of(PALETTER.vanillaData(PALETTER.newest()), renames);
         Forwarding forwarding = items.forward(item("minecraft:apple", 5));
         assertEquals(Forwarding.Kind.RENAMED, forwarding.kind());
         assertEquals(BedrockItems.GOLDEN_APPLE.base().canonicalIn(items), forwarding.canonical());

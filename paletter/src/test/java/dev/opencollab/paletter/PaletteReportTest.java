@@ -31,7 +31,7 @@ class PaletteReportTest {
         assertEquals(OLDEST, report.version());
         assertFalse(report.unknownBlocks().isEmpty(), "newer blocks have no equivalent in the oldest version");
         assertFalse(report.unknownItems().isEmpty());
-        assertTrue(PALETTER.vanilla(PALETTER.latest()).report().unknownBlocks().isEmpty());
+        assertTrue(PALETTER.vanilla(PALETTER.newest()).report().unknownBlocks().isEmpty());
     }
 
     @Test
@@ -43,7 +43,7 @@ class PaletteReportTest {
         assertTrue(report.unknownItems().stream().anyMatch(variant -> variant.type().equals(BedrockItems.BLACK_CUSHION) && variant.aux() == 0));
 
         Palette removed = Paletter.builder().fallbacks(Fallbacks.NONE).removeItemTypes(BedrockItems.APPLE, BedrockItems.STICK).build()
-            .palette(PALETTER.latest().protocolVersion());
+            .palette(PALETTER.newest().protocolVersion());
         assertTrue(removed.report().unknownItems().stream().anyMatch(item -> item.type().equals(BedrockItems.APPLE)));
         assertTrue(removed.report().unknownItems().stream().anyMatch(item -> item.type().equals(BedrockItems.STICK)));
     }
@@ -85,7 +85,7 @@ class PaletteReportTest {
         assertTrue(extra.contains("key paletter_test_key is not a state of " + name), extra);
         assertTrue(palette.explainUnknown(BlockStates.of(name, Map.of()), Lookup.EXACT).contains("is not set (states have e.g. "));
 
-        String added = PALETTER.vanillaData(PALETTER.latest()).items().stream().map(item -> item.identifier())
+        String added = PALETTER.vanillaData(PALETTER.newest()).items().stream().map(item -> item.identifier())
             .filter(id -> PALETTER.vanillaData(OLDEST).items().stream().noneMatch(old -> old.identifier().equals(id))).findFirst().orElseThrow();
         assertTrue(palette.explainUnknown(added, 0, Lookup.EXACT).contains("no item " + added + " in " + OLDEST), added);
     }
