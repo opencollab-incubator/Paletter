@@ -98,8 +98,9 @@ loadScripts(document, 'script');</script>
  has the same id in every version and in every palette, custom blocks included, so tables and encoded chunks can be
  shared between client versions.
  <p>
- The exception is a custom state whose hash a state of another block has: like BDS, the palette gives it the next free
- id (see docs/wire-notes.md), so its id depends on the other blocks of the palette.</div>
+ Custom blocks hash the same way, with the states their traits add (which the block's <code>properties</code> on the wire do
+ not list). The exception is a custom state whose hash a state of another block has: like BDS, the palette gives it the
+ next free id (<code>internal.block.HashedIds</code>), so its id depends on the other blocks of the palette.</div>
 <dl class="notes">
 <dt>Since:</dt>
 <dd>1.0.0</dd>
@@ -194,7 +195,8 @@ loadScripts(document, 'script');</script>
  <p>
  Sources: Alemiz112's reference implementation (gist 504d0f79feac7ef57eda174b668dd345, used by CloudburstMC /
  WaterdogPE), and GeyserMC/Geyser#6253. Verified against the <code>network_id</code> BDS writes into its block palette
- dumps: every state of 26.40, 26.50 and 26.60 matches, e.g. <code>minecraft:air</code> is <code>-604749536</code>.</div>
+ dumps: every state of 26.40, 26.50 and 26.60 matches, e.g. <code>minecraft:air</code> is <code>-604749536</code>; and every
+ capture checks every creative block id BDS sent against it.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>state</code> - a block state as <code>{name, states}</code>; other keys are ignored</dd>

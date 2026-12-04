@@ -104,9 +104,10 @@ implements <a href="BlockComponent.html" title="interface in dev.opencollab.pale
  <p>
  Add-on JSON: <code>"minecraft:collision_box"</code>.
  The creator docs name the experiments Holiday Creator Features, Upcoming Creator Features for it (in some format versions);
- BDS rejects it even with the experiments on in 26.30, 26.40, 26.50, 26.60, 1.26.70.24.
+ BDS rejects it even with the experiments on in 26.30, 26.40, 26.50, 26.60, 1.26.70.26.
  Not <code>@BedrockExperiment</code>: every bundled version takes it without the experiment.
- Unverified: the creator docs name experiment "Holiday Creator Features", which is in no capture.</div>
+ Unverified: the creator docs name experiment "Holiday Creator Features", which is in no capture.
+ Compiled by the hand codec <code>HandCodecs.collisionBox</code>.</div>
 <dl class="notes">
 <dt>Since:</dt>
 <dd>1.0.0</dd>
@@ -206,6 +207,16 @@ implements <a href="BlockComponent.html" title="interface in dev.opencollab.pale
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">The object form: one entry, the same as a list of that entry in <code>boxes</code>.</div>
 </div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static @NonNull <a href="CollisionBox.html" title="class in dev.opencollab.paletter.block.component">CollisionBox</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#of(java.lang.String)" class="member-name-link">of</a><wbr>(@NonNull <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">The string shorthand: sets <code>shape</code>.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#shape()" class="member-name-link">shape</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">The name of a voxel shape, e.g.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@NonNull <a href="CollisionBox.Builder.html" title="class in dev.opencollab.paletter.block.component">CollisionBox.Builder</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toBuilder()" class="member-name-link">toBuilder</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
@@ -258,8 +269,7 @@ implements <a href="BlockComponent.html" title="interface in dev.opencollab.pale
 <section class="detail" id="boxes()">
 <h3>boxes</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">@NonNull <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="CollisionBox.Entry.html" title="class in dev.opencollab.paletter.block.component">CollisionBox.Entry</a>&gt;</span>&nbsp;<span class="element-name">boxes</span>()</div>
-<div class="block">The entries of the component (add-on JSON: the component's value is this list). Default: <code>[]</code>.
- Compiled by the hand transform <code>Transforms.collisionBoxes</code>.</div>
+<div class="block">The entries of the component (add-on JSON: the component's value is this list). Default: <code>[]</code>.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the value</dd>
@@ -272,6 +282,19 @@ implements <a href="BlockComponent.html" title="interface in dev.opencollab.pale
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">@Nullable <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a></span>&nbsp;<span class="element-name">enabled</span>()</div>
 <div class="block">The boolean form of the component (add-on JSON <code>"minecraft:collision_box": &lt;boolean&gt;</code>). Optional (null:
  not set).</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="shape()">
+<h3>shape</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">@Nullable <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">shape</span>()</div>
+<div class="block">The name of a voxel shape, e.g. <code>minecraft:unit_cube</code> (add-on JSON <code>"minecraft:collision_box":
+ "&lt;name&gt;"</code>, format 1.26.70). Bedrock 26.70 takes it only with the experiment <code>voxel_shapes</code>: a palette
+ without the toggle, or of an older version, leaves the component out and reports it. Optional (null: not set).</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the value</dd>
@@ -327,6 +350,19 @@ implements <a href="BlockComponent.html" title="interface in dev.opencollab.pale
 <h3>of</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">@NonNull <a href="CollisionBox.html" title="class in dev.opencollab.paletter.block.component">CollisionBox</a></span>&nbsp;<span class="element-name">of</span><wbr><span class="parameters">(boolean&nbsp;value)</span></div>
 <div class="block">The boolean shorthand: sets <code>enabled</code>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>value</code> - the value of that field</dd>
+<dt>Returns:</dt>
+<dd>the value with everything else at its default</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="of(java.lang.String)">
+<h3>of</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">@NonNull <a href="CollisionBox.html" title="class in dev.opencollab.paletter.block.component">CollisionBox</a></span>&nbsp;<span class="element-name">of</span><wbr><span class="parameters">(@NonNull <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="block">The string shorthand: sets <code>shape</code>.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>value</code> - the value of that field</dd>

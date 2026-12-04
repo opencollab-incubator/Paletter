@@ -451,6 +451,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block"><code>always</code></div>
 </dd>
+<dt><a href="dev/opencollab/paletter/data/ExperimentStatuses.html#alwaysOn()" class="member-name-link">alwaysOn()</a> - Method in class dev.opencollab.paletter.data.<a href="dev/opencollab/paletter/data/ExperimentStatuses.html" title="class in dev.opencollab.paletter.data">ExperimentStatuses</a></dt>
+<dd>
+<div class="block">The toggles that are on without any experiment: a server sends them to every client.</div>
+</dd>
 <dt><a href="dev/opencollab/paletter/block/component/MaterialInstances.Instance.html#ambientOcclusion()" class="member-name-link">ambientOcclusion()</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/MaterialInstances.Instance.html" title="class in dev.opencollab.paletter.block.component">MaterialInstances.Instance</a></dt>
 <dd>
 <div class="block">If this material has ambient occlusion applied when lighting, shadows will be created around and underneath
@@ -587,13 +591,14 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="dev/opencollab/paletter/Palette.html#applyTo(org.cloudburstmc.protocol.bedrock.packet.ResourcePackStackPacket)" class="member-name-link">applyTo(ResourcePackStackPacket)</a> - Method in class dev.opencollab.paletter.<a href="dev/opencollab/paletter/Palette.html" title="class in dev.opencollab.paletter">Palette</a></dt>
 <dd>
-<div class="block">Adds the experiments of <a href="dev/opencollab/paletter/Palette.html#experiments()"><code>Palette.experiments()</code></a> to a resource pack stack packet (the client reads the enabled
+<div class="block">Adds the experiments of <a href="dev/opencollab/paletter/Palette.html#sentExperiments()"><code>Palette.sentExperiments()</code></a> to a resource pack stack packet (the client reads the enabled
  experiments from there as well).</div>
 </dd>
 <dt><a href="dev/opencollab/paletter/Palette.html#applyTo(org.cloudburstmc.protocol.bedrock.packet.StartGamePacket)" class="member-name-link">applyTo(StartGamePacket)</a> - Method in class dev.opencollab.paletter.<a href="dev/opencollab/paletter/Palette.html" title="class in dev.opencollab.paletter">Palette</a></dt>
 <dd>
-<div class="block">Adds the block properties (vanilla data driven and custom blocks) to a start game packet, and sets
- <code>blockNetworkIdsHashed</code>: block runtime ids are always hashed.</div>
+<div class="block">Adds the block properties (vanilla data driven and custom blocks) to a start game packet, sets
+ <code>blockNetworkIdsHashed</code> (block runtime ids are always hashed) and adds the experiments of
+ <a href="dev/opencollab/paletter/Palette.html#sentExperiments()"><code>Palette.sentExperiments()</code></a>: one call is all a start game packet needs.</div>
 </dd>
 <dt><a href="dev/opencollab/paletter/vanilla/BedrockItems.html#ARCHER_POTTERY_SHERD" class="member-name-link">ARCHER_POTTERY_SHERD</a> - Static variable in class dev.opencollab.paletter.vanilla.<a href="dev/opencollab/paletter/vanilla/BedrockItems.html" title="class in dev.opencollab.paletter.vanilla">BedrockItems</a></dt>
 <dd>
@@ -610,10 +615,6 @@ loadScripts(document, 'script');</script>
 <dt><a href="dev/opencollab/paletter/vanilla/BedrockItems.html#ARMOR_STAND" class="member-name-link">ARMOR_STAND</a> - Static variable in class dev.opencollab.paletter.vanilla.<a href="dev/opencollab/paletter/vanilla/BedrockItems.html" title="class in dev.opencollab.paletter.vanilla">BedrockItems</a></dt>
 <dd>
 <div class="block"><code>minecraft:armor_stand</code>.</div>
-</dd>
-<dt><a href="dev/opencollab/paletter/behaviour/ItemBehaviour.html#ARMOR_VALUE" class="member-name-link">ARMOR_VALUE</a> - Static variable in class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/ItemBehaviour.html" title="class in dev.opencollab.paletter.behaviour">ItemBehaviour</a></dt>
-<dd>
-<div class="block">BDS: <code>Item.getArmorValue</code> (native; from third-party dumps until Paletter captures it).</div>
 </dd>
 <dt><a href="dev/opencollab/paletter/vanilla/BedrockItems.html#ARMS_UP_POTTERY_SHERD" class="member-name-link">ARMS_UP_POTTERY_SHERD</a> - Static variable in class dev.opencollab.paletter.vanilla.<a href="dev/opencollab/paletter/vanilla/BedrockItems.html" title="class in dev.opencollab.paletter.vanilla">BedrockItems</a></dt>
 <dd>
@@ -638,10 +639,6 @@ loadScripts(document, 'script');</script>
 <dt><a href="dev/opencollab/paletter/item/component/Cooldown.Type.html#ATTACK" class="member-name-link">ATTACK</a> - Static variable in class dev.opencollab.paletter.item.component.<a href="dev/opencollab/paletter/item/component/Cooldown.Type.html" title="class in dev.opencollab.paletter.item.component">Cooldown.Type</a></dt>
 <dd>
 <div class="block"><code>attack</code></div>
-</dd>
-<dt><a href="dev/opencollab/paletter/behaviour/ItemBehaviour.html#ATTACK_DAMAGE" class="member-name-link">ATTACK_DAMAGE</a> - Static variable in class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/ItemBehaviour.html" title="class in dev.opencollab.paletter.behaviour">ItemBehaviour</a></dt>
-<dd>
-<div class="block">BDS: <code>Item.getAttackDamage</code> (native; from third-party dumps until Paletter captures it).</div>
 </dd>
 <dt><a href="dev/opencollab/paletter/item/component/SwingSounds.html#attackCriticalHit()" class="member-name-link">attackCriticalHit()</a> - Method in class dev.opencollab.paletter.item.component.<a href="dev/opencollab/paletter/item/component/SwingSounds.html" title="class in dev.opencollab.paletter.item.component">SwingSounds</a></dt>
 <dd>
@@ -1222,7 +1219,17 @@ loadScripts(document, 'script');</script>
 <dt><a href="dev/opencollab/paletter/Paletter.Builder.html#behaviour(boolean)" class="member-name-link">behaviour(boolean)</a> - Method in class dev.opencollab.paletter.<a href="dev/opencollab/paletter/Paletter.Builder.html" title="class in dev.opencollab.paletter">Paletter.Builder</a></dt>
 <dd>
 <div class="block">Loads the behaviour values (<a href="dev/opencollab/paletter/Palette.html#resolve(dev.opencollab.paletter.vanilla.BedrockBlockState)"><code>Palette.resolve(dev.opencollab.paletter.vanilla.BedrockBlockState)</code></a><code>.behaviour()</code>,
- <code>ResolvedItem#behaviour()</code>) with the palettes, or not.</div>
+ <code>ResolvedItem#behaviour()</code>) of every group with the palettes, or none.</div>
+</dd>
+<dt><a href="dev/opencollab/paletter/Paletter.Builder.html#behaviour(dev.opencollab.paletter.behaviour.BehaviourGroup...)" class="member-name-link">behaviour(BehaviourGroup...)</a> - Method in class dev.opencollab.paletter.<a href="dev/opencollab/paletter/Paletter.Builder.html" title="class in dev.opencollab.paletter">Paletter.Builder</a></dt>
+<dd>
+<div class="block">Loads the behaviour values of these groups only: each palette builds their values when it is compiled, and the other
+ groups are never built.</div>
+</dd>
+<dt><a href="dev/opencollab/paletter/behaviour/BehaviourGroup.html" class="type-name-link" title="enum class in dev.opencollab.paletter.behaviour">BehaviourGroup</a> - Enum Class in <a href="dev/opencollab/paletter/behaviour/package-summary.html">dev.opencollab.paletter.behaviour</a></dt>
+<dd>
+<div class="block">The groups of behaviour keys a <code>Paletter</code> loads: <code>Paletter.Builder#behaviour(BehaviourGroup...)</code> names them,
+ and every group by default.</div>
 </dd>
 <dt><a href="dev/opencollab/paletter/behaviour/BehaviourKey.html" class="type-name-link" title="class in dev.opencollab.paletter.behaviour">BehaviourKey&lt;T&gt;</a> - Class in <a href="dev/opencollab/paletter/behaviour/package-summary.html">dev.opencollab.paletter.behaviour</a></dt>
 <dd>
@@ -1901,6 +1908,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Builds <a href="dev/opencollab/paletter/item/component/BlockPlacer.UseOn.html" title="class in dev.opencollab.paletter.item.component"><code>BlockPlacer.UseOn</code></a>: defaults applied, required fields and ranges checked by <a href="dev/opencollab/paletter/item/component/BlockPlacer.UseOn.Builder.html#build()"><code>BlockPlacer.UseOn.Builder.build()</code></a>.</div>
 </dd>
+<dt><a href="dev/opencollab/paletter/item/component/BlockPlacerIcon.html" class="type-name-link" title="class in dev.opencollab.paletter.item.component">BlockPlacerIcon</a> - Class in <a href="dev/opencollab/paletter/item/component/package-summary.html">dev.opencollab.paletter.item.component</a></dt>
+<dd>
+<div class="block"><code>minecraft:block_placer.canUseBlockAsIcon</code>: a wire-only byte of <a href="dev/opencollab/paletter/item/component/BlockPlacer.html" title="class in dev.opencollab.paletter.item.component"><code>BlockPlacer</code></a> that add-on JSON cannot set.</div>
+</dd>
 <dt><a href="dev/opencollab/paletter/block/BlockProperty.html" class="type-name-link" title="class in dev.opencollab.paletter.block">BlockProperty&lt;T&gt;</a> - Class in <a href="dev/opencollab/paletter/block/package-summary.html">dev.opencollab.paletter.block</a></dt>
 <dd>
 <div class="block">A state property of a custom block: an entry of the add-on JSON description <code>states</code>.</div>
@@ -2003,7 +2014,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="dev/opencollab/paletter/Paletter.html#blockType(java.lang.String,dev.opencollab.paletter.Lookup)" class="member-name-link">blockType(String, Lookup)</a> - Method in class dev.opencollab.paletter.<a href="dev/opencollab/paletter/Paletter.html" title="class in dev.opencollab.paletter">Paletter</a></dt>
 <dd>
 <div class="block">Finds the key of a vanilla block type in the newest data this instance serves, as
- <code>vanilla(latest()).blockType(identifier, lookup)</code>.</div>
+ <code>vanilla(newest()).blockType(identifier, lookup)</code>.</div>
 </dd>
 <dt><a href="dev/opencollab/paletter/behaviour/BlockValues.html" class="type-name-link" title="class in dev.opencollab.paletter.behaviour">BlockValues</a> - Class in <a href="dev/opencollab/paletter/behaviour/package-summary.html">dev.opencollab.paletter.behaviour</a></dt>
 <dd>
@@ -2785,6 +2796,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Builds the value from the fields set and the defaults.</div>
 </dd>
+<dt><a href="dev/opencollab/paletter/block/component/Climbable.Builder.html#build()" class="member-name-link">build()</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/Climbable.Builder.html" title="class in dev.opencollab.paletter.block.component">Climbable.Builder</a></dt>
+<dd>
+<div class="block">Builds the value from the fields set and the defaults.</div>
+</dd>
 <dt><a href="dev/opencollab/paletter/block/component/CollisionBox.Builder.html#build()" class="member-name-link">build()</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/CollisionBox.Builder.html" title="class in dev.opencollab.paletter.block.component">CollisionBox.Builder</a></dt>
 <dd>
 <div class="block">Builds the value from the fields set and the defaults.</div>
@@ -2879,6 +2894,10 @@ loadScripts(document, 'script');</script>
 <div class="block">Builds the value from the fields set and the defaults.</div>
 </dd>
 <dt><a href="dev/opencollab/paletter/block/component/ItemVisual.VisualGeometry.Builder.html#build()" class="member-name-link">build()</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/ItemVisual.VisualGeometry.Builder.html" title="class in dev.opencollab.paletter.block.component">ItemVisual.VisualGeometry.Builder</a></dt>
+<dd>
+<div class="block">Builds the value from the fields set and the defaults.</div>
+</dd>
+<dt><a href="dev/opencollab/paletter/block/component/JukeboxPlaylistSource.Builder.html#build()" class="member-name-link">build()</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/JukeboxPlaylistSource.Builder.html" title="class in dev.opencollab.paletter.block.component">JukeboxPlaylistSource.Builder</a></dt>
 <dd>
 <div class="block">Builds the value from the fields set and the defaults.</div>
 </dd>
@@ -3331,6 +3350,11 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Creates a builder with every field at its default.</div>
 </dd>
+<dt><a href="dev/opencollab/paletter/block/component/Climbable.html#builder()" class="member-name-link">builder()</a> - Static method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/Climbable.html" title="class in dev.opencollab.paletter.block.component">Climbable</a></dt>
+<dd>
+<div class="block">Creates a builder with every optional field at its default; required fields must be set before
+ <code>build()</code>.</div>
+</dd>
 <dt><a href="dev/opencollab/paletter/block/component/CollisionBox.html#builder()" class="member-name-link">builder()</a> - Static method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/CollisionBox.html" title="class in dev.opencollab.paletter.block.component">CollisionBox</a></dt>
 <dd>
 <div class="block">Creates a builder with every field at its default.</div>
@@ -3438,6 +3462,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Creates a builder with every optional field at its default; required fields must be set before
  <code>build()</code>.</div>
+</dd>
+<dt><a href="dev/opencollab/paletter/block/component/JukeboxPlaylistSource.html#builder()" class="member-name-link">builder()</a> - Static method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/JukeboxPlaylistSource.html" title="class in dev.opencollab.paletter.block.component">JukeboxPlaylistSource</a></dt>
+<dd>
+<div class="block">Creates a builder with every field at its default.</div>
 </dd>
 <dt><a href="dev/opencollab/paletter/block/component/Leashable.html#builder()" class="member-name-link">builder()</a> - Static method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/Leashable.html" title="class in dev.opencollab.paletter.block.component">Leashable</a></dt>
 <dd>
@@ -3881,6 +3909,11 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Returns the shared Paletter over the data bundled in the library, with the defaults of <a href="dev/opencollab/paletter/Paletter.html#builder()"><code>Paletter.builder()</code></a>.</div>
 </dd>
+<dt><a href="dev/opencollab/paletter/Paletter.html#bundledNewest()" class="member-name-link">bundledNewest()</a> - Static method in class dev.opencollab.paletter.<a href="dev/opencollab/paletter/Paletter.html" title="class in dev.opencollab.paletter">Paletter</a></dt>
+<dd>
+<div class="block">Returns the newest release data version bundled in the library, without compiling a palette: the version the
+ generated constants are linked to.</div>
+</dd>
 <dt><a href="dev/opencollab/paletter/Paletter.html#bundledVersion(int)" class="member-name-link">bundledVersion(int)</a> - Static method in class dev.opencollab.paletter.<a href="dev/opencollab/paletter/Paletter.html" title="class in dev.opencollab.paletter">Paletter</a></dt>
 <dd>
 <div class="block">Finds the bundled release data version serving a protocol version, without compiling a palette.</div>
@@ -4084,6 +4117,14 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Sets the blocks the stack can break in adventure mode.</div>
 </dd>
+<dt><a href="dev/opencollab/paletter/block/component/Climbable.html#canClimb()" class="member-name-link">canClimb()</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/Climbable.html" title="class in dev.opencollab.paletter.block.component">Climbable</a></dt>
+<dd>
+<div class="block">(bds-schema 26.70) BDS accepts this key; the creator docs do not list it.</div>
+</dd>
+<dt><a href="dev/opencollab/paletter/block/component/Climbable.Builder.html#canClimb(boolean)" class="member-name-link">canClimb(boolean)</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/Climbable.Builder.html" title="class in dev.opencollab.paletter.block.component">Climbable.Builder</a></dt>
+<dd>
+<div class="block">Sets <code>can_climb</code>.</div>
+</dd>
 <dt><a href="dev/opencollab/paletter/block/component/LiquidDetection.DetectionRules.html#canContainLiquid()" class="member-name-link">canContainLiquid()</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/LiquidDetection.DetectionRules.html" title="class in dev.opencollab.paletter.block.component">LiquidDetection.DetectionRules</a></dt>
 <dd>
 <div class="block">Whether this block can contain the liquid.</div>
@@ -4125,6 +4166,14 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block"><code>candles</code>: 0 to 3.</div>
 </dd>
+<dt><a href="dev/opencollab/paletter/block/component/Climbable.html#canHoldPositionWhileSneaking()" class="member-name-link">canHoldPositionWhileSneaking()</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/Climbable.html" title="class in dev.opencollab.paletter.block.component">Climbable</a></dt>
+<dd>
+<div class="block">(bds-schema 26.70) BDS accepts this key; the creator docs do not list it.</div>
+</dd>
+<dt><a href="dev/opencollab/paletter/block/component/Climbable.Builder.html#canHoldPositionWhileSneaking(boolean)" class="member-name-link">canHoldPositionWhileSneaking(boolean)</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/Climbable.Builder.html" title="class in dev.opencollab.paletter.block.component">Climbable.Builder</a></dt>
+<dd>
+<div class="block">Sets <code>can_hold_position_while_sneaking</code>.</div>
+</dd>
 <dt><a href="dev/opencollab/paletter/PaletteReport.html#CANONICAL_MISSING" class="member-name-link">CANONICAL_MISSING</a> - Static variable in class dev.opencollab.paletter.<a href="dev/opencollab/paletter/PaletteReport.html" title="class in dev.opencollab.paletter">PaletteReport</a></dt>
 <dd>
 <div class="block"><a href="dev/opencollab/paletter/PaletteReport.Entry.html#code()"><code>PaletteReport.Entry.code()</code></a>: content of the newest data that the version lacks and that has no fallback of its own, see
@@ -4141,6 +4190,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="dev/opencollab/paletter/item/BedrockItemStack.Builder.html#canPlace(java.util.List)" class="member-name-link">canPlace(List&lt;String&gt;)</a> - Method in class dev.opencollab.paletter.item.<a href="dev/opencollab/paletter/item/BedrockItemStack.Builder.html" title="class in dev.opencollab.paletter.item">BedrockItemStack.Builder</a></dt>
 <dd>
 <div class="block">Sets the blocks the stack can be placed on in adventure mode.</div>
+</dd>
+<dt><a href="dev/opencollab/paletter/item/component/BlockPlacerIcon.html#canUseBlockAsIcon()" class="member-name-link">canUseBlockAsIcon()</a> - Method in class dev.opencollab.paletter.item.component.<a href="dev/opencollab/paletter/item/component/BlockPlacerIcon.html" title="class in dev.opencollab.paletter.item.component">BlockPlacerIcon</a></dt>
+<dd>
+<div class="block">Returns whether the client may show the placed block as the item's icon.</div>
 </dd>
 <dt><a href="dev/opencollab/paletter/block/component/Connection.EnabledStates.html#CARDINAL_CONNECTIONS" class="member-name-link">CARDINAL_CONNECTIONS</a> - Static variable in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/Connection.EnabledStates.html" title="class in dev.opencollab.paletter.block.component">Connection.EnabledStates</a></dt>
 <dd>
@@ -4819,9 +4872,17 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block"><code>minecraft:client_request_placeholder_block</code>.</div>
 </dd>
+<dt><a href="dev/opencollab/paletter/block/component/Climbable.html" class="type-name-link" title="class in dev.opencollab.paletter.block.component">Climbable</a> - Class in <a href="dev/opencollab/paletter/block/component/package-summary.html">dev.opencollab.paletter.block.component</a></dt>
+<dd>
+<div class="block">(bds-schema 26.70) BDS has this component in its schema; the creator docs do not list it.</div>
+</dd>
 <dt><a href="dev/opencollab/paletter/behaviour/BlockBehaviour.html#CLIMBABLE" class="member-name-link">CLIMBABLE</a> - Static variable in class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/BlockBehaviour.html" title="class in dev.opencollab.paletter.behaviour">BlockBehaviour</a></dt>
 <dd>
 <div class="block">Whether an entity that can climb (<code>minecraft:can_climb</code>) climbs in the block, like in a ladder: <code>BlockProperty::Climbable</code> of the block type, measured with <code>Entity.isClimbing</code>.</div>
+</dd>
+<dt><a href="dev/opencollab/paletter/block/component/Climbable.Builder.html" class="type-name-link" title="class in dev.opencollab.paletter.block.component">Climbable.Builder</a> - Class in <a href="dev/opencollab/paletter/block/component/package-summary.html">dev.opencollab.paletter.block.component</a></dt>
+<dd>
+<div class="block">Builds <a href="dev/opencollab/paletter/block/component/Climbable.html" title="class in dev.opencollab.paletter.block.component"><code>Climbable</code></a>: defaults applied, required fields and ranges checked by <a href="dev/opencollab/paletter/block/component/Climbable.Builder.html#build()"><code>Climbable.Builder.build()</code></a>.</div>
 </dd>
 <dt><a href="dev/opencollab/paletter/vanilla/BedrockItems.html#CLOCK" class="member-name-link">CLOCK</a> - Static variable in class dev.opencollab.paletter.vanilla.<a href="dev/opencollab/paletter/vanilla/BedrockItems.html" title="class in dev.opencollab.paletter.vanilla">BedrockItems</a></dt>
 <dd>
@@ -6158,6 +6219,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="dev/opencollab/paletter/block/component/ItemVisual.VisualGeometry.Builder.html#cullingShape(java.lang.String)" class="member-name-link">cullingShape(String)</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/ItemVisual.VisualGeometry.Builder.html" title="class in dev.opencollab.paletter.block.component">ItemVisual.VisualGeometry.Builder</a></dt>
 <dd>
 <div class="block">Sets <code>culling_shape</code>.</div>
+</dd>
+<dt><a href="dev/opencollab/paletter/data/ExperimentStatuses.html#current()" class="member-name-link">current()</a> - Method in class dev.opencollab.paletter.data.<a href="dev/opencollab/paletter/data/ExperimentStatuses.html" title="class in dev.opencollab.paletter.data">ExperimentStatuses</a></dt>
+<dd>
+<div class="block">The toggles a world can enable in this version: the ones a server may choose to send.</div>
 </dd>
 <dt><a href="dev/opencollab/paletter/Origin.html#custom(java.lang.String)" class="member-name-link">custom(String)</a> - Static method in record class dev.opencollab.paletter.<a href="dev/opencollab/paletter/Origin.html" title="class in dev.opencollab.paletter">Origin</a></dt>
 <dd>
@@ -9170,10 +9235,6 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Sets <code>enabled_states</code>.</div>
 </dd>
-<dt><a href="dev/opencollab/paletter/behaviour/ItemBehaviour.html#ENCHANT_VALUE" class="member-name-link">ENCHANT_VALUE</a> - Static variable in class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/ItemBehaviour.html" title="class in dev.opencollab.paletter.behaviour">ItemBehaviour</a></dt>
-<dd>
-<div class="block">BDS: <code>Item.getEnchantValue</code> (native; from third-party dumps until Paletter captures it).</div>
-</dd>
 <dt><a href="dev/opencollab/paletter/item/component/Enchantable.html" class="type-name-link" title="class in dev.opencollab.paletter.item.component">Enchantable</a> - Class in <a href="dev/opencollab/paletter/item/component/package-summary.html">dev.opencollab.paletter.item.component</a></dt>
 <dd>
 <div class="block">Determines what enchantments can be applied to the item.</div>
@@ -9213,7 +9274,13 @@ loadScripts(document, 'script');</script>
 <dt><a href="dev/opencollab/paletter/Palette.html#encode(dev.opencollab.paletter.item.BedrockItemStack)" class="member-name-link">encode(BedrockItemStack)</a> - Method in class dev.opencollab.paletter.<a href="dev/opencollab/paletter/Palette.html" title="class in dev.opencollab.paletter">Palette</a></dt>
 <dd>
 <div class="block">Encodes a stack for this palette's version: the item with the aux value, count and NBT, and the block the stack
- places (its own block state if it has one and the item places blocks, else the item's default block).</div>
+ places (for its block state, if it has one and the item places blocks, what <a href="dev/opencollab/paletter/Palette.html#blockDefinition(dev.opencollab.paletter.vanilla.BedrockBlockState)"><code>Palette.blockDefinition(BedrockBlockState)</code></a>
+ sends, configured fallbacks applied; else the item's default block).</div>
+</dd>
+<dt><a href="dev/opencollab/paletter/Palette.html#encode(dev.opencollab.paletter.vanilla.BedrockItemVariant,int,dev.opencollab.paletter.vanilla.BedrockBlockState)" class="member-name-link">encode(BedrockItemVariant, int, BedrockBlockState)</a> - Method in class dev.opencollab.paletter.<a href="dev/opencollab/paletter/Palette.html" title="class in dev.opencollab.paletter">Palette</a></dt>
+<dd>
+<div class="block">Encodes a stack of a variant with only a count and a block state, without building a <a href="dev/opencollab/paletter/item/BedrockItemStack.html" title="class in dev.opencollab.paletter.item"><code>BedrockItemStack</code></a>:
+ exactly what <a href="dev/opencollab/paletter/Palette.html#encode(dev.opencollab.paletter.item.BedrockItemStack)"><code>Palette.encode(BedrockItemStack)</code></a> gives for that stack.</div>
 </dd>
 <dt><a href="dev/opencollab/paletter/vanilla/BedrockBlocks.html#END_BRICK_STAIRS" class="member-name-link">END_BRICK_STAIRS</a> - Static variable in class dev.opencollab.paletter.vanilla.<a href="dev/opencollab/paletter/vanilla/BedrockBlocks.html" title="class in dev.opencollab.paletter.vanilla">BedrockBlocks</a></dt>
 <dd>
@@ -9430,6 +9497,8 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="dev/opencollab/paletter/block/component/ChestObstruction.ObstructionRule.html#equals(java.lang.Object)" class="member-name-link">equals(Object)</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/ChestObstruction.ObstructionRule.html" title="class in dev.opencollab.paletter.block.component">ChestObstruction.ObstructionRule</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="dev/opencollab/paletter/block/component/Climbable.html#equals(java.lang.Object)" class="member-name-link">equals(Object)</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/Climbable.html" title="class in dev.opencollab.paletter.block.component">Climbable</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="dev/opencollab/paletter/block/component/CollisionBox.Entry.html#equals(java.lang.Object)" class="member-name-link">equals(Object)</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/CollisionBox.Entry.html" title="class in dev.opencollab.paletter.block.component">CollisionBox.Entry</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="dev/opencollab/paletter/block/component/CollisionBox.html#equals(java.lang.Object)" class="member-name-link">equals(Object)</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/CollisionBox.html" title="class in dev.opencollab.paletter.block.component">CollisionBox</a></dt>
@@ -9491,6 +9560,8 @@ loadScripts(document, 'script');</script>
 <dt><a href="dev/opencollab/paletter/block/component/ItemVisual.NWayVisualRotation.html#equals(java.lang.Object)" class="member-name-link">equals(Object)</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/ItemVisual.NWayVisualRotation.html" title="class in dev.opencollab.paletter.block.component">ItemVisual.NWayVisualRotation</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="dev/opencollab/paletter/block/component/ItemVisual.VisualGeometry.html#equals(java.lang.Object)" class="member-name-link">equals(Object)</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/ItemVisual.VisualGeometry.html" title="class in dev.opencollab.paletter.block.component">ItemVisual.VisualGeometry</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="dev/opencollab/paletter/block/component/JukeboxPlaylistSource.html#equals(java.lang.Object)" class="member-name-link">equals(Object)</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/JukeboxPlaylistSource.html" title="class in dev.opencollab.paletter.block.component">JukeboxPlaylistSource</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="dev/opencollab/paletter/block/component/Leashable.html#equals(java.lang.Object)" class="member-name-link">equals(Object)</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/Leashable.html" title="class in dev.opencollab.paletter.block.component">Leashable</a></dt>
 <dd>&nbsp;</dd>
@@ -9650,6 +9721,8 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="dev/opencollab/paletter/data/DataVersion.html#equals(java.lang.Object)" class="member-name-link">equals(Object)</a> - Method in class dev.opencollab.paletter.data.<a href="dev/opencollab/paletter/data/DataVersion.html" title="class in dev.opencollab.paletter.data">DataVersion</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="dev/opencollab/paletter/data/ExperimentStatuses.html#equals(java.lang.Object)" class="member-name-link">equals(Object)</a> - Method in class dev.opencollab.paletter.data.<a href="dev/opencollab/paletter/data/ExperimentStatuses.html" title="class in dev.opencollab.paletter.data">ExperimentStatuses</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="dev/opencollab/paletter/data/VerifiedBuild.html#equals(java.lang.Object)" class="member-name-link">equals(Object)</a> - Method in record class dev.opencollab.paletter.data.<a href="dev/opencollab/paletter/data/VerifiedBuild.html" title="class in dev.opencollab.paletter.data">VerifiedBuild</a></dt>
 <dd>
 <div class="block">Indicates whether some other object is "equal to" this one.</div>
@@ -9661,6 +9734,8 @@ loadScripts(document, 'script');</script>
 <dt><a href="dev/opencollab/paletter/item/component/BlockPlacer.html#equals(java.lang.Object)" class="member-name-link">equals(Object)</a> - Method in class dev.opencollab.paletter.item.component.<a href="dev/opencollab/paletter/item/component/BlockPlacer.html" title="class in dev.opencollab.paletter.item.component">BlockPlacer</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="dev/opencollab/paletter/item/component/BlockPlacer.UseOn.html#equals(java.lang.Object)" class="member-name-link">equals(Object)</a> - Method in class dev.opencollab.paletter.item.component.<a href="dev/opencollab/paletter/item/component/BlockPlacer.UseOn.html" title="class in dev.opencollab.paletter.item.component">BlockPlacer.UseOn</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="dev/opencollab/paletter/item/component/BlockPlacerIcon.html#equals(java.lang.Object)" class="member-name-link">equals(Object)</a> - Method in class dev.opencollab.paletter.item.component.<a href="dev/opencollab/paletter/item/component/BlockPlacerIcon.html" title="class in dev.opencollab.paletter.item.component">BlockPlacerIcon</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="dev/opencollab/paletter/item/component/BundleInteraction.html#equals(java.lang.Object)" class="member-name-link">equals(Object)</a> - Method in class dev.opencollab.paletter.item.component.<a href="dev/opencollab/paletter/item/component/BundleInteraction.html" title="class in dev.opencollab.paletter.item.component">BundleInteraction</a></dt>
 <dd>&nbsp;</dd>
@@ -9862,10 +9937,6 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="dev/opencollab/paletter/vanilla/EnumState.html#equals(java.lang.Object)" class="member-name-link">equals(Object)</a> - Method in class dev.opencollab.paletter.vanilla.<a href="dev/opencollab/paletter/vanilla/EnumState.html" title="class in dev.opencollab.paletter.vanilla">EnumState</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="dev/opencollab/paletter/Vec3.html#equals(java.lang.Object)" class="member-name-link">equals(Object)</a> - Method in record class dev.opencollab.paletter.<a href="dev/opencollab/paletter/Vec3.html" title="class in dev.opencollab.paletter">Vec3</a></dt>
-<dd>
-<div class="block">Indicates whether some other object is "equal to" this one.</div>
-</dd>
 <dt><a href="dev/opencollab/paletter/creative/CreativeCategory.html#EQUIPMENT" class="member-name-link">EQUIPMENT</a> - Enum constant in enum class dev.opencollab.paletter.creative.<a href="dev/opencollab/paletter/creative/CreativeCategory.html" title="enum class in dev.opencollab.paletter.creative">CreativeCategory</a></dt>
 <dd>
 <div class="block">The equipment tab.</div>
@@ -9902,6 +9973,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">It exists exactly.</div>
 </dd>
+<dt><a href="dev/opencollab/paletter/data/ExperimentStatuses.html#exists(java.lang.String)" class="member-name-link">exists(String)</a> - Method in class dev.opencollab.paletter.data.<a href="dev/opencollab/paletter/data/ExperimentStatuses.html" title="class in dev.opencollab.paletter.data">ExperimentStatuses</a></dt>
+<dd>
+<div class="block">Tells whether a toggle exists in this version: whether it is always on or current, so sending it means something.</div>
+</dd>
 <dt><a href="dev/opencollab/paletter/vanilla/BedrockItems.html#EXPERIENCE_BOTTLE" class="member-name-link">EXPERIENCE_BOTTLE</a> - Static variable in class dev.opencollab.paletter.vanilla.<a href="dev/opencollab/paletter/vanilla/BedrockItems.html" title="class in dev.opencollab.paletter.vanilla">BedrockItems</a></dt>
 <dd>
 <div class="block"><code>minecraft:experience_bottle</code>.</div>
@@ -9929,8 +10004,8 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="dev/opencollab/paletter/Palette.html#experiments()" class="member-name-link">experiments()</a> - Method in class dev.opencollab.paletter.<a href="dev/opencollab/paletter/Palette.html" title="class in dev.opencollab.paletter">Palette</a></dt>
 <dd>
-<div class="block">The experiment toggles this palette needs, because the Paletter enabled them (<code>experiments(...)</code>)
- and this version has content behind them: <a href="dev/opencollab/paletter/Palette.html#applyTo(org.cloudburstmc.protocol.bedrock.packet.StartGamePacket)"><code>Palette.applyTo(StartGamePacket)</code></a> sends them.</div>
+<div class="block">The experiment toggles that change this palette, because the Paletter enabled them (<code>experiments(...)</code>)
+ and this version has content behind them or encodes custom components otherwise with them.</div>
 </dd>
 <dt><a href="dev/opencollab/paletter/Paletter.Builder.html#experiments(dev.opencollab.paletter.data.DataVersion,java.lang.String...)" class="member-name-link">experiments(DataVersion, String...)</a> - Method in class dev.opencollab.paletter.<a href="dev/opencollab/paletter/Paletter.Builder.html" title="class in dev.opencollab.paletter">Paletter.Builder</a></dt>
 <dd>
@@ -9939,6 +10014,23 @@ loadScripts(document, 'script');</script>
 <dt><a href="dev/opencollab/paletter/Paletter.Builder.html#experiments(java.lang.String...)" class="member-name-link">experiments(String...)</a> - Method in class dev.opencollab.paletter.<a href="dev/opencollab/paletter/Paletter.Builder.html" title="class in dev.opencollab.paletter">Paletter.Builder</a></dt>
 <dd>
 <div class="block">Enables experiment toggles (e.g.</div>
+</dd>
+<dt><a href="dev/opencollab/paletter/Palette.html#experimentStatuses()" class="member-name-link">experimentStatuses()</a> - Method in class dev.opencollab.paletter.<a href="dev/opencollab/paletter/Palette.html" title="class in dev.opencollab.paletter">Palette</a></dt>
+<dd>
+<div class="block">The experiment toggles of this palette's version, as <a href="dev/opencollab/paletter/Paletter.html#experimentStatuses(dev.opencollab.paletter.data.DataVersion)"><code>Paletter.experimentStatuses(DataVersion)</code></a>.</div>
+</dd>
+<dt><a href="dev/opencollab/paletter/Paletter.html#experimentStatuses(dev.opencollab.paletter.data.DataVersion)" class="member-name-link">experimentStatuses(DataVersion)</a> - Method in class dev.opencollab.paletter.<a href="dev/opencollab/paletter/Paletter.html" title="class in dev.opencollab.paletter">Paletter</a></dt>
+<dd>
+<div class="block">The experiment toggles of a data version, as the BDS build its data was captured from reports them: the ones always
+ on, the current ones a world can enable, and the retired ones that do nothing.</div>
+</dd>
+<dt><a href="dev/opencollab/paletter/data/ExperimentStatuses.html" class="type-name-link" title="class in dev.opencollab.paletter.data">ExperimentStatuses</a> - Class in <a href="dev/opencollab/paletter/data/package-summary.html">dev.opencollab.paletter.data</a></dt>
+<dd>
+<div class="block">The experiment toggles of a <a href="dev/opencollab/paletter/data/DataVersion.html" title="class in dev.opencollab.paletter.data"><code>DataVersion</code></a>, as the Bedrock Dedicated Server build its data was captured from
+ reports them:
+ 
+     <b>always on</b>: start game lists the toggle for a world without any experiment (1.26.70 previews:
+     <code>data_driven_vanilla_blocks_and_items</code>).</div>
 </dd>
 <dt><a href="dev/opencollab/paletter/behaviour/BlockValues.html#explain(dev.opencollab.paletter.behaviour.BehaviourKey)" class="member-name-link">explain(BehaviourKey&lt;?&gt;)</a> - Method in class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/BlockValues.html" title="class in dev.opencollab.paletter.behaviour">BlockValues</a></dt>
 <dd>
@@ -10479,6 +10571,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Sets the item as a food component, allowing it to be edible to the player.</div>
 </dd>
+<dt><a href="dev/opencollab/paletter/behaviour/BehaviourGroup.html#FOOD" class="member-name-link">FOOD</a> - Enum constant in enum class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/BehaviourGroup.html" title="enum class in dev.opencollab.paletter.behaviour">BehaviourGroup</a></dt>
+<dd>
+<div class="block">What eating food items does.</div>
+</dd>
 <dt><a href="dev/opencollab/paletter/item/component/DurabilitySensor.ParticleType.html#FOOD" class="member-name-link">FOOD</a> - Static variable in class dev.opencollab.paletter.item.component.<a href="dev/opencollab/paletter/item/component/DurabilitySensor.ParticleType.html" title="class in dev.opencollab.paletter.item.component">DurabilitySensor.ParticleType</a></dt>
 <dd>
 <div class="block"><code>food</code></div>
@@ -10615,14 +10711,6 @@ loadScripts(document, 'script');</script>
 <dt><a href="dev/opencollab/paletter/vanilla/BedrockItems.html#FURNACE" class="member-name-link">FURNACE</a> - Static variable in class dev.opencollab.paletter.vanilla.<a href="dev/opencollab/paletter/vanilla/BedrockItems.html" title="class in dev.opencollab.paletter.vanilla">BedrockItems</a></dt>
 <dd>
 <div class="block"><code>minecraft:furnace</code>.</div>
-</dd>
-<dt><a href="dev/opencollab/paletter/behaviour/ItemBehaviour.html#FURNACE_BURN_DURATION" class="member-name-link">FURNACE_BURN_DURATION</a> - Static variable in class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/ItemBehaviour.html" title="class in dev.opencollab.paletter.behaviour">ItemBehaviour</a></dt>
-<dd>
-<div class="block">Ticks the item burns in a furnace; 0 if it is no fuel.</div>
-</dd>
-<dt><a href="dev/opencollab/paletter/behaviour/ItemBehaviour.html#FURNACE_XP_MULTIPLIER" class="member-name-link">FURNACE_XP_MULTIPLIER</a> - Static variable in class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/ItemBehaviour.html" title="class in dev.opencollab.paletter.behaviour">ItemBehaviour</a></dt>
-<dd>
-<div class="block">BDS: <code>Item.mFurnaceXPmultiplier</code> (native; from third-party dumps until Paletter captures it).</div>
 </dd>
 </dl>
 <h2 class="title" id="I:G">G</h2>
@@ -11379,6 +11467,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block"><code>ground_sign_direction</code>: 0 to 15.</div>
 </dd>
+<dt><a href="dev/opencollab/paletter/behaviour/BehaviourKey.html#group()" class="member-name-link">group()</a> - Method in class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/BehaviourKey.html" title="class in dev.opencollab.paletter.behaviour">BehaviourKey</a></dt>
+<dd>
+<div class="block">The group the key is loaded with (<code>Paletter.Builder#behaviour(BehaviourGroup...)</code>).</div>
+</dd>
 <dt><a href="dev/opencollab/paletter/block/component/BlockMenuCategory.html#group()" class="member-name-link">group()</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/BlockMenuCategory.html" title="class in dev.opencollab.paletter.block.component">BlockMenuCategory</a></dt>
 <dd>
 <div class="block">Specifies the language file key that maps to which expandable/collapsible group this block will be a part of
@@ -11835,6 +11927,8 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="dev/opencollab/paletter/block/component/ChestObstruction.ObstructionRule.html#hashCode()" class="member-name-link">hashCode()</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/ChestObstruction.ObstructionRule.html" title="class in dev.opencollab.paletter.block.component">ChestObstruction.ObstructionRule</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="dev/opencollab/paletter/block/component/Climbable.html#hashCode()" class="member-name-link">hashCode()</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/Climbable.html" title="class in dev.opencollab.paletter.block.component">Climbable</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="dev/opencollab/paletter/block/component/CollisionBox.Entry.html#hashCode()" class="member-name-link">hashCode()</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/CollisionBox.Entry.html" title="class in dev.opencollab.paletter.block.component">CollisionBox.Entry</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="dev/opencollab/paletter/block/component/CollisionBox.html#hashCode()" class="member-name-link">hashCode()</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/CollisionBox.html" title="class in dev.opencollab.paletter.block.component">CollisionBox</a></dt>
@@ -11896,6 +11990,8 @@ loadScripts(document, 'script');</script>
 <dt><a href="dev/opencollab/paletter/block/component/ItemVisual.NWayVisualRotation.html#hashCode()" class="member-name-link">hashCode()</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/ItemVisual.NWayVisualRotation.html" title="class in dev.opencollab.paletter.block.component">ItemVisual.NWayVisualRotation</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="dev/opencollab/paletter/block/component/ItemVisual.VisualGeometry.html#hashCode()" class="member-name-link">hashCode()</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/ItemVisual.VisualGeometry.html" title="class in dev.opencollab.paletter.block.component">ItemVisual.VisualGeometry</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="dev/opencollab/paletter/block/component/JukeboxPlaylistSource.html#hashCode()" class="member-name-link">hashCode()</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/JukeboxPlaylistSource.html" title="class in dev.opencollab.paletter.block.component">JukeboxPlaylistSource</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="dev/opencollab/paletter/block/component/Leashable.html#hashCode()" class="member-name-link">hashCode()</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/Leashable.html" title="class in dev.opencollab.paletter.block.component">Leashable</a></dt>
 <dd>&nbsp;</dd>
@@ -12055,6 +12151,8 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="dev/opencollab/paletter/data/DataVersion.html#hashCode()" class="member-name-link">hashCode()</a> - Method in class dev.opencollab.paletter.data.<a href="dev/opencollab/paletter/data/DataVersion.html" title="class in dev.opencollab.paletter.data">DataVersion</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="dev/opencollab/paletter/data/ExperimentStatuses.html#hashCode()" class="member-name-link">hashCode()</a> - Method in class dev.opencollab.paletter.data.<a href="dev/opencollab/paletter/data/ExperimentStatuses.html" title="class in dev.opencollab.paletter.data">ExperimentStatuses</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="dev/opencollab/paletter/data/VerifiedBuild.html#hashCode()" class="member-name-link">hashCode()</a> - Method in record class dev.opencollab.paletter.data.<a href="dev/opencollab/paletter/data/VerifiedBuild.html" title="class in dev.opencollab.paletter.data">VerifiedBuild</a></dt>
 <dd>
 <div class="block">Returns a hash code value for this object.</div>
@@ -12066,6 +12164,8 @@ loadScripts(document, 'script');</script>
 <dt><a href="dev/opencollab/paletter/item/component/BlockPlacer.html#hashCode()" class="member-name-link">hashCode()</a> - Method in class dev.opencollab.paletter.item.component.<a href="dev/opencollab/paletter/item/component/BlockPlacer.html" title="class in dev.opencollab.paletter.item.component">BlockPlacer</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="dev/opencollab/paletter/item/component/BlockPlacer.UseOn.html#hashCode()" class="member-name-link">hashCode()</a> - Method in class dev.opencollab.paletter.item.component.<a href="dev/opencollab/paletter/item/component/BlockPlacer.UseOn.html" title="class in dev.opencollab.paletter.item.component">BlockPlacer.UseOn</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="dev/opencollab/paletter/item/component/BlockPlacerIcon.html#hashCode()" class="member-name-link">hashCode()</a> - Method in class dev.opencollab.paletter.item.component.<a href="dev/opencollab/paletter/item/component/BlockPlacerIcon.html" title="class in dev.opencollab.paletter.item.component">BlockPlacerIcon</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="dev/opencollab/paletter/item/component/BundleInteraction.html#hashCode()" class="member-name-link">hashCode()</a> - Method in class dev.opencollab.paletter.item.component.<a href="dev/opencollab/paletter/item/component/BundleInteraction.html" title="class in dev.opencollab.paletter.item.component">BundleInteraction</a></dt>
 <dd>&nbsp;</dd>
@@ -12267,10 +12367,6 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="dev/opencollab/paletter/vanilla/EnumState.html#hashCode()" class="member-name-link">hashCode()</a> - Method in class dev.opencollab.paletter.vanilla.<a href="dev/opencollab/paletter/vanilla/EnumState.html" title="class in dev.opencollab.paletter.vanilla">EnumState</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="dev/opencollab/paletter/Vec3.html#hashCode()" class="member-name-link">hashCode()</a> - Method in record class dev.opencollab.paletter.<a href="dev/opencollab/paletter/Vec3.html" title="class in dev.opencollab.paletter">Vec3</a></dt>
-<dd>
-<div class="block">Returns a hash code value for this object.</div>
-</dd>
 <dt><a href="dev/opencollab/paletter/BlockExplanation.html#hashedId()" class="member-name-link">hashedId()</a> - Method in record class dev.opencollab.paletter.<a href="dev/opencollab/paletter/BlockExplanation.html" title="class in dev.opencollab.paletter">BlockExplanation</a></dt>
 <dd>
 <div class="block">Returns the value of the <a href="./dev/opencollab/paletter/BlockExplanation.html#param-hashedId"><code>hashedId</code></a> record component.</div>
@@ -13215,6 +13311,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Sets <code>item</code>.</div>
 </dd>
+<dt><a href="dev/opencollab/paletter/behaviour/BehaviourGroup.html#ITEM" class="member-name-link">ITEM</a> - Enum constant in enum class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/BehaviourGroup.html" title="enum class in dev.opencollab.paletter.behaviour">BehaviourGroup</a></dt>
+<dd>
+<div class="block">The basic properties of item types: stack size, durability and bundle weight.</div>
+</dd>
 <dt><a href="dev/opencollab/paletter/behaviour/BehaviourKey.Owner.html#ITEM" class="member-name-link">ITEM</a> - Enum constant in enum class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/BehaviourKey.Owner.html" title="enum class in dev.opencollab.paletter.behaviour">BehaviourKey.Owner</a></dt>
 <dd>
 <div class="block">A property of items.</div>
@@ -13294,6 +13394,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="dev/opencollab/paletter/vanilla/BedrockItems.html#ITEM_STRAW_BED" class="member-name-link">ITEM_STRAW_BED</a> - Static variable in class dev.opencollab.paletter.vanilla.<a href="dev/opencollab/paletter/vanilla/BedrockItems.html" title="class in dev.opencollab.paletter.vanilla">BedrockItems</a></dt>
 <dd>
 <div class="block"><code>minecraft:item.straw_bed</code>.</div>
+</dd>
+<dt><a href="dev/opencollab/paletter/behaviour/BehaviourGroup.html#ITEM_USE" class="member-name-link">ITEM_USE</a> - Enum constant in enum class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/BehaviourGroup.html" title="enum class in dev.opencollab.paletter.behaviour">BehaviourGroup</a></dt>
+<dd>
+<div class="block">Using items: use duration and animation, and cooldowns.</div>
 </dd>
 <dt><a href="dev/opencollab/paletter/vanilla/BedrockItems.html#ITEM_WHEAT" class="member-name-link">ITEM_WHEAT</a> - Static variable in class dev.opencollab.paletter.vanilla.<a href="dev/opencollab/paletter/vanilla/BedrockItems.html" title="class in dev.opencollab.paletter.vanilla">BedrockItems</a></dt>
 <dd>
@@ -13470,7 +13574,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="dev/opencollab/paletter/Paletter.html#itemType(java.lang.String,dev.opencollab.paletter.Lookup)" class="member-name-link">itemType(String, Lookup)</a> - Method in class dev.opencollab.paletter.<a href="dev/opencollab/paletter/Paletter.html" title="class in dev.opencollab.paletter">Paletter</a></dt>
 <dd>
 <div class="block">Finds the key of a vanilla item type in the newest data this instance serves, as
- <code>vanilla(latest()).itemType(identifier, lookup)</code>.</div>
+ <code>vanilla(newest()).itemType(identifier, lookup)</code>.</div>
 </dd>
 <dt><a href="dev/opencollab/paletter/Fallbacks.Builder.html#itemType(java.lang.String,dev.opencollab.paletter.item.ItemFallback)" class="member-name-link">itemType(String, ItemFallback)</a> - Method in class dev.opencollab.paletter.<a href="dev/opencollab/paletter/Fallbacks.Builder.html" title="class in dev.opencollab.paletter">Fallbacks.Builder</a></dt>
 <dd>
@@ -13531,6 +13635,14 @@ loadScripts(document, 'script');</script>
 <dt><a href="dev/opencollab/paletter/vanilla/BedrockItems.html#JUKEBOX" class="member-name-link">JUKEBOX</a> - Static variable in class dev.opencollab.paletter.vanilla.<a href="dev/opencollab/paletter/vanilla/BedrockItems.html" title="class in dev.opencollab.paletter.vanilla">BedrockItems</a></dt>
 <dd>
 <div class="block"><code>minecraft:jukebox</code>.</div>
+</dd>
+<dt><a href="dev/opencollab/paletter/block/component/JukeboxPlaylistSource.html" class="type-name-link" title="class in dev.opencollab.paletter.block.component">JukeboxPlaylistSource</a> - Class in <a href="dev/opencollab/paletter/block/component/package-summary.html">dev.opencollab.paletter.block.component</a></dt>
+<dd>
+<div class="block">(bds-schema 26.70) BDS has this component in its schema; the creator docs do not list it.</div>
+</dd>
+<dt><a href="dev/opencollab/paletter/block/component/JukeboxPlaylistSource.Builder.html" class="type-name-link" title="class in dev.opencollab.paletter.block.component">JukeboxPlaylistSource.Builder</a> - Class in <a href="dev/opencollab/paletter/block/component/package-summary.html">dev.opencollab.paletter.block.component</a></dt>
+<dd>
+<div class="block">Builds <a href="dev/opencollab/paletter/block/component/JukeboxPlaylistSource.html" title="class in dev.opencollab.paletter.block.component"><code>JukeboxPlaylistSource</code></a>: defaults applied, required fields and ranges checked by <a href="dev/opencollab/paletter/block/component/JukeboxPlaylistSource.Builder.html#build()"><code>JukeboxPlaylistSource.Builder.build()</code></a>.</div>
 </dd>
 <dt><a href="dev/opencollab/paletter/vanilla/BedrockItems.html#JUNGLE_BOAT" class="member-name-link">JUNGLE_BOAT</a> - Static variable in class dev.opencollab.paletter.vanilla.<a href="dev/opencollab/paletter/vanilla/BedrockItems.html" title="class in dev.opencollab.paletter.vanilla">BedrockItems</a></dt>
 <dd>
@@ -13982,10 +14094,6 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block"><code>largesmoke</code></div>
 </dd>
-<dt><a href="dev/opencollab/paletter/Paletter.html#latest()" class="member-name-link">latest()</a> - Method in class dev.opencollab.paletter.<a href="dev/opencollab/paletter/Paletter.html" title="class in dev.opencollab.paletter">Paletter</a></dt>
-<dd>
-<div class="block">Returns the newest data version this instance serves.</div>
-</dd>
 <dt><a href="dev/opencollab/paletter/item/component/ThrowableItem.html#launchPowerScale()" class="member-name-link">launchPowerScale()</a> - Method in class dev.opencollab.paletter.item.component.<a href="dev/opencollab/paletter/item/component/ThrowableItem.html" title="class in dev.opencollab.paletter.item.component">ThrowableItem</a></dt>
 <dd>
 <div class="block">The scale at which the power of the throw increases.</div>
@@ -14133,6 +14241,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="dev/opencollab/paletter/vanilla/state/LeverDirection.html" class="type-name-link" title="enum class in dev.opencollab.paletter.vanilla.state">LeverDirection</a> - Enum Class in <a href="dev/opencollab/paletter/vanilla/state/package-summary.html">dev.opencollab.paletter.vanilla.state</a></dt>
 <dd>
 <div class="block">Values of <code>lever_direction</code>.</div>
+</dd>
+<dt><a href="dev/opencollab/paletter/behaviour/BehaviourGroup.html#LIGHT" class="member-name-link">LIGHT</a> - Enum constant in enum class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/BehaviourGroup.html" title="enum class in dev.opencollab.paletter.behaviour">BehaviourGroup</a></dt>
+<dd>
+<div class="block">The light blocks emit, dampen and let through.</div>
 </dd>
 <dt><a href="dev/opencollab/paletter/vanilla/BedrockItems.html#LIGHT_BLOCK" class="member-name-link">LIGHT_BLOCK</a> - Static variable in class dev.opencollab.paletter.vanilla.<a href="dev/opencollab/paletter/vanilla/BedrockItems.html" title="class in dev.opencollab.paletter.vanilla">BedrockItems</a></dt>
 <dd>
@@ -15451,6 +15563,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block"><code>minecraft:mangrove_wood</code>.</div>
 </dd>
+<dt><a href="dev/opencollab/paletter/behaviour/BehaviourGroup.html#MAP" class="member-name-link">MAP</a> - Enum constant in enum class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/BehaviourGroup.html" title="enum class in dev.opencollab.paletter.behaviour">BehaviourGroup</a></dt>
+<dd>
+<div class="block">The map colour of block states and its biome tint.</div>
+</dd>
 <dt><a href="dev/opencollab/paletter/behaviour/BlockBehaviour.html#MAP_COLOR" class="member-name-link">MAP_COLOR</a> - Static variable in class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/BlockBehaviour.html" title="class in dev.opencollab.paletter.behaviour">BlockBehaviour</a></dt>
 <dd>
 <div class="block">The base map colour as <code>0xRRGGBBAA</code>, before any biome tint (<a href="dev/opencollab/paletter/behaviour/BlockBehaviour.html#TINT_METHOD"><code>BlockBehaviour.TINT_METHOD</code></a>); the tinted colour depends on the biome and is no property of the state.</div>
@@ -15531,6 +15647,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">A value of an add-on JSON string: a constant per documented value, <a href="dev/opencollab/paletter/block/component/MaterialInstances.RenderMethod.html#of(java.lang.String)"><code>MaterialInstances.RenderMethod.of(java.lang.String)</code></a> for any other.</div>
 </dd>
+<dt><a href="dev/opencollab/paletter/block/component/CollisionBox.Entry.html#max()" class="member-name-link">max()</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/CollisionBox.Entry.html" title="class in dev.opencollab.paletter.block.component">CollisionBox.Entry</a></dt>
+<dd>
+<div class="block">Maximum position of the bounds of the collision box.</div>
+</dd>
 <dt><a href="dev/opencollab/paletter/block/component/RandomOffset.Range.html#max()" class="member-name-link">max()</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/RandomOffset.Range.html" title="class in dev.opencollab.paletter.block.component">RandomOffset.Range</a></dt>
 <dd>
 <div class="block">Add-on JSON <code>max</code>.</div>
@@ -15579,7 +15699,15 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Sets <code>max</code>.</div>
 </dd>
+<dt><a href="dev/opencollab/paletter/block/component/CollisionBox.Entry.Builder.html#max(float,float,float)" class="member-name-link">max(float, float, float)</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/CollisionBox.Entry.Builder.html" title="class in dev.opencollab.paletter.block.component">CollisionBox.Entry.Builder</a></dt>
+<dd>
+<div class="block">Sets <code>max</code>.</div>
+</dd>
 <dt><a href="dev/opencollab/paletter/item/component/Durability.DamageChance.Builder.html#max(int)" class="member-name-link">max(int)</a> - Method in class dev.opencollab.paletter.item.component.<a href="dev/opencollab/paletter/item/component/Durability.DamageChance.Builder.html" title="class in dev.opencollab.paletter.item.component">Durability.DamageChance.Builder</a></dt>
+<dd>
+<div class="block">Sets <code>max</code>.</div>
+</dd>
+<dt><a href="dev/opencollab/paletter/block/component/CollisionBox.Entry.Builder.html#max(org.cloudburstmc.math.vector.Vector3f)" class="member-name-link">max(Vector3f)</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/CollisionBox.Entry.Builder.html" title="class in dev.opencollab.paletter.block.component">CollisionBox.Entry.Builder</a></dt>
 <dd>
 <div class="block">Sets <code>max</code>.</div>
 </dd>
@@ -15764,6 +15892,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block"><code>minecraft:milk_bucket</code>.</div>
 </dd>
+<dt><a href="dev/opencollab/paletter/block/component/CollisionBox.Entry.html#min()" class="member-name-link">min()</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/CollisionBox.Entry.html" title="class in dev.opencollab.paletter.block.component">CollisionBox.Entry</a></dt>
+<dd>
+<div class="block">Minimal position of the bounds of the collision box.</div>
+</dd>
 <dt><a href="dev/opencollab/paletter/block/component/RandomOffset.Range.html#min()" class="member-name-link">min()</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/RandomOffset.Range.html" title="class in dev.opencollab.paletter.block.component">RandomOffset.Range</a></dt>
 <dd>
 <div class="block">Add-on JSON <code>min</code>.</div>
@@ -15812,7 +15944,15 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Sets <code>min</code>.</div>
 </dd>
+<dt><a href="dev/opencollab/paletter/block/component/CollisionBox.Entry.Builder.html#min(float,float,float)" class="member-name-link">min(float, float, float)</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/CollisionBox.Entry.Builder.html" title="class in dev.opencollab.paletter.block.component">CollisionBox.Entry.Builder</a></dt>
+<dd>
+<div class="block">Sets <code>min</code>.</div>
+</dd>
 <dt><a href="dev/opencollab/paletter/item/component/Durability.DamageChance.Builder.html#min(int)" class="member-name-link">min(int)</a> - Method in class dev.opencollab.paletter.item.component.<a href="dev/opencollab/paletter/item/component/Durability.DamageChance.Builder.html" title="class in dev.opencollab.paletter.item.component">Durability.DamageChance.Builder</a></dt>
+<dd>
+<div class="block">Sets <code>min</code>.</div>
+</dd>
+<dt><a href="dev/opencollab/paletter/block/component/CollisionBox.Entry.Builder.html#min(org.cloudburstmc.math.vector.Vector3f)" class="member-name-link">min(Vector3f)</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/CollisionBox.Entry.Builder.html" title="class in dev.opencollab.paletter.block.component">CollisionBox.Entry.Builder</a></dt>
 <dd>
 <div class="block">Sets <code>min</code>.</div>
 </dd>
@@ -15860,6 +16000,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Sets <code>minimum_critical_power</code>.</div>
 </dd>
+<dt><a href="dev/opencollab/paletter/behaviour/BehaviourGroup.html#MINING" class="member-name-link">MINING</a> - Enum constant in enum class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/BehaviourGroup.html" title="enum class in dev.opencollab.paletter.behaviour">BehaviourGroup</a></dt>
+<dd>
+<div class="block">Breaking blocks: destroy time, explosion resistance and whether the correct tool is needed for drops.</div>
+</dd>
 <dt><a href="dev/opencollab/paletter/item/component/MiningSpeed.html" class="type-name-link" title="class in dev.opencollab.paletter.item.component">MiningSpeed</a> - Class in <a href="dev/opencollab/paletter/item/component/package-summary.html">dev.opencollab.paletter.item.component</a></dt>
 <dd>
 <div class="block"><code>item_properties.mining_speed</code>: a wire-only float Bedrock Dedicated Server always sends (default 1.0) but add-on
@@ -15906,6 +16050,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="dev/opencollab/paletter/behaviour/BlockShape.Box.html#minZ()" class="member-name-link">minZ()</a> - Method in record class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/BlockShape.Box.html" title="class in dev.opencollab.paletter.behaviour">BlockShape.Box</a></dt>
 <dd>
 <div class="block">Returns the value of the <a href="./dev/opencollab/paletter/behaviour/BlockShape.Box.html#param-minZ"><code>minZ</code></a> record component.</div>
+</dd>
+<dt><a href="dev/opencollab/paletter/behaviour/BehaviourGroup.html#MISC" class="member-name-link">MISC</a> - Enum constant in enum class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/BehaviourGroup.html" title="enum class in dev.opencollab.paletter.behaviour">BehaviourGroup</a></dt>
+<dd>
+<div class="block">Everything else: fire, pistons, snow and rain, vibrations and composting.</div>
 </dd>
 <dt><a href="dev/opencollab/paletter/ResolutionKind.html#MISSING" class="member-name-link">MISSING</a> - Enum constant in enum class dev.opencollab.paletter.<a href="dev/opencollab/paletter/ResolutionKind.html" title="enum class in dev.opencollab.paletter">ResolutionKind</a></dt>
 <dd>
@@ -16083,6 +16231,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="dev/opencollab/paletter/creative/CreativeEditor.html#move(dev.opencollab.paletter.creative.ItemMatcher)" class="member-name-link">move(ItemMatcher)</a> - Method in class dev.opencollab.paletter.creative.<a href="dev/opencollab/paletter/creative/CreativeEditor.html" title="class in dev.opencollab.paletter.creative">CreativeEditor</a></dt>
 <dd>
 <div class="block">Starts moving all stacks matching a matcher.</div>
+</dd>
+<dt><a href="dev/opencollab/paletter/behaviour/BehaviourGroup.html#MOVEMENT" class="member-name-link">MOVEMENT</a> - Enum constant in enum class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/BehaviourGroup.html" title="enum class in dev.opencollab.paletter.behaviour">BehaviourGroup</a></dt>
+<dd>
+<div class="block">How entities and liquids move through blocks: friction, solidity, climbing and the water flags.</div>
 </dd>
 <dt><a href="dev/opencollab/paletter/behaviour/BlockBehaviour.html#MOVEMENT_TYPE" class="member-name-link">MOVEMENT_TYPE</a> - Static variable in class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/BlockBehaviour.html" title="class in dev.opencollab.paletter.behaviour">BlockBehaviour</a></dt>
 <dd>
@@ -16375,6 +16527,8 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="dev/opencollab/paletter/block/component/ChestObstruction.html#name()" class="member-name-link">name()</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/ChestObstruction.html" title="class in dev.opencollab.paletter.block.component">ChestObstruction</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="dev/opencollab/paletter/block/component/Climbable.html#name()" class="member-name-link">name()</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/Climbable.html" title="class in dev.opencollab.paletter.block.component">Climbable</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="dev/opencollab/paletter/block/component/CollisionBox.html#name()" class="member-name-link">name()</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/CollisionBox.html" title="class in dev.opencollab.paletter.block.component">CollisionBox</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="dev/opencollab/paletter/block/component/Connection.html#name()" class="member-name-link">name()</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/Connection.html" title="class in dev.opencollab.paletter.block.component">Connection</a></dt>
@@ -16410,6 +16564,8 @@ loadScripts(document, 'script');</script>
 <dt><a href="dev/opencollab/paletter/block/component/InstrumentSound.html#name()" class="member-name-link">name()</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/InstrumentSound.html" title="class in dev.opencollab.paletter.block.component">InstrumentSound</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="dev/opencollab/paletter/block/component/ItemVisual.html#name()" class="member-name-link">name()</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/ItemVisual.html" title="class in dev.opencollab.paletter.block.component">ItemVisual</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="dev/opencollab/paletter/block/component/JukeboxPlaylistSource.html#name()" class="member-name-link">name()</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/JukeboxPlaylistSource.html" title="class in dev.opencollab.paletter.block.component">JukeboxPlaylistSource</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="dev/opencollab/paletter/block/component/Leashable.html#name()" class="member-name-link">name()</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/Leashable.html" title="class in dev.opencollab.paletter.block.component">Leashable</a></dt>
 <dd>&nbsp;</dd>
@@ -16497,6 +16653,8 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Add-on JSON <code>name</code>.</div>
 </dd>
+<dt><a href="dev/opencollab/paletter/item/component/BlockPlacerIcon.html#name()" class="member-name-link">name()</a> - Method in class dev.opencollab.paletter.item.component.<a href="dev/opencollab/paletter/item/component/BlockPlacerIcon.html" title="class in dev.opencollab.paletter.item.component">BlockPlacerIcon</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="dev/opencollab/paletter/item/component/BundleInteraction.html#name()" class="member-name-link">name()</a> - Method in class dev.opencollab.paletter.item.component.<a href="dev/opencollab/paletter/item/component/BundleInteraction.html" title="class in dev.opencollab.paletter.item.component">BundleInteraction</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="dev/opencollab/paletter/item/component/CanDestroyInCreative.html#name()" class="member-name-link">name()</a> - Method in class dev.opencollab.paletter.item.component.<a href="dev/opencollab/paletter/item/component/CanDestroyInCreative.html" title="class in dev.opencollab.paletter.item.component">CanDestroyInCreative</a></dt>
@@ -16667,6 +16825,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">The component name in add-on JSON.</div>
 </dd>
+<dt><a href="dev/opencollab/paletter/block/component/Climbable.html#NAME" class="member-name-link">NAME</a> - Static variable in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/Climbable.html" title="class in dev.opencollab.paletter.block.component">Climbable</a></dt>
+<dd>
+<div class="block">The component name in add-on JSON.</div>
+</dd>
 <dt><a href="dev/opencollab/paletter/block/component/CollisionBox.html#NAME" class="member-name-link">NAME</a> - Static variable in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/CollisionBox.html" title="class in dev.opencollab.paletter.block.component">CollisionBox</a></dt>
 <dd>
 <div class="block">The component name in add-on JSON.</div>
@@ -16733,6 +16895,10 @@ loadScripts(document, 'script');</script>
 <div class="block">The component name in add-on JSON.</div>
 </dd>
 <dt><a href="dev/opencollab/paletter/block/component/ItemVisual.html#NAME" class="member-name-link">NAME</a> - Static variable in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/ItemVisual.html" title="class in dev.opencollab.paletter.block.component">ItemVisual</a></dt>
+<dd>
+<div class="block">The component name in add-on JSON.</div>
+</dd>
+<dt><a href="dev/opencollab/paletter/block/component/JukeboxPlaylistSource.html#NAME" class="member-name-link">NAME</a> - Static variable in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/JukeboxPlaylistSource.html" title="class in dev.opencollab.paletter.block.component">JukeboxPlaylistSource</a></dt>
 <dd>
 <div class="block">The component name in add-on JSON.</div>
 </dd>
@@ -16851,6 +17017,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="dev/opencollab/paletter/item/component/BlockPlacer.html#NAME" class="member-name-link">NAME</a> - Static variable in class dev.opencollab.paletter.item.component.<a href="dev/opencollab/paletter/item/component/BlockPlacer.html" title="class in dev.opencollab.paletter.item.component">BlockPlacer</a></dt>
 <dd>
 <div class="block">The component name in add-on JSON.</div>
+</dd>
+<dt><a href="dev/opencollab/paletter/item/component/BlockPlacerIcon.html#NAME" class="member-name-link">NAME</a> - Static variable in class dev.opencollab.paletter.item.component.<a href="dev/opencollab/paletter/item/component/BlockPlacerIcon.html" title="class in dev.opencollab.paletter.item.component">BlockPlacerIcon</a></dt>
+<dd>
+<div class="block">The wire path (there is no add-on JSON name).</div>
 </dd>
 <dt><a href="dev/opencollab/paletter/item/component/BundleInteraction.html#NAME" class="member-name-link">NAME</a> - Static variable in class dev.opencollab.paletter.item.component.<a href="dev/opencollab/paletter/item/component/BundleInteraction.html" title="class in dev.opencollab.paletter.item.component">BundleInteraction</a></dt>
 <dd>
@@ -17304,6 +17474,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="dev/opencollab/paletter/PaletteReport.html#NEWER_PROTOCOL" class="member-name-link">NEWER_PROTOCOL</a> - Static variable in class dev.opencollab.paletter.<a href="dev/opencollab/paletter/PaletteReport.html" title="class in dev.opencollab.paletter">PaletteReport</a></dt>
 <dd>
 <div class="block"><a href="dev/opencollab/paletter/PaletteReport.Entry.html#code()"><code>PaletteReport.Entry.code()</code></a>: the palette is served for a protocol newer than the newest data.</div>
+</dd>
+<dt><a href="dev/opencollab/paletter/Paletter.html#newest()" class="member-name-link">newest()</a> - Method in class dev.opencollab.paletter.<a href="dev/opencollab/paletter/Paletter.html" title="class in dev.opencollab.paletter">Paletter</a></dt>
+<dd>
+<div class="block">Returns the newest data version this instance serves.</div>
 </dd>
 <dt><a href="dev/opencollab/paletter/vanilla/BedrockPotionTypes.html#NIGHTVISION" class="member-name-link">NIGHTVISION</a> - Static variable in class dev.opencollab.paletter.vanilla.<a href="dev/opencollab/paletter/vanilla/BedrockPotionTypes.html" title="class in dev.opencollab.paletter.vanilla">BedrockPotionTypes</a></dt>
 <dd>
@@ -17916,6 +18090,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block"><code>minecraft:ochre_froglight</code>.</div>
 </dd>
+<dt><a href="dev/opencollab/paletter/block/component/Climbable.html#of(boolean)" class="member-name-link">of(boolean)</a> - Static method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/Climbable.html" title="class in dev.opencollab.paletter.block.component">Climbable</a></dt>
+<dd>
+<div class="block">Creates the component with <code>can_climb</code> set.</div>
+</dd>
 <dt><a href="dev/opencollab/paletter/block/component/CollisionBox.html#of(boolean)" class="member-name-link">of(boolean)</a> - Static method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/CollisionBox.html" title="class in dev.opencollab.paletter.block.component">CollisionBox</a></dt>
 <dd>
 <div class="block">The boolean shorthand: sets <code>enabled</code>.</div>
@@ -17948,6 +18126,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="dev/opencollab/paletter/item/component/AllowOffHand.html#of(boolean)" class="member-name-link">of(boolean)</a> - Static method in class dev.opencollab.paletter.item.component.<a href="dev/opencollab/paletter/item/component/AllowOffHand.html" title="class in dev.opencollab.paletter.item.component">AllowOffHand</a></dt>
 <dd>
 <div class="block">The boolean shorthand: sets <code>value</code>.</div>
+</dd>
+<dt><a href="dev/opencollab/paletter/item/component/BlockPlacerIcon.html#of(boolean)" class="member-name-link">of(boolean)</a> - Static method in class dev.opencollab.paletter.item.component.<a href="dev/opencollab/paletter/item/component/BlockPlacerIcon.html" title="class in dev.opencollab.paletter.item.component">BlockPlacerIcon</a></dt>
+<dd>
+<div class="block">Creates the component.</div>
 </dd>
 <dt><a href="dev/opencollab/paletter/item/component/CanDestroyInCreative.html#of(boolean)" class="member-name-link">of(boolean)</a> - Static method in class dev.opencollab.paletter.item.component.<a href="dev/opencollab/paletter/item/component/CanDestroyInCreative.html" title="class in dev.opencollab.paletter.item.component">CanDestroyInCreative</a></dt>
 <dd>
@@ -18017,10 +18199,6 @@ loadScripts(document, 'script');</script>
 <dt><a href="dev/opencollab/paletter/behaviour/BlockShape.html#of(float...)" class="member-name-link">of(float...)</a> - Static method in record class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/BlockShape.html" title="class in dev.opencollab.paletter.behaviour">BlockShape</a></dt>
 <dd>
 <div class="block">Creates a shape from raw coordinates.</div>
-</dd>
-<dt><a href="dev/opencollab/paletter/Vec3.html#of(float,float,float)" class="member-name-link">of(float, float, float)</a> - Static method in record class dev.opencollab.paletter.<a href="dev/opencollab/paletter/Vec3.html" title="class in dev.opencollab.paletter">Vec3</a></dt>
-<dd>
-<div class="block">Creates a vector.</div>
 </dd>
 <dt><a href="dev/opencollab/paletter/block/component/BlockLightAbsorption.html#of(int)" class="member-name-link">of(int)</a> - Static method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/BlockLightAbsorption.html" title="class in dev.opencollab.paletter.block.component">BlockLightAbsorption</a></dt>
 <dd>
@@ -18192,6 +18370,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="dev/opencollab/paletter/block/component/ChestObstruction.ObstructionRule.html#of(java.lang.String)" class="member-name-link">of(String)</a> - Static method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/ChestObstruction.ObstructionRule.html" title="class in dev.opencollab.paletter.block.component">ChestObstruction.ObstructionRule</a></dt>
 <dd>
 <div class="block">Returns the value of an add-on JSON string: the constant of a documented value, else a new value.</div>
+</dd>
+<dt><a href="dev/opencollab/paletter/block/component/CollisionBox.html#of(java.lang.String)" class="member-name-link">of(String)</a> - Static method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/CollisionBox.html" title="class in dev.opencollab.paletter.block.component">CollisionBox</a></dt>
+<dd>
+<div class="block">The string shorthand: sets <code>shape</code>.</div>
 </dd>
 <dt><a href="dev/opencollab/paletter/block/component/Connection.EnabledStates.html#of(java.lang.String)" class="member-name-link">of(String)</a> - Static method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/Connection.EnabledStates.html" title="class in dev.opencollab.paletter.block.component">Connection.EnabledStates</a></dt>
 <dd>
@@ -18441,6 +18623,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Sets the off hand.</div>
 </dd>
+<dt><a href="dev/opencollab/paletter/vanilla/BedrockExperiments.html#OFFHAND_PARITY" class="member-name-link">OFFHAND_PARITY</a> - Static variable in class dev.opencollab.paletter.vanilla.<a href="dev/opencollab/paletter/vanilla/BedrockExperiments.html" title="class in dev.opencollab.paletter.vanilla">BedrockExperiments</a></dt>
+<dd>
+<div class="block"><code>offhand_parity</code>: Off-hand Parity.</div>
+</dd>
 <dt><a href="dev/opencollab/paletter/block/component/Leashable.html#offset()" class="member-name-link">offset()</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/Leashable.html" title="class in dev.opencollab.paletter.block.component">Leashable</a></dt>
 <dd>
 <div class="block">(bds-schema 26.70) BDS accepts this key; the creator docs do not list it.</div>
@@ -18449,7 +18635,7 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Sets <code>offset</code>.</div>
 </dd>
-<dt><a href="dev/opencollab/paletter/block/component/Leashable.Builder.html#offset(dev.opencollab.paletter.Vec3)" class="member-name-link">offset(Vec3)</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/Leashable.Builder.html" title="class in dev.opencollab.paletter.block.component">Leashable.Builder</a></dt>
+<dt><a href="dev/opencollab/paletter/block/component/Leashable.Builder.html#offset(org.cloudburstmc.math.vector.Vector3f)" class="member-name-link">offset(Vector3f)</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/Leashable.Builder.html" title="class in dev.opencollab.paletter.block.component">Leashable.Builder</a></dt>
 <dd>
 <div class="block">Sets <code>offset</code>.</div>
 </dd>
@@ -18468,6 +18654,11 @@ loadScripts(document, 'script');</script>
 <dt><a href="dev/opencollab/paletter/vanilla/state/TurtleEggCount.html#ONE_EGG" class="member-name-link">ONE_EGG</a> - Enum constant in enum class dev.opencollab.paletter.vanilla.state.<a href="dev/opencollab/paletter/vanilla/state/TurtleEggCount.html" title="enum class in dev.opencollab.paletter.vanilla.state">TurtleEggCount</a></dt>
 <dd>
 <div class="block"><code>one_egg</code></div>
+</dd>
+<dt><a href="dev/opencollab/paletter/Paletter.Builder.html#onInvalidContent(java.util.function.Consumer)" class="member-name-link">onInvalidContent(Consumer&lt;PaletteException&gt;)</a> - Method in class dev.opencollab.paletter.<a href="dev/opencollab/paletter/Paletter.Builder.html" title="class in dev.opencollab.paletter">Paletter.Builder</a></dt>
+<dd>
+<div class="block">Drops the custom items and blocks of the <a href="dev/opencollab/paletter/Paletter.Builder.html#layer(dev.opencollab.paletter.PaletteLayer)"><code>layers</code></a> that cannot be compiled, instead of
+ failing <a href="dev/opencollab/paletter/Paletter.Builder.html#build()"><code>Paletter.Builder.build()</code></a> at the first one.</div>
 </dd>
 <dt><a href="dev/opencollab/paletter/block/component/LiquidDetection.DetectionRules.html#onLiquidTouches()" class="member-name-link">onLiquidTouches()</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/LiquidDetection.DetectionRules.html" title="class in dev.opencollab.paletter.block.component">LiquidDetection.DetectionRules</a></dt>
 <dd>
@@ -18717,11 +18908,11 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Sets <code>origin</code>.</div>
 </dd>
-<dt><a href="dev/opencollab/paletter/block/component/CollisionBox.Entry.Builder.html#origin(dev.opencollab.paletter.Vec3)" class="member-name-link">origin(Vec3)</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/CollisionBox.Entry.Builder.html" title="class in dev.opencollab.paletter.block.component">CollisionBox.Entry.Builder</a></dt>
+<dt><a href="dev/opencollab/paletter/block/component/SelectionBox.Builder.html#origin(org.cloudburstmc.math.vector.Vector3f)" class="member-name-link">origin(Vector3f)</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/SelectionBox.Builder.html" title="class in dev.opencollab.paletter.block.component">SelectionBox.Builder</a></dt>
 <dd>
 <div class="block">Sets <code>origin</code>.</div>
 </dd>
-<dt><a href="dev/opencollab/paletter/block/component/SelectionBox.Builder.html#origin(dev.opencollab.paletter.Vec3)" class="member-name-link">origin(Vec3)</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/SelectionBox.Builder.html" title="class in dev.opencollab.paletter.block.component">SelectionBox.Builder</a></dt>
+<dt><a href="dev/opencollab/paletter/block/component/CollisionBox.Entry.Builder.html#origin(org.cloudburstmc.math.vector.Vector3f)" class="member-name-link">origin(Vector3f)</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/CollisionBox.Entry.Builder.html" title="class in dev.opencollab.paletter.block.component">CollisionBox.Entry.Builder</a></dt>
 <dd>
 <div class="block">Sets <code>origin</code>.</div>
 </dd>
@@ -19206,18 +19397,6 @@ loadScripts(document, 'script');</script>
  hash collision, a callback that throws), or data of the data source that cannot be (no vanilla voxel shapes for a
  version).</div>
 </dd>
-<dt><a href="dev/opencollab/paletter/PaletteException.html#%3Cinit%3E(java.lang.String)" class="member-name-link">PaletteException(String)</a> - Constructor for exception class dev.opencollab.paletter.<a href="dev/opencollab/paletter/PaletteException.html" title="class in dev.opencollab.paletter">PaletteException</a></dt>
-<dd>
-<div class="block">Creates the exception.</div>
-</dd>
-<dt><a href="dev/opencollab/paletter/PaletteException.html#%3Cinit%3E(java.lang.String,dev.opencollab.paletter.data.DataVersion,java.lang.String,java.lang.String,java.lang.Throwable)" class="member-name-link">PaletteException(String, DataVersion, String, String, Throwable)</a> - Constructor for exception class dev.opencollab.paletter.<a href="dev/opencollab/paletter/PaletteException.html" title="class in dev.opencollab.paletter">PaletteException</a></dt>
-<dd>
-<div class="block">Creates the exception with the version and place of the problem and a cause.</div>
-</dd>
-<dt><a href="dev/opencollab/paletter/PaletteException.html#%3Cinit%3E(java.lang.String,java.lang.String,java.lang.String,java.lang.Throwable)" class="member-name-link">PaletteException(String, String, String, Throwable)</a> - Constructor for exception class dev.opencollab.paletter.<a href="dev/opencollab/paletter/PaletteException.html" title="class in dev.opencollab.paletter">PaletteException</a></dt>
-<dd>
-<div class="block">Creates the exception with the place of the problem and a cause.</div>
-</dd>
 <dt><a href="dev/opencollab/paletter/PaletteLayer.html" class="type-name-link" title="class in dev.opencollab.paletter">PaletteLayer</a> - Class in <a href="dev/opencollab/paletter/package-summary.html">dev.opencollab.paletter</a></dt>
 <dd>
 <div class="block">A patch on top of a palette: custom items and blocks, changes to vanilla items, creative inventory edits,
@@ -19318,7 +19497,7 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="dev/opencollab/paletter/block/CustomBlock.Builder.html#permutation(java.lang.String,dev.opencollab.paletter.block.component.BlockComponent,dev.opencollab.paletter.block.component.BlockComponent...)" class="member-name-link">permutation(String, BlockComponent, BlockComponent...)</a> - Method in class dev.opencollab.paletter.block.<a href="dev/opencollab/paletter/block/CustomBlock.Builder.html" title="class in dev.opencollab.paletter.block">CustomBlock.Builder</a></dt>
 <dd>
-<div class="block">Adds a permutation: components applied when a Molang condition on the state holds.</div>
+<div class="block">Adds a permutation: components applied when a Molang condition on the state holds (block tags too, see <a href="dev/opencollab/paletter/block/CustomBlock.Permutation.html" title="class in dev.opencollab.paletter.block"><code>CustomBlock.Permutation</code></a>).</div>
 </dd>
 <dt><a href="dev/opencollab/paletter/block/CustomBlock.html#permutations()" class="member-name-link">permutations()</a> - Method in class dev.opencollab.paletter.block.<a href="dev/opencollab/paletter/block/CustomBlock.html" title="class in dev.opencollab.paletter.block">CustomBlock</a></dt>
 <dd>
@@ -20415,7 +20594,7 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Returns the position offset.</div>
 </dd>
-<dt><a href="dev/opencollab/paletter/item/component/RenderOffsets.Offset.Builder.html#position(dev.opencollab.paletter.Vec3)" class="member-name-link">position(Vec3)</a> - Method in class dev.opencollab.paletter.item.component.<a href="dev/opencollab/paletter/item/component/RenderOffsets.Offset.Builder.html" title="class in dev.opencollab.paletter.item.component">RenderOffsets.Offset.Builder</a></dt>
+<dt><a href="dev/opencollab/paletter/item/component/RenderOffsets.Offset.Builder.html#position(org.cloudburstmc.math.vector.Vector3f)" class="member-name-link">position(Vector3f)</a> - Method in class dev.opencollab.paletter.item.component.<a href="dev/opencollab/paletter/item/component/RenderOffsets.Offset.Builder.html" title="class in dev.opencollab.paletter.item.component">RenderOffsets.Offset.Builder</a></dt>
 <dd>
 <div class="block">Sets the position offset.</div>
 </dd>
@@ -20712,6 +20891,11 @@ loadScripts(document, 'script');</script>
 <dt><a href="dev/opencollab/paletter/creative/CreativeCategory.html#protocol()" class="member-name-link">protocol()</a> - Method in enum class dev.opencollab.paletter.creative.<a href="dev/opencollab/paletter/creative/CreativeCategory.html" title="enum class in dev.opencollab.paletter.creative">CreativeCategory</a></dt>
 <dd>
 <div class="block">Returns the protocol enum value of the category.</div>
+</dd>
+<dt><a href="dev/opencollab/paletter/Paletter.Builder.html#protocols(int...)" class="member-name-link">protocols(int...)</a> - Method in class dev.opencollab.paletter.<a href="dev/opencollab/paletter/Paletter.Builder.html" title="class in dev.opencollab.paletter">Paletter.Builder</a></dt>
+<dd>
+<div class="block">Serves exactly the data versions these protocols need, instead of <a href="dev/opencollab/paletter/Paletter.Builder.html#versions(java.util.function.Predicate)"><code>Paletter.Builder.versions(Predicate)</code></a> (the later call
+ wins).</div>
 </dd>
 <dt><a href="dev/opencollab/paletter/data/DataVersion.html#protocolVersion()" class="member-name-link">protocolVersion()</a> - Method in class dev.opencollab.paletter.data.<a href="dev/opencollab/paletter/data/DataVersion.html" title="class in dev.opencollab.paletter.data">DataVersion</a></dt>
 <dd>
@@ -21974,6 +22158,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block"><code>respawn_anchor_charge</code>: 0 to 4.</div>
 </dd>
+<dt><a href="dev/opencollab/paletter/data/ExperimentStatuses.html#retired()" class="member-name-link">retired()</a> - Method in class dev.opencollab.paletter.data.<a href="dev/opencollab/paletter/data/ExperimentStatuses.html" title="class in dev.opencollab.paletter.data">ExperimentStatuses</a></dt>
+<dd>
+<div class="block">The toggles BDS still accepts but that do nothing in this version.</div>
+</dd>
 <dt><a href="dev/opencollab/paletter/block/component/MapColor.html#rgb()" class="member-name-link">rgb()</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/MapColor.html" title="class in dev.opencollab.paletter.block.component">MapColor</a></dt>
 <dd>
 <div class="block">The entries of the component (add-on JSON: the component's value is this list).</div>
@@ -22014,11 +22202,11 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Sets <code>rotation</code>.</div>
 </dd>
-<dt><a href="dev/opencollab/paletter/block/component/Transformation.Builder.html#rotation(dev.opencollab.paletter.Vec3)" class="member-name-link">rotation(Vec3)</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/Transformation.Builder.html" title="class in dev.opencollab.paletter.block.component">Transformation.Builder</a></dt>
+<dt><a href="dev/opencollab/paletter/block/component/Transformation.Builder.html#rotation(org.cloudburstmc.math.vector.Vector3f)" class="member-name-link">rotation(Vector3f)</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/Transformation.Builder.html" title="class in dev.opencollab.paletter.block.component">Transformation.Builder</a></dt>
 <dd>
 <div class="block">Sets <code>rotation</code>.</div>
 </dd>
-<dt><a href="dev/opencollab/paletter/item/component/RenderOffsets.Offset.Builder.html#rotation(dev.opencollab.paletter.Vec3)" class="member-name-link">rotation(Vec3)</a> - Method in class dev.opencollab.paletter.item.component.<a href="dev/opencollab/paletter/item/component/RenderOffsets.Offset.Builder.html" title="class in dev.opencollab.paletter.item.component">RenderOffsets.Offset.Builder</a></dt>
+<dt><a href="dev/opencollab/paletter/item/component/RenderOffsets.Offset.Builder.html#rotation(org.cloudburstmc.math.vector.Vector3f)" class="member-name-link">rotation(Vector3f)</a> - Method in class dev.opencollab.paletter.item.component.<a href="dev/opencollab/paletter/item/component/RenderOffsets.Offset.Builder.html" title="class in dev.opencollab.paletter.item.component">RenderOffsets.Offset.Builder</a></dt>
 <dd>
 <div class="block">Sets the rotation.</div>
 </dd>
@@ -22034,7 +22222,7 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Sets <code>rotation_pivot</code>.</div>
 </dd>
-<dt><a href="dev/opencollab/paletter/block/component/Transformation.Builder.html#rotationPivot(dev.opencollab.paletter.Vec3)" class="member-name-link">rotationPivot(Vec3)</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/Transformation.Builder.html" title="class in dev.opencollab.paletter.block.component">Transformation.Builder</a></dt>
+<dt><a href="dev/opencollab/paletter/block/component/Transformation.Builder.html#rotationPivot(org.cloudburstmc.math.vector.Vector3f)" class="member-name-link">rotationPivot(Vector3f)</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/Transformation.Builder.html" title="class in dev.opencollab.paletter.block.component">Transformation.Builder</a></dt>
 <dd>
 <div class="block">Sets <code>rotation_pivot</code>.</div>
 </dd>
@@ -22180,11 +22368,11 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Creates an offset that only scales.</div>
 </dd>
-<dt><a href="dev/opencollab/paletter/block/component/Transformation.Builder.html#scale(dev.opencollab.paletter.Vec3)" class="member-name-link">scale(Vec3)</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/Transformation.Builder.html" title="class in dev.opencollab.paletter.block.component">Transformation.Builder</a></dt>
+<dt><a href="dev/opencollab/paletter/block/component/Transformation.Builder.html#scale(org.cloudburstmc.math.vector.Vector3f)" class="member-name-link">scale(Vector3f)</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/Transformation.Builder.html" title="class in dev.opencollab.paletter.block.component">Transformation.Builder</a></dt>
 <dd>
 <div class="block">Sets <code>scale</code>.</div>
 </dd>
-<dt><a href="dev/opencollab/paletter/item/component/RenderOffsets.Offset.Builder.html#scale(dev.opencollab.paletter.Vec3)" class="member-name-link">scale(Vec3)</a> - Method in class dev.opencollab.paletter.item.component.<a href="dev/opencollab/paletter/item/component/RenderOffsets.Offset.Builder.html" title="class in dev.opencollab.paletter.item.component">RenderOffsets.Offset.Builder</a></dt>
+<dt><a href="dev/opencollab/paletter/item/component/RenderOffsets.Offset.Builder.html#scale(org.cloudburstmc.math.vector.Vector3f)" class="member-name-link">scale(Vector3f)</a> - Method in class dev.opencollab.paletter.item.component.<a href="dev/opencollab/paletter/item/component/RenderOffsets.Offset.Builder.html" title="class in dev.opencollab.paletter.item.component">RenderOffsets.Offset.Builder</a></dt>
 <dd>
 <div class="block">Sets the scale.</div>
 </dd>
@@ -22196,7 +22384,7 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Sets <code>scale_pivot</code>.</div>
 </dd>
-<dt><a href="dev/opencollab/paletter/block/component/Transformation.Builder.html#scalePivot(dev.opencollab.paletter.Vec3)" class="member-name-link">scalePivot(Vec3)</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/Transformation.Builder.html" title="class in dev.opencollab.paletter.block.component">Transformation.Builder</a></dt>
+<dt><a href="dev/opencollab/paletter/block/component/Transformation.Builder.html#scalePivot(org.cloudburstmc.math.vector.Vector3f)" class="member-name-link">scalePivot(Vector3f)</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/Transformation.Builder.html" title="class in dev.opencollab.paletter.block.component">Transformation.Builder</a></dt>
 <dd>
 <div class="block">Sets <code>scale_pivot</code>.</div>
 </dd>
@@ -22338,6 +22526,12 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Returns the value of the <a href="./dev/opencollab/paletter/ItemExplanation.html#param-sentAux"><code>sentAux</code></a> record component.</div>
 </dd>
+<dt><a href="dev/opencollab/paletter/Palette.html#sentExperiments()" class="member-name-link">sentExperiments()</a> - Method in class dev.opencollab.paletter.<a href="dev/opencollab/paletter/Palette.html" title="class in dev.opencollab.paletter">Palette</a></dt>
+<dd>
+<div class="block">The experiment toggles a server sends a client of this palette, in start game and in the resource pack stack
+ (<a href="dev/opencollab/paletter/Palette.html#applyTo(org.cloudburstmc.protocol.bedrock.packet.StartGamePacket)"><code>Palette.applyTo(StartGamePacket)</code></a> adds them): the toggles always on in this version, and those the Paletter enabled
+ (<a href="dev/opencollab/paletter/Paletter.Builder.html#experiments(java.lang.String...)"><code>Paletter.Builder.experiments(String...)</code></a>, <a href="dev/opencollab/paletter/Paletter.Builder.html#allExperiments()"><code>Paletter.Builder.allExperiments()</code></a>) that are current in it.</div>
+</dd>
 <dt><a href="dev/opencollab/paletter/vanilla/BedrockItems.html#SENTRY_ARMOR_TRIM_SMITHING_TEMPLATE" class="member-name-link">SENTRY_ARMOR_TRIM_SMITHING_TEMPLATE</a> - Static variable in class dev.opencollab.paletter.vanilla.<a href="dev/opencollab/paletter/vanilla/BedrockItems.html" title="class in dev.opencollab.paletter.vanilla">BedrockItems</a></dt>
 <dd>
 <div class="block"><code>minecraft:sentry_armor_trim_smithing_template</code>.</div>
@@ -22347,11 +22541,19 @@ loadScripts(document, 'script');</script>
 <div class="block">Marks a component that Bedrock Dedicated Server accepts in a pack but never sends to clients, in the protocols of the
  range.</div>
 </dd>
+<dt><a href="dev/opencollab/paletter/block/component/CollisionBox.html#shape()" class="member-name-link">shape()</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/CollisionBox.html" title="class in dev.opencollab.paletter.block.component">CollisionBox</a></dt>
+<dd>
+<div class="block">The name of a voxel shape, e.g.</div>
+</dd>
 <dt><a href="dev/opencollab/paletter/block/component/Support.html#shape()" class="member-name-link">shape()</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/Support.html" title="class in dev.opencollab.paletter.block.component">Support</a></dt>
 <dd>
 <div class="block">Required field.</div>
 </dd>
 <dt><a href="dev/opencollab/paletter/block/component/Support.Builder.html#shape(dev.opencollab.paletter.block.component.Support.Shape)" class="member-name-link">shape(Support.Shape)</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/Support.Builder.html" title="class in dev.opencollab.paletter.block.component">Support.Builder</a></dt>
+<dd>
+<div class="block">Sets <code>shape</code>.</div>
+</dd>
+<dt><a href="dev/opencollab/paletter/block/component/CollisionBox.Builder.html#shape(java.lang.String)" class="member-name-link">shape(String)</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/CollisionBox.Builder.html" title="class in dev.opencollab.paletter.block.component">CollisionBox.Builder</a></dt>
 <dd>
 <div class="block">Sets <code>shape</code>.</div>
 </dd>
@@ -22362,6 +22564,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="dev/opencollab/paletter/vanilla/BedrockItems.html#SHAPER_ARMOR_TRIM_SMITHING_TEMPLATE" class="member-name-link">SHAPER_ARMOR_TRIM_SMITHING_TEMPLATE</a> - Static variable in class dev.opencollab.paletter.vanilla.<a href="dev/opencollab/paletter/vanilla/BedrockItems.html" title="class in dev.opencollab.paletter.vanilla">BedrockItems</a></dt>
 <dd>
 <div class="block"><code>minecraft:shaper_armor_trim_smithing_template</code>.</div>
+</dd>
+<dt><a href="dev/opencollab/paletter/behaviour/BehaviourGroup.html#SHAPES" class="member-name-link">SHAPES</a> - Enum constant in enum class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/BehaviourGroup.html" title="enum class in dev.opencollab.paletter.behaviour">BehaviourGroup</a></dt>
+<dd>
+<div class="block">The collision and outline shapes of block states.</div>
 </dd>
 <dt><a href="dev/opencollab/paletter/vanilla/BedrockItems.html#SHEAF_POTTERY_SHERD" class="member-name-link">SHEAF_POTTERY_SHERD</a> - Static variable in class dev.opencollab.paletter.vanilla.<a href="dev/opencollab/paletter/vanilla/BedrockItems.html" title="class in dev.opencollab.paletter.vanilla">BedrockItems</a></dt>
 <dd>
@@ -22548,11 +22754,11 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Sets <code>size</code>.</div>
 </dd>
-<dt><a href="dev/opencollab/paletter/block/component/CollisionBox.Entry.Builder.html#size(dev.opencollab.paletter.Vec3)" class="member-name-link">size(Vec3)</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/CollisionBox.Entry.Builder.html" title="class in dev.opencollab.paletter.block.component">CollisionBox.Entry.Builder</a></dt>
+<dt><a href="dev/opencollab/paletter/block/component/SelectionBox.Builder.html#size(org.cloudburstmc.math.vector.Vector3f)" class="member-name-link">size(Vector3f)</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/SelectionBox.Builder.html" title="class in dev.opencollab.paletter.block.component">SelectionBox.Builder</a></dt>
 <dd>
 <div class="block">Sets <code>size</code>.</div>
 </dd>
-<dt><a href="dev/opencollab/paletter/block/component/SelectionBox.Builder.html#size(dev.opencollab.paletter.Vec3)" class="member-name-link">size(Vec3)</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/SelectionBox.Builder.html" title="class in dev.opencollab.paletter.block.component">SelectionBox.Builder</a></dt>
+<dt><a href="dev/opencollab/paletter/block/component/CollisionBox.Entry.Builder.html#size(org.cloudburstmc.math.vector.Vector3f)" class="member-name-link">size(Vector3f)</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/CollisionBox.Entry.Builder.html" title="class in dev.opencollab.paletter.block.component">CollisionBox.Entry.Builder</a></dt>
 <dd>
 <div class="block">Sets <code>size</code>.</div>
 </dd>
@@ -24634,6 +24840,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Creates a builder holding this value's fields, to change some of them.</div>
 </dd>
+<dt><a href="dev/opencollab/paletter/block/component/Climbable.html#toBuilder()" class="member-name-link">toBuilder()</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/Climbable.html" title="class in dev.opencollab.paletter.block.component">Climbable</a></dt>
+<dd>
+<div class="block">Creates a builder holding this value's fields, to change some of them.</div>
+</dd>
 <dt><a href="dev/opencollab/paletter/block/component/CollisionBox.Entry.html#toBuilder()" class="member-name-link">toBuilder()</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/CollisionBox.Entry.html" title="class in dev.opencollab.paletter.block.component">CollisionBox.Entry</a></dt>
 <dd>
 <div class="block">Creates a builder holding this value's fields, to change some of them.</div>
@@ -24728,6 +24938,10 @@ loadScripts(document, 'script');</script>
 <div class="block">Creates a builder holding this value's fields, to change some of them.</div>
 </dd>
 <dt><a href="dev/opencollab/paletter/block/component/ItemVisual.VisualGeometry.html#toBuilder()" class="member-name-link">toBuilder()</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/ItemVisual.VisualGeometry.html" title="class in dev.opencollab.paletter.block.component">ItemVisual.VisualGeometry</a></dt>
+<dd>
+<div class="block">Creates a builder holding this value's fields, to change some of them.</div>
+</dd>
+<dt><a href="dev/opencollab/paletter/block/component/JukeboxPlaylistSource.html#toBuilder()" class="member-name-link">toBuilder()</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/JukeboxPlaylistSource.html" title="class in dev.opencollab.paletter.block.component">JukeboxPlaylistSource</a></dt>
 <dd>
 <div class="block">Creates a builder holding this value's fields, to change some of them.</div>
 </dd>
@@ -25220,6 +25434,8 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="dev/opencollab/paletter/block/component/ChestObstruction.html#toString()" class="member-name-link">toString()</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/ChestObstruction.html" title="class in dev.opencollab.paletter.block.component">ChestObstruction</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="dev/opencollab/paletter/block/component/Climbable.html#toString()" class="member-name-link">toString()</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/Climbable.html" title="class in dev.opencollab.paletter.block.component">Climbable</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="dev/opencollab/paletter/block/component/CollisionBox.Entry.html#toString()" class="member-name-link">toString()</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/CollisionBox.Entry.html" title="class in dev.opencollab.paletter.block.component">CollisionBox.Entry</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="dev/opencollab/paletter/block/component/CollisionBox.html#toString()" class="member-name-link">toString()</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/CollisionBox.html" title="class in dev.opencollab.paletter.block.component">CollisionBox</a></dt>
@@ -25281,6 +25497,8 @@ loadScripts(document, 'script');</script>
 <dt><a href="dev/opencollab/paletter/block/component/ItemVisual.html#toString()" class="member-name-link">toString()</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/ItemVisual.html" title="class in dev.opencollab.paletter.block.component">ItemVisual</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="dev/opencollab/paletter/block/component/ItemVisual.VisualGeometry.html#toString()" class="member-name-link">toString()</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/ItemVisual.VisualGeometry.html" title="class in dev.opencollab.paletter.block.component">ItemVisual.VisualGeometry</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="dev/opencollab/paletter/block/component/JukeboxPlaylistSource.html#toString()" class="member-name-link">toString()</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/JukeboxPlaylistSource.html" title="class in dev.opencollab.paletter.block.component">JukeboxPlaylistSource</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="dev/opencollab/paletter/block/component/Leashable.html#toString()" class="member-name-link">toString()</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/Leashable.html" title="class in dev.opencollab.paletter.block.component">Leashable</a></dt>
 <dd>&nbsp;</dd>
@@ -25448,6 +25666,8 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="dev/opencollab/paletter/data/DataVersion.html#toString()" class="member-name-link">toString()</a> - Method in class dev.opencollab.paletter.data.<a href="dev/opencollab/paletter/data/DataVersion.html" title="class in dev.opencollab.paletter.data">DataVersion</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="dev/opencollab/paletter/data/ExperimentStatuses.html#toString()" class="member-name-link">toString()</a> - Method in class dev.opencollab.paletter.data.<a href="dev/opencollab/paletter/data/ExperimentStatuses.html" title="class in dev.opencollab.paletter.data">ExperimentStatuses</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="dev/opencollab/paletter/data/VerifiedBuild.html#toString()" class="member-name-link">toString()</a> - Method in record class dev.opencollab.paletter.data.<a href="dev/opencollab/paletter/data/VerifiedBuild.html" title="class in dev.opencollab.paletter.data">VerifiedBuild</a></dt>
 <dd>
 <div class="block">Returns a string representation of this record class.</div>
@@ -25459,6 +25679,8 @@ loadScripts(document, 'script');</script>
 <dt><a href="dev/opencollab/paletter/item/component/BlockPlacer.html#toString()" class="member-name-link">toString()</a> - Method in class dev.opencollab.paletter.item.component.<a href="dev/opencollab/paletter/item/component/BlockPlacer.html" title="class in dev.opencollab.paletter.item.component">BlockPlacer</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="dev/opencollab/paletter/item/component/BlockPlacer.UseOn.html#toString()" class="member-name-link">toString()</a> - Method in class dev.opencollab.paletter.item.component.<a href="dev/opencollab/paletter/item/component/BlockPlacer.UseOn.html" title="class in dev.opencollab.paletter.item.component">BlockPlacer.UseOn</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="dev/opencollab/paletter/item/component/BlockPlacerIcon.html#toString()" class="member-name-link">toString()</a> - Method in class dev.opencollab.paletter.item.component.<a href="dev/opencollab/paletter/item/component/BlockPlacerIcon.html" title="class in dev.opencollab.paletter.item.component">BlockPlacerIcon</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="dev/opencollab/paletter/item/component/BundleInteraction.html#toString()" class="member-name-link">toString()</a> - Method in class dev.opencollab.paletter.item.component.<a href="dev/opencollab/paletter/item/component/BundleInteraction.html" title="class in dev.opencollab.paletter.item.component">BundleInteraction</a></dt>
 <dd>&nbsp;</dd>
@@ -25664,10 +25886,6 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="dev/opencollab/paletter/vanilla/BedrockState.html#toString()" class="member-name-link">toString()</a> - Method in class dev.opencollab.paletter.vanilla.<a href="dev/opencollab/paletter/vanilla/BedrockState.html" title="class in dev.opencollab.paletter.vanilla">BedrockState</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="dev/opencollab/paletter/Vec3.html#toString()" class="member-name-link">toString()</a> - Method in record class dev.opencollab.paletter.<a href="dev/opencollab/paletter/Vec3.html" title="class in dev.opencollab.paletter">Vec3</a></dt>
-<dd>
-<div class="block">Returns a string representation of this record class.</div>
-</dd>
 <dt><a href="dev/opencollab/paletter/item/component/DurabilitySensor.ParticleType.html#TOTEM" class="member-name-link">TOTEM</a> - Static variable in class dev.opencollab.paletter.item.component.<a href="dev/opencollab/paletter/item/component/DurabilitySensor.ParticleType.html" title="class in dev.opencollab.paletter.item.component">DurabilitySensor.ParticleType</a></dt>
 <dd>
 <div class="block"><code>totem</code></div>
@@ -25675,10 +25893,6 @@ loadScripts(document, 'script');</script>
 <dt><a href="dev/opencollab/paletter/vanilla/BedrockItems.html#TOTEM_OF_UNDYING" class="member-name-link">TOTEM_OF_UNDYING</a> - Static variable in class dev.opencollab.paletter.vanilla.<a href="dev/opencollab/paletter/vanilla/BedrockItems.html" title="class in dev.opencollab.paletter.vanilla">BedrockItems</a></dt>
 <dd>
 <div class="block"><code>minecraft:totem_of_undying</code>.</div>
-</dd>
-<dt><a href="dev/opencollab/paletter/behaviour/ItemBehaviour.html#TOUGHNESS" class="member-name-link">TOUGHNESS</a> - Static variable in class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/ItemBehaviour.html" title="class in dev.opencollab.paletter.behaviour">ItemBehaviour</a></dt>
-<dd>
-<div class="block">BDS: <code>Item.getToughnessValue</code> (native; from third-party dumps until Paletter captures it).</div>
 </dd>
 <dt><a href="dev/opencollab/paletter/item/component/DurabilitySensor.ParticleType.html#TOWNAURA" class="member-name-link">TOWNAURA</a> - Static variable in class dev.opencollab.paletter.item.component.<a href="dev/opencollab/paletter/item/component/DurabilitySensor.ParticleType.html" title="class in dev.opencollab.paletter.item.component">DurabilitySensor.ParticleType</a></dt>
 <dd>
@@ -25729,7 +25943,7 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Sets <code>translation</code>.</div>
 </dd>
-<dt><a href="dev/opencollab/paletter/block/component/Transformation.Builder.html#translation(dev.opencollab.paletter.Vec3)" class="member-name-link">translation(Vec3)</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/Transformation.Builder.html" title="class in dev.opencollab.paletter.block.component">Transformation.Builder</a></dt>
+<dt><a href="dev/opencollab/paletter/block/component/Transformation.Builder.html#translation(org.cloudburstmc.math.vector.Vector3f)" class="member-name-link">translation(Vector3f)</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/Transformation.Builder.html" title="class in dev.opencollab.paletter.block.component">Transformation.Builder</a></dt>
 <dd>
 <div class="block">Sets <code>translation</code>.</div>
 </dd>
@@ -26904,6 +27118,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Sets <code>value</code>.</div>
 </dd>
+<dt><a href="dev/opencollab/paletter/behaviour/BehaviourGroup.html#valueOf(java.lang.String)" class="member-name-link">valueOf(String)</a> - Static method in enum class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/BehaviourGroup.html" title="enum class in dev.opencollab.paletter.behaviour">BehaviourGroup</a></dt>
+<dd>
+<div class="block">Returns the enum constant of this class with the specified name.</div>
+</dd>
 <dt><a href="dev/opencollab/paletter/behaviour/BehaviourKey.Owner.html#valueOf(java.lang.String)" class="member-name-link">valueOf(String)</a> - Static method in enum class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/BehaviourKey.Owner.html" title="enum class in dev.opencollab.paletter.behaviour">BehaviourKey.Owner</a></dt>
 <dd>
 <div class="block">Returns the enum constant of this class with the specified name.</div>
@@ -27035,6 +27253,11 @@ loadScripts(document, 'script');</script>
 <dt><a href="dev/opencollab/paletter/vanilla/state/WallConnectionType.html#valueOf(java.lang.String)" class="member-name-link">valueOf(String)</a> - Static method in enum class dev.opencollab.paletter.vanilla.state.<a href="dev/opencollab/paletter/vanilla/state/WallConnectionType.html" title="enum class in dev.opencollab.paletter.vanilla.state">WallConnectionType</a></dt>
 <dd>
 <div class="block">Returns the enum constant of this class with the specified name.</div>
+</dd>
+<dt><a href="dev/opencollab/paletter/behaviour/BehaviourGroup.html#values()" class="member-name-link">values()</a> - Static method in enum class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/BehaviourGroup.html" title="enum class in dev.opencollab.paletter.behaviour">BehaviourGroup</a></dt>
+<dd>
+<div class="block">Returns an array containing the constants of this enum class, in
+the order they are declared.</div>
 </dd>
 <dt><a href="dev/opencollab/paletter/behaviour/BehaviourKey.Owner.html#values()" class="member-name-link">values()</a> - Static method in enum class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/BehaviourKey.Owner.html" title="enum class in dev.opencollab.paletter.behaviour">BehaviourKey.Owner</a></dt>
 <dd>
@@ -27293,15 +27516,6 @@ the order they are declared.</div>
 <dt><a href="dev/opencollab/paletter/vanilla/state/VaultState.html" class="type-name-link" title="enum class in dev.opencollab.paletter.vanilla.state">VaultState</a> - Enum Class in <a href="dev/opencollab/paletter/vanilla/state/package-summary.html">dev.opencollab.paletter.vanilla.state</a></dt>
 <dd>
 <div class="block">Values of <code>vault_state</code>.</div>
-</dd>
-<dt><a href="dev/opencollab/paletter/Vec3.html" class="type-name-link" title="class in dev.opencollab.paletter">Vec3</a> - Record Class in <a href="dev/opencollab/paletter/package-summary.html">dev.opencollab.paletter</a></dt>
-<dd>
-<div class="block">An add-on JSON vector <code>[x, y, z]</code>, shared by every component field that takes one (<code>CollisionBox</code>,
- <code>SelectionBox</code>, <code>Transformation</code>, <code>Leashable</code>, <code>RenderOffsets</code>).</div>
-</dd>
-<dt><a href="dev/opencollab/paletter/Vec3.html#%3Cinit%3E(float,float,float)" class="member-name-link">Vec3(float, float, float)</a> - Constructor for record class dev.opencollab.paletter.<a href="dev/opencollab/paletter/Vec3.html" title="class in dev.opencollab.paletter">Vec3</a></dt>
-<dd>
-<div class="block">Creates an instance of a <code>Vec3</code> record class.</div>
 </dd>
 <dt><a href="dev/opencollab/paletter/vanilla/BedrockBlocks.html#VERDANT_FROGLIGHT" class="member-name-link">VERDANT_FROGLIGHT</a> - Static variable in class dev.opencollab.paletter.vanilla.<a href="dev/opencollab/paletter/vanilla/BedrockBlocks.html" title="class in dev.opencollab.paletter.vanilla">BedrockBlocks</a></dt>
 <dd>
@@ -28955,10 +29169,6 @@ the order they are declared.</div>
 <dd>
 <div class="block">X coordinate Add-on JSON <code>x</code>.</div>
 </dd>
-<dt><a href="dev/opencollab/paletter/Vec3.html#x()" class="member-name-link">x()</a> - Method in record class dev.opencollab.paletter.<a href="dev/opencollab/paletter/Vec3.html" title="class in dev.opencollab.paletter">Vec3</a></dt>
-<dd>
-<div class="block">Returns the value of the <a href="./dev/opencollab/paletter/Vec3.html#param-x"><code>x</code></a> record component.</div>
-</dd>
 <dt><a href="dev/opencollab/paletter/block/component/RandomOffset.Builder.html#x(dev.opencollab.paletter.block.component.RandomOffset.Axis)" class="member-name-link">x(RandomOffset.Axis)</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/RandomOffset.Builder.html" title="class in dev.opencollab.paletter.block.component">RandomOffset.Builder</a></dt>
 <dd>
 <div class="block">Sets <code>x</code>.</div>
@@ -29009,10 +29219,6 @@ the order they are declared.</div>
 <dt><a href="dev/opencollab/paletter/block/component/RandomOffset.html#y()" class="member-name-link">y()</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/RandomOffset.html" title="class in dev.opencollab.paletter.block.component">RandomOffset</a></dt>
 <dd>
 <div class="block">Y coordinate Add-on JSON <code>y</code>.</div>
-</dd>
-<dt><a href="dev/opencollab/paletter/Vec3.html#y()" class="member-name-link">y()</a> - Method in record class dev.opencollab.paletter.<a href="dev/opencollab/paletter/Vec3.html" title="class in dev.opencollab.paletter">Vec3</a></dt>
-<dd>
-<div class="block">Returns the value of the <a href="./dev/opencollab/paletter/Vec3.html#param-y"><code>y</code></a> record component.</div>
 </dd>
 <dt><a href="dev/opencollab/paletter/block/component/RandomOffset.Builder.html#y(dev.opencollab.paletter.block.component.RandomOffset.Axis)" class="member-name-link">y(RandomOffset.Axis)</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/RandomOffset.Builder.html" title="class in dev.opencollab.paletter.block.component">RandomOffset.Builder</a></dt>
 <dd>
@@ -29248,10 +29454,6 @@ the order they are declared.</div>
 <dt><a href="dev/opencollab/paletter/block/component/RandomOffset.html#z()" class="member-name-link">z()</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/RandomOffset.html" title="class in dev.opencollab.paletter.block.component">RandomOffset</a></dt>
 <dd>
 <div class="block">Z coordinate Add-on JSON <code>z</code>.</div>
-</dd>
-<dt><a href="dev/opencollab/paletter/Vec3.html#z()" class="member-name-link">z()</a> - Method in record class dev.opencollab.paletter.<a href="dev/opencollab/paletter/Vec3.html" title="class in dev.opencollab.paletter">Vec3</a></dt>
-<dd>
-<div class="block">Returns the value of the <a href="./dev/opencollab/paletter/Vec3.html#param-z"><code>z</code></a> record component.</div>
 </dd>
 <dt><a href="dev/opencollab/paletter/block/component/RandomOffset.Builder.html#z(dev.opencollab.paletter.block.component.RandomOffset.Axis)" class="member-name-link">z(RandomOffset.Axis)</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/RandomOffset.Builder.html" title="class in dev.opencollab.paletter.block.component">RandomOffset.Builder</a></dt>
 <dd>

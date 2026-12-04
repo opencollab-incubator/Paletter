@@ -160,7 +160,7 @@ loadScripts(document, 'script');</script>
  @NonNull <a href="Lookup.html" title="enum class in dev.opencollab.paletter">Lookup</a>&nbsp;lookup)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Finds the key of a vanilla block type in the newest data this instance serves, as
- <code>vanilla(latest()).blockType(identifier, lookup)</code>.</div>
+ <code>vanilla(newest()).blockType(identifier, lookup)</code>.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static @NonNull <a href="Paletter.Builder.html" title="class in dev.opencollab.paletter">Paletter.Builder</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#builder()" class="member-name-link">builder</a>()</code></div>
@@ -173,24 +173,36 @@ loadScripts(document, 'script');</script>
 <div class="block">Returns the shared Paletter over the data bundled in the library, with the defaults of <a href="#builder()"><code>builder()</code></a>.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static @NonNull <a href="data/DataVersion.html" title="class in dev.opencollab.paletter.data">DataVersion</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#bundledVersion(int)" class="member-name-link">bundledVersion</a><wbr>(int&nbsp;protocolVersion)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#bundledNewest()" class="member-name-link">bundledNewest</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Returns the newest release data version bundled in the library, without compiling a palette: the version the
+ generated constants are linked to.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static @NonNull <a href="data/DataVersion.html" title="class in dev.opencollab.paletter.data">DataVersion</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#bundledVersion(int)" class="member-name-link">bundledVersion</a><wbr>(int&nbsp;protocolVersion)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Finds the bundled release data version serving a protocol version, without compiling a palette.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static @NonNull <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="data/DataVersion.html" title="class in dev.opencollab.paletter.data">DataVersion</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#bundledVersions()" class="member-name-link">bundledVersions</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static @NonNull <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="data/DataVersion.html" title="class in dev.opencollab.paletter.data">DataVersion</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#bundledVersions()" class="member-name-link">bundledVersions</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Lists the release data versions bundled in the library, without compiling a palette.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="data/ExperimentStatuses.html" title="class in dev.opencollab.paletter.data">ExperimentStatuses</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#experimentStatuses(dev.opencollab.paletter.data.DataVersion)" class="member-name-link">experimentStatuses</a><wbr>(@NonNull <a href="data/DataVersion.html" title="class in dev.opencollab.paletter.data">DataVersion</a>&nbsp;version)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">The experiment toggles of a data version, as the BDS build its data was captured from reports them: the ones always
+ on, the current ones a world can enable, and the retired ones that do nothing.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="vanilla/BedrockItemType.html" title="class in dev.opencollab.paletter.vanilla">BedrockItemType</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#itemType(java.lang.String,dev.opencollab.paletter.Lookup)" class="member-name-link">itemType</a><wbr>(@NonNull <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;identifier,
  @NonNull <a href="Lookup.html" title="enum class in dev.opencollab.paletter">Lookup</a>&nbsp;lookup)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Finds the key of a vanilla item type in the newest data this instance serves, as
- <code>vanilla(latest()).itemType(identifier, lookup)</code>.</div>
+ <code>vanilla(newest()).itemType(identifier, lookup)</code>.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@NonNull <a href="data/DataVersion.html" title="class in dev.opencollab.paletter.data">DataVersion</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#latest()" class="member-name-link">latest</a>()</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#newest()" class="member-name-link">newest</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the newest data version this instance serves.</div>
 </div>
@@ -320,6 +332,20 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
+<section class="detail" id="bundledNewest()">
+<h3>bundledNewest</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">@NonNull <a href="data/DataVersion.html" title="class in dev.opencollab.paletter.data">DataVersion</a></span>&nbsp;<span class="element-name">bundledNewest</span>()</div>
+<div class="block">Returns the newest release data version bundled in the library, without compiling a palette: the version the
+ generated constants are linked to.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the last of <a href="#bundledVersions()"><code>bundledVersions()</code></a></dd>
+<dt>Since:</dt>
+<dd>1.0.0</dd>
+</dl>
+</section>
+</li>
+<li>
 <section class="detail" id="bundledVersion(int)">
 <h3>bundledVersion</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">@NonNull <a href="data/DataVersion.html" title="class in dev.opencollab.paletter.data">DataVersion</a></span>&nbsp;<span class="element-name">bundledVersion</span><wbr><span class="parameters">(int&nbsp;protocolVersion)</span></div>
@@ -350,9 +376,9 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
-<section class="detail" id="latest()">
-<h3>latest</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">@NonNull <a href="data/DataVersion.html" title="class in dev.opencollab.paletter.data">DataVersion</a></span>&nbsp;<span class="element-name">latest</span>()</div>
+<section class="detail" id="newest()">
+<h3>newest</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">@NonNull <a href="data/DataVersion.html" title="class in dev.opencollab.paletter.data">DataVersion</a></span>&nbsp;<span class="element-name">newest</span>()</div>
 <div class="block">Returns the newest data version this instance serves.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -383,6 +409,24 @@ loadScripts(document, 'script');</script>
 <li><a href="data/PaletteDataSource.html#verifiedBuilds(dev.opencollab.paletter.data.DataVersion)"><code>PaletteDataSource.verifiedBuilds(DataVersion)</code></a></li>
 </ul>
 </dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="experimentStatuses(dev.opencollab.paletter.data.DataVersion)">
+<h3>experimentStatuses</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">@Nullable <a href="data/ExperimentStatuses.html" title="class in dev.opencollab.paletter.data">ExperimentStatuses</a></span>&nbsp;<span class="element-name">experimentStatuses</span><wbr><span class="parameters">(@NonNull <a href="data/DataVersion.html" title="class in dev.opencollab.paletter.data">DataVersion</a>&nbsp;version)</span></div>
+<div class="block">The experiment toggles of a data version, as the BDS build its data was captured from reports them: the ones always
+ on, the current ones a world can enable, and the retired ones that do nothing. <a href="Palette.html#sentExperiments()"><code>Palette.sentExperiments()</code></a> is
+ what a palette of the version sends; this tells a server which toggles it may ask for
+ (<a href="Paletter.Builder.html#experiments(java.lang.String...)"><code>Paletter.Builder.experiments(String...)</code></a>) without any version logic of its own.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>version</code> - a data version of this instance's data source</dd>
+<dt>Returns:</dt>
+<dd>the statuses, or null when the data source records none for the version (every bundled version has them)</dd>
+<dt>Since:</dt>
+<dd>1.0.0</dd>
 </dl>
 </section>
 </li>
@@ -463,7 +507,7 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">@Nullable <a href="vanilla/BedrockItemType.html" title="class in dev.opencollab.paletter.vanilla">BedrockItemType</a></span>&nbsp;<span class="element-name">itemType</span><wbr><span class="parameters">(@NonNull <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;identifier,
  @NonNull <a href="Lookup.html" title="enum class in dev.opencollab.paletter">Lookup</a>&nbsp;lookup)</span></div>
 <div class="block">Finds the key of a vanilla item type in the newest data this instance serves, as
- <code>vanilla(latest()).itemType(identifier, lookup)</code>. Content of this instance's layers is not found: use the
+ <code>vanilla(newest()).itemType(identifier, lookup)</code>. Content of this instance's layers is not found: use the
  <code>type()</code> of the custom item.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -485,7 +529,7 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">@Nullable <a href="vanilla/BedrockBlockType.html" title="class in dev.opencollab.paletter.vanilla">BedrockBlockType</a></span>&nbsp;<span class="element-name">blockType</span><wbr><span class="parameters">(@NonNull <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;identifier,
  @NonNull <a href="Lookup.html" title="enum class in dev.opencollab.paletter">Lookup</a>&nbsp;lookup)</span></div>
 <div class="block">Finds the key of a vanilla block type in the newest data this instance serves, as
- <code>vanilla(latest()).blockType(identifier, lookup)</code>. Content of this instance's layers is not found: use the
+ <code>vanilla(newest()).blockType(identifier, lookup)</code>. Content of this instance's layers is not found: use the
  <code>type()</code> of the custom block.</div>
 <dl class="notes">
 <dt>Parameters:</dt>

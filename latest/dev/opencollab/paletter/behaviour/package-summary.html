@@ -89,54 +89,59 @@ loadScripts(document, 'script');</script>
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Class</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color class-summary class-summary-tab2"><a href="BehaviourKey.html" title="class in dev.opencollab.paletter.behaviour">BehaviourKey</a>&lt;T&gt;</div>
-<div class="col-last even-row-color class-summary class-summary-tab2">
+<div class="col-first even-row-color class-summary class-summary-tab3"><a href="BehaviourGroup.html" title="enum class in dev.opencollab.paletter.behaviour">BehaviourGroup</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab3">
+<div class="block">The groups of behaviour keys a <code>Paletter</code> loads: <code>Paletter.Builder#behaviour(BehaviourGroup...)</code> names them,
+ and every group by default.</div>
+</div>
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="BehaviourKey.html" title="class in dev.opencollab.paletter.behaviour">BehaviourKey</a>&lt;T&gt;</div>
+<div class="col-last odd-row-color class-summary class-summary-tab2">
 <div class="block">A typed behaviour property of blocks or items: what Bedrock Dedicated Server knows about vanilla content but never
  sends to clients (friction, destroy time, collision shapes, attack damage, ...).</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab3"><a href="BehaviourKey.Owner.html" title="enum class in dev.opencollab.paletter.behaviour">BehaviourKey.Owner</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab3">
+<div class="col-first even-row-color class-summary class-summary-tab3"><a href="BehaviourKey.Owner.html" title="enum class in dev.opencollab.paletter.behaviour">BehaviourKey.Owner</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab3">
 <div class="block">Whose property a key is.</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab2"><a href="BlockBehaviour.html" title="class in dev.opencollab.paletter.behaviour">BlockBehaviour</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab2">
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="BlockBehaviour.html" title="class in dev.opencollab.paletter.behaviour">BlockBehaviour</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab2">
 <div class="block">The behaviour keys of block states, read with <code>palette.resolve(state).behaviour().get(key)</code> (<a href="BlockValues.html" title="class in dev.opencollab.paletter.behaviour"><code>BlockValues</code></a>).</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab4"><a href="BlockShape.html" title="class in dev.opencollab.paletter.behaviour">BlockShape</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab4">
+<div class="col-first even-row-color class-summary class-summary-tab4"><a href="BlockShape.html" title="class in dev.opencollab.paletter.behaviour">BlockShape</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab4">
 <div class="block">Boxes in block space (<code>0</code> to <code>1</code> on each axis; fences and walls reach <code>1.5</code> in y), relative to the
  block's minimum corner.</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab4"><a href="BlockShape.Box.html" title="class in dev.opencollab.paletter.behaviour">BlockShape.Box</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab4">
+<div class="col-first odd-row-color class-summary class-summary-tab4"><a href="BlockShape.Box.html" title="class in dev.opencollab.paletter.behaviour">BlockShape.Box</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab4">
 <div class="block">One axis aligned box.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="BlockValues.html" title="class in dev.opencollab.paletter.behaviour">BlockValues</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab2">
+<div class="col-first even-row-color class-summary class-summary-tab2"><a href="BlockValues.html" title="class in dev.opencollab.paletter.behaviour">BlockValues</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab2">
 <div class="block">The behaviour values of one block state in one palette: <code>palette.resolve(state).behaviour()</code>.</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab2"><a href="BooleanKey.html" title="class in dev.opencollab.paletter.behaviour">BooleanKey</a>&lt;O&gt;</div>
-<div class="col-last even-row-color class-summary class-summary-tab2">
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="BooleanKey.html" title="class in dev.opencollab.paletter.behaviour">BooleanKey</a>&lt;O&gt;</div>
+<div class="col-last odd-row-color class-summary class-summary-tab2">
 <div class="block">A behaviour key whose values are <code>boolean</code>s: <code>get</code> returns them unboxed.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="FloatKey.html" title="class in dev.opencollab.paletter.behaviour">FloatKey</a>&lt;O&gt;</div>
-<div class="col-last odd-row-color class-summary class-summary-tab2">
+<div class="col-first even-row-color class-summary class-summary-tab2"><a href="FloatKey.html" title="class in dev.opencollab.paletter.behaviour">FloatKey</a>&lt;O&gt;</div>
+<div class="col-last even-row-color class-summary class-summary-tab2">
 <div class="block">A behaviour key whose values are <code>float</code>s: <code>get</code> returns them unboxed.</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab2"><a href="IntKey.html" title="class in dev.opencollab.paletter.behaviour">IntKey</a>&lt;O&gt;</div>
-<div class="col-last even-row-color class-summary class-summary-tab2">
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="IntKey.html" title="class in dev.opencollab.paletter.behaviour">IntKey</a>&lt;O&gt;</div>
+<div class="col-last odd-row-color class-summary class-summary-tab2">
 <div class="block">A behaviour key whose values are <code>int</code>s: <code>get</code> returns them unboxed.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="ItemBehaviour.html" title="class in dev.opencollab.paletter.behaviour">ItemBehaviour</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab2">
+<div class="col-first even-row-color class-summary class-summary-tab2"><a href="ItemBehaviour.html" title="class in dev.opencollab.paletter.behaviour">ItemBehaviour</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab2">
 <div class="block">The behaviour keys of item types, read with <code>palette.resolve(variant).behaviour().get(key)</code> (<a href="ItemValues.html" title="class in dev.opencollab.paletter.behaviour"><code>ItemValues</code></a>).</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab2"><a href="ItemValues.html" title="class in dev.opencollab.paletter.behaviour">ItemValues</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab2">
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="ItemValues.html" title="class in dev.opencollab.paletter.behaviour">ItemValues</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab2">
 <div class="block">The behaviour values of one item type in one palette: <code>palette.resolve(BedrockItems.APPLE).behaviour()</code>.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="ObjectKey.html" title="class in dev.opencollab.paletter.behaviour">ObjectKey</a>&lt;O,<wbr>T&gt;</div>
-<div class="col-last odd-row-color class-summary class-summary-tab2">
+<div class="col-first even-row-color class-summary class-summary-tab2"><a href="ObjectKey.html" title="class in dev.opencollab.paletter.behaviour">ObjectKey</a>&lt;O,<wbr>T&gt;</div>
+<div class="col-last even-row-color class-summary class-summary-tab2">
 <div class="block">A behaviour key whose values are objects (<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link"><code>String</code></a>, <a href="BlockShape.html" title="class in dev.opencollab.paletter.behaviour"><code>BlockShape</code></a>).</div>
 </div>
 </div>

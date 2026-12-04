@@ -188,7 +188,7 @@ loadScripts(document, 'script');</script>
  @NonNull <a href="component/BlockComponent.html" title="interface in dev.opencollab.paletter.block.component">BlockComponent</a>&nbsp;first,
  @NonNull <a href="component/BlockComponent.html" title="interface in dev.opencollab.paletter.block.component">BlockComponent</a> @NonNull ...&nbsp;rest)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Adds a permutation: components applied when a Molang condition on the state holds.</div>
+<div class="block">Adds a permutation: components applied when a Molang condition on the state holds (block tags too, see <a href="CustomBlock.Permutation.html" title="class in dev.opencollab.paletter.block"><code>CustomBlock.Permutation</code></a>).</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@NonNull <a href="CustomBlock.Builder.html" title="class in dev.opencollab.paletter.block">CustomBlock.Builder</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#permutations(java.util.List)" class="member-name-link">permutations</a><wbr>(@NonNull <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="CustomBlock.Permutation.html" title="class in dev.opencollab.paletter.block">CustomBlock.Permutation</a>&gt;&nbsp;permutations)</code></div>
@@ -375,7 +375,7 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">@NonNull <a href="CustomBlock.Builder.html" title="class in dev.opencollab.paletter.block">CustomBlock.Builder</a></span>&nbsp;<span class="element-name">permutation</span><wbr><span class="parameters">(@NonNull <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;condition,
  @NonNull <a href="component/BlockComponent.html" title="interface in dev.opencollab.paletter.block.component">BlockComponent</a>&nbsp;first,
  @NonNull <a href="component/BlockComponent.html" title="interface in dev.opencollab.paletter.block.component">BlockComponent</a> @NonNull ...&nbsp;rest)</span></div>
-<div class="block">Adds a permutation: components applied when a Molang condition on the state holds.</div>
+<div class="block">Adds a permutation: components applied when a Molang condition on the state holds (block tags too, see <a href="CustomBlock.Permutation.html" title="class in dev.opencollab.paletter.block"><code>CustomBlock.Permutation</code></a>).</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>condition</code> - a Molang condition, e.g. <code>q.block_state('example:lit') == 1</code></dd>
@@ -384,7 +384,7 @@ loadScripts(document, 'script');</script>
 <dt>Returns:</dt>
 <dd>this builder</dd>
 <dt>Throws:</dt>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - if two components have the same name, or one is <code>minecraft:tags</code></dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - if two components have the same name</dd>
 <dt>Since:</dt>
 <dd>1.0.0</dd>
 </dl>

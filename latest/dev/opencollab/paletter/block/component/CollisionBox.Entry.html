@@ -139,12 +139,22 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hashCode()" class="member-name-link">hashCode</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@NonNull <a href="../../Vec3.html" title="class in dev.opencollab.paletter">Vec3</a></code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable org.cloudburstmc.math.vector.Vector3f</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#max()" class="member-name-link">max</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Maximum position of the bounds of the collision box.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable org.cloudburstmc.math.vector.Vector3f</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#min()" class="member-name-link">min</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Minimal position of the bounds of the collision box.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable org.cloudburstmc.math.vector.Vector3f</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#origin()" class="member-name-link">origin</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">(bds-schema 26.70) BDS accepts this key; the creator docs do not list it.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@NonNull <a href="../../Vec3.html" title="class in dev.opencollab.paletter">Vec3</a></code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable org.cloudburstmc.math.vector.Vector3f</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#size()" class="member-name-link">size</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">(bds-schema 26.70) BDS accepts this key; the creator docs do not list it.</div>
@@ -175,11 +185,41 @@ loadScripts(document, 'script');</script>
 <h2>Method Details</h2>
 <ul class="member-list">
 <li>
+<section class="detail" id="max()">
+<h3>max</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">@Nullable org.cloudburstmc.math.vector.Vector3f</span>&nbsp;<span class="element-name">max</span>()</div>
+<div class="block">Maximum position of the bounds of the collision box. "max" is specified as [x, y, z] and must be in the range
+ (0, 0, 0) to (16, 24, 16), inclusive. Add-on JSON <code>max</code>. Optional (null: not set). The docs give the
+ default <code>[16,24,16]</code>; unset, BDS behaves differently (see api.json noDefaults). Not together with
+ <code>origin</code> or <code>size</code> (BDS rejects the two forms together).</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="min()">
+<h3>min</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">@Nullable org.cloudburstmc.math.vector.Vector3f</span>&nbsp;<span class="element-name">min</span>()</div>
+<div class="block">Minimal position of the bounds of the collision box. "min" is specified as [x, y, z] and must be in the range
+ (0, 0, 0) to (16, 24, 16), inclusive. Add-on JSON <code>min</code>. Optional (null: not set). The docs give the
+ default <code>[0,0,0]</code>; unset, BDS behaves differently (see api.json noDefaults). Not together with
+ <code>origin</code> or <code>size</code> (BDS rejects the two forms together).</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value</dd>
+</dl>
+</section>
+</li>
+<li>
 <section class="detail" id="origin()">
 <h3>origin</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">@NonNull <a href="../../Vec3.html" title="class in dev.opencollab.paletter">Vec3</a></span>&nbsp;<span class="element-name">origin</span>()</div>
-<div class="block">(bds-schema 26.70) BDS accepts this key; the creator docs do not list it. Add-on JSON <code>origin</code>. Default:
- <code>[-8.0,0.0,-8.0]</code>.</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">@Nullable org.cloudburstmc.math.vector.Vector3f</span>&nbsp;<span class="element-name">origin</span>()</div>
+<div class="block">(bds-schema 26.70) BDS accepts this key; the creator docs do not list it. Add-on JSON <code>origin</code>. Optional
+ (null: not set). Unset by default, so that the form is known; unset in a box of this form, it is
+ <code>[-8.0,0.0,-8.0]</code>. Not together with <code>min</code> or <code>max</code> (BDS rejects the two forms
+ together).</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the value</dd>
@@ -189,9 +229,11 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="size()">
 <h3>size</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">@NonNull <a href="../../Vec3.html" title="class in dev.opencollab.paletter">Vec3</a></span>&nbsp;<span class="element-name">size</span>()</div>
-<div class="block">(bds-schema 26.70) BDS accepts this key; the creator docs do not list it. Add-on JSON <code>size</code>. Default:
- <code>[16.0,16.0,16.0]</code>.</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">@Nullable org.cloudburstmc.math.vector.Vector3f</span>&nbsp;<span class="element-name">size</span>()</div>
+<div class="block">(bds-schema 26.70) BDS accepts this key; the creator docs do not list it. Add-on JSON <code>size</code>. Optional
+ (null: not set). Unset by default, so that the form is known; unset in a box of this form, it is
+ <code>[16.0,16.0,16.0]</code>. Not together with <code>min</code> or <code>max</code> (BDS rejects the two forms
+ together).</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the value</dd>

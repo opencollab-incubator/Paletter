@@ -250,7 +250,7 @@ implements <a href="BlockComponent.html" title="interface in dev.opencollab.pale
 <h3>geometry</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">@NonNull <a href="EmbeddedVisual.VisualGeometry.html" title="class in dev.opencollab.paletter.block.component">EmbeddedVisual.VisualGeometry</a></span>&nbsp;<span class="element-name">geometry</span>()</div>
 <div class="block">The "minecraft:geometry" component that will be used when rendered inside of another block. Add-on JSON <code>
- geometry</code>. Required. Compiled by the hand transform <code>Transforms.embeddedGeometry</code>.</div>
+ geometry</code>. Required. Compiled by the hand codec <code>VisualCodecs.embeddedGeometry</code>.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the value</dd>
@@ -262,8 +262,8 @@ implements <a href="BlockComponent.html" title="interface in dev.opencollab.pale
 <h3>materialInstances</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">@NonNull <a href="MaterialInstances.html" title="class in dev.opencollab.paletter.block.component">MaterialInstances</a></span>&nbsp;<span class="element-name">materialInstances</span>()</div>
 <div class="block">The "minecraft:material_instances" component that will be used when rendered inside of another block. Value
- must have at most 64 items. Add-on JSON <code>material_instances</code>. Required. Compiled by the hand transform
- <code>Transforms.materialInstancesInline</code>.</div>
+ must have at most 64 items. Add-on JSON <code>material_instances</code>. Required. Compiled by the hand codec
+ <code>VisualCodecs.materialInstancesInline</code>.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the value</dd>

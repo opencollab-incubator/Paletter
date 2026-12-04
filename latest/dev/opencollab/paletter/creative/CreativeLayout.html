@@ -138,7 +138,7 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Visits every stack in display order, including stacks inside groups.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@NonNull <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="CreativeGroup.html" title="class in dev.opencollab.paletter.creative">CreativeGroup</a>&gt;</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="CreativeGroup.html" title="class in dev.opencollab.paletter.creative">CreativeGroup</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#group(java.lang.String)" class="member-name-link">group</a><wbr>(@NonNull <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Finds a group by name, in any category.</div>
@@ -232,13 +232,13 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="group(java.lang.String)">
 <h3>group</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">@NonNull <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="CreativeGroup.html" title="class in dev.opencollab.paletter.creative">CreativeGroup</a>&gt;</span>&nbsp;<span class="element-name">group</span><wbr><span class="parameters">(@NonNull <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">@Nullable <a href="CreativeGroup.html" title="class in dev.opencollab.paletter.creative">CreativeGroup</a></span>&nbsp;<span class="element-name">group</span><wbr><span class="parameters">(@NonNull <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
 <div class="block">Finds a group by name, in any category.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>name</code> - the group name</dd>
 <dt>Returns:</dt>
-<dd>the first group of that name, or empty if there is none</dd>
+<dd>the first group of that name, or null if there is none</dd>
 <dt>Since:</dt>
 <dd>1.0.0</dd>
 </dl>

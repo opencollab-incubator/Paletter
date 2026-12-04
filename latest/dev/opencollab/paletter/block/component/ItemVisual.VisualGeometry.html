@@ -216,7 +216,7 @@ loadScripts(document, 'script');</script>
  "permutations" section, you must also have a default version of the geometry component with "bone_visibility"
  in the "components" section. Value must have at most 64 items. Add-on JSON <code>bone_visibility</code>. Default:
  <code>&#123;&#125;</code>. Empty while <code>identifier</code> is <code>minecraft:geometry.full_block</code> (Bedrock
- 26.60). Compiled by the hand transform <code>Transforms.itemVisualBoneVisibility</code>.</div>
+ 26.60). Compiled by the hand codec <code>VisualCodecs.itemVisualBoneVisibility</code>.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the value</dd>
@@ -304,7 +304,7 @@ loadScripts(document, 'script');</script>
 <div class="block">A field that is either a Boolean or an array of strings, max size 64 strings. This field locks UV orientation
  for all/some bones in the geometry, regardless of how the block is rotated using "minecraft:transformation"
  component. For performance reasons it's recommended to use the Boolean. Add-on JSON <code>uv_lock</code>. Default:
- <code>false</code>. Compiled by the hand transform <code>Transforms.itemVisualUvLock</code>.</div>
+ <code>false</code>. Compiled by the hand codec <code>VisualCodecs.itemVisualUvLock</code>.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the value</dd>
