@@ -59,6 +59,19 @@ class BehaviourCodeTest {
     }
 
     @Test
+    void aPreviewVersionIsGeneratedAsAPreview() {
+        BehaviourStore store = store();
+        List<BehaviourImport.Bundled> versions = bundled().stream().filter(b -> store.generated().contains(b.version().name()))
+            .map(b -> b.version().name().equals("1.3")
+                ? new BehaviourImport.Bundled(dev.opencollab.paletter.data.DataVersion.preview("1.3", b.version().protocolVersion()), b.states(), b.items())
+                : b)
+            .toList();
+        String captures = file(BehaviourCode.generate(new BehaviourModel(store, versions), "a test store"), "BehaviourCaptures");
+        assertTrue(captures.contains("V1_3 = DataVersion.preview(\"1.3\", 30);"), captures);
+        assertTrue(captures.contains("V1_2 = DataVersion.of(\"1.2\", 20);"), captures);
+    }
+
+    @Test
     void aVersionsClassHasWhatChangedWithTheCaptureThatDecidedAndItsFlags() {
         BehaviourCode.Result result = generate(store());
         String changes = file(result, "BehaviourChanges1_2");

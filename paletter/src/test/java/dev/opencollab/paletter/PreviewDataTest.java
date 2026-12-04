@@ -1,5 +1,6 @@
 package dev.opencollab.paletter;
 
+import dev.opencollab.paletter.behaviour.BlockBehaviour;
 import dev.opencollab.paletter.data.DataVersion;
 import dev.opencollab.paletter.vanilla.BedrockBlocks;
 import org.junit.jupiter.api.Test;
@@ -12,7 +13,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /**
  * A bundled preview ({@code <name> <protocol> preview} in {@code versions.txt}) is served only by a Paletter built with
  * {@code previews(true)}: then its protocol gets the preview's palette, else the newest release's. It is a setting of
- * the instance, so Paletters with different settings coexist.
+ * the instance, so Paletters with different settings coexist. The same holds for the preview's behaviour values.
  */
 class PreviewDataTest {
     private final Paletter releases = Paletter.builder().build();
@@ -49,6 +50,18 @@ class PreviewDataTest {
         assertNotEquals(preview, second.palette(preview.protocolVersion()).version());
         assertEquals(preview, first.latest());
         assertNotEquals(preview, second.latest());
+    }
+
+    @Test
+    void previewBehaviourReachesOnlyPalettesThatServePreviews() {
+        // BDS 1.26.70.26 (the 26.70 preview) gives the exposed lightning rod another map colour than 1.26.63.1 (26.60)
+        DataVersion preview = preview();
+        var rod = BedrockBlocks.EXPOSED_LIGHTNING_ROD.defaultState();
+        assertEquals(0x876B62FF, withPreviews.palette(preview.protocolVersion()).resolve(rod).behaviour().get(BlockBehaviour.MAP_COLOR));
+        assertEquals(0xD87F33FF, releases.palette(preview.protocolVersion()).resolve(rod).behaviour().get(BlockBehaviour.MAP_COLOR),
+            "the preview's protocol without previews: the release's palette and values");
+        assertEquals(0xD87F33FF, withPreviews.vanilla(releases.latest()).resolve(rod).behaviour().get(BlockBehaviour.MAP_COLOR),
+            "the release in a Paletter that serves previews too");
     }
 
     @Test

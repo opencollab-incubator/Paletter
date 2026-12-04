@@ -30,6 +30,9 @@ public final class BehaviourData {
         Changes v26_60 = new Changes(behaviour.version(V26_60));
         BehaviourChanges26_60.load(v26_60);
         BehaviourSources26_60.load(v26_60);
+        Changes v26_70 = new Changes(behaviour.version(V26_70));
+        BehaviourChanges26_70.load(v26_70);
+        BehaviourSources26_70.load(v26_70);
         BehaviourMarks.load(behaviour);
         return behaviour.build();
     }

@@ -4,6 +4,7 @@ import dev.opencollab.paletter.tools.capture.behaviour.BehaviourDump;
 import dev.opencollab.paletter.tools.capture.behaviour.BehaviourProbe;
 import dev.opencollab.paletter.tools.generate.behaviour.BehaviourCode;
 import dev.opencollab.paletter.tools.generate.behaviour.BehaviourGenerator;
+import dev.opencollab.paletter.tools.generate.component.BehaviourKeys;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -81,14 +82,14 @@ public final class BehaviourImport {
         this.bundled = bundled;
     }
 
-    /** @return the bundled versions of a resources directory, oldest first */
+    /**
+     * @return the bundled versions of a resources directory, oldest first; a preview included, so its captures are its own
+     * and never a release's (a palette only gets a preview's values when its Paletter serves previews)
+     */
     public static List<Bundled> bundled(Path resources) throws IOException {
         PaletteDataSource source = PaletteDataSource.directory(resources);
         List<Bundled> result = new ArrayList<>();
         for (DataVersion version : source.versions()) {
-            if (version.isPreview()) {
-                continue;
-            }
             VanillaData data = PaletteDataSource.loader(source).load(version);
             Map<Integer, NbtMap> states = new LinkedHashMap<>();
             data.blockStates().forEach(state -> states.put(BlockHashes.hash(state), state));
@@ -595,7 +596,7 @@ public final class BehaviourImport {
             carry(previous);
         }
         captures.sort(Comparator.comparing((Capture c) -> c.version())
-            .thenComparing(c -> -c.source().ordinal()));
+            .thenComparing(c -> -rank(c)));
         List<DataVersion> versions = new ArrayList<>(bundled.stream().map(Bundled::version).toList());
         carriedOrder.keySet().stream().map(Capture::version).filter(v -> !versions.contains(v)).distinct().forEach(versions::add);
         BehaviourStore.Builder builder = new BehaviourStore.Builder(versions);
@@ -626,6 +627,23 @@ public final class BehaviourImport {
             }
         }
         return store;
+    }
+
+    /**
+     * @return where a capture applies, higher first (weaker): its source's place, except that a Script API capture of block
+     * keys whose sources put the behaviour probe first ({@link BehaviourKeys}) applies just before the probe, so the probe decides
+     */
+    private static int rank(Capture capture) {
+        if (capture.source() == Provenance.Source.SCRIPT_API && capture.items().byKey.isEmpty() && !capture.blocks().byKey.isEmpty()
+            && capture.blocks().byKey.keySet().stream().allMatch(BehaviourImport::probeFirst)) {
+            return 2 * Provenance.Source.BDS_PROBE.ordinal() + 1;
+        }
+        return 2 * capture.source().ordinal();
+    }
+
+    private static boolean probeFirst(BehaviourKey<?> key) {
+        return BehaviourKeys.KEYS.stream().anyMatch(k -> k.owner() == BehaviourKeys.Owner.BLOCK && BlockBehaviour.key(k.name()) == key
+            && k.sources().getFirst().startsWith("PROBE:"));
     }
 
     /** The captures taken over from the store before, with the order of the block states they covered there. */
@@ -796,7 +814,7 @@ public final class BehaviourImport {
         Set<I> ids = new java.util.LinkedHashSet<>(palette); // palette order
         ids.retainAll(values.apply(capture).ids);
         for (Capture stronger : captures) {
-            if (stronger.version().equals(capture.version()) && stronger.source().ordinal() < capture.source().ordinal()
+            if (stronger.version().equals(capture.version()) && rank(stronger) < rank(capture)
                 && values.apply(stronger).byKey.keySet().containsAll(values.apply(capture).byKey.keySet())) {
                 ids.removeAll(values.apply(stronger).ids);
             }

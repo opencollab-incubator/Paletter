@@ -158,7 +158,7 @@ public final class BlockBehaviour {
     /**
      * Whether an entity that can climb ({@code minecraft:can_climb}) climbs in the block, like in a ladder: {@code BlockProperty::Climbable} of the block type, measured with {@code Entity.isClimbing}. No add-on component sets it.
      * <p>
-     * BDS: measured by {@code behaviour-probe} ({@code climbing}) and {@code BlockType.mProperties.Climbable} (native; from third-party dumps until Paletter captures it).
+     * BDS: measured by {@code behaviour-probe} ({@code climbing}), the Script API's {@code BlockClimbablePropertiesComponent.canClimb} and {@code BlockType.mProperties.Climbable} (native; from third-party dumps until Paletter captures it).
      */
     public static final BooleanKey<BlockValues> CLIMBABLE = new BooleanKey<>("climbable", BehaviourKey.Owner.BLOCK, 20, BehaviourGroup.MOVEMENT);
 

@@ -29,7 +29,7 @@ final class BehaviourSources26_60 {
                 .liquidFlowDirections(SCRIPT_API_26_60_SOLID)
                 .requiresCorrectTool(CLOUDBURST_DATA_26_60)
                 .mapColor(SCRIPT_API_26_60_MAP_COLOR)
-                .tintMethod(SCRIPT_API_26_60_SOLID)
+                .tintMethod(CLOUDBURST_DATA_26_60)
                 .flameOdds(CLOUDBURST_DATA_26_60)
                 .burnOdds(CLOUDBURST_DATA_26_60)
                 .translucency(CLOUDBURST_DATA_26_60)
@@ -46,24 +46,19 @@ final class BehaviourSources26_60 {
                 .collisionShape(BDS_PROBE_26_60_DOORS);
         v.blockSources("minecraft:acacia_fence")
                 .solid(SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_6BD02E)
-                .mapColor(SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_8AD8B0)
-                .tintMethod(SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_6BD02E);
+                .mapColor(SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_8AD8B0);
         v.blockSources("minecraft:acacia_fence_gate")
                 .solid("in_wall_bit", false, SCRIPT_API_26_60_SOLID, true, CLOUDBURST_DATA_26_60)
                 .mapColor("in_wall_bit", false, SCRIPT_API_26_60_MAP_COLOR,
-                        true, CLOUDBURST_DATA_26_60)
-                .tintMethod("in_wall_bit", false, SCRIPT_API_26_60_SOLID,
                         true, CLOUDBURST_DATA_26_60);
-        v.blockSources("minecraft:acacia_leaves").tintMethodDefault();
+        v.blockSources("minecraft:acacia_leaves")
+                .tintMethod(SCRIPT_API_26_60_TINT_METHOD);
         v.blockSources("minecraft:acacia_stairs")
                 .solid("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_60,
                         "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_SOLID,
                         "outer_left", CLOUDBURST_DATA_26_60, "outer_right", CLOUDBURST_DATA_26_60)
                 .mapColor("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_60,
                         "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_MAP_COLOR,
-                        "outer_left", CLOUDBURST_DATA_26_60, "outer_right", CLOUDBURST_DATA_26_60)
-                .tintMethod("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_60,
-                        "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_SOLID,
                         "outer_left", CLOUDBURST_DATA_26_60, "outer_right", CLOUDBURST_DATA_26_60);
         v.blockSources("minecraft:andesite_stairs")
                 .solid("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_60,
@@ -71,21 +66,15 @@ final class BehaviourSources26_60 {
                         "outer_left", CLOUDBURST_DATA_26_60, "outer_right", CLOUDBURST_DATA_26_60)
                 .mapColor("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_60,
                         "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_MAP_COLOR,
-                        "outer_left", CLOUDBURST_DATA_26_60, "outer_right", CLOUDBURST_DATA_26_60)
-                .tintMethod("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_60,
-                        "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_SOLID,
                         "outer_left", CLOUDBURST_DATA_26_60, "outer_right", CLOUDBURST_DATA_26_60);
         v.blockSources("minecraft:bamboo_door")
                 .collisionShape(BDS_PROBE_26_60_DOORS);
         v.blockSources("minecraft:bamboo_fence")
                 .solid(SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_6BD02E)
-                .mapColor(SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_8AD8B0)
-                .tintMethod(SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_6BD02E);
+                .mapColor(SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_8AD8B0);
         v.blockSources("minecraft:bamboo_fence_gate")
                 .solid("in_wall_bit", false, SCRIPT_API_26_60_SOLID, true, CLOUDBURST_DATA_26_60)
                 .mapColor("in_wall_bit", false, SCRIPT_API_26_60_MAP_COLOR,
-                        true, CLOUDBURST_DATA_26_60)
-                .tintMethod("in_wall_bit", false, SCRIPT_API_26_60_SOLID,
                         true, CLOUDBURST_DATA_26_60);
         v.blockSources("minecraft:bamboo_mosaic_stairs")
                 .solid("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_60,
@@ -93,9 +82,6 @@ final class BehaviourSources26_60 {
                         "outer_left", CLOUDBURST_DATA_26_60, "outer_right", CLOUDBURST_DATA_26_60)
                 .mapColor("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_60,
                         "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_MAP_COLOR,
-                        "outer_left", CLOUDBURST_DATA_26_60, "outer_right", CLOUDBURST_DATA_26_60)
-                .tintMethod("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_60,
-                        "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_SOLID,
                         "outer_left", CLOUDBURST_DATA_26_60, "outer_right", CLOUDBURST_DATA_26_60);
         v.blockSources("minecraft:bamboo_stairs")
                 .solid("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_60,
@@ -103,38 +89,29 @@ final class BehaviourSources26_60 {
                         "outer_left", CLOUDBURST_DATA_26_60, "outer_right", CLOUDBURST_DATA_26_60)
                 .mapColor("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_60,
                         "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_MAP_COLOR,
-                        "outer_left", CLOUDBURST_DATA_26_60, "outer_right", CLOUDBURST_DATA_26_60)
-                .tintMethod("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_60,
-                        "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_SOLID,
                         "outer_left", CLOUDBURST_DATA_26_60, "outer_right", CLOUDBURST_DATA_26_60);
         v.blockSources("minecraft:birch_door")
                 .collisionShape(BDS_PROBE_26_60_DOORS);
         v.blockSources("minecraft:birch_fence")
                 .solid(SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_6BD02E)
-                .mapColor(SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_8AD8B0)
-                .tintMethod(SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_6BD02E);
+                .mapColor(SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_8AD8B0);
         v.blockSources("minecraft:birch_fence_gate")
                 .solid("in_wall_bit", false, SCRIPT_API_26_60_SOLID, true, CLOUDBURST_DATA_26_60)
                 .mapColor("in_wall_bit", false, SCRIPT_API_26_60_MAP_COLOR,
-                        true, CLOUDBURST_DATA_26_60)
-                .tintMethod("in_wall_bit", false, SCRIPT_API_26_60_SOLID,
                         true, CLOUDBURST_DATA_26_60);
-        v.blockSources("minecraft:birch_leaves").tintMethodDefault();
-    }
-
-    static void part1(Changes v) {
+        v.blockSources("minecraft:birch_leaves")
+                .tintMethod(SCRIPT_API_26_60_TINT_METHOD);
         v.blockSources("minecraft:birch_stairs")
                 .solid("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_60,
                         "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_SOLID,
                         "outer_left", CLOUDBURST_DATA_26_60, "outer_right", CLOUDBURST_DATA_26_60)
                 .mapColor("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_60,
                         "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_MAP_COLOR,
-                        "outer_left", CLOUDBURST_DATA_26_60, "outer_right", CLOUDBURST_DATA_26_60)
-                .tintMethod("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_60,
-                        "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_SOLID,
                         "outer_left", CLOUDBURST_DATA_26_60, "outer_right", CLOUDBURST_DATA_26_60);
-        v.blockSources("minecraft:black_concrete_double_slab").tintMethodDefault();
-        v.blockSources("minecraft:black_concrete_slab").tintMethodDefault();
+        v.blockSources("minecraft:black_concrete_double_slab")
+                .tintMethod(SCRIPT_API_26_60_TINT_METHOD);
+        v.blockSources("minecraft:black_concrete_slab")
+                .tintMethod(SCRIPT_API_26_60_TINT_METHOD);
         v.blockSources("minecraft:black_concrete_stairs")
                 .solid("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_60,
                         "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_SOLID,
@@ -143,14 +120,18 @@ final class BehaviourSources26_60 {
                         "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_MAP_COLOR,
                         "outer_left", CLOUDBURST_DATA_26_60, "outer_right", CLOUDBURST_DATA_26_60)
                 .tintMethod("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_60,
-                        "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_SOLID,
+                        "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_TINT_METHOD,
                         "outer_left", CLOUDBURST_DATA_26_60, "outer_right", CLOUDBURST_DATA_26_60);
         v.blockSources("minecraft:black_stained_glass_pane")
                 .solid(SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_6BD02E)
-                .mapColor(SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_8AD8B0)
-                .tintMethod(SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_6BD02E);
-        v.blockSources("minecraft:black_wool_double_slab").tintMethodDefault();
-        v.blockSources("minecraft:black_wool_slab").tintMethodDefault();
+                .mapColor(SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_8AD8B0);
+        v.blockSources("minecraft:black_wool_double_slab")
+                .tintMethod(SCRIPT_API_26_60_TINT_METHOD);
+        v.blockSources("minecraft:black_wool_slab")
+                .tintMethod(SCRIPT_API_26_60_TINT_METHOD);
+    }
+
+    static void part1(Changes v) {
         v.blockSources("minecraft:black_wool_stairs")
                 .solid("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_60,
                         "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_SOLID,
@@ -159,7 +140,7 @@ final class BehaviourSources26_60 {
                         "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_MAP_COLOR,
                         "outer_left", CLOUDBURST_DATA_26_60, "outer_right", CLOUDBURST_DATA_26_60)
                 .tintMethod("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_60,
-                        "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_SOLID,
+                        "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_TINT_METHOD,
                         "outer_left", CLOUDBURST_DATA_26_60, "outer_right", CLOUDBURST_DATA_26_60);
         v.blockSources("minecraft:blackstone_stairs")
                 .solid("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_60,
@@ -167,12 +148,11 @@ final class BehaviourSources26_60 {
                         "outer_left", CLOUDBURST_DATA_26_60, "outer_right", CLOUDBURST_DATA_26_60)
                 .mapColor("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_60,
                         "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_MAP_COLOR,
-                        "outer_left", CLOUDBURST_DATA_26_60, "outer_right", CLOUDBURST_DATA_26_60)
-                .tintMethod("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_60,
-                        "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_SOLID,
                         "outer_left", CLOUDBURST_DATA_26_60, "outer_right", CLOUDBURST_DATA_26_60);
-        v.blockSources("minecraft:blue_concrete_double_slab").tintMethodDefault();
-        v.blockSources("minecraft:blue_concrete_slab").tintMethodDefault();
+        v.blockSources("minecraft:blue_concrete_double_slab")
+                .tintMethod(SCRIPT_API_26_60_TINT_METHOD);
+        v.blockSources("minecraft:blue_concrete_slab")
+                .tintMethod(SCRIPT_API_26_60_TINT_METHOD);
         v.blockSources("minecraft:blue_concrete_stairs")
                 .solid("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_60,
                         "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_SOLID,
@@ -181,14 +161,15 @@ final class BehaviourSources26_60 {
                         "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_MAP_COLOR,
                         "outer_left", CLOUDBURST_DATA_26_60, "outer_right", CLOUDBURST_DATA_26_60)
                 .tintMethod("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_60,
-                        "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_SOLID,
+                        "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_TINT_METHOD,
                         "outer_left", CLOUDBURST_DATA_26_60, "outer_right", CLOUDBURST_DATA_26_60);
         v.blockSources("minecraft:blue_stained_glass_pane")
                 .solid(SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_6BD02E)
-                .mapColor(SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_8AD8B0)
-                .tintMethod(SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_6BD02E);
-        v.blockSources("minecraft:blue_wool_double_slab").tintMethodDefault();
-        v.blockSources("minecraft:blue_wool_slab").tintMethodDefault();
+                .mapColor(SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_8AD8B0);
+        v.blockSources("minecraft:blue_wool_double_slab")
+                .tintMethod(SCRIPT_API_26_60_TINT_METHOD);
+        v.blockSources("minecraft:blue_wool_slab")
+                .tintMethod(SCRIPT_API_26_60_TINT_METHOD);
         v.blockSources("minecraft:blue_wool_stairs")
                 .solid("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_60,
                         "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_SOLID,
@@ -197,26 +178,25 @@ final class BehaviourSources26_60 {
                         "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_MAP_COLOR,
                         "outer_left", CLOUDBURST_DATA_26_60, "outer_right", CLOUDBURST_DATA_26_60)
                 .tintMethod("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_60,
-                        "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_SOLID,
+                        "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_TINT_METHOD,
                         "outer_left", CLOUDBURST_DATA_26_60, "outer_right", CLOUDBURST_DATA_26_60);
-        v.blockSources("minecraft:brain_coral").tintMethodDefault();
-        v.blockSources("minecraft:brain_coral_fan").tintMethodDefault();
-        v.blockSources("minecraft:brain_coral_wall_fan").tintMethodDefault();
+        v.blockSources("minecraft:brain_coral")
+                .tintMethod(SCRIPT_API_26_60_TINT_METHOD);
+        v.blockSources("minecraft:brain_coral_fan")
+                .tintMethod(SCRIPT_API_26_60_TINT_METHOD);
+        v.blockSources("minecraft:brain_coral_wall_fan")
+                .tintMethod(SCRIPT_API_26_60_TINT_METHOD);
         v.blockSources("minecraft:brick_stairs")
                 .solid("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_60,
                         "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_SOLID,
                         "outer_left", CLOUDBURST_DATA_26_60, "outer_right", CLOUDBURST_DATA_26_60)
                 .mapColor("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_60,
                         "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_MAP_COLOR,
-                        "outer_left", CLOUDBURST_DATA_26_60, "outer_right", CLOUDBURST_DATA_26_60)
-                .tintMethod("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_60,
-                        "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_SOLID,
                         "outer_left", CLOUDBURST_DATA_26_60, "outer_right", CLOUDBURST_DATA_26_60);
-        v.blockSources("minecraft:brown_concrete_double_slab").tintMethodDefault();
-        v.blockSources("minecraft:brown_concrete_slab").tintMethodDefault();
-    }
-
-    static void part2(Changes v) {
+        v.blockSources("minecraft:brown_concrete_double_slab")
+                .tintMethod(SCRIPT_API_26_60_TINT_METHOD);
+        v.blockSources("minecraft:brown_concrete_slab")
+                .tintMethod(SCRIPT_API_26_60_TINT_METHOD);
         v.blockSources("minecraft:brown_concrete_stairs")
                 .solid("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_60,
                         "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_SOLID,
@@ -225,14 +205,15 @@ final class BehaviourSources26_60 {
                         "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_MAP_COLOR,
                         "outer_left", CLOUDBURST_DATA_26_60, "outer_right", CLOUDBURST_DATA_26_60)
                 .tintMethod("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_60,
-                        "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_SOLID,
+                        "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_TINT_METHOD,
                         "outer_left", CLOUDBURST_DATA_26_60, "outer_right", CLOUDBURST_DATA_26_60);
         v.blockSources("minecraft:brown_stained_glass_pane")
                 .solid(SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_6BD02E)
-                .mapColor(SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_8AD8B0)
-                .tintMethod(SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_6BD02E);
-        v.blockSources("minecraft:brown_wool_double_slab").tintMethodDefault();
-        v.blockSources("minecraft:brown_wool_slab").tintMethodDefault();
+                .mapColor(SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_8AD8B0);
+        v.blockSources("minecraft:brown_wool_double_slab")
+                .tintMethod(SCRIPT_API_26_60_TINT_METHOD);
+        v.blockSources("minecraft:brown_wool_slab")
+                .tintMethod(SCRIPT_API_26_60_TINT_METHOD);
         v.blockSources("minecraft:brown_wool_stairs")
                 .solid("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_60,
                         "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_SOLID,
@@ -241,25 +222,20 @@ final class BehaviourSources26_60 {
                         "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_MAP_COLOR,
                         "outer_left", CLOUDBURST_DATA_26_60, "outer_right", CLOUDBURST_DATA_26_60)
                 .tintMethod("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_60,
-                        "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_SOLID,
+                        "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_TINT_METHOD,
                         "outer_left", CLOUDBURST_DATA_26_60, "outer_right", CLOUDBURST_DATA_26_60);
         v.blockSources("minecraft:bubble_column")
                 .solid(CLOUDBURST_DATA_26_60)
-                .mapColor(CLOUDBURST_DATA_26_60)
-                .tintMethod(CLOUDBURST_DATA_26_60);
-        v.blockSources("minecraft:bubble_coral").tintMethodDefault();
-        v.blockSources("minecraft:bubble_coral_fan").tintMethodDefault();
-        v.blockSources("minecraft:bubble_coral_wall_fan").tintMethodDefault();
-        v.blockSources("minecraft:campfire")
-                .solid(SOURCES_EXTINGUISHED_CARDINAL_DIRECTION_FBE2B5)
-                .liquidFlowDirections(SOURCES_EXTINGUISHED_CARDINAL_DIRECTION_AECFD8)
-                .mapColor(SOURCES_EXTINGUISHED_CARDINAL_DIRECTION_1F7F43)
-                .tintMethod(SOURCES_EXTINGUISHED_CARDINAL_DIRECTION_FBE2B5)
-                .movementType(SOURCES_EXTINGUISHED_CARDINAL_DIRECTION_AECFD8)
-                .stickyType(SOURCES_EXTINGUISHED_CARDINAL_DIRECTION_AECFD8)
-                .accumulatesSnow(SOURCES_EXTINGUISHED_CARDINAL_DIRECTION_AECFD8)
-                .snowLoggable(SOURCES_EXTINGUISHED_CARDINAL_DIRECTION_AECFD8)
-                .obstructsRain(SOURCES_EXTINGUISHED_CARDINAL_DIRECTION_AECFD8);
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:bubble_coral")
+                .tintMethod(SCRIPT_API_26_60_TINT_METHOD);
+        v.blockSources("minecraft:bubble_coral_fan")
+                .tintMethod(SCRIPT_API_26_60_TINT_METHOD);
+        v.blockSources("minecraft:bubble_coral_wall_fan")
+                .tintMethod(SCRIPT_API_26_60_TINT_METHOD);
+    }
+
+    static void part2(Changes v) {
         v.blockSources("minecraft:cave_vines")
                 .solid("growing_plant_age", 0, CLOUDBURST_DATA_26_60, 1, SCRIPT_API_26_60_SOLID,
                         2, SCRIPT_API_26_60_SOLID, 3, SCRIPT_API_26_60_SOLID,
@@ -287,24 +263,7 @@ final class BehaviourSources26_60 {
                         19, SCRIPT_API_26_60_MAP_COLOR, 20, SCRIPT_API_26_60_MAP_COLOR,
                         21, SCRIPT_API_26_60_MAP_COLOR, 22, SCRIPT_API_26_60_MAP_COLOR,
                         23, SCRIPT_API_26_60_MAP_COLOR, 24, SCRIPT_API_26_60_MAP_COLOR,
-                        25, SCRIPT_API_26_60_MAP_COLOR)
-                .tintMethod("growing_plant_age", 0, CLOUDBURST_DATA_26_60,
-                        1, SCRIPT_API_26_60_SOLID, 2, SCRIPT_API_26_60_SOLID,
-                        3, SCRIPT_API_26_60_SOLID, 4, SCRIPT_API_26_60_SOLID,
-                        5, SCRIPT_API_26_60_SOLID, 6, SCRIPT_API_26_60_SOLID,
-                        7, SCRIPT_API_26_60_SOLID, 8, SCRIPT_API_26_60_SOLID,
-                        9, SCRIPT_API_26_60_SOLID, 10, SCRIPT_API_26_60_SOLID,
-                        11, SCRIPT_API_26_60_SOLID, 12, SCRIPT_API_26_60_SOLID,
-                        13, SCRIPT_API_26_60_SOLID, 14, SCRIPT_API_26_60_SOLID,
-                        15, SCRIPT_API_26_60_SOLID, 16, SCRIPT_API_26_60_SOLID,
-                        17, SCRIPT_API_26_60_SOLID, 18, SCRIPT_API_26_60_SOLID,
-                        19, SCRIPT_API_26_60_SOLID, 20, SCRIPT_API_26_60_SOLID,
-                        21, SCRIPT_API_26_60_SOLID, 22, SCRIPT_API_26_60_SOLID,
-                        23, SCRIPT_API_26_60_SOLID, 24, SCRIPT_API_26_60_SOLID,
-                        25, SCRIPT_API_26_60_SOLID);
-    }
-
-    static void part3(Changes v) {
+                        25, SCRIPT_API_26_60_MAP_COLOR);
         v.blockSources("minecraft:cave_vines_body_with_berries")
                 .solid("growing_plant_age", 0, CLOUDBURST_DATA_26_60, 1, SCRIPT_API_26_60_SOLID,
                         2, SCRIPT_API_26_60_SOLID, 3, SCRIPT_API_26_60_SOLID,
@@ -332,24 +291,10 @@ final class BehaviourSources26_60 {
                         19, SCRIPT_API_26_60_MAP_COLOR, 20, SCRIPT_API_26_60_MAP_COLOR,
                         21, SCRIPT_API_26_60_MAP_COLOR, 22, SCRIPT_API_26_60_MAP_COLOR,
                         23, SCRIPT_API_26_60_MAP_COLOR, 24, SCRIPT_API_26_60_MAP_COLOR,
-                        25, SCRIPT_API_26_60_MAP_COLOR)
-                .tintMethod("growing_plant_age", 0, CLOUDBURST_DATA_26_60,
-                        1, SCRIPT_API_26_60_SOLID, 2, SCRIPT_API_26_60_SOLID,
-                        3, SCRIPT_API_26_60_SOLID, 4, SCRIPT_API_26_60_SOLID,
-                        5, SCRIPT_API_26_60_SOLID, 6, SCRIPT_API_26_60_SOLID,
-                        7, SCRIPT_API_26_60_SOLID, 8, SCRIPT_API_26_60_SOLID,
-                        9, SCRIPT_API_26_60_SOLID, 10, SCRIPT_API_26_60_SOLID,
-                        11, SCRIPT_API_26_60_SOLID, 12, SCRIPT_API_26_60_SOLID,
-                        13, SCRIPT_API_26_60_SOLID, 14, SCRIPT_API_26_60_SOLID,
-                        15, SCRIPT_API_26_60_SOLID, 16, SCRIPT_API_26_60_SOLID,
-                        17, SCRIPT_API_26_60_SOLID, 18, SCRIPT_API_26_60_SOLID,
-                        19, SCRIPT_API_26_60_SOLID, 20, SCRIPT_API_26_60_SOLID,
-                        21, SCRIPT_API_26_60_SOLID, 22, SCRIPT_API_26_60_SOLID,
-                        23, SCRIPT_API_26_60_SOLID, 24, SCRIPT_API_26_60_SOLID,
-                        25, SCRIPT_API_26_60_SOLID);
+                        25, SCRIPT_API_26_60_MAP_COLOR);
     }
 
-    static void part4(Changes v) {
+    static void part3(Changes v) {
         v.blockSources("minecraft:cave_vines_head_with_berries")
                 .solid("growing_plant_age", 0, CLOUDBURST_DATA_26_60, 1, SCRIPT_API_26_60_SOLID,
                         2, SCRIPT_API_26_60_SOLID, 3, SCRIPT_API_26_60_SOLID,
@@ -377,24 +322,10 @@ final class BehaviourSources26_60 {
                         19, SCRIPT_API_26_60_MAP_COLOR, 20, SCRIPT_API_26_60_MAP_COLOR,
                         21, SCRIPT_API_26_60_MAP_COLOR, 22, SCRIPT_API_26_60_MAP_COLOR,
                         23, SCRIPT_API_26_60_MAP_COLOR, 24, SCRIPT_API_26_60_MAP_COLOR,
-                        25, SCRIPT_API_26_60_MAP_COLOR)
-                .tintMethod("growing_plant_age", 0, CLOUDBURST_DATA_26_60,
-                        1, SCRIPT_API_26_60_SOLID, 2, SCRIPT_API_26_60_SOLID,
-                        3, SCRIPT_API_26_60_SOLID, 4, SCRIPT_API_26_60_SOLID,
-                        5, SCRIPT_API_26_60_SOLID, 6, SCRIPT_API_26_60_SOLID,
-                        7, SCRIPT_API_26_60_SOLID, 8, SCRIPT_API_26_60_SOLID,
-                        9, SCRIPT_API_26_60_SOLID, 10, SCRIPT_API_26_60_SOLID,
-                        11, SCRIPT_API_26_60_SOLID, 12, SCRIPT_API_26_60_SOLID,
-                        13, SCRIPT_API_26_60_SOLID, 14, SCRIPT_API_26_60_SOLID,
-                        15, SCRIPT_API_26_60_SOLID, 16, SCRIPT_API_26_60_SOLID,
-                        17, SCRIPT_API_26_60_SOLID, 18, SCRIPT_API_26_60_SOLID,
-                        19, SCRIPT_API_26_60_SOLID, 20, SCRIPT_API_26_60_SOLID,
-                        21, SCRIPT_API_26_60_SOLID, 22, SCRIPT_API_26_60_SOLID,
-                        23, SCRIPT_API_26_60_SOLID, 24, SCRIPT_API_26_60_SOLID,
-                        25, SCRIPT_API_26_60_SOLID);
+                        25, SCRIPT_API_26_60_MAP_COLOR);
     }
 
-    static void part5(Changes v) {
+    static void part4(Changes v) {
         v.blockSources("minecraft:chalkboard")
                 .solid("direction", 0, SCRIPT_API_26_60_SOLID, 1, SCRIPT_API_26_60_SOLID,
                         2, SCRIPT_API_26_60_SOLID, 3, SCRIPT_API_26_60_SOLID,
@@ -451,26 +382,15 @@ final class BehaviourSources26_60 {
                         8, CLOUDBURST_DATA_26_60, 9, CLOUDBURST_DATA_26_60,
                         10, CLOUDBURST_DATA_26_60, 11, CLOUDBURST_DATA_26_60,
                         12, CLOUDBURST_DATA_26_60, 13, CLOUDBURST_DATA_26_60,
-                        14, CLOUDBURST_DATA_26_60, 15, CLOUDBURST_DATA_26_60)
-                .tintMethod("direction", 0, SCRIPT_API_26_60_SOLID, 1, SCRIPT_API_26_60_SOLID,
-                        2, SCRIPT_API_26_60_SOLID, 3, SCRIPT_API_26_60_SOLID,
-                        4, CLOUDBURST_DATA_26_60, 5, CLOUDBURST_DATA_26_60,
-                        6, CLOUDBURST_DATA_26_60, 7, CLOUDBURST_DATA_26_60,
-                        8, CLOUDBURST_DATA_26_60, 9, CLOUDBURST_DATA_26_60,
-                        10, CLOUDBURST_DATA_26_60, 11, CLOUDBURST_DATA_26_60,
-                        12, CLOUDBURST_DATA_26_60, 13, CLOUDBURST_DATA_26_60,
                         14, CLOUDBURST_DATA_26_60, 15, CLOUDBURST_DATA_26_60);
         v.blockSources("minecraft:cherry_door")
                 .collisionShape(BDS_PROBE_26_60_DOORS);
         v.blockSources("minecraft:cherry_fence")
                 .solid(SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_6BD02E)
-                .mapColor(SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_8AD8B0)
-                .tintMethod(SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_6BD02E);
+                .mapColor(SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_8AD8B0);
         v.blockSources("minecraft:cherry_fence_gate")
                 .solid("in_wall_bit", false, SCRIPT_API_26_60_SOLID, true, CLOUDBURST_DATA_26_60)
                 .mapColor("in_wall_bit", false, SCRIPT_API_26_60_MAP_COLOR,
-                        true, CLOUDBURST_DATA_26_60)
-                .tintMethod("in_wall_bit", false, SCRIPT_API_26_60_SOLID,
                         true, CLOUDBURST_DATA_26_60);
         v.blockSources("minecraft:cherry_stairs")
                 .solid("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_60,
@@ -478,26 +398,16 @@ final class BehaviourSources26_60 {
                         "outer_left", CLOUDBURST_DATA_26_60, "outer_right", CLOUDBURST_DATA_26_60)
                 .mapColor("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_60,
                         "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_MAP_COLOR,
-                        "outer_left", CLOUDBURST_DATA_26_60, "outer_right", CLOUDBURST_DATA_26_60)
-                .tintMethod("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_60,
-                        "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_SOLID,
                         "outer_left", CLOUDBURST_DATA_26_60, "outer_right", CLOUDBURST_DATA_26_60);
-    }
-
-    static void part6(Changes v) {
         v.blockSources("minecraft:chorus_plant")
                 .solid(SOURCES_CONNECTION_DOWN_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_UP_CONNECTION_WEST_19560D)
-                .mapColor(SOURCES_CONNECTION_DOWN_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_UP_CONNECTION_WEST_A92E8F)
-                .tintMethod(SOURCES_CONNECTION_DOWN_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_UP_CONNECTION_WEST_19560D);
+                .mapColor(SOURCES_CONNECTION_DOWN_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_UP_CONNECTION_WEST_A92E8F);
         v.blockSources("minecraft:cinnabar_brick_stairs")
                 .solid("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_60,
                         "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_SOLID,
                         "outer_left", CLOUDBURST_DATA_26_60, "outer_right", CLOUDBURST_DATA_26_60)
                 .mapColor("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_60,
                         "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_MAP_COLOR,
-                        "outer_left", CLOUDBURST_DATA_26_60, "outer_right", CLOUDBURST_DATA_26_60)
-                .tintMethod("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_60,
-                        "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_SOLID,
                         "outer_left", CLOUDBURST_DATA_26_60, "outer_right", CLOUDBURST_DATA_26_60);
         v.blockSources("minecraft:cinnabar_stairs")
                 .solid("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_60,
@@ -505,19 +415,16 @@ final class BehaviourSources26_60 {
                         "outer_left", CLOUDBURST_DATA_26_60, "outer_right", CLOUDBURST_DATA_26_60)
                 .mapColor("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_60,
                         "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_MAP_COLOR,
-                        "outer_left", CLOUDBURST_DATA_26_60, "outer_right", CLOUDBURST_DATA_26_60)
-                .tintMethod("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_60,
-                        "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_SOLID,
                         "outer_left", CLOUDBURST_DATA_26_60, "outer_right", CLOUDBURST_DATA_26_60);
+    }
+
+    static void part5(Changes v) {
         v.blockSources("minecraft:cobbled_deepslate_stairs")
                 .solid("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_60,
                         "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_SOLID,
                         "outer_left", CLOUDBURST_DATA_26_60, "outer_right", CLOUDBURST_DATA_26_60)
                 .mapColor("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_60,
                         "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_MAP_COLOR,
-                        "outer_left", CLOUDBURST_DATA_26_60, "outer_right", CLOUDBURST_DATA_26_60)
-                .tintMethod("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_60,
-                        "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_SOLID,
                         "outer_left", CLOUDBURST_DATA_26_60, "outer_right", CLOUDBURST_DATA_26_60);
         v.blockSources("minecraft:colored_torch_blue")
                 .solid("torch_facing_direction", "east", SCRIPT_API_26_60_SOLID,
@@ -527,11 +434,7 @@ final class BehaviourSources26_60 {
                 .mapColor("torch_facing_direction", "east", SCRIPT_API_26_60_MAP_COLOR,
                         "north", SCRIPT_API_26_60_MAP_COLOR, "south", SCRIPT_API_26_60_MAP_COLOR,
                         "top", SCRIPT_API_26_60_MAP_COLOR, "unknown", CLOUDBURST_DATA_26_60,
-                        "west", SCRIPT_API_26_60_MAP_COLOR)
-                .tintMethod("torch_facing_direction", "east", SCRIPT_API_26_60_SOLID,
-                        "north", SCRIPT_API_26_60_SOLID, "south", SCRIPT_API_26_60_SOLID,
-                        "top", SCRIPT_API_26_60_SOLID, "unknown", CLOUDBURST_DATA_26_60,
-                        "west", SCRIPT_API_26_60_SOLID);
+                        "west", SCRIPT_API_26_60_MAP_COLOR);
         v.blockSources("minecraft:colored_torch_green")
                 .solid("torch_facing_direction", "east", SCRIPT_API_26_60_SOLID,
                         "north", SCRIPT_API_26_60_SOLID, "south", SCRIPT_API_26_60_SOLID,
@@ -540,11 +443,7 @@ final class BehaviourSources26_60 {
                 .mapColor("torch_facing_direction", "east", SCRIPT_API_26_60_MAP_COLOR,
                         "north", SCRIPT_API_26_60_MAP_COLOR, "south", SCRIPT_API_26_60_MAP_COLOR,
                         "top", SCRIPT_API_26_60_MAP_COLOR, "unknown", CLOUDBURST_DATA_26_60,
-                        "west", SCRIPT_API_26_60_MAP_COLOR)
-                .tintMethod("torch_facing_direction", "east", SCRIPT_API_26_60_SOLID,
-                        "north", SCRIPT_API_26_60_SOLID, "south", SCRIPT_API_26_60_SOLID,
-                        "top", SCRIPT_API_26_60_SOLID, "unknown", CLOUDBURST_DATA_26_60,
-                        "west", SCRIPT_API_26_60_SOLID);
+                        "west", SCRIPT_API_26_60_MAP_COLOR);
         v.blockSources("minecraft:colored_torch_purple")
                 .solid("torch_facing_direction", "east", SCRIPT_API_26_60_SOLID,
                         "north", SCRIPT_API_26_60_SOLID, "south", SCRIPT_API_26_60_SOLID,
@@ -553,11 +452,7 @@ final class BehaviourSources26_60 {
                 .mapColor("torch_facing_direction", "east", SCRIPT_API_26_60_MAP_COLOR,
                         "north", SCRIPT_API_26_60_MAP_COLOR, "south", SCRIPT_API_26_60_MAP_COLOR,
                         "top", SCRIPT_API_26_60_MAP_COLOR, "unknown", CLOUDBURST_DATA_26_60,
-                        "west", SCRIPT_API_26_60_MAP_COLOR)
-                .tintMethod("torch_facing_direction", "east", SCRIPT_API_26_60_SOLID,
-                        "north", SCRIPT_API_26_60_SOLID, "south", SCRIPT_API_26_60_SOLID,
-                        "top", SCRIPT_API_26_60_SOLID, "unknown", CLOUDBURST_DATA_26_60,
-                        "west", SCRIPT_API_26_60_SOLID);
+                        "west", SCRIPT_API_26_60_MAP_COLOR);
         v.blockSources("minecraft:colored_torch_red")
                 .solid("torch_facing_direction", "east", SCRIPT_API_26_60_SOLID,
                         "north", SCRIPT_API_26_60_SOLID, "south", SCRIPT_API_26_60_SOLID,
@@ -566,20 +461,12 @@ final class BehaviourSources26_60 {
                 .mapColor("torch_facing_direction", "east", SCRIPT_API_26_60_MAP_COLOR,
                         "north", SCRIPT_API_26_60_MAP_COLOR, "south", SCRIPT_API_26_60_MAP_COLOR,
                         "top", SCRIPT_API_26_60_MAP_COLOR, "unknown", CLOUDBURST_DATA_26_60,
-                        "west", SCRIPT_API_26_60_MAP_COLOR)
-                .tintMethod("torch_facing_direction", "east", SCRIPT_API_26_60_SOLID,
-                        "north", SCRIPT_API_26_60_SOLID, "south", SCRIPT_API_26_60_SOLID,
-                        "top", SCRIPT_API_26_60_SOLID, "unknown", CLOUDBURST_DATA_26_60,
-                        "west", SCRIPT_API_26_60_SOLID);
+                        "west", SCRIPT_API_26_60_MAP_COLOR);
         v.blockSources("minecraft:copper_bars")
                 .solid(SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_6BD02E)
-                .mapColor(SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_8AD8B0)
-                .tintMethod(SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_6BD02E);
+                .mapColor(SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_8AD8B0);
         v.blockSources("minecraft:copper_door")
                 .collisionShape(BDS_PROBE_26_60_DOORS);
-    }
-
-    static void part7(Changes v) {
         v.blockSources("minecraft:copper_torch")
                 .solid("torch_facing_direction", "east", SCRIPT_API_26_60_SOLID,
                         "north", SCRIPT_API_26_60_SOLID, "south", SCRIPT_API_26_60_SOLID,
@@ -588,29 +475,20 @@ final class BehaviourSources26_60 {
                 .mapColor("torch_facing_direction", "east", SCRIPT_API_26_60_MAP_COLOR,
                         "north", SCRIPT_API_26_60_MAP_COLOR, "south", SCRIPT_API_26_60_MAP_COLOR,
                         "top", SCRIPT_API_26_60_MAP_COLOR, "unknown", CLOUDBURST_DATA_26_60,
-                        "west", SCRIPT_API_26_60_MAP_COLOR)
-                .tintMethod("torch_facing_direction", "east", SCRIPT_API_26_60_SOLID,
-                        "north", SCRIPT_API_26_60_SOLID, "south", SCRIPT_API_26_60_SOLID,
-                        "top", SCRIPT_API_26_60_SOLID, "unknown", CLOUDBURST_DATA_26_60,
-                        "west", SCRIPT_API_26_60_SOLID);
+                        "west", SCRIPT_API_26_60_MAP_COLOR);
         v.blockSources("minecraft:creaking_heart")
                 .solid("creaking_heart_state", "awake", CLOUDBURST_DATA_26_60,
                         "dormant", CLOUDBURST_DATA_26_60, "uprooted", SCRIPT_API_26_60_SOLID)
                 .mapColor("creaking_heart_state", "awake", CLOUDBURST_DATA_26_60,
-                        "dormant", CLOUDBURST_DATA_26_60, "uprooted", SCRIPT_API_26_60_MAP_COLOR)
-                .tintMethod("creaking_heart_state", "awake", CLOUDBURST_DATA_26_60,
-                        "dormant", CLOUDBURST_DATA_26_60, "uprooted", SCRIPT_API_26_60_SOLID);
+                        "dormant", CLOUDBURST_DATA_26_60, "uprooted", SCRIPT_API_26_60_MAP_COLOR);
         v.blockSources("minecraft:crimson_door")
                 .collisionShape(BDS_PROBE_26_60_DOORS);
         v.blockSources("minecraft:crimson_fence")
                 .solid(SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_6BD02E)
-                .mapColor(SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_8AD8B0)
-                .tintMethod(SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_6BD02E);
+                .mapColor(SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_8AD8B0);
         v.blockSources("minecraft:crimson_fence_gate")
                 .solid("in_wall_bit", false, SCRIPT_API_26_60_SOLID, true, CLOUDBURST_DATA_26_60)
                 .mapColor("in_wall_bit", false, SCRIPT_API_26_60_MAP_COLOR,
-                        true, CLOUDBURST_DATA_26_60)
-                .tintMethod("in_wall_bit", false, SCRIPT_API_26_60_SOLID,
                         true, CLOUDBURST_DATA_26_60);
         v.blockSources("minecraft:crimson_stairs")
                 .solid("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_60,
@@ -618,9 +496,6 @@ final class BehaviourSources26_60 {
                         "outer_left", CLOUDBURST_DATA_26_60, "outer_right", CLOUDBURST_DATA_26_60)
                 .mapColor("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_60,
                         "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_MAP_COLOR,
-                        "outer_left", CLOUDBURST_DATA_26_60, "outer_right", CLOUDBURST_DATA_26_60)
-                .tintMethod("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_60,
-                        "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_SOLID,
                         "outer_left", CLOUDBURST_DATA_26_60, "outer_right", CLOUDBURST_DATA_26_60);
         v.blockSources("minecraft:cut_copper_stairs")
                 .solid("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_60,
@@ -628,12 +503,11 @@ final class BehaviourSources26_60 {
                         "outer_left", CLOUDBURST_DATA_26_60, "outer_right", CLOUDBURST_DATA_26_60)
                 .mapColor("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_60,
                         "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_MAP_COLOR,
-                        "outer_left", CLOUDBURST_DATA_26_60, "outer_right", CLOUDBURST_DATA_26_60)
-                .tintMethod("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_60,
-                        "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_SOLID,
                         "outer_left", CLOUDBURST_DATA_26_60, "outer_right", CLOUDBURST_DATA_26_60);
-        v.blockSources("minecraft:cyan_concrete_double_slab").tintMethodDefault();
-        v.blockSources("minecraft:cyan_concrete_slab").tintMethodDefault();
+        v.blockSources("minecraft:cyan_concrete_double_slab")
+                .tintMethod(SCRIPT_API_26_60_TINT_METHOD);
+        v.blockSources("minecraft:cyan_concrete_slab")
+                .tintMethod(SCRIPT_API_26_60_TINT_METHOD);
         v.blockSources("minecraft:cyan_concrete_stairs")
                 .solid("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_60,
                         "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_SOLID,
@@ -642,14 +516,18 @@ final class BehaviourSources26_60 {
                         "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_MAP_COLOR,
                         "outer_left", CLOUDBURST_DATA_26_60, "outer_right", CLOUDBURST_DATA_26_60)
                 .tintMethod("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_60,
-                        "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_SOLID,
+                        "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_TINT_METHOD,
                         "outer_left", CLOUDBURST_DATA_26_60, "outer_right", CLOUDBURST_DATA_26_60);
+    }
+
+    static void part6(Changes v) {
         v.blockSources("minecraft:cyan_stained_glass_pane")
                 .solid(SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_6BD02E)
-                .mapColor(SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_8AD8B0)
-                .tintMethod(SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_6BD02E);
-        v.blockSources("minecraft:cyan_wool_double_slab").tintMethodDefault();
-        v.blockSources("minecraft:cyan_wool_slab").tintMethodDefault();
+                .mapColor(SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_8AD8B0);
+        v.blockSources("minecraft:cyan_wool_double_slab")
+                .tintMethod(SCRIPT_API_26_60_TINT_METHOD);
+        v.blockSources("minecraft:cyan_wool_slab")
+                .tintMethod(SCRIPT_API_26_60_TINT_METHOD);
         v.blockSources("minecraft:cyan_wool_stairs")
                 .solid("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_60,
                         "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_SOLID,
@@ -658,21 +536,253 @@ final class BehaviourSources26_60 {
                         "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_MAP_COLOR,
                         "outer_left", CLOUDBURST_DATA_26_60, "outer_right", CLOUDBURST_DATA_26_60)
                 .tintMethod("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_60,
-                        "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_SOLID,
+                        "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_TINT_METHOD,
                         "outer_left", CLOUDBURST_DATA_26_60, "outer_right", CLOUDBURST_DATA_26_60);
         v.blockSources("minecraft:dark_oak_door")
                 .collisionShape(BDS_PROBE_26_60_DOORS);
         v.blockSources("minecraft:dark_oak_fence")
                 .solid(SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_6BD02E)
-                .mapColor(SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_8AD8B0)
-                .tintMethod(SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_6BD02E);
+                .mapColor(SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_8AD8B0);
         v.blockSources("minecraft:dark_oak_fence_gate")
                 .solid("in_wall_bit", false, SCRIPT_API_26_60_SOLID, true, CLOUDBURST_DATA_26_60)
                 .mapColor("in_wall_bit", false, SCRIPT_API_26_60_MAP_COLOR,
-                        true, CLOUDBURST_DATA_26_60)
-                .tintMethod("in_wall_bit", false, SCRIPT_API_26_60_SOLID,
                         true, CLOUDBURST_DATA_26_60);
-        v.blockSources("minecraft:dark_oak_leaves").tintMethodDefault();
+        v.blockSources("minecraft:dark_oak_leaves")
+                .tintMethod(SCRIPT_API_26_60_TINT_METHOD);
+        v.blockSources("minecraft:dark_oak_stairs")
+                .solid("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_60,
+                        "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_SOLID,
+                        "outer_left", CLOUDBURST_DATA_26_60, "outer_right", CLOUDBURST_DATA_26_60)
+                .mapColor("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_60,
+                        "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_MAP_COLOR,
+                        "outer_left", CLOUDBURST_DATA_26_60, "outer_right", CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:dark_prismarine_stairs")
+                .solid("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_60,
+                        "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_SOLID,
+                        "outer_left", CLOUDBURST_DATA_26_60, "outer_right", CLOUDBURST_DATA_26_60)
+                .mapColor("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_60,
+                        "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_MAP_COLOR,
+                        "outer_left", CLOUDBURST_DATA_26_60, "outer_right", CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:dead_brain_coral")
+                .tintMethod(SCRIPT_API_26_60_TINT_METHOD);
+        v.blockSources("minecraft:dead_brain_coral_fan")
+                .tintMethod(SCRIPT_API_26_60_TINT_METHOD);
+        v.blockSources("minecraft:dead_brain_coral_wall_fan")
+                .tintMethod(SCRIPT_API_26_60_TINT_METHOD);
+        v.blockSources("minecraft:dead_bubble_coral")
+                .tintMethod(SCRIPT_API_26_60_TINT_METHOD);
+        v.blockSources("minecraft:dead_bubble_coral_fan")
+                .tintMethod(SCRIPT_API_26_60_TINT_METHOD);
+        v.blockSources("minecraft:dead_bubble_coral_wall_fan")
+                .tintMethod(SCRIPT_API_26_60_TINT_METHOD);
+        v.blockSources("minecraft:dead_fire_coral")
+                .tintMethod(SCRIPT_API_26_60_TINT_METHOD);
+        v.blockSources("minecraft:dead_fire_coral_fan")
+                .tintMethod(SCRIPT_API_26_60_TINT_METHOD);
+        v.blockSources("minecraft:dead_fire_coral_wall_fan")
+                .tintMethod(SCRIPT_API_26_60_TINT_METHOD);
+        v.blockSources("minecraft:dead_horn_coral")
+                .tintMethod(SCRIPT_API_26_60_TINT_METHOD);
+        v.blockSources("minecraft:dead_horn_coral_fan")
+                .tintMethod(SCRIPT_API_26_60_TINT_METHOD);
+        v.blockSources("minecraft:dead_horn_coral_wall_fan")
+                .tintMethod(SCRIPT_API_26_60_TINT_METHOD);
+        v.blockSources("minecraft:dead_tube_coral")
+                .tintMethod(SCRIPT_API_26_60_TINT_METHOD);
+        v.blockSources("minecraft:dead_tube_coral_fan")
+                .tintMethod(SCRIPT_API_26_60_TINT_METHOD);
+        v.blockSources("minecraft:dead_tube_coral_wall_fan")
+                .tintMethod(SCRIPT_API_26_60_TINT_METHOD);
+        v.blockSources("minecraft:deepslate_brick_stairs")
+                .solid("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_60,
+                        "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_SOLID,
+                        "outer_left", CLOUDBURST_DATA_26_60, "outer_right", CLOUDBURST_DATA_26_60)
+                .mapColor("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_60,
+                        "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_MAP_COLOR,
+                        "outer_left", CLOUDBURST_DATA_26_60, "outer_right", CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:deepslate_tile_stairs")
+                .solid("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_60,
+                        "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_SOLID,
+                        "outer_left", CLOUDBURST_DATA_26_60, "outer_right", CLOUDBURST_DATA_26_60)
+                .mapColor("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_60,
+                        "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_MAP_COLOR,
+                        "outer_left", CLOUDBURST_DATA_26_60, "outer_right", CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:diorite_stairs")
+                .solid("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_60,
+                        "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_SOLID,
+                        "outer_left", CLOUDBURST_DATA_26_60, "outer_right", CLOUDBURST_DATA_26_60)
+                .mapColor("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_60,
+                        "inner_right", CLOUDBURST_DATA_26_60, "none", SCRIPT_API_26_60_MAP_COLOR,
+                        "outer_left", CLOUDBURST_DATA_26_60, "outer_right", CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_1")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_10")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_100")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_101")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_102")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_103")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_104")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_105")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_106")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_107")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_108")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_109")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_11")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_110")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_111")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_112")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_113")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_114")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_115")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_116")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_117")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_118")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_12")
+                .mapColor(CLOUDBURST_DATA_26_60);
+    }
+
+    static void part7(Changes v) {
+        v.blockSources("minecraft:element_13")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_14")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_15")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_16")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_17")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_18")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_19")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_2")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_20")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_21")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_22")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_23")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_24")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_25")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_26")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_27")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_28")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_29")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_3")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_30")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_31")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_32")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_33")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_34")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_35")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_36")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_37")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_38")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_39")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_4")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_40")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_41")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_42")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_43")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_44")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_45")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_46")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_47")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_48")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_49")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_5")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_50")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_51")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_52")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_53")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_54")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_55")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_56")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_57")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_58")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_59")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_6")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_60")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_61")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_62")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_63")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_64")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_65")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_66")
+                .mapColor(CLOUDBURST_DATA_26_60);
+        v.blockSources("minecraft:element_67")
+                .mapColor(CLOUDBURST_DATA_26_60);
     }
 
     static void load(Changes v) {
@@ -696,10 +806,5 @@ final class BehaviourSources26_60 {
         BehaviourSources26_60Part3.part17(v);
         BehaviourSources26_60Part3.part18(v);
         BehaviourSources26_60Part3.part19(v);
-        BehaviourSources26_60Part3.part20(v);
-        BehaviourSources26_60Part3.part21(v);
-        BehaviourSources26_60Part3.part22(v);
-        BehaviourSources26_60Part3.part23(v);
-        BehaviourSources26_60Part4.part24(v);
     }
 }

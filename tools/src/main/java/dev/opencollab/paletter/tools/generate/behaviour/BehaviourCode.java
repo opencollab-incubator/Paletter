@@ -140,10 +140,12 @@ public final class BehaviourCode {
             .addJavadoc("The data versions of the generated behaviour data and every capture of a source it was generated from.\n")
             .addMethod(MethodSpec.constructorBuilder().addModifiers(Modifier.PRIVATE).build());
         Map<String, DataVersion> versions = new TreeMap<>();
-        model.store.captures().forEach(c -> versions.putIfAbsent(c.version().name(), c.version()));
+        // The bundled palettes first: the store does not keep whether a version is a preview
         model.versions.forEach(v -> versions.putIfAbsent(v.version().name(), v.version()));
+        model.store.captures().forEach(c -> versions.putIfAbsent(c.version().name(), c.version()));
         names.versions.forEach((name, constant) -> type.addField(FieldSpec.builder(DATA_VERSION, constant, Modifier.STATIC, Modifier.FINAL)
-            .initializer("$T.of($S, $L)", DATA_VERSION, name, versions.get(name).protocolVersion()).build()));
+            .initializer("$T.$L($S, $L)", DATA_VERSION, versions.get(name).isPreview() ? "preview" : "of", name, versions.get(name).protocolVersion())
+            .build()));
         for (BehaviourStore.Capture capture : model.store.captures()) {
             type.addField(FieldSpec.builder(BehaviourSetters.CAPTURE, names.captures.get(capture.index()), Modifier.STATIC, Modifier.FINAL)
                 .addJavadoc("$L$L.\n", BehaviourComments.safe(BehaviourComments.label(capture)), capture.source().thirdParty() ? " (third party)" : "")

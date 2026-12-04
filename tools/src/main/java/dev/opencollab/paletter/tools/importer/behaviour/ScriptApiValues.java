@@ -253,7 +253,8 @@ final class ScriptApiValues {
     }
 
     static <I> List<Values<I>> grouped(Map<Key, Map<I, Object>> byKey, Keys keys) {
-        Map<Set<I>, Values<I>> groups = new LinkedHashMap<>();
+        // A key the probe decides ahead of the Script API gets a capture of its own, which applies before the probe's
+        Map<List<Object>, Values<I>> groups = new LinkedHashMap<>();
         byKey.forEach((key, values) -> {
             if (values.isEmpty()) {
                 return;
@@ -262,7 +263,8 @@ final class ScriptApiValues {
             if (behaviourKey == null) {
                 throw new IllegalStateException("No generated key " + key.name() + ": run ./gradlew :tools:generateComponentApi");
             }
-            Values<I> group = groups.computeIfAbsent(new HashSet<>(values.keySet()), ids -> new Values<>());
+            boolean probeFirst = key.sources().getFirst().startsWith("PROBE:");
+            Values<I> group = groups.computeIfAbsent(List.of(new HashSet<>(values.keySet()), probeFirst), ids -> new Values<>());
             values.forEach((id, value) -> group.put(behaviourKey, id, value));
         });
         return new ArrayList<>(groups.values());

@@ -5,7 +5,6 @@ package dev.opencollab.paletter.internal.behaviour.vanilla;
 import static dev.opencollab.paletter.internal.behaviour.vanilla.BehaviourShapes.*;
 import static dev.opencollab.paletter.internal.behaviour.vanilla.BehaviourTables.*;
 import static dev.opencollab.paletter.internal.behaviour.vanilla.BehaviourTablesPart2.*;
-import static dev.opencollab.paletter.internal.behaviour.vanilla.BehaviourTablesPart3.*;
 
 import dev.opencollab.paletter.behaviour.BlockShape;
 
@@ -17,173 +16,173 @@ final class BehaviourChanges26_60 {
     }
 
     static void part0(Changes v) {
-        // first coverage, dampens_vibrations = false for every block (1218 changed): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations = false for every block (1234 changed): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations = false for every block (1219 changed): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations = false for every block (1235 changed): BDS Script API dump 1.26.63.1
         v.everyBlock().dampensVibrations(false).occludesVibrations(false);
-        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:acacia_fence")
                 .dampensVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
                 .occludesVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959);
-        // first coverage, dampens_vibrations per state (8 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:acacia_fence_gate")
                 .dampensVibrations("in_wall_bit", false, false, true, null)
                 .occludesVibrations("in_wall_bit", false, false, true, null);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:acacia_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:andesite_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:bamboo_fence")
                 .dampensVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
                 .occludesVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959);
-        // first coverage, dampens_vibrations per state (8 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:bamboo_fence_gate")
                 .dampensVibrations("in_wall_bit", false, false, true, null)
                 .occludesVibrations("in_wall_bit", false, false, true, null);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:bamboo_mosaic_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:bamboo_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:birch_fence")
                 .dampensVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
                 .occludesVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959);
-        // first coverage, dampens_vibrations per state (8 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:birch_fence_gate")
                 .dampensVibrations("in_wall_bit", false, false, true, null)
                 .occludesVibrations("in_wall_bit", false, false, true, null);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:birch_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.63.1
         v.change("minecraft:black_carpet").dampensVibrations(true);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:black_concrete_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:black_stained_glass_pane")
                 .dampensVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
                 .occludesVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959);
-        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.63.1
         v.change("minecraft:black_wool").dampensVibrations(true).occludesVibrations(true);
-        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.63.1
         v.change("minecraft:black_wool_double_slab").dampensVibrations(true).occludesVibrations(true);
-        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.63.1
         v.change("minecraft:black_wool_slab").dampensVibrations(true).occludesVibrations(true);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:black_wool_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", true, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", true, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:blackstone_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.63.1
         v.change("minecraft:blue_carpet").dampensVibrations(true);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:blue_concrete_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:blue_stained_glass_pane")
                 .dampensVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
                 .occludesVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959);
-        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.63.1
         v.change("minecraft:blue_wool").dampensVibrations(true).occludesVibrations(true);
-        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.63.1
         v.change("minecraft:blue_wool_double_slab").dampensVibrations(true).occludesVibrations(true);
-        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.63.1
         v.change("minecraft:blue_wool_slab").dampensVibrations(true).occludesVibrations(true);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:blue_wool_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", true, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", true, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:brick_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.63.1
         v.change("minecraft:brown_carpet").dampensVibrations(true);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:brown_concrete_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:brown_stained_glass_pane")
                 .dampensVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
                 .occludesVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959);
-        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.63.1
         v.change("minecraft:brown_wool").dampensVibrations(true).occludesVibrations(true);
-        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.63.1
         v.change("minecraft:brown_wool_double_slab").dampensVibrations(true).occludesVibrations(true);
-        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.63.1
         v.change("minecraft:brown_wool_slab").dampensVibrations(true).occludesVibrations(true);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:brown_wool_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", true, "outer_left", null, "outer_right", null)
@@ -192,18 +191,8 @@ final class BehaviourChanges26_60 {
         // dampens_vibrations stays as in the version before (not what every block got)
         // occludes_vibrations stays as in the version before (not what every block got)
         v.change("minecraft:bubble_column").dampensVibrationsUnknown().occludesVibrationsUnknown();
-        // tint_method "Grass" -> "None": BDS Script API dump 1.26.70.26; CloudburstMC/Data 0021592 says otherwise
-        v.change("minecraft:bush").tintMethod("None");
-        // first coverage, dampens_vibrations per state (7 of 8 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (7 of 8 states): BDS Script API dump 1.26.70.26
-        v.change("minecraft:campfire")
-                .dampensVibrations(TABLE_EXTINGUISHED_CARDINAL_DIRECTION_393B8A)
-                .occludesVibrations(TABLE_EXTINGUISHED_CARDINAL_DIRECTION_393B8A);
-    }
-
-    static void part1(Changes v) {
-        // first coverage, dampens_vibrations per state (25 of 26 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (25 of 26 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (25 of 26 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (25 of 26 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:cave_vines")
                 .dampensVibrations("growing_plant_age", 0, null, 1, false, 2, false, 3, false,
                         4, false, 5, false, 6, false, 7, false, 8, false, 9, false, 10, false,
@@ -215,8 +204,11 @@ final class BehaviourChanges26_60 {
                         11, false, 12, false, 13, false, 14, false, 15, false, 16, false, 17, false,
                         18, false, 19, false, 20, false, 21, false, 22, false, 23, false, 24, false,
                         25, false);
-        // first coverage, dampens_vibrations per state (25 of 26 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (25 of 26 states): BDS Script API dump 1.26.70.26
+    }
+
+    static void part1(Changes v) {
+        // first coverage, dampens_vibrations per state (25 of 26 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (25 of 26 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:cave_vines_body_with_berries")
                 .dampensVibrations("growing_plant_age", 0, null, 1, false, 2, false, 3, false,
                         4, false, 5, false, 6, false, 7, false, 8, false, 9, false, 10, false,
@@ -228,8 +220,8 @@ final class BehaviourChanges26_60 {
                         11, false, 12, false, 13, false, 14, false, 15, false, 16, false, 17, false,
                         18, false, 19, false, 20, false, 21, false, 22, false, 23, false, 24, false,
                         25, false);
-        // first coverage, dampens_vibrations per state (25 of 26 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (25 of 26 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (25 of 26 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (25 of 26 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:cave_vines_head_with_berries")
                 .dampensVibrations("growing_plant_age", 0, null, 1, false, 2, false, 3, false,
                         4, false, 5, false, 6, false, 7, false, 8, false, 9, false, 10, false,
@@ -241,8 +233,8 @@ final class BehaviourChanges26_60 {
                         11, false, 12, false, 13, false, 14, false, 15, false, 16, false, 17, false,
                         18, false, 19, false, 20, false, 21, false, 22, false, 23, false, 24, false,
                         25, false);
-        // first coverage, dampens_vibrations per state (4 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (4 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (4 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (4 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:chalkboard")
                 .dampensVibrations("direction", 0, false, 1, false, 2, false, 3, false, 4, null,
                         5, null, 6, null, 7, null, 8, null, 9, null, 10, null, 11, null, 12, null,
@@ -250,24 +242,24 @@ final class BehaviourChanges26_60 {
                 .occludesVibrations("direction", 0, false, 1, false, 2, false, 3, false, 4, null,
                         5, null, 6, null, 7, null, 8, null, 9, null, 10, null, 11, null, 12, null,
                         13, null, 14, null, 15, null);
-        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:cherry_fence")
                 .dampensVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
                 .occludesVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959);
-        // first coverage, dampens_vibrations per state (8 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:cherry_fence_gate")
                 .dampensVibrations("in_wall_bit", false, false, true, null)
                 .occludesVibrations("in_wall_bit", false, false, true, null);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:cherry_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // other states than in 26.50 (none): values from BDS Script API dump 1.26.70.26, BDS behaviour probe 1.26.70.26 (climbing), CloudburstMC/Data 0021592
+        // other states than in 26.50 (none): values from BDS Script API dump 1.26.63.1, BDS behaviour probe 1.26.63.1 (climbing), CloudburstMC/Data 0021592
         v.block("minecraft:chorus_plant", "minecraft:connection_down=false|true,minecraft:connection_east=false|true,minecraft:connection_north=false|true,minecraft:connection_south=false|true,minecraft:connection_up=false|true,minecraft:connection_west=false|true")
                 .destroyTime(0.4f)
                 .explosionResistance(0.4f)
@@ -284,215 +276,204 @@ final class BehaviourChanges26_60 {
                 .obstructsRain(TABLE_CONNECTION_DOWN_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_UP_CONNECTION_WEST_6D4E91)
                 .dampensVibrations(TABLE_CONNECTION_DOWN_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_UP_CONNECTION_WEST_C9EC2A)
                 .occludesVibrations(TABLE_CONNECTION_DOWN_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_UP_CONNECTION_WEST_C9EC2A);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:cinnabar_brick_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:cinnabar_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:cobbled_deepslate_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations per state (5 of 6 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (5 of 6 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (5 of 6 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (5 of 6 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:colored_torch_blue")
                 .dampensVibrations("torch_facing_direction", "east", false, "north", false,
                         "south", false, "top", false, "unknown", null, "west", false)
                 .occludesVibrations("torch_facing_direction", "east", false, "north", false,
                         "south", false, "top", false, "unknown", null, "west", false);
-        // first coverage, dampens_vibrations per state (5 of 6 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (5 of 6 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (5 of 6 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (5 of 6 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:colored_torch_green")
                 .dampensVibrations("torch_facing_direction", "east", false, "north", false,
                         "south", false, "top", false, "unknown", null, "west", false)
                 .occludesVibrations("torch_facing_direction", "east", false, "north", false,
                         "south", false, "top", false, "unknown", null, "west", false);
-        // first coverage, dampens_vibrations per state (5 of 6 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (5 of 6 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (5 of 6 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (5 of 6 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:colored_torch_purple")
                 .dampensVibrations("torch_facing_direction", "east", false, "north", false,
                         "south", false, "top", false, "unknown", null, "west", false)
                 .occludesVibrations("torch_facing_direction", "east", false, "north", false,
                         "south", false, "top", false, "unknown", null, "west", false);
-        // first coverage, dampens_vibrations per state (5 of 6 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (5 of 6 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (5 of 6 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (5 of 6 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:colored_torch_red")
                 .dampensVibrations("torch_facing_direction", "east", false, "north", false,
                         "south", false, "top", false, "unknown", null, "west", false)
                 .occludesVibrations("torch_facing_direction", "east", false, "north", false,
                         "south", false, "top", false, "unknown", null, "west", false);
-        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:copper_bars")
                 .dampensVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
                 .occludesVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959);
-        // first coverage, dampens_vibrations per state (5 of 6 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (5 of 6 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (5 of 6 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (5 of 6 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:copper_torch")
                 .dampensVibrations("torch_facing_direction", "east", false, "north", false,
                         "south", false, "top", false, "unknown", null, "west", false)
                 .occludesVibrations("torch_facing_direction", "east", false, "north", false,
                         "south", false, "top", false, "unknown", null, "west", false);
-        // first coverage, dampens_vibrations per state (6 of 18 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (6 of 18 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (6 of 18 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (6 of 18 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:creaking_heart")
                 .dampensVibrations("creaking_heart_state", "awake", null, "dormant", null,
                         "uprooted", false)
                 .occludesVibrations("creaking_heart_state", "awake", null, "dormant", null,
                         "uprooted", false);
-        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:crimson_fence")
                 .dampensVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
                 .occludesVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959);
-        // first coverage, dampens_vibrations per state (8 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:crimson_fence_gate")
                 .dampensVibrations("in_wall_bit", false, false, true, null)
                 .occludesVibrations("in_wall_bit", false, false, true, null);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:crimson_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:cut_copper_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.63.1
         v.change("minecraft:cyan_carpet").dampensVibrations(true);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:cyan_concrete_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-    }
-
-    static void part2(Changes v) {
-        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:cyan_stained_glass_pane")
                 .dampensVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
                 .occludesVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959);
-        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.63.1
         v.change("minecraft:cyan_wool").dampensVibrations(true).occludesVibrations(true);
-        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.63.1
         v.change("minecraft:cyan_wool_double_slab").dampensVibrations(true).occludesVibrations(true);
-        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.63.1
         v.change("minecraft:cyan_wool_slab").dampensVibrations(true).occludesVibrations(true);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+    }
+
+    static void part2(Changes v) {
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:cyan_wool_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", true, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", true, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:dark_oak_fence")
                 .dampensVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
                 .occludesVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959);
-        // first coverage, dampens_vibrations per state (8 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:dark_oak_fence_gate")
                 .dampensVibrations("in_wall_bit", false, false, true, null)
                 .occludesVibrations("in_wall_bit", false, false, true, null);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:dark_oak_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:dark_prismarine_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:deepslate_brick_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:deepslate_tile_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:diorite_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // new in 26.60: values from CloudburstMC/Data 0021592
+        // new in 26.60: values from BDS Script API dump 1.26.63.1, BDS behaviour probe 1.26.63.1 (climbing), CloudburstMC/Data 0021592
         v.block("minecraft:disc_press", "minecraft:cardinal_direction='east'|'north'|'south'|'west'")
-                .explosionResistance(0.0f)
-                .liquidFlowDirectionsUnknown()
-                .climbableUnknown()
-                .movementTypeUnknown()
-                .stickyTypeUnknown()
-                .accumulatesSnowUnknown()
-                .snowLoggableUnknown()
-                .obstructsRainUnknown()
-                .dampensVibrationsUnknown()
-                .occludesVibrationsUnknown();
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+                .explosionResistance(0.0f);
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:end_brick_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:exposed_copper_bars")
                 .dampensVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
                 .occludesVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:exposed_cut_copper_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // map_color 0xD87F33FF -> 0x876B62FF: BDS Script API dump 1.26.70.26; CloudburstMC/Data 0021592 says otherwise
-        v.change("minecraft:exposed_lightning_rod").mapColor(0x876B62FF);
-        // first coverage, dampens_vibrations per state (8 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:fence_gate")
                 .dampensVibrations("in_wall_bit", false, false, true, null)
                 .occludesVibrations("in_wall_bit", false, false, true, null);
-        // other states than in 26.50 (age=0..15): values from BDS Script API dump 1.26.70.26, BDS behaviour probe 1.26.70.26 (climbing), CloudburstMC/Data 0021592
+        // other states than in 26.50 (age=0..15): values from BDS Script API dump 1.26.63.1, BDS behaviour probe 1.26.63.1 (climbing), CloudburstMC/Data 0021592
         v.block("minecraft:fire", "age=0..15,minecraft:connection_east=false|true,minecraft:connection_north=false|true,minecraft:connection_south=false|true,minecraft:connection_up=false|true,minecraft:connection_west=false|true")
                 .explosionResistance(0.0f)
                 .collisionShape(BlockShape.EMPTY)
@@ -515,167 +496,167 @@ final class BehaviourChanges26_60 {
         // dampens_vibrations stays as in the version before (not what every block got)
         // occludes_vibrations stays as in the version before (not what every block got)
         v.change("minecraft:flowing_water").dampensVibrationsUnknown().occludesVibrationsUnknown();
-        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:glass_pane")
                 .dampensVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
                 .occludesVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:granite_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.63.1
         v.change("minecraft:gray_carpet").dampensVibrations(true);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:gray_concrete_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:gray_stained_glass_pane")
                 .dampensVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
                 .occludesVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959);
-        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.63.1
         v.change("minecraft:gray_wool").dampensVibrations(true).occludesVibrations(true);
-        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.63.1
         v.change("minecraft:gray_wool_double_slab").dampensVibrations(true).occludesVibrations(true);
-        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.63.1
         v.change("minecraft:gray_wool_slab").dampensVibrations(true).occludesVibrations(true);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:gray_wool_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", true, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", true, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.63.1
         v.change("minecraft:green_carpet").dampensVibrations(true);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:green_concrete_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:green_stained_glass_pane")
                 .dampensVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
                 .occludesVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959);
-        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.63.1
         v.change("minecraft:green_wool").dampensVibrations(true).occludesVibrations(true);
-    }
-
-    static void part3(Changes v) {
-        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.63.1
         v.change("minecraft:green_wool_double_slab").dampensVibrations(true).occludesVibrations(true);
-        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.63.1
         v.change("minecraft:green_wool_slab").dampensVibrations(true).occludesVibrations(true);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:green_wool_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", true, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", true, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:hard_black_stained_glass_pane")
                 .dampensVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
                 .occludesVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959);
-        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
+    }
+
+    static void part3(Changes v) {
+        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:hard_blue_stained_glass_pane")
                 .dampensVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
                 .occludesVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959);
-        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:hard_brown_stained_glass_pane")
                 .dampensVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
                 .occludesVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959);
-        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:hard_cyan_stained_glass_pane")
                 .dampensVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
                 .occludesVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959);
-        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:hard_glass_pane")
                 .dampensVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
                 .occludesVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959);
-        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:hard_gray_stained_glass_pane")
                 .dampensVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
                 .occludesVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959);
-        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:hard_green_stained_glass_pane")
                 .dampensVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
                 .occludesVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959);
-        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:hard_light_blue_stained_glass_pane")
                 .dampensVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
                 .occludesVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959);
-        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:hard_light_gray_stained_glass_pane")
                 .dampensVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
                 .occludesVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959);
-        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:hard_lime_stained_glass_pane")
                 .dampensVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
                 .occludesVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959);
-        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:hard_magenta_stained_glass_pane")
                 .dampensVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
                 .occludesVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959);
-        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:hard_orange_stained_glass_pane")
                 .dampensVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
                 .occludesVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959);
-        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:hard_pink_stained_glass_pane")
                 .dampensVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
                 .occludesVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959);
-        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:hard_purple_stained_glass_pane")
                 .dampensVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
                 .occludesVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959);
-        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:hard_red_stained_glass_pane")
                 .dampensVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
                 .occludesVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959);
-        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:hard_white_stained_glass_pane")
                 .dampensVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
                 .occludesVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959);
-        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:hard_yellow_stained_glass_pane")
                 .dampensVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
                 .occludesVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959);
-        // new in 26.60: values from BDS Script API dump 1.26.70.26, BDS behaviour probe 1.26.70.26 (climbing), CloudburstMC/Data 0021592
+        // new in 26.60: values from BDS Script API dump 1.26.63.1, BDS behaviour probe 1.26.63.1 (climbing), CloudburstMC/Data 0021592
         v.block("minecraft:ice_crystal", "minecraft:block_face='down'|'east'|'north'|'south'|'up'|'west'")
                 .destroyTime(1.5f)
                 .explosionResistance(1.5f)
@@ -691,534 +672,523 @@ final class BehaviourChanges26_60 {
                 .canContainLiquid(true)
                 .mapColor(0xA0A0FFFF)
                 .movementType("Popped");
-        // new in 26.60: values from BDS Script API dump 1.26.70.26, BDS behaviour probe 1.26.70.26 (climbing), CloudburstMC/Data 0021592
+        // new in 26.60: values from BDS Script API dump 1.26.63.1, BDS behaviour probe 1.26.63.1 (climbing), CloudburstMC/Data 0021592
         v.block("minecraft:icicle", "attached_bit=false|true,dripstone_thickness='base'|'frustum'|'merge'|'middle'|'tip',hanging=false|true")
                 .destroyTime(0.5f)
                 .explosionResistance(0.5f)
                 .collisionShape(TABLE_DRIPSTONE_THICKNESS_HANGING_7E5CC4)
                 .outlineShape(TABLE_ATTACHED_BIT_DRIPSTONE_THICKNESS_HANGING_E3889B)
                 .canContainLiquid(true)
-                .mapColor(0x6699D8FF)
                 .movementType("Popped");
-        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:iron_bars")
                 .dampensVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
                 .occludesVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959);
-        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:jungle_fence")
                 .dampensVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
                 .occludesVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959);
-        // first coverage, dampens_vibrations per state (8 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:jungle_fence_gate")
                 .dampensVibrations("in_wall_bit", false, false, true, null)
                 .occludesVibrations("in_wall_bit", false, false, true, null);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:jungle_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // tint_method "Grass" -> "None": BDS Script API dump 1.26.70.26; CloudburstMC/Data 0021592 says otherwise
-        v.change("minecraft:large_fern").tintMethod("None");
-        // tint_method "DryFoliage" -> "None": BDS Script API dump 1.26.70.26; CloudburstMC/Data 0021592 says otherwise
-        v.change("minecraft:leaf_litter").tintMethod("None");
-        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.63.1
         v.change("minecraft:light_blue_carpet").dampensVibrations(true);
-    }
-
-    static void part4(Changes v) {
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:light_blue_concrete_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:light_blue_stained_glass_pane")
                 .dampensVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
                 .occludesVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959);
-        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.63.1
         v.change("minecraft:light_blue_wool").dampensVibrations(true).occludesVibrations(true);
-        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.63.1
         v.change("minecraft:light_blue_wool_double_slab").dampensVibrations(true).occludesVibrations(true);
-        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.63.1
         v.change("minecraft:light_blue_wool_slab").dampensVibrations(true).occludesVibrations(true);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+    }
+
+    static void part4(Changes v) {
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:light_blue_wool_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", true, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", true, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.63.1
         v.change("minecraft:light_gray_carpet").dampensVibrations(true);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:light_gray_concrete_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:light_gray_stained_glass_pane")
                 .dampensVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
                 .occludesVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959);
-        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.63.1
         v.change("minecraft:light_gray_wool").dampensVibrations(true).occludesVibrations(true);
-        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.63.1
         v.change("minecraft:light_gray_wool_double_slab").dampensVibrations(true).occludesVibrations(true);
-        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.63.1
         v.change("minecraft:light_gray_wool_slab").dampensVibrations(true).occludesVibrations(true);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:light_gray_wool_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", true, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", true, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.63.1
         v.change("minecraft:lime_carpet").dampensVibrations(true);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:lime_concrete_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:lime_stained_glass_pane")
                 .dampensVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
                 .occludesVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959);
-        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.63.1
         v.change("minecraft:lime_wool").dampensVibrations(true).occludesVibrations(true);
-        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.63.1
         v.change("minecraft:lime_wool_double_slab").dampensVibrations(true).occludesVibrations(true);
-        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.63.1
         v.change("minecraft:lime_wool_slab").dampensVibrations(true).occludesVibrations(true);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:lime_wool_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", true, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", true, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.63.1
         v.change("minecraft:magenta_carpet").dampensVibrations(true);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:magenta_concrete_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:magenta_stained_glass_pane")
                 .dampensVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
                 .occludesVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959);
-        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.63.1
         v.change("minecraft:magenta_wool").dampensVibrations(true).occludesVibrations(true);
-        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.63.1
         v.change("minecraft:magenta_wool_double_slab").dampensVibrations(true).occludesVibrations(true);
-        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.63.1
         v.change("minecraft:magenta_wool_slab").dampensVibrations(true).occludesVibrations(true);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:magenta_wool_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", true, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", true, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:mangrove_fence")
                 .dampensVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
                 .occludesVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959);
-        // first coverage, dampens_vibrations per state (8 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:mangrove_fence_gate")
                 .dampensVibrations("in_wall_bit", false, false, true, null)
                 .occludesVibrations("in_wall_bit", false, false, true, null);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:mangrove_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // tint_method "Stem" -> "None": BDS Script API dump 1.26.70.26; CloudburstMC/Data 0021592 says otherwise
-        v.change("minecraft:melon_stem").tintMethod("None");
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:mossy_cobblestone_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:mossy_stone_brick_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:mud_brick_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:nether_brick_fence")
                 .dampensVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
                 .occludesVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:nether_brick_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:normal_stone_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:oak_fence")
                 .dampensVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
                 .occludesVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959);
-    }
-
-    static void part5(Changes v) {
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:oak_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations per state (6 of 12 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (6 of 12 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (6 of 12 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (6 of 12 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:observer")
                 .dampensVibrations("powered_bit", false, false, true, null)
                 .occludesVibrations("powered_bit", false, false, true, null);
-        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.63.1
         v.change("minecraft:orange_carpet").dampensVibrations(true);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:orange_concrete_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:orange_stained_glass_pane")
                 .dampensVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
                 .occludesVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959);
-        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.63.1
         v.change("minecraft:orange_wool").dampensVibrations(true).occludesVibrations(true);
-        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.63.1
         v.change("minecraft:orange_wool_double_slab").dampensVibrations(true).occludesVibrations(true);
-        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.70.26
+    }
+
+    static void part5(Changes v) {
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.63.1
         v.change("minecraft:orange_wool_slab").dampensVibrations(true).occludesVibrations(true);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:orange_wool_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", true, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", true, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:oxidized_copper_bars")
                 .dampensVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
                 .occludesVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:oxidized_cut_copper_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // map_color 0xD87F33FF -> 0x167E86FF: BDS Script API dump 1.26.70.26; CloudburstMC/Data 0021592 says otherwise
-        v.change("minecraft:oxidized_lightning_rod").mapColor(0x167E86FF);
-        // first coverage, dampens_vibrations per state (1 of 2 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (1 of 2 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (1 of 2 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (1 of 2 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:pale_hanging_moss")
                 .dampensVibrations("tip", false, null, true, false)
                 .occludesVibrations("tip", false, null, true, false);
-        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:pale_oak_fence")
                 .dampensVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
                 .occludesVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959);
-        // first coverage, dampens_vibrations per state (8 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:pale_oak_fence_gate")
                 .dampensVibrations("in_wall_bit", false, false, true, null)
                 .occludesVibrations("in_wall_bit", false, false, true, null);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:pale_oak_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.63.1
         v.change("minecraft:pink_carpet").dampensVibrations(true);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:pink_concrete_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:pink_stained_glass_pane")
                 .dampensVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
                 .occludesVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959);
-        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.63.1
         v.change("minecraft:pink_wool").dampensVibrations(true).occludesVibrations(true);
-        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.63.1
         v.change("minecraft:pink_wool_double_slab").dampensVibrations(true).occludesVibrations(true);
-        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.63.1
         v.change("minecraft:pink_wool_slab").dampensVibrations(true).occludesVibrations(true);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:pink_wool_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", true, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", true, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:polished_andesite_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:polished_blackstone_brick_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:polished_blackstone_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:polished_cinnabar_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:polished_deepslate_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:polished_diorite_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:polished_granite_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:polished_sulfur_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:polished_tuff_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:poplar_fence")
                 .dampensVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
                 .occludesVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959);
-        // first coverage, dampens_vibrations per state (8 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:poplar_fence_gate")
                 .dampensVibrations("in_wall_bit", false, false, true, null)
                 .occludesVibrations("in_wall_bit", false, false, true, null);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:poplar_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations per state (1 of 5 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (1 of 5 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (1 of 5 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (1 of 5 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:potent_sulfur")
                 .dampensVibrations("potent_sulfur_state", "continuous", null, "dormant", null,
                         "dry", false, "erupting", null, "wet", null)
                 .occludesVibrations("potent_sulfur_state", "continuous", null, "dormant", null,
                         "dry", false, "erupting", null, "wet", null);
-    }
-
-    static void part6(Changes v) {
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:prismarine_bricks_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:prismarine_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // tint_method "Stem" -> "None": BDS Script API dump 1.26.70.26; CloudburstMC/Data 0021592 says otherwise
-        v.change("minecraft:pumpkin_stem").tintMethod("None");
-        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.63.1
         v.change("minecraft:purple_carpet").dampensVibrations(true);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:purple_concrete_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:purple_stained_glass_pane")
                 .dampensVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
                 .occludesVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959);
-        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.63.1
         v.change("minecraft:purple_wool").dampensVibrations(true).occludesVibrations(true);
-        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.63.1
         v.change("minecraft:purple_wool_double_slab").dampensVibrations(true).occludesVibrations(true);
-        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.70.26
+    }
+
+    static void part6(Changes v) {
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.63.1
         v.change("minecraft:purple_wool_slab").dampensVibrations(true).occludesVibrations(true);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:purple_wool_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", true, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", true, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:purpur_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:quartz_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.63.1
         v.change("minecraft:red_carpet").dampensVibrations(true);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:red_concrete_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:red_nether_brick_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:red_sandstone_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:red_stained_glass_pane")
                 .dampensVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
                 .occludesVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959);
-        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.63.1
         v.change("minecraft:red_wool").dampensVibrations(true).occludesVibrations(true);
-        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.63.1
         v.change("minecraft:red_wool_double_slab").dampensVibrations(true).occludesVibrations(true);
-        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.63.1
         v.change("minecraft:red_wool_slab").dampensVibrations(true).occludesVibrations(true);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:red_wool_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", true, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", true, "outer_left", null, "outer_right", null);
-        // other states than in 26.50 (redstone_signal=0..15): values from BDS Script API dump 1.26.70.26, BDS behaviour probe 1.26.70.26 (climbing), CloudburstMC/Data 0021592
+        // other states than in 26.50 (redstone_signal=0..15): values from BDS Script API dump 1.26.63.1, BDS behaviour probe 1.26.63.1 (climbing), CloudburstMC/Data 0021592
         v.block("minecraft:redstone_wire", "redstone_east='none'|'side'|'up',redstone_north='none'|'side'|'up',redstone_signal=0..15,redstone_south='none'|'side'|'up',redstone_west='none'|'side'|'up'")
                 .explosionResistance(0.0f)
                 .collisionShape(BlockShape.EMPTY)
@@ -1228,11 +1198,7 @@ final class BehaviourChanges26_60 {
                 .liquidFlowDirections("redstone_signal", 0, 63, 1, null, 2, null, 3, null, 4, null,
                         5, null, 6, null, 7, null, 8, null, 9, null, 10, null, 11, null, 12, null,
                         13, null, 14, null, 15, null)
-                .tintMethod("redstone_signal", 0, "None", 1, "RedStoneWire", 2, "RedStoneWire",
-                        3, "RedStoneWire", 4, "RedStoneWire", 5, "RedStoneWire", 6, "RedStoneWire",
-                        7, "RedStoneWire", 8, "RedStoneWire", 9, "RedStoneWire", 10, "RedStoneWire",
-                        11, "RedStoneWire", 12, "RedStoneWire", 13, "RedStoneWire",
-                        14, "RedStoneWire", 15, "RedStoneWire")
+                .tintMethod("RedStoneWire")
                 .translucency(0.8f)
                 .thickness(0.07f)
                 .movementType("redstone_signal", 0, "Popped", 1, null, 2, null, 3, null, 4, null,
@@ -1256,45 +1222,43 @@ final class BehaviourChanges26_60 {
                 .occludesVibrations("redstone_signal", 0, false, 1, null, 2, null, 3, null, 4, null,
                         5, null, 6, null, 7, null, 8, null, 9, null, 10, null, 11, null, 12, null,
                         13, null, 14, null, 15, null);
-        // tint_method "Grass" -> "None": BDS Script API dump 1.26.70.26; CloudburstMC/Data 0021592 says otherwise
-        v.change("minecraft:reeds").tintMethod("None");
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:resin_brick_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:sandstone_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations per state (2 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (2 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (2 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (2 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:scaffolding")
                 .dampensVibrations("stability", 0, false, 1, null, 2, null, 3, null, 4, null,
                         5, null, 6, null, 7, null)
                 .occludesVibrations("stability", 0, false, 1, null, 2, null, 3, null, 4, null,
                         5, null, 6, null, 7, null);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:smooth_quartz_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:smooth_red_sandstone_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:smooth_sandstone_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
@@ -1303,91 +1267,87 @@ final class BehaviourChanges26_60 {
         // dampens_vibrations stays as in the version before (not what every block got)
         // occludes_vibrations stays as in the version before (not what every block got)
         v.change("minecraft:soul_fire").dampensVibrationsUnknown().occludesVibrationsUnknown();
-        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:spruce_fence")
                 .dampensVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
                 .occludesVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959);
-        // first coverage, dampens_vibrations per state (8 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:spruce_fence_gate")
                 .dampensVibrations("in_wall_bit", false, false, true, null)
                 .occludesVibrations("in_wall_bit", false, false, true, null);
-    }
-
-    static void part7(Changes v) {
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:spruce_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:stone_brick_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:stone_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // map_color per state (2 of 3 states): BDS Script API dump 1.26.70.26; CloudburstMC/Data 0021592 says otherwise
-        v.change("minecraft:stripped_cherry_log").mapColor(0xD1B1A1FF);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:sulfur_brick_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:sulfur_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // tint_method "Grass" -> "None": BDS Script API dump 1.26.70.26; CloudburstMC/Data 0021592 says otherwise
-        v.change("minecraft:tall_grass").tintMethod("None");
-        // first coverage, dampens_vibrations per state (5 of 6 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (5 of 6 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (5 of 6 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (5 of 6 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:torch")
                 .dampensVibrations("torch_facing_direction", "east", false, "north", false,
                         "south", false, "top", false, "unknown", null, "west", false)
                 .occludesVibrations("torch_facing_direction", "east", false, "north", false,
                         "south", false, "top", false, "unknown", null, "west", false);
-        // first coverage, dampens_vibrations per state (1 of 256 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (1 of 256 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (1 of 256 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (1 of 256 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:trip_wire")
                 .dampensVibrations(TABLE_ATTACHED_BIT_DISARMED_BIT_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_POWERED_BIT_SUSPENDED_BIT_B8819F)
                 .occludesVibrations(TABLE_ATTACHED_BIT_DISARMED_BIT_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_POWERED_BIT_SUSPENDED_BIT_B8819F);
-        // first coverage, dampens_vibrations per state (4 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (4 of 16 states): BDS Script API dump 1.26.70.26
+    }
+
+    static void part7(Changes v) {
+        // first coverage, dampens_vibrations per state (4 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (4 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:tripwire_hook")
                 .dampensVibrations(TABLE_ATTACHED_BIT_POWERED_BIT_7A8F79)
                 .occludesVibrations(TABLE_ATTACHED_BIT_POWERED_BIT_7A8F79);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:tuff_brick_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:tuff_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations per state (25 of 26 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (25 of 26 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (25 of 26 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (25 of 26 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:twisting_vines")
                 .dampensVibrations("twisting_vines_age", 0, null, 1, false, 2, false, 3, false,
                         4, false, 5, false, 6, false, 7, false, 8, false, 9, false, 10, false,
@@ -1399,100 +1359,156 @@ final class BehaviourChanges26_60 {
                         11, false, 12, false, 13, false, 14, false, 15, false, 16, false, 17, false,
                         18, false, 19, false, 20, false, 21, false, 22, false, 23, false, 24, false,
                         25, false);
-        // first coverage, dampens_vibrations per state (5 of 6 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (5 of 6 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (5 of 6 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (5 of 6 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:underwater_torch")
                 .dampensVibrations("torch_facing_direction", "east", false, "north", false,
                         "south", false, "top", false, "unknown", null, "west", false)
                 .occludesVibrations("torch_facing_direction", "east", false, "north", false,
                         "south", false, "top", false, "unknown", null, "west", false);
-        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:warped_fence")
                 .dampensVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
                 .occludesVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959);
-        // first coverage, dampens_vibrations per state (8 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:warped_fence_gate")
                 .dampensVibrations("in_wall_bit", false, false, true, null)
                 .occludesVibrations("in_wall_bit", false, false, true, null);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:warped_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:waxed_copper_bars")
                 .dampensVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
                 .occludesVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:waxed_cut_copper_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:waxed_exposed_copper_bars")
                 .dampensVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
                 .occludesVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:waxed_exposed_cut_copper_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // map_color 0xD87F33FF -> 0x876B62FF: BDS Script API dump 1.26.70.26; CloudburstMC/Data 0021592 says otherwise
-        v.change("minecraft:waxed_exposed_lightning_rod").mapColor(0x876B62FF);
-        // map_color 0xD87F33FF -> 0x876B62FF: BDS Script API dump 1.26.70.26; CloudburstMC/Data 0021592 says otherwise
-        v.change("minecraft:waxed_lightning_rod").mapColor(0x876B62FF);
-        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:waxed_oxidized_copper_bars")
                 .dampensVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
                 .occludesVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:waxed_oxidized_cut_copper_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // map_color 0xD87F33FF -> 0x167E86FF: BDS Script API dump 1.26.70.26; CloudburstMC/Data 0021592 says otherwise
-        v.change("minecraft:waxed_oxidized_lightning_rod").mapColor(0x167E86FF);
-        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:waxed_weathered_copper_bars")
                 .dampensVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
                 .occludesVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:waxed_weathered_cut_copper_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // map_color 0xD87F33FF -> 0x3A8E8CFF: BDS Script API dump 1.26.70.26; CloudburstMC/Data 0021592 says otherwise
-        v.change("minecraft:waxed_weathered_lightning_rod").mapColor(0x3A8E8CFF);
-        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:weathered_copper_bars")
                 .dampensVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
                 .occludesVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959);
-        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
-        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.70.26
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
         v.change("minecraft:weathered_cut_copper_stairs")
                 .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-        // map_color 0xD87F33FF -> 0x3A8E8CFF: BDS Script API dump 1.26.70.26; CloudburstMC/Data 0021592 says otherwise
-        v.change("minecraft:weathered_lightning_rod").mapColor(0x3A8E8CFF);
+        // first coverage, dampens_vibrations per state (25 of 26 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (25 of 26 states): BDS Script API dump 1.26.63.1
+        v.change("minecraft:weeping_vines")
+                .dampensVibrations("weeping_vines_age", 0, null, 1, false, 2, false, 3, false,
+                        4, false, 5, false, 6, false, 7, false, 8, false, 9, false, 10, false,
+                        11, false, 12, false, 13, false, 14, false, 15, false, 16, false, 17, false,
+                        18, false, 19, false, 20, false, 21, false, 22, false, 23, false, 24, false,
+                        25, false)
+                .occludesVibrations("weeping_vines_age", 0, null, 1, false, 2, false, 3, false,
+                        4, false, 5, false, 6, false, 7, false, 8, false, 9, false, 10, false,
+                        11, false, 12, false, 13, false, 14, false, 15, false, 16, false, 17, false,
+                        18, false, 19, false, 20, false, 21, false, 22, false, 23, false, 24, false,
+                        25, false);
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.63.1
+        v.change("minecraft:white_carpet").dampensVibrations(true);
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        v.change("minecraft:white_concrete_stairs")
+                .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
+                        "none", false, "outer_left", null, "outer_right", null)
+                .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
+                        "none", false, "outer_left", null, "outer_right", null);
+        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
+        v.change("minecraft:white_stained_glass_pane")
+                .dampensVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
+                .occludesVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959);
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.63.1
+        v.change("minecraft:white_wool").dampensVibrations(true).occludesVibrations(true);
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.63.1
+        v.change("minecraft:white_wool_double_slab").dampensVibrations(true).occludesVibrations(true);
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.63.1
+        v.change("minecraft:white_wool_slab").dampensVibrations(true).occludesVibrations(true);
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        v.change("minecraft:white_wool_stairs")
+                .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
+                        "none", true, "outer_left", null, "outer_right", null)
+                .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
+                        "none", true, "outer_left", null, "outer_right", null);
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.63.1
+        v.change("minecraft:yellow_carpet").dampensVibrations(true);
+        // first coverage, dampens_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (8 of 40 states): BDS Script API dump 1.26.63.1
+        v.change("minecraft:yellow_concrete_stairs")
+                .dampensVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
+                        "none", false, "outer_left", null, "outer_right", null)
+                .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
+                        "none", false, "outer_left", null, "outer_right", null);
+        // first coverage, dampens_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations per state (1 of 16 states): BDS Script API dump 1.26.63.1
+        v.change("minecraft:yellow_stained_glass_pane")
+                .dampensVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
+                .occludesVibrations(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959);
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.63.1
+        v.change("minecraft:yellow_wool").dampensVibrations(true).occludesVibrations(true);
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.63.1
+        v.change("minecraft:yellow_wool_double_slab").dampensVibrations(true).occludesVibrations(true);
+        // first coverage, dampens_vibrations = true: BDS Script API dump 1.26.63.1
+        // first coverage, occludes_vibrations = true: BDS Script API dump 1.26.63.1
+        v.change("minecraft:yellow_wool_slab").dampensVibrations(true).occludesVibrations(true);
     }
 
     static void load(Changes v) {
@@ -1505,8 +1521,5 @@ final class BehaviourChanges26_60 {
         part6(v);
         part7(v);
         BehaviourChanges26_60Part2.part8(v);
-        BehaviourChanges26_60Part2.part9(v);
-        BehaviourChanges26_60Part2.part10(v);
-        BehaviourChanges26_60Part2.part11(v);
     }
 }

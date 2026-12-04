@@ -891,7 +891,7 @@ final class BehaviourTables {
      * - minecraft:bamboo_stairs liquid_flow_directions
      * - minecraft:birch_stairs liquid_flow_directions
      * - minecraft:black_concrete_stairs liquid_flow_directions
-     * - and 91 more
+     * - and 96 more
      */
     static final Cell TABLE_CORNER_UPSIDE_DOWN_BIT_WEIRDO_DIRECTION_91C7B2 = Cell.table(new String[] {"minecraft:corner", "upside_down_bit", "weirdo_direction"},
     new Object[][] {{"inner_left", "inner_right", "none", "outer_left", "outer_right"}, {false, true}, {0, 1, 2, 3}},

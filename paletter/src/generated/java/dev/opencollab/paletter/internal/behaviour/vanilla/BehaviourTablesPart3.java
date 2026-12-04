@@ -3,10 +3,7 @@
 package dev.opencollab.paletter.internal.behaviour.vanilla;
 
 import static dev.opencollab.paletter.internal.behaviour.vanilla.BehaviourCaptures.*;
-import static dev.opencollab.paletter.internal.behaviour.vanilla.BehaviourShapes.*;
-import static dev.opencollab.paletter.internal.behaviour.vanilla.BehaviourShapesPart2.*;
 
-import dev.opencollab.paletter.behaviour.BlockShape;
 import dev.opencollab.paletter.internal.behaviour.Cell;
 
 /**
@@ -15,20 +12,7 @@ import dev.opencollab.paletter.internal.behaviour.Cell;
 final class BehaviourTablesPart3 {
     /**
      * Used by:
-     * - minecraft:icicle outline_shape
-     */
-    static final Cell TABLE_ATTACHED_BIT_DRIPSTONE_THICKNESS_HANGING_E3889B = Cell.table(new String[] {"attached_bit", "dripstone_thickness", "hanging"},
-    new Object[][] {{false, true}, {"base", "frustum", "merge", "middle", "tip"}, {false, true}},
-    BOX_2_0_2_14_16_14, BOX_2_0_2_14_16_14, BOX_4_0_4_12_16_12, BOX_4_0_4_12_16_12,
-            BOX_5_0_5_11_16_11, BOX_5_0_5_11_16_11, BOX_3_0_3_13_16_13, BOX_3_0_3_13_16_13,
-            BOX_5_0_5_11_11_11, BOX_5_5_5_11_16_11, BlockShape.FULL_CUBE, BlockShape.FULL_CUBE,
-            BlockShape.FULL_CUBE, BlockShape.FULL_CUBE, BlockShape.FULL_CUBE, BlockShape.FULL_CUBE,
-            BlockShape.FULL_CUBE, BlockShape.FULL_CUBE, BOX_0_0_0_16_11_16, BOX_0_5_0_16_16_16);
-
-    /**
-     * Used by:
      * - minecraft:trip_wire solid (captures)
-     * - minecraft:trip_wire tint_method (captures)
      */
     static final Cell SOURCES_ATTACHED_BIT_DISARMED_BIT_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_POWERED_BIT_SUSPENDED_BIT_B49162 = Cell.table(new String[] {"attached_bit", "disarmed_bit", "minecraft:connection_east", "minecraft:connection_north", "minecraft:connection_south", "minecraft:connection_west", "powered_bit", "suspended_bit"},
     new Object[][] {{false, true}, {false, true}, {false, true}, {false, true}, {false, true}, {false, true}, {false, true}, {false, true}},
@@ -213,7 +197,6 @@ final class BehaviourTablesPart3 {
     /**
      * Used by:
      * - minecraft:tripwire_hook solid (captures)
-     * - minecraft:tripwire_hook tint_method (captures)
      */
     static final Cell SOURCES_ATTACHED_BIT_POWERED_BIT_B6AE5A = Cell.table(new String[] {"attached_bit", "powered_bit"},
     new Object[][] {{false, true}, {false, true}},
@@ -226,6 +209,425 @@ final class BehaviourTablesPart3 {
     static final Cell SOURCES_ATTACHED_BIT_POWERED_BIT_6D82DC = Cell.table(new String[] {"attached_bit", "powered_bit"},
     new Object[][] {{false, true}, {false, true}},
     SCRIPT_API_26_60_MAP_COLOR, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60);
+
+    /**
+     * Used by:
+     * - minecraft:acacia_fence solid (captures)
+     * - minecraft:acacia_fence tint_method (captures)
+     * - minecraft:bamboo_fence solid (captures)
+     * - minecraft:bamboo_fence tint_method (captures)
+     * - minecraft:birch_fence solid (captures)
+     * - minecraft:birch_fence tint_method (captures)
+     * - and 108 more
+     */
+    static final Cell SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_5C584E = Cell.table(new String[] {"minecraft:connection_east", "minecraft:connection_north", "minecraft:connection_south", "minecraft:connection_west"},
+    new Object[][] {{false, true}, {false, true}, {false, true}, {false, true}},
+    SCRIPT_API_26_70_SOLID, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60);
+
+    /**
+     * Used by:
+     * - minecraft:acacia_fence map_color (captures)
+     * - minecraft:bamboo_fence map_color (captures)
+     * - minecraft:birch_fence map_color (captures)
+     * - minecraft:black_stained_glass_pane map_color (captures)
+     * - minecraft:blue_stained_glass_pane map_color (captures)
+     * - minecraft:brown_stained_glass_pane map_color (captures)
+     * - and 51 more
+     */
+    static final Cell SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_7B60D0 = Cell.table(new String[] {"minecraft:connection_east", "minecraft:connection_north", "minecraft:connection_south", "minecraft:connection_west"},
+    new Object[][] {{false, true}, {false, true}, {false, true}, {false, true}},
+    SCRIPT_API_26_70_MAP_COLOR, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60);
+
+    /**
+     * Used by:
+     * - minecraft:campfire solid (captures)
+     * - minecraft:campfire liquid_flow_directions (captures)
+     * - minecraft:campfire movement_type (captures)
+     * - minecraft:campfire sticky_type (captures)
+     * - minecraft:campfire accumulates_snow (captures)
+     * - minecraft:campfire snow_loggable (captures)
+     * - and 3 more
+     */
+    static final Cell SOURCES_EXTINGUISHED_CARDINAL_DIRECTION_34D0D8 = Cell.table(new String[] {"extinguished", "minecraft:cardinal_direction"},
+    new Object[][] {{false, true}, {"east", "north", "south", "west"}},
+    SCRIPT_API_26_70_SOLID, SCRIPT_API_26_70_SOLID, SCRIPT_API_26_70_SOLID, SCRIPT_API_26_60_SOLID,
+            SCRIPT_API_26_70_SOLID, SCRIPT_API_26_70_SOLID, SCRIPT_API_26_70_SOLID,
+            SCRIPT_API_26_70_SOLID);
+
+    /**
+     * Used by:
+     * - minecraft:campfire map_color (captures)
+     */
+    static final Cell SOURCES_EXTINGUISHED_CARDINAL_DIRECTION_AD30E8 = Cell.table(new String[] {"extinguished", "minecraft:cardinal_direction"},
+    new Object[][] {{false, true}, {"east", "north", "south", "west"}},
+    SCRIPT_API_26_70_MAP_COLOR, SCRIPT_API_26_70_MAP_COLOR, SCRIPT_API_26_70_MAP_COLOR,
+            SCRIPT_API_26_60_MAP_COLOR, SCRIPT_API_26_70_MAP_COLOR, SCRIPT_API_26_70_MAP_COLOR,
+            SCRIPT_API_26_70_MAP_COLOR, SCRIPT_API_26_70_MAP_COLOR);
+
+    /**
+     * Used by:
+     * - minecraft:campfire tint_method (captures)
+     */
+    static final Cell SOURCES_EXTINGUISHED_CARDINAL_DIRECTION_35AB95 = Cell.table(new String[] {"extinguished", "minecraft:cardinal_direction"},
+    new Object[][] {{false, true}, {"east", "north", "south", "west"}},
+    SCRIPT_API_26_70_SOLID, SCRIPT_API_26_70_SOLID, SCRIPT_API_26_70_SOLID, CLOUDBURST_DATA_26_60,
+            SCRIPT_API_26_70_SOLID, SCRIPT_API_26_70_SOLID, SCRIPT_API_26_70_SOLID,
+            SCRIPT_API_26_70_SOLID);
+
+    /**
+     * Used by:
+     * - minecraft:chorus_plant solid (captures)
+     * - minecraft:chorus_plant tint_method (captures)
+     */
+    static final Cell SOURCES_CONNECTION_DOWN_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_UP_CONNECTION_WEST_16DE2D = Cell.table(new String[] {"minecraft:connection_down", "minecraft:connection_east", "minecraft:connection_north", "minecraft:connection_south", "minecraft:connection_up", "minecraft:connection_west"},
+    new Object[][] {{false, true}, {false, true}, {false, true}, {false, true}, {false, true}, {false, true}},
+    SCRIPT_API_26_70_SOLID, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60);
+
+    /**
+     * Used by:
+     * - minecraft:chorus_plant map_color (captures)
+     */
+    static final Cell SOURCES_CONNECTION_DOWN_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_UP_CONNECTION_WEST_A6B6AF = Cell.table(new String[] {"minecraft:connection_down", "minecraft:connection_east", "minecraft:connection_north", "minecraft:connection_south", "minecraft:connection_up", "minecraft:connection_west"},
+    new Object[][] {{false, true}, {false, true}, {false, true}, {false, true}, {false, true}, {false, true}},
+    SCRIPT_API_26_70_MAP_COLOR, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60);
+
+    /**
+     * Used by:
+     * - minecraft:fire solid (captures)
+     * - minecraft:fire tint_method (captures)
+     */
+    static final Cell SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_UP_CONNECTION_WEST_066342 = Cell.table(new String[] {"minecraft:connection_east", "minecraft:connection_north", "minecraft:connection_south", "minecraft:connection_up", "minecraft:connection_west"},
+    new Object[][] {{false, true}, {false, true}, {false, true}, {false, true}, {false, true}},
+    SCRIPT_API_26_70_SOLID, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60);
+
+    /**
+     * Used by:
+     * - minecraft:fire map_color (captures)
+     */
+    static final Cell SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_UP_CONNECTION_WEST_205BC4 = Cell.table(new String[] {"minecraft:connection_east", "minecraft:connection_north", "minecraft:connection_south", "minecraft:connection_up", "minecraft:connection_west"},
+    new Object[][] {{false, true}, {false, true}, {false, true}, {false, true}, {false, true}},
+    SCRIPT_API_26_70_MAP_COLOR, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60);
+
+    /**
+     * Used by:
+     * - minecraft:scaffolding solid
+     * - minecraft:scaffolding accumulates_snow
+     * - minecraft:scaffolding snow_loggable
+     * - minecraft:scaffolding obstructs_rain
+     * - minecraft:scaffolding dampens_vibrations
+     * - minecraft:scaffolding occludes_vibrations
+     */
+    static final Cell TABLE_BOTTOM_STABILITY_068AD8 = Cell.table(new String[] {"bottom", "stability"},
+    new Object[][] {{false, true}, {0, 1, 2, 3, 4, 5, 6, 7}},
+    false, null, null, null, null, null, null, null, null, null, null, null, null, null, null,
+            null);
+
+    /**
+     * Used by:
+     * - minecraft:scaffolding liquid_flow_directions
+     */
+    static final Cell TABLE_BOTTOM_STABILITY_10DEB2 = Cell.table(new String[] {"bottom", "stability"},
+    new Object[][] {{false, true}, {0, 1, 2, 3, 4, 5, 6, 7}},
+    63, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null);
+
+    /**
+     * Used by:
+     * - minecraft:scaffolding map_color
+     */
+    static final Cell TABLE_BOTTOM_STABILITY_7A8036 = Cell.table(new String[] {"bottom", "stability"},
+    new Object[][] {{false, true}, {0, 1, 2, 3, 4, 5, 6, 7}},
+    -135683073, null, null, null, null, null, null, null, null, null, null, null, null, null, null,
+            null);
+
+    /**
+     * Used by:
+     * - minecraft:scaffolding tint_method
+     * - minecraft:scaffolding sticky_type
+     */
+    static final Cell TABLE_BOTTOM_STABILITY_E7D4CD = Cell.table(new String[] {"bottom", "stability"},
+    new Object[][] {{false, true}, {0, 1, 2, 3, 4, 5, 6, 7}},
+    "None", null, null, null, null, null, null, null, null, null, null, null, null, null, null,
+            null);
+
+    /**
+     * Used by:
+     * - minecraft:scaffolding movement_type
+     */
+    static final Cell TABLE_BOTTOM_STABILITY_31A1B3 = Cell.table(new String[] {"bottom", "stability"},
+    new Object[][] {{false, true}, {0, 1, 2, 3, 4, 5, 6, 7}},
+    "Popped", null, null, null, null, null, null, null, null, null, null, null, null, null, null,
+            null);
+
+    /**
+     * Used by:
+     * - minecraft:trip_wire solid (captures)
+     * - minecraft:trip_wire tint_method (captures)
+     */
+    static final Cell SOURCES_ATTACHED_BIT_DISARMED_BIT_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_POWERED_BIT_SUSPENDED_BIT_2F2982 = Cell.table(new String[] {"attached_bit", "disarmed_bit", "minecraft:connection_east", "minecraft:connection_north", "minecraft:connection_south", "minecraft:connection_west", "powered_bit", "suspended_bit"},
+    new Object[][] {{false, true}, {false, true}, {false, true}, {false, true}, {false, true}, {false, true}, {false, true}, {false, true}},
+    CLOUDBURST_DATA_26_60, SCRIPT_API_26_70_SOLID, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60);
+
+    /**
+     * Used by:
+     * - minecraft:trip_wire map_color (captures)
+     */
+    static final Cell SOURCES_ATTACHED_BIT_DISARMED_BIT_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_POWERED_BIT_SUSPENDED_BIT_56D304 = Cell.table(new String[] {"attached_bit", "disarmed_bit", "minecraft:connection_east", "minecraft:connection_north", "minecraft:connection_south", "minecraft:connection_west", "powered_bit", "suspended_bit"},
+    new Object[][] {{false, true}, {false, true}, {false, true}, {false, true}, {false, true}, {false, true}, {false, true}, {false, true}},
+    CLOUDBURST_DATA_26_60, SCRIPT_API_26_70_MAP_COLOR, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
+            CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60);
+
+    /**
+     * Used by:
+     * - minecraft:tripwire_hook solid (captures)
+     * - minecraft:tripwire_hook tint_method (captures)
+     */
+    static final Cell SOURCES_ATTACHED_BIT_POWERED_BIT_23F67A = Cell.table(new String[] {"attached_bit", "powered_bit"},
+    new Object[][] {{false, true}, {false, true}},
+    SCRIPT_API_26_70_SOLID, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60);
+
+    /**
+     * Used by:
+     * - minecraft:tripwire_hook map_color (captures)
+     */
+    static final Cell SOURCES_ATTACHED_BIT_POWERED_BIT_DACAFC = Cell.table(new String[] {"attached_bit", "powered_bit"},
+    new Object[][] {{false, true}, {false, true}},
+    SCRIPT_API_26_70_MAP_COLOR, CLOUDBURST_DATA_26_60, CLOUDBURST_DATA_26_60,
             CLOUDBURST_DATA_26_60);
 
     private BehaviourTablesPart3() {

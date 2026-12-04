@@ -65,6 +65,33 @@ class BehaviourImportTest {
     }
 
     @Test
+    void aBundledPreviewIsAVersionOfItsOwn() throws IOException {
+        // Else the captures of a preview build would be those of the newest release before it
+        Path resources = Path.of(System.getProperty("paletter.root", "..")).resolve("paletter/src/main/resources/paletter");
+        List<DataVersion> versions = BehaviourImport.bundled(resources).stream().map(BehaviourImport.Bundled::version).toList();
+        assertEquals(dev.opencollab.paletter.data.PaletteDataSource.directory(resources).versions(), versions);
+        assertTrue(versions.stream().anyMatch(DataVersion::isPreview), "a preview is bundled: " + versions);
+    }
+
+    /** A Script API key whose sources put the probe first: the probe decides, the Script API fills only what it lacks. */
+    @Test
+    void theProbeDecidesAKeyThatRanksItAboveTheScriptApi() {
+        BehaviourImport importer = new BehaviourImport(bundled());
+        Values<Integer> scriptApi = new Values<>();
+        scriptApi.put(BlockBehaviour.CLIMBABLE, 1, true);
+        scriptApi.put(BlockBehaviour.CLIMBABLE, 2, true);
+        Values<Integer> probe = new Values<>();
+        probe.put(BlockBehaviour.CLIMBABLE, 1, false);
+        importer.captures().add(capture(Provenance.Source.SCRIPT_API, V1, scriptApi));
+        importer.captures().add(capture(Provenance.Source.BDS_PROBE, V1, probe));
+        BehaviourStore store = importer.build();
+        assertEquals(false, store.block(BlockBehaviour.CLIMBABLE, 1, V1).value());
+        assertEquals(Provenance.Source.BDS_PROBE, store.block(BlockBehaviour.CLIMBABLE, 1, V1).capture().source());
+        assertEquals(true, store.block(BlockBehaviour.CLIMBABLE, 2, V1).value());
+        assertEquals(Provenance.Source.SCRIPT_API, store.block(BlockBehaviour.CLIMBABLE, 2, V1).capture().source());
+    }
+
+    @Test
     void readsTheGitHistoryAndBuildsTheStore(@TempDir Path repository) throws IOException, InterruptedException {
         git(repository, "init", "-q");
         commit(repository, dump(100, 0.6f), "first");

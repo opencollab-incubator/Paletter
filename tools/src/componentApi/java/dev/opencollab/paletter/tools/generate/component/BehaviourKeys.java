@@ -177,7 +177,7 @@ public final class BehaviourKeys {
         block(Group.MISC, "thickness", "Float", "", List.of("NATIVE:BlockType.mThickness"), null),
         block(Group.MOVEMENT, "climbable", "Boolean", "Whether an entity that can climb ({@code minecraft:can_climb}) climbs in the block, like in a ladder: "
             + "{@code BlockProperty::Climbable} of the block type, measured with {@code Entity.isClimbing}. No add-on component sets it.",
-            List.of("PROBE:climbing", "NATIVE:BlockType.mProperties.Climbable"), null),
+            List.of("PROBE:climbing", "SAPI:BlockClimbablePropertiesComponent.canClimb", "NATIVE:BlockType.mProperties.Climbable"), null),
         block(Group.MISC, "movement_type", "String", "What a piston does with the block: {@code Push}, {@code PushPull}, {@code Popped} or {@code Immovable}.",
             List.of("SAPI:BlockMovableComponent.movementType"), null),
         block(Group.MISC, "sticky_type", "String", "Whether the block pulls its neighbours along when moved ({@code Same}, as slime and honey) or not ({@code None}).",
@@ -230,7 +230,6 @@ public final class BehaviourKeys {
         "SAPI:BlockFluidContainerComponent.getFluidType", "the contents of the block entity (cauldron)",
         "SAPI:BlockPistonComponent.isMoving", "the state of the block entity (piston)",
         "SAPI:BlockPistonComponent.state", "the state of the block entity (piston)",
-        "SAPI:BlockClimbablePropertiesComponent.canClimb", "new in BDS 1.26.70.26 (preview): not yet compared with the climbing probe behind the climbable key (TODO)",
         "SAPI:BlockClimbablePropertiesComponent.canHoldPositionWhileSneaking", "new in BDS 1.26.70.26 (preview): holding position on a climbable block while sneaking, not modelled",
         "SAPI:BlockRecipeCraftingComponent.players", "the players using the block entity (crafter)",
         "SAPI:BlockRecipeProcessingComponent.inputSlotCount", "the slots of a processing block entity: not modelled",
