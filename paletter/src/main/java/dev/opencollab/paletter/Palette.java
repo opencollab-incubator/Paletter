@@ -1111,6 +1111,21 @@ public final class Palette {
     }
 
     /**
+     * Encodes a stack of a variant with only a count and a block state, without building a {@link BedrockItemStack}:
+     * exactly what {@link #encode(BedrockItemStack)} gives for that stack. Add the rest with Cloudburst's builder:
+     * {@code palette.encode(variant, count, state).toBuilder().tag(nbt).build()}.
+     *
+     * @param variant the variant
+     * @param count the stack size
+     * @param blockState the block state the stack places, or null for the item's default block
+     * @return the item data, or {@link ItemData#AIR} as {@link #encode(BedrockItemStack)}
+     * @since 1.0.0
+     */
+    public @NonNull ItemData encode(@NonNull BedrockItemVariant variant, int count, @Nullable BedrockBlockState blockState) {
+        return items.encode(variant, count, blockState);
+    }
+
+    /**
      * Decodes a stack the client sent. The block state is set only if the stack's block differs from the item's default
      * block. The stack of a fallback shared by several variants, or of an item that is not a variant of the newest
      * version, is not recognized.
