@@ -29,12 +29,9 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
-import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -342,24 +339,16 @@ class BehaviourTest {
             oldest.behaviour().provenance(door, BlockBehaviour.COLLISION_SHAPE).captured(), "measured by the probe of each version");
     }
 
-    /** @return {@code data/bds/<build>/behaviour-probe} of the newest build that has one */
-    private static Path newestProbe() throws IOException {
-        Path builds = Path.of(System.getProperty("paletter.root", "..")).resolve("data/bds");
-        try (Stream<Path> stream = Files.list(builds)) {
-            return stream.map(build -> build.resolve("behaviour-probe")).filter(Files::isDirectory)
-                .max(Comparator.comparing(probe -> probe.getParent().getFileName().toString(), BehaviourTest::compareBuilds))
-                .orElseThrow(() -> new AssertionError("no behaviour-probe capture in " + builds));
-        }
-    }
-
-    /**
-     * Orders {@code 1.26.63.1} before {@code 1.26.70.26}: number by number, as {@code Versions.ORDER} of the tools, which
-     * this module's tests cannot see (the tools depend on this module).
-     */
-    private static int compareBuilds(String a, String b) {
-        int[] x = Arrays.stream(a.split("\\.")).mapToInt(Integer::parseInt).toArray();
-        int[] y = Arrays.stream(b.split("\\.")).mapToInt(Integer::parseInt).toArray();
-        return Arrays.compare(x, y);
+    /** @return {@code data/bds/<build>/behaviour-probe} of the build a data version is imported from ({@code builds.txt}) */
+    private static Path probeOf(DataVersion version) throws IOException {
+        Path root = Path.of(System.getProperty("paletter.root", ".."));
+        String build = Files.readAllLines(root.resolve("paletter/src/main/resources/paletter/builds.txt")).stream()
+            .filter(line -> !line.startsWith("#")).map(line -> line.split(" "))
+            .filter(fields -> fields[0].equals(version.name())).map(fields -> fields[1]).findFirst()
+            .orElseThrow(() -> new AssertionError("no build for " + version.name() + " in builds.txt"));
+        Path probe = root.resolve("data/bds").resolve(build).resolve("behaviour-probe");
+        assertTrue(Files.isDirectory(probe), "no behaviour-probe capture in " + probe);
+        return probe;
     }
 
     /** @return a value of the probe's capture as the key's type */
@@ -383,7 +372,8 @@ class BehaviourTest {
 
     @Test
     void customBlocksGetTheDefaultsTheProbeMeasured() throws IOException {
-        Path probe = newestProbe();
+        // each version has its own defaults: those of the probe of the palette's own build
+        Path probe = probeOf(LATEST);
         JsonObject capture = JsonParser.parseString(Files.readString(probe.resolve("capture.json"))).getAsJsonObject();
         String build = probe.getParent().getFileName().toString();
         JsonObject bds = capture.getAsJsonObject("bds");
@@ -470,7 +460,7 @@ class BehaviourTest {
         CustomBlock block = CustomBlock.builder("test:block").component(Friction.of(0.1f)).build();
         Palette palette = latest().extend(PaletteLayer.builder("test").block(block).build());
         VanillaBehaviour.Builder builder = VanillaBehaviour.builder();
-        builder.customDefault(BlockBehaviour.DESTROY_TIME, 1f, Provenance.Source.NATIVE, "test capture");
+        builder.customDefault(LATEST, BlockBehaviour.DESTROY_TIME, 1f, Provenance.Source.NATIVE, "test capture");
         Behaviour behaviour = Behaviour.of(palette, builder.build(), null);
         BlockValues values = behaviour.block(palette.blocks().indexOf(palette.blocks().block("test:block").defaultState()));
 
@@ -482,6 +472,81 @@ class BehaviourTest {
         assertTrue(provenance.reference().contains("NATIVE") && provenance.reference().contains("test capture"), provenance.reference());
         assertEquals(0.9f, values.get(BlockBehaviour.FRICTION), 1e-6f, "what the user set wins");
         assertEquals(-1f, values.getOrElse(BlockBehaviour.EXPLOSION_RESISTANCE, -1f), "another key without a default stays unknown");
+    }
+
+    /** A custom block with no component of the keys asked, in a palette of a version, with the behaviour data given. */
+    private record Plain(Behaviour behaviour, RegisteredBlockState state) {
+        private static final CustomBlock BLOCK = CustomBlock.builder("test:plain").build();
+
+        static Plain of(Paletter paletter, DataVersion version, VanillaBehaviour data) {
+            Palette palette = paletter.vanilla(version).extend(PaletteLayer.builder("test").block(BLOCK).build());
+            return new Plain(Behaviour.of(palette, data, null), palette.blocks().block("test:plain").defaultState());
+        }
+
+        Object value(BehaviourKey<?> key) {
+            return behaviour.resolve(state, key).value();
+        }
+
+        Provenance provenance(BehaviourKey<?> key) {
+            return behaviour.provenance(state, key);
+        }
+
+        String explain(BehaviourKey<?> key) {
+            return behaviour.explain(state, key);
+        }
+    }
+
+    @Test
+    void eachPaletteGetsTheDefaultsOfItsOwnVersionAndAReleaseNeverAPreviews() {
+        // Synthetic: every version's probe measured the same defaults so far, so these differ on purpose
+        Paletter paletter = Paletter.builder().previews(true).behaviour(false).build();
+        List<DataVersion> releases = paletter.versions().stream().filter(v -> !v.isPreview()).toList();
+        DataVersion oldest = releases.getFirst();
+        DataVersion between = releases.get(1);
+        DataVersion release = releases.getLast();
+        DataVersion preview = paletter.versions().stream().filter(DataVersion::isPreview).findFirst().orElseThrow();
+        VanillaBehaviour.Builder builder = VanillaBehaviour.builder();
+        builder.customDefault(oldest, BlockBehaviour.DESTROY_TIME, 1f, Provenance.Source.BDS_PROBE, "capture of the oldest");
+        builder.customDefault(release, BlockBehaviour.DESTROY_TIME, 2f, Provenance.Source.BDS_PROBE, "capture of the release");
+        builder.customDefault(preview, BlockBehaviour.DESTROY_TIME, 3f, Provenance.Source.BDS_PROBE, "capture of the preview");
+        builder.customDefault(preview, BlockBehaviour.EXPLOSION_RESISTANCE, 5f, Provenance.Source.BDS_PROBE, "capture of the preview");
+        VanillaBehaviour data = builder.build();
+
+        Map.of(oldest, 1f, between, 1f, release, 2f, preview, 3f).forEach((version, value) ->
+            assertEquals(value, Plain.of(paletter, version, data).value(BlockBehaviour.DESTROY_TIME), version.name()));
+
+        // Each palette names the capture it used, and the older version it inherits from
+        Plain own = Plain.of(paletter, release, data);
+        assertTrue(own.provenance(BlockBehaviour.DESTROY_TIME).bdsDefault() && !own.provenance(BlockBehaviour.DESTROY_TIME).inherited());
+        assertTrue(own.explain(BlockBehaviour.DESTROY_TIME).contains("capture of the release"), own.explain(BlockBehaviour.DESTROY_TIME));
+        Plain inheriting = Plain.of(paletter, between, data);
+        assertEquals(oldest, inheriting.provenance(BlockBehaviour.DESTROY_TIME).captured());
+        assertTrue(inheriting.provenance(BlockBehaviour.DESTROY_TIME).inherited());
+        String explained = inheriting.explain(BlockBehaviour.DESTROY_TIME);
+        assertTrue(explained.contains("capture of the oldest") && explained.contains("inherited by " + between.name()), explained);
+
+        // The preview's defaults are the preview's palettes' only
+        for (DataVersion version : releases) {
+            Plain plain = Plain.of(paletter, version, data);
+            assertTrue(plain.provenance(BlockBehaviour.EXPLOSION_RESISTANCE).unknownDefault(), version.name());
+            assertFalse(plain.explain(BlockBehaviour.DESTROY_TIME).contains("capture of the preview"), version.name());
+        }
+        assertEquals(5f, Plain.of(paletter, preview, data).value(BlockBehaviour.EXPLOSION_RESISTANCE));
+        assertSame(data.customDefaults(release), data.customDefaults(release), "resolved once per version, shared by its palettes");
+    }
+
+    @Test
+    void theBundledDefaultsNameTheProbeCaptureOfThePalettesVersion() {
+        Paletter paletter = Paletter.builder().previews(true).build();
+        for (DataVersion version : paletter.versions()) {
+            Palette palette = paletter.vanilla(version).extend(PaletteLayer.builder("test").block(Plain.BLOCK).build());
+            RegisteredBlockState state = palette.blocks().block("test:plain").defaultState();
+            String explained = palette.behaviour().explain(state, BlockBehaviour.FRICTION);
+            assertTrue(explained.contains("behaviour-probe/capture.json") && explained.contains(", " + version.name()), version + ": " + explained);
+            if (!version.isPreview()) {
+                assertFalse(explained.contains("beta"), version + " uses a preview capture: " + explained);
+            }
+        }
     }
 
     @Test

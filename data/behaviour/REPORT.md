@@ -273,16 +273,47 @@ Values the source itself says it post-processed after reading BDS (`explain` say
 
 ## Custom content: defaults
 
-Behaviour of custom blocks and items matches BDS: `explain` tells a component the user set (`USER`) from a BDS default. The default of a key (what BDS uses when the component is absent) is what the newest behaviour probe capture measured, with that capture as reference; a key it did not measure has no value (`UNKNOWN_DEFAULT`: `get` throws, `getOrElse` gives the fallback).
+Behaviour of custom blocks and items matches BDS: `explain` tells a component the user set (`USER`) from a BDS default. The default of a key (what BDS uses when the component is absent) is what the behaviour probe capture of the palette's version measured, with that capture as reference. A version whose capture did not measure a key, or that has none, inherits the newest older release's measurement (never a preview's), and `explain` says so; a key no such capture measured has no value (`UNKNOWN_DEFAULT`: `get` throws, `getOrElse` gives the fallback).
 
-- `block:friction` = 0.6 (BDS_PROBE: data/bds/1.26.70.26/behaviour-probe/capture.json (BDS 1.26.70-beta26, Build ID 53625368))
-- `block:light_dampening` = 15 (BDS_PROBE: data/bds/1.26.70.26/behaviour-probe/capture.json (BDS 1.26.70-beta26, Build ID 53625368))
-- `block:light_emission` = 0 (BDS_PROBE: data/bds/1.26.70.26/behaviour-probe/capture.json (BDS 1.26.70-beta26, Build ID 53625368))
-- `block:explosion_resistance` = 0.0 (BDS_PROBE: data/bds/1.26.70.26/behaviour-probe/capture.json (BDS 1.26.70-beta26, Build ID 53625368))
-- `block:collision_shape` = [0.0, 0.0, 0.0, 1.0, 1.0, 1.0] (BDS_PROBE: data/bds/1.26.70.26/behaviour-probe/capture.json (BDS 1.26.70-beta26, Build ID 53625368))
-- `block:burn_odds` = 0 (BDS_PROBE: data/bds/1.26.70.26/behaviour-probe/capture.json (BDS 1.26.70-beta26, Build ID 53625368))
-- `block:flame_odds` = 0 (BDS_PROBE: data/bds/1.26.70.26/behaviour-probe/capture.json (BDS 1.26.70-beta26, Build ID 53625368))
-- `block:climbable` = false (BDS_PROBE: data/bds/1.26.70.26/behaviour-probe/capture.json (BDS 1.26.70-beta26, Build ID 53625368))
+- 26.30: `block:friction` = 0.6 (BDS_PROBE: data/bds/1.26.36.1/behaviour-probe/capture.json (BDS 1.26.36.1, Build ID 48444138))
+- 26.30: `block:light_dampening` = 15 (BDS_PROBE: data/bds/1.26.36.1/behaviour-probe/capture.json (BDS 1.26.36.1, Build ID 48444138))
+- 26.30: `block:light_emission` = 0 (BDS_PROBE: data/bds/1.26.36.1/behaviour-probe/capture.json (BDS 1.26.36.1, Build ID 48444138))
+- 26.30: `block:collision_shape` = [0.0, 0.0, 0.0, 1.0, 1.0, 1.0] (BDS_PROBE: data/bds/1.26.36.1/behaviour-probe/capture.json (BDS 1.26.36.1, Build ID 48444138))
+- 26.30: `block:burn_odds` = 0 (BDS_PROBE: data/bds/1.26.36.1/behaviour-probe/capture.json (BDS 1.26.36.1, Build ID 48444138))
+- 26.30: `block:flame_odds` = 0 (BDS_PROBE: data/bds/1.26.36.1/behaviour-probe/capture.json (BDS 1.26.36.1, Build ID 48444138))
+- 26.30: `block:climbable` = false (BDS_PROBE: data/bds/1.26.36.1/behaviour-probe/capture.json (BDS 1.26.36.1, Build ID 48444138))
+- 26.40: `block:friction` = 0.6 (BDS_PROBE: data/bds/1.26.45.1/behaviour-probe/capture.json (BDS 1.26.45.1, Build ID 49559486))
+- 26.40: `block:light_dampening` = 15 (BDS_PROBE: data/bds/1.26.45.1/behaviour-probe/capture.json (BDS 1.26.45.1, Build ID 49559486))
+- 26.40: `block:light_emission` = 0 (BDS_PROBE: data/bds/1.26.45.1/behaviour-probe/capture.json (BDS 1.26.45.1, Build ID 49559486))
+- 26.40: `block:explosion_resistance` = 0.0 (BDS_PROBE: data/bds/1.26.45.1/behaviour-probe/capture.json (BDS 1.26.45.1, Build ID 49559486))
+- 26.40: `block:collision_shape` = [0.0, 0.0, 0.0, 1.0, 1.0, 1.0] (BDS_PROBE: data/bds/1.26.45.1/behaviour-probe/capture.json (BDS 1.26.45.1, Build ID 49559486))
+- 26.40: `block:burn_odds` = 0 (BDS_PROBE: data/bds/1.26.45.1/behaviour-probe/capture.json (BDS 1.26.45.1, Build ID 49559486))
+- 26.40: `block:flame_odds` = 0 (BDS_PROBE: data/bds/1.26.45.1/behaviour-probe/capture.json (BDS 1.26.45.1, Build ID 49559486))
+- 26.40: `block:climbable` = false (BDS_PROBE: data/bds/1.26.45.1/behaviour-probe/capture.json (BDS 1.26.45.1, Build ID 49559486))
+- 26.50: `block:friction` = 0.6 (BDS_PROBE: data/bds/1.26.52.3/behaviour-probe/capture.json (BDS 1.26.52.3, Build ID 51798905))
+- 26.50: `block:light_dampening` = 15 (BDS_PROBE: data/bds/1.26.52.3/behaviour-probe/capture.json (BDS 1.26.52.3, Build ID 51798905))
+- 26.50: `block:light_emission` = 0 (BDS_PROBE: data/bds/1.26.52.3/behaviour-probe/capture.json (BDS 1.26.52.3, Build ID 51798905))
+- 26.50: `block:explosion_resistance` = 0.0 (BDS_PROBE: data/bds/1.26.52.3/behaviour-probe/capture.json (BDS 1.26.52.3, Build ID 51798905))
+- 26.50: `block:collision_shape` = [0.0, 0.0, 0.0, 1.0, 1.0, 1.0] (BDS_PROBE: data/bds/1.26.52.3/behaviour-probe/capture.json (BDS 1.26.52.3, Build ID 51798905))
+- 26.50: `block:burn_odds` = 0 (BDS_PROBE: data/bds/1.26.52.3/behaviour-probe/capture.json (BDS 1.26.52.3, Build ID 51798905))
+- 26.50: `block:flame_odds` = 0 (BDS_PROBE: data/bds/1.26.52.3/behaviour-probe/capture.json (BDS 1.26.52.3, Build ID 51798905))
+- 26.50: `block:climbable` = false (BDS_PROBE: data/bds/1.26.52.3/behaviour-probe/capture.json (BDS 1.26.52.3, Build ID 51798905))
+- 26.60: `block:friction` = 0.6 (BDS_PROBE: data/bds/1.26.63.1/behaviour-probe/capture.json (BDS 1.26.63.1, Build ID 53340801))
+- 26.60: `block:light_dampening` = 15 (BDS_PROBE: data/bds/1.26.63.1/behaviour-probe/capture.json (BDS 1.26.63.1, Build ID 53340801))
+- 26.60: `block:light_emission` = 0 (BDS_PROBE: data/bds/1.26.63.1/behaviour-probe/capture.json (BDS 1.26.63.1, Build ID 53340801))
+- 26.60: `block:explosion_resistance` = 0.0 (BDS_PROBE: data/bds/1.26.63.1/behaviour-probe/capture.json (BDS 1.26.63.1, Build ID 53340801))
+- 26.60: `block:collision_shape` = [0.0, 0.0, 0.0, 1.0, 1.0, 1.0] (BDS_PROBE: data/bds/1.26.63.1/behaviour-probe/capture.json (BDS 1.26.63.1, Build ID 53340801))
+- 26.60: `block:burn_odds` = 0 (BDS_PROBE: data/bds/1.26.63.1/behaviour-probe/capture.json (BDS 1.26.63.1, Build ID 53340801))
+- 26.60: `block:flame_odds` = 0 (BDS_PROBE: data/bds/1.26.63.1/behaviour-probe/capture.json (BDS 1.26.63.1, Build ID 53340801))
+- 26.60: `block:climbable` = false (BDS_PROBE: data/bds/1.26.63.1/behaviour-probe/capture.json (BDS 1.26.63.1, Build ID 53340801))
+- 26.70: `block:friction` = 0.6 (BDS_PROBE: data/bds/1.26.70.26/behaviour-probe/capture.json (BDS 1.26.70-beta26, Build ID 53625368))
+- 26.70: `block:light_dampening` = 15 (BDS_PROBE: data/bds/1.26.70.26/behaviour-probe/capture.json (BDS 1.26.70-beta26, Build ID 53625368))
+- 26.70: `block:light_emission` = 0 (BDS_PROBE: data/bds/1.26.70.26/behaviour-probe/capture.json (BDS 1.26.70-beta26, Build ID 53625368))
+- 26.70: `block:explosion_resistance` = 0.0 (BDS_PROBE: data/bds/1.26.70.26/behaviour-probe/capture.json (BDS 1.26.70-beta26, Build ID 53625368))
+- 26.70: `block:collision_shape` = [0.0, 0.0, 0.0, 1.0, 1.0, 1.0] (BDS_PROBE: data/bds/1.26.70.26/behaviour-probe/capture.json (BDS 1.26.70-beta26, Build ID 53625368))
+- 26.70: `block:burn_odds` = 0 (BDS_PROBE: data/bds/1.26.70.26/behaviour-probe/capture.json (BDS 1.26.70-beta26, Build ID 53625368))
+- 26.70: `block:flame_odds` = 0 (BDS_PROBE: data/bds/1.26.70.26/behaviour-probe/capture.json (BDS 1.26.70-beta26, Build ID 53625368))
+- 26.70: `block:climbable` = false (BDS_PROBE: data/bds/1.26.70.26/behaviour-probe/capture.json (BDS 1.26.70-beta26, Build ID 53625368))
 
 The friction of a custom block is 1 minus the `minecraft:friction` value, confirmed on BDS by the probe (`friction.components` of its capture).
 
@@ -381,6 +412,7 @@ None.
 - SCRIPT_API 1.26.63.1: 118 colours of [Block.getMapColor] are no whole bytes (BDS keeps colours as floats; Education Edition elements): not stored, rounding would be a guess
 - SCRIPT_API 1.26.70.26: 12 palette states the Script API did not list: [minecraft:chalkboard{direction=10}, minecraft:chalkboard{direction=11}, minecraft:chalkboard{direction=12}, minecraft:chalkboard{direction=13}, minecraft:chalkboard{direction=14}, minecraft:chalkboard{direction=15}, minecraft:chalkboard{direction=4}, minecraft:chalkboard{direction=5}, minecraft:chalkboard{direction=6}, minecraft:chalkboard{direction=7}, minecraft:chalkboard{direction=8}, minecraft:chalkboard{direction=9}]
 - SCRIPT_API 1.26.70.26: 236 colours of [Block.getMapColor, BlockMapColorComponent.color] are no whole bytes (BDS keeps colours as floats; Education Edition elements): not stored, rounding would be a guess
+- BDS_PROBE 1.26.36.1: the default of block:explosion_resistance is unverified: Explosion resistance of probe:plain is not decided: against minecraft:dirt p = 0.26777788701826816 (minecraft:dirt 2/48, minecraft:sand 1/48, probe:plain 6/48, probe:explosion_resistance_0 14/48, probe:destructible_by_explosion 7/48, probe:explosion_resistance_3 0/48)
 - CLOUDBURST_DATA 0021592b1 2026-10-28 (More 26.60 data): 26.60, blocks.json, same block states
 - CLOUDBURST_DATA 88a2436a2 2026-10-20 (Restructure block geometry data and include native position samples): 26.50, blocks.json, same block states
 - CLOUDBURST_DATA 659ce1e2e 2026-09-28 (Fix bad data dump): 26.50, older than the commit used

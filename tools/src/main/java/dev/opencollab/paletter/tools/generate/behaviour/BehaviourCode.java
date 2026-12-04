@@ -129,8 +129,11 @@ public final class BehaviourCode {
                 : CodeBlock.builder().addStatement("b.dispute($L, $L, $L, $S, $L, $L)", versions, literals.capture(mark.capture()),
                     BehaviourLiterals.key(mark.key()), mark.id(), literals.capture(mark.alternative()), value).build());
         }
-        model.customDefaults().forEach((key, value) -> marks.add(CodeBlock.builder().addStatement("b.customDefault($L, $L, $T.$L, $S)",
-            BehaviourLiterals.key(key), literals.value(value.value()), SOURCE, value.source().name(), value.reference()).build()));
+        for (BehaviourStore.Default value : model.customDefaults()) {
+            marks.add(CodeBlock.builder().addStatement("b.customDefault($T.$L, $L, $L, $T.$L, $S)", BehaviourLiterals.CAPTURES,
+                names.versions.get(value.version()), BehaviourLiterals.key(value.key()), literals.value(value.value()), SOURCE,
+                value.source().name(), value.reference()).build());
+        }
         return marks;
     }
 

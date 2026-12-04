@@ -119,6 +119,7 @@ class VanillaRuntimeTest {
         behaviour.dispute(V1, V1, capture, BlockBehaviour.FRICTION, "a:only_first", other, 1f);
         behaviour.dispute(V1, V3, capture, BlockBehaviour.FRICTION, "a:all", other, 2f);
         behaviour.note(V2, V2, capture, BlockBehaviour.FRICTION, "a:second", "n");
+        behaviour.customDefault(V2, BlockBehaviour.FRICTION, 0.6f, Provenance.Source.BDS_PROBE, "probe");
         VanillaBehaviour full = behaviour.build();
         assertSame(full, full.retain(List.of(V1, V2, V3)), "all versions used: nothing to drop");
 
@@ -133,7 +134,8 @@ class VanillaRuntimeTest {
                     retained.note(version, capture, BlockBehaviour.FRICTION, identifier, NbtMap.EMPTY));
             }
         }
-        assertEquals(full.customDefault(BlockBehaviour.FRICTION), retained.customDefault(BlockBehaviour.FRICTION));
+        assertEquals(full.customDefault(V3, BlockBehaviour.FRICTION), retained.customDefault(V3, BlockBehaviour.FRICTION));
+        assertEquals(V2, retained.customDefault(V3, BlockBehaviour.FRICTION).captured(), "V3 inherits V2's default");
     }
 
     @Test

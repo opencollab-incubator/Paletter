@@ -60,8 +60,8 @@ public final class BehaviourImport {
     /** Where the importer writes the generated files, for the generated-by headers and the metadata. */
     static final String COMMAND = "./gradlew :tools:run --args=\"import behaviour --cloudburst-data <checkout of https://github.com/CloudburstMC/Data>\"";
 
-    /** The BDS default of a key for custom content, captured by a source named in {@code source}. */
-    record CustomDefault(BehaviourKey<?> key, Object value, Provenance.Source source, String reference) {
+    /** The BDS default of a key for custom content, captured for {@code version} by a source named in {@code source}. */
+    record CustomDefault(DataVersion version, BehaviourKey<?> key, Object value, Provenance.Source source, String reference) {
     }
 
     /** The vanilla content of one bundled version. */
@@ -144,29 +144,24 @@ public final class BehaviourImport {
     }
 
     /**
-     * The defaults of custom blocks and items (what BDS uses when the component is absent): each default as the newest
-     * {@code data/bds/<bds>/behaviour-probe/capture.json} that measured it has it, that capture being the reference. The
-     * newest capture decides; an older one only fills a key the newer ones left undecided (the explosion test of a probe
-     * is statistical, and a run can fall short of its threshold: {@code unverified_defaults}). The value is a number, a
-     * boolean, a string, or a list of boxes of six coordinates for shapes. A key no probe measured stays unknown.
+     * The defaults of custom blocks and items (what BDS uses when the component is absent), per bundled version: each as the
+     * newest {@code data/bds/<bds>/behaviour-probe/capture.json} of the version measured it (the version from the BDS
+     * protocol), that capture being the reference. A version's defaults are its own capture's only: a key it left undecided
+     * ({@code unverified_defaults}: the explosion test of a probe is statistical, and a run can fall short of its threshold)
+     * or a version without a probe stays without a default of its own here, and the runtime falls back to an older version's
+     * ({@code VanillaBehaviour#customDefaults}). The value is a number, a boolean, a string, or a list of boxes of six
+     * coordinates for shapes.
      */
     void customDefaults(Path bds) throws IOException {
-        if (!Files.isDirectory(bds)) {
-            return;
-        }
-        List<Path> probed;
-        try (Stream<Path> dirs = Files.list(bds)) {
-            probed = dirs.filter(dir -> Files.isRegularFile(dir.resolve(BehaviourProbe.DIRECTORY).resolve(BehaviourProbe.CAPTURE)))
-                .sorted((a, b) -> compare(bdsOrder(b), bdsOrder(a))).toList();
-        }
-        Set<BehaviourKey<?>> decided = new HashSet<>();
-        for (Path dir : probed) {
+        for (Map.Entry<DataVersion, Path> probed : newestPerVersion(bds, BehaviourProbe.DIRECTORY + "/" + BehaviourProbe.CAPTURE).entrySet()) {
+            DataVersion version = probed.getKey();
+            Path dir = probed.getValue();
             Path file = dir.resolve(BehaviourProbe.DIRECTORY).resolve(BehaviourProbe.CAPTURE);
             JsonObject measured = JsonParser.parseString(Files.readString(file)).getAsJsonObject();
             JsonObject build = measured.getAsJsonObject("bds");
             String reference = "data/bds/" + dir.getFileName() + "/" + BehaviourProbe.DIRECTORY + "/" + BehaviourProbe.CAPTURE
                 + " (BDS " + build.get("version").getAsString() + ", Build ID " + build.get("build").getAsString() + ")";
-            if (dir.equals(probed.getFirst()) && measured.has("unverified_defaults")) {
+            if (measured.has("unverified_defaults")) {
                 measured.getAsJsonObject("unverified_defaults").entrySet().forEach(entry -> log.add(Provenance.Source.BDS_PROBE + " "
                     + build.get("version").getAsString() + ": the default of " + entry.getKey() + " is unverified: " + entry.getValue().getAsString()));
             }
@@ -178,9 +173,7 @@ public final class BehaviourImport {
                 if (key == null) {
                     throw new IOException(file + ": unknown key " + name);
                 }
-                if (decided.add(key)) {
-                    customDefaults.add(new CustomDefault(key, typed(key, entry.get("value"), file), Provenance.Source.BDS_PROBE, reference));
-                }
+                customDefaults.add(new CustomDefault(version, key, typed(key, entry.get("value"), file), Provenance.Source.BDS_PROBE, reference));
             }
         }
     }
@@ -616,7 +609,7 @@ public final class BehaviourImport {
         marks(builder, coveredBlocks, Capture::blocks);
         marks(builder, coveredItems, Capture::items);
         for (CustomDefault custom : customDefaults) {
-            builder.defaultOf(raw(custom.key()), custom.value(), custom.source(), custom.reference());
+            builder.defaultOf(custom.version(), raw(custom.key()), custom.value(), custom.source(), custom.reference());
         }
         BehaviourStore store = builder.metadata(metadata()).build();
         if (previous != null) {

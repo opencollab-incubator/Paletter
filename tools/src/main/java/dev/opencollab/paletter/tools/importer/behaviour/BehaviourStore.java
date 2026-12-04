@@ -59,7 +59,8 @@ import java.util.TreeSet;
  *                                   the column has a value for it; no mask: every covered id
  * items: {key: [{capture: int, mask?: byte[], values}]}
  * postprocessed: [{key, capture, ids, note}]   the capture's values of these ids were post-processed by its source
- * defaults: [{key, source, reference, values: [one]}]   the BDS default of custom content without the component
+ * defaults: [{version, key, source, reference, values: [one]}]   the BDS default of custom content without the component,
+ *                                   as the version's own capture measured it
  * metadata: {...}                   what generated the file and from which sources (informational)
  * _generated: string                who wrote the file; readers ignore it, tests check it
  * </pre>
@@ -124,8 +125,8 @@ public final class BehaviourStore {
     public record Dispute(@NonNull Capture capture, @NonNull Object value) {
     }
 
-    /** The BDS default of a key for custom content, and the evidence it comes from. */
-    public record Default(@NonNull Object value, Provenance.@NonNull Source source, @NonNull String reference) {
+    /** The BDS default of a key for custom content as a capture of {@code version} measured it, and that capture. */
+    public record Default(@NonNull String version, @NonNull BehaviourKey<?> key, @NonNull Object value, Provenance.@NonNull Source source, @NonNull String reference) {
     }
 
     /**
@@ -141,14 +142,15 @@ public final class BehaviourStore {
     private final Map<BehaviourKey<?>, List<Column<String[]>>> items;
     private final Map<BehaviourKey<?>, List<Mark<int[]>>> blockMarks;
     private final Map<BehaviourKey<?>, List<Mark<String[]>>> itemMarks;
-    private final Map<BehaviourKey<?>, Default> defaults;
+    /** By version, then key: each version's own measurements only. */
+    private final Map<String, Map<BehaviourKey<?>, Default>> defaults;
     private final NbtMap metadata;
     private final List<String> retired;
 
     private BehaviourStore(List<String> versions, int[] protocols, List<Capture> captures,
                            Map<BehaviourKey<?>, List<Column<int[]>>> blocks, Map<BehaviourKey<?>, List<Column<String[]>>> items,
                            Map<BehaviourKey<?>, List<Mark<int[]>>> blockMarks, Map<BehaviourKey<?>, List<Mark<String[]>>> itemMarks,
-                           Map<BehaviourKey<?>, Default> defaults, NbtMap metadata, List<String> retired) {
+                           Map<String, Map<BehaviourKey<?>, Default>> defaults, NbtMap metadata, List<String> retired) {
         this.retired = List.copyOf(retired);
         this.versions = versions;
         this.protocols = protocols;
@@ -204,9 +206,12 @@ public final class BehaviourStore {
         return metadata;
     }
 
-    /** @return the BDS default of a key for custom content without the component, or null if it is not known */
-    public @Nullable Default defaultOf(@NonNull BehaviourKey<?> key) {
-        return defaults.get(key);
+    /**
+     * @return the BDS default of a key for custom content without the component as the version's own capture measured it,
+     * or null if it did not (another version's measurement is never this version's)
+     */
+    public @Nullable Default defaultOf(@NonNull String version, @NonNull BehaviourKey<?> key) {
+        return defaults.getOrDefault(version, Map.of()).get(key);
     }
 
     /** @return the keys with data */
@@ -420,7 +425,7 @@ public final class BehaviourStore {
         private final Map<BehaviourKey<?>, Map<Object, Object>> current = new HashMap<>();
         private final Map<BehaviourKey<?>, List<Mark<int[]>>> blockMarks = new LinkedHashMap<>();
         private final Map<BehaviourKey<?>, List<Mark<String[]>>> itemMarks = new LinkedHashMap<>();
-        private final Map<BehaviourKey<?>, Default> defaults = new LinkedHashMap<>();
+        private final Map<String, Map<BehaviourKey<?>, Default>> defaults = new LinkedHashMap<>();
         private NbtMap metadata = NbtMap.EMPTY;
 
         public Builder(@NonNull List<DataVersion> versions) {
@@ -501,11 +506,14 @@ public final class BehaviourStore {
         }
 
         /**
-         * Sets the BDS default of a key for custom content that does not set the component. Without it the default is
-         * unknown.
+         * Sets the BDS default of a key for custom content that does not set the component, as a capture of the version
+         * measured it. Without it the version's default is unknown.
          */
-        public <T> @NonNull Builder defaultOf(@NonNull BehaviourKey<T> key, @NonNull T value, Provenance.@NonNull Source source,
-                                              @NonNull String reference) {
+        public <T> @NonNull Builder defaultOf(@NonNull DataVersion version, @NonNull BehaviourKey<T> key, @NonNull T value,
+                                              Provenance.@NonNull Source source, @NonNull String reference) {
+            if (!names.contains(version.name())) {
+                throw new IllegalArgumentException(key + ": default of version " + version + ", not one of " + names);
+            }
             if (!key.type().isInstance(value)) {
                 throw new IllegalArgumentException(key + ": default " + value);
             }
@@ -514,7 +522,7 @@ public final class BehaviourStore {
                 // A default is what BDS itself does: captured by a direct source, with the evidence named
                 throw new IllegalArgumentException(key + ": a default needs a direct BDS source and a reference, got " + source);
             }
-            defaults.put(key, new Default(value, source, reference));
+            defaults.computeIfAbsent(version.name(), v -> new LinkedHashMap<>()).put(key, new Default(version.name(), key, value, source, reference));
             return this;
         }
 
@@ -595,12 +603,18 @@ public final class BehaviourStore {
 
         public @NonNull BehaviourStore build() {
             return new BehaviourStore(List.copyOf(names), protocols.clone(), List.copyOf(captures), copy(blocks), copy(items),
-                copy(blockMarks), copy(itemMarks), new LinkedHashMap<>(defaults), metadata, List.of());
+                copy(blockMarks), copy(itemMarks), copyDefaults(defaults), metadata, List.of());
         }
 
         private static <C> Map<BehaviourKey<?>, List<C>> copy(Map<BehaviourKey<?>, List<C>> map) {
             Map<BehaviourKey<?>, List<C>> copy = new LinkedHashMap<>();
             map.forEach((key, columns) -> copy.put(key, List.copyOf(columns)));
+            return copy;
+        }
+
+        private static Map<String, Map<BehaviourKey<?>, Default>> copyDefaults(Map<String, Map<BehaviourKey<?>, Default>> map) {
+            Map<String, Map<BehaviourKey<?>, Default>> copy = new LinkedHashMap<>();
+            map.forEach((version, byKey) -> copy.put(version, new LinkedHashMap<>(byKey)));
             return copy;
         }
     }
@@ -695,12 +709,17 @@ public final class BehaviourStore {
         Map<BehaviourKey<?>, List<Mark<int[]>>> blockMarks = new LinkedHashMap<>();
         Map<BehaviourKey<?>, List<Mark<String[]>>> itemMarks = new LinkedHashMap<>();
         readMarks(root.getList("postprocessed", NbtType.COMPOUND), blockMarks, itemMarks);
-        Map<BehaviourKey<?>, Default> defaults = new LinkedHashMap<>();
+        Map<String, Map<BehaviourKey<?>, Default>> defaults = new LinkedHashMap<>();
         for (NbtMap entry : root.getList("defaults", NbtType.COMPOUND)) {
             BehaviourKey<?> key = keyOf(entry.getString("key"));
+            String version = entry.getString("version");
+            if (!versions.contains(version)) {
+                throw new IOException("A default of " + entry.getString("key") + " for version '" + version + "', not one of " + versions);
+            }
             if (key != null) {
-                defaults.put(key, new Default(readValues(key, entry, 1, shapes, new HashMap<>())[0],
-                    Provenance.Source.valueOf(entry.getString("source")), entry.getString("reference")));
+                defaults.computeIfAbsent(version, v -> new LinkedHashMap<>()).put(key, new Default(version, key,
+                    readValues(key, entry, 1, shapes, new HashMap<>())[0], Provenance.Source.valueOf(entry.getString("source")),
+                    entry.getString("reference")));
             }
         }
         return new BehaviourStore(versions, protocols, List.copyOf(captures), blocks, items,
@@ -814,8 +833,9 @@ public final class BehaviourStore {
         writeMarks(blockMarks, postProcessed);
         writeMarks(itemMarks, postProcessed);
         List<NbtMap> defaultList = new ArrayList<>();
-        defaults.forEach((key, value) -> defaultList.add(writeValues(key, NbtMap.builder().putString("key", key.toString())
-            .putString("source", value.source().name()).putString("reference", value.reference()), new Object[] {value.value()}, shapes).build()));
+        defaults.values().forEach(byKey -> byKey.forEach((key, value) -> defaultList.add(writeValues(key, NbtMap.builder()
+            .putString("version", value.version()).putString("key", key.toString()).putString("source", value.source().name())
+            .putString("reference", value.reference()), new Object[] {value.value()}, shapes).build())));
         @SuppressWarnings("rawtypes")
         List<NbtList> shapeList = new ArrayList<>();
         for (BlockShape shape : shapes.keySet()) {

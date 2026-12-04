@@ -203,17 +203,20 @@ public final class BehaviourModel {
         return modes;
     }
 
-    /** @return the BDS defaults of custom content, by key */
-    public Map<BehaviourKey<?>, BehaviourStore.Default> customDefaults() {
-        Map<BehaviourKey<?>, BehaviourStore.Default> defaults = new LinkedHashMap<>();
-        for (BehaviourKey<?> key : BLOCK_KEYS) {
-            if (store.defaultOf(key) != null) {
-                defaults.put(key, store.defaultOf(key));
-            }
-        }
-        for (BehaviourKey<?> key : ITEM_KEYS) {
-            if (store.defaultOf(key) != null) {
-                defaults.put(key, store.defaultOf(key));
+    /**
+     * @return the BDS defaults of custom content each generated version's own capture measured: versions oldest first,
+     * then by key
+     */
+    public List<BehaviourStore.Default> customDefaults() {
+        List<BehaviourStore.Default> defaults = new ArrayList<>();
+        for (Version version : versions) {
+            for (List<? extends BehaviourKey<?>> keys : List.of(BLOCK_KEYS, ITEM_KEYS)) {
+                for (BehaviourKey<?> key : keys) {
+                    BehaviourStore.Default found = store.defaultOf(version.version().name(), key);
+                    if (found != null) {
+                        defaults.add(found);
+                    }
+                }
             }
         }
         return defaults;

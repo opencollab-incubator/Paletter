@@ -39,7 +39,8 @@ import java.util.function.Supplier;
  * Custom blocks and items, and vanilla items a layer overrides, are read from the component data the palette sends for
  * them, converted to the engine units of the key: e.g. {@code minecraft:friction} 0.4 is {@link BlockBehaviour#FRICTION}
  * 0.6, {@code minecraft:collision_box} in pixels is a {@code BlockShape} in blocks. A custom block or item without the
- * component gets BDS's default for the key, if it is known; else there is no value ({@link Provenance#unknownDefault()}).
+ * component gets BDS's default for the key as the palette's version measured it (an older release's when it did not,
+ * {@link Provenance#inherited()}), if it is known; else there is no value ({@link Provenance#unknownDefault()}).
  * <p>
  * Values are kept in dense columns, one per key ({@link BehaviourKey#ordinal()}), of the {@link BehaviourGroup groups} the
  * {@code Paletter} loads only: {@link #loadAll} builds them when a palette is compiled (else the first time a key is asked
@@ -64,8 +65,9 @@ public final class Behaviour {
     /** The groups whose keys have values: the others throw, and are never built. */
     private final Set<BehaviourGroup> groups;
     /**
-     * The BDS defaults of custom content ({@link VanillaBehaviour#customDefault}), a few entries kept from the first time
-     * they are read, and shared with the extensions: an extension of custom content only never reads the vanilla values.
+     * The BDS defaults of custom content of the palette's version ({@link VanillaBehaviour#customDefaults}), a few entries
+     * kept from the first time they are read (the instance every palette of the version shares), and shared with the
+     * extensions, which have the same version: an extension of custom content only never reads the vanilla values.
      */
     private volatile @Nullable Map<BehaviourKey<?>, VanillaBehaviour.Default> defaults;
     /** The behaviour of the palette this one extends, whose states come first here; null if there is none. */
@@ -392,11 +394,11 @@ public final class Behaviour {
         }
     }
 
-    /** @return the BDS defaults of custom content, read once */
+    /** @return the BDS defaults of custom content of the palette's version, read once */
     private Map<BehaviourKey<?>, VanillaBehaviour.Default> defaults(Lookup lookup) {
         Map<BehaviourKey<?>, VanillaBehaviour.Default> found = defaults;
         if (found == null) {
-            defaults = found = lookup.all().customDefaults();
+            defaults = found = lookup.all().customDefaults(palette.version());
         }
         return found;
     }
@@ -535,7 +537,7 @@ public final class Behaviour {
             return new Value(null, Provenance.unknownDefault(version));
         }
         return new Value(fallback.value(), new Provenance(Provenance.Source.BDS_DEFAULT,
-            fallback.source() + " " + fallback.reference(), version, version));
+            fallback.source() + " " + fallback.reference(), fallback.captured(), version));
     }
 
     private Value captured(Hit hit, Lookup lookup) {

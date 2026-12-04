@@ -174,12 +174,14 @@ final class BehaviourReport {
     private void customDefaults(StringBuilder out) {
         out.append("## Custom content: defaults\n\nBehaviour of custom blocks and items matches BDS: "
             + "`explain` tells a component the user set (`USER`) from a BDS default. The default of a key (what BDS uses when "
-            + "the component is absent) is what the newest behaviour probe capture measured, with that capture as reference; a key "
-            + "it did not measure has no value (`UNKNOWN_DEFAULT`: `get` throws, `getOrElse` gives the fallback).\n\n");
+            + "the component is absent) is what the behaviour probe capture of the palette's version measured, with that capture as "
+            + "reference. A version whose capture did not measure a key, or that has none, inherits the newest older release's "
+            + "measurement (never a preview's), and `explain` says so; a key no such capture measured has no value "
+            + "(`UNKNOWN_DEFAULT`: `get` throws, `getOrElse` gives the fallback).\n\n");
         if (customDefaults.isEmpty()) {
             out.append("Known defaults: none yet. Every default of a custom block or item is unknown.\n\n");
         } else {
-            customDefaults.forEach(d -> out.append("- `").append(d.key()).append("` = ").append(format(d.value())).append(" (")
+            customDefaults.forEach(d -> out.append("- ").append(d.version().name()).append(": `").append(d.key()).append("` = ").append(format(d.value())).append(" (")
                 .append(d.source()).append(": ").append(d.reference()).append(")\n"));
             out.append('\n');
         }

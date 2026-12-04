@@ -10,11 +10,15 @@ import org.cloudburstmc.nbt.NbtMap;
 import java.lang.ref.SoftReference;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.NavigableMap;
 import java.util.Objects;
+import java.util.TreeMap;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Supplier;
 
 /**
@@ -25,12 +29,12 @@ import java.util.function.Supplier;
  * <p>
  * A palette of a version that has no data of its own uses the newest older one ({@link #version}), as for a preview.
  * Besides the values: what a capture's source said it post-processed, the values other captures disputed, both per
- * capture ({@link #note}, {@link #disputes}), and the BDS defaults of custom content ({@link #customDefault}).
+ * capture ({@link #note}, {@link #disputes}), and the BDS defaults of custom content ({@link #customDefaults}), per version.
  */
 @Internal
 public final class VanillaBehaviour {
-    /** The BDS default of a key for custom content, and the evidence it comes from. */
-    public record Default(@NonNull Object value, Provenance.@NonNull Source source, @NonNull String reference) {
+    /** The BDS default of a key for custom content, the version whose capture measured it, and that capture. */
+    public record Default(@NonNull DataVersion captured, @NonNull Object value, Provenance.@NonNull Source source, @NonNull String reference) {
     }
 
     /** Another capture's value for the same block state or item. */
@@ -55,9 +59,13 @@ public final class VanillaBehaviour {
     private final List<VanillaVersion> versions;
     /** The marks by capture, key and block or item; read by the tests. */
     final Map<MarkKey, List<Mark>> marks;
-    private final Map<BehaviourKey<?>, Default> defaults;
+    /** The defaults each version's own capture measured, by version (oldest first), then key; shared by every instance. */
+    private final NavigableMap<DataVersion, Map<BehaviourKey<?>, Default>> defaults;
+    /** The defaults a data version uses ({@link #customDefaults}), resolved once per version and shared by its palettes. */
+    private final Map<DataVersion, Map<BehaviourKey<?>, Default>> resolvedDefaults = new ConcurrentHashMap<>();
 
-    private VanillaBehaviour(List<VanillaVersion> versions, Map<MarkKey, List<Mark>> marks, Map<BehaviourKey<?>, Default> defaults) {
+    private VanillaBehaviour(List<VanillaVersion> versions, Map<MarkKey, List<Mark>> marks,
+                             NavigableMap<DataVersion, Map<BehaviourKey<?>, Default>> defaults) {
         this.versions = versions;
         this.marks = marks;
         this.defaults = defaults;
@@ -246,14 +254,29 @@ public final class VanillaBehaviour {
         return mark.value() instanceof Cell cell ? cell.get(states) : mark.value();
     }
 
-    /** @return the BDS default of a key for custom content without the component, or null if it is not known */
-    public @Nullable Default customDefault(@NonNull BehaviourKey<?> key) {
-        return defaults.get(key);
+    /** @return the BDS default of a key for custom content of the version without the component ({@link #customDefaults}), or null */
+    public @Nullable Default customDefault(@NonNull DataVersion version, @NonNull BehaviourKey<?> key) {
+        return customDefaults(version).get(key);
     }
 
-    /** @return the BDS defaults of custom content by key ({@link #customDefault}): a few entries, the same for every version */
-    @NonNull Map<BehaviourKey<?>, Default> customDefaults() {
-        return defaults;
+    /**
+     * The BDS defaults of custom content a data version uses, by key: of each key, what the version's own capture measured,
+     * else the measurement of the newest older release ({@link Default#captured} says which: the value is inherited). A
+     * preview's measurements are its own palettes' only: no other version, older or newer, uses them.
+     *
+     * @return a few entries, the same instance for every palette of the version
+     */
+    public @NonNull Map<BehaviourKey<?>, Default> customDefaults(@NonNull DataVersion version) {
+        return resolvedDefaults.computeIfAbsent(version, v -> {
+            Map<BehaviourKey<?>, Default> found = new LinkedHashMap<>();
+            for (Map.Entry<DataVersion, Map<BehaviourKey<?>, Default>> measured : defaults.descendingMap().entrySet()) {
+                DataVersion captured = measured.getKey();
+                if (captured.name().equals(v.name()) || !captured.isPreview() && captured.protocolVersion() <= v.protocolVersion()) {
+                    measured.getValue().forEach(found::putIfAbsent);
+                }
+            }
+            return Map.copyOf(found);
+        });
     }
 
     public static @NonNull Builder builder() {
@@ -264,7 +287,7 @@ public final class VanillaBehaviour {
     public static final class Builder {
         private final List<VanillaVersion> versions = new ArrayList<>();
         private final List<Given> marks = new ArrayList<>();
-        private final Map<BehaviourKey<?>, Default> defaults = new LinkedHashMap<>();
+        private final NavigableMap<DataVersion, Map<BehaviourKey<?>, Default>> defaults = new TreeMap<>();
         private final Map<Object, Object> pool = new HashMap<>();
         private final Map<String, BlockSchema.Parsed> schemas = new HashMap<>();
         private @Nullable VanillaVersionBuilder current;
@@ -306,9 +329,10 @@ public final class VanillaBehaviour {
             return this;
         }
 
-        public @NonNull Builder customDefault(@NonNull BehaviourKey<?> key, @NonNull Object value, Provenance.@NonNull Source source,
-                                              @NonNull String reference) {
-            defaults.put(key, new Default(value, source, reference));
+        /** Sets the BDS default of a key for custom content as the version's own capture measured it. */
+        public @NonNull Builder customDefault(@NonNull DataVersion version, @NonNull BehaviourKey<?> key, @NonNull Object value,
+                                              Provenance.@NonNull Source source, @NonNull String reference) {
+            defaults.computeIfAbsent(version, v -> new LinkedHashMap<>()).put(key, new Default(version, value, source, reference));
             return this;
         }
 
@@ -326,7 +350,9 @@ public final class VanillaBehaviour {
                 byKey.computeIfAbsent(given.key(), k -> new ArrayList<>()).add(new Mark(given.alternative(), given.value(), from, to));
             }
             byKey.replaceAll((key, list) -> List.copyOf(list));
-            return new VanillaBehaviour(List.copyOf(versions), Map.copyOf(byKey), Map.copyOf(defaults));
+            NavigableMap<DataVersion, Map<BehaviourKey<?>, Default>> measured = new TreeMap<>();
+            defaults.forEach((version, measuredByKey) -> measured.put(version, Map.copyOf(measuredByKey)));
+            return new VanillaBehaviour(List.copyOf(versions), Map.copyOf(byKey), Collections.unmodifiableNavigableMap(measured));
         }
     }
 }

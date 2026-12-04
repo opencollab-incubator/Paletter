@@ -6,7 +6,7 @@ import com.palantir.javapoet.ClassName;
 import com.palantir.javapoet.CodeBlock;
 import com.palantir.javapoet.FieldSpec;
 import com.palantir.javapoet.TypeSpec;
-import dev.opencollab.paletter.behaviour.BehaviourKey;
+import dev.opencollab.paletter.tools.importer.behaviour.BehaviourStore;
 import dev.opencollab.paletter.behaviour.BlockShape;
 import dev.opencollab.paletter.tools.generate.behaviour.BehaviourNames.TableKey;
 import dev.opencollab.paletter.tools.generate.behaviour.BehaviourNames.TableKind;
@@ -50,9 +50,9 @@ final class BehaviourConstants {
             String user = BehaviourNames.constant(mark.id()) + "_" + BehaviourNames.constant(mark.key().name()) + (mark.alternative() == null ? "_NOTE" : "_DISPUTE");
             fit(names, mark.value(), TableKind.MARKS, user, mark.id() + " " + mark.key().name() + (mark.alternative() == null ? " (note)" : " (dispute)"));
         }
-        for (BehaviourKey<?> key : model.customDefaults().keySet()) {
-            if (model.customDefaults().get(key).value() instanceof BlockShape shape) {
-                names.shape(shape, "DEFAULT_" + BehaviourNames.constant(key.name()));
+        for (BehaviourStore.Default value : model.customDefaults()) {
+            if (value.value() instanceof BlockShape shape) {
+                names.shape(shape, "DEFAULT_" + BehaviourNames.constant(value.key().name()));
             }
         }
     }

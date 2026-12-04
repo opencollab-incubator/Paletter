@@ -266,40 +266,44 @@ class BehaviourImportTest {
     }
 
     @Test
-    void customDefaultsAreWhatTheNewestProbeCaptureMeasured(@TempDir Path bds) throws IOException {
+    void customDefaultsAreWhatTheProbeCaptureOfTheVersionMeasured(@TempDir Path bds) throws IOException {
         BehaviourImport none = new BehaviourImport(bundled());
         none.customDefaults(bds.resolve("missing"));
-        assertNull(none.build().defaultOf(BlockBehaviour.FRICTION), "no capture: unknown");
+        assertNull(none.build().defaultOf("1.0", BlockBehaviour.FRICTION), "no capture: unknown");
 
         probeDirectory(bds);
         BehaviourImport importer = new BehaviourImport(bundled());
         importer.customDefaults(bds);
         BehaviourStore store = importer.build();
-        assertEquals(0.6f, store.defaultOf(BlockBehaviour.FRICTION).value());
-        assertEquals(15, store.defaultOf(BlockBehaviour.LIGHT_DAMPENING).value());
-        assertEquals(BlockShape.FULL_CUBE, store.defaultOf(BlockBehaviour.COLLISION_SHAPE).value());
-        assertEquals(Provenance.Source.BDS_PROBE, store.defaultOf(BlockBehaviour.FRICTION).source());
-        assertEquals("data/bds/1.0.0.1/behaviour-probe/capture.json (BDS 1.0.0.1, Build ID 42)", store.defaultOf(BlockBehaviour.FRICTION).reference());
-        assertNull(store.defaultOf(BlockBehaviour.FLAME_ODDS), "not measured: unknown");
+        assertEquals(0.6f, store.defaultOf("1.0", BlockBehaviour.FRICTION).value());
+        assertEquals(15, store.defaultOf("1.0", BlockBehaviour.LIGHT_DAMPENING).value());
+        assertEquals(BlockShape.FULL_CUBE, store.defaultOf("1.0", BlockBehaviour.COLLISION_SHAPE).value());
+        assertEquals(Provenance.Source.BDS_PROBE, store.defaultOf("1.0", BlockBehaviour.FRICTION).source());
+        assertEquals("data/bds/1.0.0.1/behaviour-probe/capture.json (BDS 1.0.0.1, Build ID 42)", store.defaultOf("1.0", BlockBehaviour.FRICTION).reference());
+        assertNull(store.defaultOf("1.0", BlockBehaviour.FLAME_ODDS), "not measured: unknown");
+        assertNull(store.defaultOf("2.0", BlockBehaviour.FRICTION), "the capture of protocol 10 is V1's only");
         BehaviourStore read = BehaviourStore.read(new java.io.ByteArrayInputStream(bytes(store)));
-        assertEquals(BlockShape.FULL_CUBE, read.defaultOf(BlockBehaviour.COLLISION_SHAPE).value(), "shapes survive the file");
+        assertEquals(BlockShape.FULL_CUBE, read.defaultOf("1.0", BlockBehaviour.COLLISION_SHAPE).value(), "shapes survive the file");
     }
 
     @Test
-    void anOlderProbeFillsOnlyADefaultTheNewestLeftUndecided(@TempDir Path bds) throws IOException {
+    void eachVersionKeepsItsOwnProbesDefaults(@TempDir Path bds) throws IOException {
         probeDirectory(bds);
         Path newer = Files.createDirectories(bds.resolve("1.0.0.2").resolve("behaviour-probe"));
+        Files.writeString(bds.resolve("1.0.0.2").resolve("experiments.json"), "{\"protocol\": 20}");
         Files.writeString(newer.resolve("capture.json"), """
             {"bds": {"version": "1.0.0.2", "build": "43"},
              "defaults": [{"key": "block:light_dampening", "value": 14, "method": "m"}],
              "unverified_defaults": {"block:friction": "not decided"}}""");
         BehaviourImport importer = new BehaviourImport(bundled());
         importer.customDefaults(bds);
-        BehaviourStore store = importer.build();
-        assertEquals(14, store.defaultOf(BlockBehaviour.LIGHT_DAMPENING).value(), "the newest decides");
-        assertEquals("data/bds/1.0.0.2/behaviour-probe/capture.json (BDS 1.0.0.2, Build ID 43)", store.defaultOf(BlockBehaviour.LIGHT_DAMPENING).reference());
-        assertEquals(0.6f, store.defaultOf(BlockBehaviour.FRICTION).value(), "undecided in the newest: the older measurement");
-        assertEquals("data/bds/1.0.0.1/behaviour-probe/capture.json (BDS 1.0.0.1, Build ID 42)", store.defaultOf(BlockBehaviour.FRICTION).reference());
+        BehaviourStore store = BehaviourStore.read(new java.io.ByteArrayInputStream(bytes(importer.build())));
+        assertEquals(14, store.defaultOf("2.0", BlockBehaviour.LIGHT_DAMPENING).value(), "V2's own capture");
+        assertEquals("data/bds/1.0.0.2/behaviour-probe/capture.json (BDS 1.0.0.2, Build ID 43)", store.defaultOf("2.0", BlockBehaviour.LIGHT_DAMPENING).reference());
+        assertEquals(15, store.defaultOf("1.0", BlockBehaviour.LIGHT_DAMPENING).value(), "the newer capture leaves V1's value alone");
+        assertEquals("data/bds/1.0.0.1/behaviour-probe/capture.json (BDS 1.0.0.1, Build ID 42)", store.defaultOf("1.0", BlockBehaviour.LIGHT_DAMPENING).reference());
+        assertNull(store.defaultOf("2.0", BlockBehaviour.FRICTION), "undecided in V2's capture: none of V2's own (the runtime inherits V1's)");
+        assertNull(store.defaultOf("3.0", BlockBehaviour.LIGHT_DAMPENING), "V3 has no capture");
         assertTrue(importer.log.stream().anyMatch(line -> line.contains("block:friction is unverified")), importer.log.toString());
     }
 

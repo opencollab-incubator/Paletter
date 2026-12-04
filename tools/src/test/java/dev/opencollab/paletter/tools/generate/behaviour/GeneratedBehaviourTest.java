@@ -83,12 +83,16 @@ class GeneratedBehaviourTest {
                 }
             }
         }
-        for (BehaviourKey<?> key : allKeys()) {
-            BehaviourStore.Default expected = store.defaultOf(key);
-            VanillaBehaviour.Default actual = data.customDefault(key);
-            if (!Objects.equals(expected == null ? null : List.of(expected.value(), expected.source(), expected.reference()),
-                actual == null ? null : List.of(actual.value(), actual.source(), actual.reference()))) {
-                differences.add("default of " + key + ": " + expected + " / " + actual);
+        // A version's default is its own capture's where it has one, else the store's of the version it inherits from
+        for (DataVersion version : paletter.versions()) {
+            for (BehaviourKey<?> key : allKeys()) {
+                VanillaBehaviour.Default actual = data.customDefault(version, key);
+                BehaviourStore.Default own = store.defaultOf(version.name(), key);
+                BehaviourStore.Default expected = own != null || actual == null ? own : store.defaultOf(actual.captured().name(), key);
+                if (!Objects.equals(expected == null ? null : List.of(expected.version(), expected.value(), expected.source(), expected.reference()),
+                    actual == null ? null : List.of(actual.captured().name(), actual.value(), actual.source(), actual.reference()))) {
+                    differences.add("default of " + key + " in " + version + ": " + expected + " / " + actual);
+                }
             }
         }
         System.out.println("Compared " + compared + " values of " + paletter.versions().size() + " palettes (" + known + " known, " + marked

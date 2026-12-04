@@ -389,7 +389,8 @@ String why = palette.resolve(state).behaviour().explain(BlockBehaviour.FRICTION)
 - `explain` returns one line for debugging (value, source and capture, whether set by the user, inherited, post-processed
   or disputed). Not a format to parse.
 - Custom blocks and items answer from their components (`Friction`, `LightEmission`, `CollisionBox`, `MaxStackSize`, ...);
-  a key without its component gets the BDS default measured by the behaviour probe.
+  a key without its component gets the BDS default the behaviour probe measured on the palette's version (an older
+  release's, marked inherited, if that version has none; a preview's only on that preview's palettes).
 - Shapes are those of one state; shapes that depend on neighbours or position (plant offsets) are up to you.
 - `behaviour(BehaviourGroup...)` on the builder loads only those groups of keys (`SHAPES`, `MOVEMENT`, `MINING`, ...; every
   group by default), built when a palette compiles: a key of another group throws `IllegalStateException` naming the

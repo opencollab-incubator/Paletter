@@ -228,14 +228,48 @@ final class BehaviourMarks {
         b.note(V26_70, V26_70, BDS_PROBE_26_70_DOORS, BlockBehaviour.COLLISION_SHAPE, "minecraft:waxed_weathered_copper_door", "composed: the axis the panel is thin on is measured (bodies stopped at both faces); its length and height are the block's 0 to 1, not measured");
         b.note(V26_70, V26_70, BDS_PROBE_26_70_DOORS, BlockBehaviour.COLLISION_SHAPE, "minecraft:weathered_copper_door", "composed: the axis the panel is thin on is measured (bodies stopped at both faces); its length and height are the block's 0 to 1, not measured");
         b.note(V26_70, V26_70, BDS_PROBE_26_70_DOORS, BlockBehaviour.COLLISION_SHAPE, "minecraft:wooden_door", "composed: the axis the panel is thin on is measured (bodies stopped at both faces); its length and height are the block's 0 to 1, not measured");
-        b.customDefault(BlockBehaviour.EXPLOSION_RESISTANCE, 0.0f, Provenance.Source.BDS_PROBE, "data/bds/1.26.70.26/behaviour-probe/capture.json (BDS 1.26.70-beta26, Build ID 53625368)");
-        b.customDefault(BlockBehaviour.FRICTION, 0.6f, Provenance.Source.BDS_PROBE, "data/bds/1.26.70.26/behaviour-probe/capture.json (BDS 1.26.70-beta26, Build ID 53625368)");
-        b.customDefault(BlockBehaviour.COLLISION_SHAPE, BlockShape.FULL_CUBE, Provenance.Source.BDS_PROBE, "data/bds/1.26.70.26/behaviour-probe/capture.json (BDS 1.26.70-beta26, Build ID 53625368)");
-        b.customDefault(BlockBehaviour.LIGHT_EMISSION, 0, Provenance.Source.BDS_PROBE, "data/bds/1.26.70.26/behaviour-probe/capture.json (BDS 1.26.70-beta26, Build ID 53625368)");
-        b.customDefault(BlockBehaviour.LIGHT_DAMPENING, 15, Provenance.Source.BDS_PROBE, "data/bds/1.26.70.26/behaviour-probe/capture.json (BDS 1.26.70-beta26, Build ID 53625368)");
-        b.customDefault(BlockBehaviour.FLAME_ODDS, 0, Provenance.Source.BDS_PROBE, "data/bds/1.26.70.26/behaviour-probe/capture.json (BDS 1.26.70-beta26, Build ID 53625368)");
-        b.customDefault(BlockBehaviour.BURN_ODDS, 0, Provenance.Source.BDS_PROBE, "data/bds/1.26.70.26/behaviour-probe/capture.json (BDS 1.26.70-beta26, Build ID 53625368)");
-        b.customDefault(BlockBehaviour.CLIMBABLE, false, Provenance.Source.BDS_PROBE, "data/bds/1.26.70.26/behaviour-probe/capture.json (BDS 1.26.70-beta26, Build ID 53625368)");
+        b.customDefault(BehaviourCaptures.V26_30, BlockBehaviour.FRICTION, 0.6f, Provenance.Source.BDS_PROBE, "data/bds/1.26.36.1/behaviour-probe/capture.json (BDS 1.26.36.1, Build ID 48444138)");
+        b.customDefault(BehaviourCaptures.V26_30, BlockBehaviour.COLLISION_SHAPE, BlockShape.FULL_CUBE, Provenance.Source.BDS_PROBE, "data/bds/1.26.36.1/behaviour-probe/capture.json (BDS 1.26.36.1, Build ID 48444138)");
+        b.customDefault(BehaviourCaptures.V26_30, BlockBehaviour.LIGHT_EMISSION, 0, Provenance.Source.BDS_PROBE, "data/bds/1.26.36.1/behaviour-probe/capture.json (BDS 1.26.36.1, Build ID 48444138)");
+        b.customDefault(BehaviourCaptures.V26_30, BlockBehaviour.LIGHT_DAMPENING, 15, Provenance.Source.BDS_PROBE, "data/bds/1.26.36.1/behaviour-probe/capture.json (BDS 1.26.36.1, Build ID 48444138)");
+        b.customDefault(BehaviourCaptures.V26_30, BlockBehaviour.FLAME_ODDS, 0, Provenance.Source.BDS_PROBE, "data/bds/1.26.36.1/behaviour-probe/capture.json (BDS 1.26.36.1, Build ID 48444138)");
+        b.customDefault(BehaviourCaptures.V26_30, BlockBehaviour.BURN_ODDS, 0, Provenance.Source.BDS_PROBE, "data/bds/1.26.36.1/behaviour-probe/capture.json (BDS 1.26.36.1, Build ID 48444138)");
+        b.customDefault(BehaviourCaptures.V26_30, BlockBehaviour.CLIMBABLE, false, Provenance.Source.BDS_PROBE, "data/bds/1.26.36.1/behaviour-probe/capture.json (BDS 1.26.36.1, Build ID 48444138)");
+        b.customDefault(BehaviourCaptures.V26_40, BlockBehaviour.EXPLOSION_RESISTANCE, 0.0f, Provenance.Source.BDS_PROBE, "data/bds/1.26.45.1/behaviour-probe/capture.json (BDS 1.26.45.1, Build ID 49559486)");
+        b.customDefault(BehaviourCaptures.V26_40, BlockBehaviour.FRICTION, 0.6f, Provenance.Source.BDS_PROBE, "data/bds/1.26.45.1/behaviour-probe/capture.json (BDS 1.26.45.1, Build ID 49559486)");
+        b.customDefault(BehaviourCaptures.V26_40, BlockBehaviour.COLLISION_SHAPE, BlockShape.FULL_CUBE, Provenance.Source.BDS_PROBE, "data/bds/1.26.45.1/behaviour-probe/capture.json (BDS 1.26.45.1, Build ID 49559486)");
+        b.customDefault(BehaviourCaptures.V26_40, BlockBehaviour.LIGHT_EMISSION, 0, Provenance.Source.BDS_PROBE, "data/bds/1.26.45.1/behaviour-probe/capture.json (BDS 1.26.45.1, Build ID 49559486)");
+        b.customDefault(BehaviourCaptures.V26_40, BlockBehaviour.LIGHT_DAMPENING, 15, Provenance.Source.BDS_PROBE, "data/bds/1.26.45.1/behaviour-probe/capture.json (BDS 1.26.45.1, Build ID 49559486)");
+        b.customDefault(BehaviourCaptures.V26_40, BlockBehaviour.FLAME_ODDS, 0, Provenance.Source.BDS_PROBE, "data/bds/1.26.45.1/behaviour-probe/capture.json (BDS 1.26.45.1, Build ID 49559486)");
+        b.customDefault(BehaviourCaptures.V26_40, BlockBehaviour.BURN_ODDS, 0, Provenance.Source.BDS_PROBE, "data/bds/1.26.45.1/behaviour-probe/capture.json (BDS 1.26.45.1, Build ID 49559486)");
+        b.customDefault(BehaviourCaptures.V26_40, BlockBehaviour.CLIMBABLE, false, Provenance.Source.BDS_PROBE, "data/bds/1.26.45.1/behaviour-probe/capture.json (BDS 1.26.45.1, Build ID 49559486)");
+        b.customDefault(BehaviourCaptures.V26_50, BlockBehaviour.EXPLOSION_RESISTANCE, 0.0f, Provenance.Source.BDS_PROBE, "data/bds/1.26.52.3/behaviour-probe/capture.json (BDS 1.26.52.3, Build ID 51798905)");
+        b.customDefault(BehaviourCaptures.V26_50, BlockBehaviour.FRICTION, 0.6f, Provenance.Source.BDS_PROBE, "data/bds/1.26.52.3/behaviour-probe/capture.json (BDS 1.26.52.3, Build ID 51798905)");
+    }
+
+    static void part6(VanillaBehaviour.Builder b) {
+        b.customDefault(BehaviourCaptures.V26_50, BlockBehaviour.COLLISION_SHAPE, BlockShape.FULL_CUBE, Provenance.Source.BDS_PROBE, "data/bds/1.26.52.3/behaviour-probe/capture.json (BDS 1.26.52.3, Build ID 51798905)");
+        b.customDefault(BehaviourCaptures.V26_50, BlockBehaviour.LIGHT_EMISSION, 0, Provenance.Source.BDS_PROBE, "data/bds/1.26.52.3/behaviour-probe/capture.json (BDS 1.26.52.3, Build ID 51798905)");
+        b.customDefault(BehaviourCaptures.V26_50, BlockBehaviour.LIGHT_DAMPENING, 15, Provenance.Source.BDS_PROBE, "data/bds/1.26.52.3/behaviour-probe/capture.json (BDS 1.26.52.3, Build ID 51798905)");
+        b.customDefault(BehaviourCaptures.V26_50, BlockBehaviour.FLAME_ODDS, 0, Provenance.Source.BDS_PROBE, "data/bds/1.26.52.3/behaviour-probe/capture.json (BDS 1.26.52.3, Build ID 51798905)");
+        b.customDefault(BehaviourCaptures.V26_50, BlockBehaviour.BURN_ODDS, 0, Provenance.Source.BDS_PROBE, "data/bds/1.26.52.3/behaviour-probe/capture.json (BDS 1.26.52.3, Build ID 51798905)");
+        b.customDefault(BehaviourCaptures.V26_50, BlockBehaviour.CLIMBABLE, false, Provenance.Source.BDS_PROBE, "data/bds/1.26.52.3/behaviour-probe/capture.json (BDS 1.26.52.3, Build ID 51798905)");
+        b.customDefault(BehaviourCaptures.V26_60, BlockBehaviour.EXPLOSION_RESISTANCE, 0.0f, Provenance.Source.BDS_PROBE, "data/bds/1.26.63.1/behaviour-probe/capture.json (BDS 1.26.63.1, Build ID 53340801)");
+        b.customDefault(BehaviourCaptures.V26_60, BlockBehaviour.FRICTION, 0.6f, Provenance.Source.BDS_PROBE, "data/bds/1.26.63.1/behaviour-probe/capture.json (BDS 1.26.63.1, Build ID 53340801)");
+        b.customDefault(BehaviourCaptures.V26_60, BlockBehaviour.COLLISION_SHAPE, BlockShape.FULL_CUBE, Provenance.Source.BDS_PROBE, "data/bds/1.26.63.1/behaviour-probe/capture.json (BDS 1.26.63.1, Build ID 53340801)");
+        b.customDefault(BehaviourCaptures.V26_60, BlockBehaviour.LIGHT_EMISSION, 0, Provenance.Source.BDS_PROBE, "data/bds/1.26.63.1/behaviour-probe/capture.json (BDS 1.26.63.1, Build ID 53340801)");
+        b.customDefault(BehaviourCaptures.V26_60, BlockBehaviour.LIGHT_DAMPENING, 15, Provenance.Source.BDS_PROBE, "data/bds/1.26.63.1/behaviour-probe/capture.json (BDS 1.26.63.1, Build ID 53340801)");
+        b.customDefault(BehaviourCaptures.V26_60, BlockBehaviour.FLAME_ODDS, 0, Provenance.Source.BDS_PROBE, "data/bds/1.26.63.1/behaviour-probe/capture.json (BDS 1.26.63.1, Build ID 53340801)");
+        b.customDefault(BehaviourCaptures.V26_60, BlockBehaviour.BURN_ODDS, 0, Provenance.Source.BDS_PROBE, "data/bds/1.26.63.1/behaviour-probe/capture.json (BDS 1.26.63.1, Build ID 53340801)");
+        b.customDefault(BehaviourCaptures.V26_60, BlockBehaviour.CLIMBABLE, false, Provenance.Source.BDS_PROBE, "data/bds/1.26.63.1/behaviour-probe/capture.json (BDS 1.26.63.1, Build ID 53340801)");
+        b.customDefault(BehaviourCaptures.V26_70, BlockBehaviour.EXPLOSION_RESISTANCE, 0.0f, Provenance.Source.BDS_PROBE, "data/bds/1.26.70.26/behaviour-probe/capture.json (BDS 1.26.70-beta26, Build ID 53625368)");
+        b.customDefault(BehaviourCaptures.V26_70, BlockBehaviour.FRICTION, 0.6f, Provenance.Source.BDS_PROBE, "data/bds/1.26.70.26/behaviour-probe/capture.json (BDS 1.26.70-beta26, Build ID 53625368)");
+        b.customDefault(BehaviourCaptures.V26_70, BlockBehaviour.COLLISION_SHAPE, BlockShape.FULL_CUBE, Provenance.Source.BDS_PROBE, "data/bds/1.26.70.26/behaviour-probe/capture.json (BDS 1.26.70-beta26, Build ID 53625368)");
+        b.customDefault(BehaviourCaptures.V26_70, BlockBehaviour.LIGHT_EMISSION, 0, Provenance.Source.BDS_PROBE, "data/bds/1.26.70.26/behaviour-probe/capture.json (BDS 1.26.70-beta26, Build ID 53625368)");
+        b.customDefault(BehaviourCaptures.V26_70, BlockBehaviour.LIGHT_DAMPENING, 15, Provenance.Source.BDS_PROBE, "data/bds/1.26.70.26/behaviour-probe/capture.json (BDS 1.26.70-beta26, Build ID 53625368)");
+        b.customDefault(BehaviourCaptures.V26_70, BlockBehaviour.FLAME_ODDS, 0, Provenance.Source.BDS_PROBE, "data/bds/1.26.70.26/behaviour-probe/capture.json (BDS 1.26.70-beta26, Build ID 53625368)");
+        b.customDefault(BehaviourCaptures.V26_70, BlockBehaviour.BURN_ODDS, 0, Provenance.Source.BDS_PROBE, "data/bds/1.26.70.26/behaviour-probe/capture.json (BDS 1.26.70-beta26, Build ID 53625368)");
+        b.customDefault(BehaviourCaptures.V26_70, BlockBehaviour.CLIMBABLE, false, Provenance.Source.BDS_PROBE, "data/bds/1.26.70.26/behaviour-probe/capture.json (BDS 1.26.70-beta26, Build ID 53625368)");
     }
 
     static void load(VanillaBehaviour.Builder b) {
@@ -245,5 +279,6 @@ final class BehaviourMarks {
         part3(b);
         part4(b);
         part5(b);
+        part6(b);
     }
 }
