@@ -11,7 +11,7 @@ import org.checkerframework.checker.nullness.qual.NonNull;
  * compiles them to the wire format of each palette's protocol.
  * <p>
  * Bedrock adds components in minor releases, so a {@code switch} over it needs a {@code default}; the compiler
- * enforces it (docs/api.md, "Evolution").
+ * enforces it (docs/architecture.md, "API evolution").
  *
  * @see <a href="https://learn.microsoft.com/en-us/minecraft/creator/reference/content/blockreference/examples/blockstateandtraitlistings?view=minecraft-bedrock-stable">Microsoft Learn: block states and traits</a>
  * @since 1.0.0

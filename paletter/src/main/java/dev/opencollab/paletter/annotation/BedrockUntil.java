@@ -13,7 +13,7 @@ import java.lang.annotation.Target;
  * <p>
  * It describes Bedrock, not the Java API: the annotated element stays, {@code @Deprecated}, palettes of older versions
  * still serve it, and newer ones leave it out with a report warning. It is removed only in a major Paletter release
- * (docs/api.md, "Evolution").
+ * (docs/architecture.md, "API evolution").
  *
  * @since 1.0.0
  * @see BedrockSince

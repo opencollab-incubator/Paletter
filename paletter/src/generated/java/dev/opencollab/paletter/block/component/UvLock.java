@@ -15,7 +15,7 @@ import org.checkerframework.checker.nullness.qual.NonNull;
  * </ul>
  * <p>
  * Bedrock may add forms, so a {@code switch} over it needs a {@code default}; the compiler enforces it
- * (docs/api.md, "Evolution").
+ * (docs/architecture.md, "API evolution").
  * <p>
  * Used by: {@code block:minecraft:embedded_visual:geometry.uv_lock}, {@code block:minecraft:geometry:uv_lock}, {@code block:minecraft:item_visual:geometry.uv_lock}.
  *

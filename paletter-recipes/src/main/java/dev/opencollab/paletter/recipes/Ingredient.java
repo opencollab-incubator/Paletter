@@ -7,7 +7,7 @@ import dev.opencollab.paletter.vanilla.BedrockItemVariant;
 /**
  * What a recipe slot takes, as BDS sends it. Every ingredient has a {@link #count()}: how many items the slot uses.
  * Bedrock adds kinds of ingredients, so a {@code switch} over one needs a {@code default}; the compiler enforces it
- * (docs/api.md, "Evolution").
+ * (docs/architecture.md, "API evolution").
  *
  * @since 1.0.0
  */

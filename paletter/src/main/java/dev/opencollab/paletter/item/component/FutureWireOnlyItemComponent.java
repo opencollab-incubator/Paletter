@@ -4,7 +4,7 @@ import org.checkerframework.checker.nullness.qual.NonNull;
 
 /**
  * Never instantiated: it makes a switch over {@code WireOnlyItemComponent} need a {@code default}, as Bedrock adds
- * variants in minor releases (docs/api.md, "Evolution").
+ * variants in minor releases (docs/architecture.md, "API evolution").
  */
 final class FutureWireOnlyItemComponent implements WireOnlyItemComponent {
     private FutureWireOnlyItemComponent() {

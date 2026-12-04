@@ -276,8 +276,8 @@ public final class CustomBlock {
     /**
      * An entry of {@code permutations}: components applied when a Molang condition on the state holds. A {@link BlockTags}
      * component adds tags while the condition holds, sent as the permutation's {@code blockTags}, as BDS sends them
-     * (data/bds/1.26.70.26/permutation-tags). A final class, not a record, so that it can grow with Bedrock (docs/api.md,
-     * "Evolution").
+     * (data/bds/1.26.70.26/permutation-tags). A final class, not a record, so that it can grow with Bedrock (docs/architecture.md,
+     * "API evolution").
      *
      * @since 1.0.0
      */

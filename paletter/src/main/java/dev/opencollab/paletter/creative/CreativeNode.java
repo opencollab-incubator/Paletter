@@ -5,7 +5,7 @@ package dev.opencollab.paletter.creative;
  * or a {@link CreativeItem} that is not in any group ("loose").
  * <p>
  * Use pattern matching to tell them apart, with a {@code default}: Bedrock may add kinds of elements, and the compiler
- * enforces the {@code default} (docs/api.md, "Evolution"):
+ * enforces the {@code default} (docs/architecture.md, "API evolution"):
  * <pre>{@code
  * switch (node) {
  *     case CreativeGroup group -> ...

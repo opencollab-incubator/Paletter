@@ -7,7 +7,7 @@ import org.checkerframework.checker.nullness.qual.NonNull;
 
 /**
  * Never instantiated: it makes a switch over {@code BlockComponent} need a {@code default}, as Bedrock adds
- * variants in minor releases (docs/api.md, "Evolution").
+ * variants in minor releases (docs/architecture.md, "API evolution").
  */
 final class FutureBlockComponent implements BlockComponent {
     private FutureBlockComponent() {

@@ -5,7 +5,7 @@ package dev.opencollab.paletter.block.component;
 
 /**
  * Never instantiated: it makes a switch over {@code UvLock} need a {@code default}, as Bedrock adds
- * variants in minor releases (docs/api.md, "Evolution").
+ * variants in minor releases (docs/architecture.md, "API evolution").
  */
 final class FutureUvLock implements UvLock {
     private FutureUvLock() {

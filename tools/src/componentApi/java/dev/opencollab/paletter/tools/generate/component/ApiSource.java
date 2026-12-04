@@ -105,7 +105,7 @@ final class ApiSource {
     /**
      * The class that keeps a sealed type open: a sealed type Bedrock can add variants to also permits it. It is not
      * public, so no {@code case} can name it, and a switch over the sealed type outside its package needs a
-     * {@code default}, which the compiler enforces (docs/api.md, "Evolution"). It has no instances.
+     * {@code default}, which the compiler enforces (docs/architecture.md, "API evolution"). It has no instances.
      */
     static ClassName sentinelName(ClassName sealed) {
         String name = "Future" + sealed.simpleName();
@@ -117,7 +117,7 @@ final class ApiSource {
         boolean nested = self.enclosingClassName() != null;
         TypeSpec.Builder type = TypeSpec.classBuilder(self).addModifiers(Modifier.FINAL).addSuperinterface(sealed)
             .addJavadoc("Never instantiated: it makes a switch over {@code $L} need a {@code default}, as Bedrock adds\n"
-                + "variants in minor releases (docs/api.md, \"Evolution\").\n", String.join(".", sealed.simpleNames()))
+                + "variants in minor releases (docs/architecture.md, \"API evolution\").\n", String.join(".", sealed.simpleNames()))
             .addMethod(MethodSpec.constructorBuilder().addModifiers(Modifier.PRIVATE).build());
         if (nested) {
             type.addModifiers(Modifier.PRIVATE, Modifier.STATIC);
@@ -175,7 +175,7 @@ final class ApiSource {
             doc.append("<p>\nHand-written wire-only components, for fields with no add-on JSON source: see {@link WireOnlyItemComponent}.\n");
         }
         doc.append("<p>\nBedrock adds components in minor releases, so a {@code switch} over it needs a {@code default}; the compiler\n"
-            + "enforces it (docs/api.md, \"Evolution\").\n");
+            + "enforces it (docs/architecture.md, \"API evolution\").\n");
         String list = Docs.learnUrl(model.lists.get(kind == Kind.ITEM ? "item" : kind == Kind.BLOCK ? "block" : "trait"));
         if (list != null) {
             doc.append("\n@see <a href=\"").append(list).append("\">Microsoft Learn: ")

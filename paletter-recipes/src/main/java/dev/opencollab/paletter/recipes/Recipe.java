@@ -9,7 +9,7 @@ import java.util.UUID;
 
 /**
  * A vanilla recipe, as BDS sends it. Smelting recipes are {@link Shapeless} recipes of a furnace station ({@link RecipeStations}). The
- * recipes are final classes made with builders (a field Bedrock adds is a new builder setter, docs/api.md "Evolution"), and
+ * recipes are final classes made with builders (a field Bedrock adds is a new builder setter, docs/architecture.md "API evolution"), and
  * check their own shape: the ingredients of a {@link Shaped} fill its grid, and a recipe has results. Net ids are not
  * part of it (they number the recipes a server sends, whatever it adds), and neither are the random UUIDs BDS gives
  * crafting recipes: only the {@link Multi} recipes have fixed ones.

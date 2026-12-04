@@ -42,7 +42,7 @@ final class UnionSource {
             doc.append("    <li>{@link ").append(v.name).append("}: ").append(meaning(v)).append("</li>\n");
         }
         doc.append("</ul>\n<p>\nBedrock may add forms, so a {@code switch} over it needs a {@code default}; the compiler enforces it\n"
-            + "(docs/api.md, \"Evolution\").\n");
+            + "(docs/architecture.md, \"API evolution\").\n");
         doc.append("<p>\nUsed by: ").append(String.join(", ", u.users.stream().sorted().map(x -> "{@code " + x + "}").toList())).append(".\n");
         if (u.owner == null) {
             doc.append("\n@since ").append(since).append('\n');

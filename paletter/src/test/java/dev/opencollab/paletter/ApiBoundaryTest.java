@@ -170,7 +170,7 @@ class ApiBoundaryTest {
         "/\\*\\*(.*?)\\*/\\s*((?:@[\\w.]+(?:\\([^)]*\\))?\\s*)*)(?:public|protected)\\s+([^;{=]*)", Pattern.DOTALL);
 
     /**
-     * Every public member of the hand-written API says since when it exists (docs/api.md "Evolution"); a member added to
+     * Every public member of the hand-written API says since when it exists (docs/architecture.md "API evolution"); a member added to
      * a type after its first release must not seem as old as the type. Generated sources are not checked here.
      */
     @Test

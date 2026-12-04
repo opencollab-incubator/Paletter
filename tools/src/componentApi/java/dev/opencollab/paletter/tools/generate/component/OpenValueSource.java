@@ -23,8 +23,8 @@ import static dev.opencollab.paletter.tools.generate.component.ApiSource.nonNull
 
 /**
  * Writes an open value class: an add-on JSON string field with documented values, a constant per documented value and
- * {@code of} for any other string, so a value Bedrock adds can be built and sent before Paletter knows it (docs/api.md,
- * "Evolution"). Known values are interned: {@code of} returns the constant, so {@code ==} works for them.
+ * {@code of} for any other string, so a value Bedrock adds can be built and sent before Paletter knows it (docs/architecture.md,
+ * "API evolution"). Known values are interned: {@code of} returns the constant, so {@code ==} works for them.
  */
 final class OpenValueSource {
     /** The private static fields of an open value class; no constant may take these names. */

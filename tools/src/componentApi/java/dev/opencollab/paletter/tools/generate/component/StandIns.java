@@ -25,7 +25,7 @@ import java.util.Set;
 
 /**
  * The stand-ins of what left the model, rebuilt from {@code api-history.json} ({@link ApiHistory}), so that a Bedrock
- * update costs users deprecation warnings, not compile errors (docs/api.md, "Evolution"):
+ * update costs users deprecation warnings, not compile errors (docs/architecture.md, "API evolution"):
  * <ul>
  *     <li>a removed field of a live component keeps a {@code @Deprecated(forRemoval = true)} accessor that returns the
  *     field's default and a builder setter that does nothing ({@link ObjType#removedFields});</li>

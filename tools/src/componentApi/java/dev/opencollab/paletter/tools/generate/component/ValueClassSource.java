@@ -58,8 +58,8 @@ import static dev.opencollab.paletter.tools.generate.component.ApiSource.unionNa
 /**
  * Writes the value class of a component and of each of its objects: a final class with a private constructor, record-style
  * accessors, {@code equals}, {@code hashCode} and {@code toString}, factories and a builder ({@link BuilderSource}). Not a
- * record, so that a field Bedrock adds is a new accessor and builder setter, not a new canonical constructor (docs/api.md,
- * "Evolution").
+ * record, so that a field Bedrock adds is a new accessor and builder setter, not a new canonical constructor (docs/architecture.md,
+ * "API evolution").
  */
 final class ValueClassSource {
     private final Comp c;

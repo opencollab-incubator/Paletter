@@ -719,7 +719,7 @@ public final class MaterialInstances implements BlockComponent {
      * </ul>
      * <p>
      * Bedrock may add forms, so a {@code switch} over it needs a {@code default}; the compiler enforces it
-     * (docs/api.md, "Evolution").
+     * (docs/architecture.md, "API evolution").
      * <p>
      * Used by: {@code block:minecraft:material_instances:*}, {@code block:minecraft:material_instances:down}, {@code block:minecraft:material_instances:east}, {@code block:minecraft:material_instances:north}, {@code block:minecraft:material_instances:south}, {@code block:minecraft:material_instances:up}, {@code block:minecraft:material_instances:west}.
      */
@@ -781,7 +781,7 @@ public final class MaterialInstances implements BlockComponent {
 
     /**
      * Never instantiated: it makes a switch over {@code MaterialInstances.InstanceOrAlias} need a {@code default}, as Bedrock adds
-     * variants in minor releases (docs/api.md, "Evolution").
+     * variants in minor releases (docs/architecture.md, "API evolution").
      */
     private static final class FutureInstanceOrAlias implements InstanceOrAlias {
         private FutureInstanceOrAlias() {

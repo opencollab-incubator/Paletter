@@ -14,7 +14,7 @@ import java.util.regex.Pattern;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * {@code setter(null)} unsets a nullable field and never needs a cast (docs/api.md, "Builders"): no builder has another
+ * {@code setter(null)} unsets a nullable field and never needs a cast (docs/architecture.md, "Builders"): no builder has another
  * overload of one reference parameter next to a setter that takes {@code @Nullable}.
  */
 class BuilderOverloadsTest {

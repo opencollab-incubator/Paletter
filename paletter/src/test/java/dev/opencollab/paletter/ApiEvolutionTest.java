@@ -14,7 +14,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * What Bedrock defines stays open (docs/api.md, "Evolution"): the component packages have no public records but the shapes
+ * What Bedrock defines stays open (docs/architecture.md, "API evolution"): the component packages have no public records but the shapes
  * fixed by definition, no enums of documented values, and every sealed type Bedrock adds variants to has its sentinel.
  */
 class ApiEvolutionTest {

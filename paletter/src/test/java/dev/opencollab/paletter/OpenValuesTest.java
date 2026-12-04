@@ -18,7 +18,7 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * What Bedrock defines is open (docs/api.md, "Evolution"): a documented string value is an open value class that takes a
+ * What Bedrock defines is open (docs/architecture.md, "API evolution"): a documented string value is an open value class that takes a
  * value Paletter does not know, and a block state's value can be read without its enum.
  */
 class OpenValuesTest {

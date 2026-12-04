@@ -11,7 +11,7 @@ import java.util.Set;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * What Bedrock defines stays open (docs/api.md, "Evolution"): {@link Recipe} and {@link Ingredient} each permit a sentinel,
+ * What Bedrock defines stays open (docs/architecture.md, "API evolution"): {@link Recipe} and {@link Ingredient} each permit a sentinel,
  * and the only records are the shapes fixed by definition.
  */
 class RecipesEvolutionTest {

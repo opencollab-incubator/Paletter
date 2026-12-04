@@ -23,7 +23,7 @@ import org.checkerframework.checker.nullness.qual.NonNull;
  * </ul>
  * <p>
  * Bedrock adds components in minor releases, so a {@code switch} over it needs a {@code default}; the compiler
- * enforces it (docs/api.md, "Evolution").
+ * enforces it (docs/architecture.md, "API evolution").
  *
  * @see <a href="https://learn.microsoft.com/en-us/minecraft/creator/reference/content/blockreference/examples/blockcomponents/blockcomponentslist?view=minecraft-bedrock-stable">Microsoft Learn: block components</a>
  * @since 1.0.0

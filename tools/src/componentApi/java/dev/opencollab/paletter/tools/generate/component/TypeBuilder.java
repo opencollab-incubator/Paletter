@@ -312,7 +312,7 @@ final class TypeBuilder {
             e.values.add(value);
             e.constants.add(constant);
         }
-        // A value that left the docs keeps its recorded constant, deprecated (docs/api.md, "Evolution")
+        // A value that left the docs keeps its recorded constant, deprecated (docs/architecture.md, "API evolution")
         for (Map.Entry<String, JsonElement> recorded : new TreeMap<>(hand.history.recordedSection("constants").asMap()).entrySet()) {
             String value = recorded.getKey().startsWith(key + "=") ? recorded.getKey().substring(key.length() + 1) : null;
             if (value == null || strings.contains(value)) {

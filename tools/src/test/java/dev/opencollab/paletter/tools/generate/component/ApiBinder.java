@@ -523,7 +523,7 @@ public final class ApiBinder {
             // A union: the first form that takes the JSON value
             for (Class<?> form : raw.getPermittedSubclasses()) {
                 if (!form.isRecord()) {
-                    continue; // the sentinel that keeps the union open (docs/api.md, "Evolution")
+                    continue; // the sentinel that keeps the union open (docs/architecture.md, "API evolution")
                 }
                 Type component = form.getRecordComponents()[0].getGenericType();
                 IN_UNION.set(IN_UNION.get() + 1);

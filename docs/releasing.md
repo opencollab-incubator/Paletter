@@ -17,7 +17,7 @@ snapshot (`checkReleaseDependencies` fails it).
 2. Tag the commit `vX.Y.Z` and push both. The tag publishes the release to `https://repo.opencollab.dev/maven-releases`.
 3. Publish a GitHub release from the tag.
 4. Write `X.Y.Z` into `paletter/api/released.version` and `paletter-recipes/api/released.version`. From then on the
-   build fails on binary incompatible API changes against that release (see [api.md](api.md)).
+   build fails on binary incompatible API changes against that release (see [api.md](api.md#compatibility)).
 5. Set `version` to the next `-SNAPSHOT` and commit.
 
 Signing is optional: with the secrets `PALETTER_SIGNING_KEY` (an ASCII-armored PGP key) and `PALETTER_SIGNING_PASSWORD`,

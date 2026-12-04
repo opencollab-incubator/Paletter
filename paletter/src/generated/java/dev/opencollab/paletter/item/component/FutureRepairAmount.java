@@ -5,7 +5,7 @@ package dev.opencollab.paletter.item.component;
 
 /**
  * Never instantiated: it makes a switch over {@code RepairAmount} need a {@code default}, as Bedrock adds
- * variants in minor releases (docs/api.md, "Evolution").
+ * variants in minor releases (docs/architecture.md, "API evolution").
  */
 final class FutureRepairAmount implements RepairAmount {
     private FutureRepairAmount() {

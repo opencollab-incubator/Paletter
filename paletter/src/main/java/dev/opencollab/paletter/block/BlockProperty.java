@@ -12,7 +12,7 @@ import java.util.Objects;
  * A state property of a custom block: an entry of the add-on JSON description {@code states}. The order properties are
  * declared in determines the order of the generated states; the order of the values is the order sent to clients.
  * <p>
- * A final class, not a record (docs/api.md, "Evolution"): made with {@link #bool}, {@link #bools}, {@link #ints},
+ * A final class, not a record (docs/architecture.md, "API evolution"): made with {@link #bool}, {@link #bools}, {@link #ints},
  * {@link #range} or {@link #strings}, which check that the values match the {@link #type()}.
  *
  * @param <T> the value type: {@link Boolean}, {@link Integer} or {@link String}, as the keys hold them
