@@ -203,7 +203,7 @@ public final class CaptureWriter {
         }
     }
 
-    /** Only the content the server added (anything not in the minecraft namespace), as NBT and as readable SNBT. */
+    /** Only the content the server added (anything not in the minecraft namespace). */
     private void writeCustom(Path directory) throws IOException {
         Files.createDirectories(directory);
         List<BlockPropertyData> blocks = result.startGame.getBlockProperties().stream()
@@ -214,19 +214,6 @@ public final class CaptureWriter {
         NbtMap itemNbt = itemRegistryList(items);
         Nbt.writeGzip(directory.resolve("custom_block_properties.nbt"), blockNbt);
         Nbt.writeGzip(directory.resolve("custom_item_registry.nbt"), itemNbt);
-        StringBuilder blockText = new StringBuilder();
-        for (BlockPropertyData block : blocks) {
-            blockText.append("# ").append(block.getName()).append('\n').append(Nbt.snbt(block.getProperties())).append("\n\n");
-        }
-        Files.writeString(directory.resolve("custom_block_properties.snbt"), blockText);
-        StringBuilder itemText = new StringBuilder();
-        for (ItemDefinition item : items) {
-            itemText.append("# ").append(item.getIdentifier()).append(" id=").append(item.getRuntimeId())
-                .append(" version=").append(item.getVersion()).append(" componentBased=").append(item.isComponentBased())
-                .append('\n').append(Nbt.snbt(item.getComponentData() == null ? NbtMap.EMPTY : item.getComponentData()))
-                .append("\n\n");
-        }
-        Files.writeString(directory.resolve("custom_item_registry.snbt"), itemText);
 
         JsonObject creative = creative();
         JsonArray customStacks = new JsonArray();

@@ -8,7 +8,6 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import org.cloudburstmc.nbt.NbtMap;
 import dev.opencollab.paletter.tools.capture.client.RecipeCapture;
-import dev.opencollab.paletter.tools.capture.SpecCapture;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
@@ -46,8 +45,8 @@ class GeneratedMarkersTest {
     private static final Set<String> CAPTURED_BUILD = Set.of("dump.json.gz", "behaviour-dump.json.gz", "education.json", "experiments.json",
         ExperimentMarks.CHANGED_ITEMS);
 
-    /** What a spec capture directory ({@code spec} in a build) holds, all of it from BDS; the raw log is the sorted one in BDS's order. */
-    private static final Set<String> CAPTURED_SPEC = Set.of("spec/capture.json", "spec/content-log.txt", "spec/" + SpecCapture.RAW_CONTENT_LOG,
+    /** What a spec capture directory ({@code spec} in a build) holds, all of it from BDS. */
+    private static final Set<String> CAPTURED_SPEC = Set.of("spec/capture.json", "spec/content-log.txt",
         "spec/custom_block_properties.nbt", "spec/custom_creative_items.json.gz", "spec/custom_item_registry.nbt", "spec/variants.json");
 
     private static String read(String file) throws IOException {
