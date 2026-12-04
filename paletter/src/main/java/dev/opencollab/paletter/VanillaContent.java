@@ -6,7 +6,7 @@ import org.cloudburstmc.protocol.bedrock.data.BlockPropertyData;
 import dev.opencollab.paletter.data.DataVersion;
 import dev.opencollab.paletter.data.ExperimentStatuses;
 import dev.opencollab.paletter.internal.component.ComponentIndex;
-import dev.opencollab.paletter.internal.component.Transforms;
+import dev.opencollab.paletter.internal.component.ExperimentChecks;
 import dev.opencollab.paletter.internal.data.ExperimentContent;
 import dev.opencollab.paletter.internal.data.VanillaData;
 import dev.opencollab.paletter.internal.data.VanillaItem;
@@ -118,7 +118,7 @@ final class VanillaContent {
         });
 
         // A toggle that gates a component in this version (spec-gating), changes what the components write (an experiment
-        // overlay of mappings.json) or a hand transform's output, is enabled too, though no vanilla content needs it. The
+        // overlay of mappings.json) or a hand codec's output, is enabled too, though no vanilla content needs it. The
         // version's capture window is the one the encoders use for its protocol
         int protocol = data.version().protocolVersion();
         int window = ComponentIndex.window(protocol);
@@ -129,7 +129,7 @@ final class VanillaContent {
                 componentToggles.add(toggle);
             }
         });
-        componentToggles.addAll(Transforms.toggles(protocol));
+        componentToggles.addAll(ExperimentChecks.toggles(protocol));
         componentToggles.forEach(toggle -> {
             if (!enabled.contains(toggle) && requests(data.version(), toggle)) {
                 enabled.add(toggle);

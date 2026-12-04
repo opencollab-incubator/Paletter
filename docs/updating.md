@@ -103,8 +103,9 @@ After a change to the model, fixtures, `bds-feedback.json` or the add-on generat
 
 1. `generateModel` re-reads the creator docs, then `generateAddon`, `capture spec --channel release`, `inferMappings`,
    repeated until `bds-feedback.json` stops changing.
-2. Fields no inferred rule explains need a hand transform: a method in `internal/component/Transforms.java` and an entry
-   in `HandTransforms.java` (tools); its Javadoc must say why no rule fits and what evidence backs it.
+2. Fields no inferred rule explains need a hand codec: a method `name(Ops ops, C c, C.Builder b)` in
+   `internal/component/HandCodecs.java`, `VisualCodecs.java` or `LookupCodecs.java`, named in `HandTransforms.java`
+   (tools, `BY_PATH` and `CODECS`); its Javadoc must say why no rule fits and what evidence backs it.
 3. `data/model/api.json` (hand) names the Java shape only: names, unions, value forms, open enums. A union field also needs
    a hand transform.
 4. `verify mappings --strict` (`checkMappings`) fails on integer bits no field explains, unmapped wire paths and `linked`

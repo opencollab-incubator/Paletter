@@ -209,8 +209,8 @@ class ComponentGeneratorTest {
     static Inputs inputs() {
         return new Inputs(components(), json("{\"errata\": [], \"replacedBy\": {\"item:test:ancient\": {\"by\": [\"item:test:widget\"], \"evidence\": \"hand evidence\"}}}"),
             json("{\"item:test:widget\": {\"count\": [\"range 1 64\"]}}"), mappings(),
-            Map.of("item:test:widget:colors", "testMap", "item:test:widget:stripes", "testMap", "item:test:widget:outline", "testMap",
-                "block:test:slab:[]", "testMap"),
+            Map.of("item:test:widget:colors", "iconTextures", "item:test:widget:stripes", "iconTextures", "item:test:widget:outline", "iconTextures",
+                "block:test:slab:[]", "iconTextures"),
             json("{\"since\": \"1.0.0\", \"keyedExtras\": {\"item:test:widget\": "
                 + "{\"from\": \"nested\", \"field\": \"moreNested\", \"doc\": \"Nested things under any other key.\"}}, "
                 + "\"openEnums\": [\"item:test:widget:rarity\"], \"optional\": [\"item:test:widget:reach\"], "
@@ -231,13 +231,14 @@ class ComponentGeneratorTest {
 
     /** Compiles generated sources against the paletter classes, as they are compiled in the paletter module. */
     private static void compile(Map<String, String> files, Path dir) throws IOException {
-        // The fixture's hand transform testMap is no real one: a stub of Transforms (used in place of the real class) has it
+        // The fixture's hand transforms borrow the name of a hand codec (iconTextures): a stub of its class (used in place of
+        // the real one) takes any value
         Map<String, String> all = new java.util.TreeMap<>(files);
-        all.put("dev/opencollab/paletter/internal/component/Transforms.java", """
+        all.put("dev/opencollab/paletter/internal/component/LookupCodecs.java", """
             package dev.opencollab.paletter.internal.component;
 
-            public final class Transforms {
-                public static void testMap(WireContext ctx, WireNode out, Object owner) {
+            public final class LookupCodecs {
+                public static void iconTextures(Ops ops, Object c, Object b) {
                 }
             }
             """);
@@ -331,7 +332,7 @@ class ComponentGeneratorTest {
         window(in.mappings(), "item:test:widget").getAsJsonObject("fields").getAsJsonObject("speed")
             .getAsJsonArray("rules").get(0).getAsJsonObject().addProperty("scale", 0.011111);
         String source = Encoders.item(ComponentGenerator.generate(in));
-        assertTrue(source.contains(" / 90.0 + 0.0)"), source);
+        assertTrue(source.contains(".divide(90)"), source);
     }
 
     @Test
@@ -364,11 +365,10 @@ class ComponentGeneratorTest {
         assertTrue(widget.contains("Optional (null: {@code slow})"), widget);
         assertFalse(widget.contains("class Mode"), widget);
         String wire = Encoders.item(files);
-        String encoder = wire.substring(wire.indexOf("Speed v"));
-        assertTrue(encoder.contains("switch (v"), encoder);
-        assertTrue(encoder.contains(".id())"), encoder);
+        // the hand-written enum's add-on string is its accessor's
+        assertTrue(wire.contains(").<Speed>comap(v -> v.id())"), wire);
         // null is written as slow: the table's 1
-        assertTrue(encoder.substring(encoder.indexOf("} else {")).contains("(byte) 1)"), encoder);
+        assertTrue(wire.contains(".unset((byte) 1), c, Widget::mode, b::mode);"), wire);
     }
 
     @Test
@@ -413,13 +413,12 @@ class ComponentGeneratorTest {
         rule.addProperty("arithmetic", "float32");
         rule.addProperty("rounding", "truncate");
         String source = Encoders.item(ComponentGenerator.generate(in));
-        assertTrue(source.contains("Wire.toInt((double) ((float) "), source);
-        assertTrue(source.contains(" * 20.0f + 0.0f))"), source);
-        // a rounding other than truncation rounds before the conversion
+        assertTrue(source.contains("Codec.linear(\"int\").times(20).float32()"), source);
+        // a rounding other than truncation has no runtime codec (today's data has none): the generation names a hand codec
         rule.addProperty("arithmetic", "double");
         rule.addProperty("rounding", "half-even");
-        source = Encoders.item(ComponentGenerator.generate(in));
-        assertTrue(source.contains("Wire.toInt(Math.rint((20.0 * "), source);
+        GenerationException e = assertThrows(GenerationException.class, () -> ComponentGenerator.generate(in));
+        assertTrue(e.getMessage().contains("linear") && e.getMessage().contains("name a hand codec"), e.getMessage());
     }
 
     @Test
@@ -464,29 +463,29 @@ class ComponentGeneratorTest {
              {"status": "sent", "wire": ["test:lamp"], "protocols": [200],
                "constants": {"test:lamp.geo.solid": "0 (byte)"},
                "fields": {"geo": {"status": "inferred", "rules": []}, %s,
-                 "geo.bones": {"status": "hand-rule", "transform": "testMap",
+                 "geo.bones": {"status": "hand-rule", "transform": "iconTextures",
                    "rules": [{"kind": "empty-map", "nbt": "compound", "tags": [], "wire": "test:lamp.geo.bones"},
                              {"kind": "constant", "value": "1.000000", "mapEntry": true, "nbt": "string", "tags": [], "wire": "test:lamp.geo.bones.arm"},
                              {"kind": "constant", "value": "paletter", "nbt": "string", "tags": ["injected-default"], "wire": "test:lamp.geo.id"}],
                    "whenAbsent": {"test:lamp.geo.bones": "{} (compound)", "test:lamp.geo.id": "none (string)"}}}}]}""".formatted(id, id)));
         Map<String, String> transforms = new java.util.TreeMap<>(in.transforms());
-        transforms.put("block:test:lamp:geo.bones", "testMap");
+        transforms.put("block:test:lamp:geo.bones", "iconTextures");
         return new Inputs(in.components(), in.fixtures(), in.feedback(), in.mappings(), transforms, in.api(), in.since());
     }
 
     @Test
     void aFieldTransformSitsBesideInferredSiblings() {
-        String wire = Encoders.component(ComponentGenerator.generate(lamp()), "block/LampWire.java");
-        String lamp = wire.substring(wire.indexOf("public static void write("));
+        String wire = Encoders.component(ComponentGenerator.generate(lamp()), "block/LampCodec.java");
+        String lamp = wire.substring(wire.indexOf("public static @Nullable Lamp describe("));
         lamp = lamp.substring(0, lamp.indexOf("\n    }\n") + 1);
-        // The sibling keeps its inferred rule and its absent value, although the transformed field's variants touched its leaf
-        assertTrue(lamp.contains("out.put(\"test:lamp.geo.id\", v1);"), lamp);
-        assertTrue(lamp.contains("out.put(\"test:lamp.geo.id\", \"none\");"), lamp);
+        // The sibling keeps its inferred rule and its absent value (its codec's unset), although the transformed field's
+        // variants touched its leaf
+        assertTrue(lamp.contains("o0.field(\"test:lamp.geo.id\", Codec.STRING.unset(\"none\"), x1, Lamp.Geo::id, b2::id);"), lamp);
         // The transform is called with the object that holds the field, after the generic rules
-        assertTrue(lamp.indexOf("Transforms.testMap(ctx, out, v0);") > lamp.indexOf("out.put(\"test:lamp.geo.id\", v1);"), lamp);
+        assertTrue(lamp.indexOf("LookupCodecs.iconTextures(o0, x1, b2);") > lamp.indexOf("o0.field(\"test:lamp.geo.id\""), lamp);
         // What the transform writes is not written as a constant first; a constant nothing else writes still is
         assertFalse(lamp.contains("\"test:lamp.geo.bones\""), lamp);
-        assertTrue(lamp.contains("out.put(\"test:lamp.geo.solid\", (byte) 0);"), lamp);
+        assertTrue(lamp.contains("ops.constant(\"test:lamp.geo.solid\", (byte) 0);"), lamp);
         // so the two windows encode alike and are one
         assertFalse(wire.contains("until200") || wire.contains("from200"), "the windows differ only in a constant the transform overwrites");
     }
@@ -618,8 +617,8 @@ class ComponentGeneratorTest {
     void anOpenEnumSendsWhatBdsSentForUndocumentedValues() {
         // The table has "odd -> common" from an undocumented sample: every string the docs do not list is "common"
         String wire = Encoders.item(ComponentGenerator.generate(inputs()));
-        assertTrue(wire.contains("default -> out.put(\"test:widget.rarity\", \"common\")"), wire);
-        assertTrue(!wire.contains("case \"odd\""), "the undocumented sample is the default, not a case");
+        assertTrue(wire.contains("RARITY = Map.of(\"common\", \"common\", \"rare\", \"rare\");") && wire.contains("Codec.table(RARITY, \"common\")"), wire);
+        assertTrue(!wire.contains("\"odd\", \"common\""), "the undocumented sample is the default, not an entry");
         String widget = ComponentGenerator.generate(inputs()).get("dev/opencollab/paletter/item/component/Widget.java");
         assertTrue(widget.contains("@Nullable String rarity"), widget);
         assertTrue(widget.contains("Documented values: {@code common}, {@code\n     * rare}; BDS takes other strings too."), widget);
@@ -632,9 +631,8 @@ class ComponentGeneratorTest {
         window(in.mappings(), "item:test:widget").getAsJsonObject("fields").getAsJsonObject("rarity")
             .getAsJsonArray("rules").get(0).getAsJsonObject().getAsJsonObject("table").addProperty("odd_too", "rare");
         String wire = Encoders.item(ComponentGenerator.generate(in));
-        assertTrue(wire.contains("case \"odd\" -> out.put(\"test:widget.rarity\", \"common\")"), wire);
-        assertTrue(wire.contains("case \"odd_too\" -> out.put(\"test:widget.rarity\", \"rare\")"), wire);
-        assertTrue(wire.matches("(?s).*default -> ctx\\.drop\\(Widget\\.NAME, \"rarity = \" \\+ v\\d+ \\+ \" has no known wire value\"\\).*"), wire);
+        assertTrue(wire.contains("\"odd\", \"common\"") && wire.contains("\"odd_too\", \"rare\""), wire);
+        assertTrue(wire.contains("ops.unknown(\"rarity\", c, x -> x.rarity(), RARITY.keySet(), List.of(), List.of("), wire);
     }
 
     @Test
@@ -642,7 +640,7 @@ class ComponentGeneratorTest {
         Inputs in = inputs();
         window(in.mappings(), "item:test:widget").getAsJsonObject("fields").getAsJsonObject("rarity")
             .getAsJsonArray("rules").get(0).getAsJsonObject().getAsJsonObject("table").remove("odd");
-        assertTrue(Encoders.item(ComponentGenerator.generate(in)).contains("default -> ctx.drop(Widget.NAME, \"rarity = \""));
+        assertTrue(Encoders.item(ComponentGenerator.generate(in)).contains("ops.unknown(\"rarity\", c, x -> x.rarity(), RARITY.keySet(), List.of(), List.of("));
     }
 
     private static JsonObject widgetField(Inputs in, String field) {
@@ -662,14 +660,37 @@ class ComponentGeneratorTest {
              {"kind": "table", "table": {"fast": "2", "slow": "3"}, "nbt": "byte", "tags": [], "wire": "test:widget.mode_bits"},
              {"kind": "identity", "nbt": "string", "tags": [], "wire": "test:widget.mode_name"}]""").getAsJsonArray());
         String wire = Encoders.item(ComponentGenerator.generate(in));
-        assertEquals(1, count(wire, "\"mode = \""), wire);
-        assertTrue(wire.contains("ctx.changed(Widget.NAME, \"mode = \" + v0.value() + \" is sent as test:widget.mode_name, but "
-            + "test:widget.mode, test:widget.mode_bits have no known wire value for it and keep their default\")"), wire);
+        assertEquals(1, count(wire, "ops.unknown(\"mode\", c, x -> x.mode().value()"), wire);
+        assertTrue(wire.contains("ops.unknown(\"mode\", c, x -> x.mode().value(), MODE.keySet(), List.of(\"test:widget.mode_name\"), "
+            + "List.of(\"test:widget.mode\", \"test:widget.mode_bits\"));"), wire);
         // Without the leaf that sends the value, the value is left out: still one warning
         widgetField(in, "mode").getAsJsonArray("rules").remove(2);
         wire = Encoders.item(ComponentGenerator.generate(in));
-        assertEquals(1, count(wire, "\"mode = \""), wire);
-        assertTrue(wire.contains("ctx.drop(Widget.NAME, \"mode = \" + v0.value() + \" has no known wire value\")"), wire);
+        assertEquals(1, count(wire, "ops.unknown(\"mode\", c, x -> x.mode().value()"), wire);
+        assertTrue(wire.contains("ops.unknown(\"mode\", c, x -> x.mode().value(), MODE.keySet(), List.of(), "
+            + "List.of(\"test:widget.mode\", \"test:widget.mode_bits\"));"), wire);
+    }
+
+    @Test
+    void whatBdsSendsForALeafUnsetIsItsCodecsUnset() {
+        Inputs in = inputs();
+        widgetField(in, "fuel").add("whenAbsent", json("{\"test:widget.fuel\": \"none (string)\"}"));
+        String wire = Encoders.item(ComponentGenerator.generate(in));
+        assertTrue(wire.contains("ops.field(\"test:widget.fuel\", Codec.STRING.unset(\"none\"), c, Widget::fuel, b::fuel);"), wire);
+    }
+
+    @Test
+    void anUnsetLeafACodecCannotSayFailsTheGeneration() {
+        // a default on a leaf the field does not write
+        Inputs elsewhere = inputs();
+        widgetField(elsewhere, "fuel").add("whenAbsent", json("{\"test:widget.elsewhere\": \"none (string)\"}"));
+        String message = assertThrows(GenerationException.class, () -> ComponentGenerator.generate(elsewhere)).getMessage();
+        assertTrue(message.contains("Codec.unset cannot say it"), message);
+        // an object's default for a leaf that can be null and has none of its own: the encoder would write it for a null leaf too
+        Inputs object = inputs();
+        widgetField(object, "shape").add("whenAbsent", json("{\"test:widget.shape.id\": \"omitted\"}"));
+        message = assertThrows(GenerationException.class, () -> ComponentGenerator.generate(object)).getMessage();
+        assertTrue(message.contains("Codec.unset says one value"), message);
     }
 
     @Test
@@ -679,10 +700,11 @@ class ComponentGeneratorTest {
             [{"kind": "bitset", "bits": {"a": 1, "b": 2}, "nbt": "int", "tags": [], "wire": "test:widget.low"},
              {"kind": "bitset", "bits": {"a": 4, "b": 8}, "nbt": "int", "tags": [], "wire": "test:widget.high"}]""").getAsJsonArray());
         String wire = Encoders.item(ComponentGenerator.generate(in));
-        assertEquals(1, count(wire, "\"tags = \""), wire);
-        assertTrue(wire.matches("(?s).*default -> \\{\\s*ctx\\.drop\\(Widget\\.NAME, \"tags = \" \\+ String\\.valueOf\\(x\\d+\\) \\+ \" has no known wire value\"\\);\\s*yield 0;\\s*}.*"),
-            wire);
-        assertEquals(1, count(wire, "default -> 0;"), "the second bitset sets no bits for it and does not warn again: " + wire);
+        // the first bitset decodes (Codec.bits), the second encodes from the same value; one report for both
+        assertTrue(wire.contains("ops.field(\"test:widget.low\", Codec.bits(\"int\", "), wire);
+        assertTrue(wire.contains("ops.field(\"test:widget.high\", Codec.bits(\"int\", "), wire);
+        assertEquals(1, count(wire, "ops.unknown(\"tags\", c, x -> x.tags()"), wire);
+        assertTrue(wire.contains("LOW.keySet(), List.of(), List.of(\"test:widget.low\", \"test:widget.high\"));"), wire);
     }
 
     @Test
@@ -778,8 +800,8 @@ class ComponentGeneratorTest {
 
     void aUnionFieldNeedsAHandTransformUntilItsEncoderIsGenerated() {
         Inputs base = inputs();
-        Inputs in = new Inputs(base.components(), base.fixtures(), base.feedback(), base.mappings(), Map.of("item:test:widget:colors", "testMap",
-            "item:test:widget:stripes", "testMap", "block:test:slab:[]", "testMap"), base.api(), base.since());
+        Inputs in = new Inputs(base.components(), base.fixtures(), base.feedback(), base.mappings(), Map.of("item:test:widget:colors", "iconTextures",
+            "item:test:widget:stripes", "iconTextures", "block:test:slab:[]", "iconTextures"), base.api(), base.since());
         GenerationException e = assertThrows(GenerationException.class, () -> ComponentGenerator.generate(in));
         assertTrue(e.getMessage().contains("item:test:widget outline takes several forms; name a hand transform"), e.getMessage());
     }
@@ -942,7 +964,7 @@ class ComponentGeneratorTest {
             fields.asList().removeIf(f -> f.getAsJsonObject().get("path").getAsString().equals("shape.id"));
             window(in.mappings(), "item:test:widget").getAsJsonObject("fields").remove("shape");
         });
-        fails("list depth mismatch: item:test:widget label writes test:widget.list[].label from the component; name a transform for it in HandTransforms",
+        fails("item:test:widget label: no codec for the identity rule onto test:widget.list[].label; name a hand codec for it in HandTransforms",
             in -> window(in.mappings(), "item:test:widget").getAsJsonObject("fields")
                 .getAsJsonObject("label").getAsJsonArray("rules").get(0).getAsJsonObject().addProperty("wire", "test:widget.list[].label"));
     }

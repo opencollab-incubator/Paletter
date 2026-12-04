@@ -52,7 +52,7 @@ final class IndexSource {
             .addCode(body.build()).build();
     }
 
-    static TypeSpec index(ApiModel model) {
+    static TypeSpec index(ApiModel model, Map<String, String> owners) {
         TypeName classMap = ParameterizedTypeName.get(ApiSource.MAP, ApiSource.STRING,
             ParameterizedTypeName.get(ClassName.get(Class.class), com.palantir.javapoet.WildcardTypeName.subtypeOf(Object.class)));
         TypeName keyMap = ParameterizedTypeName.get(ApiSource.MAP,
@@ -89,6 +89,12 @@ final class IndexSource {
                 + "encoders write: first protocol of a capture window -> toggle ids. A palette that requests such a toggle enables it, though\n"
                 + "no vanilla content needs it.\n")
             .initializer("$L", overlays(model)).build());
+        type.addField(FieldSpec.builder(ParameterizedTypeName.get(ApiSource.MAP, ApiSource.STRING, ApiSource.STRING), "OWNERS",
+                Modifier.PUBLIC, Modifier.STATIC, Modifier.FINAL)
+            .addJavadoc("The leaves several components write (the generator's {@code SharedLeaves}): leaf -> the component that owns it,\n"
+                + "whose value the leaf keeps whatever the order of the components ({@code EncoderOps}, {@code WireNode.own}).\n")
+            .initializer("$T.ofEntries($L)", Map.class, CodeBlock.join(owners.entrySet().stream()
+                .map(e -> CodeBlock.of("$T.entry($S, $S)", Map.class, e.getKey(), e.getValue())).toList(), ", ")).build());
         CodeBlock.Builder init = CodeBlock.builder();
         for (Comp c : model.components) {
             String map = c.standalone ? "STANDALONE" : c.kind.name();

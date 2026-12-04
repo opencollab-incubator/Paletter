@@ -15,7 +15,7 @@ import java.util.stream.Collectors;
  * A field whose JSON type decides the rule: one leaf, a rule for each type the values have ({@code repair_amount}: a
  * number is a float, a string is Molang). Each type is fitted on its own observations, so a leaf the types write with
  * different NBT types or by different rules is explained instead of left to a hand transform. The generated API holds such
- * a field as one sealed type of the union ({@link Emitter#holds}), never as {@code Object}.
+ * a field as one sealed type of the union, never as {@code Object}.
  */
 public final class Union extends Rule {
     static final String KIND = "union";
@@ -81,15 +81,6 @@ public final class Union extends Rule {
         JsonObject types = new JsonObject();
         by.forEach((type, rule) -> types.add(type, rule.toJson()));
         out.add("by", types);
-    }
-
-    @Override
-    public void emit(Emitter e) {
-        by.forEach((type, rule) -> {
-            e.code().beginControlFlow("if ($L)", e.holds(type));
-            rule.emit(e.as(type));
-            e.code().endControlFlow();
-        });
     }
 
     @Override

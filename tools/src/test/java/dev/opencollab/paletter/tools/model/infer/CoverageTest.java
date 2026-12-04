@@ -48,12 +48,12 @@ class CoverageTest {
     }
 
     @Test
-    void unreachedConstantsAreMembersOfTransforms() throws Exception {
-        Class<?> transforms = Class.forName("dev.opencollab.paletter.internal.component.Transforms");
+    void unreachedConstantsAreMembersOfTheirCodec() throws Exception {
+        Class<?> transforms = Class.forName("dev.opencollab.paletter.internal.component." + Coverage.UNREACHED_OWNER);
         for (String name : Coverage.UNREACHED_CONSTANTS) {
             boolean exists = Arrays.stream(transforms.getDeclaredFields()).anyMatch(f -> f.getName().equals(name))
                 || Arrays.stream(transforms.getDeclaredMethods()).anyMatch(m -> m.getName().equals(name));
-            assertTrue(exists, "Coverage.UNREACHED_CONSTANTS names Transforms." + name + ", which does not exist");
+            assertTrue(exists, "Coverage.UNREACHED_CONSTANTS names " + Coverage.UNREACHED_OWNER + "." + name + ", which does not exist");
         }
     }
 

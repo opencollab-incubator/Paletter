@@ -6,7 +6,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * {@link BlockRegistry#nameHash}. Non-ASCII names are covered by {@code TransformsTest#uvLockBonesAreInBdsOrder}, which
+ * {@link BlockRegistry#nameHash}. Non-ASCII names are covered by {@code WireTest#uvLockBonesAreInBdsOrder}, which
  * sorts by it.
  */
 class NameHashTest {

@@ -13,16 +13,17 @@ import java.util.TreeMap;
 import static java.util.Map.entry;
 
 /**
- * The fields no inferred rule explains, and the method of {@code dev.opencollab.paletter.internal.component.Transforms}
- * that encodes each one instead. The generated encoders call that method with the record that holds the field (the
- * component itself for a whole component transform). Why a field needs one, and which captures or BDS behaviour back
+ * The fields no inferred rule explains, and the hand codec method of {@code dev.opencollab.paletter.internal.component}
+ * that encodes and decodes each one instead (its class in {@link #CODECS}; the permutations are
+ * {@code BlockCompiler.permutationComponents}). The generated codecs call that method with the record that holds the field
+ * (the component itself for a whole component transform). Why a field needs one, and which captures or BDS behaviour back
  * it, is the Javadoc of the method; protocol differences are checks inside it.
  * <p>
  * Keys are {@code <component>:<path>}; an empty path is the whole component, {@code []} its list form. A key covers its
  * path and everything below it. A field the inference does explain does not belong here.
  */
 public final class HandTransforms {
-    /** {@code <component>:<path>} -> {@code Transforms} method, sorted by key (the outputs list them in this order). */
+    /** {@code <component>:<path>} -> hand codec method, sorted by key (the outputs list them in this order). */
     public static final SortedMap<String, String> BY_PATH = Collections.unmodifiableSortedMap(new TreeMap<>(Map.ofEntries(
         // blocks
         // every form: the boxes of two formats (origin and size, min and max) and the voxel shape name of 1.26.70, which take
@@ -56,6 +57,19 @@ public final class HandTransforms {
         // {name} for an item the registry knows, {} for any other value (an object without a name too, every build)
         entry("item:minecraft:shooter:ammunition[].item", "ammunitionItemDescriptor"),
         entry("item:minecraft:use_animation:value", "useAnimationId"))));
+
+    /**
+     * The transforms that are codecs ({@code HandCodecs}, both directions in one {@code name(Ops ops, C c, C.Builder b)}); the
+     * others fail the generation (name a codec for each).
+     */
+    public static final Map<String, String> CODECS = Map.ofEntries(
+        entry("collisionBox", "HandCodecs"), entry("destructibleByMining", "HandCodecs"), entry("itemDescriptorList", "HandCodecs"),
+        entry("geometry", "VisualCodecs"), entry("embeddedGeometry", "VisualCodecs"), entry("itemVisualBoneVisibility", "VisualCodecs"),
+        entry("itemVisualUvLock", "VisualCodecs"), entry("materialInstances", "VisualCodecs"), entry("materialInstancesPacked", "VisualCodecs"),
+        entry("materialInstancesInline", "VisualCodecs"), entry("useAnimationId", "LookupCodecs"), entry("formattingCode", "LookupCodecs"),
+        entry("iconTextures", "LookupCodecs"), entry("rgbColor", "LookupCodecs"), entry("usingConvertsTo", "LookupCodecs"),
+        entry("ammunitionItemDescriptor", "LookupCodecs"), entry("blockName", "LookupCodecs"), entry("replaceBlockItem", "LookupCodecs"),
+        entry("selectionBox", "LookupCodecs"), entry("blockDescriptorStates", "LookupCodecs"));
 
     private HandTransforms() {
     }

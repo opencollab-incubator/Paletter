@@ -97,11 +97,6 @@ public final class Molang extends Rule {
     }
 
     @Override
-    public void emit(Emitter e) {
-        e.put(CodeBlock.of("$T.molang($L)", Emitter.WIRE, e.string()));
-    }
-
-    @Override
     String evaluate(JsonPrimitive p) {
         return "string".equals(nbt) ? normalise(p.getAsString()) + " (string)" : null;
     }

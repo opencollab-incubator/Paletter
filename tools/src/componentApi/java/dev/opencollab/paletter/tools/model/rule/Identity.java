@@ -51,11 +51,6 @@ public final class Identity extends Rule {
     }
 
     @Override
-    public void emit(Emitter e) {
-        e.put(e.convert(nbt));
-    }
-
-    @Override
     String evaluate(JsonPrimitive p) {
         if (p.isBoolean()) {
             return typed(p.getAsBoolean() ? 1 : 0, nbt);

@@ -317,16 +317,18 @@ public final class Coverage {
     }
 
     /**
-     * Values of {@code Transforms} that no accepted capture variant sends, so the conformance suite does not check them.
+     * Values of {@link #UNREACHED_OWNER} that no accepted capture variant sends, so the conformance suite does not check them.
      * The Javadoc of each says where its value comes from.
      */
     static final List<String> UNREACHED_CONSTANTS = List.of("FORMATTING", "USE_ANIMATIONS");
+    /** The hand codec class that holds {@link #UNREACHED_CONSTANTS}. */
+    static final String UNREACHED_OWNER = "LookupCodecs";
 
     private void unreachedConstants(StringBuilder md) {
         md.append("\n## Constants no capture reaches\n\n");
-        md.append("Wire values of `Transforms` that no accepted variant sends, so the conformance suite does not check them "
+        md.append("Wire values of `" + UNREACHED_OWNER + "` that no accepted variant sends, so the conformance suite does not check them "
             + "(each one's Javadoc says where it comes from): ");
-        md.append(String.join(", ", UNREACHED_CONSTANTS.stream().map(name -> "`Transforms." + name + "`").toList())).append(".\n");
+        md.append(String.join(", ", UNREACHED_CONSTANTS.stream().map(name -> "`" + UNREACHED_OWNER + "." + name + "`").toList())).append(".\n");
     }
 
     /** The hand transforms BDS has not borne out: no accepted variant sets what they compile. */

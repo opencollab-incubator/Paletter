@@ -27,30 +27,44 @@ import java.util.Map;
  * order. A set field writes its value rules (identity, linear, table, affix, bitset, count) and the constants its presence
  * switches on (only for leaves no field owns: the others follow their owner); an unset field writes its {@code whenAbsent}
  * leaves (its own and its children's, never another field's). A field named in {@link HandTransforms} calls its hand
- * transform instead, with the record that holds it, after the generic fields of that record.
+ * codec instead, with the record that holds it, after the generic fields of that record.
  */
 final class WireSource {
     static final String PKG = "dev.opencollab.paletter.internal.component";
     static final ClassName WIRE = ClassName.get(PKG, "Wire");
     static final ClassName WIRE_NODE = ClassName.get(PKG, "WireNode");
     static final ClassName WIRE_CONTEXT = ClassName.get(PKG, "WireContext");
-    static final ClassName TRANSFORMS = ClassName.get(PKG, "Transforms");
+    static final ClassName WIRE_WRITER = ClassName.get(PKG, "EncoderOps");
+    static final ClassName WIRE_READER = ClassName.get(PKG, "DecoderOps");
     static final ClassName NBT_MAP = ClassName.get("org.cloudburstmc.nbt", "NbtMap");
 
     private WireSource() {
     }
 
     static void write(ApiModel model, Map<String, String> files) {
+        // leaf -> the name of its owning component, every kind (ComponentIndex.OWNERS)
+        Map<String, String> owned = new java.util.TreeMap<>();
         for (Kind kind : Kind.values()) {
             files.put(PKG.replace('.', '/') + "/" + wireClass(kind) + ".java", ApiSource.file(PKG, kindClass(kind, model)));
             Map<String, String> owners = SharedLeaves.owners(model, kind);
+            owners.forEach((leaf, id) -> {
+                String name = model.components.stream().filter(c -> c.id.equals(id)).findFirst().orElseThrow().name;
+                if (owned.containsKey(leaf) && !owned.get(leaf).equals(name)) {
+                    throw new ComponentGenerator.GenerationException(leaf + " is owned by " + owned.get(leaf) + " and " + name + " (two kinds)");
+                }
+                owned.put(leaf, name);
+            });
             for (Comp c : model.components.stream().filter(c -> c.kind == kind).toList()) {
                 String pkg = pkg(kind);
                 TypeSpec type = new ComponentWire(c, c.standalone, owners, model.dataVersions).type();
-                files.put(pkg.replace('.', '/') + "/" + type.name() + ".java", ApiSource.file(pkg, type));
+                // A codec says its versions and experiments as Conditions over the ComponentIndex versions: until(V26_40)
+                String source = c.standalone ? ApiSource.file(pkg, type) : com.palantir.javapoet.JavaFile.builder(pkg, type)
+                    .addFileComment("$L", ApiSource.HEADER).indent("    ").skipJavaLangImports(true)
+                    .addStaticImport(ComponentWire.CONDITION, "*").addStaticImport(ClassName.get(PKG, "ComponentIndex"), "*").build().toString();
+                files.put(pkg.replace('.', '/') + "/" + type.name() + ".java", source);
             }
         }
-        files.put(PKG.replace('.', '/') + "/ComponentIndex.java", ApiSource.file(PKG, IndexSource.index(model)));
+        files.put(PKG.replace('.', '/') + "/ComponentIndex.java", ApiSource.file(PKG, IndexSource.index(model, owned)));
         if (!model.traitStates.isEmpty()) {
             files.put(PKG.replace('.', '/') + "/TraitStateTable.java", ApiSource.file(PKG, TraitStateSource.table(model)));
         }
@@ -81,7 +95,8 @@ final class WireSource {
             .addMethod(MethodSpec.constructorBuilder().addModifiers(Modifier.PRIVATE).build());
         CodeBlock.Builder dispatch = CodeBlock.builder().beginControlFlow("switch (component)");
         for (Comp c : members) {
-            dispatch.addStatement("case $T c -> $T.write(c, ctx, out)", ApiSource.className(c), ComponentWire.className(c));
+            dispatch.addStatement("case $T c -> $T.describe(new $T(ctx, out, $T.NAME), c)", ApiSource.className(c), ComponentWire.className(c),
+                WIRE_WRITER, ApiSource.className(c));
         }
         // A component that left the model (StandIns): every palette leaves its stand-in out, with a report warning
         for (Comp c : model.removedComponents.stream().filter(c -> c.kind == kind).toList()) {
@@ -100,6 +115,18 @@ final class WireSource {
                 + "trait its element of {@code traits}.\n")
             .addParameter(ApiSource.nonNull(iface), "component").addParameter(ApiSource.nonNull(WIRE_CONTEXT), "ctx")
             .addParameter(ApiSource.nonNull(WIRE_NODE), "out").addCode(dispatch.build()).build());
+        CodeBlock.Builder read = CodeBlock.builder().beginControlFlow("return switch (name)");
+        for (Comp c : members) {
+            read.addStatement("case $T.NAME -> $T.describe(ops, null)", ApiSource.className(c), ComponentWire.className(c));
+        }
+        read.addStatement("default -> null");
+        read.endControlFlow("");
+        type.addMethod(MethodSpec.methodBuilder("read").addModifiers(Modifier.PUBLIC, Modifier.STATIC)
+            .addJavadoc("Reads a component back from what BDS sent ({@link $T}); null for a name without a codec or a value\n"
+                + "that does not build (the reader says why).\n", WIRE_READER)
+            .returns(ApiSource.nullable(iface))
+            .addParameter(ApiSource.nonNull(ClassName.get(String.class)), "name").addParameter(ApiSource.nonNull(WIRE_READER), "ops")
+            .addCode(read.build()).build());
         if (kind == Kind.ITEM || kind == Kind.BLOCK) {
             type.addMethod(envelope(kind, model));
         }

@@ -89,29 +89,6 @@ public final class Table extends Rule {
     }
 
     @Override
-    public void emit(Emitter e) {
-        CodeBlock key = e.key();
-        e.code().beginControlFlow("switch ($L)", key);
-        String fallback = openFallback(e.documentedValues());
-        for (String k : new TreeSet<>(table.keySet())) {
-            String v = table.get(k);
-            if (fallback != null && !e.documentedValues().contains(k) && v.equals(fallback)) {
-                continue; // an undocumented value: the default below
-            }
-            e.code().addStatement("case $S -> $L", k, e.write(typed(v)));
-        }
-        if (fallback != null) {
-            e.code().addStatement("default -> $L", e.write(typed(fallback)));
-        } else {
-            CodeBlock unknown = e.unknown(this, key);
-            if (unknown != null) {
-                e.code().addStatement("default -> $L", unknown);
-            }
-        }
-        e.code().endControlFlow();
-    }
-
-    @Override
     public Set<String> knownValues(List<String> documented) {
         return openFallback(documented) != null ? null : new TreeSet<>(table.keySet());
     }

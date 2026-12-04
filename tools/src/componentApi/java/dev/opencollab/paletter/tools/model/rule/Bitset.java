@@ -80,33 +80,6 @@ public final class Bitset extends Rule {
     }
 
     @Override
-    public void emit(Emitter e) {
-        TypeName element = e.elementType();
-        if (element == null) {
-            throw e.error("a bitset rule needs a list field");
-        }
-        String bits = e.local("bits");
-        String x = e.local("x");
-        e.code().addStatement("int $N = 0", bits);
-        e.code().beginControlFlow("for ($T $N : $L)", element, x, e.value());
-        CodeBlock.Builder sw = CodeBlock.builder().add("$N |= switch ($L) {\n", bits, e.elementString(CodeBlock.of("$N", x))).indent();
-        for (String k : new TreeSet<>(this.bits.keySet())) {
-            sw.add("case $S -> $L;\n", k, this.bits.get(k));
-        }
-        // A value without bits sets none; the first bitset of the field reports it (Emitter#unknown)
-        CodeBlock unknown = e.unknown(this, e.elementString(CodeBlock.of("$N", x)));
-        if (unknown != null) {
-            sw.add("default -> {\n").indent().add("$L;\n", unknown).add("yield 0;\n").unindent().add("}\n");
-        } else {
-            sw.add("default -> 0;\n");
-        }
-        sw.unindent().add("}");
-        e.code().addStatement("$L", sw.build());
-        e.code().endControlFlow();
-        e.put(e.fromNumber(nbt, CodeBlock.of("$N", bits)));
-    }
-
-    @Override
     public java.util.Set<String> knownValues(List<String> documented) {
         return new TreeSet<>(bits.keySet());
     }

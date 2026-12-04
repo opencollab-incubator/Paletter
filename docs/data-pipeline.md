@@ -166,8 +166,8 @@ The custom item and block API mirrors the add-on components, built only from the
   `bds-feedback.json` stops changing. Every content log line must name a variant or be a known phrasing.
 - **Inference**: a variant is accepted when BDS sent it and logged no error. Each wire leaf that changed against the base
   is explained by the first rule kind that fits all observations; captures of different builds that differ become protocol
-  windows. A field no rule explains needs a hand transform (`Transforms`, listed in `HandTransforms`, Javadoc with the
-  evidence). [coverage.md](../data/model/coverage.md) lists the result.
+  windows. A field no rule explains needs a hand codec (`HandCodecs`, `VisualCodecs` or `LookupCodecs`, listed in
+  `HandTransforms`, Javadoc with the evidence). [coverage.md](../data/model/coverage.md) lists the result.
 - **Checks**: `verify mappings --strict` fails on unexplained bits and paths and on `linked` fields.
   `ComponentConformanceTest` rebuilds every accepted variant through the generated API and compares with BDS, with no
   exceptions.

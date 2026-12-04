@@ -9,6 +9,7 @@ import org.checkerframework.checker.nullness.qual.NonNull;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * Reports custom content that uses a component a palette's Bedrock version takes only with an experiment toggle the palette
@@ -17,6 +18,20 @@ import java.util.Map;
  */
 public final class ExperimentChecks {
     private ExperimentChecks() {
+    }
+
+    /**
+     * The experiment toggles the output of the hand codecs depends on in a version, besides the experiment overlays of
+     * {@link ComponentIndex}: a palette that requests one enables it, though no vanilla content needs it.
+     *
+     * @param protocol the protocol of the version
+     * @return the toggles
+     */
+    public static @NonNull Set<String> toggles(int protocol) {
+        if (protocol >= ComponentIndex.V26_70) {
+            return Set.of(HandCodecs.VOXEL_SHAPES);
+        }
+        return protocol >= ComponentIndex.V26_60 ? Set.of(HandCodecs.UPCOMING_CREATOR_FEATURES) : Set.of();
     }
 
     /**

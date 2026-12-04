@@ -24,8 +24,4 @@ public final class Count extends Rule {
         return true;
     }
 
-    @Override
-    public void emit(Emitter e) {
-        e.put(e.fromNumber(nbt, CodeBlock.of("$L.size()", e.value())));
-    }
 }

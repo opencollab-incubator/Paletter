@@ -38,8 +38,8 @@ public final class Repairable implements ItemComponent {
     /**
      * List of repair item entries. Each entry needs to define a list of strings for <code>items</code> that can be
      * used for the repair and an optional <code>repair_amount</code> for how much durability is gained. Add-on JSON
-     * {@code repair_items}. Default: <code>[]</code>. Compiled by the hand transform {@code
-     * Transforms.itemDescriptorList}.
+     * {@code repair_items}. Default: <code>[]</code>. Compiled by the hand codec {@code
+     * HandCodecs.itemDescriptorList}.
      *
      * @return the value
      */

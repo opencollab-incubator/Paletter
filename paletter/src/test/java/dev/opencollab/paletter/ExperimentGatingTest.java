@@ -10,7 +10,7 @@ import dev.opencollab.paletter.data.ExperimentStatuses;
 import dev.opencollab.paletter.data.PaletteDataSource;
 import dev.opencollab.paletter.internal.block.BlockStates;
 import dev.opencollab.paletter.internal.component.ComponentIndex;
-import dev.opencollab.paletter.internal.component.Transforms;
+import dev.opencollab.paletter.internal.component.HandCodecs;
 import dev.opencollab.paletter.internal.data.DataLoader;
 import dev.opencollab.paletter.internal.data.ExperimentContent;
 import dev.opencollab.paletter.internal.data.Renames;
@@ -306,7 +306,7 @@ class ExperimentGatingTest {
         VanillaData later = new VanillaData(DataVersion.of("26.71", ComponentIndex.V26_70 + 1), data.blockStates(), data.items(),
             data.dataDrivenBlocks(), data.creative(), data.itemTags(), data.fallbacks(), data.blockDefaults(), Map.of(), data.blockItems());
         VanillaContent content = new VanillaContent();
-        content.experiments(BedrockExperiments.UPCOMING_CREATOR_FEATURES, Transforms.VOXEL_SHAPES);
-        assertEquals(List.of(BedrockExperiments.UPCOMING_CREATOR_FEATURES, Transforms.VOXEL_SHAPES), content.apply(later, null).gating().enabled());
+        content.experiments(BedrockExperiments.UPCOMING_CREATOR_FEATURES, HandCodecs.VOXEL_SHAPES);
+        assertEquals(List.of(BedrockExperiments.UPCOMING_CREATOR_FEATURES, HandCodecs.VOXEL_SHAPES), content.apply(later, null).gating().enabled());
     }
 }

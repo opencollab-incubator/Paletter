@@ -297,7 +297,7 @@ public final class Fixtures {
 
     /**
      * Further strings of a field that no enum lists (by '<component>:<path>'), each tried as a value of its own: names the
-     * hand tables of {@code Transforms} hold, which BDS's messages do not list. Probes, not facts: a name BDS rejects says so
+     * hand tables of {@code LookupCodecs} hold, which BDS's messages do not list. Probes, not facts: a name BDS rejects says so
      * in the content log, and only an accepted one is evidence.
      */
     public List<JsonElement> probeValues(String component, String path) {

@@ -36,13 +36,4 @@ public final class Constant extends Rule {
         out.addProperty("value", value);
     }
 
-    /** Writes the constant: the encoder calls it where the field is set and no other field owns the leaf. */
-    @Override
-    public void emit(Emitter e) {
-        if (value.equals(NOT_SENT)) {
-            e.code().addStatement("$L", e.write(NOT_SENT));
-        } else if (nbt != null) {
-            e.code().addStatement("$L", e.write(value + " (" + nbt + ")"));
-        }
-    }
 }

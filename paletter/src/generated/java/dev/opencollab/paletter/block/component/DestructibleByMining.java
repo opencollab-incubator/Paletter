@@ -17,7 +17,7 @@ import org.checkerframework.checker.nullness.qual.Nullable;
  * component is omitted, the block will take the default number of seconds to destroy.
  * <p>
  * Add-on JSON: {@code "minecraft:destructible_by_mining"}.
- * Compiled by the hand transform {@code Transforms.destructibleByMining}.
+ * Compiled by the hand codec {@code HandCodecs.destructibleByMining}.
  *
  * @see <a href="https://learn.microsoft.com/en-us/minecraft/creator/reference/content/blockreference/examples/blockcomponents/minecraftblock_destructible_by_mining?view=minecraft-bedrock-stable">Microsoft Learn: minecraft:destructible_by_mining</a>
  * @since 1.0.0

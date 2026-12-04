@@ -148,6 +148,12 @@ public final class ComponentIndex {
     public static final Map<Integer, Set<String>> EXPERIMENT_OVERLAYS = Map.of(1001, Set.of("upcoming_creator_features"), 2168, Set.of("upcoming_creator_features"), 2193, Set.of("upcoming_creator_features"), 2225, Set.of("upcoming_creator_features"), 2259, Set.of("gametest", "offhand_parity", "upcoming_creator_features"));
 
     /**
+     * The leaves several components write (the generator's {@code SharedLeaves}): leaf -> the component that owns it,
+     * whose value the leaf keeps whatever the order of the components ({@code EncoderOps}, {@code WireNode.own}).
+     */
+    public static final Map<String, String> OWNERS = Map.ofEntries(Map.entry("item_properties.allow_off_hand", "minecraft:allow_off_hand"), Map.entry("item_properties.max_stack_size", "minecraft:max_stack_size"));
+
+    /**
      * The oldest protocol a spec capture of BDS exists for: the shapes in {@code data/model/mappings.json} were observed from here.
      */
     public static final int OLDEST_CAPTURED_PROTOCOL = 1001;

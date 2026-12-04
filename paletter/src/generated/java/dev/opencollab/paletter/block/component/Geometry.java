@@ -19,7 +19,7 @@ import org.checkerframework.checker.nullness.qual.Nullable;
  * identifiers: "minecraft:geometry.full_block" or "minecraft:geometry.cross".
  * <p>
  * Add-on JSON: {@code "minecraft:geometry"}.
- * Compiled by the hand transform {@code Transforms.geometry}.
+ * Compiled by the hand codec {@code VisualCodecs.geometry}.
  *
  * @see <a href="https://learn.microsoft.com/en-us/minecraft/creator/reference/content/blockreference/examples/blockcomponents/minecraftblock_geometry?view=minecraft-bedrock-stable">Microsoft Learn: minecraft:geometry</a>
  * @since 1.0.0

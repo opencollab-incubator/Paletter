@@ -3,8 +3,8 @@ package dev.opencollab.paletter.tools.model.rule;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonPrimitive;
+import com.palantir.javapoet.ClassName;
 import com.palantir.javapoet.CodeBlock;
-import dev.opencollab.paletter.tools.generate.component.Docs;
 
 import java.util.List;
 import java.util.Set;
@@ -103,18 +103,6 @@ public final class Linear extends Rule {
                 case "half-up" -> Math.floor(v + 0.5);
                 case "half-even" -> Math.rint(v);
                 case "ceiling" -> Math.ceil(v);
-                default -> throw new IllegalStateException(mode);
-            };
-        }
-
-        /** The code of {@link #round} around a double expression; truncation is the integral conversion's own ({@code Wire.toInt}). */
-        CodeBlock emit(CodeBlock v) {
-            return switch (mode) {
-                case "truncate" -> v;
-                case "floor" -> CodeBlock.of("$T.floor($L)", Math.class, v);
-                case "half-up" -> CodeBlock.of("$T.floor($L + 0.5)", Math.class, v);
-                case "half-even" -> CodeBlock.of("$T.rint($L)", Math.class, v);
-                case "ceiling" -> CodeBlock.of("$T.ceil($L)", Math.class, v);
                 default -> throw new IllegalStateException(mode);
             };
         }
@@ -305,7 +293,7 @@ public final class Linear extends Rule {
     }
 
     /**
-     * The leaf of a value before its NBT type, computed as the encoder ({@link #emit}) computes it: the evaluation and the
+     * The leaf of a value before its NBT type, computed as the runtime codec ({@link #code}) computes it: the evaluation and the
      * encoder are one function.
      * <p>
      * Without a {@link #rounding} an integral leaf truncates the double result ({@code Wire.toInt}); that is unverified
@@ -321,27 +309,33 @@ public final class Linear extends Rule {
         return modulo == null ? v : Math.floorMod(Math.round(v), modulo);
     }
 
-    @Override
-    public void emit(Emitter e) {
-        if (rounding != null) {
-            CodeBlock line = rounding.float32()
-                ? CodeBlock.of("(double) ((float) $L * $Lf + $Lf)", e.number(), decimal(scale), decimal(offset))
-                : CodeBlock.of("($L * $L + $L)", decimal(scale), e.number(), decimal(offset));
-            e.put(e.fromNumber(nbt, rounding.emit(line)));
-            return;
+    /**
+     * The runtime codec of the line ({@code Codec.linear}): its data, {@code Codec.linear("int").divide(90).wrap(4)}; a scale
+     * of one over a whole number divides (90 * 0.011111 would truncate to 0 in an int leaf, 90 / 90.0 does not). Only a
+     * truncating rounding has one (the integral conversion's own, {@code Wire.toInt}).
+     */
+    public CodeBlock code(ClassName codec, String nbt) {
+        if (rounding != null && !rounding.mode.equals("truncate")) {
+            throw new IllegalArgumentException("no runtime codec for the rounding " + rounding.mode);
         }
-        Double divisor = divisor();
-        CodeBlock number = divisor != null
-            ? CodeBlock.of("($L / $L + $L)", e.number(), decimal(divisor), decimal(offset))
-            : CodeBlock.of("($L * $L + $L)", decimal(scale), e.number(), decimal(offset));
-        if (modulo != null) {
-            number = CodeBlock.of("$T.floorMod($T.round($L), $LL)", Math.class, Math.class, number, modulo);
+        Double divisor = rounding == null ? divisor() : null;
+        CodeBlock.Builder b = CodeBlock.builder().add("$T.linear($S)", codec, nbt);
+        b.add(divisor != null ? CodeBlock.of(".divide($L)", literal(divisor)) : CodeBlock.of(".times($L)", literal(scale)));
+        if (offset != 0) {
+            b.add(".plus($L)", literal(offset));
         }
-        e.put(e.fromNumber(nbt, number));
+        if (rounding == null && modulo != null) {
+            b.add(".wrap($L)", modulo);
+        }
+        if (rounding != null && rounding.float32()) {
+            b.add(".float32()");
+        }
+        return b.build();
     }
 
-    static String decimal(double d) {
-        return Docs.number(d) + (d == Math.rint(d) ? ".0" : "");
+    /** A Java literal of a double: a whole number as an int ({@code 90}), else the double ({@code 0.05}). */
+    private static String literal(double d) {
+        return d == Math.rint(d) && Math.abs(d) <= Integer.MAX_VALUE ? String.valueOf((long) d) : String.valueOf(d);
     }
 
     @Override

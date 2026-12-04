@@ -61,11 +61,16 @@ class SharedLeavesTest {
     @Test
     void theCommittedEncodersKeepTheOwnersValue() throws IOException {
         Path root = Path.of(System.getProperty("paletter.root", ".."));
-        String wire = Encoders.item(ComponentGenerator.generate(ComponentGenerator.read(root.resolve("data/model"), Main.version(root),
-            Main.context(root))));
-        assertTrue(wire.contains("out.own(\"item_properties.max_stack_size\", Wire.toInt(v0));"), wire);
-        assertTrue(wire.contains("out.own(\"item_properties.allow_off_hand\", Wire.bool(v0));"), wire);
-        assertTrue(wire.contains("case \"slot.armor.head\" -> out.putUnowned(\"item_properties.max_stack_size\", 1);"), wire);
-        assertTrue(wire.contains("case \"slot.weapon.offhand\" -> out.putUnowned(\"item_properties.allow_off_hand\", (byte) 1);"), wire);
+        Map<String, String> files = ComponentGenerator.generate(ComponentGenerator.read(root.resolve("data/model"), Main.version(root),
+            Main.context(root)));
+        String wire = Encoders.item(files);
+        // one field verb: EncoderOps puts an owned leaf by ComponentIndex.OWNERS
+        assertTrue(wire.contains("ops.field(\"item_properties.max_stack_size\", Codec.INT, c, MaxStackSize::value, b::value);"), wire);
+        assertTrue(wire.contains("ops.field(\"item_properties.allow_off_hand\", Codec.BOOL, c, AllowOffHand::value, b::value);"), wire);
+        assertTrue(wire.contains("ops.field(\"item_properties.max_stack_size\", Codec.table(MAX_STACK_SIZE).xmap("), wire);
+        assertTrue(wire.contains("ops.field(\"item_properties.allow_off_hand\", Codec.table(ALLOW_OFF_HAND).xmap("), wire);
+        String index = files.get("dev/opencollab/paletter/internal/component/ComponentIndex.java");
+        assertTrue(index.contains("OWNERS = Map.ofEntries(Map.entry(\"item_properties.allow_off_hand\", \"minecraft:allow_off_hand\"), "
+            + "Map.entry(\"item_properties.max_stack_size\", \"minecraft:max_stack_size\"));"), index);
     }
 }

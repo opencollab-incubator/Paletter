@@ -117,8 +117,4 @@ public final class HashOrderedSet extends Rule {
         return true;
     }
 
-    @Override
-    public void emit(Emitter e) {
-        e.put(CodeBlock.of("$T.strings($T.byNameHash($L))", Emitter.WIRE, Emitter.WIRE, e.strings()));
-    }
 }

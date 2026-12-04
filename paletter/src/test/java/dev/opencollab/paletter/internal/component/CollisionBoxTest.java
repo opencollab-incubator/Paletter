@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * {@code minecraft:collision_box} in both forms ({@link Transforms#collisionBox}): the boxes of origin and size, the boxes of
+ * {@code minecraft:collision_box} in both forms ({@link HandCodecs#collisionBox}): the boxes of origin and size, the boxes of
  * min and max (Bedrock 26.60 with the experiment {@code upcoming_creator_features}, from 26.70 without), and from 26.70 a
  * voxel shape name, which take the form of the experiment {@code voxel_shapes}. The values are those BDS 1.26.63.1 and
  * 1.26.70.26 sent for the spec add-on without experiments and with them ({@code data/bds/<build>/spec},

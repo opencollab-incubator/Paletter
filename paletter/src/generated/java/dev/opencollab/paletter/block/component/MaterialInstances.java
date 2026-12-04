@@ -17,7 +17,7 @@ import org.checkerframework.checker.nullness.qual.Nullable;
  * defined instance. Limited to 64 instances.
  * <p>
  * Add-on JSON: {@code "minecraft:material_instances"}.
- * Compiled by the hand transform {@code Transforms.materialInstances}.
+ * Compiled by the hand codec {@code VisualCodecs.materialInstances}.
  *
  * @see <a href="https://learn.microsoft.com/en-us/minecraft/creator/reference/content/blockreference/examples/blockcomponents/minecraftblock_material_instances?view=minecraft-bedrock-stable">Microsoft Learn: minecraft:material_instances</a>
  * @since 1.0.0

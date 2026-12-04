@@ -50,7 +50,7 @@ class HandTransformsTest {
         assertEquals(List.of(), uncovered, "hand transforms without an accepted captured variant (see coverage.md)");
     }
 
-    /** Table entries of Transforms that no capture backs: hand-entered, listed here so that none is mistaken for BDS data. */
+    /** Table entries of LookupCodecs that no capture backs: hand-entered, listed here so that none is mistaken for BDS data. */
     private static final Set<String> UNVERIFIED_USE_ANIMATIONS = Set.of();
 
     private static final Set<String> UNVERIFIED_COLORS = Set.of("dark_red", "gold",
@@ -59,7 +59,7 @@ class HandTransformsTest {
         "material_diamond", "material_lapis", "material_amethyst", "material_resin");
 
     /**
-     * The tables of Transforms are typed by hand: every entry must equal what a capture shows, or be listed as unverified
+     * The tables of LookupCodecs are typed by hand: every entry must equal what a capture shows, or be listed as unverified
      * above. The evidence is what {@code mappings.json} records: the table rule the inference fitted for use_animation,
      * and the captured name to code pairs of hover_text_color ({@code mappings-evidence.json}). A recapture that covers an unverified entry fails this test
      * until the entry leaves the list.
@@ -68,7 +68,7 @@ class HandTransformsTest {
     void everyTableEntryIsCapturedOrListedAsUnverified() throws Exception {
         JsonObject components = JsonParser.parseString(Files.readString(ComponentConformanceTest.MODEL.resolve("mappings.json")))
             .getAsJsonObject().getAsJsonObject("components");
-        Class<?> transforms = Class.forName("dev.opencollab.paletter.internal.component.Transforms");
+        Class<?> transforms = Class.forName(WireSource.PKG + ".LookupCodecs");
 
         Map<String, String> animations = new java.util.HashMap<>();
         Matcher table = Pattern.compile("\"table\":\\{([^}]*)\\}").matcher(components.get("item:minecraft:use_animation").toString());
@@ -143,7 +143,7 @@ class HandTransformsTest {
 
     /**
      * A hand transform of a single field exists because no rule explains the field. When the inference fits a rule for
-     * it (status {@code inferred} in the newest window), the transform and its Transforms method are to be deleted, unless
+     * it (status {@code inferred} in the newest window), the transform and its hand codec are to be deleted, unless
      * it is listed above with the reason it still covers more than the rule.
      */
     @Test
@@ -185,13 +185,15 @@ class HandTransformsTest {
         assertEquals(List.of("item:c:gone (no such field)", "item:d: (no such component)"), HandTransforms.stale(table, List.of(doc)));
     }
 
+    /** Every transform is a static method of its hand codec ({@link HandTransforms#CODECS}), or of the block compiler for the permutations. */
     @Test
-    void everyTransformIsAPublicStaticMethodOfTransforms() throws ClassNotFoundException {
-        Class<?> transforms = Class.forName("dev.opencollab.paletter.internal.component.Transforms");
+    void everyTransformIsAStaticMethodOfItsCodec() throws ClassNotFoundException {
         for (Map.Entry<String, String> e : HandTransforms.BY_PATH.entrySet()) {
-            boolean exists = Arrays.stream(transforms.getMethods()).filter(m -> m.getName().equals(e.getValue()))
+            String owner = HandTransforms.CODECS.getOrDefault(e.getValue(), "BlockCompiler");
+            Class<?> codec = Class.forName(WireSource.PKG + "." + owner);
+            boolean exists = Arrays.stream(codec.getDeclaredMethods()).filter(m -> m.getName().equals(e.getValue()))
                 .map(Method::getModifiers).anyMatch(Modifier::isStatic);
-            assertTrue(exists, e.getKey() + " names Transforms." + e.getValue() + ", which is not a public static method");
+            assertTrue(exists, e.getKey() + " names " + owner + "." + e.getValue() + ", which is not a static method");
         }
     }
 

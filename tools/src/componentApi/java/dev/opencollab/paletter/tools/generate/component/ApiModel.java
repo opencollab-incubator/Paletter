@@ -116,7 +116,7 @@ final class ApiModel {
         final List<Shorthand> shorthands = new ArrayList<>();
         /** Object value forms that are one entry of a list field (api.json forms {@code listElementOf}): JSON type -> list field. */
         final Map<String, String> elementForms = new LinkedHashMap<>();
-        /** Component level transform (the {@code Transforms} method of {@link HandTransforms} path ""), or null. */
+        /** Component level transform (the hand codec method of {@link HandTransforms} path ""), or null. */
         String transform;
         /** The windows as the API follows them ({@link Window#effective}). */
         final List<Window> windows = new ArrayList<>();

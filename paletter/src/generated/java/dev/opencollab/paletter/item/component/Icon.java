@@ -14,7 +14,7 @@ import org.checkerframework.checker.nullness.qual.Nullable;
  * Determines the icon to represent the item in the UI and elsewhere.
  * <p>
  * Add-on JSON: {@code "minecraft:icon"}.
- * Compiled by the hand transform {@code Transforms.iconTextures}.
+ * Compiled by the hand codec {@code LookupCodecs.iconTextures}.
  *
  * @see <a href="https://learn.microsoft.com/en-us/minecraft/creator/reference/content/itemreference/examples/itemcomponents/minecraft_icon?view=minecraft-bedrock-stable">Microsoft Learn: minecraft:icon</a>
  * @since 1.0.0

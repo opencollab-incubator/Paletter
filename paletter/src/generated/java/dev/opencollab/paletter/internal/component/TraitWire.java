@@ -8,11 +8,12 @@ import dev.opencollab.paletter.block.component.Connection;
 import dev.opencollab.paletter.block.component.MultiBlock;
 import dev.opencollab.paletter.block.component.PlacementDirection;
 import dev.opencollab.paletter.block.component.PlacementPosition;
-import dev.opencollab.paletter.internal.component.trait.ConnectionWire;
-import dev.opencollab.paletter.internal.component.trait.MultiBlockWire;
-import dev.opencollab.paletter.internal.component.trait.PlacementDirectionWire;
-import dev.opencollab.paletter.internal.component.trait.PlacementPositionWire;
+import dev.opencollab.paletter.internal.component.trait.ConnectionCodec;
+import dev.opencollab.paletter.internal.component.trait.MultiBlockCodec;
+import dev.opencollab.paletter.internal.component.trait.PlacementDirectionCodec;
+import dev.opencollab.paletter.internal.component.trait.PlacementPositionCodec;
 import org.checkerframework.checker.nullness.qual.NonNull;
+import org.checkerframework.checker.nullness.qual.Nullable;
 
 /**
  * Writes the generated {@link BlockTrait} types through their encoder classes ({@code dev.opencollab.paletter.internal.component.trait.<Component>Wire}). Not API.
@@ -29,11 +30,25 @@ public final class TraitWire {
     public static void write(@NonNull BlockTrait component, @NonNull WireContext ctx,
             @NonNull WireNode out) {
         switch (component) {
-            case Connection c -> ConnectionWire.write(c, ctx, out);
-            case MultiBlock c -> MultiBlockWire.write(c, ctx, out);
-            case PlacementDirection c -> PlacementDirectionWire.write(c, ctx, out);
-            case PlacementPosition c -> PlacementPositionWire.write(c, ctx, out);
+            case Connection c -> ConnectionCodec.describe(new EncoderOps(ctx, out, Connection.NAME), c);
+            case MultiBlock c -> MultiBlockCodec.describe(new EncoderOps(ctx, out, MultiBlock.NAME), c);
+            case PlacementDirection c -> PlacementDirectionCodec.describe(new EncoderOps(ctx, out, PlacementDirection.NAME), c);
+            case PlacementPosition c -> PlacementPositionCodec.describe(new EncoderOps(ctx, out, PlacementPosition.NAME), c);
             default -> throw new IllegalArgumentException(component.toString());
         }
+    }
+
+    /**
+     * Reads a component back from what BDS sent ({@link DecoderOps}); null for a name without a codec or a value
+     * that does not build (the reader says why).
+     */
+    public static @Nullable BlockTrait read(@NonNull String name, @NonNull DecoderOps ops) {
+        return switch (name) {
+            case Connection.NAME -> ConnectionCodec.describe(ops, null);
+            case MultiBlock.NAME -> MultiBlockCodec.describe(ops, null);
+            case PlacementDirection.NAME -> PlacementDirectionCodec.describe(ops, null);
+            case PlacementPosition.NAME -> PlacementPositionCodec.describe(ops, null);
+            default -> null;
+        } ;
     }
 }

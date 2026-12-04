@@ -149,7 +149,7 @@
     "default": "paletter:k"
   },
   "probeValues": {
-    "_comment": "Further values of a field, each tried as a value of its own, by '<component>:<path>'. Probes, not facts: the names of the hand table of Transforms (FORMATTING) that no BDS message and no schema enum lists (the use_animation names come from the schema enum), and whole lists of objects the minimal entry never writes (an ammunition entry without an item, unverified until captured), and numbers not exact in binary for a linear rule onto an integer (use_duration times 20: how BDS rounds); only what BDS accepts and sends is evidence.",
+    "_comment": "Further values of a field, each tried as a value of its own, by '<component>:<path>'. Probes, not facts: the names of the hand table of LookupCodecs (FORMATTING) that no BDS message and no schema enum lists (the use_animation names come from the schema enum), and whole lists of objects the minimal entry never writes (an ammunition entry without an item, unverified until captured), and numbers not exact in binary for a linear rule onto an integer (use_duration times 20: how BDS rounds); only what BDS accepts and sends is evidence.",
     "item:minecraft:shooter:ammunition": [[{"search_inventory": true}]],
     "item:minecraft:use_modifiers:use_duration": [0.35, 0.7, 0.95, 0.33, 0.38, 0.025, 0.075, 0.125, 0.31],
     "item:minecraft:repairable:repair_items[].repair_amount.version": [3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 20, 50, 99],

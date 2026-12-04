@@ -172,8 +172,8 @@ public final class PlacementFilter implements BlockComponent {
         }
 
         /**
-         * Add-on JSON {@code states}. Default: <code>&#123;&#125;</code>. Compiled by the hand transform {@code
-         * Transforms.blockDescriptorStates}.
+         * Add-on JSON {@code states}. Default: <code>&#123;&#125;</code>. Compiled by the hand codec {@code
+         * LookupCodecs.blockDescriptorStates}.
          *
          * @return the value
          */

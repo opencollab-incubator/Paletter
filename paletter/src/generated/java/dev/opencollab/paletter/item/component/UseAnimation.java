@@ -34,7 +34,7 @@ public final class UseAnimation implements ItemComponent {
 
     /**
      * Specifies which animation to play when the item is used. Add-on JSON {@code value}. Optional (null: not set).
-     * Compiled by the hand transform {@code Transforms.useAnimationId}.
+     * Compiled by the hand codec {@code LookupCodecs.useAnimationId}.
      *
      * @return the value
      */
