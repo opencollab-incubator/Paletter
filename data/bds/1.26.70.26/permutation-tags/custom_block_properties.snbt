@@ -1,3 +1,34 @@
+# paletter:pt_dotted_top
+{
+  "blockTags": ["paletter.dotted_tag"],
+  "menu_category": {
+    "category": "construction",
+    "group": "",
+    "is_hidden_in_commands": 0b
+  },
+  "molangVersion": 13,
+  "permutations": [
+    {
+      "components": {
+        "minecraft:light_emission": {
+          "emission": 15b
+        }
+      },
+      "condition": "query.block_state('paletter:flag') == true"
+    }
+  ],
+  "properties": [
+    {
+      "enum": [0b, 1b],
+      "name": "paletter:flag"
+    }
+  ],
+  "vanilla_block_data": {
+    "block_id": 10003,
+    "material": "dirt"
+  }
+}
+
 # paletter:pt_tag_key_old
 {
   "blockTags": ["paletter:tag_a"],
@@ -84,6 +115,32 @@
   }
 }
 
+# paletter:pt_dotted
+{
+  "menu_category": {
+    "category": "construction",
+    "group": "",
+    "is_hidden_in_commands": 0b
+  },
+  "molangVersion": 13,
+  "permutations": [
+    {
+      "blockTags": ["paletter.dotted_tag"],
+      "condition": "query.block_state('paletter:flag') == true"
+    }
+  ],
+  "properties": [
+    {
+      "enum": [0b, 1b],
+      "name": "paletter:flag"
+    }
+  ],
+  "vanilla_block_data": {
+    "block_id": 10004,
+    "material": "dirt"
+  }
+}
+
 # paletter:pt_control
 {
   "menu_category": {
@@ -109,7 +166,7 @@
     }
   ],
   "vanilla_block_data": {
-    "block_id": 10003,
+    "block_id": 10005,
     "material": "dirt"
   }
 }
