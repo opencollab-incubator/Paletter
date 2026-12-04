@@ -1,6 +1,7 @@
 package dev.opencollab.paletter.tools.capture;
 
 import dev.opencollab.paletter.tools.capture.bds.BdsDump;
+import dev.opencollab.paletter.tools.capture.bds.ScriptApiDump;
 import dev.opencollab.paletter.tools.verify.FallbackGaps;
 import org.cloudburstmc.nbt.NbtMap;
 import dev.opencollab.paletter.internal.block.BlockStates;
@@ -140,6 +141,21 @@ class ExperimentAttributionTest {
         ExperimentAttribution.Diff diff = ExperimentAttribution.diff(BASE, less, null, null);
         assertEquals(List.of("creative minecraft:arrow", "data driven block minecraft:old_block", "item minecraft:arrow", "item minecraft:icicle"),
             diff.removed());
+    }
+
+    @Test
+    void educationItemsOfTheBaselineAreNoRemoval(@TempDir Path temp) throws IOException {
+        // The vanilla dump has an Education Edition rerun next to it; the toggle runs have no such content
+        String stone = "\"minecraft:stone\":{\"max_stack\":64}";
+        String json = "{\"item_tags\":{},\"block_defaults\":{},\"items\":{%s}}";
+        Path log = temp.resolve("bds-dump.log");
+        Files.writeString(log, "PALETTER 0/1 " + json.formatted(stone) + "\n");
+        Files.writeString(ScriptApiDump.educationLog(log), "PALETTER 0/1 " + json.formatted(stone + ",\"minecraft:balloon\":{\"max_stack\":16}") + "\n");
+        assertTrue(BdsDump.parse(ScriptApiDump.json(log)[1], "1").items().containsKey("minecraft:balloon"));
+
+        ExperimentAttribution.Diff diff = ExperimentAttribution.diff(BASE, BASE, ExperimentStage.baseline(log),
+            dump(Set.of("minecraft:stone"), Set.of()));
+        assertEquals(List.of(), diff.removed());
     }
 
     @Test

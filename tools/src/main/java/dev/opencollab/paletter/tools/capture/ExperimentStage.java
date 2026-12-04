@@ -37,7 +37,7 @@ final class ExperimentStage {
      * Script API dump with all toggles and with each current toggle alone, against the vanilla ones without any.
      * Leaves the server stopped.
      */
-    void experiments(Path server, Path work, InetSocketAddress address, BdsDump dump, Runs runs,
+    void experiments(Path server, Path work, InetSocketAddress address, Runs runs,
                              Map<String, String> properties) throws Exception {
         ExperimentRun result = runs.experiments;
         long started = System.nanoTime();
@@ -126,6 +126,7 @@ final class ExperimentStage {
         result.attribution = mode;
         if (!mode.equals("none") && runs.vanilla != null) {
             CapturedData base = CapturedData.read(runs.vanilla);
+            BdsDump dump = baseline(runs.dumpLog);
             Set<String> creativeBefore = ExperimentAttribution.creativeItems(base);
             BdsRunner runner = new BdsRunner(ctx.root.resolve(Layout.DUMP_ADDON));
             Path dumpLog = work.resolve("experiments/bds-dump-all.log");
@@ -168,6 +169,15 @@ final class ExperimentStage {
             }
         }
         result.millis = (System.nanoTime() - started) / 1_000_000;
+    }
+
+    /**
+     * The Script API dump the toggle dumps are compared with: the vanilla run alone, without the items of its Education
+     * Edition rerun ({@link dev.opencollab.paletter.tools.capture.bds.ScriptApiDump#educationLog}), as the toggle runs have
+     * Education Edition content off.
+     */
+    static BdsDump baseline(Path dumpLog) throws IOException {
+        return BdsDump.read(dumpLog);
     }
 
     /** The recipes of a toggle; a failure is one INFO row, the rest of the attribution goes on. */

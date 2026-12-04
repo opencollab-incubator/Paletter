@@ -120,7 +120,7 @@ public final class CaptureStage {
             runs.experiments.current = ctx.options.experiments().stream().sorted().toList();
         }
         try {
-            new ExperimentStage(ctx, this).experiments(server, work, address, dump, runs, properties);
+            new ExperimentStage(ctx, this).experiments(server, work, address, runs, properties);
         } catch (Exception e) {
             ctx.report.fail("Experiments", e);
             ctx.report.action("check the toggles: the spec add-on world uses " + runs.experiments.current + " (" + runs.experiments.source + ")");
