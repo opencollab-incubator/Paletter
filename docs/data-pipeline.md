@@ -188,7 +188,7 @@ only direct captures; the model learns every shape from a capture.
 
 - **Component API** (`generateComponentApi`): the component classes, the encoders per protocol window, `ComponentIndex`
   and `TraitStateTable`, from `data/model`. `api-history.json` locks every generated name and field shape: renames keep
-  deprecated delegates, removals keep stand-ins (see [api.md](architecture.md#api-evolution)). Its rules:
+  deprecated delegates, removals keep stand-ins (see [architecture.md](architecture.md#api-evolution)). Its rules:
   - defaults are the documented ones, unless BDS sends something else for an omitted field (then the encoder writes
     BDS's value); required fields are checked in `build()`, ranges and steps in the constructor;
   - public Javadoc names Bedrock data versions, never BDS builds or `data/bds` paths (`Docs#bedrock`);
