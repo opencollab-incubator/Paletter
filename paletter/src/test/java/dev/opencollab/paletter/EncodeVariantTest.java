@@ -59,6 +59,8 @@ class EncodeVariantTest {
         assertTrue(assertAllVariants(PALETTER.palette(PALETTER.newest().protocolVersion())) > 500);
         // Fallbacks and states the oldest version only resolves
         assertTrue(assertAllVariants(PALETTER.palette(OLDEST)) > 500);
+        // 26.30 lacks the blocks 26.40 added: their states are sent as the default fallback
+        assertTrue(assertAllVariants(PALETTER.palette(1001)) > 500);
     }
 
     @Test

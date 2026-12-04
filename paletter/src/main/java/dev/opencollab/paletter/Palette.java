@@ -1101,7 +1101,8 @@ public final class Palette {
 
     /**
      * Encodes a stack for this palette's version: the item with the aux value, count and NBT, and the block the stack
-     * places (its own block state if it has one and the item places blocks, else the item's default block). An item
+     * places (for its block state, if it has one and the item places blocks, what {@link #blockDefinition(BedrockBlockState)}
+     * sends, configured fallbacks applied; else the item's default block). An item
      * this version does not have, or this palette does not know at all (an identifier nobody registered), is
      * replaced by the same stand-in: the item's fallback, else the default one of the {@link Fallbacks}
      * ({@code minecraft:unknown} unless configured otherwise), whichever way the item is looked up.
@@ -1112,7 +1113,8 @@ public final class Palette {
      * @since 1.0.0
      */
     public @NonNull ItemData encode(@NonNull BedrockItemStack stack) {
-        return items.encode(stack);
+        BedrockBlockState state = stack.blockState();
+        return items.encode(stack, state == null ? null : blockDefinition(state, null));
     }
 
     /**
@@ -1122,12 +1124,13 @@ public final class Palette {
      *
      * @param variant the variant
      * @param count the stack size
-     * @param blockState the block state the stack places, or null for the item's default block
+     * @param blockState the block state the stack places, sent as {@link #blockDefinition(BedrockBlockState)} sends it (see
+     *         {@link #resolve(BedrockBlockState)} for its kind), or null for the item's default block
      * @return the item data, or {@link ItemData#AIR} as {@link #encode(BedrockItemStack)}
      * @since 1.0.0
      */
     public @NonNull ItemData encode(@NonNull BedrockItemVariant variant, int count, @Nullable BedrockBlockState blockState) {
-        return items.encode(variant, count, blockState);
+        return items.encode(variant, count, blockState == null ? null : blockDefinition(blockState, null));
     }
 
     /**

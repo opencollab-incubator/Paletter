@@ -13,6 +13,8 @@ Breaking changes since `main`:
 - The item behaviour keys `ATTACK_DAMAGE`, `ARMOR_VALUE`, `TOUGHNESS`, `ENCHANT_VALUE`, `FURNACE_BURN_DURATION` and
   `FURNACE_XP_MULTIPLIER` are removed.
 - `CustomBlock.Permutation` accepts `BlockTags` (sent as the permutation's own `blockTags`, as BDS does).
+- `Palette#encode` sends a stack's block state as `Palette#blockDefinition` does (configured `Fallbacks` applied), not
+  the item's default block, where the version lacks the state.
 
 Added: `Paletter.Builder#onInvalidContent`, `Paletter.Builder#protocols`, `Paletter#bundledNewest()`,
 `Palette#encode(BedrockItemVariant, int, BedrockBlockState)`, `BlockPlacerIcon`.

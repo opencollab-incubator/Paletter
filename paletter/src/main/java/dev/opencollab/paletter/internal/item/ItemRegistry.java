@@ -627,19 +627,21 @@ public final class ItemRegistry implements DefinitionRegistry<ItemDefinition> {
     /**
      * What to send for a stack: its item resolved for this version (fallbacks applied), the aux value (the stack's own
      * unless a fallback replaces the item), count, NBT, the adventure mode lists and blocking ticks, and the block the
-     * stack places: its own block state if it has one and the item places blocks here, else the default block of the
-     * item sent (of the fallback item, for a fallback).
+     * stack places: the block sent for its block state if it has one and the item places blocks here, else the default
+     * block of the item sent (of the fallback item, for a fallback).
      *
      * @param stack the stack to send
+     * @param stateBlock what the palette sends for the stack's block state ({@code Palette#blockDefinition}, configured
+     *         fallbacks applied), or null if the stack has none or the palette does not have it
      * @return the item data, or {@link ItemData#AIR} if the item does not exist in this version and neither it nor the
      *         palette has a fallback
      */
-    public @NonNull ItemData encode(@NonNull BedrockItemStack stack) {
+    public @NonNull ItemData encode(@NonNull BedrockItemStack stack, @Nullable RegisteredBlockState stateBlock) {
         ResolvedItem resolved = resolve(stack.variant());
         if (resolved == null) {
             return ItemData.AIR;
         }
-        RegisteredBlockState block = block(resolved, stack.blockState());
+        RegisteredBlockState block = block(resolved, stateBlock);
         // The stack's own aux names no variant (see BedrockItemStack#aux): it goes with the item, not with a fallback
         int aux = !resolved.fallback() && stack.aux() != stack.variant().aux() ? stack.aux() : resolved.aux();
         ItemData.Builder data = ItemData.builder()
@@ -660,15 +662,15 @@ public final class ItemRegistry implements DefinitionRegistry<ItemDefinition> {
     }
 
     /**
-     * What {@link #encode(BedrockItemStack)} gives for a stack of a variant with only a count and a block state, without
-     * building the stack.
+     * What {@link #encode(BedrockItemStack, RegisteredBlockState)} gives for a stack of a variant with only a count and
+     * a block state, without building the stack.
      *
      * @param variant the variant
      * @param count the stack size
-     * @param blockState the block state of the stack, or null
-     * @return the item data, or {@link ItemData#AIR} as {@link #encode(BedrockItemStack)}
+     * @param stateBlock what the palette sends for the stack's block state, as in {@link #encode(BedrockItemStack, RegisteredBlockState)}
+     * @return the item data, or {@link ItemData#AIR} as {@link #encode(BedrockItemStack, RegisteredBlockState)}
      */
-    public @NonNull ItemData encode(@NonNull BedrockItemVariant variant, int count, @Nullable BedrockBlockState blockState) {
+    public @NonNull ItemData encode(@NonNull BedrockItemVariant variant, int count, @Nullable RegisteredBlockState stateBlock) {
         ResolvedItem resolved = resolve(variant);
         if (resolved == null) {
             return ItemData.AIR;
@@ -677,38 +679,17 @@ public final class ItemRegistry implements DefinitionRegistry<ItemDefinition> {
             .definition(resolved.definition())
             .damage(resolved.aux())
             .count(count)
-            .blockDefinition(block(resolved, blockState))
+            .blockDefinition(block(resolved, stateBlock))
             .build();
     }
 
     /**
-     * The block a stack of a resolved item places: its own block state if it has one and the item places blocks here,
-     * else the default block of the item sent.
+     * The block a stack of a resolved item places: the block sent for its block state if it has one and the item places
+     * blocks here, else the default block of the item sent.
      */
-    private @Nullable RegisteredBlockState block(ResolvedItem resolved, @Nullable BedrockBlockState blockState) {
+    private static @Nullable RegisteredBlockState block(ResolvedItem resolved, @Nullable RegisteredBlockState stateBlock) {
         RegisteredBlockState block = resolved.block();
-        if (blockState != null && !resolved.fallback() && block != null) {
-            RegisteredBlockState own = ownBlock(blockState);
-            if (own != null) {
-                block = own;
-            }
-        }
-        return block;
-    }
-
-    /**
-     * The block of a stack's own block state. A state of this palette's canonical blocks that has a block here is an
-     * array lookup; anything else is resolved from its NBT, which builds and hashes the state every time. (The lookup
-     * of a state without a block of its own would give the default fallback, where the NBT resolves to none.)
-     *
-     * @return the block, or null if the state resolves to none
-     */
-    private @Nullable RegisteredBlockState ownBlock(BedrockBlockState state) {
-        int canonicalId = state.canonicalIn(blocks.canonical());
-        if (canonicalId != -1 && !blocks.isMissing(canonicalId)) {
-            return blocks.block(canonicalId);
-        }
-        return blocks.resolve(state.toNbt()).block();
+        return stateBlock != null && !resolved.fallback() && block != null ? stateBlock : block;
     }
 
     /**
@@ -1018,7 +999,20 @@ public final class ItemRegistry implements DefinitionRegistry<ItemDefinition> {
         if (resolved == null || resolved.fallback()) {
             return null;
         }
-        return encode(stack);
+        BedrockBlockState state = stack.blockState();
+        return encode(stack, state == null ? null : stateBlock(state));
+    }
+
+    /**
+     * What {@code Palette#blockDefinition(state, null)} sends for a block state, without the palette's cache of states
+     * the newest release lacks: the canonical table (fallbacks applied), else for such a vanilla state its fallback.
+     */
+    private @Nullable RegisteredBlockState stateBlock(BedrockBlockState state) {
+        int canonicalId = state.canonicalIn(blocks.canonical());
+        if (canonicalId != -1) {
+            return blocks.block(canonicalId);
+        }
+        return state.type().isCustom() || state.type().isAvailable() ? null : blocks.resolveOrDefault(state.toNbt()).block();
     }
 
     @Override
