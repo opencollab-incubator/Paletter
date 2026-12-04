@@ -215,8 +215,14 @@ public final class BlockRegistry implements DefinitionRegistry<BlockDefinition> 
             int blockId = blockIds.get(block.identifier());
             boolean isEarlier = i < table.customBlocks.size();
             BlockPropertyData kept = isEarlier && table.customBlockIds.get(block.identifier()) == blockId ? earlierEncoded.get(block.identifier()) : null;
-            encoded.add(kept != null ? kept : new BlockPropertyData(block.identifier(), BlockCompiler.propertyData(block, blockId,
-                (isEarlier ? earlier : context).minEngineVersion(engineVersions.get(block.identifier())))));
+            try {
+                encoded.add(kept != null ? kept : new BlockPropertyData(block.identifier(), BlockCompiler.propertyData(block, blockId,
+                    (isEarlier ? earlier : context).minEngineVersion(engineVersions.get(block.identifier())))));
+            } catch (PaletteException e) {
+                throw e;
+            } catch (RuntimeException e) {
+                throw invalid(block, e);
+            }
         }
         // The property list follows the block ids, in the same order (BlockIdOrder, not plain String order)
         encoded.sort(Comparator.comparing(BlockPropertyData::getName, BlockIdOrder.DESCENDING));
@@ -226,6 +232,12 @@ public final class BlockRegistry implements DefinitionRegistry<BlockDefinition> 
         // table, over this one
         Table extended = new Table(table, data, all, Map.copyOf(origins), encoded, Map.copyOf(blockIds), interner, Map.copyOf(engineVersions));
         return new BlockRegistry(extended, canonical.extend(key, additional), fallbacks, defaultFallback, missing, interner, this);
+    }
+
+    /** A failure compiling a custom block, as the PaletteException that names it. */
+    private static PaletteException invalid(CustomBlock block, RuntimeException e) {
+        return new PaletteException("The custom block " + block.identifier() + " cannot be compiled: " + e.getClass().getSimpleName()
+            + (e.getMessage() == null ? "" : ": " + e.getMessage()), null, block.identifier(), e);
     }
 
     /**
@@ -941,7 +953,12 @@ public final class BlockRegistry implements DefinitionRegistry<BlockDefinition> 
                     throw new PaletteException("Custom block " + block.identifier() + " is registered twice, or collides with a vanilla block",
                         null, block.identifier(), null);
                 }
-                List<NbtMap> blockStates = block.states(protocol);
+                List<NbtMap> blockStates;
+                try {
+                    blockStates = block.states(protocol);
+                } catch (RuntimeException e) {
+                    throw invalid(block, e);
+                }
                 versionStates.put(block.identifier(), blockStates);
                 customStates.addAll(blockStates);
                 customByName.put(block.identifier(), block);

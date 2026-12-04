@@ -1192,8 +1192,16 @@ public final class ItemRegistry implements DefinitionRegistry<ItemDefinition> {
         public @NonNull RegisteredItem addCustom(@NonNull CustomItem custom, @NonNull PaletteReportBuilder report, @NonNull String source) {
             checkUnused(custom.identifier());
             int runtimeId = nextRuntimeId;
-            NbtMap componentData = ItemCompiler.componentData(custom.identifier(), runtimeId, custom.components(), custom.menuCategory(),
-                context(report, source));
+            NbtMap componentData;
+            try {
+                componentData = ItemCompiler.componentData(custom.identifier(), runtimeId, custom.components(), custom.menuCategory(),
+                    context(report, source));
+            } catch (PaletteException e) {
+                throw e;
+            } catch (RuntimeException e) {
+                throw new PaletteException("The components of the item " + custom.identifier() + " cannot be compiled: " + describe(e), null,
+                    custom.identifier(), e);
+            }
             RegisteredItem item = new RegisteredItem(custom.identifier(), runtimeId, ItemVersion.DATA_DRIVEN, true, componentData, Origin.custom(source), custom.components(), custom, custom.type());
             put(item);
             customItems.add(custom);
@@ -1270,6 +1278,10 @@ public final class ItemRegistry implements DefinitionRegistry<ItemDefinition> {
             RegisteredItem item = addCustom(custom, report, source);
             customBlockItems.add(custom.identifier());
             return item;
+        }
+
+        private static String describe(RuntimeException e) {
+            return e.getClass().getSimpleName() + (e.getMessage() == null ? "" : ": " + e.getMessage());
         }
 
         private void checkUnused(String identifier) {

@@ -21,6 +21,14 @@ public final class PaletteException extends RuntimeException {
     private final String layer;
     /** The identifier of the content, or null. */
     private final String identifier;
+    /** What kind of entry of the layer {@link #identifier} names, or null if the problem is not one entry's; not serialized. */
+    private final transient @Nullable Entry entry;
+
+    /** The kinds of layer entries a problem can be about, so {@link Paletter.Builder#onInvalidContent} can drop it. */
+    enum Entry {
+        BLOCK,
+        ITEM
+    }
 
     /**
      * Creates the exception.
@@ -57,10 +65,28 @@ public final class PaletteException extends RuntimeException {
      */
     public PaletteException(@NonNull String message, @Nullable DataVersion version, @Nullable String layer,
                             @Nullable String identifier, @Nullable Throwable cause) {
+        this(message, version, layer, identifier, cause, null);
+    }
+
+    PaletteException(String message, @Nullable DataVersion version, @Nullable String layer, @Nullable String identifier,
+                     @Nullable Throwable cause, @Nullable Entry entry) {
         super(message, cause);
         this.version = version;
         this.layer = layer;
         this.identifier = identifier;
+        this.entry = entry;
+    }
+
+    /** This exception, marked as about an entry of the given kind (named by {@link #identifier()}). */
+    PaletteException about(Entry entry) {
+        PaletteException marked = new PaletteException(getMessage(), version, layer, identifier, getCause(), entry);
+        marked.setStackTrace(getStackTrace());
+        return marked;
+    }
+
+    /** The kind of layer entry {@link #identifier()} names, or null if the problem is not one entry's. */
+    @Nullable Entry entry() {
+        return entry;
     }
 
     /**

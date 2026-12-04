@@ -18,10 +18,12 @@ import dev.opencollab.paletter.internal.item.ItemVariant;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
@@ -177,6 +179,38 @@ public final class PaletteLayer {
      */
     public boolean changesBlocks() {
         return !blocks.isEmpty();
+    }
+
+    /**
+     * This layer without some of its custom items and blocks (the same instances), for
+     * {@link Paletter.Builder#onInvalidContent}. The identifiers no remaining item or block has leave its tags and variants too.
+     */
+    PaletteLayer without(Collection<CustomItem> droppedItems, Collection<CustomBlock> droppedBlocks) {
+        Builder copy = new Builder(id);
+        copy.minEngineVersion = minEngineVersion;
+        Set<String> dropped = new HashSet<>();
+        Set<String> kept = new HashSet<>();
+        for (CustomItem item : items) {
+            boolean drop = droppedItems.stream().anyMatch(each -> each == item);
+            (drop ? dropped : kept).add(item.identifier());
+            if (!drop) {
+                copy.items.add(item);
+            }
+        }
+        for (CustomBlock block : blocks) {
+            boolean drop = droppedBlocks.stream().anyMatch(each -> each == block);
+            (drop ? dropped : kept).add(block.identifier());
+            if (!drop) {
+                copy.blocks.add(block);
+            }
+        }
+        dropped.removeAll(kept);
+        copy.overrides.addAll(overrides);
+        copy.creativeEdits.addAll(creativeEdits);
+        tags.forEach((tag, identifiers) -> copy.tags.put(tag, new ArrayList<>(identifiers.stream().filter(each -> !dropped.contains(each)).toList())));
+        variants.stream().filter(variant -> !dropped.contains(variant.identifier())).forEach(copy.variants::add);
+        copy.voxelShapes.putAll(voxelShapes);
+        return copy.build();
     }
 
     @java.lang.Override
