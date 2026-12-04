@@ -4,6 +4,7 @@
 
 Breaking changes since `main`:
 
+- `Palette#itemComponentPacket()` is `Palette#itemRegistryPacket()`.
 - `Paletter#latest()` is `Paletter#newest()`.
 - `CreativeLayout#group(String)` and `CreativeEditor#group(String)` return `@Nullable` instead of `Optional`.
 - `PaletteException`'s constructors are `@Internal`.

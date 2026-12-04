@@ -20,7 +20,7 @@ ItemData apples = palette.encode(BedrockItemStack.of(BedrockItems.APPLE, 3));
 
 `paletter.palette(...)` throws `IllegalArgumentException` for a protocol whose data version is not served
 (`paletter.supports(protocol)` asks first); a protocol newer than the newest data gets the newest palette. Send
-`palette.voxelShapesPacket()` before start game, then `itemComponentPacket()` and `creativeContentPacket()` after it.
+`palette.voxelShapesPacket()` before start game, then `itemRegistryPacket()` and `creativeContentPacket()` after it.
 Runnable versions: [`examples/`](../examples) (`./gradlew :examples:run`).
 
 ## Palettes and lookups

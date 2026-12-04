@@ -80,7 +80,7 @@ final class PaletteComparison {
         // By their text: the definitions in them are compared by identity, and those of custom content are each
         // Paletter's own (their values are compared above)
         assertEquals(expected.creativeContentPacket().toString(), actual.creativeContentPacket().toString(), at);
-        assertEquals(expected.itemComponentPacket().toString(), actual.itemComponentPacket().toString(), at);
+        assertEquals(expected.itemRegistryPacket().toString(), actual.itemRegistryPacket().toString(), at);
         assertEquals(expected.voxelShapesPacket().toString(), actual.voxelShapesPacket().toString(), at);
         assertEquals(expected.experiments(), actual.experiments(), at);
 

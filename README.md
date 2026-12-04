@@ -49,7 +49,7 @@ palette.applyTo(resourcePackStackPacket);              // the same experiments, 
 
 session.sendPacket(palette.voxelShapesPacket());       // always, before start game
 session.sendPacket(startGamePacket);
-session.sendPacket(palette.itemComponentPacket());
+session.sendPacket(palette.itemRegistryPacket());
 session.sendPacket(palette.creativeContentPacket());
 
 // Content written down elsewhere becomes a key: exactly as this palette's version has it, or also under renamed names

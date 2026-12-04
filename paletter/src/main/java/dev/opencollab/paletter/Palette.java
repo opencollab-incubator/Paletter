@@ -98,7 +98,7 @@ import java.util.function.Supplier;
  * palette.applyTo(startGamePacket);              // block properties, the block network id mode and the experiments
  * palette.applyTo(resourcePackStackPacket);      // the experiments again: the client reads them from both packets
  * session.sendPacket(palette.voxelShapesPacket());   // always, before start game
- * session.sendPacket(palette.itemComponentPacket());
+ * session.sendPacket(palette.itemRegistryPacket());
  * session.sendPacket(palette.creativeContentPacket());
  * }</pre>
  * Translating content uses keys, version independent objects ({@link BedrockBlockState}, {@link BedrockItemVariant}):
@@ -1540,7 +1540,7 @@ public final class Palette {
      * @return the item component packet to send to the client
      * @since 1.0.0
      */
-    public @NonNull ItemComponentPacket itemComponentPacket() {
+    public @NonNull ItemComponentPacket itemRegistryPacket() {
         return items.toPacket();
     }
 

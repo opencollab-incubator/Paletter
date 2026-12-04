@@ -53,7 +53,7 @@ public final class BedrockServerExample {
         StartGamePacket startGame = new StartGamePacket();
         palette.applyTo(startGame);
         System.out.println("hashed block ids: " + startGame.isBlockNetworkIdsHashed());
-        System.out.println("items in the component packet: " + palette.itemComponentPacket().getItems().size());
+        System.out.println("items in the component packet: " + palette.itemRegistryPacket().getItems().size());
         System.out.println("creative entries: " + palette.creativeContentPacket().getContents().size());
 
         // Content is held as keys, independent of the client version; a palette turns one into what its client needs

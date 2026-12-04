@@ -206,7 +206,7 @@ class ExtendIncrementalTest {
 
     /** The item palette as sent: every definition with the data it carries. */
     private static List<String> itemPalette(Palette palette) {
-        ItemComponentPacket packet = palette.itemComponentPacket();
+        ItemComponentPacket packet = palette.itemRegistryPacket();
         return packet.getItems().stream().map(item -> item.getIdentifier() + " " + item.getRuntimeId() + " " + item.getVersion() + " "
             + item.isComponentBased() + " " + item.getComponentData()).toList();
     }
