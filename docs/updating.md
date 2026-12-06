@@ -7,6 +7,11 @@ captures are from Windows and `update` refuses another platform.
 `--version` is a BDS build number, `--channel release|preview` its channel, `--data-version` a bundled data version such
 as `26.60`. A check that finds committed output stale, and any command that compares, exits with 1.
 
+Generated code and data (`.github/generated-paths.txt`) are committed by github-actions[bot] only: run the generators
+locally to test, but don't commit their output. `regenerate.yml` commits it onto the pull request, and the build fails a
+pull request whose own commits change it. A build whose captures were made with an older add-on is listed in the update
+report (`data/bds/<build>/addons.json`): recapture it.
+
 | Gradle task | Command |
 |---|---|
 | `inferMappings` | `infer` |

@@ -1,0 +1,18 @@
+# What only github-actions[bot] commits (regenerate.yml, bds-data.yml, recapture.yml): generated code and data. build.yml
+# fails a pull request with a commit of anyone else that changes one. Git pathspecs, one per line.
+paletter/src/generated
+paletter-recipes/src/generated
+paletter/src/main/resources/paletter/*.nbt
+paletter/src/main/resources/paletter/builds.txt
+paletter/src/main/resources/paletter/experiments.txt
+paletter/src/main/resources/paletter/versions.txt
+paletter-recipes/src/main/resources/paletter
+data/bds
+data/behaviour
+data/model/api-history.json
+data/model/bds-feedback.json
+data/model/constants-history.json
+data/model/coverage.md
+data/model/mappings.json
+data/model/mappings-evidence.json
+data/model/variant_names.txt

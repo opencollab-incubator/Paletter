@@ -115,6 +115,9 @@ runs:
         delete-branch: true
         title: ${{ inputs.title }}
         commit-message: ${{ inputs.commit-message }}
+        # Generated data is committed by the bot only (.github/generated-paths.txt), never in the name of whoever started the run
+        author: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
+        committer: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
         body-path: ${{ runner.temp }}/pr-body.md
         labels: bds-data
         add-paths: ${{ steps.paths.outputs.add-paths }}

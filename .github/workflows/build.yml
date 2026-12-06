@@ -41,3 +41,37 @@ jobs:
       - run: ./gradlew publishToMavenLocal
       # The launcher the data workflows run (recapture.yml, bds-data.yml): it must start with its own classpath
       - run: ./gradlew :tools:installDist && tools/build/install/tools/bin/tools --help && tools/build/install/tools/bin/tools ci recapture --help
+
+  # Generated code and data are committed by github-actions[bot] only (regenerate.yml, bds-data.yml, recapture.yml): a commit of
+  # anyone else that changes a path of .github/generated-paths.txt (as the base branch has it) fails the pull request
+  generated-paths:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: No hand-made commit changes a generated path
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+          BOT: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
+        run: |
+          # The paths are pathspecs for git, not globs for the shell
+          set -f
+          git show "$BASE:.github/generated-paths.txt" > "$RUNNER_TEMP/paths.txt" 2>/dev/null || cp .github/generated-paths.txt "$RUNNER_TEMP/paths.txt"
+          failed=0
+          for commit in $(git rev-list --no-merges "$BASE..$HEAD"); do
+            author=$(git log -1 --format='%an <%ae>' "$commit")
+            if [ "$author" = "$BOT" ]; then continue; fi
+            files=$(git diff-tree --no-commit-id --name-only -r "$commit" -- $(grep -v '^#' "$RUNNER_TEMP/paths.txt"))
+            if [ -n "$files" ]; then
+              echo "::error::$commit ($author) changes generated paths; only github-actions[bot] commits them (regenerate.yml):"
+              echo "$files"
+              failed=1
+            fi
+          done
+          exit $failed
