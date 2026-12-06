@@ -117,7 +117,7 @@ loadScripts(document, 'script');</script>
  palette.applyTo(startGamePacket);              // block properties, the block network id mode and the experiments
  palette.applyTo(resourcePackStackPacket);      // the experiments again: the client reads them from both packets
  session.sendPacket(palette.voxelShapesPacket());   // always, before start game
- session.sendPacket(palette.itemComponentPacket());
+ session.sendPacket(palette.itemRegistryPacket());
  session.sendPacket(palette.creativeContentPacket());
  </code></pre>
  Translating content uses keys, version independent objects (<a href="vanilla/BedrockBlockState.html" title="class in dev.opencollab.paletter.vanilla"><code>BedrockBlockState</code></a>, <a href="vanilla/BedrockItemVariant.html" title="class in dev.opencollab.paletter.vanilla"><code>BedrockItemVariant</code></a>):
@@ -308,32 +308,32 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Compiles one more layer on top of this palette, e.g.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@NonNull org.cloudburstmc.protocol.bedrock.packet.ItemComponentPacket</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#itemComponentPacket()" class="member-name-link">itemComponentPacket</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="item/RegisteredItem.html" title="class in dev.opencollab.paletter.item">RegisteredItem</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#itemDefinition(int)" class="member-name-link">itemDefinition</a><wbr>(int&nbsp;runtimeId)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Builds the item component packet: the data driven components of the custom items and vanilla overrides.</div>
-</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="item/RegisteredItem.html" title="class in dev.opencollab.paletter.item">RegisteredItem</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#itemDefinition(int)" class="member-name-link">itemDefinition</a><wbr>(int&nbsp;runtimeId)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Finds the definition of the item with a runtime id.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="item/RegisteredItem.html" title="class in dev.opencollab.paletter.item">RegisteredItem</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#itemDefinition(java.lang.String)" class="member-name-link">itemDefinition</a><wbr>(@NonNull <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;identifier)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="item/RegisteredItem.html" title="class in dev.opencollab.paletter.item">RegisteredItem</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#itemDefinition(java.lang.String)" class="member-name-link">itemDefinition</a><wbr>(@NonNull <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;identifier)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the definition of an item by identifier.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@NonNull <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="item/RegisteredItem.html" title="class in dev.opencollab.paletter.item">RegisteredItem</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#itemDefinitions()" class="member-name-link">itemDefinitions</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@NonNull <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="item/RegisteredItem.html" title="class in dev.opencollab.paletter.item">RegisteredItem</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#itemDefinitions()" class="member-name-link">itemDefinitions</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Lists the item definitions of this palette: the item registry to send.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="vanilla/BedrockItemType.html" title="class in dev.opencollab.paletter.vanilla">BedrockItemType</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#itemOf(dev.opencollab.paletter.vanilla.BedrockBlockType)" class="member-name-link">itemOf</a><wbr>(@NonNull <a href="vanilla/BedrockBlockType.html" title="class in dev.opencollab.paletter.vanilla">BedrockBlockType</a>&nbsp;block)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="vanilla/BedrockItemType.html" title="class in dev.opencollab.paletter.vanilla">BedrockItemType</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#itemOf(dev.opencollab.paletter.vanilla.BedrockBlockType)" class="member-name-link">itemOf</a><wbr>(@NonNull <a href="vanilla/BedrockBlockType.html" title="class in dev.opencollab.paletter.vanilla">BedrockBlockType</a>&nbsp;block)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">The item the Script API gives for the block's default permutation: the block's own item for a custom block (registered
  with the block, see <a href="block/CustomBlock.html#item()"><code>CustomBlock.item()</code></a>, or the item that replaces it), else the item
  of the bundled block to item relation of the data.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@NonNull org.cloudburstmc.protocol.bedrock.packet.ItemComponentPacket</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#itemRegistryPacket()" class="member-name-link">itemRegistryPacket</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Builds the item component packet: the data driven components of the custom items and vanilla overrides.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@NonNull <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&gt;</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#itemTags()" class="member-name-link">itemTags</a>()</code></div>
@@ -1379,9 +1379,9 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
-<section class="detail" id="itemComponentPacket()">
-<h3>itemComponentPacket</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">@NonNull org.cloudburstmc.protocol.bedrock.packet.ItemComponentPacket</span>&nbsp;<span class="element-name">itemComponentPacket</span>()</div>
+<section class="detail" id="itemRegistryPacket()">
+<h3>itemRegistryPacket</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">@NonNull org.cloudburstmc.protocol.bedrock.packet.ItemComponentPacket</span>&nbsp;<span class="element-name">itemRegistryPacket</span>()</div>
 <div class="block">Builds the item component packet: the data driven components of the custom items and vanilla overrides.</div>
 <dl class="notes">
 <dt>Returns:</dt>

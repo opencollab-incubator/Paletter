@@ -195,7 +195,17 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color"><code>static final <a href="IntKey.html" title="class in dev.opencollab.paletter.behaviour">IntKey</a><wbr>&lt;<a href="BlockValues.html" title="class in dev.opencollab.paletter.behaviour">BlockValues</a>&gt;</code></div>
 <div class="col-second even-row-color"><code><a href="#MAP_COLOR" class="member-name-link">MAP_COLOR</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">The base map colour as <code>0xRRGGBBAA</code>, before any biome tint (<a href="#TINT_METHOD"><code>TINT_METHOD</code></a>); the tinted colour depends on the biome and is no property of the state.</div>
+<div class="block">The base map colour as <code>0xRRGGBBAA</code>, before any biome tint (<a href="#MAP_COLOR_TINT_METHOD"><code>MAP_COLOR_TINT_METHOD</code></a>); the tinted colour depends on the biome and is no property of the state.</div>
+</div>
+<div class="col-first odd-row-color"><code>static final <a href="ObjectKey.html" title="class in dev.opencollab.paletter.behaviour">ObjectKey</a><wbr>&lt;<a href="BlockValues.html" title="class in dev.opencollab.paletter.behaviour">BlockValues</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code></div>
+<div class="col-second odd-row-color"><code><a href="#MAP_COLOR_TINT_METHOD" class="member-name-link">MAP_COLOR_TINT_METHOD</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">Biome tint of the map colour, e.g.</div>
+</div>
+<div class="col-first even-row-color"><code>static final <a href="ObjectKey.html" title="class in dev.opencollab.paletter.behaviour">ObjectKey</a><wbr>&lt;<a href="BlockValues.html" title="class in dev.opencollab.paletter.behaviour">BlockValues</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code></div>
+<div class="col-second even-row-color"><code><a href="#MOVABLE_STICKY" class="member-name-link">MOVABLE_STICKY</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Whether the block pulls its neighbours along when moved (<code>Same</code>, as slime and honey) or not (<code>None</code>).</div>
 </div>
 <div class="col-first odd-row-color"><code>static final <a href="ObjectKey.html" title="class in dev.opencollab.paletter.behaviour">ObjectKey</a><wbr>&lt;<a href="BlockValues.html" title="class in dev.opencollab.paletter.behaviour">BlockValues</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code></div>
 <div class="col-second odd-row-color"><code><a href="#MOVEMENT_TYPE" class="member-name-link">MOVEMENT_TYPE</a></code></div>
@@ -232,20 +242,10 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color">
 <div class="block">Whether the block is solid and impassable (<code>Block.isSolid</code>: BDS's cached <code>Block::_isSolid()</code>).</div>
 </div>
-<div class="col-first even-row-color"><code>static final <a href="ObjectKey.html" title="class in dev.opencollab.paletter.behaviour">ObjectKey</a><wbr>&lt;<a href="BlockValues.html" title="class in dev.opencollab.paletter.behaviour">BlockValues</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code></div>
-<div class="col-second even-row-color"><code><a href="#STICKY_TYPE" class="member-name-link">STICKY_TYPE</a></code></div>
+<div class="col-first even-row-color"><code>static final <a href="FloatKey.html" title="class in dev.opencollab.paletter.behaviour">FloatKey</a><wbr>&lt;<a href="BlockValues.html" title="class in dev.opencollab.paletter.behaviour">BlockValues</a>&gt;</code></div>
+<div class="col-second even-row-color"><code><a href="#THICKNESS" class="member-name-link">THICKNESS</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">Whether the block pulls its neighbours along when moved (<code>Same</code>, as slime and honey) or not (<code>None</code>).</div>
-</div>
-<div class="col-first odd-row-color"><code>static final <a href="FloatKey.html" title="class in dev.opencollab.paletter.behaviour">FloatKey</a><wbr>&lt;<a href="BlockValues.html" title="class in dev.opencollab.paletter.behaviour">BlockValues</a>&gt;</code></div>
-<div class="col-second odd-row-color"><code><a href="#THICKNESS" class="member-name-link">THICKNESS</a></code></div>
-<div class="col-last odd-row-color">
 <div class="block">BDS: <code>BlockType.mThickness</code> (native; from third-party dumps until Paletter captures it).</div>
-</div>
-<div class="col-first even-row-color"><code>static final <a href="ObjectKey.html" title="class in dev.opencollab.paletter.behaviour">ObjectKey</a><wbr>&lt;<a href="BlockValues.html" title="class in dev.opencollab.paletter.behaviour">BlockValues</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code></div>
-<div class="col-second even-row-color"><code><a href="#TINT_METHOD" class="member-name-link">TINT_METHOD</a></code></div>
-<div class="col-last even-row-color">
-<div class="block">Biome tint of the map colour and texture, e.g.</div>
 </div>
 <div class="col-first odd-row-color"><code>static final <a href="FloatKey.html" title="class in dev.opencollab.paletter.behaviour">FloatKey</a><wbr>&lt;<a href="BlockValues.html" title="class in dev.opencollab.paletter.behaviour">BlockValues</a>&gt;</code></div>
 <div class="col-second odd-row-color"><code><a href="#TRANSLUCENCY" class="member-name-link">TRANSLUCENCY</a></code></div>
@@ -427,16 +427,16 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="MAP_COLOR">
 <h3>MAP_COLOR</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="IntKey.html" title="class in dev.opencollab.paletter.behaviour">IntKey</a>&lt;<a href="BlockValues.html" title="class in dev.opencollab.paletter.behaviour">BlockValues</a>&gt;</span>&nbsp;<span class="element-name">MAP_COLOR</span></div>
-<div class="block">The base map colour as <code>0xRRGGBBAA</code>, before any biome tint (<a href="#TINT_METHOD"><code>TINT_METHOD</code></a>); the tinted colour depends on the biome and is no property of the state.
+<div class="block">The base map colour as <code>0xRRGGBBAA</code>, before any biome tint (<a href="#MAP_COLOR_TINT_METHOD"><code>MAP_COLOR_TINT_METHOD</code></a>); the tinted colour depends on the biome and is no property of the state.
  <p>
  BDS: the Script API's <code>BlockMapColorComponent.color</code> and the Script API's <code>Block.getMapColor</code>.</div>
 </section>
 </li>
 <li>
-<section class="detail" id="TINT_METHOD">
-<h3>TINT_METHOD</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="ObjectKey.html" title="class in dev.opencollab.paletter.behaviour">ObjectKey</a>&lt;<a href="BlockValues.html" title="class in dev.opencollab.paletter.behaviour">BlockValues</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name">TINT_METHOD</span></div>
-<div class="block">Biome tint of the map colour and texture, e.g. <code>None</code>, <code>Grass</code>, <code>DefaultFoliage</code>.
+<section class="detail" id="MAP_COLOR_TINT_METHOD">
+<h3>MAP_COLOR_TINT_METHOD</h3>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="ObjectKey.html" title="class in dev.opencollab.paletter.behaviour">ObjectKey</a>&lt;<a href="BlockValues.html" title="class in dev.opencollab.paletter.behaviour">BlockValues</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name">MAP_COLOR_TINT_METHOD</span></div>
+<div class="block">Biome tint of the map colour, e.g. <code>None</code>, <code>Grass</code>, <code>DefaultFoliage</code>; the texture's tint is <code>minecraft:material_instances</code> <code>tint_method</code>, no key.
  <p>
  BDS: the Script API's <code>BlockMapColorComponent.tintMethod</code>.</div>
 </section>
@@ -492,9 +492,9 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
-<section class="detail" id="STICKY_TYPE">
-<h3>STICKY_TYPE</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="ObjectKey.html" title="class in dev.opencollab.paletter.behaviour">ObjectKey</a>&lt;<a href="BlockValues.html" title="class in dev.opencollab.paletter.behaviour">BlockValues</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name">STICKY_TYPE</span></div>
+<section class="detail" id="MOVABLE_STICKY">
+<h3>MOVABLE_STICKY</h3>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="ObjectKey.html" title="class in dev.opencollab.paletter.behaviour">ObjectKey</a>&lt;<a href="BlockValues.html" title="class in dev.opencollab.paletter.behaviour">BlockValues</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name">MOVABLE_STICKY</span></div>
 <div class="block">Whether the block pulls its neighbours along when moved (<code>Same</code>, as slime and honey) or not (<code>None</code>).
  <p>
  BDS: the Script API's <code>BlockMovableComponent.stickyType</code>.</div>

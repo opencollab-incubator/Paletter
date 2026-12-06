@@ -4085,10 +4085,6 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block"><code>campfiresmoketall</code></div>
 </dd>
-<dt><a href="dev/opencollab/paletter/behaviour/ItemBehaviour.html#CAN_ALWAYS_EAT" class="member-name-link">CAN_ALWAYS_EAT</a> - Static variable in class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/ItemBehaviour.html" title="class in dev.opencollab.paletter.behaviour">ItemBehaviour</a></dt>
-<dd>
-<div class="block">Whether the food can be eaten when not hungry.</div>
-</dd>
 <dt><a href="dev/opencollab/paletter/behaviour/BlockBehaviour.html#CAN_CONTAIN_LIQUID" class="member-name-link">CAN_CONTAIN_LIQUID</a> - Static variable in class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/BlockBehaviour.html" title="class in dev.opencollab.paletter.behaviour">BlockBehaviour</a></dt>
 <dd>
 <div class="block">Whether water can share the block (waterlogging).</div>
@@ -10579,6 +10575,18 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block"><code>food</code></div>
 </dd>
+<dt><a href="dev/opencollab/paletter/behaviour/ItemBehaviour.html#FOOD_CAN_ALWAYS_EAT" class="member-name-link">FOOD_CAN_ALWAYS_EAT</a> - Static variable in class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/ItemBehaviour.html" title="class in dev.opencollab.paletter.behaviour">ItemBehaviour</a></dt>
+<dd>
+<div class="block">Whether the food can be eaten when not hungry.</div>
+</dd>
+<dt><a href="dev/opencollab/paletter/behaviour/ItemBehaviour.html#FOOD_NUTRITION" class="member-name-link">FOOD_NUTRITION</a> - Static variable in class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/ItemBehaviour.html" title="class in dev.opencollab.paletter.behaviour">ItemBehaviour</a></dt>
+<dd>
+<div class="block">Hunger points eating the item restores.</div>
+</dd>
+<dt><a href="dev/opencollab/paletter/behaviour/ItemBehaviour.html#FOOD_SATURATION_MODIFIER" class="member-name-link">FOOD_SATURATION_MODIFIER</a> - Static variable in class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/ItemBehaviour.html" title="class in dev.opencollab.paletter.behaviour">ItemBehaviour</a></dt>
+<dd>
+<div class="block">The saturation modifier of food.</div>
+</dd>
 <dt><a href="dev/opencollab/paletter/item/component/Food.Builder.html" class="type-name-link" title="class in dev.opencollab.paletter.item.component">Food.Builder</a> - Class in <a href="dev/opencollab/paletter/item/component/package-summary.html">dev.opencollab.paletter.item.component</a></dt>
 <dd>
 <div class="block">Builds <a href="dev/opencollab/paletter/item/component/Food.html" title="class in dev.opencollab.paletter.item.component"><code>Food</code></a>: defaults applied, required fields and ranges checked by <a href="dev/opencollab/paletter/item/component/Food.Builder.html#build()"><code>Food.Builder.build()</code></a>.</div>
@@ -13412,10 +13420,6 @@ loadScripts(document, 'script');</script>
 <div class="block">A custom item component, mirroring Bedrock's add-on JSON: one class per component, generated
  from the component model in <code>data/model</code> (creator docs plus what Bedrock Dedicated Server sends).</div>
 </dd>
-<dt><a href="dev/opencollab/paletter/Palette.html#itemComponentPacket()" class="member-name-link">itemComponentPacket()</a> - Method in class dev.opencollab.paletter.<a href="dev/opencollab/paletter/Palette.html" title="class in dev.opencollab.paletter">Palette</a></dt>
-<dd>
-<div class="block">Builds the item component packet: the data driven components of the custom items and vanilla overrides.</div>
-</dd>
 <dt><a href="dev/opencollab/paletter/Palette.html#itemDefinition(int)" class="member-name-link">itemDefinition(int)</a> - Method in class dev.opencollab.paletter.<a href="dev/opencollab/paletter/Palette.html" title="class in dev.opencollab.paletter">Palette</a></dt>
 <dd>
 <div class="block">Finds the definition of the item with a runtime id.</div>
@@ -13469,6 +13473,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="dev/opencollab/paletter/item/ItemOverride.html" class="type-name-link" title="class in dev.opencollab.paletter.item">ItemOverride</a> - Class in <a href="dev/opencollab/paletter/item/package-summary.html">dev.opencollab.paletter.item</a></dt>
 <dd>
 <div class="block">Changes to a vanilla (or earlier layer's) item definition, applied in a layer.</div>
+</dd>
+<dt><a href="dev/opencollab/paletter/Palette.html#itemRegistryPacket()" class="member-name-link">itemRegistryPacket()</a> - Method in class dev.opencollab.paletter.<a href="dev/opencollab/paletter/Palette.html" title="class in dev.opencollab.paletter">Palette</a></dt>
+<dd>
+<div class="block">Builds the item component packet: the data driven components of the custom items and vanilla overrides.</div>
 </dd>
 <dt><a href="dev/opencollab/paletter/creative/CreativeContent.html#items()" class="member-name-link">items()</a> - Method in class dev.opencollab.paletter.creative.<a href="dev/opencollab/paletter/creative/CreativeContent.html" title="class in dev.opencollab.paletter.creative">CreativeContent</a></dt>
 <dd>
@@ -15569,7 +15577,11 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="dev/opencollab/paletter/behaviour/BlockBehaviour.html#MAP_COLOR" class="member-name-link">MAP_COLOR</a> - Static variable in class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/BlockBehaviour.html" title="class in dev.opencollab.paletter.behaviour">BlockBehaviour</a></dt>
 <dd>
-<div class="block">The base map colour as <code>0xRRGGBBAA</code>, before any biome tint (<a href="dev/opencollab/paletter/behaviour/BlockBehaviour.html#TINT_METHOD"><code>BlockBehaviour.TINT_METHOD</code></a>); the tinted colour depends on the biome and is no property of the state.</div>
+<div class="block">The base map colour as <code>0xRRGGBBAA</code>, before any biome tint (<a href="dev/opencollab/paletter/behaviour/BlockBehaviour.html#MAP_COLOR_TINT_METHOD"><code>BlockBehaviour.MAP_COLOR_TINT_METHOD</code></a>); the tinted colour depends on the biome and is no property of the state.</div>
+</dd>
+<dt><a href="dev/opencollab/paletter/behaviour/BlockBehaviour.html#MAP_COLOR_TINT_METHOD" class="member-name-link">MAP_COLOR_TINT_METHOD</a> - Static variable in class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/BlockBehaviour.html" title="class in dev.opencollab.paletter.behaviour">BlockBehaviour</a></dt>
+<dd>
+<div class="block">Biome tint of the map colour, e.g.</div>
 </dd>
 <dt><a href="dev/opencollab/paletter/block/component/MapColor.html" class="type-name-link" title="class in dev.opencollab.paletter.block.component">MapColor</a> - Class in <a href="dev/opencollab/paletter/block/component/package-summary.html">dev.opencollab.paletter.block.component</a></dt>
 <dd>
@@ -15715,7 +15727,7 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block"><code>max_cracked</code></div>
 </dd>
-<dt><a href="dev/opencollab/paletter/behaviour/ItemBehaviour.html#MAX_DAMAGE" class="member-name-link">MAX_DAMAGE</a> - Static variable in class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/ItemBehaviour.html" title="class in dev.opencollab.paletter.behaviour">ItemBehaviour</a></dt>
+<dt><a href="dev/opencollab/paletter/behaviour/ItemBehaviour.html#MAX_DURABILITY" class="member-name-link">MAX_DURABILITY</a> - Static variable in class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/ItemBehaviour.html" title="class in dev.opencollab.paletter.behaviour">ItemBehaviour</a></dt>
 <dd>
 <div class="block">Durability; 0 for items that take no damage.</div>
 </dd>
@@ -16215,6 +16227,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="dev/opencollab/paletter/block/component/Movable.html" class="type-name-link" title="class in dev.opencollab.paletter.block.component">Movable</a> - Class in <a href="dev/opencollab/paletter/block/component/package-summary.html">dev.opencollab.paletter.block.component</a></dt>
 <dd>
 <div class="block">Defines whether the block can be pushed or pulled by a piston.</div>
+</dd>
+<dt><a href="dev/opencollab/paletter/behaviour/BlockBehaviour.html#MOVABLE_STICKY" class="member-name-link">MOVABLE_STICKY</a> - Static variable in class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/BlockBehaviour.html" title="class in dev.opencollab.paletter.behaviour">BlockBehaviour</a></dt>
+<dd>
+<div class="block">Whether the block pulls its neighbours along when moved (<code>Same</code>, as slime and honey) or not (<code>None</code>).</div>
 </dd>
 <dt><a href="dev/opencollab/paletter/block/component/Movable.Builder.html" class="type-name-link" title="class in dev.opencollab.paletter.block.component">Movable.Builder</a> - Class in <a href="dev/opencollab/paletter/block/component/package-summary.html">dev.opencollab.paletter.block.component</a></dt>
 <dd>
@@ -17886,10 +17902,6 @@ loadScripts(document, 'script');</script>
 <dt><a href="dev/opencollab/paletter/item/component/Food.Builder.html#nutrition(int)" class="member-name-link">nutrition(int)</a> - Method in class dev.opencollab.paletter.item.component.<a href="dev/opencollab/paletter/item/component/Food.Builder.html" title="class in dev.opencollab.paletter.item.component">Food.Builder</a></dt>
 <dd>
 <div class="block">Sets <code>nutrition</code>.</div>
-</dd>
-<dt><a href="dev/opencollab/paletter/behaviour/ItemBehaviour.html#NUTRITION" class="member-name-link">NUTRITION</a> - Static variable in class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/ItemBehaviour.html" title="class in dev.opencollab.paletter.behaviour">ItemBehaviour</a></dt>
-<dd>
-<div class="block">Hunger points eating the item restores.</div>
 </dd>
 <dt><a href="dev/opencollab/paletter/block/component/EmbeddedVisual.VisualGeometry.html#nWayVisualRotation()" class="member-name-link">nWayVisualRotation()</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/EmbeddedVisual.VisualGeometry.html" title="class in dev.opencollab.paletter.block.component">EmbeddedVisual.VisualGeometry</a></dt>
 <dd>
@@ -22327,10 +22339,6 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block"><code>minecraft:sapling</code>.</div>
 </dd>
-<dt><a href="dev/opencollab/paletter/behaviour/ItemBehaviour.html#SATURATION_MODIFIER" class="member-name-link">SATURATION_MODIFIER</a> - Static variable in class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/ItemBehaviour.html" title="class in dev.opencollab.paletter.behaviour">ItemBehaviour</a></dt>
-<dd>
-<div class="block">The saturation modifier of food.</div>
-</dd>
 <dt><a href="dev/opencollab/paletter/item/component/Food.html#saturationModifier()" class="member-name-link">saturationModifier()</a> - Method in class dev.opencollab.paletter.item.component.<a href="dev/opencollab/paletter/item/component/Food.html" title="class in dev.opencollab.paletter.item.component">Food</a></dt>
 <dd>
 <div class="block">saturation_modifier is used in this formula: (nutrition * saturation_modifier * 2) when applying the
@@ -22538,8 +22546,8 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="dev/opencollab/paletter/annotation/ServerOnly.html" class="type-name-link" title="annotation interface in dev.opencollab.paletter.annotation">ServerOnly</a> - Annotation Interface in <a href="dev/opencollab/paletter/annotation/package-summary.html">dev.opencollab.paletter.annotation</a></dt>
 <dd>
-<div class="block">Marks a component that Bedrock Dedicated Server accepts in a pack but never sends to clients, in the protocols of the
- range.</div>
+<div class="block">Marks a component that Bedrock Dedicated Server accepts in a pack but never sends to clients, in the bundled data
+ versions of the range: it has no client effect there.</div>
 </dd>
 <dt><a href="dev/opencollab/paletter/block/component/CollisionBox.html#shape()" class="member-name-link">shape()</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/CollisionBox.html" title="class in dev.opencollab.paletter.block.component">CollisionBox</a></dt>
 <dd>
@@ -22715,7 +22723,7 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="dev/opencollab/paletter/annotation/ServerOnly.html#since()" class="member-name-link">since()</a> - Element in annotation interface dev.opencollab.paletter.annotation.<a href="dev/opencollab/paletter/annotation/ServerOnly.html" title="annotation interface in dev.opencollab.paletter.annotation">ServerOnly</a></dt>
 <dd>
-<div class="block">The first protocol version of the range.</div>
+<div class="block">The start of the range.</div>
 </dd>
 <dt><a href="dev/opencollab/paletter/annotation/SincePreview.html" class="type-name-link" title="annotation interface in dev.opencollab.paletter.annotation">SincePreview</a> - Annotation Interface in <a href="dev/opencollab/paletter/annotation/package-summary.html">dev.opencollab.paletter.annotation</a></dt>
 <dd>
@@ -23753,10 +23761,6 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block"><code>minecraft:sticky_piston_arm_collision</code>.</div>
 </dd>
-<dt><a href="dev/opencollab/paletter/behaviour/BlockBehaviour.html#STICKY_TYPE" class="member-name-link">STICKY_TYPE</a> - Static variable in class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/BlockBehaviour.html" title="class in dev.opencollab.paletter.behaviour">BlockBehaviour</a></dt>
-<dd>
-<div class="block">Whether the block pulls its neighbours along when moved (<code>Same</code>, as slime and honey) or not (<code>None</code>).</div>
-</dd>
 <dt><a href="dev/opencollab/paletter/vanilla/BedrockBlocks.html#STONE" class="member-name-link">STONE</a> - Static variable in class dev.opencollab.paletter.vanilla.<a href="dev/opencollab/paletter/vanilla/BedrockBlocks.html" title="class in dev.opencollab.paletter.vanilla">BedrockBlocks</a></dt>
 <dd>
 <div class="block"><code>minecraft:stone</code>, 1 state.</div>
@@ -24741,10 +24745,6 @@ loadScripts(document, 'script');</script>
 <dt><a href="dev/opencollab/paletter/vanilla/BedrockItems.html#TIDE_ARMOR_TRIM_SMITHING_TEMPLATE" class="member-name-link">TIDE_ARMOR_TRIM_SMITHING_TEMPLATE</a> - Static variable in class dev.opencollab.paletter.vanilla.<a href="dev/opencollab/paletter/vanilla/BedrockItems.html" title="class in dev.opencollab.paletter.vanilla">BedrockItems</a></dt>
 <dd>
 <div class="block"><code>minecraft:tide_armor_trim_smithing_template</code>.</div>
-</dd>
-<dt><a href="dev/opencollab/paletter/behaviour/BlockBehaviour.html#TINT_METHOD" class="member-name-link">TINT_METHOD</a> - Static variable in class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/BlockBehaviour.html" title="class in dev.opencollab.paletter.behaviour">BlockBehaviour</a></dt>
-<dd>
-<div class="block">Biome tint of the map colour and texture, e.g.</div>
 </dd>
 <dt><a href="dev/opencollab/paletter/vanilla/BedrockBlocks.html#TINTED_GLASS" class="member-name-link">TINTED_GLASS</a> - Static variable in class dev.opencollab.paletter.vanilla.<a href="dev/opencollab/paletter/vanilla/BedrockBlocks.html" title="class in dev.opencollab.paletter.vanilla">BedrockBlocks</a></dt>
 <dd>
