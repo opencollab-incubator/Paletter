@@ -139,6 +139,7 @@ jobs:
         with:
           token: ${{ github.token }}
           branch: regenerate/main
+          base: main
           delete-branch: true
           author: ${{ env.BOT }}
           committer: ${{ env.BOT }}
