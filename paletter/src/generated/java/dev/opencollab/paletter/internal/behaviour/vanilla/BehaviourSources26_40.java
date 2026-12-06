@@ -29,14 +29,14 @@ final class BehaviourSources26_40 {
                 .liquidFlowDirections(SCRIPT_API_26_40_SOLID)
                 .requiresCorrectTool(CLOUDBURST_DATA_26_40)
                 .mapColor(SCRIPT_API_26_40_MAP_COLOR)
-                .tintMethod(CLOUDBURST_DATA_26_40)
+                .mapColorTintMethod(CLOUDBURST_DATA_26_40)
                 .flameOdds(CLOUDBURST_DATA_26_40)
                 .burnOdds(CLOUDBURST_DATA_26_40)
                 .translucency(CLOUDBURST_DATA_26_40)
                 .thickness(CLOUDBURST_DATA_26_40)
                 .climbable(BDS_PROBE_26_40_CLIMBING)
                 .movementType(SCRIPT_API_26_40_SOLID)
-                .stickyType(SCRIPT_API_26_40_SOLID)
+                .movableSticky(SCRIPT_API_26_40_SOLID)
                 .accumulatesSnow(SCRIPT_API_26_40_SOLID)
                 .snowLoggable(SCRIPT_API_26_40_SOLID)
                 .obstructsRain(SCRIPT_API_26_40_SOLID);
@@ -47,7 +47,7 @@ final class BehaviourSources26_40 {
                 .mapColor("in_wall_bit", false, SCRIPT_API_26_40_MAP_COLOR,
                         true, CLOUDBURST_DATA_26_40);
         v.blockSources("minecraft:acacia_leaves")
-                .tintMethod(SCRIPT_API_26_40_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_40_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:bamboo_door")
                 .collisionShape(BDS_PROBE_26_40_DOORS);
         v.blockSources("minecraft:bamboo_fence_gate")
@@ -61,22 +61,22 @@ final class BehaviourSources26_40 {
                 .mapColor("in_wall_bit", false, SCRIPT_API_26_40_MAP_COLOR,
                         true, CLOUDBURST_DATA_26_40);
         v.blockSources("minecraft:birch_leaves")
-                .tintMethod(SCRIPT_API_26_40_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_40_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:brain_coral")
-                .tintMethod(SCRIPT_API_26_40_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_40_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:brain_coral_fan")
-                .tintMethod(SCRIPT_API_26_40_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_40_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:brain_coral_wall_fan")
-                .tintMethod(SCRIPT_API_26_40_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_40_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:bubble_column")
                 .solid(CLOUDBURST_DATA_26_40)
                 .mapColor(CLOUDBURST_DATA_26_40);
         v.blockSources("minecraft:bubble_coral")
-                .tintMethod(SCRIPT_API_26_40_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_40_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:bubble_coral_fan")
-                .tintMethod(SCRIPT_API_26_40_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_40_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:bubble_coral_wall_fan")
-                .tintMethod(SCRIPT_API_26_40_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_40_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:cave_vines")
                 .solid("growing_plant_age", 0, CLOUDBURST_DATA_26_40, 1, SCRIPT_API_26_40_SOLID,
                         2, SCRIPT_API_26_40_SOLID, 3, SCRIPT_API_26_40_SOLID,
@@ -298,37 +298,37 @@ final class BehaviourSources26_40 {
                 .mapColor("in_wall_bit", false, SCRIPT_API_26_40_MAP_COLOR,
                         true, CLOUDBURST_DATA_26_40);
         v.blockSources("minecraft:dark_oak_leaves")
-                .tintMethod(SCRIPT_API_26_40_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_40_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:dead_brain_coral")
-                .tintMethod(SCRIPT_API_26_40_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_40_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:dead_brain_coral_fan")
-                .tintMethod(SCRIPT_API_26_40_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_40_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:dead_brain_coral_wall_fan")
-                .tintMethod(SCRIPT_API_26_40_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_40_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:dead_bubble_coral")
-                .tintMethod(SCRIPT_API_26_40_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_40_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:dead_bubble_coral_fan")
-                .tintMethod(SCRIPT_API_26_40_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_40_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:dead_bubble_coral_wall_fan")
-                .tintMethod(SCRIPT_API_26_40_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_40_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:dead_fire_coral")
-                .tintMethod(SCRIPT_API_26_40_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_40_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:dead_fire_coral_fan")
-                .tintMethod(SCRIPT_API_26_40_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_40_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:dead_fire_coral_wall_fan")
-                .tintMethod(SCRIPT_API_26_40_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_40_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:dead_horn_coral")
-                .tintMethod(SCRIPT_API_26_40_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_40_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:dead_horn_coral_fan")
-                .tintMethod(SCRIPT_API_26_40_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_40_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:dead_horn_coral_wall_fan")
-                .tintMethod(SCRIPT_API_26_40_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_40_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:dead_tube_coral")
-                .tintMethod(SCRIPT_API_26_40_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_40_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:dead_tube_coral_fan")
-                .tintMethod(SCRIPT_API_26_40_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_40_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:dead_tube_coral_wall_fan")
-                .tintMethod(SCRIPT_API_26_40_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_40_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:element_1")
                 .mapColor(CLOUDBURST_DATA_26_40);
         v.blockSources("minecraft:element_10")
@@ -578,13 +578,13 @@ final class BehaviourSources26_40 {
                 .mapColor("in_wall_bit", false, SCRIPT_API_26_40_MAP_COLOR,
                         true, CLOUDBURST_DATA_26_40);
         v.blockSources("minecraft:fern")
-                .tintMethod(SCRIPT_API_26_40_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_40_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:fire_coral")
-                .tintMethod(SCRIPT_API_26_40_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_40_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:fire_coral_fan")
-                .tintMethod(SCRIPT_API_26_40_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_40_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:fire_coral_wall_fan")
-                .tintMethod(SCRIPT_API_26_40_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_40_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:flowing_lava")
                 .solid(CLOUDBURST_DATA_26_40)
                 .mapColor(CLOUDBURST_DATA_26_40);
@@ -592,13 +592,13 @@ final class BehaviourSources26_40 {
                 .solid(CLOUDBURST_DATA_26_40)
                 .mapColor(CLOUDBURST_DATA_26_40);
         v.blockSources("minecraft:grass_block")
-                .tintMethod(SCRIPT_API_26_40_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_40_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:horn_coral")
-                .tintMethod(SCRIPT_API_26_40_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_40_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:horn_coral_fan")
-                .tintMethod(SCRIPT_API_26_40_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_40_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:horn_coral_wall_fan")
-                .tintMethod(SCRIPT_API_26_40_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_40_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:iron_door")
                 .collisionShape(BDS_PROBE_26_40_DOORS);
         v.blockSources("minecraft:jungle_door")
@@ -608,7 +608,7 @@ final class BehaviourSources26_40 {
                 .mapColor("in_wall_bit", false, SCRIPT_API_26_40_MAP_COLOR,
                         true, CLOUDBURST_DATA_26_40);
         v.blockSources("minecraft:jungle_leaves")
-                .tintMethod(SCRIPT_API_26_40_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_40_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:mangrove_door")
                 .collisionShape(BDS_PROBE_26_40_DOORS);
         v.blockSources("minecraft:mangrove_fence_gate")
@@ -616,9 +616,9 @@ final class BehaviourSources26_40 {
                 .mapColor("in_wall_bit", false, SCRIPT_API_26_40_MAP_COLOR,
                         true, CLOUDBURST_DATA_26_40);
         v.blockSources("minecraft:mangrove_leaves")
-                .tintMethod(SCRIPT_API_26_40_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_40_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:oak_leaves")
-                .tintMethod(SCRIPT_API_26_40_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_40_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:observer")
                 .solid("powered_bit", false, SCRIPT_API_26_40_SOLID, true, CLOUDBURST_DATA_26_40)
                 .mapColor("powered_bit", false, SCRIPT_API_26_40_MAP_COLOR,
@@ -678,9 +678,9 @@ final class BehaviourSources26_40 {
                         4, CLOUDBURST_DATA_26_40, 5, CLOUDBURST_DATA_26_40,
                         6, CLOUDBURST_DATA_26_40, 7, CLOUDBURST_DATA_26_40);
         v.blockSources("minecraft:short_dry_grass")
-                .tintMethod(SCRIPT_API_26_40_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_40_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:short_grass")
-                .tintMethod(SCRIPT_API_26_40_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_40_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:soul_fire")
                 .solid(CLOUDBURST_DATA_26_40)
                 .mapColor(CLOUDBURST_DATA_26_40);
@@ -691,9 +691,9 @@ final class BehaviourSources26_40 {
                 .mapColor("in_wall_bit", false, SCRIPT_API_26_40_MAP_COLOR,
                         true, CLOUDBURST_DATA_26_40);
         v.blockSources("minecraft:spruce_leaves")
-                .tintMethod(SCRIPT_API_26_40_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_40_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:tall_dry_grass")
-                .tintMethod(SCRIPT_API_26_40_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_40_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:torch")
                 .solid("torch_facing_direction", "east", SCRIPT_API_26_40_SOLID,
                         "north", SCRIPT_API_26_40_SOLID, "south", SCRIPT_API_26_40_SOLID,
@@ -710,11 +710,11 @@ final class BehaviourSources26_40 {
                 .solid(SOURCES_ATTACHED_BIT_POWERED_BIT_1FAD5A)
                 .mapColor(SOURCES_ATTACHED_BIT_POWERED_BIT_D681DC);
         v.blockSources("minecraft:tube_coral")
-                .tintMethod(SCRIPT_API_26_40_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_40_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:tube_coral_fan")
-                .tintMethod(SCRIPT_API_26_40_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_40_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:tube_coral_wall_fan")
-                .tintMethod(SCRIPT_API_26_40_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_40_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:twisting_vines")
                 .solid("twisting_vines_age", 0, CLOUDBURST_DATA_26_40, 1, SCRIPT_API_26_40_SOLID,
                         2, SCRIPT_API_26_40_SOLID, 3, SCRIPT_API_26_40_SOLID,
@@ -753,7 +753,7 @@ final class BehaviourSources26_40 {
                         "top", SCRIPT_API_26_40_MAP_COLOR, "unknown", CLOUDBURST_DATA_26_40,
                         "west", SCRIPT_API_26_40_MAP_COLOR);
         v.blockSources("minecraft:vine")
-                .tintMethod(SCRIPT_API_26_40_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_40_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:warped_door")
                 .collisionShape(BDS_PROBE_26_40_DOORS);
         v.blockSources("minecraft:warped_fence_gate")
@@ -761,7 +761,7 @@ final class BehaviourSources26_40 {
                 .mapColor("in_wall_bit", false, SCRIPT_API_26_40_MAP_COLOR,
                         true, CLOUDBURST_DATA_26_40);
         v.blockSources("minecraft:water")
-                .tintMethod(SCRIPT_API_26_40_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_40_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:waxed_copper_door")
                 .collisionShape(BDS_PROBE_26_40_DOORS);
         v.blockSources("minecraft:waxed_exposed_copper_door")
@@ -807,11 +807,11 @@ final class BehaviourSources26_40 {
                 .collisionShape(BDS_PROBE_26_40_DOORS);
         v.itemSources()
                 .maxStackSize(SCRIPT_API_26_40_MAX_STACK_SIZE)
-                .maxDamage(SCRIPT_API_26_40_MAX_STACK_SIZE)
+                .maxDurability(SCRIPT_API_26_40_MAX_STACK_SIZE)
                 .weight(SCRIPT_API_26_40_MAX_STACK_SIZE)
-                .nutrition(SCRIPT_API_26_40_NUTRITION)
-                .saturationModifier(SCRIPT_API_26_40_NUTRITION)
-                .canAlwaysEat(SCRIPT_API_26_40_NUTRITION)
+                .foodNutrition(SCRIPT_API_26_40_FOOD_NUTRITION)
+                .foodSaturationModifier(SCRIPT_API_26_40_FOOD_NUTRITION)
+                .foodCanAlwaysEat(SCRIPT_API_26_40_FOOD_NUTRITION)
                 .cooldownCategory(SCRIPT_API_26_40_COOLDOWN_CATEGORY)
                 .cooldownTicks(SCRIPT_API_26_40_COOLDOWN_CATEGORY)
                 .compostChance(SCRIPT_API_26_40_COMPOST_CHANCE);

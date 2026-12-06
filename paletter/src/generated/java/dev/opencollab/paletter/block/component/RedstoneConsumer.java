@@ -14,8 +14,6 @@ import org.checkerframework.checker.nullness.qual.Nullable;
  * not available for block permutations.
  * <p>
  * Add-on JSON: {@code "minecraft:redstone_consumer"}.
- * Server only: BDS accepts it in packs but sends nothing to clients (Bedrock 26.30, 26.40, 26.50, 26.60, 26.70),
- * so it has no client effect. Palettes leave it out without a warning.
  * The creator docs name the experiment Upcoming Creator Features for it (in some format versions);
  * Not {@code @BedrockExperiment}: every bundled version takes it without the experiment.
  *

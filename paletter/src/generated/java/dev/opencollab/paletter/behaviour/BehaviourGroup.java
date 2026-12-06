@@ -55,7 +55,7 @@ public enum BehaviourGroup {
      * The map colour of block states and its biome tint.
      * <p>
      * Keys: {@link BlockBehaviour#MAP_COLOR}
-     * and {@link BlockBehaviour#TINT_METHOD}.
+     * and {@link BlockBehaviour#MAP_COLOR_TINT_METHOD}.
      */
     MAP,
 
@@ -63,7 +63,7 @@ public enum BehaviourGroup {
      * The basic properties of item types: stack size, durability and bundle weight.
      * <p>
      * Keys: {@link ItemBehaviour#MAX_STACK_SIZE},
-     * {@link ItemBehaviour#MAX_DAMAGE}
+     * {@link ItemBehaviour#MAX_DURABILITY}
      * and {@link ItemBehaviour#WEIGHT}.
      */
     ITEM,
@@ -71,9 +71,9 @@ public enum BehaviourGroup {
     /**
      * What eating food items does.
      * <p>
-     * Keys: {@link ItemBehaviour#NUTRITION},
-     * {@link ItemBehaviour#SATURATION_MODIFIER}
-     * and {@link ItemBehaviour#CAN_ALWAYS_EAT}.
+     * Keys: {@link ItemBehaviour#FOOD_NUTRITION},
+     * {@link ItemBehaviour#FOOD_SATURATION_MODIFIER}
+     * and {@link ItemBehaviour#FOOD_CAN_ALWAYS_EAT}.
      */
     FOOD,
 
@@ -94,7 +94,7 @@ public enum BehaviourGroup {
      * {@link BlockBehaviour#BURN_ODDS},
      * {@link BlockBehaviour#THICKNESS},
      * {@link BlockBehaviour#MOVEMENT_TYPE},
-     * {@link BlockBehaviour#STICKY_TYPE},
+     * {@link BlockBehaviour#MOVABLE_STICKY},
      * {@link BlockBehaviour#ACCUMULATES_SNOW},
      * {@link BlockBehaviour#SNOW_LOGGABLE},
      * {@link BlockBehaviour#OBSTRUCTS_RAIN},

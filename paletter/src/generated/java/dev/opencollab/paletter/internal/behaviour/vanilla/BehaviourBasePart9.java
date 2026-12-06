@@ -10,6 +10,18 @@ final class BehaviourBasePart9 {
     }
 
     static void part64(Changes v) {
+        v.item("minecraft:sulfur_wall");
+        v.item("minecraft:sunflower").compostChance(65);
+        v.item("minecraft:suspicious_gravel");
+        v.item("minecraft:suspicious_sand");
+        v.item("minecraft:suspicious_stew").maxStackSize(1).weight(64);
+        v.item("minecraft:sweet_berries").compostChance(30);
+        v.item("minecraft:tadpole_bucket").maxStackSize(1).weight(64);
+        v.item("minecraft:tadpole_spawn_egg");
+        v.item("minecraft:tall_dry_grass").compostChance(30);
+        v.item("minecraft:tall_grass").compostChance(65);
+        v.item("minecraft:target");
+        v.item("minecraft:tide_armor_trim_smithing_template");
         v.item("minecraft:tinted_glass");
         v.item("minecraft:tnt");
         v.item("minecraft:tnt_minecart").maxStackSize(1).weight(64);
@@ -22,7 +34,7 @@ final class BehaviourBasePart9 {
         v.item("minecraft:trapped_chest");
         v.item("minecraft:trial_key");
         v.item("minecraft:trial_spawner");
-        v.item("minecraft:trident").maxStackSize(1).maxDamage(250).weight(64);
+        v.item("minecraft:trident").maxStackSize(1).maxDurability(250).weight(64);
         v.item("minecraft:tripwire_hook");
         v.item("minecraft:tropical_fish");
         v.item("minecraft:tropical_fish_bucket").maxStackSize(1).weight(64);
@@ -39,7 +51,7 @@ final class BehaviourBasePart9 {
         v.item("minecraft:tuff_stairs");
         v.item("minecraft:tuff_wall");
         v.item("minecraft:turtle_egg");
-        v.item("minecraft:turtle_helmet").maxStackSize(1).maxDamage(275).weight(64);
+        v.item("minecraft:turtle_helmet").maxStackSize(1).maxDurability(275).weight(64);
         v.item("minecraft:turtle_scute");
         v.item("minecraft:turtle_spawn_egg");
         v.item("minecraft:twisting_vines").compostChance(50);
@@ -58,8 +70,11 @@ final class BehaviourBasePart9 {
         v.item("minecraft:warped_door");
         v.item("minecraft:warped_fence");
         v.item("minecraft:warped_fence_gate");
+    }
+
+    static void part65(Changes v) {
         v.item("minecraft:warped_fungus").compostChance(65);
-        v.item("minecraft:warped_fungus_on_a_stick").maxStackSize(1).maxDamage(100).weight(64);
+        v.item("minecraft:warped_fungus_on_a_stick").maxStackSize(1).maxDurability(100).weight(64);
         v.item("minecraft:warped_hanging_sign").maxStackSize(16).weight(4);
         v.item("minecraft:warped_hyphae");
         v.item("minecraft:warped_nylium");
@@ -70,9 +85,6 @@ final class BehaviourBasePart9 {
         v.item("minecraft:warped_sign").maxStackSize(16).weight(4);
         v.item("minecraft:warped_slab");
         v.item("minecraft:warped_stairs");
-    }
-
-    static void part65(Changes v) {
         v.item("minecraft:warped_stem");
         v.item("minecraft:warped_trapdoor");
         v.item("minecraft:warped_wart_block").compostChance(85);
@@ -121,6 +133,9 @@ final class BehaviourBasePart9 {
         v.item("minecraft:waxed_oxidized_copper_trapdoor");
         v.item("minecraft:waxed_oxidized_cut_copper");
         v.item("minecraft:waxed_oxidized_cut_copper_slab");
+    }
+
+    static void part66(Changes v) {
         v.item("minecraft:waxed_oxidized_cut_copper_stairs");
         v.item("minecraft:waxed_oxidized_lightning_rod");
         v.item("minecraft:waxed_weathered_chiseled_copper");
@@ -133,9 +148,6 @@ final class BehaviourBasePart9 {
         v.item("minecraft:waxed_weathered_copper_golem_statue");
         v.item("minecraft:waxed_weathered_copper_grate");
         v.item("minecraft:waxed_weathered_copper_lantern");
-    }
-
-    static void part66(Changes v) {
         v.item("minecraft:waxed_weathered_copper_trapdoor");
         v.item("minecraft:waxed_weathered_cut_copper");
         v.item("minecraft:waxed_weathered_cut_copper_slab");
@@ -184,26 +196,26 @@ final class BehaviourBasePart9 {
         v.item("minecraft:wither_skeleton_skull");
         v.item("minecraft:wither_skeleton_spawn_egg");
         v.item("minecraft:wither_spawn_egg");
-        v.item("minecraft:wolf_armor").maxStackSize(1).maxDamage(64).weight(64);
-        v.item("minecraft:wolf_spawn_egg");
-        v.item("minecraft:wooden_axe").maxStackSize(1).maxDamage(59).weight(64);
-        v.item("minecraft:wooden_button");
-        v.item("minecraft:wooden_door");
-        v.item("minecraft:wooden_hoe").maxStackSize(1).maxDamage(59).weight(64);
-        v.item("minecraft:wooden_pickaxe").maxStackSize(1).maxDamage(59).weight(64);
-        v.item("minecraft:wooden_pressure_plate");
-        v.item("minecraft:wooden_shovel").maxStackSize(1).maxDamage(59).weight(64);
-        v.item("minecraft:wooden_spear")
-                .maxStackSize(1)
-                .maxDamage(60)
-                .weight(64)
-                .cooldownCategory("minecraft:spear")
-                .cooldownTicks(13);
-        v.item("minecraft:wooden_sword").maxStackSize(1).maxDamage(59).weight(64);
-        v.item("minecraft:writable_book").maxStackSize(1).weight(64);
     }
 
     static void part67(Changes v) {
+        v.item("minecraft:wolf_armor").maxStackSize(1).maxDurability(64).weight(64);
+        v.item("minecraft:wolf_spawn_egg");
+        v.item("minecraft:wooden_axe").maxStackSize(1).maxDurability(59).weight(64);
+        v.item("minecraft:wooden_button");
+        v.item("minecraft:wooden_door");
+        v.item("minecraft:wooden_hoe").maxStackSize(1).maxDurability(59).weight(64);
+        v.item("minecraft:wooden_pickaxe").maxStackSize(1).maxDurability(59).weight(64);
+        v.item("minecraft:wooden_pressure_plate");
+        v.item("minecraft:wooden_shovel").maxStackSize(1).maxDurability(59).weight(64);
+        v.item("minecraft:wooden_spear")
+                .maxStackSize(1)
+                .maxDurability(60)
+                .weight(64)
+                .cooldownCategory("minecraft:spear")
+                .cooldownTicks(13);
+        v.item("minecraft:wooden_sword").maxStackSize(1).maxDurability(59).weight(64);
+        v.item("minecraft:writable_book").maxStackSize(1).weight(64);
         v.item("minecraft:yellow_bundle").maxStackSize(1).weight(4);
         v.item("minecraft:yellow_candle");
         v.item("minecraft:yellow_carpet");

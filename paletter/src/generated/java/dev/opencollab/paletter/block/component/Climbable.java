@@ -13,7 +13,7 @@ import org.checkerframework.checker.nullness.qual.Nullable;
  * <p>
  * Add-on JSON: {@code "minecraft:climbable"}.
  * The creator docs name the experiment Upcoming Creator Features for it (in some format versions);
- * BDS-verified: in a world without experiments BDS rejects it in 1.26.70.26.
+ * BDS-verified: in a world without experiments BDS rejects it since 26.70.
  *
  * @since 1.0.0
  */

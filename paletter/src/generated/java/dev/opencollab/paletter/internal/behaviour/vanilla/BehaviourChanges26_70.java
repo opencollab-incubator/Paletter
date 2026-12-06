@@ -31,8 +31,8 @@ final class BehaviourChanges26_70 {
                 .translucencyUnknown()
                 .thicknessUnknown()
                 .movementType("Popped");
-        // tint_method "Grass" -> "None": BDS Script API dump 1.26.70.26
-        v.change("minecraft:bush").tintMethod("None");
+        // map_color_tint_method "Grass" -> "None": BDS Script API dump 1.26.70.26
+        v.change("minecraft:bush").mapColorTintMethod("None");
         // new in 26.70: values from BDS Script API dump 1.26.70.26, BDS behaviour probe 1.26.70.26 (climbing)
         v.block("minecraft:calcite_double_slab", "minecraft:vertical_half='bottom'|'top'")
                 .destroyTimeUnknown()
@@ -98,7 +98,7 @@ final class BehaviourChanges26_70 {
                 .requiresCorrectToolUnknown()
                 .mapColor("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", 0xD1B1A1FF, "outer_left", null, "outer_right", null)
-                .tintMethod("minecraft:corner", "inner_left", null, "inner_right", null,
+                .mapColorTintMethod("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", "None", "outer_left", null, "outer_right", null)
                 .flameOddsUnknown()
                 .burnOddsUnknown()
@@ -106,7 +106,7 @@ final class BehaviourChanges26_70 {
                 .thicknessUnknown()
                 .movementType("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", "PushPull", "outer_left", null, "outer_right", null)
-                .stickyType("minecraft:corner", "inner_left", null, "inner_right", null,
+                .movableSticky("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", "None", "outer_left", null, "outer_right", null)
                 .accumulatesSnow("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", true, "outer_left", null, "outer_right", null)
@@ -172,12 +172,12 @@ final class BehaviourChanges26_70 {
         v.change("minecraft:exposed_lightning_rod").mapColor(0x876B62FF);
         // map_color 0x00000000 -> 0x6699D8FF: BDS Script API dump 1.26.70.26
         v.change("minecraft:icicle").mapColor(0x6699D8FF);
-        // tint_method "Grass" -> "None": BDS Script API dump 1.26.70.26
-        v.change("minecraft:large_fern").tintMethod("None");
-        // tint_method "DryFoliage" -> "None": BDS Script API dump 1.26.70.26
-        v.change("minecraft:leaf_litter").tintMethod("None");
-        // tint_method "Stem" -> "None": BDS Script API dump 1.26.70.26
-        v.change("minecraft:melon_stem").tintMethod("None");
+        // map_color_tint_method "Grass" -> "None": BDS Script API dump 1.26.70.26
+        v.change("minecraft:large_fern").mapColorTintMethod("None");
+        // map_color_tint_method "DryFoliage" -> "None": BDS Script API dump 1.26.70.26
+        v.change("minecraft:leaf_litter").mapColorTintMethod("None");
+        // map_color_tint_method "Stem" -> "None": BDS Script API dump 1.26.70.26
+        v.change("minecraft:melon_stem").mapColorTintMethod("None");
         // map_color 0xD87F33FF -> 0x167E86FF: BDS Script API dump 1.26.70.26
         v.change("minecraft:oxidized_lightning_rod").mapColor(0x167E86FF);
         // new in 26.70: values from BDS Script API dump 1.26.70.26, BDS behaviour probe 1.26.70.26 (climbing)
@@ -229,7 +229,7 @@ final class BehaviourChanges26_70 {
                 .requiresCorrectToolUnknown()
                 .mapColor("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", 0xA0A0FFFF, "outer_left", null, "outer_right", null)
-                .tintMethod("minecraft:corner", "inner_left", null, "inner_right", null,
+                .mapColorTintMethod("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", "None", "outer_left", null, "outer_right", null)
                 .flameOddsUnknown()
                 .burnOddsUnknown()
@@ -237,7 +237,7 @@ final class BehaviourChanges26_70 {
                 .thicknessUnknown()
                 .movementType("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", "PushPull", "outer_left", null, "outer_right", null)
-                .stickyType("minecraft:corner", "inner_left", null, "inner_right", null,
+                .movableSticky("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", "None", "outer_left", null, "outer_right", null)
                 .accumulatesSnow("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", true, "outer_left", null, "outer_right", null)
@@ -330,6 +330,9 @@ final class BehaviourChanges26_70 {
                 .burnOddsUnknown()
                 .translucencyUnknown()
                 .thicknessUnknown();
+    }
+
+    static void part1(Changes v) {
         // new in 26.70: values from BDS Script API dump 1.26.70.26, BDS behaviour probe 1.26.70.26 (climbing)
         v.block("minecraft:polished_calcite_brick_stairs", "minecraft:corner='inner_left'|'inner_right'|'none'|'outer_left'|'outer_right',upside_down_bit=false|true,weirdo_direction=0..3")
                 .destroyTimeUnknown()
@@ -346,7 +349,7 @@ final class BehaviourChanges26_70 {
                 .requiresCorrectToolUnknown()
                 .mapColor("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", 0xD1B1A1FF, "outer_left", null, "outer_right", null)
-                .tintMethod("minecraft:corner", "inner_left", null, "inner_right", null,
+                .mapColorTintMethod("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", "None", "outer_left", null, "outer_right", null)
                 .flameOddsUnknown()
                 .burnOddsUnknown()
@@ -354,7 +357,7 @@ final class BehaviourChanges26_70 {
                 .thicknessUnknown()
                 .movementType("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", "PushPull", "outer_left", null, "outer_right", null)
-                .stickyType("minecraft:corner", "inner_left", null, "inner_right", null,
+                .movableSticky("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", "None", "outer_left", null, "outer_right", null)
                 .accumulatesSnow("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", true, "outer_left", null, "outer_right", null)
@@ -366,9 +369,6 @@ final class BehaviourChanges26_70 {
                         "none", false, "outer_left", null, "outer_right", null)
                 .occludesVibrations("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", false, "outer_left", null, "outer_right", null);
-    }
-
-    static void part1(Changes v) {
         // new in 26.70: values from BDS Script API dump 1.26.70.26, BDS behaviour probe 1.26.70.26 (climbing)
         v.block("minecraft:polished_calcite_brick_wall", "wall_connection_type_east='none'|'short'|'tall',wall_connection_type_north='none'|'short'|'tall',wall_connection_type_south='none'|'short'|'tall',wall_connection_type_west='none'|'short'|'tall',wall_post_bit=false|true")
                 .destroyTimeUnknown()
@@ -450,7 +450,7 @@ final class BehaviourChanges26_70 {
                 .requiresCorrectToolUnknown()
                 .mapColor("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", 0xD1B1A1FF, "outer_left", null, "outer_right", null)
-                .tintMethod("minecraft:corner", "inner_left", null, "inner_right", null,
+                .mapColorTintMethod("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", "None", "outer_left", null, "outer_right", null)
                 .flameOddsUnknown()
                 .burnOddsUnknown()
@@ -458,7 +458,7 @@ final class BehaviourChanges26_70 {
                 .thicknessUnknown()
                 .movementType("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", "PushPull", "outer_left", null, "outer_right", null)
-                .stickyType("minecraft:corner", "inner_left", null, "inner_right", null,
+                .movableSticky("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", "None", "outer_left", null, "outer_right", null)
                 .accumulatesSnow("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", true, "outer_left", null, "outer_right", null)
@@ -501,29 +501,29 @@ final class BehaviourChanges26_70 {
                 .liquidFlowDirections("locked", false, 63, true, null)
                 .requiresCorrectToolUnknown()
                 .mapColor("locked", false, 0x00000000, true, null)
-                .tintMethod("locked", false, "None", true, null)
+                .mapColorTintMethod("locked", false, "None", true, null)
                 .flameOddsUnknown()
                 .burnOddsUnknown()
                 .translucencyUnknown()
                 .thicknessUnknown()
                 .movementType("locked", false, "Popped", true, null)
-                .stickyType("locked", false, "None", true, null)
+                .movableSticky("locked", false, "None", true, null)
                 .accumulatesSnow("locked", false, false, true, null)
                 .snowLoggable("locked", false, false, true, null)
                 .obstructsRain("locked", false, false, true, null)
                 .dampensVibrations("locked", false, false, true, null)
                 .occludesVibrations("locked", false, false, true, null);
-        // tint_method "Stem" -> "None": BDS Script API dump 1.26.70.26
-        v.change("minecraft:pumpkin_stem").tintMethod("None");
-        // tint_method per state (81 of 1296 states): BDS Script API dump 1.26.70.26
+        // map_color_tint_method "Stem" -> "None": BDS Script API dump 1.26.70.26
+        v.change("minecraft:pumpkin_stem").mapColorTintMethod("None");
+        // map_color_tint_method per state (81 of 1296 states): BDS Script API dump 1.26.70.26
         v.change("minecraft:redstone_wire")
-                .tintMethod("redstone_signal", 0, "None", 1, "RedStoneWire", 2, "RedStoneWire",
-                        3, "RedStoneWire", 4, "RedStoneWire", 5, "RedStoneWire", 6, "RedStoneWire",
-                        7, "RedStoneWire", 8, "RedStoneWire", 9, "RedStoneWire", 10, "RedStoneWire",
-                        11, "RedStoneWire", 12, "RedStoneWire", 13, "RedStoneWire",
-                        14, "RedStoneWire", 15, "RedStoneWire");
-        // tint_method "Grass" -> "None": BDS Script API dump 1.26.70.26
-        v.change("minecraft:reeds").tintMethod("None");
+                .mapColorTintMethod("redstone_signal", 0, "None", 1, "RedStoneWire",
+                        2, "RedStoneWire", 3, "RedStoneWire", 4, "RedStoneWire", 5, "RedStoneWire",
+                        6, "RedStoneWire", 7, "RedStoneWire", 8, "RedStoneWire", 9, "RedStoneWire",
+                        10, "RedStoneWire", 11, "RedStoneWire", 12, "RedStoneWire",
+                        13, "RedStoneWire", 14, "RedStoneWire", 15, "RedStoneWire");
+        // map_color_tint_method "Grass" -> "None": BDS Script API dump 1.26.70.26
+        v.change("minecraft:reeds").mapColorTintMethod("None");
         // other states than in 26.60 (stability=0..7,stability_check=false|true): values from BDS Script API dump 1.26.70.26, BDS behaviour probe 1.26.70.26 (climbing)
         v.block("minecraft:scaffolding", "bottom=false|true,stability=0..7,stability_check=false|true")
                 .destroyTimeUnknown()
@@ -538,13 +538,13 @@ final class BehaviourChanges26_70 {
                 .liquidFlowDirections(TABLE_BOTTOM_STABILITY_10DEB2)
                 .requiresCorrectToolUnknown()
                 .mapColor(TABLE_BOTTOM_STABILITY_7A8036)
-                .tintMethod(TABLE_BOTTOM_STABILITY_E7D4CD)
+                .mapColorTintMethod(TABLE_BOTTOM_STABILITY_E7D4CD)
                 .flameOddsUnknown()
                 .burnOddsUnknown()
                 .translucencyUnknown()
                 .thicknessUnknown()
                 .movementType(TABLE_BOTTOM_STABILITY_31A1B3)
-                .stickyType(TABLE_BOTTOM_STABILITY_E7D4CD)
+                .movableSticky(TABLE_BOTTOM_STABILITY_E7D4CD)
                 .accumulatesSnow(TABLE_BOTTOM_STABILITY_068AD8)
                 .snowLoggable(TABLE_BOTTOM_STABILITY_068AD8)
                 .obstructsRain(TABLE_BOTTOM_STABILITY_068AD8)
@@ -599,7 +599,7 @@ final class BehaviourChanges26_70 {
                 .requiresCorrectToolUnknown()
                 .mapColor("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", 0xFFFFFFFF, "outer_left", null, "outer_right", null)
-                .tintMethod("minecraft:corner", "inner_left", null, "inner_right", null,
+                .mapColorTintMethod("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", "None", "outer_left", null, "outer_right", null)
                 .flameOddsUnknown()
                 .burnOddsUnknown()
@@ -607,7 +607,7 @@ final class BehaviourChanges26_70 {
                 .thicknessUnknown()
                 .movementType("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", "PushPull", "outer_left", null, "outer_right", null)
-                .stickyType("minecraft:corner", "inner_left", null, "inner_right", null,
+                .movableSticky("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", "None", "outer_left", null, "outer_right", null)
                 .accumulatesSnow("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", true, "outer_left", null, "outer_right", null)
@@ -635,6 +635,9 @@ final class BehaviourChanges26_70 {
                 .burnOddsUnknown()
                 .translucencyUnknown()
                 .thicknessUnknown();
+    }
+
+    static void part2(Changes v) {
         // new in 26.70: values from BDS Script API dump 1.26.70.26, BDS behaviour probe 1.26.70.26 (climbing)
         v.block("minecraft:snow_bricks", "")
                 .destroyTimeUnknown()
@@ -653,8 +656,8 @@ final class BehaviourChanges26_70 {
                 .thicknessUnknown();
         // map_color per state (2 of 3 states): BDS Script API dump 1.26.70.26
         v.change("minecraft:stripped_cherry_log").mapColor(0xD1B1A1FF);
-        // tint_method "Grass" -> "None": BDS Script API dump 1.26.70.26
-        v.change("minecraft:tall_grass").tintMethod("None");
+        // map_color_tint_method "Grass" -> "None": BDS Script API dump 1.26.70.26
+        v.change("minecraft:tall_grass").mapColorTintMethod("None");
         // other states than in 26.60 (minecraft:cardinal_direction='east'|'north'|'south'|'west',repeater_delay=0..3): values from BDS Script API dump 1.26.70.26, BDS behaviour probe 1.26.70.26 (climbing)
         v.block("minecraft:unpowered_repeater", "locked=false|true,minecraft:cardinal_direction='east'|'north'|'south'|'west',repeater_delay=0..3")
                 .destroyTimeUnknown()
@@ -670,13 +673,13 @@ final class BehaviourChanges26_70 {
                 .liquidFlowDirections("locked", false, 63, true, null)
                 .requiresCorrectToolUnknown()
                 .mapColor("locked", false, 0x00000000, true, null)
-                .tintMethod("locked", false, "None", true, null)
+                .mapColorTintMethod("locked", false, "None", true, null)
                 .flameOddsUnknown()
                 .burnOddsUnknown()
                 .translucencyUnknown()
                 .thicknessUnknown()
                 .movementType("locked", false, "Popped", true, null)
-                .stickyType("locked", false, "None", true, null)
+                .movableSticky("locked", false, "None", true, null)
                 .accumulatesSnow("locked", false, false, true, null)
                 .snowLoggable("locked", false, false, true, null)
                 .obstructsRain("locked", false, false, true, null)
@@ -684,9 +687,6 @@ final class BehaviourChanges26_70 {
                 .occludesVibrations("locked", false, false, true, null);
         // map_color 0xD87F33FF -> 0x876B62FF: BDS Script API dump 1.26.70.26
         v.change("minecraft:waxed_exposed_lightning_rod").mapColor(0x876B62FF);
-    }
-
-    static void part2(Changes v) {
         // map_color 0xD87F33FF -> 0x876B62FF: BDS Script API dump 1.26.70.26
         v.change("minecraft:waxed_lightning_rod").mapColor(0x876B62FF);
         // map_color 0xD87F33FF -> 0x167E86FF: BDS Script API dump 1.26.70.26
@@ -755,14 +755,14 @@ final class BehaviourChanges26_70 {
         v.item("minecraft:element_15");
         v.item("minecraft:element_16");
         v.item("minecraft:element_17");
+    }
+
+    static void part3(Changes v) {
         v.item("minecraft:element_18");
         v.item("minecraft:element_19");
         v.item("minecraft:element_2");
         v.item("minecraft:element_20");
         v.item("minecraft:element_21");
-    }
-
-    static void part3(Changes v) {
         v.item("minecraft:element_22");
         v.item("minecraft:element_23");
         v.item("minecraft:element_24");
@@ -818,14 +818,14 @@ final class BehaviourChanges26_70 {
         v.item("minecraft:element_7");
         v.item("minecraft:element_70");
         v.item("minecraft:element_71");
+    }
+
+    static void part4(Changes v) {
         v.item("minecraft:element_72");
         v.item("minecraft:element_73");
         v.item("minecraft:element_74");
         v.item("minecraft:element_75");
         v.item("minecraft:element_76");
-    }
-
-    static void part4(Changes v) {
         v.item("minecraft:element_77");
         v.item("minecraft:element_78");
         v.item("minecraft:element_79");
@@ -854,9 +854,9 @@ final class BehaviourChanges26_70 {
         v.item("minecraft:element_constructor");
         v.item("minecraft:frostbite_spawn_egg");
         // first coverage, max_stack_size = 1: BDS Script API dump 1.26.70.26
-        // first coverage, max_damage = 100: BDS Script API dump 1.26.70.26
+        // first coverage, max_durability = 100: BDS Script API dump 1.26.70.26
         // first coverage, weight = 64: BDS Script API dump 1.26.70.26
-        v.item("minecraft:glow_stick").maxStackSize(1).maxDamage(100).weight(64);
+        v.item("minecraft:glow_stick").maxStackSize(1).maxDurability(100).weight(64);
         v.item("minecraft:glowingobsidian");
         v.item("minecraft:hard_black_stained_glass");
         v.item("minecraft:hard_black_stained_glass_pane");
@@ -884,14 +884,14 @@ final class BehaviourChanges26_70 {
         v.item("minecraft:hard_orange_stained_glass_pane");
         v.item("minecraft:hard_pink_stained_glass");
         v.item("minecraft:hard_pink_stained_glass_pane");
+    }
+
+    static void part5(Changes v) {
         v.item("minecraft:hard_purple_stained_glass");
         v.item("minecraft:hard_purple_stained_glass_pane");
         v.item("minecraft:hard_red_stained_glass");
         v.item("minecraft:hard_red_stained_glass_pane");
         v.item("minecraft:hard_white_stained_glass");
-    }
-
-    static void part5(Changes v) {
         v.item("minecraft:hard_white_stained_glass_pane");
         v.item("minecraft:hard_yellow_stained_glass");
         v.item("minecraft:hard_yellow_stained_glass_pane");
@@ -955,9 +955,9 @@ final class BehaviourChanges26_70 {
         // new in 26.70: values from BDS Script API dump 1.26.70.26
         v.item("minecraft:snow_bricks");
         // first coverage, max_stack_size = 1: BDS Script API dump 1.26.70.26
-        // first coverage, max_damage = 100: BDS Script API dump 1.26.70.26
+        // first coverage, max_durability = 100: BDS Script API dump 1.26.70.26
         // first coverage, weight = 64: BDS Script API dump 1.26.70.26
-        v.item("minecraft:sparkler").maxStackSize(1).maxDamage(100).weight(64);
+        v.item("minecraft:sparkler").maxStackSize(1).maxDurability(100).weight(64);
         v.item("minecraft:stonecutter");
         v.item("minecraft:underwater_tnt");
         v.item("minecraft:underwater_torch");

@@ -29,14 +29,14 @@ final class BehaviourSources26_50 {
                 .liquidFlowDirections(SCRIPT_API_26_50_SOLID)
                 .requiresCorrectTool(CLOUDBURST_DATA_26_50)
                 .mapColor(SCRIPT_API_26_50_MAP_COLOR)
-                .tintMethod(CLOUDBURST_DATA_26_50)
+                .mapColorTintMethod(CLOUDBURST_DATA_26_50)
                 .flameOdds(CLOUDBURST_DATA_26_50)
                 .burnOdds(CLOUDBURST_DATA_26_50)
                 .translucency(CLOUDBURST_DATA_26_50)
                 .thickness(CLOUDBURST_DATA_26_50)
                 .climbable(BDS_PROBE_26_50_CLIMBING)
                 .movementType(SCRIPT_API_26_50_SOLID)
-                .stickyType(SCRIPT_API_26_50_SOLID)
+                .movableSticky(SCRIPT_API_26_50_SOLID)
                 .accumulatesSnow(SCRIPT_API_26_50_SOLID)
                 .snowLoggable(SCRIPT_API_26_50_SOLID)
                 .obstructsRain(SCRIPT_API_26_50_SOLID);
@@ -50,7 +50,7 @@ final class BehaviourSources26_50 {
                 .mapColor("in_wall_bit", false, SCRIPT_API_26_50_MAP_COLOR,
                         true, CLOUDBURST_DATA_26_50);
         v.blockSources("minecraft:acacia_leaves")
-                .tintMethod(SCRIPT_API_26_50_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_50_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:acacia_stairs")
                 .solid("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_50,
                         "inner_right", CLOUDBURST_DATA_26_50, "none", SCRIPT_API_26_50_SOLID,
@@ -98,7 +98,7 @@ final class BehaviourSources26_50 {
                 .mapColor("in_wall_bit", false, SCRIPT_API_26_50_MAP_COLOR,
                         true, CLOUDBURST_DATA_26_50);
         v.blockSources("minecraft:birch_leaves")
-                .tintMethod(SCRIPT_API_26_50_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_50_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:birch_stairs")
                 .solid("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_50,
                         "inner_right", CLOUDBURST_DATA_26_50, "none", SCRIPT_API_26_50_SOLID,
@@ -107,9 +107,9 @@ final class BehaviourSources26_50 {
                         "inner_right", CLOUDBURST_DATA_26_50, "none", SCRIPT_API_26_50_MAP_COLOR,
                         "outer_left", CLOUDBURST_DATA_26_50, "outer_right", CLOUDBURST_DATA_26_50);
         v.blockSources("minecraft:black_concrete_double_slab")
-                .tintMethod(SCRIPT_API_26_50_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_50_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:black_concrete_slab")
-                .tintMethod(SCRIPT_API_26_50_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_50_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:black_concrete_stairs")
                 .solid("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_50,
                         "inner_right", CLOUDBURST_DATA_26_50, "none", SCRIPT_API_26_50_SOLID,
@@ -117,16 +117,17 @@ final class BehaviourSources26_50 {
                 .mapColor("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_50,
                         "inner_right", CLOUDBURST_DATA_26_50, "none", SCRIPT_API_26_50_MAP_COLOR,
                         "outer_left", CLOUDBURST_DATA_26_50, "outer_right", CLOUDBURST_DATA_26_50)
-                .tintMethod("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_50,
-                        "inner_right", CLOUDBURST_DATA_26_50, "none", SCRIPT_API_26_50_TINT_METHOD,
+                .mapColorTintMethod("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_50,
+                        "inner_right", CLOUDBURST_DATA_26_50,
+                        "none", SCRIPT_API_26_50_MAP_COLOR_TINT_METHOD,
                         "outer_left", CLOUDBURST_DATA_26_50, "outer_right", CLOUDBURST_DATA_26_50);
         v.blockSources("minecraft:black_stained_glass_pane")
                 .solid(SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_A3CE2E)
                 .mapColor(SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_C2D6B0);
         v.blockSources("minecraft:black_wool_double_slab")
-                .tintMethod(SCRIPT_API_26_50_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_50_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:black_wool_slab")
-                .tintMethod(SCRIPT_API_26_50_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_50_MAP_COLOR_TINT_METHOD);
     }
 
     static void part1(Changes v) {
@@ -137,8 +138,9 @@ final class BehaviourSources26_50 {
                 .mapColor("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_50,
                         "inner_right", CLOUDBURST_DATA_26_50, "none", SCRIPT_API_26_50_MAP_COLOR,
                         "outer_left", CLOUDBURST_DATA_26_50, "outer_right", CLOUDBURST_DATA_26_50)
-                .tintMethod("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_50,
-                        "inner_right", CLOUDBURST_DATA_26_50, "none", SCRIPT_API_26_50_TINT_METHOD,
+                .mapColorTintMethod("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_50,
+                        "inner_right", CLOUDBURST_DATA_26_50,
+                        "none", SCRIPT_API_26_50_MAP_COLOR_TINT_METHOD,
                         "outer_left", CLOUDBURST_DATA_26_50, "outer_right", CLOUDBURST_DATA_26_50);
         v.blockSources("minecraft:blackstone_stairs")
                 .solid("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_50,
@@ -148,9 +150,9 @@ final class BehaviourSources26_50 {
                         "inner_right", CLOUDBURST_DATA_26_50, "none", SCRIPT_API_26_50_MAP_COLOR,
                         "outer_left", CLOUDBURST_DATA_26_50, "outer_right", CLOUDBURST_DATA_26_50);
         v.blockSources("minecraft:blue_concrete_double_slab")
-                .tintMethod(SCRIPT_API_26_50_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_50_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:blue_concrete_slab")
-                .tintMethod(SCRIPT_API_26_50_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_50_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:blue_concrete_stairs")
                 .solid("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_50,
                         "inner_right", CLOUDBURST_DATA_26_50, "none", SCRIPT_API_26_50_SOLID,
@@ -158,16 +160,17 @@ final class BehaviourSources26_50 {
                 .mapColor("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_50,
                         "inner_right", CLOUDBURST_DATA_26_50, "none", SCRIPT_API_26_50_MAP_COLOR,
                         "outer_left", CLOUDBURST_DATA_26_50, "outer_right", CLOUDBURST_DATA_26_50)
-                .tintMethod("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_50,
-                        "inner_right", CLOUDBURST_DATA_26_50, "none", SCRIPT_API_26_50_TINT_METHOD,
+                .mapColorTintMethod("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_50,
+                        "inner_right", CLOUDBURST_DATA_26_50,
+                        "none", SCRIPT_API_26_50_MAP_COLOR_TINT_METHOD,
                         "outer_left", CLOUDBURST_DATA_26_50, "outer_right", CLOUDBURST_DATA_26_50);
         v.blockSources("minecraft:blue_stained_glass_pane")
                 .solid(SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_A3CE2E)
                 .mapColor(SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_C2D6B0);
         v.blockSources("minecraft:blue_wool_double_slab")
-                .tintMethod(SCRIPT_API_26_50_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_50_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:blue_wool_slab")
-                .tintMethod(SCRIPT_API_26_50_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_50_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:blue_wool_stairs")
                 .solid("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_50,
                         "inner_right", CLOUDBURST_DATA_26_50, "none", SCRIPT_API_26_50_SOLID,
@@ -175,15 +178,16 @@ final class BehaviourSources26_50 {
                 .mapColor("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_50,
                         "inner_right", CLOUDBURST_DATA_26_50, "none", SCRIPT_API_26_50_MAP_COLOR,
                         "outer_left", CLOUDBURST_DATA_26_50, "outer_right", CLOUDBURST_DATA_26_50)
-                .tintMethod("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_50,
-                        "inner_right", CLOUDBURST_DATA_26_50, "none", SCRIPT_API_26_50_TINT_METHOD,
+                .mapColorTintMethod("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_50,
+                        "inner_right", CLOUDBURST_DATA_26_50,
+                        "none", SCRIPT_API_26_50_MAP_COLOR_TINT_METHOD,
                         "outer_left", CLOUDBURST_DATA_26_50, "outer_right", CLOUDBURST_DATA_26_50);
         v.blockSources("minecraft:brain_coral")
-                .tintMethod(SCRIPT_API_26_50_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_50_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:brain_coral_fan")
-                .tintMethod(SCRIPT_API_26_50_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_50_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:brain_coral_wall_fan")
-                .tintMethod(SCRIPT_API_26_50_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_50_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:brick_stairs")
                 .solid("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_50,
                         "inner_right", CLOUDBURST_DATA_26_50, "none", SCRIPT_API_26_50_SOLID,
@@ -192,9 +196,9 @@ final class BehaviourSources26_50 {
                         "inner_right", CLOUDBURST_DATA_26_50, "none", SCRIPT_API_26_50_MAP_COLOR,
                         "outer_left", CLOUDBURST_DATA_26_50, "outer_right", CLOUDBURST_DATA_26_50);
         v.blockSources("minecraft:brown_concrete_double_slab")
-                .tintMethod(SCRIPT_API_26_50_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_50_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:brown_concrete_slab")
-                .tintMethod(SCRIPT_API_26_50_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_50_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:brown_concrete_stairs")
                 .solid("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_50,
                         "inner_right", CLOUDBURST_DATA_26_50, "none", SCRIPT_API_26_50_SOLID,
@@ -202,16 +206,17 @@ final class BehaviourSources26_50 {
                 .mapColor("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_50,
                         "inner_right", CLOUDBURST_DATA_26_50, "none", SCRIPT_API_26_50_MAP_COLOR,
                         "outer_left", CLOUDBURST_DATA_26_50, "outer_right", CLOUDBURST_DATA_26_50)
-                .tintMethod("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_50,
-                        "inner_right", CLOUDBURST_DATA_26_50, "none", SCRIPT_API_26_50_TINT_METHOD,
+                .mapColorTintMethod("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_50,
+                        "inner_right", CLOUDBURST_DATA_26_50,
+                        "none", SCRIPT_API_26_50_MAP_COLOR_TINT_METHOD,
                         "outer_left", CLOUDBURST_DATA_26_50, "outer_right", CLOUDBURST_DATA_26_50);
         v.blockSources("minecraft:brown_stained_glass_pane")
                 .solid(SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_A3CE2E)
                 .mapColor(SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_C2D6B0);
         v.blockSources("minecraft:brown_wool_double_slab")
-                .tintMethod(SCRIPT_API_26_50_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_50_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:brown_wool_slab")
-                .tintMethod(SCRIPT_API_26_50_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_50_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:brown_wool_stairs")
                 .solid("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_50,
                         "inner_right", CLOUDBURST_DATA_26_50, "none", SCRIPT_API_26_50_SOLID,
@@ -219,18 +224,19 @@ final class BehaviourSources26_50 {
                 .mapColor("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_50,
                         "inner_right", CLOUDBURST_DATA_26_50, "none", SCRIPT_API_26_50_MAP_COLOR,
                         "outer_left", CLOUDBURST_DATA_26_50, "outer_right", CLOUDBURST_DATA_26_50)
-                .tintMethod("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_50,
-                        "inner_right", CLOUDBURST_DATA_26_50, "none", SCRIPT_API_26_50_TINT_METHOD,
+                .mapColorTintMethod("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_50,
+                        "inner_right", CLOUDBURST_DATA_26_50,
+                        "none", SCRIPT_API_26_50_MAP_COLOR_TINT_METHOD,
                         "outer_left", CLOUDBURST_DATA_26_50, "outer_right", CLOUDBURST_DATA_26_50);
         v.blockSources("minecraft:bubble_column")
                 .solid(CLOUDBURST_DATA_26_50)
                 .mapColor(CLOUDBURST_DATA_26_50);
         v.blockSources("minecraft:bubble_coral")
-                .tintMethod(SCRIPT_API_26_50_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_50_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:bubble_coral_fan")
-                .tintMethod(SCRIPT_API_26_50_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_50_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:bubble_coral_wall_fan")
-                .tintMethod(SCRIPT_API_26_50_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_50_MAP_COLOR_TINT_METHOD);
     }
 
     static void part2(Changes v) {
@@ -500,9 +506,9 @@ final class BehaviourSources26_50 {
                         "inner_right", CLOUDBURST_DATA_26_50, "none", SCRIPT_API_26_50_MAP_COLOR,
                         "outer_left", CLOUDBURST_DATA_26_50, "outer_right", CLOUDBURST_DATA_26_50);
         v.blockSources("minecraft:cyan_concrete_double_slab")
-                .tintMethod(SCRIPT_API_26_50_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_50_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:cyan_concrete_slab")
-                .tintMethod(SCRIPT_API_26_50_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_50_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:cyan_concrete_stairs")
                 .solid("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_50,
                         "inner_right", CLOUDBURST_DATA_26_50, "none", SCRIPT_API_26_50_SOLID,
@@ -510,19 +516,20 @@ final class BehaviourSources26_50 {
                 .mapColor("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_50,
                         "inner_right", CLOUDBURST_DATA_26_50, "none", SCRIPT_API_26_50_MAP_COLOR,
                         "outer_left", CLOUDBURST_DATA_26_50, "outer_right", CLOUDBURST_DATA_26_50)
-                .tintMethod("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_50,
-                        "inner_right", CLOUDBURST_DATA_26_50, "none", SCRIPT_API_26_50_TINT_METHOD,
+                .mapColorTintMethod("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_50,
+                        "inner_right", CLOUDBURST_DATA_26_50,
+                        "none", SCRIPT_API_26_50_MAP_COLOR_TINT_METHOD,
                         "outer_left", CLOUDBURST_DATA_26_50, "outer_right", CLOUDBURST_DATA_26_50);
-        v.blockSources("minecraft:cyan_stained_glass_pane")
-                .solid(SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_A3CE2E)
-                .mapColor(SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_C2D6B0);
     }
 
     static void part6(Changes v) {
+        v.blockSources("minecraft:cyan_stained_glass_pane")
+                .solid(SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_A3CE2E)
+                .mapColor(SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_C2D6B0);
         v.blockSources("minecraft:cyan_wool_double_slab")
-                .tintMethod(SCRIPT_API_26_50_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_50_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:cyan_wool_slab")
-                .tintMethod(SCRIPT_API_26_50_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_50_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:cyan_wool_stairs")
                 .solid("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_50,
                         "inner_right", CLOUDBURST_DATA_26_50, "none", SCRIPT_API_26_50_SOLID,
@@ -530,8 +537,9 @@ final class BehaviourSources26_50 {
                 .mapColor("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_50,
                         "inner_right", CLOUDBURST_DATA_26_50, "none", SCRIPT_API_26_50_MAP_COLOR,
                         "outer_left", CLOUDBURST_DATA_26_50, "outer_right", CLOUDBURST_DATA_26_50)
-                .tintMethod("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_50,
-                        "inner_right", CLOUDBURST_DATA_26_50, "none", SCRIPT_API_26_50_TINT_METHOD,
+                .mapColorTintMethod("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_50,
+                        "inner_right", CLOUDBURST_DATA_26_50,
+                        "none", SCRIPT_API_26_50_MAP_COLOR_TINT_METHOD,
                         "outer_left", CLOUDBURST_DATA_26_50, "outer_right", CLOUDBURST_DATA_26_50);
         v.blockSources("minecraft:dark_oak_door")
                 .collisionShape(BDS_PROBE_26_50_DOORS);
@@ -543,7 +551,7 @@ final class BehaviourSources26_50 {
                 .mapColor("in_wall_bit", false, SCRIPT_API_26_50_MAP_COLOR,
                         true, CLOUDBURST_DATA_26_50);
         v.blockSources("minecraft:dark_oak_leaves")
-                .tintMethod(SCRIPT_API_26_50_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_50_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:dark_oak_stairs")
                 .solid("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_50,
                         "inner_right", CLOUDBURST_DATA_26_50, "none", SCRIPT_API_26_50_SOLID,
@@ -559,35 +567,35 @@ final class BehaviourSources26_50 {
                         "inner_right", CLOUDBURST_DATA_26_50, "none", SCRIPT_API_26_50_MAP_COLOR,
                         "outer_left", CLOUDBURST_DATA_26_50, "outer_right", CLOUDBURST_DATA_26_50);
         v.blockSources("minecraft:dead_brain_coral")
-                .tintMethod(SCRIPT_API_26_50_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_50_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:dead_brain_coral_fan")
-                .tintMethod(SCRIPT_API_26_50_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_50_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:dead_brain_coral_wall_fan")
-                .tintMethod(SCRIPT_API_26_50_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_50_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:dead_bubble_coral")
-                .tintMethod(SCRIPT_API_26_50_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_50_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:dead_bubble_coral_fan")
-                .tintMethod(SCRIPT_API_26_50_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_50_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:dead_bubble_coral_wall_fan")
-                .tintMethod(SCRIPT_API_26_50_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_50_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:dead_fire_coral")
-                .tintMethod(SCRIPT_API_26_50_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_50_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:dead_fire_coral_fan")
-                .tintMethod(SCRIPT_API_26_50_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_50_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:dead_fire_coral_wall_fan")
-                .tintMethod(SCRIPT_API_26_50_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_50_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:dead_horn_coral")
-                .tintMethod(SCRIPT_API_26_50_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_50_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:dead_horn_coral_fan")
-                .tintMethod(SCRIPT_API_26_50_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_50_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:dead_horn_coral_wall_fan")
-                .tintMethod(SCRIPT_API_26_50_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_50_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:dead_tube_coral")
-                .tintMethod(SCRIPT_API_26_50_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_50_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:dead_tube_coral_fan")
-                .tintMethod(SCRIPT_API_26_50_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_50_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:dead_tube_coral_wall_fan")
-                .tintMethod(SCRIPT_API_26_50_TINT_METHOD);
+                .mapColorTintMethod(SCRIPT_API_26_50_MAP_COLOR_TINT_METHOD);
         v.blockSources("minecraft:deepslate_brick_stairs")
                 .solid("minecraft:corner", "inner_left", CLOUDBURST_DATA_26_50,
                         "inner_right", CLOUDBURST_DATA_26_50, "none", SCRIPT_API_26_50_SOLID,
@@ -651,6 +659,9 @@ final class BehaviourSources26_50 {
                 .mapColor(CLOUDBURST_DATA_26_50);
         v.blockSources("minecraft:element_117")
                 .mapColor(CLOUDBURST_DATA_26_50);
+    }
+
+    static void part7(Changes v) {
         v.blockSources("minecraft:element_118")
                 .mapColor(CLOUDBURST_DATA_26_50);
         v.blockSources("minecraft:element_12")
@@ -661,9 +672,6 @@ final class BehaviourSources26_50 {
                 .mapColor(CLOUDBURST_DATA_26_50);
         v.blockSources("minecraft:element_15")
                 .mapColor(CLOUDBURST_DATA_26_50);
-    }
-
-    static void part7(Changes v) {
         v.blockSources("minecraft:element_16")
                 .mapColor(CLOUDBURST_DATA_26_50);
         v.blockSources("minecraft:element_17")
@@ -773,16 +781,6 @@ final class BehaviourSources26_50 {
         v.blockSources("minecraft:element_64")
                 .mapColor(CLOUDBURST_DATA_26_50);
         v.blockSources("minecraft:element_65")
-                .mapColor(CLOUDBURST_DATA_26_50);
-        v.blockSources("minecraft:element_66")
-                .mapColor(CLOUDBURST_DATA_26_50);
-        v.blockSources("minecraft:element_67")
-                .mapColor(CLOUDBURST_DATA_26_50);
-        v.blockSources("minecraft:element_68")
-                .mapColor(CLOUDBURST_DATA_26_50);
-        v.blockSources("minecraft:element_69")
-                .mapColor(CLOUDBURST_DATA_26_50);
-        v.blockSources("minecraft:element_7")
                 .mapColor(CLOUDBURST_DATA_26_50);
     }
 

@@ -15,8 +15,6 @@ import org.checkerframework.checker.nullness.qual.Nullable;
  * omitted, the block will have the default explosion resistance.
  * <p>
  * Add-on JSON: {@code "minecraft:destructible_by_explosion"}.
- * Server only: BDS accepts it in packs but sends nothing to clients (Bedrock 26.30, 26.40, 26.50, 26.60, 26.70),
- * so it has no client effect. Palettes leave it out without a warning.
  *
  * @see <a href="https://learn.microsoft.com/en-us/minecraft/creator/reference/content/blockreference/examples/blockcomponents/minecraftblock_destructible_by_explosion?view=minecraft-bedrock-stable">Microsoft Learn: minecraft:destructible_by_explosion</a>
  * @since 1.0.0

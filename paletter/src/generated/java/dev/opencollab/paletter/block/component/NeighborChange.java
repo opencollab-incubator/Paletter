@@ -19,14 +19,12 @@ import org.checkerframework.checker.nullness.qual.Nullable;
  * Add-on JSON: {@code "minecraft:neighbor_change"}.
  * Bedrock 26.60 is the first bundled version with it: the schemas of older captured BDS builds do not have it,
  * so their palettes leave it out and add a report warning.
- * Server only from protocol 2225: BDS accepts it in packs but sends nothing to clients there (Bedrock 26.60,
- * 26.70), so those palettes leave it out and add a report warning.
  *
  * @since 1.0.0
  */
 @BedrockSince("26.60")
 @ServerOnly(
-        since = 2225
+        since = "26.60"
 )
 public final class NeighborChange implements BlockComponent {
     /**

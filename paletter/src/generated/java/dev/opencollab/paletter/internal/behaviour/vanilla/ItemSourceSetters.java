@@ -33,18 +33,18 @@ public final class ItemSourceSetters {
     }
 
     /**
-     * {@link ItemBehaviour#MAX_DAMAGE}: one value for every state
+     * {@link ItemBehaviour#MAX_DURABILITY}: one value for every state
      */
-    public ItemSourceSetters maxDamage(Capture value) {
-        values[VanillaVersion.index(ItemBehaviour.MAX_DAMAGE)] = value;
+    public ItemSourceSetters maxDurability(Capture value) {
+        values[VanillaVersion.index(ItemBehaviour.MAX_DURABILITY)] = value;
         return this;
     }
 
     /**
-     * {@link ItemBehaviour#MAX_DAMAGE}: the version's default capture (of the defaults: none)
+     * {@link ItemBehaviour#MAX_DURABILITY}: the version's default capture (of the defaults: none)
      */
-    public ItemSourceSetters maxDamageDefault() {
-        values[VanillaVersion.index(ItemBehaviour.MAX_DAMAGE)] = null;
+    public ItemSourceSetters maxDurabilityDefault() {
+        values[VanillaVersion.index(ItemBehaviour.MAX_DURABILITY)] = null;
         return this;
     }
 
@@ -97,50 +97,50 @@ public final class ItemSourceSetters {
     }
 
     /**
-     * {@link ItemBehaviour#NUTRITION}: one value for every state
+     * {@link ItemBehaviour#FOOD_NUTRITION}: one value for every state
      */
-    public ItemSourceSetters nutrition(Capture value) {
-        values[VanillaVersion.index(ItemBehaviour.NUTRITION)] = value;
+    public ItemSourceSetters foodNutrition(Capture value) {
+        values[VanillaVersion.index(ItemBehaviour.FOOD_NUTRITION)] = value;
         return this;
     }
 
     /**
-     * {@link ItemBehaviour#NUTRITION}: the version's default capture (of the defaults: none)
+     * {@link ItemBehaviour#FOOD_NUTRITION}: the version's default capture (of the defaults: none)
      */
-    public ItemSourceSetters nutritionDefault() {
-        values[VanillaVersion.index(ItemBehaviour.NUTRITION)] = null;
+    public ItemSourceSetters foodNutritionDefault() {
+        values[VanillaVersion.index(ItemBehaviour.FOOD_NUTRITION)] = null;
         return this;
     }
 
     /**
-     * {@link ItemBehaviour#SATURATION_MODIFIER}: one value for every state
+     * {@link ItemBehaviour#FOOD_SATURATION_MODIFIER}: one value for every state
      */
-    public ItemSourceSetters saturationModifier(Capture value) {
-        values[VanillaVersion.index(ItemBehaviour.SATURATION_MODIFIER)] = value;
+    public ItemSourceSetters foodSaturationModifier(Capture value) {
+        values[VanillaVersion.index(ItemBehaviour.FOOD_SATURATION_MODIFIER)] = value;
         return this;
     }
 
     /**
-     * {@link ItemBehaviour#SATURATION_MODIFIER}: the version's default capture (of the defaults: none)
+     * {@link ItemBehaviour#FOOD_SATURATION_MODIFIER}: the version's default capture (of the defaults: none)
      */
-    public ItemSourceSetters saturationModifierDefault() {
-        values[VanillaVersion.index(ItemBehaviour.SATURATION_MODIFIER)] = null;
+    public ItemSourceSetters foodSaturationModifierDefault() {
+        values[VanillaVersion.index(ItemBehaviour.FOOD_SATURATION_MODIFIER)] = null;
         return this;
     }
 
     /**
-     * {@link ItemBehaviour#CAN_ALWAYS_EAT}: one value for every state
+     * {@link ItemBehaviour#FOOD_CAN_ALWAYS_EAT}: one value for every state
      */
-    public ItemSourceSetters canAlwaysEat(Capture value) {
-        values[VanillaVersion.index(ItemBehaviour.CAN_ALWAYS_EAT)] = value;
+    public ItemSourceSetters foodCanAlwaysEat(Capture value) {
+        values[VanillaVersion.index(ItemBehaviour.FOOD_CAN_ALWAYS_EAT)] = value;
         return this;
     }
 
     /**
-     * {@link ItemBehaviour#CAN_ALWAYS_EAT}: the version's default capture (of the defaults: none)
+     * {@link ItemBehaviour#FOOD_CAN_ALWAYS_EAT}: the version's default capture (of the defaults: none)
      */
-    public ItemSourceSetters canAlwaysEatDefault() {
-        values[VanillaVersion.index(ItemBehaviour.CAN_ALWAYS_EAT)] = null;
+    public ItemSourceSetters foodCanAlwaysEatDefault() {
+        values[VanillaVersion.index(ItemBehaviour.FOOD_CAN_ALWAYS_EAT)] = null;
         return this;
     }
 

@@ -49,7 +49,7 @@ public final class WireRules {
         if (key == ItemBehaviour.MAX_STACK_SIZE) {
             return List.of("minecraft:max_stack_size");
         }
-        if (key == ItemBehaviour.MAX_DAMAGE) {
+        if (key == ItemBehaviour.MAX_DURABILITY) {
             return List.of("minecraft:durability");
         }
         if (key == ItemBehaviour.USE_DURATION) {
@@ -99,7 +99,7 @@ public final class WireRules {
             // minecraft:max_stack_size value -> item_properties.max_stack_size (identity): the engine's item property, read as sent
             return intOf(properties.component("item_properties"), "max_stack_size");
         }
-        if (key == ItemBehaviour.MAX_DAMAGE) {
+        if (key == ItemBehaviour.MAX_DURABILITY) {
             // minecraft:durability max_durability -> minecraft:durability.max_durability (identity): read back
             return intOf(properties.component("minecraft:durability"), "max_durability");
         }

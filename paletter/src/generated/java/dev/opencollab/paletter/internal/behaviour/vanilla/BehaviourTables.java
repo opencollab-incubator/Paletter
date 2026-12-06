@@ -593,7 +593,7 @@ final class BehaviourTables {
 
     /**
      * Used by:
-     * - minecraft:trip_wire sticky_type
+     * - minecraft:trip_wire movable_sticky
      */
     static final Cell TABLE_ATTACHED_BIT_DISARMED_BIT_POWERED_BIT_SUSPENDED_BIT_E1D2E0 = Cell.table(new String[] {"attached_bit", "disarmed_bit", "powered_bit", "suspended_bit"},
     new Object[][] {{false, true}, {false, true}, {false, true}, {false, true}},
@@ -646,7 +646,7 @@ final class BehaviourTables {
 
     /**
      * Used by:
-     * - minecraft:tripwire_hook sticky_type
+     * - minecraft:tripwire_hook movable_sticky
      */
     static final Cell TABLE_ATTACHED_BIT_POWERED_BIT_722004 = Cell.table(new String[] {"attached_bit", "powered_bit"},
     new Object[][] {{false, true}, {false, true}},
@@ -808,12 +808,12 @@ final class BehaviourTables {
 
     /**
      * Used by:
-     * - minecraft:acacia_fence sticky_type
-     * - minecraft:bamboo_fence sticky_type
-     * - minecraft:birch_fence sticky_type
-     * - minecraft:black_stained_glass_pane sticky_type
-     * - minecraft:blue_stained_glass_pane sticky_type
-     * - minecraft:brown_stained_glass_pane sticky_type
+     * - minecraft:acacia_fence movable_sticky
+     * - minecraft:bamboo_fence movable_sticky
+     * - minecraft:birch_fence movable_sticky
+     * - minecraft:black_stained_glass_pane movable_sticky
+     * - minecraft:blue_stained_glass_pane movable_sticky
+     * - minecraft:brown_stained_glass_pane movable_sticky
      * - and 51 more
      */
     static final Cell TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_43522C = Cell.table(new String[] {"minecraft:connection_east", "minecraft:connection_north", "minecraft:connection_south", "minecraft:connection_west"},

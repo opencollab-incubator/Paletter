@@ -159,7 +159,7 @@ final class BehaviourTablesPart2 {
 
     /**
      * Used by:
-     * - minecraft:trip_wire sticky_type
+     * - minecraft:trip_wire movable_sticky
      */
     static final Cell TABLE_ATTACHED_BIT_DISARMED_BIT_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_POWERED_BIT_SUSPENDED_BIT_245930 = Cell.table(new String[] {"attached_bit", "disarmed_bit", "minecraft:connection_east", "minecraft:connection_north", "minecraft:connection_south", "minecraft:connection_west", "powered_bit", "suspended_bit"},
     new Object[][] {{false, true}, {false, true}, {false, true}, {false, true}, {false, true}, {false, true}, {false, true}, {false, true}},
@@ -372,7 +372,7 @@ final class BehaviourTablesPart2 {
 
     /**
      * Used by:
-     * - minecraft:chorus_plant sticky_type
+     * - minecraft:chorus_plant movable_sticky
      */
     static final Cell TABLE_CONNECTION_DOWN_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_UP_CONNECTION_WEST_3A915B = Cell.table(new String[] {"minecraft:connection_down", "minecraft:connection_east", "minecraft:connection_north", "minecraft:connection_south", "minecraft:connection_up", "minecraft:connection_west"},
     new Object[][] {{false, true}, {false, true}, {false, true}, {false, true}, {false, true}, {false, true}},
@@ -467,7 +467,7 @@ final class BehaviourTablesPart2 {
 
     /**
      * Used by:
-     * - minecraft:fire sticky_type
+     * - minecraft:fire movable_sticky
      */
     static final Cell TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_UP_CONNECTION_WEST_633590 = Cell.table(new String[] {"minecraft:connection_east", "minecraft:connection_north", "minecraft:connection_south", "minecraft:connection_up", "minecraft:connection_west"},
     new Object[][] {{false, true}, {false, true}, {false, true}, {false, true}, {false, true}},

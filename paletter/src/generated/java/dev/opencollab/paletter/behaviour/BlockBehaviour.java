@@ -118,18 +118,18 @@ public final class BlockBehaviour {
     public static final BooleanKey<BlockValues> REQUIRES_CORRECT_TOOL = new BooleanKey<>("requires_correct_tool", BehaviourKey.Owner.BLOCK, 13, BehaviourGroup.MINING);
 
     /**
-     * The base map colour as {@code 0xRRGGBBAA}, before any biome tint ({@link #TINT_METHOD}); the tinted colour depends on the biome and is no property of the state.
+     * The base map colour as {@code 0xRRGGBBAA}, before any biome tint ({@link #MAP_COLOR_TINT_METHOD}); the tinted colour depends on the biome and is no property of the state.
      * <p>
      * BDS: the Script API's {@code BlockMapColorComponent.color} and the Script API's {@code Block.getMapColor}.
      */
     public static final IntKey<BlockValues> MAP_COLOR = new IntKey<>("map_color", BehaviourKey.Owner.BLOCK, 14, BehaviourGroup.MAP);
 
     /**
-     * Biome tint of the map colour and texture, e.g. {@code None}, {@code Grass}, {@code DefaultFoliage}.
+     * Biome tint of the map colour, e.g. {@code None}, {@code Grass}, {@code DefaultFoliage}; the texture's tint is {@code minecraft:material_instances} {@code tint_method}, no key.
      * <p>
      * BDS: the Script API's {@code BlockMapColorComponent.tintMethod}.
      */
-    public static final ObjectKey<BlockValues, String> TINT_METHOD = new ObjectKey<>("tint_method", BehaviourKey.Owner.BLOCK, 15, BehaviourGroup.MAP, String.class);
+    public static final ObjectKey<BlockValues, String> MAP_COLOR_TINT_METHOD = new ObjectKey<>("map_color_tint_method", BehaviourKey.Owner.BLOCK, 15, BehaviourGroup.MAP, String.class);
 
     /**
      * Chance modifier of catching fire.
@@ -174,7 +174,7 @@ public final class BlockBehaviour {
      * <p>
      * BDS: the Script API's {@code BlockMovableComponent.stickyType}.
      */
-    public static final ObjectKey<BlockValues, String> STICKY_TYPE = new ObjectKey<>("sticky_type", BehaviourKey.Owner.BLOCK, 22, BehaviourGroup.MISC, String.class);
+    public static final ObjectKey<BlockValues, String> MOVABLE_STICKY = new ObjectKey<>("movable_sticky", BehaviourKey.Owner.BLOCK, 22, BehaviourGroup.MISC, String.class);
 
     /**
      * BDS: the Script API's {@code BlockPrecipitationInteractionsComponent.accumulatesSnow}.
@@ -210,9 +210,9 @@ public final class BlockBehaviour {
     private static final List<BehaviourKey<?>> KEYS = List.of(DESTROY_TIME, EXPLOSION_RESISTANCE,
             FRICTION, SOLID, COLLISION_SHAPE, OUTLINE_SHAPE, LIGHT_EMISSION, LIGHT_DAMPENING,
             CAN_CONTAIN_LIQUID, LIQUID_BLOCKING, DESTROYED_BY_LIQUID, LIQUID_SPREAD_CAUSES_SPAWN,
-            LIQUID_FLOW_DIRECTIONS, REQUIRES_CORRECT_TOOL, MAP_COLOR, TINT_METHOD, FLAME_ODDS,
-            BURN_ODDS, TRANSLUCENCY, THICKNESS, CLIMBABLE, MOVEMENT_TYPE, STICKY_TYPE,
-            ACCUMULATES_SNOW, SNOW_LOGGABLE, OBSTRUCTS_RAIN, DAMPENS_VIBRATIONS,
+            LIQUID_FLOW_DIRECTIONS, REQUIRES_CORRECT_TOOL, MAP_COLOR, MAP_COLOR_TINT_METHOD,
+            FLAME_ODDS, BURN_ODDS, TRANSLUCENCY, THICKNESS, CLIMBABLE, MOVEMENT_TYPE,
+            MOVABLE_STICKY, ACCUMULATES_SNOW, SNOW_LOGGABLE, OBSTRUCTS_RAIN, DAMPENS_VIBRATIONS,
             OCCLUDES_VIBRATIONS);
 
     private BlockBehaviour() {

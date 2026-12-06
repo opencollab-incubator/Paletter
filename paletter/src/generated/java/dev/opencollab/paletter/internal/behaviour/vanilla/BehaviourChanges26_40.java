@@ -716,7 +716,7 @@ final class BehaviourChanges26_40 {
                 .burnOdds(20)
                 .translucency(0.8f)
                 .movementType("in_wall_bit", false, "PushPull", true, null)
-                .stickyType("in_wall_bit", false, "None", true, null)
+                .movableSticky("in_wall_bit", false, "None", true, null)
                 .accumulatesSnow("in_wall_bit", false, true, true, null)
                 .snowLoggable("in_wall_bit", false, false, true, null)
                 .obstructsRain("in_wall_bit", false, true, true, null);
