@@ -244,10 +244,18 @@ final class BdsCommands {
             + "writes data/behaviour/captures.nbt, the generated behaviour data and data/behaviour/REPORT.md")
         static final class Import extends Rooted implements Callable<Integer> {
             @Option(names = "--cloudburst-data", description = "Checkout of https://github.com/CloudburstMC/Data") Path cloudburstData;
+            @Option(names = "--fetch-sources", description = "Instead of --cloudburst-data: an empty directory the third-party behaviour "
+                + "dumps are cloned into, at the pins of data/behaviour/sources.json") Path fetchSources;
 
             @Override
             public Integer call() throws Exception {
-                dev.opencollab.paletter.tools.importer.behaviour.BehaviourImport.run(root(), cloudburstData);
+                Path cloudburst = cloudburstData;
+                if (fetchSources != null) {
+                    cloudburst = dev.opencollab.paletter.tools.importer.behaviour.BehaviourSources.fetch(root(),
+                        java.nio.file.Files.createDirectories(fetchSources), dev.opencollab.paletter.tools.importer.behaviour.BehaviourSources.GIT)
+                        .get("CloudburstMC/Data");
+                }
+                dev.opencollab.paletter.tools.importer.behaviour.BehaviourImport.run(root(), cloudburst);
                 return 0;
             }
         }

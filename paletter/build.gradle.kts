@@ -36,6 +36,11 @@ dependencies {
 // Generated sources (component API, vanilla constants) live beside the hand-written ones; see docs/data-pipeline.md
 sourceSets.main {
     java.srcDir("src/generated/java")
+    // -Pregenerating (regenerate.yml): the generated behaviour data (loaded by name, VanillaBehaviour.GENERATED) stays out,
+    // so the tools compile while it is stale against the component API they regenerate before it
+    if (providers.gradleProperty("regenerating").isPresent) {
+        java.exclude("dev/opencollab/paletter/internal/behaviour/vanilla/**")
+    }
 }
 
 tasks.javadoc {

@@ -41,21 +41,23 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup-tools
       # One Gradle run each: a generator changes sources the next one compiles. The component API first (its own source
-      # set, so it runs while paletter does not compile), again after the inference changed the mappings
+      # set, so it runs while paletter does not compile), again after the inference changed the mappings. Until the
+      # behaviour data is regenerated, -Pregenerating leaves it out of the build: it may be stale against the component API
       - name: Regenerate
         run: |
           set -e
           ./gradlew :tools:generateComponentApi
-          ./gradlew :tools:run --args="import experiment-marks"
-          ./gradlew :tools:inferMappings
-          ./gradlew :tools:run --args="verify whitebox-coverage"
+          ./gradlew -Pregenerating :tools:run --args="import experiment-marks"
+          ./gradlew -Pregenerating :tools:inferMappings
+          ./gradlew -Pregenerating :tools:run --args="import behaviour --fetch-sources $RUNNER_TEMP/sources"
+          ./gradlew -Pregenerating :tools:run --args="verify whitebox-coverage"
           ./gradlew :tools:generateComponentApi
-          ./gradlew :tools:run --args="import voxel-shapes"
-          ./gradlew :tools:run --args="import recipes"
-          ./gradlew :tools:run --args="import variant-names"
-          ./gradlew :tools:generateConstants
-          ./gradlew :tools:generateBlocks
-          ./gradlew :tools:generateBehaviour
+          ./gradlew -Pregenerating :tools:run --args="import voxel-shapes"
+          ./gradlew -Pregenerating :tools:run --args="import recipes"
+          ./gradlew -Pregenerating :tools:run --args="import variant-names"
+          ./gradlew -Pregenerating :tools:generateConstants
+          ./gradlew -Pregenerating :tools:generateBlocks
+          ./gradlew -Pregenerating :tools:generateBehaviour
           ./gradlew :tools:run --args="builds table"
       - name: Write the patch
         id: diff
