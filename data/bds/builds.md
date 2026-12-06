@@ -10,10 +10,13 @@ Every release build `builds check` recorded, with the bundled data version that 
 | 1.26.45.1 | 2169 | 26.40 | kept; 26.40 was imported from it |  | captures in data/bds |
 | 1.26.52.3 | 2193 | 26.50 | kept; 26.50 was imported from it |  | captures in data/bds |
 | 1.26.63.1 | 2225 | 26.60 | kept; 26.60 was imported from it |  | captures in data/bds |
+| 1.26.66.1 | 2225 | 26.60 | kept, differs from 1.26.63.1 (26.60 was imported from it): needs a data version of its own | Behaviour dump: the 8 Education Edition items (1.26.63.1's dump predates the Education Edition dump); Script API: the 8 Education Edition items (1.26.63.1's dump predates the Education Edition dump) | links API |
 
 ## Gaps
 
-None: every recorded build of a bundled data version's window sends its data.
+Builds a bundled data version serves without sending its data; each needs a data version of its own:
+
+- 1.26.66.1 (protocol 2225, data version 26.60): kept, differs from 1.26.63.1 (26.60 was imported from it): needs a data version of its own
 
 ## Protocols per data version
 
