@@ -114,6 +114,21 @@ public final class BuildTable {
         return rows;
     }
 
+    /**
+     * The build a bundled release data version was imported from, if it speaks {@code protocol}: a newer release build of
+     * that protocol is a hotfix of it, which {@code update} checks against it ({@code UpdateContext#hotfixOf}).
+     *
+     * @return the build, or null when no data version was imported from a build of that protocol
+     */
+    public static String importBuildOf(Path root, int protocol) throws IOException {
+        return importBuildOf(rows(root), protocol);
+    }
+
+    static String importBuildOf(List<Row> rows, int protocol) {
+        return rows.stream().filter(row -> row.status() == Status.IMPORTED && row.protocol() == protocol)
+            .map(Row::build).reduce((a, b) -> b).orElse(null);
+    }
+
     /** The release data version whose window holds a protocol, or null. */
     static String dataVersion(List<Importer.IndexEntry> index, int protocol) {
         String name = null;

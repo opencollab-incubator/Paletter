@@ -151,10 +151,13 @@ class ExperimentAttributionTest {
         Path log = temp.resolve("bds-dump.log");
         Files.writeString(log, "PALETTER 0/1 " + json.formatted(stone) + "\n");
         Files.writeString(ScriptApiDump.educationLog(log), "PALETTER 0/1 " + json.formatted(stone + ",\"minecraft:balloon\":{\"max_stack\":16}") + "\n");
-        assertTrue(BdsDump.parse(ScriptApiDump.json(log)[1], "1").items().containsKey("minecraft:balloon"));
+        BdsDump merged = BdsDump.parse(ScriptApiDump.json(log)[1], "1");
+        assertTrue(merged.items().containsKey("minecraft:balloon"));
+        Set<String> educationOnly = ScriptApiDump.educationOnly(log, "PALETTER");
+        assertEquals(Set.of("minecraft:balloon"), educationOnly);
 
-        ExperimentAttribution.Diff diff = ExperimentAttribution.diff(BASE, BASE, ExperimentStage.baseline(log),
-            dump(Set.of("minecraft:stone"), Set.of()));
+        ExperimentAttribution.Diff diff = ExperimentAttribution.diff(BASE, BASE, merged.withoutItems(educationOnly),
+            dump(Set.of("minecraft:stone"), Set.of()).withoutItems(educationOnly));
         assertEquals(List.of(), diff.removed());
     }
 

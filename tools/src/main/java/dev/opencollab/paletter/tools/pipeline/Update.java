@@ -2,8 +2,10 @@ package dev.opencollab.paletter.tools.pipeline;
 
 import dev.opencollab.paletter.tools.acquire.BuildHistory;
 import dev.opencollab.paletter.tools.acquire.BuildTable;
+import dev.opencollab.paletter.tools.Versions;
 import dev.opencollab.paletter.tools.capture.BehaviourStage;
 import dev.opencollab.paletter.tools.capture.CaptureStage;
+import dev.opencollab.paletter.tools.capture.ProtocolProbe;
 import dev.opencollab.paletter.tools.capture.Runs;
 import dev.opencollab.paletter.tools.capture.SpecStage;
 import dev.opencollab.paletter.tools.capture.Staging;
@@ -94,13 +96,28 @@ public final class Update {
     public int run() throws Exception {
         Path cache = ctx.options.bds().cache();
         BdsDistribution distribution = ctx.options.bds().distribution();
+        Exception probe = null;
+        try {
+            String importBuild = hotfixOf(cache, distribution);
+            if (importBuild != null) {
+                ctx.hotfixOf(importBuild);
+            }
+        } catch (Exception e) {
+            probe = e;
+        }
         begin(distribution);
+        if (ctx.hotfixOf != null) {
+            ctx.report.header.put("Hotfix", "speaks the protocol of " + ctx.hotfixOf + ", the build its data version was imported from: "
+                + "checked against it as `builds check` would, recorded in data/bds/builds.json, never re-imported");
+        }
         Path work = distribution.runDirectory(cache, "");
         BdsDistribution.deleteRecursively(work);
         Files.createDirectories(work);
 
         try {
-            if (samePlatform()) {
+            if (probe != null) {
+                ctx.report.fail("Protocol before the run", probe);
+            } else if (samePlatform()) {
                 pipeline(cache, distribution, work);
             }
         } catch (Exception e) {
@@ -112,6 +129,36 @@ public final class Update {
                 () -> BuildTable.run(ctx.root, false));
         }
         return finish(work);
+    }
+
+    /**
+     * Whether a release update is a hotfix of a bundled build: a build without captures that speaks the protocol of the
+     * build a data version was imported from, and is newer. Then it is checked against that build, like {@code builds
+     * check} checks the builds in between ({@link UpdateContext#hotfixOf}): never re-imported, never the new source of the
+     * data version, whose import build holds evidence the library's tests pin. BDS starts once to tell its protocol.
+     *
+     * @return the import build, or null for an update as usual
+     */
+    private String hotfixOf(Path cache, BdsDistribution distribution) throws Exception {
+        if (ctx.against != null || ctx.captureOnly != null || ctx.preview) {
+            return null;
+        }
+        String build = distribution.version();
+        if (Files.isDirectory(BdsDistribution.inside(ctx.bdsData, build))) {
+            // A build with captures is verified against its own
+            return null;
+        }
+        Path server = distribution.extract(cache, ctx.root, !ctx.keepServer);
+        int protocol = ProtocolProbe.protocol(server, ctx.port, distribution.runDirectory(cache, "protocol-").resolve("bds.log"), ctx.timeout);
+        String importBuild = BuildTable.importBuildOf(ctx.root, protocol);
+        if (importBuild == null || Versions.compare(importBuild, build) >= 0) {
+            System.out.println("BDS " + build + " speaks protocol " + protocol + (importBuild == null ? ", which no bundled data version was imported from"
+                : ", like " + importBuild + ", which is not older") + ": an update as usual");
+            return null;
+        }
+        System.out.println("BDS " + build + " speaks protocol " + protocol + " like " + importBuild + ", the build its data version was "
+            + "imported from: a history check against it");
+        return importBuild;
     }
 
     /** Starts the report of a run of {@code distribution} and checks where it may write. */
@@ -150,6 +197,9 @@ public final class Update {
         if (kept) {
             ctx.keep(work);
         }
+        if (ctx.hotfixOf != null && !ctx.verifyOnly && !ctx.report.failed() && protocol != null) {
+            recordHotfix(distribution.version());
+        }
         if (ctx.captureOnly != null && !ctx.report.failed() && !Files.isRegularFile(ctx.captureOnly.resolve("spec/capture.json"))) {
             // A recapture leg is its spec capture above all: without it there is nothing to stage
             ctx.report.check(Report.Status.FAIL, "Capture only", "no spec capture in " + ctx.captureOnly);
@@ -175,10 +225,42 @@ public final class Update {
         }
         if (ctx.against != null) {
             System.out.println(ctx.report.failed() ? "FAILED" : changed() ? "DIFFERS FROM " + ctx.against + (kept ? " (kept)" : "") : "IDENTICAL TO " + ctx.against);
+            if (ctx.hotfixOf != null && !ctx.report.failed() && !ctx.verifyOnly) {
+                // An update: a hotfix that sends other data leaves a decision, like an update does
+                return exitCode(ctx.report, false);
+            }
             return ctx.report.failed() || (ctx.verifyOnly && changed()) ? 1 : 0;
         }
         System.out.println(ctx.report.failed() ? "FAILED" : ctx.report.differs() ? (ctx.verifyOnly ? "DIFFERENCES (verify failed)" : "UPDATED") : "IDENTICAL");
         return exitCode(ctx.report, ctx.verifyOnly);
+    }
+
+    /**
+     * Records the outcome of an update that ran as a history check ({@link UpdateContext#hotfixOf}) in
+     * {@code data/bds/builds.json} and the build table, as {@code builds check} would: identical to the import build (the
+     * library then lists the build as verified for its data version), or kept with its captures as a gap.
+     */
+    private void recordHotfix(String build) throws IOException {
+        boolean differs = changed();
+        try {
+            UpdateContext.track(ctx.report, ctx.root, List.of(ctx.bdsData.resolve(BuildHistory.RECORD), ctx.bdsData.resolve(BuildTable.TABLE),
+                ctx.resources.resolve(BuildTable.RESOURCE)), "build record", () -> {
+                    BuildHistory.recordHotfix(ctx.root, ctx.options.bds().cache(), build, ctx.against,
+                        new BuildHistory.Outcome(protocol, false, differs, notCompared()), BuildHistory.FROM_LINKS_API);
+                    return BuildTable.run(ctx.root, false);
+                });
+        } catch (Exception e) {
+            ctx.report.fail("Build record", e);
+            return;
+        }
+        ctx.report.check(Report.Status.INFO, "Build record", differs
+            ? "kept with its captures: it sends other data than " + ctx.against + ", the build its data version was imported from"
+            : "recorded identical to " + ctx.against + ", the build its data version was imported from: verified to send its data");
+        if (differs) {
+            ctx.report.decision("BDS " + build + " speaks the protocol of " + ctx.against + " but sends other data (the changes above): "
+                + "it is a gap of the bundled data version (see data/bds/builds.md). Give it a data version of its own, or re-import "
+                + "the version from it (`import network`, docs/updating.md)");
+        }
     }
 
     /**
@@ -241,6 +323,7 @@ public final class Update {
             Files.writeString(work.resolve("bds-dump.json"), json[1]);
             runs.dumpLog = dumpLog;
             runs.dumpJson = BdsDump.canonicalJson(json[1]);
+            runs.educationOnly = ScriptApiDump.educationOnly(dumpLog, "PALETTER");
             ctx.report.check(dump.errors().isEmpty() ? Report.Status.PASS : Report.Status.FAIL, "Script API dump",
                 "BDS reports " + json[0] + "; " + dump.items().size() + " items, " + dump.blockDefaults().size() + " blocks, "
                     + dump.itemTags().size() + " item tags" + (dump.errors().isEmpty() ? "" : "; addon errors: " + dump.errors()));

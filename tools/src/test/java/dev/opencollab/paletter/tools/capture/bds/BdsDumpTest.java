@@ -13,7 +13,9 @@ import java.util.List;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class BdsDumpTest {
     private static final String JSON = """
@@ -131,5 +133,18 @@ class BdsDumpTest {
             lines.add("[2026-11-07 02:00:01:000 WARN] [Scripting] PALETTER " + i + "/" + total + " " + slice);
         }
         return lines;
+    }
+
+    @Test
+    void aDumpWithoutSomeItemsKeepsEverythingElse() throws java.io.IOException {
+        BdsDump dump = BdsDump.read(java.nio.file.Path.of(System.getProperty("paletter.root", "..")).resolve("data/bds/1.26.63.1/dump.json.gz"));
+        assertTrue(dump.itemVariants().containsKey("minecraft:arrow"));
+        BdsDump without = dump.withoutItems(List.of("minecraft:arrow", "minecraft:not_an_item"));
+        assertFalse(without.items().containsKey("minecraft:arrow"));
+        assertFalse(without.itemVariants().containsKey("minecraft:arrow"));
+        assertEquals(dump.items().size() - 1, without.items().size());
+        assertEquals(dump.blockStates(), without.blockStates());
+        assertEquals(dump.itemTags(), without.itemTags());
+        assertEquals(dump, dump.withoutItems(List.of()));
     }
 }

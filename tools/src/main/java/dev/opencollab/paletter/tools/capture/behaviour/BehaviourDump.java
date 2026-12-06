@@ -40,7 +40,7 @@ import java.util.zip.GZIPOutputStream;
  */
 public final class BehaviourDump {
     public static final String FILE = "behaviour-dump.json.gz";
-    static final String MARKER = "BEHAVIOUR";
+    public static final String MARKER = "BEHAVIOUR";
     /** The directory of the add-on in the {@code behavior_packs} of the server it ran on. */
     public static final String PACK = "paletter_behaviour_dump";
 
@@ -135,6 +135,50 @@ public final class BehaviourDump {
      */
     public static boolean sameContent(JsonObject a, JsonObject b) {
         return withoutBuild(a).equals(withoutBuild(b));
+    }
+
+    /**
+     * Whether a committed dump says the same about BDS as one captured now, build to build: like {@link #sameContent}, and
+     * without what changes from run to run on the same build. That is the {@code world} section (what depends on the world
+     * the dump ran in: light levels, map colours, waterlogging, its own placement record) and the state a placed block turned
+     * into ({@code changedOnPlacement} keeps which states change; a growing plant turns into a random age). When the
+     * committed dump predates the Education Edition dump ({@code ScriptApiDump#predatesEducation}), the items only that dump
+     * lists are left out of the captured one.
+     *
+     * @param educationOnly the items only the captured run's Education Edition dump listed
+     */
+    public static boolean sameData(JsonObject committed, JsonObject captured, java.util.Set<String> educationOnly) {
+        JsonObject before = comparable(committed);
+        JsonObject now = comparable(captured);
+        if (predatesEducation(committed, educationOnly) && now.has("items")) {
+            educationOnly.forEach(now.getAsJsonObject("items")::remove);
+        }
+        return before.equals(now);
+    }
+
+    /** Whether the committed dump lists none of the items only the Education Edition dump lists. */
+    public static boolean predatesEducation(JsonObject committed, java.util.Set<String> educationOnly) {
+        return committed.has("items") && ScriptApiDump.predatesEducation(
+            committed.getAsJsonObject("items").keySet(), educationOnly);
+    }
+
+    private static JsonObject comparable(JsonObject dump) {
+        JsonObject copy = withoutBuild(dump);
+        copy.remove("world");
+        if (copy.has("changedOnPlacement")) {
+            JsonArray states = new JsonArray();
+            for (JsonElement entry : copy.getAsJsonArray("changedOnPlacement")) {
+                // [runtime id, identifier, the state it turned into]: the first two
+                JsonArray kept = new JsonArray();
+                JsonArray full = entry.getAsJsonArray();
+                for (int i = 0; i < Math.min(2, full.size()); i++) {
+                    kept.add(full.get(i));
+                }
+                states.add(kept);
+            }
+            copy.add("changedOnPlacement", states);
+        }
+        return copy;
     }
 
     private static JsonObject withoutBuild(JsonObject dump) {

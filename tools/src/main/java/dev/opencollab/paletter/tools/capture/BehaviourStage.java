@@ -13,6 +13,7 @@ import dev.opencollab.paletter.internal.data.VanillaData;
 import dev.opencollab.paletter.tools.acquire.BuildNumber;
 import dev.opencollab.paletter.tools.acquire.BdsDistribution;
 import dev.opencollab.paletter.tools.acquire.BdsServer;
+import dev.opencollab.paletter.tools.capture.bds.ScriptApiDump;
 import dev.opencollab.paletter.tools.capture.bds.ScriptModules;
 import dev.opencollab.paletter.tools.capture.behaviour.BehaviourDump;
 import dev.opencollab.paletter.tools.capture.behaviour.BehaviourProbe;
@@ -132,8 +133,15 @@ public final class BehaviourStage {
         BehaviourDump.Rendered rendered = BehaviourDump.render(log);
         requireBuild(build, ctx.preview, rendered.version());
         JsonObject captured = BehaviourDump.read(rendered.gzip());
+        java.util.Set<String> educationOnly = ScriptApiDump.educationOnly(log, BehaviourDump.MARKER);
         compareAndStage(build, "Behaviour dump", DUMP, rendered.summary(),
-            committed -> BehaviourDump.sameContent(BehaviourDump.read(committed), captured), rendered.gzip());
+            committed -> BehaviourDump.sameData(BehaviourDump.read(committed), captured, educationOnly), rendered.gzip());
+        String from = ctx.against != null ? ctx.against : UpdateContext.baseline(build, ctx.committedBuilds(DUMP));
+        Path baseline = from == null ? null : ctx.bdsData.resolve(from).resolve(DUMP);
+        if (baseline != null && !from.equals(build) && Files.exists(baseline) && BehaviourDump.predatesEducation(BehaviourDump.read(baseline), educationOnly)) {
+            ctx.report.notCompared.add("Behaviour dump: the " + educationOnly.size() + " Education Edition items (" + from
+                + "'s dump predates the Education Edition dump)");
+        }
     }
 
     private void probe(String build, Path server, Path work) throws Exception {

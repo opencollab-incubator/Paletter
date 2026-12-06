@@ -51,6 +51,8 @@ When it reports decisions or FAILs:
   difference), or without `--verify-only` to write. `--keep-server` keeps the BDS run.
 - A decision is work for you (new constant names, a linked field, a gap); a FAIL stops the import. Fix the model or code,
   never edit `data/bds/<build>` by hand.
+- A hotfix of the build a data version was imported from (same protocol, newer) is checked against that build by `update`
+  itself and only recorded in `builds.json` when it sends the same data; when it differs, it is kept as a gap.
 - Hotfix builds between two `update` builds: `builds list --from <build>`, then `builds check --from <build> --limit 1`. A
   kept build with data its data version lacks is a gap and needs a data version of its own (an `import`).
 - Manual after an import: the state order of new blocks, re-importing a protocol whose network data changed in a hotfix, a

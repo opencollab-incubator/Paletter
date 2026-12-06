@@ -725,6 +725,36 @@ public final class BuildHistory {
         throw new IllegalStateException(step.kind().toString());
     }
 
+    /**
+     * Records what a release {@code update} that ran as a history check found ({@code UpdateContext#hotfixOf}), as
+     * {@link #check} records a checked build ({@link Kind#CHECK}): identical to the build it was checked against, or kept
+     * by a history check (with the checksums of its cached zips) when it differs. Writes the record; the caller writes
+     * the build table.
+     *
+     * @param source where the build number came from ({@link #FROM_LINKS_API} for {@code update})
+     */
+    public static void recordHotfix(Path root, Path cache, String build, String against, Outcome outcome, String source)
+        throws IOException, InterruptedException {
+        Map<String, Entry> record = read(root);
+        Map<String, Integer> captured = capturedReleases(root);
+        apply(record, captured, new Step(BuildNumber.require(build), Kind.CHECK, BuildNumber.require(against)), outcome, source);
+        if (record.get(build).kept()) {
+            record.put(build, record.get(build).withZips(zips(cache, build, Map.of())));
+        }
+        write(root, record, listOfRecord(root));
+    }
+
+    /** The list commit the record names, so a write that did not read the list keeps it (null when it names none). */
+    static BuildList listOfRecord(Path root) throws IOException {
+        Path file = root.resolve(Layout.BDS).resolve(RECORD);
+        if (!Files.exists(file)) {
+            return null;
+        }
+        JsonObject json = JsonParser.parseString(Files.readString(file)).getAsJsonObject();
+        return json.has("listCommit") && json.has("listDate")
+            ? new BuildList(json.get("listCommit").getAsString(), json.get("listDate").getAsString(), null, List.of(), List.of()) : null;
+    }
+
     /** The runner of {@link #check}: {@link Update} of a release build with {@code run}'s server ({@code port}, {@code timeout}, {@code cache}). */
     public static Runner updates(Path root, BdsRun run) {
         return (build, against, verifyOnly) -> {

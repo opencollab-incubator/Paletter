@@ -61,6 +61,12 @@ small synthetic fixtures; two golden files remain (`./gradlew :tools:test -Pupda
 Options: `--version`, `--channel preview`, `--keep-server`, `--cache DIR` (default `$PALETTER_BDS_CACHE`), `--report`,
 `--experiments a,b`. A run downloads BDS and:
 
+0. For a release build without captures, starts it once to read its protocol. A build that speaks the protocol of the
+   build a data version was imported from, and is newer, is a **hotfix** of it: the run is a history check against that
+   build (`update --against`, [Every release build](#every-release-build)) and records the outcome in `builds.json`,
+   identical (verified, listed in `builds.txt`) or kept as a gap. It never re-imports the version or becomes its import
+   build: that build holds evidence the tests pin.
+
 1. Runs BDS's documentation generator (schema, script modules, potion effects) and the Script API dump
    (`data/addons/dump`), including the item variant names (`data/model/variant_names.txt`).
 2. Captures a vanilla world with the headless client, hashed and with sequential ids; every creative block id is checked
@@ -83,7 +89,10 @@ re-importing a protocol whose network data changed in a hotfix, the state order 
 
 `update` captures one build; `builds check` checks the hotfixes in between, oldest first, each with
 `update --against <kept build>`. A build identical to the kept one is only recorded in `builds.json`; one that differs is
-**kept** with its captures. Checks that only work against a bundled version are listed as "Not compared". A kept build
+**kept** with its captures. `update` itself does the same for a hotfix of an import build (step 0 above). Dumps captured
+before the Script API and behaviour dumps ran once more with Education Edition content on list none of the items only
+that run lists; they are compared without those items (listed under "Not compared"). The behaviour dump is compared
+without its `world` section and without the state a placed block turned into (random growth ages). Checks that only work against a bundled version are listed as "Not compared". A kept build
 with data its data version lacks is a **gap**: it needs a data version of its own (an `import network`, by hand).
 `builds table` writes [data/bds/builds.md](../data/bds/builds.md) and the library's `builds.txt`; `checkBuilds` fails
 when they are stale. Build numbers are parsed only by `BuildNumber`. `builds.json` keeps the sha256 of each kept build's
