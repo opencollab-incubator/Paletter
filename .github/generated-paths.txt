@@ -8,7 +8,8 @@ paletter/src/main/resources/paletter/experiments.txt
 paletter/src/main/resources/paletter/versions.txt
 paletter-recipes/src/main/resources/paletter
 data/bds
-data/behaviour
+data/behaviour/captures.nbt
+data/behaviour/REPORT.md
 data/model/api-history.json
 data/model/bds-feedback.json
 data/model/constants-history.json
