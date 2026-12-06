@@ -1,5 +1,6 @@
 package dev.opencollab.paletter.tools.cli;
 
+import dev.opencollab.paletter.tools.capture.AddonRecord;
 import dev.opencollab.paletter.tools.Console;
 import dev.opencollab.paletter.tools.Layout;
 import dev.opencollab.paletter.tools.Stale;
@@ -227,10 +228,12 @@ final class BdsCommands {
         @Override
         public Integer call() throws Exception {
             String build = bds.requireVersion();
+            java.time.Instant started = java.time.Instant.now();
             BdsRun run = bds.run(19297, 600, false);
             Path log = run.cache().resolve("runs").resolve("script-dump-" + build + ".log");
             run.distribution().onServer(run.cache(), root(), server -> ScriptApiDump.run(root(), server, log, run.timeout(), run.port()));
             System.out.println("Wrote " + ScriptApiDump.write(root(), log, build, BuildNumber.parse(build).dataVersion()));
+            AddonRecord.recordWritten(root(), build, started);
             return 0;
         }
     }
@@ -279,6 +282,7 @@ final class BdsCommands {
         @Override
         public Integer call() throws Exception {
             Path console = fromLog;
+            java.time.Instant started = java.time.Instant.now();
             if (console == null) {
                 String build = bds.requireVersion();
                 BdsRun run = bds.run(19290, 900, false);
@@ -286,6 +290,10 @@ final class BdsCommands {
                 dev.opencollab.paletter.tools.capture.behaviour.BehaviourProbe.run(root(), build, run.preview(), server, run.cache(), run.port(), run.timeout(), console);
             }
             dev.opencollab.paletter.tools.capture.behaviour.BehaviourProbe.write(root(), console);
+            if (fromLog == null) {
+                // A log of an earlier run says nothing of the add-on it ran: its capture stays without a record
+                AddonRecord.recordWritten(root(), bds.requireVersion(), started);
+            }
             return 0;
         }
     }
@@ -303,6 +311,7 @@ final class BdsCommands {
         @Override
         public Integer call() throws Exception {
             Path console = fromLog;
+            java.time.Instant started = java.time.Instant.now();
             if (console == null) {
                 String build = bds.requireVersion();
                 BdsRun run = bds.run(19294, 1800, false);
@@ -312,6 +321,9 @@ final class BdsCommands {
                     server, run.cache(), run.port(), run.timeout(), console);
             }
             dev.opencollab.paletter.tools.capture.behaviour.BehaviourDump.write(root(), console);
+            if (fromLog == null) {
+                AddonRecord.recordWritten(root(), bds.requireVersion(), started);
+            }
             return 0;
         }
     }

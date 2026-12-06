@@ -86,7 +86,7 @@ public final class BehaviourProbe {
     }
 
     /** The block files of the pack (pack path to content) with the {@link #blockFormat format version} of the build. */
-    static Map<String, String> blockFiles(Path root, String bdsVersion) throws IOException {
+    public static Map<String, String> blockFiles(Path root, String bdsVersion) throws IOException {
         String format = blockFormat(root, bdsVersion);
         Path blocks = root.resolve(Layout.PROBE_ADDON).resolve("blocks");
         Map<String, String> files = new LinkedHashMap<>();

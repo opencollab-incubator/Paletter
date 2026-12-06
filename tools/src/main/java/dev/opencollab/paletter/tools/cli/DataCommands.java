@@ -214,7 +214,11 @@ final class DataCommands {
 
             @Override
             public Integer call() throws Exception {
+                java.time.Instant started = java.time.Instant.now();
                 dev.opencollab.paletter.tools.capture.shape.ShapeProbe.run(root(), bds.run(19310, 300, keepServer));
+                if (bds.version() != null) {
+                    dev.opencollab.paletter.tools.capture.AddonRecord.recordWritten(root(), bds.version(), started);
+                }
                 return 0;
             }
         }

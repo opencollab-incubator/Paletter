@@ -3,6 +3,7 @@ package dev.opencollab.paletter.tools.pipeline;
 import dev.opencollab.paletter.tools.acquire.BuildHistory;
 import dev.opencollab.paletter.tools.acquire.BuildTable;
 import dev.opencollab.paletter.tools.Versions;
+import dev.opencollab.paletter.tools.capture.AddonRecord;
 import dev.opencollab.paletter.tools.capture.BehaviourStage;
 import dev.opencollab.paletter.tools.capture.CaptureStage;
 import dev.opencollab.paletter.tools.capture.ProtocolProbe;
@@ -48,6 +49,8 @@ public final class Update {
     /** The build this run captures ({@link #begin}). */
     private BdsDistribution distribution;
     private Integer protocol;
+    /** When the run started: the captures written since are its own ({@link AddonRecord#written}). */
+    private java.time.Instant started;
 
     /** The report of an update, in {@code data/bds/<build>/}. */
     public static final String REPORT = "update-report.md";
@@ -94,6 +97,7 @@ public final class Update {
 
     /** @return the process exit code */
     public int run() throws Exception {
+        started = java.time.Instant.now();
         Path cache = ctx.options.bds().cache();
         BdsDistribution distribution = ctx.options.bds().distribution();
         Exception probe = null;
@@ -200,6 +204,7 @@ public final class Update {
         if (ctx.hotfixOf != null && !ctx.verifyOnly && !ctx.report.failed() && protocol != null) {
             recordHotfix(distribution.version());
         }
+        addons(kept);
         if (ctx.captureOnly != null && !ctx.report.failed() && !Files.isRegularFile(ctx.captureOnly.resolve("spec/capture.json"))) {
             // A recapture leg is its spec capture above all: without it there is nothing to stage
             ctx.report.check(Report.Status.FAIL, "Capture only", "no spec capture in " + ctx.captureOnly);
@@ -233,6 +238,32 @@ public final class Update {
         }
         System.out.println(ctx.report.failed() ? "FAILED" : ctx.report.differs() ? (ctx.verifyOnly ? "DIFFERENCES (verify failed)" : "UPDATED") : "IDENTICAL");
         return exitCode(ctx.report, ctx.verifyOnly);
+    }
+
+    /**
+     * Records the add-on of the captures this run wrote ({@link AddonRecord}), where they went, and adds a row for every build
+     * whose captures today's tools would make with another add-on.
+     */
+    private void addons(boolean kept) {
+        try {
+            Path directory = ctx.captureOnly != null ? (kept ? ctx.captureOnly : null)
+                : ctx.against != null ? (kept ? ctx.buildDirectory : null)
+                : ctx.verifyOnly ? null : ctx.buildDirectory;
+            if (directory != null && Files.isDirectory(directory)) {
+                java.util.Set<Path> staged = new java.util.HashSet<>();
+                // A recapture leg stages into the build's directory and writes into its own
+                ctx.staged.forEach(path -> staged.add(path.startsWith(ctx.buildDirectory)
+                    ? directory.resolve(ctx.buildDirectory.relativize(path).toString()) : path));
+                AddonRecord.record(ctx.root, directory, distribution.version(), AddonRecord.written(directory, started, staged));
+            }
+            if (ctx.captureOnly == null) {
+                for (AddonRecord.Stale stale : AddonRecord.stale(ctx.root)) {
+                    ctx.report.check(Report.Status.INFO, "Add-on of " + stale.build(), stale.reason());
+                }
+            }
+        } catch (Exception e) {
+            ctx.report.check(Report.Status.INFO, "Add-on record", "not written: " + e);
+        }
     }
 
     /**

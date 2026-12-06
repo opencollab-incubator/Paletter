@@ -81,6 +81,8 @@ public final class UpdateContext {
 
     /** In a history check: what this run would write into {@code data/bds/<build>}, written only when it differs. */
     private final Map<Path, byte[]> pending = new LinkedHashMap<>();
+    /** Every file this run staged, written or not (a capture that came out the same is not written again): which captures it made. */
+    public final Set<Path> staged = new java.util.HashSet<>();
     /** The build this run captures ({@link Update#begin}); set with the report. */
     public Path buildDirectory;
     public Report report;
@@ -137,6 +139,7 @@ public final class UpdateContext {
     }
 
     public void stage(Path target, byte[] content, String what) throws IOException {
+        staged.add(target.toAbsolutePath().normalize());
         if (captureOnly != null) {
             // Only what belongs to the captures of this build; the rest is derived data that the gathering job regenerates
             Path normalized = target.toAbsolutePath().normalize();

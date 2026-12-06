@@ -1,5 +1,6 @@
 package dev.opencollab.paletter.tools.cli;
 
+import dev.opencollab.paletter.tools.capture.AddonRecord;
 import dev.opencollab.paletter.tools.acquire.BdsDistribution;
 import dev.opencollab.paletter.tools.acquire.BdsRun;
 import dev.opencollab.paletter.tools.acquire.BuildHistory;
@@ -89,8 +90,13 @@ final class UpdateCommands {
         public Integer call() throws Exception {
             SpecCaptureOptions.Mode mode = capture.probeKeys ? SpecCaptureOptions.Mode.KEYS : capture.formatSweep ? SpecCaptureOptions.Mode.FORMAT_SWEEP
                 : capture.gating ? SpecCaptureOptions.Mode.GATING : SpecCaptureOptions.Mode.SPEC;
-            return new SpecCapture(root(), new SpecCaptureOptions(bds.run(19270, 600, keepServer), mode, out, vanillaPack, toggles(experiments),
+            java.time.Instant started = java.time.Instant.now();
+            int code = new SpecCapture(root(), new SpecCaptureOptions(bds.run(19270, 600, keepServer), mode, out, vanillaPack, toggles(experiments),
                 protocol, false, false, false)).run();
+            if (code == 0 && out == null && bds.version() != null) {
+                AddonRecord.recordWritten(root(), bds.version(), started);
+            }
+            return code;
         }
 
         /** Instead of the spec, at most one of: */
@@ -121,6 +127,11 @@ final class UpdateCommands {
             List<String> toggles = toggles(experiments);
             CreativeProbe.run(root(), new CreativeProbe.Options(bds.run(19290, 300, true), addon, out, starts, protocol, dataVersion,
                 toggles == null ? List.of() : toggles));
+            Path build = BdsDistribution.inside(root().resolve(dev.opencollab.paletter.tools.Layout.BDS), bds.requireVersion());
+            AddonRecord.Kind kind = AddonRecord.ofOutput(build, out);
+            if (kind != null) {
+                AddonRecord.record(root(), build, kind, addon);
+            }
             return 0;
         }
     }
