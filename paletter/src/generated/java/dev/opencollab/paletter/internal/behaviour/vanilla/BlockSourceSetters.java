@@ -498,34 +498,34 @@ public final class BlockSourceSetters {
     }
 
     /**
-     * {@link BlockBehaviour#TINT_METHOD}: one value for every state
+     * {@link BlockBehaviour#MAP_COLOR_TINT_METHOD}: one value for every state
      */
-    public BlockSourceSetters tintMethod(Capture value) {
-        values[VanillaVersion.index(BlockBehaviour.TINT_METHOD)] = value;
+    public BlockSourceSetters mapColorTintMethod(Capture value) {
+        values[VanillaVersion.index(BlockBehaviour.MAP_COLOR_TINT_METHOD)] = value;
         return this;
     }
 
     /**
-     * {@link BlockBehaviour#TINT_METHOD}: a value per value of one property, {@code pairs} a property value, then its value, and so on
+     * {@link BlockBehaviour#MAP_COLOR_TINT_METHOD}: a value per value of one property, {@code pairs} a property value, then its value, and so on
      */
-    public BlockSourceSetters tintMethod(String property, Object... pairs) {
-        values[VanillaVersion.index(BlockBehaviour.TINT_METHOD)] = Cell.map(property, pairs);
+    public BlockSourceSetters mapColorTintMethod(String property, Object... pairs) {
+        values[VanillaVersion.index(BlockBehaviour.MAP_COLOR_TINT_METHOD)] = Cell.map(property, pairs);
         return this;
     }
 
     /**
-     * {@link BlockBehaviour#TINT_METHOD}: a value per state
+     * {@link BlockBehaviour#MAP_COLOR_TINT_METHOD}: a value per state
      */
-    public BlockSourceSetters tintMethod(Cell cell) {
-        values[VanillaVersion.index(BlockBehaviour.TINT_METHOD)] = cell;
+    public BlockSourceSetters mapColorTintMethod(Cell cell) {
+        values[VanillaVersion.index(BlockBehaviour.MAP_COLOR_TINT_METHOD)] = cell;
         return this;
     }
 
     /**
-     * {@link BlockBehaviour#TINT_METHOD}: the version's default capture (of the defaults: none)
+     * {@link BlockBehaviour#MAP_COLOR_TINT_METHOD}: the version's default capture (of the defaults: none)
      */
-    public BlockSourceSetters tintMethodDefault() {
-        values[VanillaVersion.index(BlockBehaviour.TINT_METHOD)] = null;
+    public BlockSourceSetters mapColorTintMethodDefault() {
+        values[VanillaVersion.index(BlockBehaviour.MAP_COLOR_TINT_METHOD)] = null;
         return this;
     }
 
@@ -722,34 +722,34 @@ public final class BlockSourceSetters {
     }
 
     /**
-     * {@link BlockBehaviour#STICKY_TYPE}: one value for every state
+     * {@link BlockBehaviour#MOVABLE_STICKY}: one value for every state
      */
-    public BlockSourceSetters stickyType(Capture value) {
-        values[VanillaVersion.index(BlockBehaviour.STICKY_TYPE)] = value;
+    public BlockSourceSetters movableSticky(Capture value) {
+        values[VanillaVersion.index(BlockBehaviour.MOVABLE_STICKY)] = value;
         return this;
     }
 
     /**
-     * {@link BlockBehaviour#STICKY_TYPE}: a value per value of one property, {@code pairs} a property value, then its value, and so on
+     * {@link BlockBehaviour#MOVABLE_STICKY}: a value per value of one property, {@code pairs} a property value, then its value, and so on
      */
-    public BlockSourceSetters stickyType(String property, Object... pairs) {
-        values[VanillaVersion.index(BlockBehaviour.STICKY_TYPE)] = Cell.map(property, pairs);
+    public BlockSourceSetters movableSticky(String property, Object... pairs) {
+        values[VanillaVersion.index(BlockBehaviour.MOVABLE_STICKY)] = Cell.map(property, pairs);
         return this;
     }
 
     /**
-     * {@link BlockBehaviour#STICKY_TYPE}: a value per state
+     * {@link BlockBehaviour#MOVABLE_STICKY}: a value per state
      */
-    public BlockSourceSetters stickyType(Cell cell) {
-        values[VanillaVersion.index(BlockBehaviour.STICKY_TYPE)] = cell;
+    public BlockSourceSetters movableSticky(Cell cell) {
+        values[VanillaVersion.index(BlockBehaviour.MOVABLE_STICKY)] = cell;
         return this;
     }
 
     /**
-     * {@link BlockBehaviour#STICKY_TYPE}: the version's default capture (of the defaults: none)
+     * {@link BlockBehaviour#MOVABLE_STICKY}: the version's default capture (of the defaults: none)
      */
-    public BlockSourceSetters stickyTypeDefault() {
-        values[VanillaVersion.index(BlockBehaviour.STICKY_TYPE)] = null;
+    public BlockSourceSetters movableStickyDefault() {
+        values[VanillaVersion.index(BlockBehaviour.MOVABLE_STICKY)] = null;
         return this;
     }
 

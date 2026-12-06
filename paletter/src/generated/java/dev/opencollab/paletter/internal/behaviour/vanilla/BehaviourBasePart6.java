@@ -15,6 +15,78 @@ final class BehaviourBasePart6 {
     }
 
     static void part40(Changes v) {
+        v.block("minecraft:waxed_oxidized_lightning_rod", "facing_direction=0..5,powered_bit=false|true")
+                .destroyTime(3.0f)
+                .collisionShape("facing_direction", 0, BOX_6_0_6_10_16_10, 1, BOX_6_0_6_10_16_10,
+                        2, BOX_6_6_0_10_10_16, 3, BOX_6_6_0_10_10_16, 4, BOX_0_6_6_16_10_10,
+                        5, BOX_0_6_6_16_10_10)
+                .outlineShape("facing_direction", 0, BOX_6_0_6_10_16_10, 1, BOX_6_0_6_10_16_10,
+                        2, BOX_6_6_0_10_10_16, 3, BOX_6_6_0_10_10_16, 4, BOX_0_6_6_16_10_10,
+                        5, BOX_0_6_6_16_10_10)
+                .canContainLiquid(true)
+                .requiresCorrectTool(true)
+                .mapColor(0xD87F33FF)
+                .translucency(0.8f);
+        v.block("minecraft:waxed_weathered_chiseled_copper", "")
+                .destroyTime(3.0f)
+                .solid(true)
+                .lightDampening(15)
+                .requiresCorrectTool(true)
+                .mapColor(0x3A8E8CFF);
+        v.block("minecraft:waxed_weathered_copper", "")
+                .destroyTime(3.0f)
+                .solid(true)
+                .lightDampening(15)
+                .requiresCorrectTool(true)
+                .mapColor(0x3A8E8CFF);
+        v.block("minecraft:waxed_weathered_copper_bars", "")
+                .destroyTime(5.0f)
+                .collisionShape(BOX_7_0_7_9_16_9)
+                .outlineShape(BOX_7_0_7_9_16_9)
+                .canContainLiquid(true)
+                .requiresCorrectTool(true)
+                .translucency(0.8f);
+        v.block("minecraft:waxed_weathered_copper_bulb", "lit=false|true,powered_bit=false|true")
+                .destroyTime(3.0f)
+                .solid(true)
+                .lightEmission("lit", false, 0, true, 8)
+                .lightDampening(15)
+                .requiresCorrectTool(true)
+                .mapColor(0x3A8E8CFF);
+        v.block("minecraft:waxed_weathered_copper_chain", "pillar_axis='x'|'y'|'z'")
+                .destroyTime(5.0f)
+                .collisionShape("pillar_axis", "x", SHAPE_COPPER_CHAIN_COLLISION_SHAPE,
+                        "y", SHAPE_COPPER_CHAIN_COLLISION_SHAPE_2,
+                        "z", SHAPE_COPPER_CHAIN_COLLISION_SHAPE_3)
+                .outlineShape("pillar_axis", "x", SHAPE_COPPER_CHAIN_COLLISION_SHAPE,
+                        "y", SHAPE_COPPER_CHAIN_COLLISION_SHAPE_2,
+                        "z", SHAPE_COPPER_CHAIN_COLLISION_SHAPE_3)
+                .canContainLiquid(true)
+                .requiresCorrectTool(true)
+                .translucency(0.8f);
+        v.block("minecraft:waxed_weathered_copper_chest", "minecraft:cardinal_direction='east'|'north'|'south'|'west'")
+                .destroyTime(3.0f)
+                .collisionShape(SHAPE_CHEST_COLLISION_SHAPE)
+                .outlineShape(SHAPE_CHEST_COLLISION_SHAPE)
+                .canContainLiquid(true)
+                .requiresCorrectTool(true)
+                .mapColor(0x3A8E8CFF)
+                .translucency(0.5f);
+        v.block("minecraft:waxed_weathered_copper_door", "door_hinge_bit=false|true,minecraft:cardinal_direction='east'|'north'|'south'|'west',open_bit=false|true,upper_block_bit=false|true")
+                .destroyTime(3.0f)
+                .collisionShape(TABLE_DOOR_HINGE_BIT_CARDINAL_DIRECTION_OPEN_BIT_C89710)
+                .outlineShape(TABLE_DOOR_HINGE_BIT_CARDINAL_DIRECTION_OPEN_BIT_C4BD10)
+                .canContainLiquid(true)
+                .mapColor(0x3A8E8CFF)
+                .translucency(0.8f)
+                .movementType("Popped");
+        v.block("minecraft:waxed_weathered_copper_golem_statue", "minecraft:cardinal_direction='east'|'north'|'south'|'west'")
+                .destroyTime(3.0f)
+                .collisionShape(BOX_3_0_3_13_14_13)
+                .outlineShape(BOX_3_0_3_13_14_13)
+                .canContainLiquid(true)
+                .mapColor(0x3A8E8CFF)
+                .movementType("Popped");
         v.block("minecraft:waxed_weathered_copper_grate", "")
                 .destroyTime(3.0f)
                 .canContainLiquid(true)
@@ -191,6 +263,9 @@ final class BehaviourBasePart6 {
                 .lightDampening(15)
                 .requiresCorrectTool(true)
                 .mapColor(0x3A8E8CFF);
+    }
+
+    static void part41(Changes v) {
         v.block("minecraft:weathered_lightning_rod", "facing_direction=0..5,powered_bit=false|true")
                 .destroyTime(3.0f)
                 .collisionShape("facing_direction", 0, BOX_6_0_6_10_16_10, 1, BOX_6_0_6_10_16_10,
@@ -234,7 +309,7 @@ final class BehaviourBasePart6 {
                         14, "Popped", 15, "Popped", 16, "Popped", 17, "Popped", 18, "Popped",
                         19, "Popped", 20, "Popped", 21, "Popped", 22, "Popped", 23, "Popped",
                         24, "Popped", 25, "Popped")
-                .stickyType("weeping_vines_age", 0, null, 1, "None", 2, "None", 3, "None",
+                .movableSticky("weeping_vines_age", 0, null, 1, "None", 2, "None", 3, "None",
                         4, "None", 5, "None", 6, "None", 7, "None", 8, "None", 9, "None",
                         10, "None", 11, "None", 12, "None", 13, "None", 14, "None", 15, "None",
                         16, "None", 17, "None", 18, "None", 19, "None", 20, "None", 21, "None",
@@ -259,9 +334,6 @@ final class BehaviourBasePart6 {
                 .solid(true)
                 .lightDampening(15)
                 .mapColor(0xE5E533FF);
-    }
-
-    static void part41(Changes v) {
         v.block("minecraft:wheat", "growth=0..7")
                 .explosionResistance(0.0f)
                 .collisionShape(BlockShape.EMPTY)
@@ -444,6 +516,9 @@ final class BehaviourBasePart6 {
                 .mapColor(0x8F7748FF)
                 .translucency(0.8f)
                 .movementType("Popped");
+    }
+
+    static void part42(Changes v) {
         v.block("minecraft:wooden_pressure_plate", "redstone_signal=0..15")
                 .destroyTime(0.5f)
                 .explosionResistance(0.5f)
@@ -561,9 +636,6 @@ final class BehaviourBasePart6 {
                 .flameOdds(30)
                 .burnOdds(60)
                 .translucency(0.8f);
-    }
-
-    static void part42(Changes v) {
         v.block("minecraft:zombie_head", "facing_direction=0..5")
                 .destroyTime(1.0f)
                 .explosionResistance(1.0f)
@@ -580,7 +652,7 @@ final class BehaviourBasePart6 {
                 .movementType("Popped")
                 .accumulatesSnow(false)
                 .obstructsRain(false);
-        v.everyItem().maxStackSize(64).maxDamage(0).weight(1);
+        v.everyItem().maxStackSize(64).maxDurability(0).weight(1);
         v.item("minecraft:acacia_boat").maxStackSize(1).weight(64);
         v.item("minecraft:acacia_button");
         v.item("minecraft:acacia_chest_boat").maxStackSize(1).weight(64);
@@ -614,9 +686,9 @@ final class BehaviourBasePart6 {
         v.item("minecraft:angler_pottery_sherd");
         v.item("minecraft:anvil");
         v.item("minecraft:apple")
-                .nutrition(4)
-                .saturationModifier(0.3f)
-                .canAlwaysEat(false)
+                .foodNutrition(4)
+                .foodSaturationModifier(0.3f)
+                .foodCanAlwaysEat(false)
                 .compostChance(65);
         v.item("minecraft:archer_pottery_sherd");
         v.item("minecraft:armadillo_scute");
@@ -631,6 +703,9 @@ final class BehaviourBasePart6 {
         v.item("minecraft:azalea_leaves_flowered").compostChance(50);
         v.item("minecraft:azure_bluet").compostChance(65);
         v.item("minecraft:baked_potato").compostChance(85);
+    }
+
+    static void part43(Changes v) {
         v.item("minecraft:bamboo");
         v.item("minecraft:bamboo_block");
         v.item("minecraft:bamboo_button");
@@ -643,9 +718,6 @@ final class BehaviourBasePart6 {
         v.item("minecraft:bamboo_mosaic_slab");
         v.item("minecraft:bamboo_mosaic_stairs");
         v.item("minecraft:bamboo_planks");
-    }
-
-    static void part43(Changes v) {
         v.item("minecraft:bamboo_pressure_plate");
         v.item("minecraft:bamboo_raft").maxStackSize(1).weight(64);
         v.item("minecraft:bamboo_shelf");
@@ -694,6 +766,9 @@ final class BehaviourBasePart6 {
         v.item("minecraft:black_concrete");
         v.item("minecraft:black_concrete_powder");
         v.item("minecraft:black_dye");
+    }
+
+    static void part44(Changes v) {
         v.item("minecraft:black_glazed_terracotta");
         v.item("minecraft:black_harness").maxStackSize(1).weight(64);
         v.item("minecraft:black_shulker_box").maxStackSize(1).weight(64);
@@ -706,9 +781,6 @@ final class BehaviourBasePart6 {
         v.item("minecraft:blackstone_stairs");
         v.item("minecraft:blackstone_wall");
         v.item("minecraft:blade_pottery_sherd");
-    }
-
-    static void part44(Changes v) {
         v.item("minecraft:blast_furnace");
         v.item("minecraft:blaze_powder");
         v.item("minecraft:blaze_rod");
@@ -738,7 +810,7 @@ final class BehaviourBasePart6 {
         v.item("minecraft:bookshelf");
         v.item("minecraft:border_block");
         v.item("minecraft:bordure_indented_banner_pattern").maxStackSize(1).weight(64);
-        v.item("minecraft:bow").maxStackSize(1).maxDamage(384).weight(64);
+        v.item("minecraft:bow").maxStackSize(1).maxDurability(384).weight(64);
         v.item("minecraft:bowl");
         v.item("minecraft:brain_coral");
         v.item("minecraft:brain_coral_block");
@@ -757,6 +829,9 @@ final class BehaviourBasePart6 {
         v.item("minecraft:brown_candle");
         v.item("minecraft:brown_carpet");
         v.item("minecraft:brown_concrete");
+    }
+
+    static void part45(Changes v) {
         v.item("minecraft:brown_concrete_powder");
         v.item("minecraft:brown_dye");
         v.item("minecraft:brown_egg").maxStackSize(16).weight(4);
@@ -769,10 +844,7 @@ final class BehaviourBasePart6 {
         v.item("minecraft:brown_stained_glass_pane");
         v.item("minecraft:brown_terracotta");
         v.item("minecraft:brown_wool");
-    }
-
-    static void part45(Changes v) {
-        v.item("minecraft:brush").maxStackSize(1).maxDamage(64).weight(64);
+        v.item("minecraft:brush").maxStackSize(1).maxDurability(64).weight(64);
         v.item("minecraft:bubble_coral");
         v.item("minecraft:bubble_coral_block");
         v.item("minecraft:bubble_coral_fan");
@@ -791,17 +863,17 @@ final class BehaviourBasePart6 {
         v.item("minecraft:campfire");
         v.item("minecraft:candle");
         v.item("minecraft:carrot").compostChance(65);
-        v.item("minecraft:carrot_on_a_stick").maxStackSize(1).maxDamage(26).weight(64);
+        v.item("minecraft:carrot_on_a_stick").maxStackSize(1).maxDurability(26).weight(64);
         v.item("minecraft:cartography_table");
         v.item("minecraft:carved_pumpkin").compostChance(65);
         v.item("minecraft:cat_spawn_egg");
         v.item("minecraft:cauldron");
         v.item("minecraft:cave_spider_spawn_egg");
         v.item("minecraft:chain_command_block");
-        v.item("minecraft:chainmail_boots").maxStackSize(1).maxDamage(195).weight(64);
-        v.item("minecraft:chainmail_chestplate").maxStackSize(1).maxDamage(240).weight(64);
-        v.item("minecraft:chainmail_helmet").maxStackSize(1).maxDamage(165).weight(64);
-        v.item("minecraft:chainmail_leggings").maxStackSize(1).maxDamage(225).weight(64);
+        v.item("minecraft:chainmail_boots").maxStackSize(1).maxDurability(195).weight(64);
+        v.item("minecraft:chainmail_chestplate").maxStackSize(1).maxDurability(240).weight(64);
+        v.item("minecraft:chainmail_helmet").maxStackSize(1).maxDurability(165).weight(64);
+        v.item("minecraft:chainmail_leggings").maxStackSize(1).maxDurability(225).weight(64);
         v.item("minecraft:charcoal");
         v.item("minecraft:cherry_boat").maxStackSize(1).weight(64);
         v.item("minecraft:cherry_button");
@@ -820,6 +892,9 @@ final class BehaviourBasePart6 {
         v.item("minecraft:cherry_slab");
         v.item("minecraft:cherry_stairs");
         v.item("minecraft:cherry_trapdoor");
+    }
+
+    static void part46(Changes v) {
         v.item("minecraft:cherry_wood");
         v.item("minecraft:chest");
         v.item("minecraft:chest_minecart").maxStackSize(1).weight(64);
@@ -832,9 +907,6 @@ final class BehaviourBasePart6 {
         v.item("minecraft:chiseled_deepslate");
         v.item("minecraft:chiseled_nether_bricks");
         v.item("minecraft:chiseled_polished_blackstone");
-    }
-
-    static void part46(Changes v) {
         v.item("minecraft:chiseled_quartz_block");
         v.item("minecraft:chiseled_red_sandstone");
         v.item("minecraft:chiseled_resin_bricks");
@@ -883,44 +955,44 @@ final class BehaviourBasePart6 {
         v.item("minecraft:cooked_beef");
         v.item("minecraft:cooked_chicken");
         v.item("minecraft:cooked_cod");
+    }
+
+    static void part47(Changes v) {
         v.item("minecraft:cooked_mutton");
         v.item("minecraft:cooked_porkchop");
         v.item("minecraft:cooked_rabbit");
         v.item("minecraft:cooked_salmon");
         v.item("minecraft:cookie").compostChance(85);
-        v.item("minecraft:copper_axe").maxStackSize(1).maxDamage(190).weight(64);
+        v.item("minecraft:copper_axe").maxStackSize(1).maxDurability(190).weight(64);
         v.item("minecraft:copper_bars");
         v.item("minecraft:copper_block");
-        v.item("minecraft:copper_boots").maxStackSize(1).maxDamage(143).weight(64);
+        v.item("minecraft:copper_boots").maxStackSize(1).maxDurability(143).weight(64);
         v.item("minecraft:copper_bulb");
         v.item("minecraft:copper_chain");
         v.item("minecraft:copper_chest");
-    }
-
-    static void part47(Changes v) {
-        v.item("minecraft:copper_chestplate").maxStackSize(1).maxDamage(176).weight(64);
+        v.item("minecraft:copper_chestplate").maxStackSize(1).maxDurability(176).weight(64);
         v.item("minecraft:copper_door");
         v.item("minecraft:copper_golem_spawn_egg");
         v.item("minecraft:copper_golem_statue");
         v.item("minecraft:copper_grate");
-        v.item("minecraft:copper_helmet").maxStackSize(1).maxDamage(121).weight(64);
-        v.item("minecraft:copper_hoe").maxStackSize(1).maxDamage(190).weight(64);
+        v.item("minecraft:copper_helmet").maxStackSize(1).maxDurability(121).weight(64);
+        v.item("minecraft:copper_hoe").maxStackSize(1).maxDurability(190).weight(64);
         v.item("minecraft:copper_horse_armor").maxStackSize(1).weight(64);
         v.item("minecraft:copper_ingot");
         v.item("minecraft:copper_lantern");
-        v.item("minecraft:copper_leggings").maxStackSize(1).maxDamage(165).weight(64);
+        v.item("minecraft:copper_leggings").maxStackSize(1).maxDurability(165).weight(64);
         v.item("minecraft:copper_nautilus_armor").maxStackSize(1).weight(64);
         v.item("minecraft:copper_nugget");
         v.item("minecraft:copper_ore");
-        v.item("minecraft:copper_pickaxe").maxStackSize(1).maxDamage(190).weight(64);
-        v.item("minecraft:copper_shovel").maxStackSize(1).maxDamage(190).weight(64);
+        v.item("minecraft:copper_pickaxe").maxStackSize(1).maxDurability(190).weight(64);
+        v.item("minecraft:copper_shovel").maxStackSize(1).maxDurability(190).weight(64);
         v.item("minecraft:copper_spear")
                 .maxStackSize(1)
-                .maxDamage(190)
+                .maxDurability(190)
                 .weight(64)
                 .cooldownCategory("minecraft:spear")
                 .cooldownTicks(17);
-        v.item("minecraft:copper_sword").maxStackSize(1).maxDamage(190).weight(64);
+        v.item("minecraft:copper_sword").maxStackSize(1).maxDurability(190).weight(64);
         v.item("minecraft:copper_torch");
         v.item("minecraft:copper_trapdoor");
         v.item("minecraft:cornflower").compostChance(65);
@@ -951,17 +1023,5 @@ final class BehaviourBasePart6 {
         v.item("minecraft:crimson_shelf");
         v.item("minecraft:crimson_sign").maxStackSize(16).weight(4);
         v.item("minecraft:crimson_slab");
-        v.item("minecraft:crimson_stairs");
-        v.item("minecraft:crimson_stem");
-        v.item("minecraft:crimson_trapdoor");
-        v.item("minecraft:crossbow").maxStackSize(1).maxDamage(464).weight(64);
-        v.item("minecraft:crying_obsidian");
-        v.item("minecraft:cut_copper");
-        v.item("minecraft:cut_copper_slab");
-        v.item("minecraft:cut_copper_stairs");
-        v.item("minecraft:cut_red_sandstone");
-        v.item("minecraft:cut_red_sandstone_slab");
-        v.item("minecraft:cut_sandstone");
-        v.item("minecraft:cut_sandstone_slab");
     }
 }

@@ -498,34 +498,34 @@ public final class BlockSetters {
     }
 
     /**
-     * {@link BlockBehaviour#TINT_METHOD}: one value for every state
+     * {@link BlockBehaviour#MAP_COLOR_TINT_METHOD}: one value for every state
      */
-    public BlockSetters tintMethod(String value) {
-        values[VanillaVersion.index(BlockBehaviour.TINT_METHOD)] = value;
+    public BlockSetters mapColorTintMethod(String value) {
+        values[VanillaVersion.index(BlockBehaviour.MAP_COLOR_TINT_METHOD)] = value;
         return this;
     }
 
     /**
-     * {@link BlockBehaviour#TINT_METHOD}: a value per value of one property, {@code pairs} a property value, then its value, and so on
+     * {@link BlockBehaviour#MAP_COLOR_TINT_METHOD}: a value per value of one property, {@code pairs} a property value, then its value, and so on
      */
-    public BlockSetters tintMethod(String property, Object... pairs) {
-        values[VanillaVersion.index(BlockBehaviour.TINT_METHOD)] = Cell.map(property, pairs);
+    public BlockSetters mapColorTintMethod(String property, Object... pairs) {
+        values[VanillaVersion.index(BlockBehaviour.MAP_COLOR_TINT_METHOD)] = Cell.map(property, pairs);
         return this;
     }
 
     /**
-     * {@link BlockBehaviour#TINT_METHOD}: a value per state
+     * {@link BlockBehaviour#MAP_COLOR_TINT_METHOD}: a value per state
      */
-    public BlockSetters tintMethod(Cell cell) {
-        values[VanillaVersion.index(BlockBehaviour.TINT_METHOD)] = cell;
+    public BlockSetters mapColorTintMethod(Cell cell) {
+        values[VanillaVersion.index(BlockBehaviour.MAP_COLOR_TINT_METHOD)] = cell;
         return this;
     }
 
     /**
-     * {@link BlockBehaviour#TINT_METHOD}: no value is known
+     * {@link BlockBehaviour#MAP_COLOR_TINT_METHOD}: no value is known
      */
-    public BlockSetters tintMethodUnknown() {
-        values[VanillaVersion.index(BlockBehaviour.TINT_METHOD)] = null;
+    public BlockSetters mapColorTintMethodUnknown() {
+        values[VanillaVersion.index(BlockBehaviour.MAP_COLOR_TINT_METHOD)] = null;
         return this;
     }
 
@@ -722,34 +722,34 @@ public final class BlockSetters {
     }
 
     /**
-     * {@link BlockBehaviour#STICKY_TYPE}: one value for every state
+     * {@link BlockBehaviour#MOVABLE_STICKY}: one value for every state
      */
-    public BlockSetters stickyType(String value) {
-        values[VanillaVersion.index(BlockBehaviour.STICKY_TYPE)] = value;
+    public BlockSetters movableSticky(String value) {
+        values[VanillaVersion.index(BlockBehaviour.MOVABLE_STICKY)] = value;
         return this;
     }
 
     /**
-     * {@link BlockBehaviour#STICKY_TYPE}: a value per value of one property, {@code pairs} a property value, then its value, and so on
+     * {@link BlockBehaviour#MOVABLE_STICKY}: a value per value of one property, {@code pairs} a property value, then its value, and so on
      */
-    public BlockSetters stickyType(String property, Object... pairs) {
-        values[VanillaVersion.index(BlockBehaviour.STICKY_TYPE)] = Cell.map(property, pairs);
+    public BlockSetters movableSticky(String property, Object... pairs) {
+        values[VanillaVersion.index(BlockBehaviour.MOVABLE_STICKY)] = Cell.map(property, pairs);
         return this;
     }
 
     /**
-     * {@link BlockBehaviour#STICKY_TYPE}: a value per state
+     * {@link BlockBehaviour#MOVABLE_STICKY}: a value per state
      */
-    public BlockSetters stickyType(Cell cell) {
-        values[VanillaVersion.index(BlockBehaviour.STICKY_TYPE)] = cell;
+    public BlockSetters movableSticky(Cell cell) {
+        values[VanillaVersion.index(BlockBehaviour.MOVABLE_STICKY)] = cell;
         return this;
     }
 
     /**
-     * {@link BlockBehaviour#STICKY_TYPE}: no value is known
+     * {@link BlockBehaviour#MOVABLE_STICKY}: no value is known
      */
-    public BlockSetters stickyTypeUnknown() {
-        values[VanillaVersion.index(BlockBehaviour.STICKY_TYPE)] = null;
+    public BlockSetters movableStickyUnknown() {
+        values[VanillaVersion.index(BlockBehaviour.MOVABLE_STICKY)] = null;
         return this;
     }
 

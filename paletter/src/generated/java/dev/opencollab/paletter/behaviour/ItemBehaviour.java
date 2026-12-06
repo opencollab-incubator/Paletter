@@ -28,7 +28,7 @@ public final class ItemBehaviour {
      * <p>
      * Custom items set it with {@code minecraft:durability}.
      */
-    public static final IntKey<ItemValues> MAX_DAMAGE = new IntKey<>("max_damage", BehaviourKey.Owner.ITEM, 29, BehaviourGroup.ITEM);
+    public static final IntKey<ItemValues> MAX_DURABILITY = new IntKey<>("max_durability", BehaviourKey.Owner.ITEM, 29, BehaviourGroup.ITEM);
 
     /**
      * Ticks of using the item (eating, drinking, ...). Known for component based items (from what BDS sends); null for
@@ -61,21 +61,21 @@ public final class ItemBehaviour {
      * <p>
      * BDS: the Script API's {@code ItemFoodComponent.nutrition}.
      */
-    public static final IntKey<ItemValues> NUTRITION = new IntKey<>("nutrition", BehaviourKey.Owner.ITEM, 33, BehaviourGroup.FOOD);
+    public static final IntKey<ItemValues> FOOD_NUTRITION = new IntKey<>("food_nutrition", BehaviourKey.Owner.ITEM, 33, BehaviourGroup.FOOD);
 
     /**
      * The saturation modifier of food. The Script API has it only for component based food.
      * <p>
      * BDS: the Script API's {@code ItemFoodComponent.saturationModifier}.
      */
-    public static final FloatKey<ItemValues> SATURATION_MODIFIER = new FloatKey<>("saturation_modifier", BehaviourKey.Owner.ITEM, 34, BehaviourGroup.FOOD);
+    public static final FloatKey<ItemValues> FOOD_SATURATION_MODIFIER = new FloatKey<>("food_saturation_modifier", BehaviourKey.Owner.ITEM, 34, BehaviourGroup.FOOD);
 
     /**
      * Whether the food can be eaten when not hungry. The Script API has it only for component based food.
      * <p>
      * BDS: the Script API's {@code ItemFoodComponent.canAlwaysEat}.
      */
-    public static final BooleanKey<ItemValues> CAN_ALWAYS_EAT = new BooleanKey<>("can_always_eat", BehaviourKey.Owner.ITEM, 35, BehaviourGroup.FOOD);
+    public static final BooleanKey<ItemValues> FOOD_CAN_ALWAYS_EAT = new BooleanKey<>("food_can_always_eat", BehaviourKey.Owner.ITEM, 35, BehaviourGroup.FOOD);
 
     /**
      * The cooldown category the item shares its cooldown with, e.g. {@code minecraft:ender_pearl}.
@@ -98,9 +98,9 @@ public final class ItemBehaviour {
      */
     public static final IntKey<ItemValues> COMPOST_CHANCE = new IntKey<>("compost_chance", BehaviourKey.Owner.ITEM, 38, BehaviourGroup.MISC);
 
-    private static final List<BehaviourKey<?>> KEYS = List.of(MAX_STACK_SIZE, MAX_DAMAGE,
-            USE_DURATION, USE_ANIMATION, WEIGHT, NUTRITION, SATURATION_MODIFIER, CAN_ALWAYS_EAT,
-            COOLDOWN_CATEGORY, COOLDOWN_TICKS, COMPOST_CHANCE);
+    private static final List<BehaviourKey<?>> KEYS = List.of(MAX_STACK_SIZE, MAX_DURABILITY,
+            USE_DURATION, USE_ANIMATION, WEIGHT, FOOD_NUTRITION, FOOD_SATURATION_MODIFIER,
+            FOOD_CAN_ALWAYS_EAT, COOLDOWN_CATEGORY, COOLDOWN_TICKS, COMPOST_CHANCE);
 
     private ItemBehaviour() {
     }

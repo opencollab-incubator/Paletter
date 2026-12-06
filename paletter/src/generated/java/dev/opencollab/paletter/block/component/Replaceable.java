@@ -12,10 +12,8 @@ import org.checkerframework.checker.nullness.qual.NonNull;
  * Experimental toggles required: Upcoming Creator Features (in format versions before 1.21.60).
  * <p>
  * Add-on JSON: {@code "minecraft:replaceable"}.
- * Server only below protocol 2193: BDS accepts it in packs but sends nothing to clients there (Bedrock 26.30,
- * 26.40), so those palettes leave it out and add a report warning. Sent from protocol 2193 (Bedrock 26.50).
  * The creator docs name the experiment Upcoming Creator Features for it (in some format versions);
- * BDS takes it without any experiment in 26.50, 26.60, 26.70: the docs' gating does not hold there.
+ * BDS takes it without any experiment since 26.50: the docs' gating does not hold there.
  * Not {@code @BedrockExperiment}: every bundled version takes it without the experiment.
  *
  * @see <a href="https://learn.microsoft.com/en-us/minecraft/creator/reference/content/blockreference/examples/blockcomponents/minecraftblock_replaceable?view=minecraft-bedrock-stable">Microsoft Learn: minecraft:replaceable</a>
@@ -23,7 +21,7 @@ import org.checkerframework.checker.nullness.qual.NonNull;
  */
 @BedrockFormat("1.21.70")
 @ServerOnly(
-        until = 2193
+        until = "26.50"
 )
 public final class Replaceable implements BlockComponent {
     /**

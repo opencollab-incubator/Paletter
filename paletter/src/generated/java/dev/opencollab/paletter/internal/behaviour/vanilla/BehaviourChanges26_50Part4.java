@@ -14,6 +14,33 @@ final class BehaviourChanges26_50Part4 {
 
     static void part24(Changes v) {
         // other states than in 26.40 (upside_down_bit=false|true,weirdo_direction=0..3): values from BDS Script API dump 1.26.52.3, BDS behaviour probe 1.26.52.3 (climbing), CloudburstMC/Data 88a2436
+        v.block("minecraft:tuff_brick_stairs", "minecraft:corner='inner_left'|'inner_right'|'none'|'outer_left'|'outer_right',upside_down_bit=false|true,weirdo_direction=0..3")
+                .destroyTime(1.5f)
+                .collisionShape(TABLE_CORNER_UPSIDE_DOWN_BIT_WEIRDO_DIRECTION_BD8305)
+                .canContainLiquid(true)
+                .liquidFlowDirections(TABLE_CORNER_UPSIDE_DOWN_BIT_WEIRDO_DIRECTION_91C7B2)
+                .requiresCorrectTool(true)
+                .mapColor(0x392923FF)
+                .translucency(0.8f)
+                .movementType("minecraft:corner", "inner_left", null, "inner_right", null,
+                        "none", "PushPull", "outer_left", null, "outer_right", null)
+                .movableSticky("minecraft:corner", "inner_left", null, "inner_right", null,
+                        "none", "None", "outer_left", null, "outer_right", null)
+                .accumulatesSnow("minecraft:corner", "inner_left", null, "inner_right", null,
+                        "none", true, "outer_left", null, "outer_right", null)
+                .snowLoggable("minecraft:corner", "inner_left", null, "inner_right", null,
+                        "none", false, "outer_left", null, "outer_right", null)
+                .obstructsRain("minecraft:corner", "inner_left", null, "inner_right", null,
+                        "none", true, "outer_left", null, "outer_right", null);
+        // requires_correct_tool false -> true: CloudburstMC/Data 88a2436; SOURCE ONLY (no BDS capture); undoes the change of 26.40 by the same source: suspected dump artefact
+        v.change("minecraft:tuff_brick_wall").requiresCorrectTool(true);
+        // requires_correct_tool false -> true: CloudburstMC/Data 88a2436; SOURCE ONLY (no BDS capture); undoes the change of 26.40 by the same source: suspected dump artefact
+        v.change("minecraft:tuff_bricks").requiresCorrectTool(true);
+        // requires_correct_tool false -> true: CloudburstMC/Data 88a2436; SOURCE ONLY (no BDS capture); undoes the change of 26.40 by the same source: suspected dump artefact
+        v.change("minecraft:tuff_double_slab").requiresCorrectTool(true);
+        // requires_correct_tool false -> true: CloudburstMC/Data 88a2436; SOURCE ONLY (no BDS capture); undoes the change of 26.40 by the same source: suspected dump artefact
+        v.change("minecraft:tuff_slab").requiresCorrectTool(true);
+        // other states than in 26.40 (upside_down_bit=false|true,weirdo_direction=0..3): values from BDS Script API dump 1.26.52.3, BDS behaviour probe 1.26.52.3 (climbing), CloudburstMC/Data 88a2436
         v.block("minecraft:tuff_stairs", "minecraft:corner='inner_left'|'inner_right'|'none'|'outer_left'|'outer_right',upside_down_bit=false|true,weirdo_direction=0..3")
                 .destroyTime(1.5f)
                 .collisionShape(TABLE_CORNER_UPSIDE_DOWN_BIT_WEIRDO_DIRECTION_BD8305)
@@ -24,7 +51,7 @@ final class BehaviourChanges26_50Part4 {
                 .translucency(0.8f)
                 .movementType("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", "PushPull", "outer_left", null, "outer_right", null)
-                .stickyType("minecraft:corner", "inner_left", null, "inner_right", null,
+                .movableSticky("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", "None", "outer_left", null, "outer_right", null)
                 .accumulatesSnow("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", true, "outer_left", null, "outer_right", null)
@@ -45,7 +72,7 @@ final class BehaviourChanges26_50Part4 {
                 .mapColor(0x4C7F99FF)
                 .translucency(0.8f)
                 .movementType(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_375773)
-                .stickyType(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_43522C)
+                .movableSticky(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_43522C)
                 .accumulatesSnow(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_9B2762)
                 .snowLoggable(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
                 .obstructsRain(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_9B2762);
@@ -69,7 +96,7 @@ final class BehaviourChanges26_50Part4 {
                 .translucency(0.8f)
                 .movementType("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", "PushPull", "outer_left", null, "outer_right", null)
-                .stickyType("minecraft:corner", "inner_left", null, "inner_right", null,
+                .movableSticky("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", "None", "outer_left", null, "outer_right", null)
                 .accumulatesSnow("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", true, "outer_left", null, "outer_right", null)
@@ -91,7 +118,7 @@ final class BehaviourChanges26_50Part4 {
                 .requiresCorrectTool(true)
                 .translucency(0.8f)
                 .movementType(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_375773)
-                .stickyType(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_43522C)
+                .movableSticky(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_43522C)
                 .accumulatesSnow(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_9B2762)
                 .snowLoggable(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
                 .obstructsRain(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_9B2762);
@@ -118,7 +145,7 @@ final class BehaviourChanges26_50Part4 {
                 .translucency(0.8f)
                 .movementType("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", "PushPull", "outer_left", null, "outer_right", null)
-                .stickyType("minecraft:corner", "inner_left", null, "inner_right", null,
+                .movableSticky("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", "None", "outer_left", null, "outer_right", null)
                 .accumulatesSnow("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", true, "outer_left", null, "outer_right", null)
@@ -132,6 +159,9 @@ final class BehaviourChanges26_50Part4 {
         v.change("minecraft:waxed_exposed_chiseled_copper").requiresCorrectTool(true);
         // requires_correct_tool false -> true: CloudburstMC/Data 88a2436; SOURCE ONLY (no BDS capture); undoes the change of 26.40 by the same source: suspected dump artefact
         v.change("minecraft:waxed_exposed_copper").requiresCorrectTool(true);
+    }
+
+    static void part25(Changes v) {
         // other states than in 26.40 (none): values from BDS Script API dump 1.26.52.3, BDS behaviour probe 1.26.52.3 (climbing), CloudburstMC/Data 88a2436
         v.block("minecraft:waxed_exposed_copper_bars", "minecraft:connection_east=false|true,minecraft:connection_north=false|true,minecraft:connection_south=false|true,minecraft:connection_west=false|true")
                 .destroyTime(5.0f)
@@ -142,7 +172,7 @@ final class BehaviourChanges26_50Part4 {
                 .requiresCorrectTool(true)
                 .translucency(0.8f)
                 .movementType(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_375773)
-                .stickyType(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_43522C)
+                .movableSticky(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_43522C)
                 .accumulatesSnow(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_9B2762)
                 .snowLoggable(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
                 .obstructsRain(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_9B2762);
@@ -160,9 +190,6 @@ final class BehaviourChanges26_50Part4 {
         v.change("minecraft:waxed_exposed_cut_copper").requiresCorrectTool(true);
         // requires_correct_tool false -> true: CloudburstMC/Data 88a2436; SOURCE ONLY (no BDS capture); undoes the change of 26.40 by the same source: suspected dump artefact
         v.change("minecraft:waxed_exposed_cut_copper_slab").requiresCorrectTool(true);
-    }
-
-    static void part25(Changes v) {
         // other states than in 26.40 (upside_down_bit=false|true,weirdo_direction=0..3): values from BDS Script API dump 1.26.52.3, BDS behaviour probe 1.26.52.3 (climbing), CloudburstMC/Data 88a2436
         v.block("minecraft:waxed_exposed_cut_copper_stairs", "minecraft:corner='inner_left'|'inner_right'|'none'|'outer_left'|'outer_right',upside_down_bit=false|true,weirdo_direction=0..3")
                 .destroyTime(3.0f)
@@ -174,7 +201,7 @@ final class BehaviourChanges26_50Part4 {
                 .translucency(0.8f)
                 .movementType("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", "PushPull", "outer_left", null, "outer_right", null)
-                .stickyType("minecraft:corner", "inner_left", null, "inner_right", null,
+                .movableSticky("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", "None", "outer_left", null, "outer_right", null)
                 .accumulatesSnow("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", true, "outer_left", null, "outer_right", null)
@@ -202,7 +229,7 @@ final class BehaviourChanges26_50Part4 {
                 .requiresCorrectTool(true)
                 .translucency(0.8f)
                 .movementType(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_375773)
-                .stickyType(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_43522C)
+                .movableSticky(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_43522C)
                 .accumulatesSnow(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_9B2762)
                 .snowLoggable(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
                 .obstructsRain(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_9B2762);
@@ -231,7 +258,7 @@ final class BehaviourChanges26_50Part4 {
                 .translucency(0.8f)
                 .movementType("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", "PushPull", "outer_left", null, "outer_right", null)
-                .stickyType("minecraft:corner", "inner_left", null, "inner_right", null,
+                .movableSticky("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", "None", "outer_left", null, "outer_right", null)
                 .accumulatesSnow("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", true, "outer_left", null, "outer_right", null)
@@ -253,7 +280,7 @@ final class BehaviourChanges26_50Part4 {
                 .requiresCorrectTool(true)
                 .translucency(0.8f)
                 .movementType(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_375773)
-                .stickyType(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_43522C)
+                .movableSticky(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_43522C)
                 .accumulatesSnow(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_9B2762)
                 .snowLoggable(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
                 .obstructsRain(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_9B2762);
@@ -267,6 +294,9 @@ final class BehaviourChanges26_50Part4 {
         v.change("minecraft:waxed_weathered_copper_trapdoor").requiresCorrectTool(true);
         // requires_correct_tool false -> true: CloudburstMC/Data 88a2436; SOURCE ONLY (no BDS capture); undoes the change of 26.40 by the same source: suspected dump artefact
         v.change("minecraft:waxed_weathered_cut_copper").requiresCorrectTool(true);
+    }
+
+    static void part26(Changes v) {
         // other states than in 26.40 (upside_down_bit=false|true,weirdo_direction=0..3): values from BDS Script API dump 1.26.52.3, BDS behaviour probe 1.26.52.3 (climbing), CloudburstMC/Data 88a2436
         v.block("minecraft:waxed_weathered_cut_copper_stairs", "minecraft:corner='inner_left'|'inner_right'|'none'|'outer_left'|'outer_right',upside_down_bit=false|true,weirdo_direction=0..3")
                 .destroyTime(3.0f)
@@ -278,7 +308,7 @@ final class BehaviourChanges26_50Part4 {
                 .translucency(0.8f)
                 .movementType("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", "PushPull", "outer_left", null, "outer_right", null)
-                .stickyType("minecraft:corner", "inner_left", null, "inner_right", null,
+                .movableSticky("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", "None", "outer_left", null, "outer_right", null)
                 .accumulatesSnow("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", true, "outer_left", null, "outer_right", null)
@@ -302,7 +332,7 @@ final class BehaviourChanges26_50Part4 {
                 .requiresCorrectTool(true)
                 .translucency(0.8f)
                 .movementType(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_375773)
-                .stickyType(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_43522C)
+                .movableSticky(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_43522C)
                 .accumulatesSnow(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_9B2762)
                 .snowLoggable(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
                 .obstructsRain(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_9B2762);
@@ -310,9 +340,6 @@ final class BehaviourChanges26_50Part4 {
         v.change("minecraft:weathered_copper_chain").requiresCorrectTool(true);
         // requires_correct_tool false -> true: CloudburstMC/Data 88a2436; SOURCE ONLY (no BDS capture); undoes the change of 26.40 by the same source: suspected dump artefact
         v.change("minecraft:weathered_copper_chest").requiresCorrectTool(true);
-    }
-
-    static void part26(Changes v) {
         // requires_correct_tool false -> true: CloudburstMC/Data 88a2436; SOURCE ONLY (no BDS capture); undoes the change of 26.40 by the same source: suspected dump artefact
         v.change("minecraft:weathered_copper_grate").requiresCorrectTool(true);
         // requires_correct_tool false -> true: CloudburstMC/Data 88a2436; SOURCE ONLY (no BDS capture); undoes the change of 26.40 by the same source: suspected dump artefact
@@ -332,7 +359,7 @@ final class BehaviourChanges26_50Part4 {
                 .translucency(0.8f)
                 .movementType("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", "PushPull", "outer_left", null, "outer_right", null)
-                .stickyType("minecraft:corner", "inner_left", null, "inner_right", null,
+                .movableSticky("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", "None", "outer_left", null, "outer_right", null)
                 .accumulatesSnow("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", true, "outer_left", null, "outer_right", null)
@@ -379,7 +406,7 @@ final class BehaviourChanges26_50Part4 {
                 .translucency(0.8f)
                 .movementType("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", "PushPull", "outer_left", null, "outer_right", null)
-                .stickyType("minecraft:corner", "inner_left", null, "inner_right", null,
+                .movableSticky("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", "None", "outer_left", null, "outer_right", null)
                 .accumulatesSnow("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", true, "outer_left", null, "outer_right", null)
@@ -399,7 +426,7 @@ final class BehaviourChanges26_50Part4 {
                 .liquidFlowDirections(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_9A27D1)
                 .translucency(1.0f)
                 .movementType(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_375773)
-                .stickyType(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_43522C)
+                .movableSticky(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_43522C)
                 .accumulatesSnow(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_9B2762)
                 .snowLoggable(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
                 .obstructsRain(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_9B2762);
@@ -431,6 +458,9 @@ final class BehaviourChanges26_50Part4 {
                 .flameOdds(30)
                 .burnOdds(60)
                 .translucency(0.8f);
+    }
+
+    static void part27(Changes v) {
         // new in 26.50: values from BDS Script API dump 1.26.52.3, BDS behaviour probe 1.26.52.3 (climbing), CloudburstMC/Data 88a2436
         v.block("minecraft:white_wool_stairs", "minecraft:corner='inner_left'|'inner_right'|'none'|'outer_left'|'outer_right',upside_down_bit=false|true,weirdo_direction=0..3")
                 .destroyTime(0.8f)
@@ -445,7 +475,7 @@ final class BehaviourChanges26_50Part4 {
                 .translucency(0.8f)
                 .movementType("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", "PushPull", "outer_left", null, "outer_right", null)
-                .stickyType("minecraft:corner", "inner_left", null, "inner_right", null,
+                .movableSticky("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", "None", "outer_left", null, "outer_right", null)
                 .accumulatesSnow("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", true, "outer_left", null, "outer_right", null)
@@ -491,7 +521,7 @@ final class BehaviourChanges26_50Part4 {
                 .translucency(0.8f)
                 .movementType("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", "PushPull", "outer_left", null, "outer_right", null)
-                .stickyType("minecraft:corner", "inner_left", null, "inner_right", null,
+                .movableSticky("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", "None", "outer_left", null, "outer_right", null)
                 .accumulatesSnow("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", true, "outer_left", null, "outer_right", null)
@@ -503,9 +533,6 @@ final class BehaviourChanges26_50Part4 {
         v.change("minecraft:yellow_glazed_terracotta").requiresCorrectTool(true);
         // map_color 0xD87F33FF -> 0xE5E533FF: BDS Script API dump 1.26.52.3, confirmed by CloudburstMC/Data 88a2436
         v.change("minecraft:yellow_poplar_leaves").mapColor(0xE5E533FF);
-    }
-
-    static void part27(Changes v) {
         // other states than in 26.40 (none): values from BDS Script API dump 1.26.52.3, BDS behaviour probe 1.26.52.3 (climbing), CloudburstMC/Data 88a2436
         v.block("minecraft:yellow_stained_glass_pane", "minecraft:connection_east=false|true,minecraft:connection_north=false|true,minecraft:connection_south=false|true,minecraft:connection_west=false|true")
                 .destroyTime(0.3f)
@@ -516,7 +543,7 @@ final class BehaviourChanges26_50Part4 {
                 .liquidFlowDirections(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_9A27D1)
                 .translucency(1.0f)
                 .movementType(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_375773)
-                .stickyType(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_43522C)
+                .movableSticky(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_43522C)
                 .accumulatesSnow(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_9B2762)
                 .snowLoggable(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_1AB959)
                 .obstructsRain(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_9B2762);
@@ -559,7 +586,7 @@ final class BehaviourChanges26_50Part4 {
                 .translucency(0.8f)
                 .movementType("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", "PushPull", "outer_left", null, "outer_right", null)
-                .stickyType("minecraft:corner", "inner_left", null, "inner_right", null,
+                .movableSticky("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", "None", "outer_left", null, "outer_right", null)
                 .accumulatesSnow("minecraft:corner", "inner_left", null, "inner_right", null,
                         "none", true, "outer_left", null, "outer_right", null)
@@ -668,6 +695,9 @@ final class BehaviourChanges26_50Part4 {
         v.item("minecraft:lime_wool_stairs");
         // new in 26.50: values from BDS Script API dump 1.26.52.3
         v.item("minecraft:magenta_concrete_slab");
+    }
+
+    static void part28(Changes v) {
         // new in 26.50: values from BDS Script API dump 1.26.52.3
         v.item("minecraft:magenta_concrete_stairs");
         // first coverage, max_stack_size = 16: BDS Script API dump 1.26.52.3
@@ -688,9 +718,6 @@ final class BehaviourChanges26_50Part4 {
         v.item("minecraft:orange_poplar_leaves").compostChance(30);
         // new in 26.50: values from BDS Script API dump 1.26.52.3
         v.item("minecraft:orange_wool_slab");
-    }
-
-    static void part28(Changes v) {
         // new in 26.50: values from BDS Script API dump 1.26.52.3
         v.item("minecraft:orange_wool_stairs");
         // new in 26.50: values from BDS Script API dump 1.26.52.3

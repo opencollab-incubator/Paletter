@@ -52,7 +52,7 @@ final class BehaviourBasePart2 {
                 .translucency(1.0f)
                 .movementType("torch_facing_direction", "east", "Popped", "north", "Popped",
                         "south", "Popped", "top", "Popped", "unknown", null, "west", "Popped")
-                .stickyType("torch_facing_direction", "east", "None", "north", "None",
+                .movableSticky("torch_facing_direction", "east", "None", "north", "None",
                         "south", "None", "top", "None", "unknown", null, "west", "None")
                 .accumulatesSnow("torch_facing_direction", "east", false, "north", false,
                         "south", false, "top", false, "unknown", null, "west", false)
@@ -78,7 +78,7 @@ final class BehaviourBasePart2 {
                 .translucency(1.0f)
                 .movementType("torch_facing_direction", "east", "Popped", "north", "Popped",
                         "south", "Popped", "top", "Popped", "unknown", null, "west", "Popped")
-                .stickyType("torch_facing_direction", "east", "None", "north", "None",
+                .movableSticky("torch_facing_direction", "east", "None", "north", "None",
                         "south", "None", "top", "None", "unknown", null, "west", "None")
                 .accumulatesSnow("torch_facing_direction", "east", false, "north", false,
                         "south", false, "top", false, "unknown", null, "west", false)
@@ -104,7 +104,7 @@ final class BehaviourBasePart2 {
                 .translucency(1.0f)
                 .movementType("torch_facing_direction", "east", "Popped", "north", "Popped",
                         "south", "Popped", "top", "Popped", "unknown", null, "west", "Popped")
-                .stickyType("torch_facing_direction", "east", "None", "north", "None",
+                .movableSticky("torch_facing_direction", "east", "None", "north", "None",
                         "south", "None", "top", "None", "unknown", null, "west", "None")
                 .accumulatesSnow("torch_facing_direction", "east", false, "north", false,
                         "south", false, "top", false, "unknown", null, "west", false)
@@ -130,7 +130,7 @@ final class BehaviourBasePart2 {
                 .translucency(1.0f)
                 .movementType("torch_facing_direction", "east", "Popped", "north", "Popped",
                         "south", "Popped", "top", "Popped", "unknown", null, "west", "Popped")
-                .stickyType("torch_facing_direction", "east", "None", "north", "None",
+                .movableSticky("torch_facing_direction", "east", "None", "north", "None",
                         "south", "None", "top", "None", "unknown", null, "west", "None")
                 .accumulatesSnow("torch_facing_direction", "east", false, "north", false,
                         "south", false, "top", false, "unknown", null, "west", false)
@@ -271,7 +271,7 @@ final class BehaviourBasePart2 {
                 .translucency(1.0f)
                 .movementType("torch_facing_direction", "east", "Popped", "north", "Popped",
                         "south", "Popped", "top", "Popped", "unknown", null, "west", "Popped")
-                .stickyType("torch_facing_direction", "east", "None", "north", "None",
+                .movableSticky("torch_facing_direction", "east", "None", "north", "None",
                         "south", "None", "top", "None", "unknown", null, "west", "None")
                 .accumulatesSnow("torch_facing_direction", "east", false, "north", false,
                         "south", false, "top", false, "unknown", null, "west", false)
@@ -353,7 +353,7 @@ final class BehaviourBasePart2 {
                 .mapColor(0xD87F33FF)
                 .movementType("creaking_heart_state", "awake", null, "dormant", null,
                         "uprooted", "Immovable")
-                .stickyType("creaking_heart_state", "awake", null, "dormant", null,
+                .movableSticky("creaking_heart_state", "awake", null, "dormant", null,
                         "uprooted", "None")
                 .accumulatesSnow("creaking_heart_state", "awake", null, "dormant", null,
                         "uprooted", true)
@@ -419,7 +419,7 @@ final class BehaviourBasePart2 {
                 .mapColor(0x943F61FF)
                 .translucency(0.8f)
                 .movementType("in_wall_bit", false, "PushPull", true, null)
-                .stickyType("in_wall_bit", false, "None", true, null)
+                .movableSticky("in_wall_bit", false, "None", true, null)
                 .accumulatesSnow("in_wall_bit", false, true, true, null)
                 .snowLoggable("in_wall_bit", false, false, true, null)
                 .obstructsRain("in_wall_bit", false, true, true, null);
@@ -820,7 +820,7 @@ final class BehaviourBasePart2 {
                 .burnOdds(20)
                 .translucency(0.8f)
                 .movementType("in_wall_bit", false, "PushPull", true, null)
-                .stickyType("in_wall_bit", false, "None", true, null)
+                .movableSticky("in_wall_bit", false, "None", true, null)
                 .accumulatesSnow("in_wall_bit", false, true, true, null)
                 .snowLoggable("in_wall_bit", false, false, true, null)
                 .obstructsRain("in_wall_bit", false, true, true, null);
@@ -844,7 +844,7 @@ final class BehaviourBasePart2 {
                 .lightDampening(1)
                 .canContainLiquid(true)
                 .mapColor(0x8A8A8AFF)
-                .tintMethod("DefaultFoliage")
+                .mapColorTintMethod("DefaultFoliage")
                 .flameOdds(30)
                 .burnOdds(60)
                 .translucency(0.5f)

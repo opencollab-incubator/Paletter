@@ -31,14 +31,14 @@ final class BehaviourBase {
                 .liquidFlowDirections(63)
                 .requiresCorrectTool(false)
                 .mapColor(0x00000000)
-                .tintMethod("None")
+                .mapColorTintMethod("None")
                 .flameOdds(0)
                 .burnOdds(0)
                 .translucency(0.0f)
                 .thickness(0.0f)
                 .climbable(false)
                 .movementType("PushPull")
-                .stickyType("None")
+                .movableSticky("None")
                 .accumulatesSnow(true)
                 .snowLoggable(false)
                 .obstructsRain(true);
@@ -90,7 +90,7 @@ final class BehaviourBase {
                 .burnOdds(20)
                 .translucency(0.8f)
                 .movementType("in_wall_bit", false, "PushPull", true, null)
-                .stickyType("in_wall_bit", false, "None", true, null)
+                .movableSticky("in_wall_bit", false, "None", true, null)
                 .accumulatesSnow("in_wall_bit", false, true, true, null)
                 .snowLoggable("in_wall_bit", false, false, true, null)
                 .obstructsRain("in_wall_bit", false, true, true, null);
@@ -111,7 +111,7 @@ final class BehaviourBase {
                 .lightDampening(1)
                 .canContainLiquid(true)
                 .mapColor(0x8A8A8AFF)
-                .tintMethod("DefaultFoliage")
+                .mapColorTintMethod("DefaultFoliage")
                 .flameOdds(30)
                 .burnOdds(60)
                 .translucency(0.5f)
@@ -489,7 +489,7 @@ final class BehaviourBase {
                 .burnOdds(20)
                 .translucency(0.8f)
                 .movementType("in_wall_bit", false, "PushPull", true, null)
-                .stickyType("in_wall_bit", false, "None", true, null)
+                .movableSticky("in_wall_bit", false, "None", true, null)
                 .accumulatesSnow("in_wall_bit", false, true, true, null)
                 .snowLoggable("in_wall_bit", false, false, true, null)
                 .obstructsRain("in_wall_bit", false, true, true, null);
@@ -808,7 +808,7 @@ final class BehaviourBase {
                 .burnOdds(20)
                 .translucency(0.8f)
                 .movementType("in_wall_bit", false, "PushPull", true, null)
-                .stickyType("in_wall_bit", false, "None", true, null)
+                .movableSticky("in_wall_bit", false, "None", true, null)
                 .accumulatesSnow("in_wall_bit", false, true, true, null)
                 .snowLoggable("in_wall_bit", false, false, true, null)
                 .obstructsRain("in_wall_bit", false, true, true, null);
@@ -832,7 +832,7 @@ final class BehaviourBase {
                 .lightDampening(1)
                 .canContainLiquid(true)
                 .mapColor(0x8A8A8AFF)
-                .tintMethod("BirchFoliage")
+                .mapColorTintMethod("BirchFoliage")
                 .flameOdds(30)
                 .burnOdds(60)
                 .translucency(0.5f)
@@ -1251,7 +1251,7 @@ final class BehaviourBase {
                 .liquidBlocking(false)
                 .liquidSpreadCausesSpawn(true)
                 .mapColor(0xFFFFFFFF)
-                .tintMethod("Grass")
+                .mapColorTintMethod("Grass")
                 .translucency(0.8f)
                 .movementType("Popped");
         v.block("minecraft:brain_coral_block", "")
@@ -1268,7 +1268,7 @@ final class BehaviourBase {
                 .liquidBlocking(false)
                 .liquidSpreadCausesSpawn(true)
                 .mapColor(0xFFFFFFFF)
-                .tintMethod("Grass")
+                .mapColorTintMethod("Grass")
                 .translucency(0.8f)
                 .movementType("Popped");
         v.block("minecraft:brain_coral_wall_fan", "coral_direction=0..3")
@@ -1282,7 +1282,7 @@ final class BehaviourBase {
                 .liquidBlocking(false)
                 .liquidSpreadCausesSpawn(true)
                 .mapColor(0xFFFFFFFF)
-                .tintMethod("Grass")
+                .mapColorTintMethod("Grass")
                 .translucency(0.8f)
                 .movementType("Popped");
         v.block("minecraft:brewing_stand", "brewing_stand_slot_a_bit=false|true,brewing_stand_slot_b_bit=false|true,brewing_stand_slot_c_bit=false|true")
@@ -1453,7 +1453,7 @@ final class BehaviourBase {
                 .mapColor(0x4040FFFF)
                 .translucency(0.9f)
                 .movementTypeUnknown()
-                .stickyTypeUnknown()
+                .movableStickyUnknown()
                 .accumulatesSnowUnknown()
                 .snowLoggableUnknown()
                 .obstructsRainUnknown();
@@ -1468,7 +1468,7 @@ final class BehaviourBase {
                 .liquidBlocking(false)
                 .liquidSpreadCausesSpawn(true)
                 .mapColor(0xFFFFFFFF)
-                .tintMethod("Grass")
+                .mapColorTintMethod("Grass")
                 .translucency(0.8f)
                 .movementType("Popped");
         v.block("minecraft:bubble_coral_block", "")
@@ -1485,7 +1485,7 @@ final class BehaviourBase {
                 .liquidBlocking(false)
                 .liquidSpreadCausesSpawn(true)
                 .mapColor(0xFFFFFFFF)
-                .tintMethod("Grass")
+                .mapColorTintMethod("Grass")
                 .translucency(0.8f)
                 .movementType("Popped");
         v.block("minecraft:bubble_coral_wall_fan", "coral_direction=0..3")
@@ -1499,7 +1499,7 @@ final class BehaviourBase {
                 .liquidBlocking(false)
                 .liquidSpreadCausesSpawn(true)
                 .mapColor(0xFFFFFFFF)
-                .tintMethod("Grass")
+                .mapColorTintMethod("Grass")
                 .translucency(0.8f)
                 .movementType("Popped");
         v.block("minecraft:budding_amethyst", "")
@@ -1517,7 +1517,7 @@ final class BehaviourBase {
                 .liquidBlocking(false)
                 .liquidSpreadCausesSpawn(true)
                 .mapColor(0x007C00FF)
-                .tintMethod("Grass")
+                .mapColorTintMethod("Grass")
                 .flameOdds(60)
                 .burnOdds(100)
                 .translucency(1.0f)
@@ -1676,7 +1676,7 @@ final class BehaviourBase {
                         14, "Popped", 15, "Popped", 16, "Popped", 17, "Popped", 18, "Popped",
                         19, "Popped", 20, "Popped", 21, "Popped", 22, "Popped", 23, "Popped",
                         24, "Popped", 25, "Popped")
-                .stickyType("growing_plant_age", 0, null, 1, "None", 2, "None", 3, "None",
+                .movableSticky("growing_plant_age", 0, null, 1, "None", 2, "None", 3, "None",
                         4, "None", 5, "None", 6, "None", 7, "None", 8, "None", 9, "None",
                         10, "None", 11, "None", 12, "None", 13, "None", 14, "None", 15, "None",
                         16, "None", 17, "None", 18, "None", 19, "None", 20, "None", 21, "None",
@@ -1716,7 +1716,7 @@ final class BehaviourBase {
                         14, "Popped", 15, "Popped", 16, "Popped", 17, "Popped", 18, "Popped",
                         19, "Popped", 20, "Popped", 21, "Popped", 22, "Popped", 23, "Popped",
                         24, "Popped", 25, "Popped")
-                .stickyType("growing_plant_age", 0, null, 1, "None", 2, "None", 3, "None",
+                .movableSticky("growing_plant_age", 0, null, 1, "None", 2, "None", 3, "None",
                         4, "None", 5, "None", 6, "None", 7, "None", 8, "None", 9, "None",
                         10, "None", 11, "None", 12, "None", 13, "None", 14, "None", 15, "None",
                         16, "None", 17, "None", 18, "None", 19, "None", 20, "None", 21, "None",
@@ -1759,7 +1759,7 @@ final class BehaviourBase {
                         14, "Popped", 15, "Popped", 16, "Popped", 17, "Popped", 18, "Popped",
                         19, "Popped", 20, "Popped", 21, "Popped", 22, "Popped", 23, "Popped",
                         24, "Popped", 25, "Popped")
-                .stickyType("growing_plant_age", 0, null, 1, "None", 2, "None", 3, "None",
+                .movableSticky("growing_plant_age", 0, null, 1, "None", 2, "None", 3, "None",
                         4, "None", 5, "None", 6, "None", 7, "None", 8, "None", 9, "None",
                         10, "None", 11, "None", 12, "None", 13, "None", 14, "None", 15, "None",
                         16, "None", 17, "None", 18, "None", 19, "None", 20, "None", 21, "None",
@@ -1800,7 +1800,7 @@ final class BehaviourBase {
                 .movementType("direction", 0, "Immovable", 1, "Immovable", 2, "Immovable",
                         3, "Immovable", 4, null, 5, null, 6, null, 7, null, 8, null, 9, null,
                         10, null, 11, null, 12, null, 13, null, 14, null, 15, null)
-                .stickyType("direction", 0, "None", 1, "None", 2, "None", 3, "None", 4, null,
+                .movableSticky("direction", 0, "None", 1, "None", 2, "None", 3, "None", 4, null,
                         5, null, 6, null, 7, null, 8, null, 9, null, 10, null, 11, null, 12, null,
                         13, null, 14, null, 15, null)
                 .accumulatesSnow("direction", 0, true, 1, true, 2, true, 3, true, 4, null, 5, null,
@@ -1867,7 +1867,7 @@ final class BehaviourBase {
                 .burnOdds(20)
                 .translucency(0.8f)
                 .movementType("in_wall_bit", false, "PushPull", true, null)
-                .stickyType("in_wall_bit", false, "None", true, null)
+                .movableSticky("in_wall_bit", false, "None", true, null)
                 .accumulatesSnow("in_wall_bit", false, true, true, null)
                 .snowLoggable("in_wall_bit", false, false, true, null)
                 .obstructsRain("in_wall_bit", false, true, true, null);

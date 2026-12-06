@@ -145,7 +145,7 @@ final class BehaviourBasePart4 {
                 .lightDampening(1)
                 .canContainLiquid(true)
                 .mapColor(0x8A8A8AFF)
-                .tintMethod("DefaultFoliage")
+                .mapColorTintMethod("DefaultFoliage")
                 .flameOdds(30)
                 .burnOdds(60)
                 .translucency(0.5f)
@@ -232,7 +232,7 @@ final class BehaviourBasePart4 {
                 .requiresCorrectTool(true)
                 .mapColor(0x707070FF)
                 .movementType("powered_bit", false, "PushPull", true, null)
-                .stickyType("powered_bit", false, "None", true, null)
+                .movableSticky("powered_bit", false, "None", true, null)
                 .accumulatesSnow("powered_bit", false, true, true, null)
                 .snowLoggable("powered_bit", false, false, true, null)
                 .obstructsRain("powered_bit", false, true, true, null);
@@ -539,7 +539,7 @@ final class BehaviourBasePart4 {
                 .burnOdds(100)
                 .translucency(1.0f)
                 .movementType("tip", false, null, true, "Popped")
-                .stickyType("tip", false, null, true, "None")
+                .movableSticky("tip", false, null, true, "None")
                 .accumulatesSnow("tip", false, null, true, false)
                 .snowLoggable("tip", false, null, true, false)
                 .obstructsRain("tip", false, null, true, false);
@@ -616,7 +616,7 @@ final class BehaviourBasePart4 {
                 .burnOdds(20)
                 .translucency(0.8f)
                 .movementType("in_wall_bit", false, "PushPull", true, null)
-                .stickyType("in_wall_bit", false, "None", true, null)
+                .movableSticky("in_wall_bit", false, "None", true, null)
                 .accumulatesSnow("in_wall_bit", false, true, true, null)
                 .snowLoggable("in_wall_bit", false, false, true, null)
                 .obstructsRain("in_wall_bit", false, true, true, null);
@@ -1424,7 +1424,7 @@ final class BehaviourBasePart4 {
                 .mapColor(0xFAEE4DFF)
                 .movementType("potent_sulfur_state", "continuous", null, "dormant", null,
                         "dry", "Immovable", "erupting", null, "wet", null)
-                .stickyType("potent_sulfur_state", "continuous", null, "dormant", null,
+                .movableSticky("potent_sulfur_state", "continuous", null, "dormant", null,
                         "dry", "None", "erupting", null, "wet", null)
                 .accumulatesSnow("potent_sulfur_state", "continuous", null, "dormant", null,
                         "dry", true, "erupting", null, "wet", null)
@@ -1545,7 +1545,7 @@ final class BehaviourBasePart4 {
                 .liquidBlocking(false)
                 .liquidSpreadCausesSpawn(true)
                 .mapColor(0x007C00FF)
-                .tintMethod("Stem")
+                .mapColorTintMethod("Stem")
                 .translucency(1.0f)
                 .movementType("Popped")
                 .accumulatesSnow(false)
@@ -2023,13 +2023,13 @@ final class BehaviourBasePart4 {
                 .liquidFlowDirections("redstone_signal", 0, 63, 1, null, 2, null, 3, null, 4, null,
                         5, null, 6, null, 7, null, 8, null, 9, null, 10, null, 11, null, 12, null,
                         13, null, 14, null, 15, null)
-                .tintMethod("RedStoneWire")
+                .mapColorTintMethod("RedStoneWire")
                 .translucency(0.8f)
                 .thickness(0.07f)
                 .movementType("redstone_signal", 0, "Popped", 1, null, 2, null, 3, null, 4, null,
                         5, null, 6, null, 7, null, 8, null, 9, null, 10, null, 11, null, 12, null,
                         13, null, 14, null, 15, null)
-                .stickyType("redstone_signal", 0, "None", 1, null, 2, null, 3, null, 4, null,
+                .movableSticky("redstone_signal", 0, "None", 1, null, 2, null, 3, null, 4, null,
                         5, null, 6, null, 7, null, 8, null, 9, null, 10, null, 11, null, 12, null,
                         13, null, 14, null, 15, null)
                 .accumulatesSnow("redstone_signal", 0, false, 1, null, 2, null, 3, null, 4, null,
@@ -2048,7 +2048,7 @@ final class BehaviourBasePart4 {
                 .liquidBlocking(false)
                 .liquidSpreadCausesSpawn(true)
                 .mapColor(0x007C00FF)
-                .tintMethod("Grass")
+                .mapColorTintMethod("Grass")
                 .translucency(1.0f)
                 .movementType("Popped")
                 .accumulatesSnow(false)
@@ -2240,7 +2240,7 @@ final class BehaviourBasePart4 {
                 .translucency(1.0f)
                 .movementType("stability", 0, "Popped", 1, null, 2, null, 3, null, 4, null, 5, null,
                         6, null, 7, null)
-                .stickyType("stability", 0, "None", 1, null, 2, null, 3, null, 4, null, 5, null,
+                .movableSticky("stability", 0, "None", 1, null, 2, null, 3, null, 4, null, 5, null,
                         6, null, 7, null)
                 .accumulatesSnow("stability", 0, false, 1, null, 2, null, 3, null, 4, null, 5, null,
                         6, null, 7, null)

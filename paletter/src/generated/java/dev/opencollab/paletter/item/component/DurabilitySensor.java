@@ -18,8 +18,6 @@ import org.checkerframework.checker.nullness.qual.Nullable;
  * <code>minecraft:durability</code> component.
  * <p>
  * Add-on JSON: {@code "minecraft:durability_sensor"}.
- * Server only: BDS accepts it in packs but sends nothing to clients (Bedrock 26.30, 26.40, 26.50, 26.60, 26.70),
- * so it has no client effect. Palettes leave it out without a warning.
  *
  * @see <a href="https://learn.microsoft.com/en-us/minecraft/creator/reference/content/itemreference/examples/itemcomponents/minecraft_durability_sensor?view=minecraft-bedrock-stable">Microsoft Learn: minecraft:durability_sensor</a>
  * @since 1.0.0

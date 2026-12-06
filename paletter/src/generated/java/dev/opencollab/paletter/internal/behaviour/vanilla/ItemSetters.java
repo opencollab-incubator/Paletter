@@ -32,18 +32,18 @@ public final class ItemSetters {
     }
 
     /**
-     * {@link ItemBehaviour#MAX_DAMAGE}: one value for every state
+     * {@link ItemBehaviour#MAX_DURABILITY}: one value for every state
      */
-    public ItemSetters maxDamage(int value) {
-        values[VanillaVersion.index(ItemBehaviour.MAX_DAMAGE)] = value;
+    public ItemSetters maxDurability(int value) {
+        values[VanillaVersion.index(ItemBehaviour.MAX_DURABILITY)] = value;
         return this;
     }
 
     /**
-     * {@link ItemBehaviour#MAX_DAMAGE}: no value is known
+     * {@link ItemBehaviour#MAX_DURABILITY}: no value is known
      */
-    public ItemSetters maxDamageUnknown() {
-        values[VanillaVersion.index(ItemBehaviour.MAX_DAMAGE)] = null;
+    public ItemSetters maxDurabilityUnknown() {
+        values[VanillaVersion.index(ItemBehaviour.MAX_DURABILITY)] = null;
         return this;
     }
 
@@ -96,50 +96,50 @@ public final class ItemSetters {
     }
 
     /**
-     * {@link ItemBehaviour#NUTRITION}: one value for every state
+     * {@link ItemBehaviour#FOOD_NUTRITION}: one value for every state
      */
-    public ItemSetters nutrition(int value) {
-        values[VanillaVersion.index(ItemBehaviour.NUTRITION)] = value;
+    public ItemSetters foodNutrition(int value) {
+        values[VanillaVersion.index(ItemBehaviour.FOOD_NUTRITION)] = value;
         return this;
     }
 
     /**
-     * {@link ItemBehaviour#NUTRITION}: no value is known
+     * {@link ItemBehaviour#FOOD_NUTRITION}: no value is known
      */
-    public ItemSetters nutritionUnknown() {
-        values[VanillaVersion.index(ItemBehaviour.NUTRITION)] = null;
+    public ItemSetters foodNutritionUnknown() {
+        values[VanillaVersion.index(ItemBehaviour.FOOD_NUTRITION)] = null;
         return this;
     }
 
     /**
-     * {@link ItemBehaviour#SATURATION_MODIFIER}: one value for every state
+     * {@link ItemBehaviour#FOOD_SATURATION_MODIFIER}: one value for every state
      */
-    public ItemSetters saturationModifier(float value) {
-        values[VanillaVersion.index(ItemBehaviour.SATURATION_MODIFIER)] = value;
+    public ItemSetters foodSaturationModifier(float value) {
+        values[VanillaVersion.index(ItemBehaviour.FOOD_SATURATION_MODIFIER)] = value;
         return this;
     }
 
     /**
-     * {@link ItemBehaviour#SATURATION_MODIFIER}: no value is known
+     * {@link ItemBehaviour#FOOD_SATURATION_MODIFIER}: no value is known
      */
-    public ItemSetters saturationModifierUnknown() {
-        values[VanillaVersion.index(ItemBehaviour.SATURATION_MODIFIER)] = null;
+    public ItemSetters foodSaturationModifierUnknown() {
+        values[VanillaVersion.index(ItemBehaviour.FOOD_SATURATION_MODIFIER)] = null;
         return this;
     }
 
     /**
-     * {@link ItemBehaviour#CAN_ALWAYS_EAT}: one value for every state
+     * {@link ItemBehaviour#FOOD_CAN_ALWAYS_EAT}: one value for every state
      */
-    public ItemSetters canAlwaysEat(boolean value) {
-        values[VanillaVersion.index(ItemBehaviour.CAN_ALWAYS_EAT)] = value;
+    public ItemSetters foodCanAlwaysEat(boolean value) {
+        values[VanillaVersion.index(ItemBehaviour.FOOD_CAN_ALWAYS_EAT)] = value;
         return this;
     }
 
     /**
-     * {@link ItemBehaviour#CAN_ALWAYS_EAT}: no value is known
+     * {@link ItemBehaviour#FOOD_CAN_ALWAYS_EAT}: no value is known
      */
-    public ItemSetters canAlwaysEatUnknown() {
-        values[VanillaVersion.index(ItemBehaviour.CAN_ALWAYS_EAT)] = null;
+    public ItemSetters foodCanAlwaysEatUnknown() {
+        values[VanillaVersion.index(ItemBehaviour.FOOD_CAN_ALWAYS_EAT)] = null;
         return this;
     }
 

@@ -45,7 +45,7 @@ final class BehaviourCaptures {
      * BDS Script API dump 1.26.36.1.
      */
     static final Capture SCRIPT_API_26_30_SOLID = new Capture(Provenance.Source.SCRIPT_API,
-    "Paletter data/bds/1.26.36.1/behaviour-dump.json.gz (solid, liquid_flow_directions, movement_type, sticky_type, accumulates_snow, snow_loggable, obstructs_rain)",
+    "Paletter data/bds/1.26.36.1/behaviour-dump.json.gz (solid, liquid_flow_directions, movement_type, movable_sticky, accumulates_snow, snow_loggable, obstructs_rain)",
     V26_30);
 
     /**
@@ -65,22 +65,22 @@ final class BehaviourCaptures {
     /**
      * BDS Script API dump 1.26.36.1.
      */
-    static final Capture SCRIPT_API_26_30_TINT_METHOD = new Capture(Provenance.Source.SCRIPT_API,
-    "Paletter data/bds/1.26.36.1/behaviour-dump.json.gz (tint_method)",
+    static final Capture SCRIPT_API_26_30_MAP_COLOR_TINT_METHOD = new Capture(Provenance.Source.SCRIPT_API,
+    "Paletter data/bds/1.26.36.1/behaviour-dump.json.gz (map_color_tint_method)",
     V26_30);
 
     /**
      * BDS Script API dump 1.26.36.1.
      */
     static final Capture SCRIPT_API_26_30_MAX_STACK_SIZE = new Capture(Provenance.Source.SCRIPT_API,
-    "Paletter data/bds/1.26.36.1/behaviour-dump.json.gz (max_stack_size, max_damage, weight)",
+    "Paletter data/bds/1.26.36.1/behaviour-dump.json.gz (max_stack_size, max_durability, weight)",
     V26_30);
 
     /**
      * BDS Script API dump 1.26.36.1.
      */
-    static final Capture SCRIPT_API_26_30_NUTRITION = new Capture(Provenance.Source.SCRIPT_API,
-    "Paletter data/bds/1.26.36.1/behaviour-dump.json.gz (nutrition, saturation_modifier, can_always_eat)",
+    static final Capture SCRIPT_API_26_30_FOOD_NUTRITION = new Capture(Provenance.Source.SCRIPT_API,
+    "Paletter data/bds/1.26.36.1/behaviour-dump.json.gz (food_nutrition, food_saturation_modifier, food_can_always_eat)",
     V26_30);
 
     /**
@@ -122,7 +122,7 @@ final class BehaviourCaptures {
      * BDS Script API dump 1.26.45.1.
      */
     static final Capture SCRIPT_API_26_40_SOLID = new Capture(Provenance.Source.SCRIPT_API,
-    "Paletter data/bds/1.26.45.1/behaviour-dump.json.gz (solid, liquid_flow_directions, movement_type, sticky_type, accumulates_snow, snow_loggable, obstructs_rain)",
+    "Paletter data/bds/1.26.45.1/behaviour-dump.json.gz (solid, liquid_flow_directions, movement_type, movable_sticky, accumulates_snow, snow_loggable, obstructs_rain)",
     V26_40);
 
     /**
@@ -142,22 +142,22 @@ final class BehaviourCaptures {
     /**
      * BDS Script API dump 1.26.45.1.
      */
-    static final Capture SCRIPT_API_26_40_TINT_METHOD = new Capture(Provenance.Source.SCRIPT_API,
-    "Paletter data/bds/1.26.45.1/behaviour-dump.json.gz (tint_method)",
+    static final Capture SCRIPT_API_26_40_MAP_COLOR_TINT_METHOD = new Capture(Provenance.Source.SCRIPT_API,
+    "Paletter data/bds/1.26.45.1/behaviour-dump.json.gz (map_color_tint_method)",
     V26_40);
 
     /**
      * BDS Script API dump 1.26.45.1.
      */
     static final Capture SCRIPT_API_26_40_MAX_STACK_SIZE = new Capture(Provenance.Source.SCRIPT_API,
-    "Paletter data/bds/1.26.45.1/behaviour-dump.json.gz (max_stack_size, max_damage, weight)",
+    "Paletter data/bds/1.26.45.1/behaviour-dump.json.gz (max_stack_size, max_durability, weight)",
     V26_40);
 
     /**
      * BDS Script API dump 1.26.45.1.
      */
-    static final Capture SCRIPT_API_26_40_NUTRITION = new Capture(Provenance.Source.SCRIPT_API,
-    "Paletter data/bds/1.26.45.1/behaviour-dump.json.gz (nutrition, saturation_modifier, can_always_eat)",
+    static final Capture SCRIPT_API_26_40_FOOD_NUTRITION = new Capture(Provenance.Source.SCRIPT_API,
+    "Paletter data/bds/1.26.45.1/behaviour-dump.json.gz (food_nutrition, food_saturation_modifier, food_can_always_eat)",
     V26_40);
 
     /**
@@ -199,7 +199,7 @@ final class BehaviourCaptures {
      * BDS Script API dump 1.26.52.3.
      */
     static final Capture SCRIPT_API_26_50_SOLID = new Capture(Provenance.Source.SCRIPT_API,
-    "Paletter data/bds/1.26.52.3/behaviour-dump.json.gz (solid, liquid_flow_directions, movement_type, sticky_type, accumulates_snow, snow_loggable, obstructs_rain)",
+    "Paletter data/bds/1.26.52.3/behaviour-dump.json.gz (solid, liquid_flow_directions, movement_type, movable_sticky, accumulates_snow, snow_loggable, obstructs_rain)",
     V26_50);
 
     /**
@@ -219,22 +219,22 @@ final class BehaviourCaptures {
     /**
      * BDS Script API dump 1.26.52.3.
      */
-    static final Capture SCRIPT_API_26_50_TINT_METHOD = new Capture(Provenance.Source.SCRIPT_API,
-    "Paletter data/bds/1.26.52.3/behaviour-dump.json.gz (tint_method)",
+    static final Capture SCRIPT_API_26_50_MAP_COLOR_TINT_METHOD = new Capture(Provenance.Source.SCRIPT_API,
+    "Paletter data/bds/1.26.52.3/behaviour-dump.json.gz (map_color_tint_method)",
     V26_50);
 
     /**
      * BDS Script API dump 1.26.52.3.
      */
     static final Capture SCRIPT_API_26_50_MAX_STACK_SIZE = new Capture(Provenance.Source.SCRIPT_API,
-    "Paletter data/bds/1.26.52.3/behaviour-dump.json.gz (max_stack_size, max_damage, weight)",
+    "Paletter data/bds/1.26.52.3/behaviour-dump.json.gz (max_stack_size, max_durability, weight)",
     V26_50);
 
     /**
      * BDS Script API dump 1.26.52.3.
      */
-    static final Capture SCRIPT_API_26_50_NUTRITION = new Capture(Provenance.Source.SCRIPT_API,
-    "Paletter data/bds/1.26.52.3/behaviour-dump.json.gz (nutrition, saturation_modifier, can_always_eat)",
+    static final Capture SCRIPT_API_26_50_FOOD_NUTRITION = new Capture(Provenance.Source.SCRIPT_API,
+    "Paletter data/bds/1.26.52.3/behaviour-dump.json.gz (food_nutrition, food_saturation_modifier, food_can_always_eat)",
     V26_50);
 
     /**
@@ -276,7 +276,7 @@ final class BehaviourCaptures {
      * BDS Script API dump 1.26.63.1.
      */
     static final Capture SCRIPT_API_26_60_SOLID = new Capture(Provenance.Source.SCRIPT_API,
-    "Paletter data/bds/1.26.63.1/behaviour-dump.json.gz (solid, liquid_flow_directions, movement_type, sticky_type, accumulates_snow, snow_loggable, obstructs_rain, dampens_vibrations, occludes_vibrations)",
+    "Paletter data/bds/1.26.63.1/behaviour-dump.json.gz (solid, liquid_flow_directions, movement_type, movable_sticky, accumulates_snow, snow_loggable, obstructs_rain, dampens_vibrations, occludes_vibrations)",
     V26_60);
 
     /**
@@ -296,22 +296,22 @@ final class BehaviourCaptures {
     /**
      * BDS Script API dump 1.26.63.1.
      */
-    static final Capture SCRIPT_API_26_60_TINT_METHOD = new Capture(Provenance.Source.SCRIPT_API,
-    "Paletter data/bds/1.26.63.1/behaviour-dump.json.gz (tint_method)",
+    static final Capture SCRIPT_API_26_60_MAP_COLOR_TINT_METHOD = new Capture(Provenance.Source.SCRIPT_API,
+    "Paletter data/bds/1.26.63.1/behaviour-dump.json.gz (map_color_tint_method)",
     V26_60);
 
     /**
      * BDS Script API dump 1.26.63.1.
      */
     static final Capture SCRIPT_API_26_60_MAX_STACK_SIZE = new Capture(Provenance.Source.SCRIPT_API,
-    "Paletter data/bds/1.26.63.1/behaviour-dump.json.gz (max_stack_size, max_damage, weight)",
+    "Paletter data/bds/1.26.63.1/behaviour-dump.json.gz (max_stack_size, max_durability, weight)",
     V26_60);
 
     /**
      * BDS Script API dump 1.26.63.1.
      */
-    static final Capture SCRIPT_API_26_60_NUTRITION = new Capture(Provenance.Source.SCRIPT_API,
-    "Paletter data/bds/1.26.63.1/behaviour-dump.json.gz (nutrition, saturation_modifier, can_always_eat)",
+    static final Capture SCRIPT_API_26_60_FOOD_NUTRITION = new Capture(Provenance.Source.SCRIPT_API,
+    "Paletter data/bds/1.26.63.1/behaviour-dump.json.gz (food_nutrition, food_saturation_modifier, food_can_always_eat)",
     V26_60);
 
     /**
@@ -353,7 +353,7 @@ final class BehaviourCaptures {
      * BDS Script API dump 1.26.70.26.
      */
     static final Capture SCRIPT_API_26_70_SOLID = new Capture(Provenance.Source.SCRIPT_API,
-    "Paletter data/bds/1.26.70.26/behaviour-dump.json.gz (solid, liquid_flow_directions, tint_method, movement_type, sticky_type, accumulates_snow, snow_loggable, obstructs_rain, dampens_vibrations, occludes_vibrations)",
+    "Paletter data/bds/1.26.70.26/behaviour-dump.json.gz (solid, liquid_flow_directions, map_color_tint_method, movement_type, movable_sticky, accumulates_snow, snow_loggable, obstructs_rain, dampens_vibrations, occludes_vibrations)",
     V26_70);
 
     /**
@@ -374,14 +374,14 @@ final class BehaviourCaptures {
      * BDS Script API dump 1.26.70.26.
      */
     static final Capture SCRIPT_API_26_70_MAX_STACK_SIZE = new Capture(Provenance.Source.SCRIPT_API,
-    "Paletter data/bds/1.26.70.26/behaviour-dump.json.gz (max_stack_size, max_damage, weight)",
+    "Paletter data/bds/1.26.70.26/behaviour-dump.json.gz (max_stack_size, max_durability, weight)",
     V26_70);
 
     /**
      * BDS Script API dump 1.26.70.26.
      */
-    static final Capture SCRIPT_API_26_70_NUTRITION = new Capture(Provenance.Source.SCRIPT_API,
-    "Paletter data/bds/1.26.70.26/behaviour-dump.json.gz (nutrition, saturation_modifier, can_always_eat)",
+    static final Capture SCRIPT_API_26_70_FOOD_NUTRITION = new Capture(Provenance.Source.SCRIPT_API,
+    "Paletter data/bds/1.26.70.26/behaviour-dump.json.gz (food_nutrition, food_saturation_modifier, food_can_always_eat)",
     V26_70);
 
     /**

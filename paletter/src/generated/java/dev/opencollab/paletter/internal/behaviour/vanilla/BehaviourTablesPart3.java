@@ -214,11 +214,11 @@ final class BehaviourTablesPart3 {
     /**
      * Used by:
      * - minecraft:acacia_fence solid (captures)
-     * - minecraft:acacia_fence tint_method (captures)
+     * - minecraft:acacia_fence map_color_tint_method (captures)
      * - minecraft:bamboo_fence solid (captures)
-     * - minecraft:bamboo_fence tint_method (captures)
+     * - minecraft:bamboo_fence map_color_tint_method (captures)
      * - minecraft:birch_fence solid (captures)
-     * - minecraft:birch_fence tint_method (captures)
+     * - minecraft:birch_fence map_color_tint_method (captures)
      * - and 108 more
      */
     static final Cell SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_5C584E = Cell.table(new String[] {"minecraft:connection_east", "minecraft:connection_north", "minecraft:connection_south", "minecraft:connection_west"},
@@ -252,7 +252,7 @@ final class BehaviourTablesPart3 {
      * - minecraft:campfire solid (captures)
      * - minecraft:campfire liquid_flow_directions (captures)
      * - minecraft:campfire movement_type (captures)
-     * - minecraft:campfire sticky_type (captures)
+     * - minecraft:campfire movable_sticky (captures)
      * - minecraft:campfire accumulates_snow (captures)
      * - minecraft:campfire snow_loggable (captures)
      * - and 3 more
@@ -275,7 +275,7 @@ final class BehaviourTablesPart3 {
 
     /**
      * Used by:
-     * - minecraft:campfire tint_method (captures)
+     * - minecraft:campfire map_color_tint_method (captures)
      */
     static final Cell SOURCES_EXTINGUISHED_CARDINAL_DIRECTION_35AB95 = Cell.table(new String[] {"extinguished", "minecraft:cardinal_direction"},
     new Object[][] {{false, true}, {"east", "north", "south", "west"}},
@@ -286,7 +286,7 @@ final class BehaviourTablesPart3 {
     /**
      * Used by:
      * - minecraft:chorus_plant solid (captures)
-     * - minecraft:chorus_plant tint_method (captures)
+     * - minecraft:chorus_plant map_color_tint_method (captures)
      */
     static final Cell SOURCES_CONNECTION_DOWN_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_UP_CONNECTION_WEST_16DE2D = Cell.table(new String[] {"minecraft:connection_down", "minecraft:connection_east", "minecraft:connection_north", "minecraft:connection_south", "minecraft:connection_up", "minecraft:connection_west"},
     new Object[][] {{false, true}, {false, true}, {false, true}, {false, true}, {false, true}, {false, true}},
@@ -343,7 +343,7 @@ final class BehaviourTablesPart3 {
     /**
      * Used by:
      * - minecraft:fire solid (captures)
-     * - minecraft:fire tint_method (captures)
+     * - minecraft:fire map_color_tint_method (captures)
      */
     static final Cell SOURCES_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_UP_CONNECTION_WEST_066342 = Cell.table(new String[] {"minecraft:connection_east", "minecraft:connection_north", "minecraft:connection_south", "minecraft:connection_up", "minecraft:connection_west"},
     new Object[][] {{false, true}, {false, true}, {false, true}, {false, true}, {false, true}},
@@ -410,8 +410,8 @@ final class BehaviourTablesPart3 {
 
     /**
      * Used by:
-     * - minecraft:scaffolding tint_method
-     * - minecraft:scaffolding sticky_type
+     * - minecraft:scaffolding map_color_tint_method
+     * - minecraft:scaffolding movable_sticky
      */
     static final Cell TABLE_BOTTOM_STABILITY_E7D4CD = Cell.table(new String[] {"bottom", "stability"},
     new Object[][] {{false, true}, {0, 1, 2, 3, 4, 5, 6, 7}},
@@ -430,7 +430,7 @@ final class BehaviourTablesPart3 {
     /**
      * Used by:
      * - minecraft:trip_wire solid (captures)
-     * - minecraft:trip_wire tint_method (captures)
+     * - minecraft:trip_wire map_color_tint_method (captures)
      */
     static final Cell SOURCES_ATTACHED_BIT_DISARMED_BIT_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_WEST_POWERED_BIT_SUSPENDED_BIT_2F2982 = Cell.table(new String[] {"attached_bit", "disarmed_bit", "minecraft:connection_east", "minecraft:connection_north", "minecraft:connection_south", "minecraft:connection_west", "powered_bit", "suspended_bit"},
     new Object[][] {{false, true}, {false, true}, {false, true}, {false, true}, {false, true}, {false, true}, {false, true}, {false, true}},
@@ -615,7 +615,7 @@ final class BehaviourTablesPart3 {
     /**
      * Used by:
      * - minecraft:tripwire_hook solid (captures)
-     * - minecraft:tripwire_hook tint_method (captures)
+     * - minecraft:tripwire_hook map_color_tint_method (captures)
      */
     static final Cell SOURCES_ATTACHED_BIT_POWERED_BIT_23F67A = Cell.table(new String[] {"attached_bit", "powered_bit"},
     new Object[][] {{false, true}, {false, true}},

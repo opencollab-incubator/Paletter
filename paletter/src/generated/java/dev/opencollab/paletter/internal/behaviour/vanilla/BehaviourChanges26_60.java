@@ -270,7 +270,7 @@ final class BehaviourChanges26_60 {
                 .liquidFlowDirections(TABLE_CONNECTION_DOWN_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_UP_CONNECTION_WEST_E9EEC0)
                 .mapColor(0x995ACDFF)
                 .movementType(TABLE_CONNECTION_DOWN_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_UP_CONNECTION_WEST_1C9EC1)
-                .stickyType(TABLE_CONNECTION_DOWN_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_UP_CONNECTION_WEST_3A915B)
+                .movableSticky(TABLE_CONNECTION_DOWN_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_UP_CONNECTION_WEST_3A915B)
                 .accumulatesSnow(TABLE_CONNECTION_DOWN_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_UP_CONNECTION_WEST_6D4E91)
                 .snowLoggable(TABLE_CONNECTION_DOWN_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_UP_CONNECTION_WEST_C9EC2A)
                 .obstructsRain(TABLE_CONNECTION_DOWN_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_UP_CONNECTION_WEST_6D4E91)
@@ -484,7 +484,7 @@ final class BehaviourChanges26_60 {
                 .mapColor(0xFF0000FF)
                 .translucency(1.0f)
                 .movementType(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_UP_CONNECTION_WEST_2441B6)
-                .stickyType(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_UP_CONNECTION_WEST_633590)
+                .movableSticky(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_UP_CONNECTION_WEST_633590)
                 .accumulatesSnow(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_UP_CONNECTION_WEST_C49BD5)
                 .snowLoggable(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_UP_CONNECTION_WEST_C49BD5)
                 .obstructsRain(TABLE_CONNECTION_EAST_CONNECTION_NORTH_CONNECTION_SOUTH_CONNECTION_UP_CONNECTION_WEST_C49BD5)
@@ -1198,13 +1198,13 @@ final class BehaviourChanges26_60 {
                 .liquidFlowDirections("redstone_signal", 0, 63, 1, null, 2, null, 3, null, 4, null,
                         5, null, 6, null, 7, null, 8, null, 9, null, 10, null, 11, null, 12, null,
                         13, null, 14, null, 15, null)
-                .tintMethod("RedStoneWire")
+                .mapColorTintMethod("RedStoneWire")
                 .translucency(0.8f)
                 .thickness(0.07f)
                 .movementType("redstone_signal", 0, "Popped", 1, null, 2, null, 3, null, 4, null,
                         5, null, 6, null, 7, null, 8, null, 9, null, 10, null, 11, null, 12, null,
                         13, null, 14, null, 15, null)
-                .stickyType("redstone_signal", 0, "None", 1, null, 2, null, 3, null, 4, null,
+                .movableSticky("redstone_signal", 0, "None", 1, null, 2, null, 3, null, 4, null,
                         5, null, 6, null, 7, null, 8, null, 9, null, 10, null, 11, null, 12, null,
                         13, null, 14, null, 15, null)
                 .accumulatesSnow("redstone_signal", 0, false, 1, null, 2, null, 3, null, 4, null,

@@ -14,14 +14,12 @@ import org.checkerframework.checker.nullness.qual.Nullable;
  * Adds per-instance metadata for this block.
  * <p>
  * Add-on JSON: {@code "minecraft:block_entity"}.
- * Server only below protocol 2193: BDS accepts it in packs but sends nothing to clients there (Bedrock 26.30,
- * 26.40), so those palettes leave it out and add a report warning. Sent from protocol 2193 (Bedrock 26.50).
  *
  * @see <a href="https://learn.microsoft.com/en-us/minecraft/creator/reference/content/blockreference/examples/blockcomponents/minecraftblock_block_entity?view=minecraft-bedrock-stable">Microsoft Learn: minecraft:block_entity</a>
  * @since 1.0.0
  */
 @ServerOnly(
-        until = 2193
+        until = "26.50"
 )
 public final class BlockEntity implements BlockComponent {
     /**
