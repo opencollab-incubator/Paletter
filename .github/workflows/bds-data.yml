@@ -152,13 +152,16 @@ jobs:
           if [ "$VERIFY_ONLY" = true ]; then ARGS+=(--verify-only); fi
           "$TOOLS" "${ARGS[@]}"
           echo "exit=$?" >> "$GITHUB_OUTPUT"
-      # The component API follows the inferred mappings; then compile what the generators wrote
+      # The component API follows the inferred mappings; the block definitions and the behaviour data follow the bundled
+      # palettes and data/bds/builds.json (which update may write last, after its own generators ran), each in a Gradle
+      # run of its own (docs/updating.md); then compile what the generators wrote
       - name: Generate the code
         id: codegen
         if: inputs.verify-only != true && (steps.run.outputs.exit == '0' || steps.run.outputs.exit == '2')
         run: |
           set +e
-          ./gradlew :tools:generateComponentApi && ./gradlew :paletter:classes :paletter-recipes:classes
+          ./gradlew :tools:generateComponentApi && ./gradlew :tools:generateBlocks && ./gradlew :tools:generateBehaviour \
+            && ./gradlew :paletter:classes :paletter-recipes:classes
           echo "exit=$?" >> "$GITHUB_OUTPUT"
       # What publish reads (`daily result`: values only, checked again there). Written last, after the patch exists, so a
       # failure on the way can never look like "no changes"; a step that died before its exit code counts as a failure

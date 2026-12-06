@@ -120,6 +120,35 @@ class BehaviourStageTest {
     }
 
     @Test
+    void buildToBuildTheDumpIsComparedWithoutWhatChangesFromRunToRun() throws IOException {
+        JsonObject committed = BehaviourDump.read(ROOT.resolve("data/bds/" + BUILD + "/" + BehaviourDump.FILE));
+        JsonObject captured = committed.deepCopy();
+        captured.addProperty("bdsVersion", "1.26.66.1");
+        // The world the dump ran in: light levels and the like
+        captured.add("world", JsonParser.parseString("{\"dependent\": {}}"));
+        // A growing plant turns into a random age when placed: which state changes stays compared, not what it became
+        com.google.gson.JsonArray first = captured.getAsJsonArray("changedOnPlacement").get(0).getAsJsonArray();
+        first.set(2, JsonParser.parseString("{\"growing_plant_age\": 99}"));
+        assertFalse(BehaviourDump.sameContent(committed, captured));
+        assertTrue(BehaviourDump.sameData(committed, captured, java.util.Set.of()));
+
+        // The items only the Education Edition dump lists, which the committed dump predates
+        captured.getAsJsonObject("items").add("minecraft:element_1", captured.getAsJsonObject("items").get("minecraft:stick"));
+        assertFalse(BehaviourDump.sameData(committed, captured, java.util.Set.of()));
+        assertTrue(BehaviourDump.predatesEducation(committed, java.util.Set.of("minecraft:element_1")));
+        assertTrue(BehaviourDump.sameData(committed, captured, java.util.Set.of("minecraft:element_1")));
+        // A committed dump that has them is compared with them
+        assertFalse(BehaviourDump.predatesEducation(captured, java.util.Set.of("minecraft:element_1")));
+
+        // Anything else is a change: a state that no longer changes on placement, and what the dump reads
+        JsonObject fewer = captured.deepCopy();
+        fewer.getAsJsonArray("changedOnPlacement").remove(0);
+        assertFalse(BehaviourDump.sameData(committed, fewer, java.util.Set.of("minecraft:element_1")));
+        captured.add("unread", JsonParser.parseString("[\"X.y\"]"));
+        assertFalse(BehaviourDump.sameData(committed, captured, java.util.Set.of("minecraft:element_1")));
+    }
+
+    @Test
     void aPreviewBuildIsTheBetaItReports() throws IOException {
         BehaviourStage.requireBuild("1.26.70.24", true, "1.26.70-beta24");
         BehaviourStage.requireBuild("1.26.63.1", false, "1.26.63.1");

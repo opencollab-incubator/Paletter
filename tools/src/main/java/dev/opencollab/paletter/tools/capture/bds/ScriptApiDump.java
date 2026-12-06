@@ -82,6 +82,36 @@ public final class ScriptApiDump {
         }
     }
 
+    /**
+     * The items only the dump with Education Edition content lists (the ones {@link #withItemsOf} adds): empty when that
+     * dump did not run.
+     *
+     * @param marker the add-on's marker ({@code PALETTER} for this dump)
+     */
+    public static java.util.Set<String> educationOnly(Path log, String marker) throws IOException {
+        if (!Files.exists(educationLog(log))) {
+            return java.util.Set.of();
+        }
+        JsonObject base = JsonParser.parseString(BdsDump.json(log, marker)[1]).getAsJsonObject().getAsJsonObject("items");
+        JsonObject education = JsonParser.parseString(BdsDump.json(educationLog(log), marker)[1]).getAsJsonObject().getAsJsonObject("items");
+        return educationOnly(base, education);
+    }
+
+    /** The keys of {@code education} that {@code base} lacks, sorted. */
+    static java.util.Set<String> educationOnly(JsonObject base, JsonObject education) {
+        java.util.Set<String> only = new java.util.TreeSet<>(education.keySet());
+        only.removeAll(base.keySet());
+        return only;
+    }
+
+    /**
+     * Whether a committed dump was captured before the dumps ran once more with Education Edition content on: it lists
+     * none of the items only that run lists. Such a dump is compared without them.
+     */
+    public static boolean predatesEducation(java.util.Collection<String> committedItems, java.util.Set<String> educationOnly) {
+        return !educationOnly.isEmpty() && educationOnly.stream().noneMatch(committedItems::contains);
+    }
+
     /** The console log of the dump with Education Edition content, next to the dump's own. */
     public static Path educationLog(Path log) {
         return log.resolveSibling("education-" + log.getFileName());

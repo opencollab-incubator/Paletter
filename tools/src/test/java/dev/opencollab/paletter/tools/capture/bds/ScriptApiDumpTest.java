@@ -8,6 +8,8 @@ import java.util.List;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class ScriptApiDumpTest {
     @Test
@@ -35,5 +37,20 @@ class ScriptApiDumpTest {
         String education = "{\"items\":{\"minecraft:stick\":{\"max_stack\":1},\"minecraft:element_1\":{\"max_stack\":64}},\"errors\":[]}";
         assertEquals("{\"items\":{\"minecraft:stick\":{\"max_stack\":64},\"minecraft:element_1\":{\"max_stack\":64}},\"errors\":[]}",
             ScriptApiDump.withItemsOf(dump, education));
+    }
+
+    @Test
+    void theItemsOnlyTheEducationDumpListsAreKnownAndADumpBeforeItIsComparedWithoutThem() {
+        JsonObject base = JsonParser.parseString("{\"minecraft:stick\":{},\"minecraft:apple\":{}}").getAsJsonObject();
+        JsonObject education = JsonParser.parseString("{\"minecraft:stick\":{},\"minecraft:element_1\":{},\"minecraft:balloon\":{}}").getAsJsonObject();
+        java.util.Set<String> only = ScriptApiDump.educationOnly(base, education);
+        assertEquals(java.util.Set.of("minecraft:element_1", "minecraft:balloon"), only);
+
+        // A dump that lists none of them was captured before the Education Edition dump ran
+        assertTrue(ScriptApiDump.predatesEducation(List.of("minecraft:stick", "minecraft:apple"), only));
+        // One that lists any of them was not, and nothing is left out: a removed item is a change
+        assertFalse(ScriptApiDump.predatesEducation(List.of("minecraft:stick", "minecraft:balloon"), only));
+        // Without an Education Edition dump there is nothing to leave out
+        assertFalse(ScriptApiDump.predatesEducation(List.of("minecraft:stick"), java.util.Set.of()));
     }
 }

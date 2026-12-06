@@ -359,6 +359,23 @@ class BuildHistoryTest {
         assertTrue(BuildHistory.read(root).isEmpty());
     }
 
+    @Test
+    void aHotfixUpdateIsRecordedLikeACheckedBuild(@TempDir Path root, @TempDir Path cache) throws Exception {
+        committed(root, "1.26.63.1", 2225);
+        BuildHistory.recordHotfix(root, cache, "1.26.66.1", "1.26.63.1", new BuildHistory.Outcome(2225, false, false,
+            List.of("Script API: the 187 Education Edition items")), BuildHistory.FROM_LINKS_API);
+        Map<String, BuildHistory.Entry> record = BuildHistory.read(root);
+        assertEquals(new BuildHistory.Entry(2225, "1.26.63.1", BuildHistory.FROM_LINKS_API, null,
+            List.of("Script API: the 187 Education Edition items")), record.get("1.26.66.1"));
+        assertFalse(Files.exists(root.resolve("data/bds/1.26.66.1")));
+
+        // One that differs is kept by a history check, with its captures (what update wrote): a gap, never the import build
+        committed(root, "1.26.67.1", 2225);
+        BuildHistory.recordHotfix(root, cache, "1.26.67.1", "1.26.63.1", new BuildHistory.Outcome(2225, false, true), BuildHistory.FROM_LINKS_API);
+        BuildHistory.Entry kept = BuildHistory.read(root).get("1.26.67.1");
+        assertTrue(kept.kept() && kept.keptByHistoryCheck(), kept.toString());
+    }
+
     private static void committed(Path root, String build, int protocol) throws IOException {
         Path spec = root.resolve("data/bds").resolve(build).resolve("spec");
         Files.createDirectories(spec);

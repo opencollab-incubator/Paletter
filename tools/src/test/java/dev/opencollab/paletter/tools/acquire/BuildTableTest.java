@@ -90,6 +90,25 @@ class BuildTableTest {
     }
 
     @Test
+    void aHotfixIsCheckedAgainstTheBuildItsDataVersionWasImportedFromAndThenVerified() {
+        Map<String, BuildHistory.Entry> record = new TreeMap<>(Versions.ORDER);
+        record.put("1.26.63.1", new BuildHistory.Entry(2225, null));
+        Map<String, Integer> captured = Map.of("1.26.63.1", 2225);
+        List<BuildTable.Row> rows = BuildTable.rows(record, captured, INDEX);
+        // A build of the import build's protocol is its hotfix; another protocol of the window is not
+        assertEquals("1.26.63.1", BuildTable.importBuildOf(rows, 2225));
+        assertEquals(null, BuildTable.importBuildOf(rows, 2226));
+        assertEquals(null, BuildTable.importBuildOf(rows, 1001));
+
+        // Recorded identical (what update records for a hotfix that sends the same data): verified, the import build stays
+        record.put("1.26.66.1", new BuildHistory.Entry(2225, "1.26.63.1", BuildHistory.FROM_LINKS_API, null, List.of()));
+        rows = BuildTable.rows(record, captured, INDEX);
+        assertEquals(List.of(BuildTable.Status.IMPORTED, BuildTable.Status.IDENTICAL), rows.stream().map(BuildTable.Row::status).toList());
+        assertEquals(List.of("26.60 1.26.63.1 2225", "26.60 1.26.66.1 2225"), verified(rows));
+        assertEquals("1.26.63.1", BuildTable.importBuildOf(rows, 2225));
+    }
+
+    @Test
     void theCommittedListMatchesTheRecord() throws IOException {
         Path resources = ROOT.resolve("paletter/src/main/resources/paletter");
         List<Importer.IndexEntry> index = Importer.readIndex(resources);

@@ -132,7 +132,10 @@ final class ExperimentStage {
             try {
                 runner.rerun(server, dumpLog, ctx.timeout, ctx.port, toggles);
                 CapturedData allCapture = CapturedData.read(work.resolve("experiments/all"));
-                result.all = ExperimentAttribution.diff(base, allCapture, dump, BdsDump.read(dumpLog));
+                // The reruns run on the world the Education Edition dump left behind, which keeps some of its items: compared
+                // without the items only that dump lists, on both sides
+                BdsDump baseDump = dump == null ? null : dump.withoutItems(runs.educationOnly);
+                result.all = ExperimentAttribution.diff(base, allCapture, baseDump, BdsDump.read(dumpLog).withoutItems(runs.educationOnly));
                 if (mode.equals("each")) {
                     for (String toggle : result.current) {
                         LevelDat.setExperiments(levelDat, List.of(toggle));
@@ -151,7 +154,7 @@ final class ExperimentStage {
                         Path log = work.resolve("experiments/bds-dump-" + toggle + ".log");
                         runner.rerun(server, log, ctx.timeout, ctx.port, List.of(toggle));
                         CapturedData with = CapturedData.read(out);
-                        ExperimentAttribution.Diff diff = ExperimentAttribution.diff(base, with, dump, BdsDump.read(log));
+                        ExperimentAttribution.Diff diff = ExperimentAttribution.diff(base, with, baseDump, BdsDump.read(log).withoutItems(runs.educationOnly));
                         result.each.put(toggle, diff);
                         result.changedItems.put(toggle, ExperimentAttribution.changedItems(diff, with));
                         result.content.put(toggle, diff.content(creativeBefore));

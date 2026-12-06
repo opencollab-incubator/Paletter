@@ -7,6 +7,11 @@ import java.nio.file.Path;
 public final class Runs {
     public Path dumpLog;
     public String dumpJson;
+    /**
+     * The items only the Script API dump with Education Edition content listed ({@code ScriptApiDump#educationOnly}): a
+     * committed dump captured before that rerun is compared without them, and the experiment reruns are compared without them.
+     */
+    public java.util.Set<String> educationOnly = java.util.Set.of();
     public Integer protocol;
     public String bdsVersion;
     /** The protocol of the codec that decoded the captures when it is not {@link #protocol} (the library has none for it), else null. */

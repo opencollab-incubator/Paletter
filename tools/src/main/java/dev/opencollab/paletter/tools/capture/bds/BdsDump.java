@@ -79,6 +79,18 @@ public record BdsDump(
     public record Variant(String localizationKey, String potion) {
     }
 
+    /** This dump without the items named (and their variants): for comparing with a dump that never listed them. */
+    public BdsDump withoutItems(java.util.Collection<String> names) {
+        if (names.isEmpty()) {
+            return this;
+        }
+        Map<String, Item> keptItems = new java.util.LinkedHashMap<>(items);
+        Map<String, Map<Integer, Variant>> keptVariants = new java.util.LinkedHashMap<>(itemVariants);
+        names.forEach(keptItems::remove);
+        names.forEach(keptVariants::remove);
+        return new BdsDump(version, itemTags, blockDefaults, blockStates, blockTags, blockItems, keptItems, keptVariants, stateTypes, errors);
+    }
+
     /**
      * @param log a console log of the dump add-on, or a stored dump ({@code data/bds/<version>/dump.json.gz}, the
      *            version being the name of the directory)

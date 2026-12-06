@@ -49,8 +49,14 @@ public final class UpdateContext {
      * {@code --against <build>}: a history check of an earlier or later build ({@link BuildHistory}). Its captures are
      * compared with the committed captures of that build instead of the newest ones, and only {@code data/bds/<this
      * build>} is written (when anything differs); bundled data, constants, the content log and the model stay as they are.
+     * Set by {@link #hotfixOf} too.
      */
-    public final String against;
+    public String against;
+    /**
+     * The build a release {@code update} turned into a history check against ({@link #hotfixOf}), null if it did not. Such a
+     * run also records its outcome in {@code data/bds/builds.json}, as {@code builds check} would.
+     */
+    public String hotfixOf;
     /**
      * {@code --capture-only <dir>}: the capture half of a full recapture (see docs/data-pipeline.md, "Full recapture"). The
      * run captures and compares as usual, but writes nothing into the repository: the files that would go to
@@ -59,6 +65,20 @@ public final class UpdateContext {
      * captures of every build. Works for releases and previews, with or without {@code --against}.
      */
     public final Path captureOnly;
+    /**
+     * Turns a release {@code update} of a build into a history check against {@code importBuild}: the build speaks the
+     * protocol of a bundled data version and is newer than the build that version was imported from, so it is a hotfix
+     * of that build. Like {@code builds check}, it is recorded identical to it, or kept with its captures when it differs
+     * (see docs/data-pipeline.md, "Every release build"); it never becomes the source of the data version.
+     */
+    public void hotfixOf(String importBuild) {
+        if (against != null || captureOnly != null || preview) {
+            throw new IllegalStateException("Only a release update turns into a history check");
+        }
+        this.against = BuildNumber.require(importBuild);
+        this.hotfixOf = against;
+    }
+
     /** In a history check: what this run would write into {@code data/bds/<build>}, written only when it differs. */
     private final Map<Path, byte[]> pending = new LinkedHashMap<>();
     /** The build this run captures ({@link Update#begin}); set with the report. */

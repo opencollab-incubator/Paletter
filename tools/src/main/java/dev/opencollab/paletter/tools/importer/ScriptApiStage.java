@@ -6,6 +6,7 @@ import dev.opencollab.paletter.tools.pipeline.UpdateContext;
 import dev.opencollab.paletter.tools.verify.Report;
 import dev.opencollab.paletter.tools.acquire.BdsDistribution;
 import dev.opencollab.paletter.tools.capture.bds.BdsDump;
+import dev.opencollab.paletter.tools.capture.bds.ScriptApiDump;
 import dev.opencollab.paletter.tools.capture.bds.ScriptModules;
 import dev.opencollab.paletter.tools.capture.bds.BdsDocGen;
 import dev.opencollab.paletter.tools.verify.Diff;
@@ -40,7 +41,17 @@ public final class ScriptApiStage {
         } else {
             String baselineVersion = baselineBuild;
             BdsDump baseline = BdsDump.parse(UpdateContext.readGzipText(baselineFile), baselineVersion);
-            Diff diff = Diff.scriptApi(baseline, dump);
+            BdsDump compared = dump;
+            if (ScriptApiDump.predatesEducation(baseline.items().keySet(), runs.educationOnly)) {
+                // Not a change of BDS: the baseline's dump ran before the dumps ran once more with Education Edition content on
+                compared = dump.withoutItems(runs.educationOnly);
+                ctx.report.check(Report.Status.INFO, "Script API: Education Edition items", runs.educationOnly.size()
+                    + " items only the dump with Education Edition content lists; the dump of " + baselineVersion
+                    + " was captured before that dump ran, so they are left out of the comparison");
+                ctx.report.notCompared.add("Script API: the " + runs.educationOnly.size() + " Education Edition items ("
+                    + baselineVersion + "'s dump predates the Education Edition dump)");
+            }
+            Diff diff = Diff.scriptApi(baseline, compared);
             ctx.compared(diff.identical(), "Script API vs baseline " + baselineVersion, diff.identical() ? "identical" : diff.count() + " differences");
             ctx.report.diff("Script API: BDS " + distribution.version() + " vs baseline " + baselineVersion, diff);
             valueOrder(baseline, dump);
