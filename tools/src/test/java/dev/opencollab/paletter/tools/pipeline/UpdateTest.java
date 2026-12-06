@@ -55,6 +55,21 @@ class UpdateTest {
     }
 
     @Test
+    void aBuildBelongsToTheVersionWhoseProtocolWindowHoldsIt() {
+        List<Importer.IndexEntry> index = List.of(new Importer.IndexEntry("26.30", 1001, false), new Importer.IndexEntry("26.40", 2168, false),
+            new Importer.IndexEntry("26.50", 2193, false), new Importer.IndexEntry("26.60", 2225, false), new Importer.IndexEntry("26.70", 2259, true));
+        assertEquals("26.40", UpdateContext.bundledName(index, 2168, "1.26.40.1"));
+        // A hotfix with a protocol of its own: its release, not the version of the next protocol
+        assertEquals("26.40", UpdateContext.bundledName(index, 2180, "1.26.45.1"));
+        assertEquals("26.60", UpdateContext.bundledName(index, 2230, "1.26.66.1"));
+        assertEquals("26.70", UpdateContext.bundledName(index, 2259, "1.26.70.26"));
+        // Past the newest version: its line, else a new version
+        assertEquals("26.70", UpdateContext.bundledName(index, 2262, "1.26.70.27"));
+        assertEquals(null, UpdateContext.bundledName(index, 2290, "1.26.80.20"));
+        assertEquals(null, UpdateContext.bundledName(index, 900, "1.26.20.1"));
+    }
+
+    @Test
     void onlyBehaviourGettersOfTheInventoryNeedADecision() {
         assertEquals("BlockPermutation.getAllStates()", InventoryStage.behaviourGetter("+ Script API ScriptModuleMinecraft ScriptBlockPermutation getAllStates()"));
         assertEquals("BlockMapColorComponent.tintMethod", InventoryStage.behaviourGetter("- Script API ScriptModuleMinecraft ScriptBlockMapColorComponent get tintMethod"));

@@ -310,13 +310,35 @@ public final class UpdateContext {
         return name;
     }
 
-    public String bundledName(int protocol) throws IOException {
-        for (Importer.IndexEntry entry : Importer.readIndex(resources)) {
-            if (entry.protocol() == protocol) {
-                return entry.name();
+    /**
+     * The bundled version a build belongs to, null if it is of a new one: see {@link #bundledName(List, int, String)}.
+     */
+    public String bundledName(int protocol, String build) throws IOException {
+        return bundledName(Importer.readIndex(resources), protocol, build);
+    }
+
+    /**
+     * The bundled version whose protocol window holds a build's protocol: the newest one not newer than it, as the library
+     * serves it ({@code 1.26.45.1} is served {@code 26.40}, not the version of the next protocol). Past the newest version
+     * the window is open, so a build there belongs to it only if it is of its line; else it is of a new version (null).
+     *
+     * @param index the bundled versions, by protocol
+     */
+    static String bundledName(List<Importer.IndexEntry> index, int protocol, String build) {
+        Importer.IndexEntry holder = null;
+        for (Importer.IndexEntry entry : index) {
+            if (entry.protocol() <= protocol) {
+                holder = entry;
             }
         }
-        return null;
+        if (holder == null) {
+            return null;
+        }
+        boolean newest = holder == index.get(index.size() - 1);
+        if (newest && holder.protocol() != protocol && !(BuildNumber.isBuild(build) && BuildNumber.parse(build).inLine(holder.name()))) {
+            return null;
+        }
+        return holder.name();
     }
 
     /**

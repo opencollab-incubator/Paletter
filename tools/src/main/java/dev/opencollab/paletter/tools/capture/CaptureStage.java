@@ -84,7 +84,7 @@ public final class CaptureStage {
                     + reachable.status() + ")");
                 ctx.report.header.put("Transport", raknet ? "RakNet" : "NetherNet (HTTP signaling on server-port, WebRTC; "
                     + "self signed identity bound to the login chain)");
-                runs.existing = ctx.against != null ? ctx.containingVersion(runs.protocol) : ctx.bundledName(runs.protocol);
+                runs.existing = ctx.against != null ? ctx.containingVersion(runs.protocol) : ctx.bundledName(runs.protocol, runs.bdsVersion);
                 runs.reference = palette.reference(runs.existing, dump, runs);
                 Capture.Summary summary = capture(address, runs, work.resolve("vanilla"), null, "vanilla capture");
                 runs.vanilla = work.resolve("vanilla");

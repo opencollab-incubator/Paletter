@@ -91,7 +91,7 @@ public final class NetworkDataStage {
 
     public void networkData(BdsDistribution distribution, BdsDump dump, Runs runs, Staging staging) throws Exception {
         String name = runs.existing != null ? runs.existing : (ctx.options.dataVersion() != null ? ctx.options.dataVersion() : BuildNumber.parse(distribution.version()).dataVersion());
-        ctx.report.header.put("Bundled version", runs.existing != null ? name + " (existing, same protocol)" : name + " (new protocol)");
+        ctx.report.header.put("Bundled version", runs.existing != null ? name + " (existing, its protocol window)" : name + " (new protocol)");
         runs.bundledName = name;
         // The capture in the bundled format, imported into a scratch directory
         Path scratch = staging.directory.resolveSibling("imported");
