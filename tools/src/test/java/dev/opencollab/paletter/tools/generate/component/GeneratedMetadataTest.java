@@ -32,7 +32,8 @@ class GeneratedMetadataTest {
     @Test
     void serverOnlyAnnotationsMatchTheWindows() throws Exception {
         int annotated = 0;
-        for (ApiModel.Comp c : model().components) {
+        ApiModel model = model();
+        for (ApiModel.Comp c : model.components) {
             Class<?> type = Class.forName(c.kind.pkg() + "." + c.className);
             ServerOnly serverOnly = type.getAnnotation(ServerOnly.class);
             if (c.serverOnly == null) {
@@ -40,8 +41,8 @@ class GeneratedMetadataTest {
             } else {
                 annotated++;
                 assertNotNull(serverOnly, c.id);
-                assertEquals(c.serverOnly.since(), serverOnly.since(), c.id);
-                assertEquals(c.serverOnly.until(), serverOnly.until(), c.id);
+                assertEquals(c.serverOnly.since() == Integer.MIN_VALUE ? "" : model.dataVersions.get(c.serverOnly.since()), serverOnly.since(), c.id);
+                assertEquals(c.serverOnly.until() == Integer.MAX_VALUE ? "" : model.dataVersions.get(c.serverOnly.until()), serverOnly.until(), c.id);
             }
         }
         assertTrue(annotated > 0, "the bundled model has components that are server only in older protocols");

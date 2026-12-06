@@ -16,6 +16,7 @@ Breaking changes since `main`:
 - Behaviour keys an add-on component sets are named after it: `TINT_METHOD` is `MAP_COLOR_TINT_METHOD`, `STICKY_TYPE`
   `MOVABLE_STICKY`, `MAX_DAMAGE` `MAX_DURABILITY`, `NUTRITION` `FOOD_NUTRITION`, `SATURATION_MODIFIER`
   `FOOD_SATURATION_MODIFIER` and `CAN_ALWAYS_EAT` `FOOD_CAN_ALWAYS_EAT` (key names likewise).
+- `@ServerOnly#since()` and `#until()` are data version names (`"26.60"`), not protocol numbers.
 - `CustomBlock.Permutation` accepts `BlockTags` (sent as the permutation's own `blockTags`, as BDS does).
 - `Palette#encode` sends a stack's block state as `Palette#blockDefinition` does (configured `Fallbacks` applied), not
   the item's default block, where the version lacks the state.

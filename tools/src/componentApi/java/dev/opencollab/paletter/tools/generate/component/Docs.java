@@ -65,7 +65,7 @@ public final class Docs {
 
     /** "BDS 1.26.63.1", also wrapped over two lines. */
     private static final Pattern BDS_BUILD = Pattern.compile("(?:BDS|Bedrock Dedicated Server)\\s+(\\d+\\.\\d+\\.\\d+(?:\\.\\d+)?)");
-    private static final Pattern BUILD = Pattern.compile("(?<![\\w.])\\d+\\.\\d+\\.\\d+\\.\\d+(?![\\w.])");
+    private static final Pattern BUILD = Pattern.compile("(?<![\\w.])\\d+\\.\\d+\\.\\d+\\.\\d+(?!\\w|\\.\\w)");
     private static final Pattern DATA_BDS_PARENS = Pattern.compile("\\s*\\((?:\\{@code )?data/bds/[^)]*\\)");
     private static final Pattern DATA_BDS = Pattern.compile(",?\\s*(?:\\{@code )?data/bds/[^\\s)}]*}?");
 

@@ -566,7 +566,7 @@ class ComponentGeneratorTest {
         assertEquals(null, model.component("item:test:widget").serverOnly);
         assertEquals(null, model.component("item:test:gadget").serverOnly);
         Map<String, String> files = ComponentGenerator.generate(inputs());
-        assertTrue(files.get("dev/opencollab/paletter/block/component/Glow.java").contains("@ServerOnly(\n        until = 200\n)"));
+        assertTrue(files.get("dev/opencollab/paletter/block/component/Glow.java").contains("@ServerOnly(\n        until = \"9.9\"\n)"));
         assertTrue(!files.get("dev/opencollab/paletter/item/component/Widget.java").contains("@ServerOnly"));
     }
 

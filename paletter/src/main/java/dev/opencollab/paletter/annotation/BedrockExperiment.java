@@ -12,7 +12,7 @@ import java.lang.annotation.Target;
  * the constants of {@code BedrockExperiments}, and enable one with {@code VanillaContent#experiments(String...)}.
  * <p>
  * The gating comes from the docs. Where a BDS capture of the component in a world without experiments exists, the component's
- * Javadoc says <b>BDS-verified</b> and for which builds it holds; without one it says <b>unverified against BDS</b>.
+ * Javadoc says <b>BDS-verified</b> and for which versions it holds; without one it says <b>unverified against BDS</b>.
  * <p>
  * This is separate from {@link Experimental}: that one means the Paletter API itself may change.
  *

@@ -44,11 +44,24 @@ class ComponentWindowsTest {
         components.add("item:test:gadget", g);
         // these windows use protocols of their own, not the ones of the captures
         mappings.getAsJsonArray("captures").forEach(capture -> capture.getAsJsonObject().remove("windowProtocol"));
+        // without them no data version names where glow stops being server only (@ServerOnly(until)): here it is server only
+        // throughout, as it is not under test
+        components.add("block:test:glow", ComponentGeneratorTest.json("{\"windows\": [{\"protocols\": [100, 200], \"status\": \"server-only\", \"fields\": {}}]}"));
         Inputs base = ComponentGeneratorTest.inputs();
         // Optional by hand: these windows show nothing of what BDS sends without them, which would make them required
         base.api().getAsJsonArray("optional").add("item:test:gadget:value");
         base.api().getAsJsonArray("optional").add("item:test:gadget:level");
         return new Inputs(base.components(), base.fixtures(), base.feedback(), mappings, base.transforms(), base.api(), base.since());
+    }
+
+    /** The captures' windows and data versions back, for a window bound that {@code @ServerOnly} names by its data version. */
+    private static void named(Inputs in) {
+        in.mappings().getAsJsonArray("captures").forEach(capture -> {
+            JsonObject c = capture.getAsJsonObject();
+            int protocol = c.get("protocol").getAsInt();
+            c.addProperty("windowProtocol", protocol);
+            c.addProperty("dataVersion", protocol == 100 ? "8.80" : "9.90");
+        });
     }
 
     private static String itemWire(Inputs in) {
@@ -66,12 +79,13 @@ class ComponentWindowsTest {
             g.add(old);
             g.add(window("on", 200));
         });
+        named(in);
         ApiModel model = ComponentGenerator.model(in);
         ApiModel.Comp gadget = model.components.stream().filter(c -> c.id.equals("item:test:gadget")).findFirst().orElseThrow();
         assertEquals(List.of("server-only", "sent"), gadget.windows.stream().map(ApiModel.Window::status).toList());
         assertEquals(gadget.windows.get(1), gadget.latest(), "the API follows the newest window that sends the component");
         String source = itemWire(in);
-        assertTrue(source.contains("ops.when(until(200), () -> {\n            ops.drop("), source);
+        assertTrue(source.contains("ops.when(until(V9_90), () -> {\n            ops.drop("), source);
         assertTrue(source.contains("ops.drop(\"is not sent to clients (BDS: server-only)\")"), source);
         assertTrue(source.contains("ops.field(\"test:gadget.on\""), source);
     }
@@ -107,6 +121,7 @@ class ComponentWindowsTest {
             g.add(window("on", 200));
             g.get(1).getAsJsonObject().addProperty("status", "server-only");
         });
+        named(in);
         ApiModel model = ComponentGenerator.model(in);
         ApiModel.Comp gadget = model.component("item:test:gadget");
         assertTrue(gadget.neverSent());
@@ -332,7 +347,12 @@ class ComponentWindowsTest {
             for (int window : new int[]{99, 149, 199}) {
                 all.add(window);
             }
-            dev.opencollab.paletter.tools.model.MappingWindows.oldest(e.getValue().getAsJsonObject()).add("protocols", all);
+            JsonObject oldest = dev.opencollab.paletter.tools.model.MappingWindows.oldest(e.getValue().getAsJsonObject());
+            oldest.add("protocols", all);
+            // only that window: a later one would start at a protocol no capture here names
+            JsonArray windows = new JsonArray();
+            windows.add(oldest);
+            e.getValue().getAsJsonObject().add("windows", windows);
         });
         Inputs in = new Inputs(base.components(), base.fixtures(), base.feedback(), mappings, base.transforms(), base.api(), base.since());
         String index = ComponentGenerator.generate(in).get("dev/opencollab/paletter/internal/component/ComponentIndex.java");

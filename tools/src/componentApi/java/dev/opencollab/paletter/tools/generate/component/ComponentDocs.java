@@ -42,9 +42,6 @@ final class ComponentDocs {
                 doc.append(String.join("\n", Docs.wrap("Bedrock " + c.bedrockSince + " is the first bundled version with it: the schemas of"
                     + " older captured BDS builds do not have it, so their palettes leave it out and add a report warning."))).append('\n');
             }
-            if (c.serverOnly != null) {
-                doc.append(serverOnlyDoc(model, c));
-            }
             if (c.rejected != null) {
                 doc.append(String.join("\n", Docs.wrap("Retired: " + Docs.escape(rejectedText(model, c))
                     + ". Its encoder writes nothing and adds a report warning, as BDS would never send it to a client."))).append('\n');
@@ -96,36 +93,6 @@ final class ComponentDocs {
         return "replaced by " + String.join(", ", by) + (r.hand() ? " (stated in fixtures.json: " : " (") + Docs.escape(r.evidence()) + ")";
     }
 
-    /** The paragraph that says in which protocols BDS accepts the component without sending it. */
-    private static String serverOnlyDoc(ApiModel model, Comp c) {
-        ApiModel.Window w = c.serverOnly;
-        if (!w.bounded()) {
-            String versions = Docs.releases(model, List.copyOf(model.captureVersions.values()));
-            return String.join("\n", Docs.wrap("Server only: BDS accepts it in packs but sends nothing to clients"
-                + (versions.isEmpty() ? "" : " (" + versions + ")") + ", so it has no client effect. Palettes leave it out without a warning.")) + "\n";
-        }
-        String range = w.since() == Integer.MIN_VALUE ? "below protocol " + w.until()
-            : w.until() == Integer.MAX_VALUE ? "from protocol " + w.since() : "from protocol " + w.since() + " below " + w.until();
-        List<String> captured = new ArrayList<>();
-        model.captureVersions.forEach((protocol, bds) -> {
-            if (protocol >= w.since() && protocol < w.until()) {
-                captured.add(bds);
-            }
-        });
-        StringBuilder text = new StringBuilder("Server only ").append(range).append(": BDS accepts it in packs but sends nothing to clients there");
-        String versions = Docs.releases(model, captured);
-        if (!versions.isEmpty()) {
-            text.append(" (").append(versions).append(")");
-        }
-        text.append(", so those palettes leave it out and add a report warning.");
-        Map.Entry<Integer, String> sent = w.until() == Integer.MAX_VALUE ? null : model.captureVersions.ceilingEntry(w.until());
-        if (sent != null) {
-            String version = Docs.releases(model, List.of(sent.getValue()));
-            text.append(" Sent from protocol ").append(w.until()).append(version.isEmpty() ? "" : " (" + version + ")").append(".");
-        }
-        return String.join("\n", Docs.wrap(text.toString())) + "\n";
-    }
-
     /** The sentence that says since when BDS rejects the component (from the captures), with BDS's own message. */
     private static String rejectedText(ApiModel model, Comp c) {
         ApiModel.Window w = c.rejected;
@@ -143,8 +110,12 @@ final class ComponentDocs {
         return since + (w.mapping().has("note") ? ": " + w.mapping().get("note").getAsString() : "");
     }
 
-    /** What the gating captures verify of a component: where BDS does not take it without experiments, where it does, and where it never does. */
+    /**
+     * What the gating captures verify of a component: where BDS does not take it without experiments, where it does, and
+     * where it never does; each as {@link #ranges}, so the text does not grow with every capture.
+     */
     static String gatingDoc(List<Gating.Result> results, boolean serverOnly) {
+        List<String> all = results.stream().map(Gating.Result::build).toList();
         List<String> gated = results.stream().filter(r -> r.gated(serverOnly)).map(Gating.Result::build).toList();
         List<String> open = results.stream().filter(r -> r.without().equals(Gating.ACCEPTED)).map(Gating.Result::build).toList();
         List<String> never = results.stream().filter(Gating.Result::rejectedAnyway).map(Gating.Result::build).toList();
@@ -152,15 +123,37 @@ final class ComponentDocs {
         StringBuilder doc = new StringBuilder();
         if (!gated.isEmpty()) {
             doc.append("BDS-verified: in a world without experiments BDS ").append(ignored ? "rejects or ignores" : "rejects")
-                .append(" it in ").append(String.join(", ", gated)).append(".\n");
+                .append(" it ").append(ranges(gated, all)).append(".\n");
         }
         if (!open.isEmpty()) {
-            doc.append("BDS takes it without any experiment in ").append(String.join(", ", open)).append(": the docs' gating does not hold there.\n");
+            doc.append("BDS takes it without any experiment ").append(ranges(open, all)).append(": the docs' gating does not hold there.\n");
         }
         if (!never.isEmpty()) {
-            doc.append("BDS rejects it even with the experiments on in ").append(String.join(", ", never)).append(".\n");
+            doc.append("BDS rejects it even with the experiments on ").append(ranges(never, all)).append(".\n");
         }
         return doc.toString();
+    }
+
+    /**
+     * Some of the captured builds as ranges that a later capture does not change: "since A" for a run up to the newest
+     * build, else "in A" or "in A to B"; several runs joined with "and".
+     *
+     * @param all every captured build, the oldest first
+     */
+    static String ranges(List<String> builds, List<String> all) {
+        List<String> parts = new ArrayList<>();
+        for (int i = 0; i < all.size(); i++) {
+            if (!builds.contains(all.get(i))) {
+                continue;
+            }
+            int j = i;
+            while (j + 1 < all.size() && builds.contains(all.get(j + 1))) {
+                j++;
+            }
+            parts.add(j == all.size() - 1 ? "since " + all.get(i) : i == j ? "in " + all.get(i) : "in " + all.get(i) + " to " + all.get(j));
+            i = j;
+        }
+        return String.join(" and ", parts);
     }
 
     /** The Javadoc of a field's accessor, before {@link Docs#bedrock}: its text, its default and every limit with its source. */

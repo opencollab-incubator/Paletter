@@ -182,10 +182,10 @@ final class ValueClassSource {
         if (c.serverOnly != null) {
             AnnotationSpec.Builder serverOnly = AnnotationSpec.builder(SERVER_ONLY);
             if (c.serverOnly.since() != Integer.MIN_VALUE) {
-                serverOnly.addMember("since", "$L", c.serverOnly.since());
+                serverOnly.addMember("since", "$S", model.dataVersion(c.serverOnly.since(), "@ServerOnly"));
             }
             if (c.serverOnly.until() != Integer.MAX_VALUE) {
-                serverOnly.addMember("until", "$L", c.serverOnly.until());
+                serverOnly.addMember("until", "$S", model.dataVersion(c.serverOnly.until(), "@ServerOnly"));
             }
             type.addAnnotation(serverOnly.build());
         }

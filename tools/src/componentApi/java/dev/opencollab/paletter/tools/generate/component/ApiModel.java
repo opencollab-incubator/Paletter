@@ -188,6 +188,20 @@ final class ApiModel {
         }
     }
 
+    /**
+     * @param window the protocol a capture window starts at
+     * @param use what needs the name, for the failure
+     * @return the data version of the capture of the window, e.g. {@code 26.60}
+     */
+    String dataVersion(int window, String use) {
+        String name = dataVersions.get(window);
+        if (name == null) {
+            throw new ComponentGenerator.GenerationException("no data version for protocol " + window + " in the captures of mappings.json (dataVersion), so "
+                + use + " cannot name it");
+        }
+        return name;
+    }
+
     /** A protocol window: the mapping observed for [since, until). */
     record Window(int since, int until, JsonObject mapping) {
         /** @return what BDS did with the component in this window: sent, untestable, server-only, rejected */
