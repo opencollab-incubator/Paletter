@@ -8,10 +8,10 @@ math = "2.0"
 network = "2.0.0.CR6-20261030.131938-23"
 libdatachannel = "0.24.6.0-20261029.091642-10"
 fastutil = "8.5.15"
-checker = "4.4.0"
+checker = "4.5.0"
 gson = "2.15.0"
 # Markdown of the creator docs (tools only)
-commonmark = "0.24.0"
+commonmark = "0.33.0"
 # Code generation only (tools module), never a dependency of paletter. square/javapoet is archived; this is its maintained fork
 javapoet = "0.23.0"
 junit = "6.1.3"
