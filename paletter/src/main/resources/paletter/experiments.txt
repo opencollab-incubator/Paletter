@@ -115,8 +115,6 @@
 26.60 retired y_2026_drop_1
 26.60 retired y_2026_drop_2
 26.60 retired y_2026_drop_3
-26.70 always-on data_driven_vanilla_blocks_and_items
-26.70 current deferred_technical_preview
 26.70 current experimental_creator_cameras
 26.70 current gametest
 26.70 current nether_spawning_balance

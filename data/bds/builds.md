@@ -9,7 +9,8 @@ Every release build `builds check` recorded, with the bundled data version that 
 | 1.26.36.1 | 1001 | 26.30 | kept; 26.30 was imported from it |  | captures in data/bds |
 | 1.26.45.1 | 2169 | 26.40 | kept; 26.40 was imported from it |  | captures in data/bds |
 | 1.26.52.3 | 2193 | 26.50 | kept; 26.50 was imported from it |  | captures in data/bds |
-| 1.26.63.1 | 2225 | 26.60 | kept; 26.60 was imported from it |  | captures in data/bds |
+| 1.26.63.1 | 2225 | 26.60 | kept by update; not 26.60's import build 1.26.70.3 |  | captures in data/bds |
+| 1.26.70.3 | 2259 | 26.60 | kept; 26.60 was imported from it |  | captures in data/bds |
 
 ## Gaps
 
@@ -24,4 +25,4 @@ None: every recorded build of a bundled data version's window sends its data.
 | 26.30 | 1001 | 1001 |
 | 26.40 | 2168 | 2169 (no verified build has the first protocol) |
 | 26.50 | 2193 | 2193 |
-| 26.60 | 2225 | 2225 |
+| 26.60 | 2225 | 2259 (no verified build has the first protocol) |

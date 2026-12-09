@@ -51,6 +51,9 @@
       "protocol": 2259,
       "windowProtocol": 2259,
       "dataVersion": "26.70",
+      "replaces": [
+        "1.26.70.3"
+      ],
       "preview": "26.70",
       "variants": 4235,
       "accepted": 3237,

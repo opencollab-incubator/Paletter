@@ -489,6 +489,12 @@ block definition data around the components: written by BlockCompiler, checked b
 
 - `block:block_definition vanilla_block_data.block_id`
 
+### 1.26.70.3
+
+block definition data around the components: written by BlockCompiler, checked by the conformance suite (1):
+
+- `block:block_definition vanilla_block_data.block_id`
+
 ### 1.26.70.26
 
 block definition data around the components: written by BlockCompiler, checked by the conformance suite (1):

@@ -1,0 +1,43 @@
+{
+  "_generated": "Written by the captures (tools, AddonRecord): the add-on each capture of this build was made with. Do not edit by hand",
+  "behaviour-dump.json.gz": {
+    "sha256": "3ffdd13a5fd2d91a51a4912075e0a4292d7147c4891768f89f1ffc38715243f6",
+    "commit": "456b8957715c4442832cfc761a8711da030a25e1"
+  },
+  "behaviour-probe": {
+    "sha256": "808ca9d7d46182dcee2a9a6fd71374a91f1251c71555b88a01c88d2ab2e386c3",
+    "commit": "456b8957715c4442832cfc761a8711da030a25e1"
+  },
+  "dump.json.gz": {
+    "sha256": "e1b64ddb10dadd8f405db142c75a686eeb5757762869c416e7ff782f40da0036",
+    "commit": "456b8957715c4442832cfc761a8711da030a25e1"
+  },
+  "experiments.json": {
+    "sha256": "e1b64ddb10dadd8f405db142c75a686eeb5757762869c416e7ff782f40da0036",
+    "commit": "456b8957715c4442832cfc761a8711da030a25e1"
+  },
+  "spec": {
+    "sha256": "b82223930881e373d0559bacb2e7b1e2a528d57ae9984eb09bb49c7f11e28eab",
+    "commit": "456b8957715c4442832cfc761a8711da030a25e1"
+  },
+  "spec-experiments": {
+    "sha256": "b82223930881e373d0559bacb2e7b1e2a528d57ae9984eb09bb49c7f11e28eab",
+    "commit": "456b8957715c4442832cfc761a8711da030a25e1"
+  },
+  "spec-format": {
+    "sha256": "9df1565694c212161367d0da31074f3b2d428697281eef05ce072d16a5e0c5d6",
+    "commit": "456b8957715c4442832cfc761a8711da030a25e1"
+  },
+  "spec-gating": {
+    "sha256": "6d70cd246c246b6999b41f54d64ac0d6a3f0ca9e45e545791c1615668bd45368",
+    "commit": "456b8957715c4442832cfc761a8711da030a25e1"
+  },
+  "vanilla/sequential-ids.json.gz": {
+    "sha256": "73b8f2400a43a8c932cd7d1366f3ed29b13eb0b24317af7375c1c2e12da4f031",
+    "commit": "456b8957715c4442832cfc761a8711da030a25e1"
+  },
+  "voxel-shapes": {
+    "sha256": "430338855204f03b17143c8e372e6ca1413e06674edeed95582b086011f67642",
+    "commit": "456b8957715c4442832cfc761a8711da030a25e1"
+  }
+}
