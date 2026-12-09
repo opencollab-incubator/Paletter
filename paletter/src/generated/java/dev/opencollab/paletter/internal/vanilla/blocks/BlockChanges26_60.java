@@ -7,8 +7,8 @@ import static dev.opencollab.paletter.internal.vanilla.blocks.BlockValues.*;
 import dev.opencollab.paletter.internal.vanilla.BlockDefinitions;
 
 /**
- * What changed in the vanilla blocks of 26.60 against 26.50, imported from the captures of BDS 1.26.63.1
- * (data/bds/1.26.63.1; builds.txt verifies 1.26.63.1). A line that gives a block a state order says whether a
+ * What changed in the vanilla blocks of 26.60 against 26.50, imported from the captures of BDS 1.26.70.3
+ * (data/bds/1.26.70.3; builds.txt verifies 1.26.70.3). A line that gives a block a state order says whether a
  * second source (CloudburstMC/Data) confirms it or it is inferred: BDS sends no palette. A position counts in a
  * block's property order, 0 the slowest changing.
  */
