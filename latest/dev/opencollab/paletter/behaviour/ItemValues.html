@@ -184,9 +184,18 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">The item these values are of.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@NonNull <a href="ItemRarity.html" title="enum class in dev.opencollab.paletter.behaviour">ItemRarity</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#rarity(boolean,org.cloudburstmc.nbt.NbtMap)" class="member-name-link">rarity</a><wbr>(boolean&nbsp;enchanted,
+ @Nullable org.cloudburstmc.nbt.NbtMap&nbsp;tag)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">The rarity of a stack of the item, as BDS's <code>Item::getRarity</code> gives it: the rarity some items have of their own
+ (skulls), else the one an int of the stack's NBT gives (an ominous banner, <code>Type</code> 1), else the base rarity
+ <a href="ItemBehaviour.html#RARITY"><code>ItemBehaviour.RARITY</code></a>, one step higher for an enchanted stack (common and uncommon to rare, rare to epic),
+ except for items BDS exempts (the enchanted book).</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -282,6 +291,28 @@ loadScripts(document, 'script');</script>
 <dd>the value, never null</dd>
 <dt>Throws:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/IllegalStateException.html" title="class or interface in java.lang" class="external-link">IllegalStateException</a></code> - if no value is known</dd>
+<dt>Since:</dt>
+<dd>1.0.0</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="rarity(boolean,org.cloudburstmc.nbt.NbtMap)">
+<h3>rarity</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">@NonNull <a href="ItemRarity.html" title="enum class in dev.opencollab.paletter.behaviour">ItemRarity</a></span>&nbsp;<span class="element-name">rarity</span><wbr><span class="parameters">(boolean&nbsp;enchanted,
+ @Nullable org.cloudburstmc.nbt.NbtMap&nbsp;tag)</span></div>
+<div class="block">The rarity of a stack of the item, as BDS's <code>Item::getRarity</code> gives it: the rarity some items have of their own
+ (skulls), else the one an int of the stack's NBT gives (an ominous banner, <code>Type</code> 1), else the base rarity
+ <a href="ItemBehaviour.html#RARITY"><code>ItemBehaviour.RARITY</code></a>, one step higher for an enchanted stack (common and uncommon to rare, rare to epic),
+ except for items BDS exempts (the enchanted book). The rules are those of the palette's data version.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>enchanted</code> - whether the stack is enchanted: BDS checks that its NBT has an <code>ench</code> list</dd>
+<dd><code>tag</code> - the stack's NBT, or null</dd>
+<dt>Returns:</dt>
+<dd>the rarity</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/IllegalStateException.html" title="class or interface in java.lang" class="external-link">IllegalStateException</a></code> - if the base rarity is needed and not known, or no rules are known for the version</dd>
 <dt>Since:</dt>
 <dd>1.0.0</dd>
 </dl>

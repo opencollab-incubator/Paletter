@@ -278,8 +278,8 @@ implements <a href="BlockComponent.html" title="interface in dev.opencollab.pale
 <h3>power</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">power</span>()</div>
 <div class="block">The strength of the redstone signal produced by this block. Valid values are from 0 to 15, where 0 means no
- signal and 15 is the maximum signal strength. Value must be &lt;= 15. Add-on JSON <code>power</code>. Required. At
- least 0 (docs). At most 15 (Bedrock 26.60).</div>
+ signal and 15 is the maximum signal strength. Value must be &lt;= 15. Add-on JSON <code>power</code>. Required.
+ Range [0, 15] (Bedrock 26.60).</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the value</dd>
@@ -305,8 +305,7 @@ implements <a href="BlockComponent.html" title="interface in dev.opencollab.pale
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">transformRelative</span>()</div>
 <div class="block">If true, the <code>strongly_powered_face</code> and <code>connected_faces</code> properties will be rotated
  according to the 'minecraft:transformation' component. Add-on JSON <code>transform_relative</code>. Default:
- <code>true</code>. The docs give the default <code>false</code>, but BDS sends what this default sends when
- the field is omitted.</div>
+ <code>true</code>.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the value</dd>

@@ -128,10 +128,10 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a></code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#alphaMaskedTint()" class="member-name-link">alphaMaskedTint</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">(bds-schema 26.60) BDS accepts this key; the creator docs do not list it.</div>
+<div class="block">(bds-schema 26.70) BDS accepts this key; the creator docs do not list it.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Float.html" title="class or interface in java.lang" class="external-link">Float</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#ambientOcclusion()" class="member-name-link">ambientOcclusion</a>()</code></div>
@@ -171,7 +171,7 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Texture name for the material.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@NonNull <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#tintMethod()" class="member-name-link">tintMethod</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Tint multiplied to the color.</div>
@@ -265,12 +265,11 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="tintMethod()">
 <h3>tintMethod</h3>
 <div class="member-signature"><span class="annotations"><a href="../../annotation/BedrockFormat.html" title="annotation interface in dev.opencollab.paletter.annotation">@BedrockFormat</a>("1.21.80")
-</span><span class="modifiers">public</span>&nbsp;<span class="return-type">@Nullable <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">tintMethod</span>()</div>
+</span><span class="modifiers">public</span>&nbsp;<span class="return-type">@NonNull <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">tintMethod</span>()</div>
 <div class="block">Tint multiplied to the color. Tint method logic varies, but often refers to the "rain" and "temperature" of
  the biome the block is placed in to compute the tint. Supported tint methods are "none", "default_foliage",
  "birch_foliage", "evergreen_foliage", "dry_foliage", "grass" and "water" This item requires a format version
- of at least 1.21.80. Add-on JSON <code>tint_method</code>. Optional (null: not set). The docs give the default
- false, which is not a value of this type; unset, BDS's behaviour applies.</div>
+ of at least 1.21.80. Add-on JSON <code>tint_method</code>. Default: <code>"none"</code>.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the value</dd>
@@ -280,10 +279,9 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="alphaMaskedTint()">
 <h3>alphaMaskedTint</h3>
-<div class="member-signature"><span class="annotations"><a href="../../annotation/BedrockFormat.html" title="annotation interface in dev.opencollab.paletter.annotation">@BedrockFormat</a>("1.21.120")
-</span><span class="modifiers">public</span>&nbsp;<span class="return-type">@Nullable <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a></span>&nbsp;<span class="element-name">alphaMaskedTint</span>()</div>
-<div class="block">(bds-schema 26.60) BDS accepts this key; the creator docs do not list it. BDS names the format version
- 1.21.120 for it. Add-on JSON <code>alpha_masked_tint</code>. Optional (null: not set).</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">alphaMaskedTint</span>()</div>
+<div class="block">(bds-schema 26.70) BDS accepts this key; the creator docs do not list it. Add-on JSON <code>
+ alpha_masked_tint</code>. Default: <code>false</code>.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the value</dd>

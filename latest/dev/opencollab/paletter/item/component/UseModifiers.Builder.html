@@ -132,7 +132,7 @@ loadScripts(document, 'script');</script>
 <div class="block">Sets <code>start_sound</code>.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@NonNull <a href="UseModifiers.Builder.html" title="class in dev.opencollab.paletter.item.component">UseModifiers.Builder</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#startUsing(dev.opencollab.paletter.item.component.UseModifiers.StartUsing)" class="member-name-link">startUsing</a><wbr>(@Nullable <a href="UseModifiers.StartUsing.html" title="class in dev.opencollab.paletter.item.component">UseModifiers.StartUsing</a>&nbsp;startUsing)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#startUsing(dev.opencollab.paletter.item.component.UseModifiers.StartUsing)" class="member-name-link">startUsing</a><wbr>(@NonNull <a href="UseModifiers.StartUsing.html" title="class in dev.opencollab.paletter.item.component">UseModifiers.StartUsing</a>&nbsp;startUsing)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sets <code>start_using</code>.</div>
 </div>
@@ -200,13 +200,15 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="startUsing(dev.opencollab.paletter.item.component.UseModifiers.StartUsing)">
 <h3>startUsing</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">@NonNull <a href="UseModifiers.Builder.html" title="class in dev.opencollab.paletter.item.component">UseModifiers.Builder</a></span>&nbsp;<span class="element-name">startUsing</span><wbr><span class="parameters">(@Nullable <a href="UseModifiers.StartUsing.html" title="class in dev.opencollab.paletter.item.component">UseModifiers.StartUsing</a>&nbsp;startUsing)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">@NonNull <a href="UseModifiers.Builder.html" title="class in dev.opencollab.paletter.item.component">UseModifiers.Builder</a></span>&nbsp;<span class="element-name">startUsing</span><wbr><span class="parameters">(@NonNull <a href="UseModifiers.StartUsing.html" title="class in dev.opencollab.paletter.item.component">UseModifiers.StartUsing</a>&nbsp;startUsing)</span></div>
 <div class="block">Sets <code>start_using</code>.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>startUsing</code> - the value</dd>
 <dt>Returns:</dt>
 <dd>this builder</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/NullPointerException.html" title="class or interface in java.lang" class="external-link">NullPointerException</a></code> - if the value is null</dd>
 </dl>
 </section>
 </li>

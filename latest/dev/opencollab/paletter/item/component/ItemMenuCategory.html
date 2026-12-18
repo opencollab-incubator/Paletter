@@ -226,7 +226,7 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">@Nullable <a href="../../creative/CreativeCategory.html" title="enum class in dev.opencollab.paletter.creative">CreativeCategory</a></span>&nbsp;<span class="element-name">category</span>()</div>
 <div class="block">The creative category that this item belongs to. Options include "construction", "nature", "equipment",
  "items", and "none" Add-on JSON <code>category</code>. Optional (null: <code>none</code>). The docs give the default
- <code>"items"</code>; unset, BDS behaves differently (see api.json noDefaults).</div>
+ <code>"items"</code>, which is not filled in: the field stays unset (see api.json noDefaults).</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the value</dd>

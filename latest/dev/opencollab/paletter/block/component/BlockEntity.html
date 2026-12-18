@@ -94,13 +94,15 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="BlockComponent.html" title="interface in dev.opencollab.paletter.block.component">BlockComponent</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="annotations"><a href="../../annotation/ServerOnly.html" title="annotation interface in dev.opencollab.paletter.annotation">@ServerOnly</a>(<a href="../../annotation/ServerOnly.html#until()">until</a>="26.50")
+<div class="type-signature"><span class="annotations"><a href="../../annotation/BedrockExperiment.html" title="annotation interface in dev.opencollab.paletter.annotation">@BedrockExperiment</a>("upcoming_creator_features")
+<a href="../../annotation/ServerOnly.html" title="annotation interface in dev.opencollab.paletter.annotation">@ServerOnly</a>(<a href="../../annotation/ServerOnly.html#until()">until</a>="26.50")
 </span><span class="modifiers">public final class </span><span class="element-name type-name-label">BlockEntity</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>
 implements <a href="BlockComponent.html" title="interface in dev.opencollab.paletter.block.component">BlockComponent</a></span></div>
 <div class="block">Adds per-instance metadata for this block.
  <p>
- Add-on JSON: <code>"minecraft:block_entity"</code>.</div>
+ Add-on JSON: <code>"minecraft:block_entity"</code>.
+ BDS sends it only with the experiment toggle <code>upcoming_creator_features</code> on in Bedrock 26.50, 26.60.</div>
 <dl class="notes">
 <dt>Since:</dt>
 <dd>1.0.0</dd>
@@ -180,10 +182,10 @@ implements <a href="BlockComponent.html" title="interface in dev.opencollab.pale
 <div class="block">Dynamic-properties can store and retrieve variables on a block via scripting, more at
  https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/blockdynamicpropertiescomponent.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a></code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#entityStorage()" class="member-name-link">entityStorage</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">(bds-schema 26.60) BDS accepts this key; the creator docs do not list it.</div>
+<div class="block">(bds-schema 26.70) BDS accepts this key; the creator docs do not list it.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#equals(java.lang.Object)" class="member-name-link">equals</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;o)</code></div>
@@ -271,9 +273,9 @@ implements <a href="BlockComponent.html" title="interface in dev.opencollab.pale
 <li>
 <section class="detail" id="entityStorage()">
 <h3>entityStorage</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">@Nullable <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a></span>&nbsp;<span class="element-name">entityStorage</span>()</div>
-<div class="block">(bds-schema 26.60) BDS accepts this key; the creator docs do not list it. Add-on JSON <code>entity_storage</code>.
- Optional (null: not set).</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">entityStorage</span>()</div>
+<div class="block">(bds-schema 26.70) BDS accepts this key; the creator docs do not list it. Add-on JSON <code>entity_storage</code>.
+ Default: <code>false</code>.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the value</dd>

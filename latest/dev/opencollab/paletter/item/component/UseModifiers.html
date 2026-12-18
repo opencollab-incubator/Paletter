@@ -195,7 +195,7 @@ implements <a href="ItemComponent.html" title="interface in dev.opencollab.palet
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sound played when the item starts being used.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="UseModifiers.StartUsing.html" title="class in dev.opencollab.paletter.item.component">UseModifiers.StartUsing</a></code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@NonNull <a href="UseModifiers.StartUsing.html" title="class in dev.opencollab.paletter.item.component">UseModifiers.StartUsing</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#startUsing()" class="member-name-link">startUsing</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">When the player begins using the item.</div>
@@ -294,13 +294,11 @@ implements <a href="ItemComponent.html" title="interface in dev.opencollab.palet
 <section class="detail" id="startUsing()">
 <h3>startUsing</h3>
 <div class="member-signature"><span class="annotations"><a href="../../annotation/BedrockFormat.html" title="annotation interface in dev.opencollab.paletter.annotation">@BedrockFormat</a>("1.26.30")
-</span><span class="modifiers">public</span>&nbsp;<span class="return-type">@Nullable <a href="UseModifiers.StartUsing.html" title="class in dev.opencollab.paletter.item.component">UseModifiers.StartUsing</a></span>&nbsp;<span class="element-name">startUsing</span>()</div>
+</span><span class="modifiers">public</span>&nbsp;<span class="return-type">@NonNull <a href="UseModifiers.StartUsing.html" title="class in dev.opencollab.paletter.item.component">UseModifiers.StartUsing</a></span>&nbsp;<span class="element-name">startUsing</span>()</div>
 <div class="block">When the player begins using the item. Use <code>always</code> to start as soon as the use action is triggered
  (default), or <code>on_attack</code> to start using only when an attack input is received while the item is
- selected. This item requires a format version of at least 1.26.30. Add-on JSON <code>start_using</code>. Optional
- (null: not set). The docs give the default <code>"always"</code>, but BDS sends
- minecraft:use_modifiers.start_using = if_first (string) when it is omitted; so it is unset by default, and the
- encoder sends what BDS sends then.</div>
+ selected. This item requires a format version of at least 1.26.30. Add-on JSON <code>start_using</code>. Default:
+ <code>"if_first"</code>.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the value</dd>

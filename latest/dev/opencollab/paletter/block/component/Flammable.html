@@ -131,6 +131,11 @@ implements <a href="BlockComponent.html" title="interface in dev.opencollab.pale
 <div class="col-last even-row-color">
 <div class="block">Builds <a href="Flammable.html" title="class in dev.opencollab.paletter.block.component"><code>Flammable</code></a>: defaults applied, required fields and ranges checked by <a href="Flammable.Builder.html#build()"><code>Flammable.Builder.build()</code></a>.</div>
 </div>
+<div class="col-first odd-row-color"><code>static final class&nbsp;</code></div>
+<div class="col-second odd-row-color"><code><a href="Flammable.LavaFlammable.html" class="type-name-link" title="class in dev.opencollab.paletter.block.component">Flammable.LavaFlammable</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">A value of an add-on JSON string: a constant per documented value, <a href="Flammable.LavaFlammable.html#of(java.lang.String)"><code>Flammable.LavaFlammable.of(java.lang.String)</code></a> for any other.</div>
+</div>
 </div>
 </section>
 </li>
@@ -188,7 +193,7 @@ implements <a href="BlockComponent.html" title="interface in dev.opencollab.pale
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hashCode()" class="member-name-link">hashCode</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@NonNull <a href="Flammable.LavaFlammable.html" title="class in dev.opencollab.paletter.block.component">Flammable.LavaFlammable</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#lavaFlammable()" class="member-name-link">lavaFlammable</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Whether the block can be ignited by adjacent lava.</div>
@@ -261,7 +266,7 @@ implements <a href="BlockComponent.html" title="interface in dev.opencollab.pale
  "destroy_chance_modifier" is 0). If the "catch_chance_modifier" is 0, and the block is directly ignited, the
  fire will eventually burn out without destroying the block (or it will have a chance to be destroyed if
  "destroy_chance_modifier" is greater than 0). The default value of 5 is the same as that of Planks. Add-on
- JSON <code>catch_chance_modifier</code>. Default: <code>5</code>. At least 0 (docs).</div>
+ JSON <code>catch_chance_modifier</code>. Default: <code>5</code>. At least 0 (Bedrock 26.60).</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the value</dd>
@@ -276,7 +281,7 @@ implements <a href="BlockComponent.html" title="interface in dev.opencollab.pale
  than or equal to 0, with a higher number meaning more likely to be destroyed by fire. For a
  "destroy_chance_modifier" of 0, the block will never be destroyed by fire, and the fire will burn forever if
  the "catch_chance_modifier" is greater than 0. The default value of 20 is the same as that of Planks. Add-on
- JSON <code>destroy_chance_modifier</code>. Default: <code>20</code>. At least 0 (docs).</div>
+ JSON <code>destroy_chance_modifier</code>. Default: <code>20</code>. At least 0 (Bedrock 26.60).</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the value</dd>
@@ -287,11 +292,11 @@ implements <a href="BlockComponent.html" title="interface in dev.opencollab.pale
 <section class="detail" id="lavaFlammable()">
 <h3>lavaFlammable</h3>
 <div class="member-signature"><span class="annotations"><a href="../../annotation/BedrockFormat.html" title="annotation interface in dev.opencollab.paletter.annotation">@BedrockFormat</a>("1.26.30")
-</span><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">lavaFlammable</span>()</div>
+</span><span class="modifiers">public</span>&nbsp;<span class="return-type">@NonNull <a href="Flammable.LavaFlammable.html" title="class in dev.opencollab.paletter.block.component">Flammable.LavaFlammable</a></span>&nbsp;<span class="element-name">lavaFlammable</span>()</div>
 <div class="block">Whether the block can be ignited by adjacent lava. Defaults to false for backwards compatibility; set to true
  to allow lava to set the block on fire the way it does Planks and other vanilla flammable blocks. This item
  requires a format version of at least 1.26.30. Add-on JSON <code>lava_flammable</code>. Default:
- <code>false</code>.</div>
+ <code>"never"</code>.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the value</dd>

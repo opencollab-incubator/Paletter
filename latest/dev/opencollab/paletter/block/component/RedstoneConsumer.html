@@ -103,8 +103,7 @@ implements <a href="BlockComponent.html" title="interface in dev.opencollab.pale
  not available for block permutations.
  <p>
  Add-on JSON: <code>"minecraft:redstone_consumer"</code>.
- The creator docs name the experiment Upcoming Creator Features for it (in some format versions);
- Not <code>@BedrockExperiment</code>: every bundled version takes it without the experiment.</div>
+ The creator docs name the experiment Upcoming Creator Features for it (in some format versions).</div>
 <dl class="notes">
 <dt>Since:</dt>
 <dd>1.0.0</dd>
@@ -243,8 +242,7 @@ implements <a href="BlockComponent.html" title="interface in dev.opencollab.pale
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">minPower</span>()</div>
 <div class="block">Optional minimum value for incoming signal strength. If signal strength is greater than or equal to this value
  then the 'onRedstoneUpdate' event is sent to Scripts. Defaults to 0 meaning event is always emitted. Value
- must be &lt;= 15. Add-on JSON <code>min_power</code>. Default: <code>0</code>. At least 0 (docs). At most 15
- (Bedrock 26.60).</div>
+ must be &lt;= 15. Add-on JSON <code>min_power</code>. Default: <code>0</code>. Range [0, 15] (Bedrock 26.60).</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the value</dd>

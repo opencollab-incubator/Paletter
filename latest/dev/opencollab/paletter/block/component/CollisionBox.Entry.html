@@ -190,8 +190,8 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">@Nullable org.cloudburstmc.math.vector.Vector3f</span>&nbsp;<span class="element-name">max</span>()</div>
 <div class="block">Maximum position of the bounds of the collision box. "max" is specified as [x, y, z] and must be in the range
  (0, 0, 0) to (16, 24, 16), inclusive. Add-on JSON <code>max</code>. Optional (null: not set). The docs give the
- default <code>[16,24,16]</code>; unset, BDS behaves differently (see api.json noDefaults). Not together with
- <code>origin</code> or <code>size</code> (BDS rejects the two forms together).</div>
+ default <code>[16,24,16]</code>, which is not filled in: the field stays unset (see api.json noDefaults). Not
+ together with <code>origin</code> or <code>size</code> (BDS rejects the two forms together).</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the value</dd>
@@ -204,8 +204,8 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">@Nullable org.cloudburstmc.math.vector.Vector3f</span>&nbsp;<span class="element-name">min</span>()</div>
 <div class="block">Minimal position of the bounds of the collision box. "min" is specified as [x, y, z] and must be in the range
  (0, 0, 0) to (16, 24, 16), inclusive. Add-on JSON <code>min</code>. Optional (null: not set). The docs give the
- default <code>[0,0,0]</code>; unset, BDS behaves differently (see api.json noDefaults). Not together with
- <code>origin</code> or <code>size</code> (BDS rejects the two forms together).</div>
+ default <code>[0,0,0]</code>, which is not filled in: the field stays unset (see api.json noDefaults). Not
+ together with <code>origin</code> or <code>size</code> (BDS rejects the two forms together).</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the value</dd>

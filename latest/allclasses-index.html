@@ -104,8 +104,8 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab6"><a href="dev/opencollab/paletter/annotation/BedrockExperiment.html" title="annotation interface in dev.opencollab.paletter.annotation">BedrockExperiment</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab6">
-<div class="block">Marks a component for which the Minecraft creator docs name an experiment toggle ("Upcoming Creator Features" and the
- like), in some format versions.</div>
+<div class="block">Marks a component that a captured Bedrock Dedicated Server does not send in a world without experiments and sends with this
+ experiment toggle on, in some versions; the component's Javadoc names them.</div>
 </div>
 <div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/vanilla/BedrockExperiments.html" title="class in dev.opencollab.paletter.vanilla">BedrockExperiments</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
@@ -806,173 +806,182 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">Builds <a href="dev/opencollab/paletter/block/component/Flammable.html" title="class in dev.opencollab.paletter.block.component"><code>Flammable</code></a>: defaults applied, required fields and ranges checked by <a href="dev/opencollab/paletter/block/component/Flammable.Builder.html#build()"><code>Flammable.Builder.build()</code></a>.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/behaviour/FloatKey.html" title="class in dev.opencollab.paletter.behaviour">FloatKey&lt;O&gt;</a></div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/block/component/Flammable.LavaFlammable.html" title="class in dev.opencollab.paletter.block.component">Flammable.LavaFlammable</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
+<div class="block">A value of an add-on JSON string: a constant per documented value, <a href="dev/opencollab/paletter/block/component/Flammable.LavaFlammable.html#of(java.lang.String)"><code>Flammable.LavaFlammable.of(java.lang.String)</code></a> for any other.</div>
+</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/behaviour/FloatKey.html" title="class in dev.opencollab.paletter.behaviour">FloatKey&lt;O&gt;</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">A behaviour key whose values are <code>float</code>s: <code>get</code> returns them unboxed.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/block/component/FlowerPottable.html" title="class in dev.opencollab.paletter.block.component">FlowerPottable</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/block/component/FlowerPottable.html" title="class in dev.opencollab.paletter.block.component">FlowerPottable</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
 <div class="block">When added to a block type, indicates that this block can be placed inside a flower pot.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/block/component/FlowerPottable.Builder.html" title="class in dev.opencollab.paletter.block.component">FlowerPottable.Builder</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/block/component/FlowerPottable.Builder.html" title="class in dev.opencollab.paletter.block.component">FlowerPottable.Builder</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">Builds <a href="dev/opencollab/paletter/block/component/FlowerPottable.html" title="class in dev.opencollab.paletter.block.component"><code>FlowerPottable</code></a>: defaults applied, required fields and ranges checked by <a href="dev/opencollab/paletter/block/component/FlowerPottable.Builder.html#build()"><code>FlowerPottable.Builder.build()</code></a>.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/item/component/Food.html" title="class in dev.opencollab.paletter.item.component">Food</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/item/component/Food.html" title="class in dev.opencollab.paletter.item.component">Food</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
 <div class="block">Sets the item as a food component, allowing it to be edible to the player.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/item/component/Food.Builder.html" title="class in dev.opencollab.paletter.item.component">Food.Builder</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/item/component/Food.Builder.html" title="class in dev.opencollab.paletter.item.component">Food.Builder</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">Builds <a href="dev/opencollab/paletter/item/component/Food.html" title="class in dev.opencollab.paletter.item.component"><code>Food</code></a>: defaults applied, required fields and ranges checked by <a href="dev/opencollab/paletter/item/component/Food.Builder.html#build()"><code>Food.Builder.build()</code></a>.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/item/component/FrameCount.html" title="class in dev.opencollab.paletter.item.component">FrameCount</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/item/component/FrameCount.html" title="class in dev.opencollab.paletter.item.component">FrameCount</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
 <div class="block"><code>item_properties.frame_count</code>: a wire-only int Bedrock Dedicated Server always sends (default 1) but add-on
  JSON cannot set; clients use it for the item's use animation frames (e.g.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/block/component/Friction.html" title="class in dev.opencollab.paletter.block.component">Friction</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/block/component/Friction.html" title="class in dev.opencollab.paletter.block.component">Friction</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">Describes the friction for this block in a range of 0.0 to 0.9.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/block/component/Friction.Builder.html" title="class in dev.opencollab.paletter.block.component">Friction.Builder</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/block/component/Friction.Builder.html" title="class in dev.opencollab.paletter.block.component">Friction.Builder</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
 <div class="block">Builds <a href="dev/opencollab/paletter/block/component/Friction.html" title="class in dev.opencollab.paletter.block.component"><code>Friction</code></a>: defaults applied, required fields and ranges checked by <a href="dev/opencollab/paletter/block/component/Friction.Builder.html#build()"><code>Friction.Builder.build()</code></a>.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/item/component/Fuel.html" title="class in dev.opencollab.paletter.item.component">Fuel</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/item/component/Fuel.html" title="class in dev.opencollab.paletter.item.component">Fuel</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">Allows this item to be used as fuel in a furnace to 'cook' other items.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/item/component/Fuel.Builder.html" title="class in dev.opencollab.paletter.item.component">Fuel.Builder</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/item/component/Fuel.Builder.html" title="class in dev.opencollab.paletter.item.component">Fuel.Builder</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
 <div class="block">Builds <a href="dev/opencollab/paletter/item/component/Fuel.html" title="class in dev.opencollab.paletter.item.component"><code>Fuel</code></a>: defaults applied, required fields and ranges checked by <a href="dev/opencollab/paletter/item/component/Fuel.Builder.html#build()"><code>Fuel.Builder.build()</code></a>.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/block/component/Geometry.html" title="class in dev.opencollab.paletter.block.component">Geometry</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/block/component/Geometry.html" title="class in dev.opencollab.paletter.block.component">Geometry</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">The description identifier of the geometry to use to render this block.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/block/component/Geometry.Builder.html" title="class in dev.opencollab.paletter.block.component">Geometry.Builder</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/block/component/Geometry.Builder.html" title="class in dev.opencollab.paletter.block.component">Geometry.Builder</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
 <div class="block">Builds <a href="dev/opencollab/paletter/block/component/Geometry.html" title="class in dev.opencollab.paletter.block.component"><code>Geometry</code></a>: defaults applied, required fields and ranges checked by <a href="dev/opencollab/paletter/block/component/Geometry.Builder.html#build()"><code>Geometry.Builder.build()</code></a>.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/block/component/Geometry.NWayVisualRotation.html" title="class in dev.opencollab.paletter.block.component">Geometry.NWayVisualRotation</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/block/component/Geometry.NWayVisualRotation.html" title="class in dev.opencollab.paletter.block.component">Geometry.NWayVisualRotation</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">The name of a block state that drives visual-only rotation of this block.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/block/component/Geometry.NWayVisualRotation.Builder.html" title="class in dev.opencollab.paletter.block.component">Geometry.NWayVisualRotation.Builder</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/block/component/Geometry.NWayVisualRotation.Builder.html" title="class in dev.opencollab.paletter.block.component">Geometry.NWayVisualRotation.Builder</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
 <div class="block">Builds <a href="dev/opencollab/paletter/block/component/Geometry.NWayVisualRotation.html" title="class in dev.opencollab.paletter.block.component"><code>Geometry.NWayVisualRotation</code></a>: defaults applied, required fields and ranges checked by <a href="dev/opencollab/paletter/block/component/Geometry.NWayVisualRotation.Builder.html#build()"><code>Geometry.NWayVisualRotation.Builder.build()</code></a>.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/item/component/Glint.html" title="class in dev.opencollab.paletter.item.component">Glint</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/item/component/Glint.html" title="class in dev.opencollab.paletter.item.component">Glint</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">Determines whether the item has the enchanted glint render effect on it.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/item/component/Glint.Builder.html" title="class in dev.opencollab.paletter.item.component">Glint.Builder</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/item/component/Glint.Builder.html" title="class in dev.opencollab.paletter.item.component">Glint.Builder</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
 <div class="block">Builds <a href="dev/opencollab/paletter/item/component/Glint.html" title="class in dev.opencollab.paletter.item.component"><code>Glint</code></a>: defaults applied, required fields and ranges checked by <a href="dev/opencollab/paletter/item/component/Glint.Builder.html#build()"><code>Glint.Builder.build()</code></a>.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/item/component/HandEquipped.html" title="class in dev.opencollab.paletter.item.component">HandEquipped</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/item/component/HandEquipped.html" title="class in dev.opencollab.paletter.item.component">HandEquipped</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">The hand_equipped component determines if an item is rendered like a tool while it is in a player's hand.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/item/component/HandEquipped.Builder.html" title="class in dev.opencollab.paletter.item.component">HandEquipped.Builder</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/item/component/HandEquipped.Builder.html" title="class in dev.opencollab.paletter.item.component">HandEquipped.Builder</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
 <div class="block">Builds <a href="dev/opencollab/paletter/item/component/HandEquipped.html" title="class in dev.opencollab.paletter.item.component"><code>HandEquipped</code></a>: defaults applied, required fields and ranges checked by <a href="dev/opencollab/paletter/item/component/HandEquipped.Builder.html#build()"><code>HandEquipped.Builder.build()</code></a>.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/item/component/HoverTextColor.html" title="class in dev.opencollab.paletter.item.component">HoverTextColor</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/item/component/HoverTextColor.html" title="class in dev.opencollab.paletter.item.component">HoverTextColor</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">Determines the color of the item name when hovering over it.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/item/component/HoverTextColor.Builder.html" title="class in dev.opencollab.paletter.item.component">HoverTextColor.Builder</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/item/component/HoverTextColor.Builder.html" title="class in dev.opencollab.paletter.item.component">HoverTextColor.Builder</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
 <div class="block">Builds <a href="dev/opencollab/paletter/item/component/HoverTextColor.html" title="class in dev.opencollab.paletter.item.component"><code>HoverTextColor</code></a>: defaults applied, required fields and ranges checked by <a href="dev/opencollab/paletter/item/component/HoverTextColor.Builder.html#build()"><code>HoverTextColor.Builder.build()</code></a>.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/item/component/Icon.html" title="class in dev.opencollab.paletter.item.component">Icon</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/item/component/Icon.html" title="class in dev.opencollab.paletter.item.component">Icon</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">Determines the icon to represent the item in the UI and elsewhere.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/item/component/Icon.Builder.html" title="class in dev.opencollab.paletter.item.component">Icon.Builder</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/item/component/Icon.Builder.html" title="class in dev.opencollab.paletter.item.component">Icon.Builder</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
 <div class="block">Builds <a href="dev/opencollab/paletter/item/component/Icon.html" title="class in dev.opencollab.paletter.item.component"><code>Icon</code></a>: defaults applied, required fields and ranges checked by <a href="dev/opencollab/paletter/item/component/Icon.Builder.html#build()"><code>Icon.Builder.build()</code></a>.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/block/component/InstrumentSound.html" title="class in dev.opencollab.paletter.block.component">InstrumentSound</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/block/component/InstrumentSound.html" title="class in dev.opencollab.paletter.block.component">InstrumentSound</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">[Note: This component is currently experimental].</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/block/component/InstrumentSound.Builder.html" title="class in dev.opencollab.paletter.block.component">InstrumentSound.Builder</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/block/component/InstrumentSound.Builder.html" title="class in dev.opencollab.paletter.block.component">InstrumentSound.Builder</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
 <div class="block">Builds <a href="dev/opencollab/paletter/block/component/InstrumentSound.html" title="class in dev.opencollab.paletter.block.component"><code>InstrumentSound</code></a>: defaults applied, required fields and ranges checked by <a href="dev/opencollab/paletter/block/component/InstrumentSound.Builder.html#build()"><code>InstrumentSound.Builder.build()</code></a>.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/block/component/InstrumentSound.Down.html" title="class in dev.opencollab.paletter.block.component">InstrumentSound.Down</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/block/component/InstrumentSound.Down.html" title="class in dev.opencollab.paletter.block.component">InstrumentSound.Down</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">A value of an add-on JSON string: a constant per documented value, <a href="dev/opencollab/paletter/block/component/InstrumentSound.Down.html#of(java.lang.String)"><code>InstrumentSound.Down.of(java.lang.String)</code></a> for any other.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/block/component/InstrumentSound.Up.html" title="class in dev.opencollab.paletter.block.component">InstrumentSound.Up</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/block/component/InstrumentSound.Up.html" title="class in dev.opencollab.paletter.block.component">InstrumentSound.Up</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
 <div class="block">A value of an add-on JSON string: a constant per documented value, <a href="dev/opencollab/paletter/block/component/InstrumentSound.Up.html#of(java.lang.String)"><code>InstrumentSound.Up.of(java.lang.String)</code></a> for any other.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/item/component/InteractButton.html" title="class in dev.opencollab.paletter.item.component">InteractButton</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/item/component/InteractButton.html" title="class in dev.opencollab.paletter.item.component">InteractButton</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">A boolean or string that determines if the interact button is shown in touch controls, and what text is
  displayed on the button.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/item/component/InteractButton.Builder.html" title="class in dev.opencollab.paletter.item.component">InteractButton.Builder</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/item/component/InteractButton.Builder.html" title="class in dev.opencollab.paletter.item.component">InteractButton.Builder</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
 <div class="block">Builds <a href="dev/opencollab/paletter/item/component/InteractButton.html" title="class in dev.opencollab.paletter.item.component"><code>InteractButton</code></a>: defaults applied, required fields and ranges checked by <a href="dev/opencollab/paletter/item/component/InteractButton.Builder.html#build()"><code>InteractButton.Builder.build()</code></a>.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab6"><a href="dev/opencollab/paletter/annotation/Internal.html" title="annotation interface in dev.opencollab.paletter.annotation">Internal</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab6">
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab6"><a href="dev/opencollab/paletter/annotation/Internal.html" title="annotation interface in dev.opencollab.paletter.annotation">Internal</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab6">
 <div class="block">Marks a public type or member of an exported package that is <b>not</b> part of Paletter's API: it is public only so
  Paletter's own packages can share it.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/behaviour/IntKey.html" title="class in dev.opencollab.paletter.behaviour">IntKey&lt;O&gt;</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/behaviour/IntKey.html" title="class in dev.opencollab.paletter.behaviour">IntKey&lt;O&gt;</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
 <div class="block">A behaviour key whose values are <code>int</code>s: <code>get</code> returns them unboxed.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/vanilla/IntState.html" title="class in dev.opencollab.paletter.vanilla">IntState</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/vanilla/IntState.html" title="class in dev.opencollab.paletter.vanilla">IntState</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">An integer block state, e.g.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/behaviour/ItemBehaviour.html" title="class in dev.opencollab.paletter.behaviour">ItemBehaviour</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/behaviour/ItemBehaviour.html" title="class in dev.opencollab.paletter.behaviour">ItemBehaviour</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
 <div class="block">The behaviour keys of item types, read with <code>palette.resolve(variant).behaviour().get(key)</code> (<a href="dev/opencollab/paletter/behaviour/ItemValues.html" title="class in dev.opencollab.paletter.behaviour"><code>ItemValues</code></a>).</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="dev/opencollab/paletter/item/component/ItemComponent.html" title="interface in dev.opencollab.paletter.item.component">ItemComponent</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab1">
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="dev/opencollab/paletter/item/component/ItemComponent.html" title="interface in dev.opencollab.paletter.item.component">ItemComponent</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
 <div class="block">A custom item component, mirroring Bedrock's add-on JSON: one class per component, generated
  from the component model in <code>data/model</code> (creator docs plus what Bedrock Dedicated Server sends).</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/item/component/ItemDisplayName.html" title="class in dev.opencollab.paletter.item.component">ItemDisplayName</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/item/component/ItemDisplayName.html" title="class in dev.opencollab.paletter.item.component">ItemDisplayName</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
 <div class="block">Sets the item display name within Minecraft: Bedrock Edition.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/item/component/ItemDisplayName.Builder.html" title="class in dev.opencollab.paletter.item.component">ItemDisplayName.Builder</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/item/component/ItemDisplayName.Builder.html" title="class in dev.opencollab.paletter.item.component">ItemDisplayName.Builder</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">Builds <a href="dev/opencollab/paletter/item/component/ItemDisplayName.html" title="class in dev.opencollab.paletter.item.component"><code>ItemDisplayName</code></a>: defaults applied, required fields and ranges checked by <a href="dev/opencollab/paletter/item/component/ItemDisplayName.Builder.html#build()"><code>ItemDisplayName.Builder.build()</code></a>.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab4"><a href="dev/opencollab/paletter/ItemExplanation.html" title="class in dev.opencollab.paletter">ItemExplanation</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab4">
+<div class="col-first even-row-color all-classes-table all-classes-table-tab4"><a href="dev/opencollab/paletter/ItemExplanation.html" title="class in dev.opencollab.paletter">ItemExplanation</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab4">
 <div class="block">What a palette does with an item variant, for debugging: <a href="dev/opencollab/paletter/Palette.html#explain(java.lang.String,int,org.cloudburstmc.nbt.NbtMap)"><code>Palette.explain(String, int, NbtMap)</code></a>.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/item/ItemFallback.html" title="class in dev.opencollab.paletter.item">ItemFallback</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/item/ItemFallback.html" title="class in dev.opencollab.paletter.item">ItemFallback</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">A replacement for an item in a version: an exact variant.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="dev/opencollab/paletter/creative/ItemMatcher.html" title="interface in dev.opencollab.paletter.creative">ItemMatcher</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
+<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="dev/opencollab/paletter/creative/ItemMatcher.html" title="interface in dev.opencollab.paletter.creative">ItemMatcher</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab1">
 <div class="block">Selects creative stacks, e.g.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/item/component/ItemMenuCategory.html" title="class in dev.opencollab.paletter.item.component">ItemMenuCategory</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/item/component/ItemMenuCategory.html" title="class in dev.opencollab.paletter.item.component">ItemMenuCategory</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block"><code>description</code> is a list of characters representing an item.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/item/component/ItemMenuCategory.Builder.html" title="class in dev.opencollab.paletter.item.component">ItemMenuCategory.Builder</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/item/component/ItemMenuCategory.Builder.html" title="class in dev.opencollab.paletter.item.component">ItemMenuCategory.Builder</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
 <div class="block">Builds <a href="dev/opencollab/paletter/item/component/ItemMenuCategory.html" title="class in dev.opencollab.paletter.item.component"><code>ItemMenuCategory</code></a>: defaults applied, required fields and ranges checked by <a href="dev/opencollab/paletter/item/component/ItemMenuCategory.Builder.html#build()"><code>ItemMenuCategory.Builder.build()</code></a>.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/item/ItemOverride.html" title="class in dev.opencollab.paletter.item">ItemOverride</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="dev/opencollab/paletter/item/ItemOverride.html" title="class in dev.opencollab.paletter.item">ItemOverride</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">Changes to a vanilla (or earlier layer's) item definition, applied in a layer.</div>
+</div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab3"><a href="dev/opencollab/paletter/behaviour/ItemRarity.html" title="enum class in dev.opencollab.paletter.behaviour">ItemRarity</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab3">
+<div class="block">The rarity of an item, which colours its name: <a href="dev/opencollab/paletter/behaviour/ItemBehaviour.html#RARITY"><code>ItemBehaviour.RARITY</code></a> is an item type's base rarity, and
+ <a href="dev/opencollab/paletter/behaviour/ItemValues.html#rarity(boolean,org.cloudburstmc.nbt.NbtMap)"><code>ItemValues.rarity(boolean, org.cloudburstmc.nbt.NbtMap)</code></a> the rarity of a stack.</div>
 </div>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="dev/opencollab/paletter/item/component/ItemsOrTags.html" title="interface in dev.opencollab.paletter.item.component">ItemsOrTags</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
