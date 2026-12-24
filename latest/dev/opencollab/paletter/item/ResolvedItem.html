@@ -123,7 +123,7 @@ loadScripts(document, 'script');</script>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#behaviour()" class="member-name-link">behaviour</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">The behaviour values (max stack size, durability, attack damage, ...) of the item sent, in the palette that
- resolved it: <code>palette.resolve(variant).behaviour().get(ItemBehaviour.MAX_STACK_SIZE)</code>.</div>
+ resolved it: <code>palette.resolve(variant).behaviour().getOrThrow(ItemBehaviour.MAX_STACK_SIZE)</code>.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="../block/RegisteredBlockState.html" title="class in dev.opencollab.paletter.block">RegisteredBlockState</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#block()" class="member-name-link">block</a>()</code></div>
@@ -260,7 +260,7 @@ loadScripts(document, 'script');</script>
 <h3>behaviour</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">@NonNull <a href="../behaviour/ItemValues.html" title="class in dev.opencollab.paletter.behaviour">ItemValues</a></span>&nbsp;<span class="element-name">behaviour</span>()</div>
 <div class="block">The behaviour values (max stack size, durability, attack damage, ...) of the item sent, in the palette that
- resolved it: <code>palette.resolve(variant).behaviour().get(ItemBehaviour.MAX_STACK_SIZE)</code>. Values are per item
+ resolved it: <code>palette.resolve(variant).behaviour().getOrThrow(ItemBehaviour.MAX_STACK_SIZE)</code>. Values are per item
  type, not per aux value or fallback: they are those of <a href="#definition()"><code>definition()</code></a>, and the handle is the same for the
  same item in a palette, whichever variant resolved to it. A palette that extends another one shares the handles
  of the items it did not change. A handle is made on each call: compare it with <code>equals</code>, not <code>==</code>.</div>

@@ -114,7 +114,7 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color"><code>static final <a href="IntKey.html" title="class in dev.opencollab.paletter.behaviour">IntKey</a><wbr>&lt;<a href="ItemValues.html" title="class in dev.opencollab.paletter.behaviour">ItemValues</a>&gt;</code></div>
 <div class="col-second even-row-color"><code><a href="#COMPOST_CHANCE" class="member-name-link">COMPOST_CHANCE</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">Chance in percent that the item adds a layer to a composter; null if it cannot be composted.</div>
+<div class="block">Chance in percent that the item adds a layer to a composter.</div>
 </div>
 <div class="col-first odd-row-color"><code>static final <a href="ObjectKey.html" title="class in dev.opencollab.paletter.behaviour">ObjectKey</a><wbr>&lt;<a href="ItemValues.html" title="class in dev.opencollab.paletter.behaviour">ItemValues</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code></div>
 <div class="col-second odd-row-color"><code><a href="#COOLDOWN_CATEGORY" class="member-name-link">COOLDOWN_CATEGORY</a></code></div>
@@ -151,15 +151,15 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color">
 <div class="block">BDS: the Script API's <code>ItemStack.maxAmount</code>.</div>
 </div>
-<div class="col-first even-row-color"><code>static final <a href="ObjectKey.html" title="class in dev.opencollab.paletter.behaviour">ObjectKey</a><wbr>&lt;<a href="ItemValues.html" title="class in dev.opencollab.paletter.behaviour">ItemValues</a>,<wbr><a href="ItemRarity.html" title="enum class in dev.opencollab.paletter.behaviour">ItemRarity</a>&gt;</code></div>
+<div class="col-first even-row-color"><code>static final <a href="ObjectKey.html" title="class in dev.opencollab.paletter.behaviour">ObjectKey</a><wbr>&lt;<a href="ItemValues.html" title="class in dev.opencollab.paletter.behaviour">ItemValues</a>,<wbr><a href="../item/component/Rarity.Value.html" title="class in dev.opencollab.paletter.item.component">Rarity.Value</a>&gt;</code></div>
 <div class="col-second even-row-color"><code><a href="#RARITY" class="member-name-link">RARITY</a></code></div>
 <div class="col-last even-row-color">
 <div class="block">The base rarity, before the rules of a stack (<a href="ItemValues.html#rarity(boolean,org.cloudburstmc.nbt.NbtMap)"><code>ItemValues.rarity(boolean, org.cloudburstmc.nbt.NbtMap)</code></a>).</div>
 </div>
-<div class="col-first odd-row-color"><code>static final <a href="IntKey.html" title="class in dev.opencollab.paletter.behaviour">IntKey</a><wbr>&lt;<a href="ItemValues.html" title="class in dev.opencollab.paletter.behaviour">ItemValues</a>&gt;</code></div>
+<div class="col-first odd-row-color"><code>static final <a href="ObjectKey.html" title="class in dev.opencollab.paletter.behaviour">ObjectKey</a><wbr>&lt;<a href="ItemValues.html" title="class in dev.opencollab.paletter.behaviour">ItemValues</a>,<wbr><a href="../item/component/UseAnimation.Value.html" title="class in dev.opencollab.paletter.item.component">UseAnimation.Value</a>&gt;</code></div>
 <div class="col-second odd-row-color"><code><a href="#USE_ANIMATION" class="member-name-link">USE_ANIMATION</a></code></div>
 <div class="col-last odd-row-color">
-<div class="block">The use animation id BDS sends (<code>item_properties.use_animation</code>: 1 eat, 2 drink, 6 spear, ...).</div>
+<div class="block">The use animation as <code>minecraft:use_animation</code> names it (<code>eat</code>, <code>drink</code>, <code>spear</code>, ...); BDS sends its id in <code>item_properties.use_animation</code>.</div>
 </div>
 <div class="col-first even-row-color"><code>static final <a href="IntKey.html" title="class in dev.opencollab.paletter.behaviour">IntKey</a><wbr>&lt;<a href="ItemValues.html" title="class in dev.opencollab.paletter.behaviour">ItemValues</a>&gt;</code></div>
 <div class="col-second even-row-color"><code><a href="#USE_DURATION" class="member-name-link">USE_DURATION</a></code></div>
@@ -247,8 +247,8 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="USE_ANIMATION">
 <h3>USE_ANIMATION</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="IntKey.html" title="class in dev.opencollab.paletter.behaviour">IntKey</a>&lt;<a href="ItemValues.html" title="class in dev.opencollab.paletter.behaviour">ItemValues</a>&gt;</span>&nbsp;<span class="element-name">USE_ANIMATION</span></div>
-<div class="block">The use animation id BDS sends (<code>item_properties.use_animation</code>: 1 eat, 2 drink, 6 spear, ...).
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="ObjectKey.html" title="class in dev.opencollab.paletter.behaviour">ObjectKey</a>&lt;<a href="ItemValues.html" title="class in dev.opencollab.paletter.behaviour">ItemValues</a>,<wbr><a href="../item/component/UseAnimation.Value.html" title="class in dev.opencollab.paletter.item.component">UseAnimation.Value</a>&gt;</span>&nbsp;<span class="element-name">USE_ANIMATION</span></div>
+<div class="block">The use animation as <code>minecraft:use_animation</code> names it (<code>eat</code>, <code>drink</code>, <code>spear</code>, ...); BDS sends its id in <code>item_properties.use_animation</code>.
  <p>
  BDS: <code>Item.mUseAnim</code> (native; from third-party dumps).
  <p>
@@ -313,7 +313,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="COMPOST_CHANCE">
 <h3>COMPOST_CHANCE</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="IntKey.html" title="class in dev.opencollab.paletter.behaviour">IntKey</a>&lt;<a href="ItemValues.html" title="class in dev.opencollab.paletter.behaviour">ItemValues</a>&gt;</span>&nbsp;<span class="element-name">COMPOST_CHANCE</span></div>
-<div class="block">Chance in percent that the item adds a layer to a composter; null if it cannot be composted.
+<div class="block">Chance in percent that the item adds a layer to a composter. Null where it cannot be composted (the Script API gives the item no compostable component) and where it is not known (custom items: BDS sends nothing of it).
  <p>
  BDS: the Script API's <code>ItemCompostableComponent.compostingChance</code>.</div>
 </section>
@@ -321,7 +321,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="RARITY">
 <h3>RARITY</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="ObjectKey.html" title="class in dev.opencollab.paletter.behaviour">ObjectKey</a>&lt;<a href="ItemValues.html" title="class in dev.opencollab.paletter.behaviour">ItemValues</a>,<wbr><a href="ItemRarity.html" title="enum class in dev.opencollab.paletter.behaviour">ItemRarity</a>&gt;</span>&nbsp;<span class="element-name">RARITY</span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="ObjectKey.html" title="class in dev.opencollab.paletter.behaviour">ObjectKey</a>&lt;<a href="ItemValues.html" title="class in dev.opencollab.paletter.behaviour">ItemValues</a>,<wbr><a href="../item/component/Rarity.Value.html" title="class in dev.opencollab.paletter.item.component">Rarity.Value</a>&gt;</span>&nbsp;<span class="element-name">RARITY</span></div>
 <div class="block">The base rarity, before the rules of a stack (<a href="ItemValues.html#rarity(boolean,org.cloudburstmc.nbt.NbtMap)"><code>ItemValues.rarity(boolean, org.cloudburstmc.nbt.NbtMap)</code></a>). Not known for items whose
  name BDS builds at run time (no name static in the binary).
  <p>

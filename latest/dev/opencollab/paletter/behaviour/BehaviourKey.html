@@ -91,7 +91,8 @@ loadScripts(document, 'script');</script>
 <section class="class-description" id="class-description">
 <dl class="notes">
 <dt>Type Parameters:</dt>
-<dd><code>T</code> - the value type: <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Float.html" title="class or interface in java.lang" class="external-link"><code>Float</code></a>, <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link"><code>Integer</code></a>, <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link"><code>Boolean</code></a>, <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link"><code>String</code></a> or <a href="BlockShape.html" title="class in dev.opencollab.paletter.behaviour"><code>BlockShape</code></a></dd>
+<dd><code>T</code> - the value type: <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Float.html" title="class or interface in java.lang" class="external-link"><code>Float</code></a>, <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link"><code>Integer</code></a>, <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link"><code>Boolean</code></a>, <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link"><code>String</code></a>, <a href="BlockShape.html" title="class in dev.opencollab.paletter.behaviour"><code>BlockShape</code></a> or a
+            value class of a component (such as <code>Movable.MovementType</code>)</dd>
 </dl>
 <dl class="notes">
 <dt>Direct Known Subclasses:</dt>
@@ -103,10 +104,11 @@ loadScripts(document, 'script');</script>
 <span class="permits">permits <a href="FloatKey.html" title="class in dev.opencollab.paletter.behaviour">FloatKey</a>&lt;O&gt;, <a href="IntKey.html" title="class in dev.opencollab.paletter.behaviour">IntKey</a>&lt;O&gt;, <a href="BooleanKey.html" title="class in dev.opencollab.paletter.behaviour">BooleanKey</a>&lt;O&gt;, <a href="ObjectKey.html" title="class in dev.opencollab.paletter.behaviour">ObjectKey</a>&lt;O,<wbr>T&gt;</span></div>
 <div class="block">A typed behaviour property of blocks or items: what Bedrock Dedicated Server knows about vanilla content but never
  sends to clients (friction, destroy time, collision shapes, attack damage, ...). The keys are the constants of
- <a href="BlockBehaviour.html" title="class in dev.opencollab.paletter.behaviour"><code>BlockBehaviour</code></a> and <a href="ItemBehaviour.html" title="class in dev.opencollab.paletter.behaviour"><code>ItemBehaviour</code></a>. Their type says what <code>get</code> returns: a <a href="FloatKey.html" title="class in dev.opencollab.paletter.behaviour"><code>FloatKey</code></a> a
- <code>float</code>, an <a href="IntKey.html" title="class in dev.opencollab.paletter.behaviour"><code>IntKey</code></a> an <code>int</code>, a <a href="BooleanKey.html" title="class in dev.opencollab.paletter.behaviour"><code>BooleanKey</code></a> a <code>boolean</code> (none of them boxed) and an
- <a href="ObjectKey.html" title="class in dev.opencollab.paletter.behaviour"><code>ObjectKey</code></a> its object. Each of those is typed by the values it reads (<a href="BlockValues.html" title="class in dev.opencollab.paletter.behaviour"><code>BlockValues</code></a> or <a href="ItemValues.html" title="class in dev.opencollab.paletter.behaviour"><code>ItemValues</code></a>),
- so <code>get</code> with a key of the other owner does not compile.</div>
+ <a href="BlockBehaviour.html" title="class in dev.opencollab.paletter.behaviour"><code>BlockBehaviour</code></a> and <a href="ItemBehaviour.html" title="class in dev.opencollab.paletter.behaviour"><code>ItemBehaviour</code></a>. Their type says what <code>getOrThrow</code> and <code>getOrElse</code> return:
+ a <a href="FloatKey.html" title="class in dev.opencollab.paletter.behaviour"><code>FloatKey</code></a> a <code>float</code>, an <a href="IntKey.html" title="class in dev.opencollab.paletter.behaviour"><code>IntKey</code></a> an <code>int</code>, a <a href="BooleanKey.html" title="class in dev.opencollab.paletter.behaviour"><code>BooleanKey</code></a> a <code>boolean</code> (none of
+ them boxed; <code>get</code> boxes them, null where no value is known) and an <a href="ObjectKey.html" title="class in dev.opencollab.paletter.behaviour"><code>ObjectKey</code></a> its object. Each of those is
+ typed by the values it reads (<a href="BlockValues.html" title="class in dev.opencollab.paletter.behaviour"><code>BlockValues</code></a> or <a href="ItemValues.html" title="class in dev.opencollab.paletter.behaviour"><code>ItemValues</code></a>), so <code>get</code> with a key of the other owner
+ does not compile.</div>
 <dl class="notes">
 <dt>Since:</dt>
 <dd>1.0.0</dd>
@@ -142,27 +144,22 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@NonNull <a href="BehaviourGroup.html" title="enum class in dev.opencollab.paletter.behaviour">BehaviourGroup</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#group()" class="member-name-link">group</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@NonNull <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#name()" class="member-name-link">name</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">The group the key is loaded with (<code>Paletter.Builder#behaviour(BehaviourGroup...)</code>).</div>
-</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@NonNull <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#name()" class="member-name-link">name</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">The name of the key.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@NonNull <a href="BehaviourKey.Owner.html" title="enum class in dev.opencollab.paletter.behaviour">BehaviourKey.Owner</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#owner()" class="member-name-link">owner</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@NonNull <a href="BehaviourKey.Owner.html" title="enum class in dev.opencollab.paletter.behaviour">BehaviourKey.Owner</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#owner()" class="member-name-link">owner</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Whose property the key is.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@NonNull <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a><wbr>&lt;<a href="BehaviourKey.html" title="type parameter in BehaviourKey">T</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#type()" class="member-name-link">type</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@NonNull <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a><wbr>&lt;<a href="BehaviourKey.html" title="type parameter in BehaviourKey">T</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#type()" class="member-name-link">type</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">The type of the values of the key.</div>
 </div>
 </div>
@@ -215,20 +212,8 @@ loadScripts(document, 'script');</script>
 <div class="block">The type of the values of the key.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the class of the value type: <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Float.html" title="class or interface in java.lang" class="external-link"><code>Float</code></a>, <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link"><code>Integer</code></a>, <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link"><code>Boolean</code></a>, <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link"><code>String</code></a> or <a href="BlockShape.html" title="class in dev.opencollab.paletter.behaviour"><code>BlockShape</code></a></dd>
-<dt>Since:</dt>
-<dd>1.0.0</dd>
-</dl>
-</section>
-</li>
-<li>
-<section class="detail" id="group()">
-<h3>group</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">@NonNull <a href="BehaviourGroup.html" title="enum class in dev.opencollab.paletter.behaviour">BehaviourGroup</a></span>&nbsp;<span class="element-name">group</span>()</div>
-<div class="block">The group the key is loaded with (<code>Paletter.Builder#behaviour(BehaviourGroup...)</code>).</div>
-<dl class="notes">
-<dt>Returns:</dt>
-<dd>the group of the key</dd>
+<dd>the class of the value type: <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Float.html" title="class or interface in java.lang" class="external-link"><code>Float</code></a>, <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link"><code>Integer</code></a>, <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link"><code>Boolean</code></a>, <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link"><code>String</code></a>, <a href="BlockShape.html" title="class in dev.opencollab.paletter.behaviour"><code>BlockShape</code></a>
+         or a value class of a component</dd>
 <dt>Since:</dt>
 <dd>1.0.0</dd>
 </dl>

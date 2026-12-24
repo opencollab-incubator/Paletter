@@ -1218,22 +1218,12 @@ loadScripts(document, 'script');</script>
 <dt><a href="dev/opencollab/paletter/item/ResolvedItem.html#behaviour()" class="member-name-link">behaviour()</a> - Method in class dev.opencollab.paletter.item.<a href="dev/opencollab/paletter/item/ResolvedItem.html" title="class in dev.opencollab.paletter.item">ResolvedItem</a></dt>
 <dd>
 <div class="block">The behaviour values (max stack size, durability, attack damage, ...) of the item sent, in the palette that
- resolved it: <code>palette.resolve(variant).behaviour().get(ItemBehaviour.MAX_STACK_SIZE)</code>.</div>
+ resolved it: <code>palette.resolve(variant).behaviour().getOrThrow(ItemBehaviour.MAX_STACK_SIZE)</code>.</div>
 </dd>
 <dt><a href="dev/opencollab/paletter/Paletter.Builder.html#behaviour(boolean)" class="member-name-link">behaviour(boolean)</a> - Method in class dev.opencollab.paletter.<a href="dev/opencollab/paletter/Paletter.Builder.html" title="class in dev.opencollab.paletter">Paletter.Builder</a></dt>
 <dd>
 <div class="block">Loads the behaviour values (<a href="dev/opencollab/paletter/Palette.html#resolve(dev.opencollab.paletter.vanilla.BedrockBlockState)"><code>Palette.resolve(dev.opencollab.paletter.vanilla.BedrockBlockState)</code></a><code>.behaviour()</code>,
- <code>ResolvedItem#behaviour()</code>) of every group with the palettes, or none.</div>
-</dd>
-<dt><a href="dev/opencollab/paletter/Paletter.Builder.html#behaviour(dev.opencollab.paletter.behaviour.BehaviourGroup...)" class="member-name-link">behaviour(BehaviourGroup...)</a> - Method in class dev.opencollab.paletter.<a href="dev/opencollab/paletter/Paletter.Builder.html" title="class in dev.opencollab.paletter">Paletter.Builder</a></dt>
-<dd>
-<div class="block">Loads the behaviour values of these groups only: each palette builds their values when it is compiled, and the other
- groups are never built.</div>
-</dd>
-<dt><a href="dev/opencollab/paletter/behaviour/BehaviourGroup.html" class="type-name-link" title="enum class in dev.opencollab.paletter.behaviour">BehaviourGroup</a> - Enum Class in <a href="dev/opencollab/paletter/behaviour/package-summary.html">dev.opencollab.paletter.behaviour</a></dt>
-<dd>
-<div class="block">The groups of behaviour keys a <code>Paletter</code> loads: <code>Paletter.Builder#behaviour(BehaviourGroup...)</code> names them,
- and every group by default.</div>
+ <code>ResolvedItem#behaviour()</code>) with the palettes, or none.</div>
 </dd>
 <dt><a href="dev/opencollab/paletter/behaviour/BehaviourKey.html" class="type-name-link" title="class in dev.opencollab.paletter.behaviour">BehaviourKey&lt;T&gt;</a> - Class in <a href="dev/opencollab/paletter/behaviour/package-summary.html">dev.opencollab.paletter.behaviour</a></dt>
 <dd>
@@ -2304,7 +2294,7 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="dev/opencollab/paletter/behaviour/BooleanKey.html" class="type-name-link" title="class in dev.opencollab.paletter.behaviour">BooleanKey&lt;O&gt;</a> - Class in <a href="dev/opencollab/paletter/behaviour/package-summary.html">dev.opencollab.paletter.behaviour</a></dt>
 <dd>
-<div class="block">A behaviour key whose values are <code>boolean</code>s: <code>get</code> returns them unboxed.</div>
+<div class="block">A behaviour key whose values are <code>boolean</code>s: <code>getOrThrow</code> and <code>getOrElse</code> return them unboxed, <code>get</code> boxed.</div>
 </dd>
 <dt><a href="dev/opencollab/paletter/block/BlockProperty.html#bools(java.lang.String,boolean,boolean...)" class="member-name-link">bools(String, boolean, boolean...)</a> - Static method in class dev.opencollab.paletter.block.<a href="dev/opencollab/paletter/block/BlockProperty.html" title="class in dev.opencollab.paletter.block">BlockProperty</a></dt>
 <dd>
@@ -5138,10 +5128,6 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block"><code>minecraft:command_block_minecart</code>.</div>
 </dd>
-<dt><a href="dev/opencollab/paletter/behaviour/ItemRarity.html#COMMON" class="member-name-link">COMMON</a> - Enum constant in enum class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/ItemRarity.html" title="enum class in dev.opencollab.paletter.behaviour">ItemRarity</a></dt>
-<dd>
-<div class="block">White name.</div>
-</dd>
 <dt><a href="dev/opencollab/paletter/item/component/Rarity.Value.html#COMMON" class="member-name-link">COMMON</a> - Static variable in class dev.opencollab.paletter.item.component.<a href="dev/opencollab/paletter/item/component/Rarity.Value.html" title="class in dev.opencollab.paletter.item.component">Rarity.Value</a></dt>
 <dd>
 <div class="block"><code>common</code></div>
@@ -5231,7 +5217,7 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="dev/opencollab/paletter/behaviour/ItemBehaviour.html#COMPOST_CHANCE" class="member-name-link">COMPOST_CHANCE</a> - Static variable in class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/ItemBehaviour.html" title="class in dev.opencollab.paletter.behaviour">ItemBehaviour</a></dt>
 <dd>
-<div class="block">Chance in percent that the item adds a layer to a composter; null if it cannot be composted.</div>
+<div class="block">Chance in percent that the item adds a layer to a composter.</div>
 </dd>
 <dt><a href="dev/opencollab/paletter/item/component/Compostable.html" class="type-name-link" title="class in dev.opencollab.paletter.item.component">Compostable</a> - Class in <a href="dev/opencollab/paletter/item/component/package-summary.html">dev.opencollab.paletter.item.component</a></dt>
 <dd>
@@ -9459,10 +9445,6 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">A string block state with an enum of its values, e.g.</div>
 </dd>
-<dt><a href="dev/opencollab/paletter/behaviour/ItemRarity.html#EPIC" class="member-name-link">EPIC</a> - Enum constant in enum class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/ItemRarity.html" title="enum class in dev.opencollab.paletter.behaviour">ItemRarity</a></dt>
-<dd>
-<div class="block">Light purple name.</div>
-</dd>
 <dt><a href="dev/opencollab/paletter/item/component/Rarity.Value.html#EPIC" class="member-name-link">EPIC</a> - Static variable in class dev.opencollab.paletter.item.component.<a href="dev/opencollab/paletter/item/component/Rarity.Value.html" title="class in dev.opencollab.paletter.item.component">Rarity.Value</a></dt>
 <dd>
 <div class="block"><code>epic</code></div>
@@ -10523,7 +10505,7 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="dev/opencollab/paletter/behaviour/FloatKey.html" class="type-name-link" title="class in dev.opencollab.paletter.behaviour">FloatKey&lt;O&gt;</a> - Class in <a href="dev/opencollab/paletter/behaviour/package-summary.html">dev.opencollab.paletter.behaviour</a></dt>
 <dd>
-<div class="block">A behaviour key whose values are <code>float</code>s: <code>get</code> returns them unboxed.</div>
+<div class="block">A behaviour key whose values are <code>float</code>s: <code>getOrThrow</code> and <code>getOrElse</code> return them unboxed, <code>get</code> boxed.</div>
 </dd>
 <dt><a href="dev/opencollab/paletter/vanilla/BedrockItems.html#FLOW_ARMOR_TRIM_SMITHING_TEMPLATE" class="member-name-link">FLOW_ARMOR_TRIM_SMITHING_TEMPLATE</a> - Static variable in class dev.opencollab.paletter.vanilla.<a href="dev/opencollab/paletter/vanilla/BedrockItems.html" title="class in dev.opencollab.paletter.vanilla">BedrockItems</a></dt>
 <dd>
@@ -10584,10 +10566,6 @@ loadScripts(document, 'script');</script>
 <dt><a href="dev/opencollab/paletter/item/component/Food.html" class="type-name-link" title="class in dev.opencollab.paletter.item.component">Food</a> - Class in <a href="dev/opencollab/paletter/item/component/package-summary.html">dev.opencollab.paletter.item.component</a></dt>
 <dd>
 <div class="block">Sets the item as a food component, allowing it to be edible to the player.</div>
-</dd>
-<dt><a href="dev/opencollab/paletter/behaviour/BehaviourGroup.html#FOOD" class="member-name-link">FOOD</a> - Enum constant in enum class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/BehaviourGroup.html" title="enum class in dev.opencollab.paletter.behaviour">BehaviourGroup</a></dt>
-<dd>
-<div class="block">What eating food items does.</div>
 </dd>
 <dt><a href="dev/opencollab/paletter/item/component/DurabilitySensor.ParticleType.html#FOOD" class="member-name-link">FOOD</a> - Static variable in class dev.opencollab.paletter.item.component.<a href="dev/opencollab/paletter/item/component/DurabilitySensor.ParticleType.html" title="class in dev.opencollab.paletter.item.component">DurabilitySensor.ParticleType</a></dt>
 <dd>
@@ -10864,6 +10842,38 @@ loadScripts(document, 'script');</script>
 <dt><a href="dev/opencollab/paletter/behaviour/ItemValues.html#getOrElse(dev.opencollab.paletter.behaviour.ObjectKey,T)" class="member-name-link">getOrElse(ObjectKey&lt;ItemValues, T&gt;, T)</a> - Method in class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/ItemValues.html" title="class in dev.opencollab.paletter.behaviour">ItemValues</a></dt>
 <dd>
 <div class="block">Returns the value of an object key, or a fallback where none is known.</div>
+</dd>
+<dt><a href="dev/opencollab/paletter/behaviour/BlockValues.html#getOrThrow(dev.opencollab.paletter.behaviour.BooleanKey)" class="member-name-link">getOrThrow(BooleanKey&lt;BlockValues&gt;)</a> - Method in class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/BlockValues.html" title="class in dev.opencollab.paletter.behaviour">BlockValues</a></dt>
+<dd>
+<div class="block">Returns the value of a boolean key, which must be known.</div>
+</dd>
+<dt><a href="dev/opencollab/paletter/behaviour/ItemValues.html#getOrThrow(dev.opencollab.paletter.behaviour.BooleanKey)" class="member-name-link">getOrThrow(BooleanKey&lt;ItemValues&gt;)</a> - Method in class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/ItemValues.html" title="class in dev.opencollab.paletter.behaviour">ItemValues</a></dt>
+<dd>
+<div class="block">Returns the value of a boolean key, which must be known.</div>
+</dd>
+<dt><a href="dev/opencollab/paletter/behaviour/BlockValues.html#getOrThrow(dev.opencollab.paletter.behaviour.FloatKey)" class="member-name-link">getOrThrow(FloatKey&lt;BlockValues&gt;)</a> - Method in class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/BlockValues.html" title="class in dev.opencollab.paletter.behaviour">BlockValues</a></dt>
+<dd>
+<div class="block">Returns the value of a float key, which must be known.</div>
+</dd>
+<dt><a href="dev/opencollab/paletter/behaviour/ItemValues.html#getOrThrow(dev.opencollab.paletter.behaviour.FloatKey)" class="member-name-link">getOrThrow(FloatKey&lt;ItemValues&gt;)</a> - Method in class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/ItemValues.html" title="class in dev.opencollab.paletter.behaviour">ItemValues</a></dt>
+<dd>
+<div class="block">Returns the value of a float key, which must be known.</div>
+</dd>
+<dt><a href="dev/opencollab/paletter/behaviour/BlockValues.html#getOrThrow(dev.opencollab.paletter.behaviour.IntKey)" class="member-name-link">getOrThrow(IntKey&lt;BlockValues&gt;)</a> - Method in class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/BlockValues.html" title="class in dev.opencollab.paletter.behaviour">BlockValues</a></dt>
+<dd>
+<div class="block">Returns the value of an int key, which must be known.</div>
+</dd>
+<dt><a href="dev/opencollab/paletter/behaviour/ItemValues.html#getOrThrow(dev.opencollab.paletter.behaviour.IntKey)" class="member-name-link">getOrThrow(IntKey&lt;ItemValues&gt;)</a> - Method in class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/ItemValues.html" title="class in dev.opencollab.paletter.behaviour">ItemValues</a></dt>
+<dd>
+<div class="block">Returns the value of an int key, which must be known.</div>
+</dd>
+<dt><a href="dev/opencollab/paletter/behaviour/BlockValues.html#getOrThrow(dev.opencollab.paletter.behaviour.ObjectKey)" class="member-name-link">getOrThrow(ObjectKey&lt;BlockValues, T&gt;)</a> - Method in class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/BlockValues.html" title="class in dev.opencollab.paletter.behaviour">BlockValues</a></dt>
+<dd>
+<div class="block">Returns the value of an object key, which must be known.</div>
+</dd>
+<dt><a href="dev/opencollab/paletter/behaviour/ItemValues.html#getOrThrow(dev.opencollab.paletter.behaviour.ObjectKey)" class="member-name-link">getOrThrow(ObjectKey&lt;ItemValues, T&gt;)</a> - Method in class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/ItemValues.html" title="class in dev.opencollab.paletter.behaviour">ItemValues</a></dt>
+<dd>
+<div class="block">Returns the value of an object key, which must be known.</div>
 </dd>
 <dt><a href="dev/opencollab/paletter/block/RegisteredBlockState.html#getRuntimeId()" class="member-name-link">getRuntimeId()</a> - Method in class dev.opencollab.paletter.block.<a href="dev/opencollab/paletter/block/RegisteredBlockState.html" title="class in dev.opencollab.paletter.block">RegisteredBlockState</a></dt>
 <dd>
@@ -11493,10 +11503,6 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block"><code>ground_sign_direction</code>: 0 to 15.</div>
 </dd>
-<dt><a href="dev/opencollab/paletter/behaviour/BehaviourKey.html#group()" class="member-name-link">group()</a> - Method in class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/BehaviourKey.html" title="class in dev.opencollab.paletter.behaviour">BehaviourKey</a></dt>
-<dd>
-<div class="block">The group the key is loaded with (<code>Paletter.Builder#behaviour(BehaviourGroup...)</code>).</div>
-</dd>
 <dt><a href="dev/opencollab/paletter/block/component/BlockMenuCategory.html#group()" class="member-name-link">group()</a> - Method in class dev.opencollab.paletter.block.component.<a href="dev/opencollab/paletter/block/component/BlockMenuCategory.html" title="class in dev.opencollab.paletter.block.component">BlockMenuCategory</a></dt>
 <dd>
 <div class="block">Specifies the language file key that maps to which expandable/collapsible group this block will be a part of
@@ -11900,14 +11906,6 @@ loadScripts(document, 'script');</script>
  <a href="dev/opencollab/paletter/vanilla/BedrockItems.html#LINGERING_POTION"><code>BedrockItems.LINGERING_POTION</code></a> aux 23,
  <a href="dev/opencollab/paletter/vanilla/BedrockItems.html#POTION"><code>BedrockItems.POTION</code></a> aux 23,
  <a href="dev/opencollab/paletter/vanilla/BedrockItems.html#SPLASH_POTION"><code>BedrockItems.SPLASH_POTION</code></a> aux 23.</div>
-</dd>
-<dt><a href="dev/opencollab/paletter/behaviour/BlockValues.html#has(dev.opencollab.paletter.behaviour.BehaviourKey)" class="member-name-link">has(BehaviourKey&lt;?&gt;)</a> - Method in class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/BlockValues.html" title="class in dev.opencollab.paletter.behaviour">BlockValues</a></dt>
-<dd>
-<div class="block">Tells whether a value is known for a key, that is whether <code>get</code> returns one instead of throwing.</div>
-</dd>
-<dt><a href="dev/opencollab/paletter/behaviour/ItemValues.html#has(dev.opencollab.paletter.behaviour.BehaviourKey)" class="member-name-link">has(BehaviourKey&lt;?&gt;)</a> - Method in class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/ItemValues.html" title="class in dev.opencollab.paletter.behaviour">ItemValues</a></dt>
-<dd>
-<div class="block">Tells whether a value is known for a key, that is whether <code>get</code> returns one instead of throwing.</div>
 </dd>
 <dt><a href="dev/opencollab/paletter/block/BlockHashes.html#hash(org.cloudburstmc.nbt.NbtMap)" class="member-name-link">hash(NbtMap)</a> - Static method in class dev.opencollab.paletter.block.<a href="dev/opencollab/paletter/block/BlockHashes.html" title="class in dev.opencollab.paletter.block">BlockHashes</a></dt>
 <dd>
@@ -12935,7 +12933,7 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="dev/opencollab/paletter/behaviour/IntKey.html" class="type-name-link" title="class in dev.opencollab.paletter.behaviour">IntKey&lt;O&gt;</a> - Class in <a href="dev/opencollab/paletter/behaviour/package-summary.html">dev.opencollab.paletter.behaviour</a></dt>
 <dd>
-<div class="block">A behaviour key whose values are <code>int</code>s: <code>get</code> returns them unboxed.</div>
+<div class="block">A behaviour key whose values are <code>int</code>s: <code>getOrThrow</code> and <code>getOrElse</code> return them unboxed, <code>get</code> boxed.</div>
 </dd>
 <dt><a href="dev/opencollab/paletter/creative/CreativeEditor.Insertion.html#intoGroup(dev.opencollab.paletter.creative.CreativeCategory,java.lang.String)" class="member-name-link">intoGroup(CreativeCategory, String)</a> - Method in class dev.opencollab.paletter.creative.<a href="dev/opencollab/paletter/creative/CreativeEditor.Insertion.html" title="class in dev.opencollab.paletter.creative">CreativeEditor.Insertion</a></dt>
 <dd>
@@ -13343,10 +13341,6 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Sets <code>item</code>.</div>
 </dd>
-<dt><a href="dev/opencollab/paletter/behaviour/BehaviourGroup.html#ITEM" class="member-name-link">ITEM</a> - Enum constant in enum class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/BehaviourGroup.html" title="enum class in dev.opencollab.paletter.behaviour">BehaviourGroup</a></dt>
-<dd>
-<div class="block">The basic properties of item types: stack size, durability, bundle weight and rarity.</div>
-</dd>
 <dt><a href="dev/opencollab/paletter/behaviour/BehaviourKey.Owner.html#ITEM" class="member-name-link">ITEM</a> - Enum constant in enum class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/BehaviourKey.Owner.html" title="enum class in dev.opencollab.paletter.behaviour">BehaviourKey.Owner</a></dt>
 <dd>
 <div class="block">A property of items.</div>
@@ -13427,10 +13421,6 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block"><code>minecraft:item.straw_bed</code>.</div>
 </dd>
-<dt><a href="dev/opencollab/paletter/behaviour/BehaviourGroup.html#ITEM_USE" class="member-name-link">ITEM_USE</a> - Enum constant in enum class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/BehaviourGroup.html" title="enum class in dev.opencollab.paletter.behaviour">BehaviourGroup</a></dt>
-<dd>
-<div class="block">Using items: use duration and animation, and cooldowns.</div>
-</dd>
 <dt><a href="dev/opencollab/paletter/vanilla/BedrockItems.html#ITEM_WHEAT" class="member-name-link">ITEM_WHEAT</a> - Static variable in class dev.opencollab.paletter.vanilla.<a href="dev/opencollab/paletter/vanilla/BedrockItems.html" title="class in dev.opencollab.paletter.vanilla">BedrockItems</a></dt>
 <dd>
 <div class="block"><code>minecraft:item.wheat</code>.</div>
@@ -13497,11 +13487,6 @@ loadScripts(document, 'script');</script>
 <dt><a href="dev/opencollab/paletter/item/ItemOverride.html" class="type-name-link" title="class in dev.opencollab.paletter.item">ItemOverride</a> - Class in <a href="dev/opencollab/paletter/item/package-summary.html">dev.opencollab.paletter.item</a></dt>
 <dd>
 <div class="block">Changes to a vanilla (or earlier layer's) item definition, applied in a layer.</div>
-</dd>
-<dt><a href="dev/opencollab/paletter/behaviour/ItemRarity.html" class="type-name-link" title="enum class in dev.opencollab.paletter.behaviour">ItemRarity</a> - Enum Class in <a href="dev/opencollab/paletter/behaviour/package-summary.html">dev.opencollab.paletter.behaviour</a></dt>
-<dd>
-<div class="block">The rarity of an item, which colours its name: <a href="dev/opencollab/paletter/behaviour/ItemBehaviour.html#RARITY"><code>ItemBehaviour.RARITY</code></a> is an item type's base rarity, and
- <a href="dev/opencollab/paletter/behaviour/ItemValues.html#rarity(boolean,org.cloudburstmc.nbt.NbtMap)"><code>ItemValues.rarity(boolean, org.cloudburstmc.nbt.NbtMap)</code></a> the rarity of a stack.</div>
 </dd>
 <dt><a href="dev/opencollab/paletter/Palette.html#itemRegistryPacket()" class="member-name-link">itemRegistryPacket()</a> - Method in class dev.opencollab.paletter.<a href="dev/opencollab/paletter/Palette.html" title="class in dev.opencollab.paletter">Palette</a></dt>
 <dd>
@@ -14282,10 +14267,6 @@ loadScripts(document, 'script');</script>
 <dt><a href="dev/opencollab/paletter/vanilla/state/LeverDirection.html" class="type-name-link" title="enum class in dev.opencollab.paletter.vanilla.state">LeverDirection</a> - Enum Class in <a href="dev/opencollab/paletter/vanilla/state/package-summary.html">dev.opencollab.paletter.vanilla.state</a></dt>
 <dd>
 <div class="block">Values of <code>lever_direction</code>.</div>
-</dd>
-<dt><a href="dev/opencollab/paletter/behaviour/BehaviourGroup.html#LIGHT" class="member-name-link">LIGHT</a> - Enum constant in enum class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/BehaviourGroup.html" title="enum class in dev.opencollab.paletter.behaviour">BehaviourGroup</a></dt>
-<dd>
-<div class="block">The light blocks emit, dampen and let through.</div>
 </dd>
 <dt><a href="dev/opencollab/paletter/vanilla/BedrockItems.html#LIGHT_BLOCK" class="member-name-link">LIGHT_BLOCK</a> - Static variable in class dev.opencollab.paletter.vanilla.<a href="dev/opencollab/paletter/vanilla/BedrockItems.html" title="class in dev.opencollab.paletter.vanilla">BedrockItems</a></dt>
 <dd>
@@ -15604,10 +15585,6 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block"><code>minecraft:mangrove_wood</code>.</div>
 </dd>
-<dt><a href="dev/opencollab/paletter/behaviour/BehaviourGroup.html#MAP" class="member-name-link">MAP</a> - Enum constant in enum class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/BehaviourGroup.html" title="enum class in dev.opencollab.paletter.behaviour">BehaviourGroup</a></dt>
-<dd>
-<div class="block">The map colour of block states and its biome tint.</div>
-</dd>
 <dt><a href="dev/opencollab/paletter/behaviour/BlockBehaviour.html#MAP_COLOR" class="member-name-link">MAP_COLOR</a> - Static variable in class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/BlockBehaviour.html" title="class in dev.opencollab.paletter.behaviour">BlockBehaviour</a></dt>
 <dd>
 <div class="block">The base map colour as <code>0xRRGGBBAA</code>, before any biome tint (<a href="dev/opencollab/paletter/behaviour/BlockBehaviour.html#MAP_COLOR_TINT_METHOD"><code>BlockBehaviour.MAP_COLOR_TINT_METHOD</code></a>); the tinted colour depends on the biome and is no property of the state.</div>
@@ -16045,10 +16022,6 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Sets <code>minimum_critical_power</code>.</div>
 </dd>
-<dt><a href="dev/opencollab/paletter/behaviour/BehaviourGroup.html#MINING" class="member-name-link">MINING</a> - Enum constant in enum class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/BehaviourGroup.html" title="enum class in dev.opencollab.paletter.behaviour">BehaviourGroup</a></dt>
-<dd>
-<div class="block">Breaking blocks: destroy time, explosion resistance and whether the correct tool is needed for drops.</div>
-</dd>
 <dt><a href="dev/opencollab/paletter/item/component/MiningSpeed.html" class="type-name-link" title="class in dev.opencollab.paletter.item.component">MiningSpeed</a> - Class in <a href="dev/opencollab/paletter/item/component/package-summary.html">dev.opencollab.paletter.item.component</a></dt>
 <dd>
 <div class="block"><code>item_properties.mining_speed</code>: a wire-only float Bedrock Dedicated Server always sends (default 1.0) but add-on
@@ -16095,10 +16068,6 @@ loadScripts(document, 'script');</script>
 <dt><a href="dev/opencollab/paletter/behaviour/BlockShape.Box.html#minZ()" class="member-name-link">minZ()</a> - Method in record class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/BlockShape.Box.html" title="class in dev.opencollab.paletter.behaviour">BlockShape.Box</a></dt>
 <dd>
 <div class="block">Returns the value of the <a href="./dev/opencollab/paletter/behaviour/BlockShape.Box.html#param-minZ"><code>minZ</code></a> record component.</div>
-</dd>
-<dt><a href="dev/opencollab/paletter/behaviour/BehaviourGroup.html#MISC" class="member-name-link">MISC</a> - Enum constant in enum class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/BehaviourGroup.html" title="enum class in dev.opencollab.paletter.behaviour">BehaviourGroup</a></dt>
-<dd>
-<div class="block">Everything else: fire, pistons, snow and rain, vibrations and composting.</div>
 </dd>
 <dt><a href="dev/opencollab/paletter/ResolutionKind.html#MISSING" class="member-name-link">MISSING</a> - Enum constant in enum class dev.opencollab.paletter.<a href="dev/opencollab/paletter/ResolutionKind.html" title="enum class in dev.opencollab.paletter">ResolutionKind</a></dt>
 <dd>
@@ -16263,7 +16232,7 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="dev/opencollab/paletter/behaviour/BlockBehaviour.html#MOVABLE_STICKY" class="member-name-link">MOVABLE_STICKY</a> - Static variable in class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/BlockBehaviour.html" title="class in dev.opencollab.paletter.behaviour">BlockBehaviour</a></dt>
 <dd>
-<div class="block">Whether the block pulls its neighbours along when moved (<code>Same</code>, as slime and honey) or not (<code>None</code>).</div>
+<div class="block">Whether the block pulls its neighbours along when moved (<code>same</code>, as slime and honey) or not (<code>none</code>).</div>
 </dd>
 <dt><a href="dev/opencollab/paletter/block/component/Movable.Builder.html" class="type-name-link" title="class in dev.opencollab.paletter.block.component">Movable.Builder</a> - Class in <a href="dev/opencollab/paletter/block/component/package-summary.html">dev.opencollab.paletter.block.component</a></dt>
 <dd>
@@ -16281,13 +16250,9 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Starts moving all stacks matching a matcher.</div>
 </dd>
-<dt><a href="dev/opencollab/paletter/behaviour/BehaviourGroup.html#MOVEMENT" class="member-name-link">MOVEMENT</a> - Enum constant in enum class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/BehaviourGroup.html" title="enum class in dev.opencollab.paletter.behaviour">BehaviourGroup</a></dt>
-<dd>
-<div class="block">How entities and liquids move through blocks: friction, solidity, climbing and the water flags.</div>
-</dd>
 <dt><a href="dev/opencollab/paletter/behaviour/BlockBehaviour.html#MOVEMENT_TYPE" class="member-name-link">MOVEMENT_TYPE</a> - Static variable in class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/BlockBehaviour.html" title="class in dev.opencollab.paletter.behaviour">BlockBehaviour</a></dt>
 <dd>
-<div class="block">What a piston does with the block: <code>Push</code>, <code>PushPull</code>, <code>Popped</code> or <code>Immovable</code>.</div>
+<div class="block">What a piston does with the block: <code>push</code>, <code>push_pull</code>, <code>popped</code> or <code>immovable</code> (the add-on names of the Script API's values).</div>
 </dd>
 <dt><a href="dev/opencollab/paletter/item/component/UseModifiers.html#movementModifier()" class="member-name-link">movementModifier()</a> - Method in class dev.opencollab.paletter.item.component.<a href="dev/opencollab/paletter/item/component/UseModifiers.html" title="class in dev.opencollab.paletter.item.component">UseModifiers</a></dt>
 <dd>
@@ -18069,7 +18034,8 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="dev/opencollab/paletter/behaviour/ObjectKey.html" class="type-name-link" title="class in dev.opencollab.paletter.behaviour">ObjectKey&lt;O,<wbr>T&gt;</a> - Class in <a href="dev/opencollab/paletter/behaviour/package-summary.html">dev.opencollab.paletter.behaviour</a></dt>
 <dd>
-<div class="block">A behaviour key whose values are objects (<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link"><code>String</code></a>, <a href="dev/opencollab/paletter/behaviour/BlockShape.html" title="class in dev.opencollab.paletter.behaviour"><code>BlockShape</code></a>).</div>
+<div class="block">A behaviour key whose values are objects (<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link"><code>String</code></a>, <a href="dev/opencollab/paletter/behaviour/BlockShape.html" title="class in dev.opencollab.paletter.behaviour"><code>BlockShape</code></a>, value classes of components such as
+ <code>Movable.MovementType</code>).</div>
 </dd>
 <dt><a href="dev/opencollab/paletter/vanilla/BedrockBlocks.html#OBSERVER" class="member-name-link">OBSERVER</a> - Static variable in class dev.opencollab.paletter.vanilla.<a href="dev/opencollab/paletter/vanilla/BedrockBlocks.html" title="class in dev.opencollab.paletter.vanilla">BedrockBlocks</a></dt>
 <dd>
@@ -21357,10 +21323,6 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block"><code>minecraft:rapid_fertilizer</code>.</div>
 </dd>
-<dt><a href="dev/opencollab/paletter/behaviour/ItemRarity.html#RARE" class="member-name-link">RARE</a> - Enum constant in enum class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/ItemRarity.html" title="enum class in dev.opencollab.paletter.behaviour">ItemRarity</a></dt>
-<dd>
-<div class="block">Aqua name.</div>
-</dd>
 <dt><a href="dev/opencollab/paletter/item/component/Rarity.Value.html#RARE" class="member-name-link">RARE</a> - Static variable in class dev.opencollab.paletter.item.component.<a href="dev/opencollab/paletter/item/component/Rarity.Value.html" title="class in dev.opencollab.paletter.item.component">Rarity.Value</a></dt>
 <dd>
 <div class="block"><code>rare</code></div>
@@ -22168,7 +22130,7 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">What this palette sends for a block state and what that does: the definition (fallbacks applied, as
  <a href="dev/opencollab/paletter/Palette.html#blockDefinition(dev.opencollab.paletter.vanilla.BedrockBlockState)"><code>Palette.blockDefinition(BedrockBlockState)</code></a>), whether a fallback was used, and its behaviour values (friction,
- destroy time, collision shape, light, ...): <code>palette.resolve(state).behaviour().get(BlockBehaviour.FRICTION)</code>.</div>
+ destroy time, collision shape, light, ...): <code>palette.resolve(state).behaviour().getOrThrow(BlockBehaviour.FRICTION)</code>.</div>
 </dd>
 <dt><a href="dev/opencollab/paletter/Palette.html#resolve(dev.opencollab.paletter.vanilla.BedrockBlockState,dev.opencollab.paletter.block.ResolvedBlock)" class="member-name-link">resolve(BedrockBlockState, ResolvedBlock)</a> - Method in class dev.opencollab.paletter.<a href="dev/opencollab/paletter/Palette.html" title="class in dev.opencollab.paletter">Palette</a></dt>
 <dd>
@@ -22628,10 +22590,6 @@ loadScripts(document, 'script');</script>
 <dt><a href="dev/opencollab/paletter/vanilla/BedrockItems.html#SHAPER_ARMOR_TRIM_SMITHING_TEMPLATE" class="member-name-link">SHAPER_ARMOR_TRIM_SMITHING_TEMPLATE</a> - Static variable in class dev.opencollab.paletter.vanilla.<a href="dev/opencollab/paletter/vanilla/BedrockItems.html" title="class in dev.opencollab.paletter.vanilla">BedrockItems</a></dt>
 <dd>
 <div class="block"><code>minecraft:shaper_armor_trim_smithing_template</code>.</div>
-</dd>
-<dt><a href="dev/opencollab/paletter/behaviour/BehaviourGroup.html#SHAPES" class="member-name-link">SHAPES</a> - Enum constant in enum class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/BehaviourGroup.html" title="enum class in dev.opencollab.paletter.behaviour">BehaviourGroup</a></dt>
-<dd>
-<div class="block">The collision and outline shapes of block states.</div>
 </dd>
 <dt><a href="dev/opencollab/paletter/vanilla/BedrockItems.html#SHEAF_POTTERY_SHERD" class="member-name-link">SHEAF_POTTERY_SHERD</a> - Static variable in class dev.opencollab.paletter.vanilla.<a href="dev/opencollab/paletter/vanilla/BedrockItems.html" title="class in dev.opencollab.paletter.vanilla">BedrockItems</a></dt>
 <dd>
@@ -26296,10 +26254,6 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block"><a href="dev/opencollab/paletter/PaletteReport.Entry.html#code()"><code>PaletteReport.Entry.code()</code></a>: the version is newer than every capture of the component encoding, which is extrapolated.</div>
 </dd>
-<dt><a href="dev/opencollab/paletter/behaviour/ItemRarity.html#UNCOMMON" class="member-name-link">UNCOMMON</a> - Enum constant in enum class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/ItemRarity.html" title="enum class in dev.opencollab.paletter.behaviour">ItemRarity</a></dt>
-<dd>
-<div class="block">Yellow name.</div>
-</dd>
 <dt><a href="dev/opencollab/paletter/item/component/Rarity.Value.html#UNCOMMON" class="member-name-link">UNCOMMON</a> - Static variable in class dev.opencollab.paletter.item.component.<a href="dev/opencollab/paletter/item/component/Rarity.Value.html" title="class in dev.opencollab.paletter.item.component">Rarity.Value</a></dt>
 <dd>
 <div class="block"><code>uncommon</code></div>
@@ -26506,7 +26460,7 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="dev/opencollab/paletter/behaviour/ItemBehaviour.html#USE_ANIMATION" class="member-name-link">USE_ANIMATION</a> - Static variable in class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/ItemBehaviour.html" title="class in dev.opencollab.paletter.behaviour">ItemBehaviour</a></dt>
 <dd>
-<div class="block">The use animation id BDS sends (<code>item_properties.use_animation</code>: 1 eat, 2 drink, 6 spear, ...).</div>
+<div class="block">The use animation as <code>minecraft:use_animation</code> names it (<code>eat</code>, <code>drink</code>, <code>spear</code>, ...); BDS sends its id in <code>item_properties.use_animation</code>.</div>
 </dd>
 <dt><a href="dev/opencollab/paletter/behaviour/ItemBehaviour.html#USE_DURATION" class="member-name-link">USE_DURATION</a> - Static variable in class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/ItemBehaviour.html" title="class in dev.opencollab.paletter.behaviour">ItemBehaviour</a></dt>
 <dd>
@@ -27184,15 +27138,7 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Sets <code>value</code>.</div>
 </dd>
-<dt><a href="dev/opencollab/paletter/behaviour/BehaviourGroup.html#valueOf(java.lang.String)" class="member-name-link">valueOf(String)</a> - Static method in enum class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/BehaviourGroup.html" title="enum class in dev.opencollab.paletter.behaviour">BehaviourGroup</a></dt>
-<dd>
-<div class="block">Returns the enum constant of this class with the specified name.</div>
-</dd>
 <dt><a href="dev/opencollab/paletter/behaviour/BehaviourKey.Owner.html#valueOf(java.lang.String)" class="member-name-link">valueOf(String)</a> - Static method in enum class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/BehaviourKey.Owner.html" title="enum class in dev.opencollab.paletter.behaviour">BehaviourKey.Owner</a></dt>
-<dd>
-<div class="block">Returns the enum constant of this class with the specified name.</div>
-</dd>
-<dt><a href="dev/opencollab/paletter/behaviour/ItemRarity.html#valueOf(java.lang.String)" class="member-name-link">valueOf(String)</a> - Static method in enum class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/ItemRarity.html" title="enum class in dev.opencollab.paletter.behaviour">ItemRarity</a></dt>
 <dd>
 <div class="block">Returns the enum constant of this class with the specified name.</div>
 </dd>
@@ -27324,17 +27270,7 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Returns the enum constant of this class with the specified name.</div>
 </dd>
-<dt><a href="dev/opencollab/paletter/behaviour/BehaviourGroup.html#values()" class="member-name-link">values()</a> - Static method in enum class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/BehaviourGroup.html" title="enum class in dev.opencollab.paletter.behaviour">BehaviourGroup</a></dt>
-<dd>
-<div class="block">Returns an array containing the constants of this enum class, in
-the order they are declared.</div>
-</dd>
 <dt><a href="dev/opencollab/paletter/behaviour/BehaviourKey.Owner.html#values()" class="member-name-link">values()</a> - Static method in enum class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/BehaviourKey.Owner.html" title="enum class in dev.opencollab.paletter.behaviour">BehaviourKey.Owner</a></dt>
-<dd>
-<div class="block">Returns an array containing the constants of this enum class, in
-the order they are declared.</div>
-</dd>
-<dt><a href="dev/opencollab/paletter/behaviour/ItemRarity.html#values()" class="member-name-link">values()</a> - Static method in enum class dev.opencollab.paletter.behaviour.<a href="dev/opencollab/paletter/behaviour/ItemRarity.html" title="enum class in dev.opencollab.paletter.behaviour">ItemRarity</a></dt>
 <dd>
 <div class="block">Returns an array containing the constants of this enum class, in
 the order they are declared.</div>

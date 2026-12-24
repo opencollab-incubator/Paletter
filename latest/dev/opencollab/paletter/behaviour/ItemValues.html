@@ -93,14 +93,16 @@ loadScripts(document, 'script');</script>
 <div class="type-signature"><span class="modifiers">public final class </span><span class="element-name type-name-label">ItemValues</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">The behaviour values of one item type in one palette: <code>palette.resolve(BedrockItems.APPLE).behaviour()</code>. Values are per
- item type, not per aux value. A handle is the palette's values and the position of the item in them: <code>get</code> reads
- an array and neither allocates nor boxes. Handles are equal for the same item in the same palette.
+ item type, not per aux value. A handle is the palette's values and the position of the item in them: reading a value
+ reads two arrays and allocates nothing (a boxed value is one shared instance). Handles are equal for the same item in
+ the same palette.
  <p>
- <code>get</code> returns the value: what the user's component sets (on a custom item or an override of a vanilla one), else
- the vanilla value, else BDS's default for custom content. It throws <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/IllegalStateException.html" title="class or interface in java.lang" class="external-link"><code>IllegalStateException</code></a> where no value is
- known: e.g. <a href="ItemBehaviour.html#USE_DURATION"><code>ItemBehaviour.USE_DURATION</code></a> of an item whose use is native code (bow, trident, potion), or a key
- of a custom item whose BDS default is not captured. <code>getOrElse</code> returns its fallback there instead. The keys are
- typed by whose values they read: the compiler rejects a <a href="BlockBehaviour.html" title="class in dev.opencollab.paletter.behaviour"><code>BlockBehaviour</code></a> key here.</div>
+ The value is what the user's component sets (on a custom item or an override of a vanilla one), else the vanilla value,
+ else BDS's default for custom content. Where none is known (e.g. <a href="ItemBehaviour.html#USE_DURATION"><code>ItemBehaviour.USE_DURATION</code></a> of an item whose use
+ is native code: bow, trident, potion; or a key of a custom item whose BDS default is not captured), <code>get</code> returns
+ null, <code>getOrElse</code> its fallback, and <code>getOrThrow</code> throws <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/IllegalStateException.html" title="class or interface in java.lang" class="external-link"><code>IllegalStateException</code></a>. With
+ <code>Paletter.Builder#behaviour(false)</code>, every one of them throws <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/IllegalStateException.html" title="class or interface in java.lang" class="external-link"><code>IllegalStateException</code></a>. The keys are typed by
+ whose values they read: the compiler rejects a <a href="BlockBehaviour.html" title="class in dev.opencollab.paletter.behaviour"><code>BlockBehaviour</code></a> key here.</div>
 <dl class="notes">
 <dt>Since:</dt>
 <dd>1.0.0</dd>
@@ -127,22 +129,22 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">For debugging: the value and where it comes from, e.g.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#get(dev.opencollab.paletter.behaviour.BooleanKey)" class="member-name-link">get</a><wbr>(@NonNull <a href="BooleanKey.html" title="class in dev.opencollab.paletter.behaviour">BooleanKey</a>&lt;<a href="ItemValues.html" title="class in dev.opencollab.paletter.behaviour">ItemValues</a>&gt;&nbsp;key)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the value of a boolean key.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>float</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Float.html" title="class or interface in java.lang" class="external-link">Float</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#get(dev.opencollab.paletter.behaviour.FloatKey)" class="member-name-link">get</a><wbr>(@NonNull <a href="FloatKey.html" title="class in dev.opencollab.paletter.behaviour">FloatKey</a>&lt;<a href="ItemValues.html" title="class in dev.opencollab.paletter.behaviour">ItemValues</a>&gt;&nbsp;key)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the value of a float key.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#get(dev.opencollab.paletter.behaviour.IntKey)" class="member-name-link">get</a><wbr>(@NonNull <a href="IntKey.html" title="class in dev.opencollab.paletter.behaviour">IntKey</a>&lt;<a href="ItemValues.html" title="class in dev.opencollab.paletter.behaviour">ItemValues</a>&gt;&nbsp;key)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the value of an int key.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>&lt;T&gt;&nbsp;@NonNull T</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>&lt;T&gt;&nbsp;@Nullable T</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#get(dev.opencollab.paletter.behaviour.ObjectKey)" class="member-name-link">get</a><wbr>(@NonNull <a href="ObjectKey.html" title="class in dev.opencollab.paletter.behaviour">ObjectKey</a>&lt;<a href="ItemValues.html" title="class in dev.opencollab.paletter.behaviour">ItemValues</a>,<wbr>T&gt;&nbsp;key)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the value of an object key.</div>
@@ -167,35 +169,50 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>&lt;T&gt;&nbsp;T</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getOrElse(dev.opencollab.paletter.behaviour.ObjectKey,T)" class="member-name-link">getOrElse</a><wbr>(@NonNull <a href="ObjectKey.html" title="class in dev.opencollab.paletter.behaviour">ObjectKey</a>&lt;<a href="ItemValues.html" title="class in dev.opencollab.paletter.behaviour">ItemValues</a>,<wbr>T&gt;&nbsp;key,
- T&nbsp;fallback)</code></div>
+ @Nullable T&nbsp;fallback)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the value of an object key, or a fallback where none is known.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#has(dev.opencollab.paletter.behaviour.BehaviourKey)" class="member-name-link">has</a><wbr>(@NonNull <a href="BehaviourKey.html" title="class in dev.opencollab.paletter.behaviour">BehaviourKey</a>&lt;?&gt;&nbsp;key)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getOrThrow(dev.opencollab.paletter.behaviour.BooleanKey)" class="member-name-link">getOrThrow</a><wbr>(@NonNull <a href="BooleanKey.html" title="class in dev.opencollab.paletter.behaviour">BooleanKey</a>&lt;<a href="ItemValues.html" title="class in dev.opencollab.paletter.behaviour">ItemValues</a>&gt;&nbsp;key)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Tells whether a value is known for a key, that is whether <code>get</code> returns one instead of throwing.</div>
+<div class="block">Returns the value of a boolean key, which must be known.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hashCode()" class="member-name-link">hashCode</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@NonNull <a href="../item/RegisteredItem.html" title="class in dev.opencollab.paletter.item">RegisteredItem</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#item()" class="member-name-link">item</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>float</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getOrThrow(dev.opencollab.paletter.behaviour.FloatKey)" class="member-name-link">getOrThrow</a><wbr>(@NonNull <a href="FloatKey.html" title="class in dev.opencollab.paletter.behaviour">FloatKey</a>&lt;<a href="ItemValues.html" title="class in dev.opencollab.paletter.behaviour">ItemValues</a>&gt;&nbsp;key)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the value of a float key, which must be known.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getOrThrow(dev.opencollab.paletter.behaviour.IntKey)" class="member-name-link">getOrThrow</a><wbr>(@NonNull <a href="IntKey.html" title="class in dev.opencollab.paletter.behaviour">IntKey</a>&lt;<a href="ItemValues.html" title="class in dev.opencollab.paletter.behaviour">ItemValues</a>&gt;&nbsp;key)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the value of an int key, which must be known.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>&lt;T&gt;&nbsp;@NonNull T</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getOrThrow(dev.opencollab.paletter.behaviour.ObjectKey)" class="member-name-link">getOrThrow</a><wbr>(@NonNull <a href="ObjectKey.html" title="class in dev.opencollab.paletter.behaviour">ObjectKey</a>&lt;<a href="ItemValues.html" title="class in dev.opencollab.paletter.behaviour">ItemValues</a>,<wbr>T&gt;&nbsp;key)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the value of an object key, which must be known.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hashCode()" class="member-name-link">hashCode</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@NonNull <a href="../item/RegisteredItem.html" title="class in dev.opencollab.paletter.item">RegisteredItem</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#item()" class="member-name-link">item</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">The item these values are of.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@NonNull <a href="ItemRarity.html" title="enum class in dev.opencollab.paletter.behaviour">ItemRarity</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#rarity(boolean,org.cloudburstmc.nbt.NbtMap)" class="member-name-link">rarity</a><wbr>(boolean&nbsp;enchanted,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="../item/component/Rarity.Value.html" title="class in dev.opencollab.paletter.item.component">Rarity.Value</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#rarity(boolean,org.cloudburstmc.nbt.NbtMap)" class="member-name-link">rarity</a><wbr>(boolean&nbsp;enchanted,
  @Nullable org.cloudburstmc.nbt.NbtMap&nbsp;tag)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">The rarity of a stack of the item, as BDS's <code>Item::getRarity</code> gives it: the rarity some items have of their own
  (skulls), else the one an int of the stack's NBT gives (an ominous banner, <code>Type</code> 1), else the base rarity
  <a href="ItemBehaviour.html#RARITY"><code>ItemBehaviour.RARITY</code></a>, one step higher for an enchanted stack (common and uncommon to rare, rare to epic),
  except for items BDS exempts (the enchanted book).</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -229,15 +246,13 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="get(dev.opencollab.paletter.behaviour.FloatKey)">
 <h3>get</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">get</span><wbr><span class="parameters">(@NonNull <a href="FloatKey.html" title="class in dev.opencollab.paletter.behaviour">FloatKey</a>&lt;<a href="ItemValues.html" title="class in dev.opencollab.paletter.behaviour">ItemValues</a>&gt;&nbsp;key)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">@Nullable <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Float.html" title="class or interface in java.lang" class="external-link">Float</a></span>&nbsp;<span class="element-name">get</span><wbr><span class="parameters">(@NonNull <a href="FloatKey.html" title="class in dev.opencollab.paletter.behaviour">FloatKey</a>&lt;<a href="ItemValues.html" title="class in dev.opencollab.paletter.behaviour">ItemValues</a>&gt;&nbsp;key)</span></div>
 <div class="block">Returns the value of a float key.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>key</code> - a float key of items</dd>
 <dt>Returns:</dt>
-<dd>the value</dd>
-<dt>Throws:</dt>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/IllegalStateException.html" title="class or interface in java.lang" class="external-link">IllegalStateException</a></code> - if no value is known</dd>
+<dd>the value, or null if none is known</dd>
 <dt>Since:</dt>
 <dd>1.0.0</dd>
 </dl>
@@ -246,15 +261,13 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="get(dev.opencollab.paletter.behaviour.IntKey)">
 <h3>get</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">get</span><wbr><span class="parameters">(@NonNull <a href="IntKey.html" title="class in dev.opencollab.paletter.behaviour">IntKey</a>&lt;<a href="ItemValues.html" title="class in dev.opencollab.paletter.behaviour">ItemValues</a>&gt;&nbsp;key)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">@Nullable <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a></span>&nbsp;<span class="element-name">get</span><wbr><span class="parameters">(@NonNull <a href="IntKey.html" title="class in dev.opencollab.paletter.behaviour">IntKey</a>&lt;<a href="ItemValues.html" title="class in dev.opencollab.paletter.behaviour">ItemValues</a>&gt;&nbsp;key)</span></div>
 <div class="block">Returns the value of an int key.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>key</code> - an int key of items</dd>
 <dt>Returns:</dt>
-<dd>the value</dd>
-<dt>Throws:</dt>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/IllegalStateException.html" title="class or interface in java.lang" class="external-link">IllegalStateException</a></code> - if no value is known</dd>
+<dd>the value, or null if none is known</dd>
 <dt>Since:</dt>
 <dd>1.0.0</dd>
 </dl>
@@ -263,15 +276,13 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="get(dev.opencollab.paletter.behaviour.BooleanKey)">
 <h3>get</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">get</span><wbr><span class="parameters">(@NonNull <a href="BooleanKey.html" title="class in dev.opencollab.paletter.behaviour">BooleanKey</a>&lt;<a href="ItemValues.html" title="class in dev.opencollab.paletter.behaviour">ItemValues</a>&gt;&nbsp;key)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">@Nullable <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a></span>&nbsp;<span class="element-name">get</span><wbr><span class="parameters">(@NonNull <a href="BooleanKey.html" title="class in dev.opencollab.paletter.behaviour">BooleanKey</a>&lt;<a href="ItemValues.html" title="class in dev.opencollab.paletter.behaviour">ItemValues</a>&gt;&nbsp;key)</span></div>
 <div class="block">Returns the value of a boolean key.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>key</code> - a boolean key of items</dd>
 <dt>Returns:</dt>
-<dd>the value</dd>
-<dt>Throws:</dt>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/IllegalStateException.html" title="class or interface in java.lang" class="external-link">IllegalStateException</a></code> - if no value is known</dd>
+<dd>the value, or null if none is known</dd>
 <dt>Since:</dt>
 <dd>1.0.0</dd>
 </dl>
@@ -280,7 +291,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="get(dev.opencollab.paletter.behaviour.ObjectKey)">
 <h3>get</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;T&gt;</span>&nbsp;<span class="return-type">@NonNull T</span>&nbsp;<span class="element-name">get</span><wbr><span class="parameters">(@NonNull <a href="ObjectKey.html" title="class in dev.opencollab.paletter.behaviour">ObjectKey</a>&lt;<a href="ItemValues.html" title="class in dev.opencollab.paletter.behaviour">ItemValues</a>,<wbr>T&gt;&nbsp;key)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;T&gt;</span>&nbsp;<span class="return-type">@Nullable T</span>&nbsp;<span class="element-name">get</span><wbr><span class="parameters">(@NonNull <a href="ObjectKey.html" title="class in dev.opencollab.paletter.behaviour">ObjectKey</a>&lt;<a href="ItemValues.html" title="class in dev.opencollab.paletter.behaviour">ItemValues</a>,<wbr>T&gt;&nbsp;key)</span></div>
 <div class="block">Returns the value of an object key.</div>
 <dl class="notes">
 <dt>Type Parameters:</dt>
@@ -288,31 +299,7 @@ loadScripts(document, 'script');</script>
 <dt>Parameters:</dt>
 <dd><code>key</code> - an object key of items</dd>
 <dt>Returns:</dt>
-<dd>the value, never null</dd>
-<dt>Throws:</dt>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/IllegalStateException.html" title="class or interface in java.lang" class="external-link">IllegalStateException</a></code> - if no value is known</dd>
-<dt>Since:</dt>
-<dd>1.0.0</dd>
-</dl>
-</section>
-</li>
-<li>
-<section class="detail" id="rarity(boolean,org.cloudburstmc.nbt.NbtMap)">
-<h3>rarity</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">@NonNull <a href="ItemRarity.html" title="enum class in dev.opencollab.paletter.behaviour">ItemRarity</a></span>&nbsp;<span class="element-name">rarity</span><wbr><span class="parameters">(boolean&nbsp;enchanted,
- @Nullable org.cloudburstmc.nbt.NbtMap&nbsp;tag)</span></div>
-<div class="block">The rarity of a stack of the item, as BDS's <code>Item::getRarity</code> gives it: the rarity some items have of their own
- (skulls), else the one an int of the stack's NBT gives (an ominous banner, <code>Type</code> 1), else the base rarity
- <a href="ItemBehaviour.html#RARITY"><code>ItemBehaviour.RARITY</code></a>, one step higher for an enchanted stack (common and uncommon to rare, rare to epic),
- except for items BDS exempts (the enchanted book). The rules are those of the palette's data version.</div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>enchanted</code> - whether the stack is enchanted: BDS checks that its NBT has an <code>ench</code> list</dd>
-<dd><code>tag</code> - the stack's NBT, or null</dd>
-<dt>Returns:</dt>
-<dd>the rarity</dd>
-<dt>Throws:</dt>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/IllegalStateException.html" title="class or interface in java.lang" class="external-link">IllegalStateException</a></code> - if the base rarity is needed and not known, or no rules are known for the version</dd>
+<dd>the value, or null if none is known</dd>
 <dt>Since:</dt>
 <dd>1.0.0</dd>
 </dl>
@@ -373,7 +360,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="getOrElse(dev.opencollab.paletter.behaviour.ObjectKey,T)">
 <h3 id="getOrElse(dev.opencollab.paletter.behaviour.ObjectKey,java.lang.Object)">getOrElse</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;T&gt;</span>&nbsp;<span class="return-type">T</span>&nbsp;<span class="element-name">getOrElse</span><wbr><span class="parameters">(@NonNull <a href="ObjectKey.html" title="class in dev.opencollab.paletter.behaviour">ObjectKey</a>&lt;<a href="ItemValues.html" title="class in dev.opencollab.paletter.behaviour">ItemValues</a>,<wbr>T&gt;&nbsp;key,
- T&nbsp;fallback)</span></div>
+ @Nullable T&nbsp;fallback)</span></div>
 <div class="block">Returns the value of an object key, or a fallback where none is known.</div>
 <dl class="notes">
 <dt>Type Parameters:</dt>
@@ -389,17 +376,92 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
-<section class="detail" id="has(dev.opencollab.paletter.behaviour.BehaviourKey)">
-<h3>has</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">has</span><wbr><span class="parameters">(@NonNull <a href="BehaviourKey.html" title="class in dev.opencollab.paletter.behaviour">BehaviourKey</a>&lt;?&gt;&nbsp;key)</span></div>
-<div class="block">Tells whether a value is known for a key, that is whether <code>get</code> returns one instead of throwing.</div>
+<section class="detail" id="getOrThrow(dev.opencollab.paletter.behaviour.FloatKey)">
+<h3>getOrThrow</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">getOrThrow</span><wbr><span class="parameters">(@NonNull <a href="FloatKey.html" title="class in dev.opencollab.paletter.behaviour">FloatKey</a>&lt;<a href="ItemValues.html" title="class in dev.opencollab.paletter.behaviour">ItemValues</a>&gt;&nbsp;key)</span></div>
+<div class="block">Returns the value of a float key, which must be known.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>key</code> - a key of items</dd>
+<dd><code>key</code> - a float key of items</dd>
 <dt>Returns:</dt>
-<dd>true if a value is known</dd>
+<dd>the value</dd>
 <dt>Throws:</dt>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - if the key is not an item key</dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/IllegalStateException.html" title="class or interface in java.lang" class="external-link">IllegalStateException</a></code> - if no value is known; the message says why (<a href="#explain(dev.opencollab.paletter.behaviour.BehaviourKey)"><code>explain(dev.opencollab.paletter.behaviour.BehaviourKey&lt;?&gt;)</code></a>)</dd>
+<dt>Since:</dt>
+<dd>1.0.0</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="getOrThrow(dev.opencollab.paletter.behaviour.IntKey)">
+<h3>getOrThrow</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getOrThrow</span><wbr><span class="parameters">(@NonNull <a href="IntKey.html" title="class in dev.opencollab.paletter.behaviour">IntKey</a>&lt;<a href="ItemValues.html" title="class in dev.opencollab.paletter.behaviour">ItemValues</a>&gt;&nbsp;key)</span></div>
+<div class="block">Returns the value of an int key, which must be known.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>key</code> - an int key of items</dd>
+<dt>Returns:</dt>
+<dd>the value</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/IllegalStateException.html" title="class or interface in java.lang" class="external-link">IllegalStateException</a></code> - if no value is known; the message says why (<a href="#explain(dev.opencollab.paletter.behaviour.BehaviourKey)"><code>explain(dev.opencollab.paletter.behaviour.BehaviourKey&lt;?&gt;)</code></a>)</dd>
+<dt>Since:</dt>
+<dd>1.0.0</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="getOrThrow(dev.opencollab.paletter.behaviour.BooleanKey)">
+<h3>getOrThrow</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">getOrThrow</span><wbr><span class="parameters">(@NonNull <a href="BooleanKey.html" title="class in dev.opencollab.paletter.behaviour">BooleanKey</a>&lt;<a href="ItemValues.html" title="class in dev.opencollab.paletter.behaviour">ItemValues</a>&gt;&nbsp;key)</span></div>
+<div class="block">Returns the value of a boolean key, which must be known.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>key</code> - a boolean key of items</dd>
+<dt>Returns:</dt>
+<dd>the value</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/IllegalStateException.html" title="class or interface in java.lang" class="external-link">IllegalStateException</a></code> - if no value is known; the message says why (<a href="#explain(dev.opencollab.paletter.behaviour.BehaviourKey)"><code>explain(dev.opencollab.paletter.behaviour.BehaviourKey&lt;?&gt;)</code></a>)</dd>
+<dt>Since:</dt>
+<dd>1.0.0</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="getOrThrow(dev.opencollab.paletter.behaviour.ObjectKey)">
+<h3>getOrThrow</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;T&gt;</span>&nbsp;<span class="return-type">@NonNull T</span>&nbsp;<span class="element-name">getOrThrow</span><wbr><span class="parameters">(@NonNull <a href="ObjectKey.html" title="class in dev.opencollab.paletter.behaviour">ObjectKey</a>&lt;<a href="ItemValues.html" title="class in dev.opencollab.paletter.behaviour">ItemValues</a>,<wbr>T&gt;&nbsp;key)</span></div>
+<div class="block">Returns the value of an object key, which must be known.</div>
+<dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><code>T</code> - the value type of the key</dd>
+<dt>Parameters:</dt>
+<dd><code>key</code> - an object key of items</dd>
+<dt>Returns:</dt>
+<dd>the value, never null</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/IllegalStateException.html" title="class or interface in java.lang" class="external-link">IllegalStateException</a></code> - if no value is known; the message says why (<a href="#explain(dev.opencollab.paletter.behaviour.BehaviourKey)"><code>explain(dev.opencollab.paletter.behaviour.BehaviourKey&lt;?&gt;)</code></a>)</dd>
+<dt>Since:</dt>
+<dd>1.0.0</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="rarity(boolean,org.cloudburstmc.nbt.NbtMap)">
+<h3>rarity</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">@Nullable <a href="../item/component/Rarity.Value.html" title="class in dev.opencollab.paletter.item.component">Rarity.Value</a></span>&nbsp;<span class="element-name">rarity</span><wbr><span class="parameters">(boolean&nbsp;enchanted,
+ @Nullable org.cloudburstmc.nbt.NbtMap&nbsp;tag)</span></div>
+<div class="block">The rarity of a stack of the item, as BDS's <code>Item::getRarity</code> gives it: the rarity some items have of their own
+ (skulls), else the one an int of the stack's NBT gives (an ominous banner, <code>Type</code> 1), else the base rarity
+ <a href="ItemBehaviour.html#RARITY"><code>ItemBehaviour.RARITY</code></a>, one step higher for an enchanted stack (common and uncommon to rare, rare to epic),
+ except for items BDS exempts (the enchanted book). The rules are those of the palette's data version. Reads two
+ fields and the base rarity: nothing is loaded.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>enchanted</code> - whether the stack is enchanted: BDS checks that its NBT has an <code>ench</code> list</dd>
+<dd><code>tag</code> - the stack's NBT, or null</dd>
+<dt>Returns:</dt>
+<dd>the rarity, or null if the base rarity is needed and not known, or no rules are known for the version</dd>
+<dt>Throws:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/IllegalStateException.html" title="class or interface in java.lang" class="external-link">IllegalStateException</a></code> - if behaviour values are switched off (<code>Paletter.Builder#behaviour(false)</code>)</dd>
 <dt>Since:</dt>
 <dd>1.0.0</dd>
@@ -413,7 +475,8 @@ loadScripts(document, 'script');</script>
 <div class="block">For debugging: the value and where it comes from, e.g.
  <code>16 from Paletter &lt;capture file&gt; (SCRIPT_API), 26.60</code>. Says whether the user set the
  value, whether it is inherited from an older version's capture, and the other values of a disputed one. Builds the
- text on each call.</div>
+ text on each call from the bundled vanilla values, which it loads again (a second or two) if the garbage collector
+ cleared them: not for the hot path.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>key</code> - the key to explain, of items</dd>
