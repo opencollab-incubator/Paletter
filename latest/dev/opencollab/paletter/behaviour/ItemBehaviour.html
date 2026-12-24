@@ -237,9 +237,9 @@ loadScripts(document, 'script');</script>
 <h3>USE_DURATION</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="IntKey.html" title="class in dev.opencollab.paletter.behaviour">IntKey</a>&lt;<a href="ItemValues.html" title="class in dev.opencollab.paletter.behaviour">ItemValues</a>&gt;</span>&nbsp;<span class="element-name">USE_DURATION</span></div>
 <div class="block">Ticks of using the item (eating, drinking, ...). Known for component based items (from what BDS sends); null for
- items whose use is native code (bow, trident, potion) until the native capture exists.
+ items whose use is native code (bow, trident, potion).
  <p>
- BDS: <code>Item.mMaxUseDuration</code> (native; from third-party dumps until Paletter captures it).
+ BDS: <code>Item.mMaxUseDuration</code> (native; from third-party dumps).
  <p>
  Custom items set it with <code>minecraft:use_modifiers</code>.</div>
 </section>
@@ -250,7 +250,7 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="IntKey.html" title="class in dev.opencollab.paletter.behaviour">IntKey</a>&lt;<a href="ItemValues.html" title="class in dev.opencollab.paletter.behaviour">ItemValues</a>&gt;</span>&nbsp;<span class="element-name">USE_ANIMATION</span></div>
 <div class="block">The use animation id BDS sends (<code>item_properties.use_animation</code>: 1 eat, 2 drink, 6 spear, ...).
  <p>
- BDS: <code>Item.mUseAnim</code> (native; from third-party dumps until Paletter captures it).
+ BDS: <code>Item.mUseAnim</code> (native; from third-party dumps).
  <p>
  Custom items set it with <code>minecraft:use_animation</code>.</div>
 </section>
